@@ -81,3 +81,12 @@ void PRJ_OffCentre(Mtx4x4* out, float left, float right, float bottom,
    through. */
 extern float PRJ_gaf_LastFlatOrtho[4];
 extern int   PRJ_gai_LastFlatView[4];
+
+/* The last projection of any kind that was built: 1 the flat layer's
+   ortho, 2 a perspective camera, 3 isometric; the camera's flags, a
+   count so two reads can be told apart, and the two terms that say
+   what it does. */
+extern int   PRJ_gi_LastKind;
+extern int   PRJ_gi_LastFlags;
+extern int   PRJ_gi_LastSerial;
+extern float PRJ_gaf_LastTerms[2];

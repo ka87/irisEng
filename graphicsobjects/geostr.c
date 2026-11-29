@@ -2094,6 +2094,23 @@ void STR_Render(tGameObjectMain* gao)
 
         STR_Effect_TreatAll(str);
         ((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROGEOOrSomethingElse = (tGroGeneric*)GFX_gpst_Geo;
+        if (tweak_textpos)
+        {
+            char drawLine[208];
+
+            // which projection is actually in force at the moment the
+            // letters reach the renderer -- the flat pass set one at
+            // the top of this function and anything between here and
+            // there may have set another
+            snprintf(drawLine, sizeof(drawLine),
+                     "[textdraw] projection kind %d flags 0x%X terms %.4f %.4f"
+                     " serial %d\n",
+                     PRJ_gi_LastKind, (unsigned int)PRJ_gi_LastFlags,
+                     PRJ_gaf_LastTerms[0], PRJ_gaf_LastTerms[1],
+                     PRJ_gi_LastSerial);
+            STR_PlaceTrace(drawLine);
+        }
+
         GFX_gpst_Geo->intf->Render(STR_sgpst_GO);
     }
 

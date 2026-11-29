@@ -60,3 +60,9 @@ void DBG_OutputDebugString(char* format, ...) { (void)format; }
    Nothing in this harness builds one. */
 float PRJ_gaf_LastFlatOrtho[4];
 int   PRJ_gai_LastFlatView[4];
+
+/* The last projection built, which the placement trace names. */
+int   PRJ_gi_LastKind;
+int   PRJ_gi_LastFlags;
+int   PRJ_gi_LastSerial;
+float PRJ_gaf_LastTerms[2];

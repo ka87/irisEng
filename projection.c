@@ -39,6 +39,15 @@ void PRJ_OffCentre(Mtx4x4* out, float left, float right,
 float PRJ_gaf_LastFlatOrtho[4];
 int   PRJ_gai_LastFlatView[4];
 
+/* And the last projection of any kind, with what it was built for:
+   the flat pass sets its own at the top of the string pass and the
+   letters do not reach the renderer until the bottom of it, so the
+   two need not be the same one. */
+int   PRJ_gi_LastKind;
+int   PRJ_gi_LastFlags;
+int   PRJ_gi_LastSerial;
+float PRJ_gaf_LastTerms[2];
+
 void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
                  tPrj_Output* out)
 {
@@ -176,6 +185,11 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
             orthoBottom = 0.0f;
             orthoTop = orthoH;
         }
+        PRJ_gi_LastKind = 1;            /* the flat layer's ortho */
+        PRJ_gi_LastFlags = cam->flags;
+        PRJ_gi_LastSerial++;
+        PRJ_gaf_LastTerms[0] = orthoLeft;
+        PRJ_gaf_LastTerms[1] = orthoRight;
         PRJ_gaf_LastFlatOrtho[0] = orthoLeft;
         PRJ_gaf_LastFlatOrtho[1] = orthoRight;
         PRJ_gaf_LastFlatOrtho[2] = orthoBottom;
@@ -240,6 +254,12 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
             camMtx->v1.x = cotFov;
             negCot = -(cotFov / screenRatio);
         }
+        PRJ_gi_LastKind = 2;            /* a perspective camera */
+        PRJ_gi_LastFlags = cam->flags;
+        PRJ_gi_LastSerial++;
+        PRJ_gaf_LastTerms[0] = camMtx->v1.x;
+        PRJ_gaf_LastTerms[1] = (float)negCot;
+
         camMtx->v2.y = (float)negCot;
         camMtx->v3.z = (cam->nearPlane + cam->farPlane)
                        / (cam->farPlane - cam->nearPlane);
@@ -255,6 +275,11 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
        camera is left holding an identity that is not the projection.
        That is what the renderer did, and something reads it. */
     MATH_SetIdentityMatrix(camMtx);
+    PRJ_gi_LastKind = 3;                /* isometric */
+    PRJ_gi_LastFlags = cam->flags;
+    PRJ_gi_LastSerial++;
+    PRJ_gaf_LastTerms[0] = cam->isoZoom;
+    PRJ_gaf_LastTerms[1] = cam->isoFactor;
     isoSize = cam->isoZoom * cam->isoFactor;
     negFar = -cam->farPlane;
     if ((in->flags2 & 4) == 0)
