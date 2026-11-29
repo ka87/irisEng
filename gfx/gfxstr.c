@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "../cinebands.h"
+#include "../flatlayer.h"
 #include "../dbg.h"
 #include "../memory.h"
 #include "../time.h"
@@ -234,7 +235,24 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
         max.y = (float)(max.y / (double)(uint16_t)str->height);
 
         if ((string->flags & 3) == 1)
-            pivotX = (float)(pivotX - (max.x + min.x) * 0.5);
+        {
+            /* Centred: the two edges are letter positions, and every
+               letter carries where the flat layer's box begins, so
+               halving their sum takes that offset off the pivot along
+               with everything else. It has to go back on, or the
+               string centres on half the box's width taken as a place
+               in the window -- the box's own width short of the
+               middle. The string pass does the same thing at the same
+               point for the same reason.
+
+               Only here: the right-aligned arm below is a difference
+               of two edges, where it cancels, and a string with no
+               centring at all keeps it in the letters. */
+            pivotX = (float)(pivotX - (max.x + min.x) * 0.5
+                             + FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                             (int)gpst_DX_stDD->ct.cam.height)
+                                   / (double)(uint16_t)str->width);
+        }
         else if ((string->flags & 3) == 2)
             pivotX = (float)(pivotX - (max.x - min.x));
 
