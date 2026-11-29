@@ -4217,7 +4217,7 @@ static void caseAeDepthBlurQuads(void)
     wg_callLen = 0;
     wg_Frame();
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     bandTopY = wg_l_Scaled(1.0f - 2.0f * bands.top);
     bandBottomY = wg_l_Scaled(1.0f - 2.0f * bands.bottom);
     reachTopY = wg_l_Scaled(1.0f - 2.0f * bands.reachTop);
@@ -4553,7 +4553,7 @@ static void caseAeColorBand(void)
     wg_callLen = 0;
     wg_Frame();
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     bandTopY = wg_l_Scaled(1.0f - 2.0f * bands.top);
     bandBottomY = wg_l_Scaled(1.0f - 2.0f * bands.bottom);
 
@@ -4969,7 +4969,7 @@ static void caseAeZoomUniforms(void)
 
     okEq(WG_i_Count("glDrawArrays"), 1, "eight taps in one draw");
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     fs.aeMaster = 0x400;
     fs.motionBlur = 0.0f;
     fs.remanence = 0.0f;
@@ -5428,7 +5428,7 @@ static void caseAeMotionSmoothDraw(void)
     wg_callLen = 0;
     wg_Frame();
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     okEq(WG_l_Arg("glBufferData", 0, 4),
          wg_l_Scaled(1.0f - 2.0f * bands.bottom),
          "the quad starts at the bottom of the band");
@@ -5595,7 +5595,7 @@ static void caseAeHueDraw(void)
     wg_callLen = 0;
     wg_Frame();
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     okEq(WG_l_Arg("glBufferData", 0, 4),
          wg_l_Scaled(1.0f - 2.0f * bands.bottom),
          "the quad starts at the bottom of the band");
@@ -5886,7 +5886,7 @@ static void caseAeFadeWholePicture(void)
     wg_callLen = 0;
     wg_Frame();
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     bandTopY = wg_l_Scaled(1.0f - 2.0f * bands.top);
     bandBottomY = wg_l_Scaled(1.0f - 2.0f * bands.bottom);
 
@@ -6173,7 +6173,7 @@ static void caseAeZoom2Draw(void)
     {
         tCbd_Bands bands;
 
-        CBD_Decide(&bands);
+        CBD_Decide(&bands, GL_l_SceneYoverX());
         okEq(WG_l_Arg("glBufferData", 0, 4),
              wg_l_Scaled(1.0f - 2.0f * bands.bottom),
              "the quad starts at the bottom of the band");
