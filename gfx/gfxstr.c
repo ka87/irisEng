@@ -1,4 +1,5 @@
 #include "../cinebands.h"
+#include "../dbg.h"
 #include "../memory.h"
 #include "../time.h"
 #include "../graphicsobjects/geostr.h"
@@ -102,6 +103,32 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
                            surfaceYoverX);
         screenPos.z = gfx->ptr[i].z;
         CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &GFX_gpst_Geo->vertices[i], &screenPos);
+    }
+
+    // the console's placement trace, the same switch the string pass
+    // uses: this is the other path text reaches the screen by, and a
+    // line from here says which of the two drew what is on screen
+    if (STR_b_PlaceTraceWanted())
+    {
+        Vec3 first;
+
+        first.x = (float)(layoutWidth * gfx->ptr[0].x
+                          + (double)gpst_DX_stDD->ct.cam.viewPortRealPosX);
+        first.y = (float)(gfx->ptr[0].y * layoutHeight
+                          + (double)gpst_DX_stDD->ct.cam.viewPortRealPosY);
+        CIN_StripFillPoint(&first.x, &first.y,
+                           gpst_DX_stDD->ct.cam.centerX,
+                           gpst_DX_stDD->ct.cam.centerY,
+                           surfaceYoverX);
+        DBG_OutputDebugString(
+            "[gfxtext] letters %d str %dx%d cam %.0fx%.0f vp %d,%d"
+            " frac0 %.4f,%.4f -> %.1f,%.1f\n",
+            gfx->num,
+            (int)(uint16_t)str->width, (int)(uint16_t)str->height,
+            gpst_DX_stDD->ct.cam.width, gpst_DX_stDD->ct.cam.height,
+            gpst_DX_stDD->ct.cam.viewPortRealPosX,
+            gpst_DX_stDD->ct.cam.viewPortRealPosY,
+            gfx->ptr[0].x, gfx->ptr[0].y, first.x, first.y);
     }
 
     tris = GFX_gpst_Geo->triangleChunks->triangleChunkElems;

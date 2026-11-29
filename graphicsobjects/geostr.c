@@ -1698,12 +1698,46 @@ void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData
     }
 }
 
+/* The string's own text, for the placement trace. A letter holds the
+   value the character table produced, which is a near identity, so
+   the character is found by searching the table back; anything that
+   does not come back printable is written as a dot. */
+static void STR_l_PlaceTraceText(tGEOSTRStruct* str, tGEOSTRStringData* sd,
+                                 char* out, int max)
+{
+    tGEOSTRLetter* letter;
+    tGEOSTRLetter* end;
+    unsigned int code;
+    int ch;
+    int n;
+    int i;
+
+    n = 0;
+    letter = &str->letters[sd->index2 + sd->index];
+    end = &letter[sd->number2];
+    for (; letter < end && n < max - 1; ++letter)
+    {
+        code = letter->flagsAndChar & 0xFF;
+        ch = -1;
+        for (i = 0; i < 256; i++)
+        {
+            if ((unsigned int)STR_sgac_CharTable[i] == code)
+            {
+                ch = i;
+                break;
+            }
+        }
+        out[n++] = (ch >= 32 && ch < 127) ? (char)ch : '.';
+    }
+    out[n] = 0;
+}
+
 /* The placement trace's own gate. A burst rather than a stream,
    because the string pass runs every frame: turning the switch on
    starts a fresh burst and the burst stops itself, so a screen that
    redraws cannot flood the log. Switching it off and on again asks
    for another. */
-static int STR_l_PlaceTraceWanted(void)
+int STR_b_PlaceTraceWanted(void)
 {
     static int wasOn;
     static int left;
@@ -1984,13 +2018,17 @@ void STR_Render(tGameObjectMain* gao)
                 // the console's placement trace: one line for the first
                 // letter of each string, with every number that decides
                 // where it lands
-                if (!traced && STR_l_PlaceTraceWanted())
+                if (!traced && STR_b_PlaceTraceWanted())
                 {
+                    char traceText[41];
+
                     traced = 1;
+                    STR_l_PlaceTraceText(str, sd, traceText, sizeof(traceText));
                     DBG_OutputDebugString(
-                        "[text] str %dx%d box %d off %d cam %.0fx%.0f"
+                        "[text] #%d \"%s\" str %dx%d box %d off %d cam %.0fx%.0f"
                         " vp %d,%d pivot %.4f,%.4f px %d,%d"
                         " letter0 %d,%d %ux%u -> %d,%d\n",
+                        stringIdx, traceText,
                         (int)(uint16_t)str->width, (int)(uint16_t)str->height,
                         FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
                                     (int)gpst_DX_stDD->ct.cam.height),
