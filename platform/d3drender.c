@@ -316,6 +316,7 @@ void D3D_AspectTrace(const char* where, int viewX, int viewY, int viewW, int vie
 {
     float t;
     float b;
+    int   flat;
 
     if (!D3D_gi_AspectTrace)
         return;
@@ -331,6 +332,13 @@ void D3D_AspectTrace(const char* where, int viewX, int viewY, int viewW, int vie
         viewX, viewY, viewW, viewH,
         D3D_RealYoverX(), t, b, CIN_Bands);
     if (gpst_DX_stDD)
+    {
+        /* across, the width the text is laid out across and not the
+           window's, which is what the glyphs are scaled by -- the
+           line said glyphscale and printed the window's, so at a
+           wide window it reported a scale nothing uses */
+        flat = FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
+                           (int)gpst_DX_stDD->ct.cam.height);
         GDI_OutputDebugString(
             "[aspect] %s cam %.1fx%.1f centre %.1f,%.1f factor %.2f,%.2f "
             "flat %d glyphscale x%.4f y%.4f\n",
@@ -338,10 +346,10 @@ void D3D_AspectTrace(const char* where, int viewX, int viewY, int viewW, int vie
             gpst_DX_stDD->ct.cam.width, gpst_DX_stDD->ct.cam.height,
             gpst_DX_stDD->ct.cam.centerX, gpst_DX_stDD->ct.cam.centerY,
             gpst_DX_stDD->ct.cam.factorX, gpst_DX_stDD->ct.cam.factorY,
-            FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
-                               (int)gpst_DX_stDD->ct.cam.height),
-            gpst_DX_stDD->ct.cam.width / 640.0f,
+            flat,
+            flat / 640.0f,
             gpst_DX_stDD->ct.cam.height / 480.0f);
+    }
 }
 
 void D3D_SetProjectionMatrix(tDDCamStruct* cam)
