@@ -1,3 +1,4 @@
+#include "../cinebands.h"
 #include "../time.h"
 #include "../memory.h"
 #include "../textures.h"
@@ -138,6 +139,7 @@ int GFX_i_Carte_Render(struct sGfxCarteData* carte, struct sGEOMAT* mat,
     float grow;
     float cursorX;
     float cursorY;
+    float surfaceYoverX;
     int hideRest;
     int k;
 
@@ -273,8 +275,22 @@ int GFX_i_Carte_Render(struct sGfxCarteData* carte, struct sGEOMAT* mat,
         }
     }
 
+    /* The corners are in the surface's pixels, in the frame the 2D
+       layer is laid out in, so they take the letterbox zoom before
+       the unprojection -- which cancels it again -- the same way the
+       rest of that layer does. */
+    surfaceYoverX = 0.0f;
+    if (gpst_DX_stDD->ct.cam.width > 0.0f)
+        surfaceYoverX = gpst_DX_stDD->ct.cam.height / gpst_DX_stDD->ct.cam.width;
+
     for (k = 0; k < 4; k++)
+    {
+        CIN_StripFillPoint(&verts[k].x, &verts[k].y,
+                           gpst_DX_stDD->ct.cam.centerX,
+                           gpst_DX_stDD->ct.cam.centerY,
+                           surfaceYoverX);
         CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &verts[k], &verts[k]);
+    }
 
     GFX_SetQuadIndices();
 

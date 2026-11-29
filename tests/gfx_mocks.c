@@ -573,6 +573,18 @@ Mtx4x4* OBJ_pst_GetAbsoluteMatrix(tGameObjectMain* gao)
     return gao->matrices;
 }
 
+/* The letterbox-as-zoom, which moves a 2D point before it is
+   unprojected. Left as the identity here and not recorded: the frozen
+   copies these files are compared against predate it, so a zoom would
+   show up as a difference in what the camera mock is handed rather
+   than as the thing it is. The arithmetic has its own cases in
+   tests/test_cinebands.c, where the band edges are the known answer. */
+void CIN_StripFillPoint(float* x, float* y, float centreX, float centreY,
+                        float yOverX)
+{
+    (void)x; (void)y; (void)centreX; (void)centreY; (void)yOverX;
+}
+
 void CAM_2Dto3D(struct sDDCamStruct* cam, Vec3* out, Vec3* in)
 {
     out->x = in->x * 0.5f + 1.0f;
