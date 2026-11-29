@@ -1649,6 +1649,29 @@ void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData
 
     if ((stringData->flags & 0x100) != 0)
     {
+        /* The frame's rectangle has two sources and they do not agree
+           about where the flat layer's box begins. The branch above
+           fills it from the string's own extent, which is letter
+           positions and carries the offset; a script fills it with
+           fractions of the box, which do not. The frame is drawn from
+           whichever filled it, so the second kind sits the box's
+           offset to the left of the text it belongs behind.
+
+           It goes on the pivot rather than on the stored rectangle,
+           because the pivot is worked out afresh every frame and the
+           rectangle is kept -- adding it there would add it again on
+           every frame that followed.
+
+           Not for a centred string: the arm below adds the offset and
+           takes the pair of edges off, and a pair that lacks it comes
+           out right either way. Down the screen there is nothing to
+           add, the box being the full height. */
+        if ((stringData->flags & 0x20) == 0 && (stringData->flags & 0x3) != 0x1)
+        {
+            STR_w_XFramePivot += FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                               (int)gpst_DX_stDD->ct.cam.height);
+        }
+
         if ((stringData->flags & 0x3) == 0x1)
         {
             STR_w_XFramePivot += FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
