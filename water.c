@@ -1750,6 +1750,36 @@ float WTR_DistToPlane(Vec3* point, Vec3* planeNormal, float planeOffset)
     return planeOffset - (point->x * planeNormal->x + point->y * planeNormal->y + point->z * planeNormal->z);
 }
 
+/* How much further across the picture reaches than the angle the
+   water's own view volume is built from, as a ratio of tangents: the
+   volume comes from half the authored angle and the projection widens
+   across as the window does, so on a wide window the water is clipped
+   to a wedge while the picture carries on past it. One on a window of
+   the authored shape, and never less -- the volume has five per cent
+   of slack on that shape and narrowing it is not this function's
+   business. */
+static double WTR_l_d_AcrossReach(void)
+{
+    double authored;
+    double reached;
+
+    if (!gpst_DX_stDD)
+        return 1.0;
+
+    authored = tan((double)gpst_DX_stDD->ct.cam.focale * 0.5);
+    if (authored <= 0.0
+        || gpst_DX_stDD->ct.cam.factorX <= 0.0f
+        || gpst_DX_stDD->ct.cam.centerX <= 0.0f)
+        return 1.0;
+
+    /* the tangent of the angle the picture reaches: half the surface
+       over the term the projection scales by */
+    reached = (double)gpst_DX_stDD->ct.cam.centerX
+            / (double)gpst_DX_stDD->ct.cam.factorX;
+
+    return reached > authored ? reached / authored : 1.0;
+}
+
 /* Clip a polygon against one plane, Sutherland and Hodgman.
  *
  * Walks the edges of `input` and writes the part on the near side of the plane
@@ -1852,7 +1882,8 @@ static float WTR_PlaneOffsetForCamera(const Vec3* plane, const Vec3* cameraPosit
 int WTR_Compute4Points(Vec3* corners, Vec3* axisOut, Vec3* cameraPosition,
                        Vec3* viewDirection, float planeHeight, float planeExtent,
                        float forwardScale, float acrossScale,
-                       float waveExpansion, float choppyExpansion)
+                       float waveExpansion, float choppyExpansion,
+                       double sideScale)
 {
     Vec3 upAxis, groundDirection;
     Vec3 plane01, plane12, plane32, plane03, backPlane;
@@ -1911,16 +1942,22 @@ int WTR_Compute4Points(Vec3* corners, Vec3* axisOut, Vec3* cameraPosition,
         const float forwardScaledZ = (float)(forwardZ * forwardScale);
 
         /* the volume is not symmetric about the view direction: one
-           side is spread a further four per cent */
-        const float sideNarrowX = (float)(sideAxisX * 1.05);
-        const double sideNarrowZ = sideAxisZ * 1.05;
+           side is spread a further four per cent.
+
+           sideScale is how much further across the picture reaches
+           than the angle these five per cent are slack on, and is 1
+           on a window of the authored shape -- exactly 1, so that
+           shape rounds as it always did. */
+        const double sideSpread = 1.05 * sideScale;
+        const float sideNarrowX = (float)(sideAxisX * sideSpread);
+        const double sideNarrowZ = sideAxisZ * sideSpread;
 
         const double bottomX = forwardScaledX - sideNarrowX;
-        const double bottomY = forwardScaledY - sideAxisY * 1.05;
+        const double bottomY = forwardScaledY - sideAxisY * sideSpread;
         const float bottomZ = (float)(forwardScaledZ - sideNarrowZ);
 
         const float sideWideX = (float)(sideNarrowX * 1.04);
-        const float sideWideY = (float)(sideAxisY * 1.05 * 1.04);
+        const float sideWideY = (float)(sideAxisY * sideSpread * 1.04);
         const float sideWideZ = (float)(sideNarrowZ * 1.04);
 
         const double topX = forwardScaledX + sideWideX;
@@ -2405,7 +2442,8 @@ int WTR_Compute_Mesh0(tWaterParamsGlobalStruct* water, Vec3* cameraPosition,
     if (!WTR_Compute4Points(corners, &acrossVector, cameraPosition, viewDirection,
                             waterHeight, 18000.0, forwardScale, acrossScale,
                             scaledWaveHeight + scaledWaveHeight,
-                            scaledChoppy + scaledChoppy))
+                            scaledChoppy + scaledChoppy,
+                            WTR_l_d_AcrossReach()))
         return 0;
 
     {
@@ -2727,7 +2765,8 @@ int WTR_Mesh_Do(tWaterParamsGlobalStruct* water)
         return built;
 
     WTR_Compute4Points(corners, &centre, cameraPosition, sight,
-                       (float)(water->waterHeight - 100.0), 18000.0, projectionScale, 1.0, 0.0, 0.0);
+                       (float)(water->waterHeight - 100.0), 18000.0, projectionScale, 1.0, 0.0, 0.0,
+                       WTR_l_d_AcrossReach());
 
     gpst_DX_stDD->DrawWater(water);
 
