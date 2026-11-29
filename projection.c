@@ -57,6 +57,10 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
     double isoLeft;
     float  orthoW;
     float  orthoH;
+    float  orthoLeft;
+    float  orthoRight;
+    float  orthoBottom;
+    float  orthoTop;
     float  halfTexel;
     Mtx4x4 offsetMtx;
     Mtx4x4 orthoMtx;
@@ -123,7 +127,39 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
         halfTexel = (float)(0.5 / orthoW);
         MTX_p_Translation((Mtx4x4WithoutAdditionalData*)&offsetMtx, halfTexel, halfTexel, 0.0);
         orthoH = (float)viewH;
-        MTX_p_OrthoOffCenterRH((Mtx4x4WithoutAdditionalData*)&orthoMtx, 0.0, orthoW, 0.0, orthoH,
+        /* The flat layer takes the same letterbox-as-zoom the
+           perspective below does, so that what is laid out in these
+           pixels keeps its place in a picture that has been zoomed.
+           Scaling the bounds in about the middle by the strip is what
+           a zoom of the contents is: the strip's own edges, 0.1042 and
+           0.8958 of the height, arrive at the top and bottom of the
+           screen, which is where the bands used to put them.
+
+           This camera is the one the flat layer sets, perspective bit
+           and all, which is why both bits are asked for -- a plain
+           0x400 is a pass drawing into a surface of its own and has no
+           letterbox to answer to. */
+        if ((cam->flags & 1) != 0)
+        {
+            float strip = 1.0f;
+            float zoom;
+
+            if (CIN_b_StripFill(in->realYoverX, &zoom) && zoom > 0.0f)
+                strip = 1.0f / zoom;
+            orthoLeft = orthoW * 0.5f * (1.0f - strip);
+            orthoRight = orthoW * 0.5f * (1.0f + strip);
+            orthoBottom = orthoH * 0.5f * (1.0f - strip);
+            orthoTop = orthoH * 0.5f * (1.0f + strip);
+        }
+        else
+        {
+            orthoLeft = 0.0f;
+            orthoRight = orthoW;
+            orthoBottom = 0.0f;
+            orthoTop = orthoH;
+        }
+        MTX_p_OrthoOffCenterRH((Mtx4x4WithoutAdditionalData*)&orthoMtx,
+                                   orthoLeft, orthoRight, orthoBottom, orthoTop,
                                    0.0, 1.0);
         /* Into the camera's own matrix, which is where the renderer
            built it and where the engine reads it back from. Only the

@@ -1,3 +1,4 @@
+#include "../cinebands.h"
 #include "../flatlayer.h"
 #include "../memory.h"
 #include "../time.h"
@@ -36,6 +37,7 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     tGeoTriangleChunkElem* tris;
     Vec3 screenPos;
     float layoutWidth;
+    float surfaceYoverX;
     float remaining;
     float fade;
     unsigned int topColor;
@@ -72,12 +74,28 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
                                      (int)gpst_DX_stDD->ct.cam.height);
 
+    // the surface's shape as the 2D layer sees it, for the letterbox
+    // zoom below
+    surfaceYoverX = 0.0f;
+    if (gpst_DX_stDD->ct.cam.width > 0.0f)
+        surfaceYoverX = gpst_DX_stDD->ct.cam.height / gpst_DX_stDD->ct.cam.width;
+
     for (i = 0; i < 4 * gfx->num; i++)
     {
         screenPos.x = (float)(layoutWidth * gfx->ptr[i].x
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosX);
         screenPos.y = (float)(gfx->ptr[i].y * gpst_DX_stDD->ct.cam.height
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosY);
+        // and then where the letterbox zoom puts it, so the string
+        // follows the picture as the rest of the flat layer does. The
+        // unprojection below divides by the camera's factors and the
+        // projection multiplies by them again, so that pair cancels
+        // and the place asked for here is the place drawn -- which is
+        // why the zoom has to be asked for at this end
+        CIN_StripFillPoint(&screenPos.x, &screenPos.y,
+                           gpst_DX_stDD->ct.cam.centerX,
+                           gpst_DX_stDD->ct.cam.centerY,
+                           surfaceYoverX);
         screenPos.z = gfx->ptr[i].z;
         CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &GFX_gpst_Geo->vertices[i], &screenPos);
     }

@@ -2591,6 +2591,64 @@ int main(void)
         else
             printf("  and a 4:3 one is left alone\n");
     }
+
+    /* And that it reaches the flat layer's own projection, which is
+       the camera the strings set: perspective bit and the
+       already-chosen-viewport bit together. The contents are zoomed
+       by scaling the bounds in about the middle, so the term that
+       scales across should grow by the strip's reciprocal, exactly as
+       the perspective one above does. A pass that asks only for the
+       viewport bit is drawing into a surface of its own and must be
+       left alone. */
+    {
+        tSide* s = &sides[1];
+        float wide;
+        float banded;
+        float plain;
+        float strip = 1.0f - 2.0f * CIN_gf_BandHeight;
+        int bandsWere = CIN_Bands;
+        int flagsWere = W.dd.ct.cam.flags;
+
+        D3DRenderParams.Rect.right = 1920;
+        D3DRenderParams.Rect.bottom = 1080;
+        D3DRenderParams.presentParams.BackBufferWidth = 1920;
+        D3DRenderParams.presentParams.BackBufferHeight = 1080;
+
+        W.dd.ct.cam.flags = 0x401;
+        CIN_Bands = 0;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        wide = s->projMtx->_11;
+
+        CIN_Bands = 1;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        banded = s->projMtx->_11;
+
+        W.dd.ct.cam.flags = 0x400;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        plain = s->projMtx->_11;
+
+        CIN_Bands = bandsWere;
+        W.dd.ct.cam.flags = flagsWere;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+
+        if (wide == 0.0f || banded / wide < 1.0f / strip - 0.0005f
+            || banded / wide > 1.0f / strip + 0.0005f)
+        {
+            printf("  the zoom did not reach the flat layer: %.6f, wanted %.6f\n",
+                   wide != 0.0f ? banded / wide : 0.0f, 1.0f / strip);
+            diffs++;
+        }
+        else
+            printf("  the flat layer takes the same zoom, %.4f\n", banded / wide);
+
+        if (plain != wide)
+        {
+            printf("  a pass drawing into its own surface was zoomed\n");
+            diffs++;
+        }
+        else
+            printf("  and a pass with a surface of its own is left alone\n");
+    }
     if (diffs)
     {
         printf("  %d difference(s)\n", diffs);

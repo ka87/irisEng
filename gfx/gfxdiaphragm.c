@@ -1,3 +1,4 @@
+#include "../cinebands.h"
 #include "../memory.h"
 #include "../time.h"
 #include "gfxdiaphragm.h"
@@ -59,6 +60,7 @@ int GFX_i_Diaphragm_Render(tGfxDiaphragmData* iris)
     float baseAngle;
     float angle;
     float blend;
+    float surfaceYoverX;
     int prevCorner;
     int curCorner;
     int stage;
@@ -189,10 +191,23 @@ int GFX_i_Diaphragm_Render(tGfxDiaphragmData* iris)
         prev = cur;
     }
 
+    /* The blades are placed in the surface's pixels about a point the
+       script chose, so they take the letterbox zoom and frame the
+       same part of the picture they framed before it. The quad behind
+       them does not: it is the whole surface and only has to cover
+       it. */
+    surfaceYoverX = 0.0f;
+    if (gpst_DX_stDD->ct.cam.width > 0.0f)
+        surfaceYoverX = gpst_DX_stDD->ct.cam.height / gpst_DX_stDD->ct.cam.width;
+
     for (i = 0; i < 8; i++)
     {
         verts[4 + i].x = centreX + verts[4 + i].x;
         verts[4 + i].y = centreY + verts[4 + i].y;
+        CIN_StripFillPoint(&verts[4 + i].x, &verts[4 + i].y,
+                           gpst_DX_stDD->ct.cam.centerX,
+                           gpst_DX_stDD->ct.cam.centerY,
+                           surfaceYoverX);
         CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &verts[4 + i], &verts[4 + i]);
         GFX_gpst_Geo->vertexColors[4 + i + 1] = iris->color;
     }

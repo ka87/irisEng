@@ -9,6 +9,7 @@
 #include "ai_viewfunctions.h"
 #include "../dbg.h"
 #include "../datapath.h"
+#include "../cinebands.h"
 #include "../flatlayer.h"
 
 int VIEWSNAP_Slot = -1;
@@ -415,6 +416,15 @@ tAINode* AI_EvalFunc_VIEWViewportSizeGet(tAINode* aiNode)
     return aiNode + 1;
 }
 
+/* The shape of the surface the view is drawn on, as the 2D layer sees
+   it: height over width, which is what the letterbox decision takes. */
+static float AI_l_ViewYoverX(const tDDCamStruct* cam)
+{
+    if (cam->width <= 0.0f)
+        return 0.0f;
+    return cam->height / cam->width;
+}
+
 void AI_EvalFunc_VIEW3dWorldTo2d_C(int viewIdx, Vec3 *vec3d, Vec3 *vec2d)
 {
   tDDCamStruct *cam;
@@ -432,7 +442,16 @@ void AI_EvalFunc_VIEW3dWorldTo2d_C(int viewIdx, Vec3 *vec3d, Vec3 *vec2d)
       cam->viewMtxPtr_setInGRORender = &cam->cameraMtx;
       
       SOFT_TransformAndProject(vec2d, vec3d, 1, cam);
-      
+
+      /* The projection above goes through the camera's own factors,
+         which carry the letterbox zoom, so what comes back is where
+         the point appears on the zoomed screen. A script hands this
+         to the 2D layer -- a text pivot, a string's position -- and
+         that layer applies the zoom itself, so it has to come off
+         here or it lands twice. */
+      CIN_StripFillPointBack(&vec2d->x, &vec2d->y, cam->centerX, cam->centerY,
+                             AI_l_ViewYoverX(cam));
+
       vec2d->x = (vec2d->x - cam->centerX) / cam->width + 0.5f;
       vec2d->y = (cam->centerY - vec2d->y) / cam->height + 0.5f;
       vec2d->x = FLY_f_ToLayoutX(vec2d->x, (int)cam->width, (int)cam->height);
@@ -473,6 +492,13 @@ void AI_EvalFunc_VIEW2dTo3d_C(int viewIdx, Vec3* vec2d, Vec3* vec3d)
     cam2d.x = FLY_f_FromLayoutX(cam2d.x, (int)cam->width, (int)cam->height);
     cam2d.x = cam->centerX + (cam2d.x - 0.5f) * cam->width;
     cam2d.y = cam->centerY - (cam2d.y - 0.5f) * cam->height;
+
+    /* The script's 2D is the frame the layer is laid out in, so the
+       zoom goes on here, before an unprojection that takes it off
+       again -- which is what puts the object where the 2D element it
+       belongs with is drawn. */
+    CIN_StripFillPoint(&cam2d.x, &cam2d.y, cam->centerX, cam->centerY,
+                       AI_l_ViewYoverX(cam));
 
     CAM_2Dto3DCamera(cam, &cam3D, &cam2d);
     MATH_TransformVertex(vec3d, &cam->objectMtx, &cam3D);
