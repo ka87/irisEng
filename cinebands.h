@@ -80,6 +80,16 @@ int CIN_b_StripFill(float yOverX, float* zoom);
 void CIN_StripFillPoint(float* x, float* y, float centreX, float centreY,
                         float yOverX);
 
+/* The same point the other way: out of the zoomed frame and back into
+   the one the 2D layer is laid out in.
+
+   For what reports a screen position rather than consuming one. A
+   projection through the camera's own factors already carries the
+   zoom, and a caller that hands the answer to the 2D layer would have
+   it applied a second time. */
+void CIN_StripFillPointBack(float* x, float* y, float centreX, float centreY,
+                            float yOverX);
+
 /* Needs the surface's shape, because a window wide enough takes the
    zoom above instead of the bands and this is where the two are told
    apart. */

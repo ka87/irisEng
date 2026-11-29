@@ -265,6 +265,27 @@ int main(void)
         x = 75.0f;
         CIN_StripFillPoint(&x, NULL, 640.0f, 360.0f, YX_16_9);
         okF(x, 640.0f - 565.0f * 1.2631578f, "and across on its own");
+
+        /* And back out of the zoomed frame, which is what a reported
+           position needs: the edges of the screen are where the band
+           edges were, and the pair is the identity. */
+        x = 640.0f;
+        y = 0.0f;
+        CIN_StripFillPointBack(&x, &y, 640.0f, 360.0f, YX_16_9);
+        okF(y, 75.0f, "back the other way, the top of the screen is the band edge");
+
+        x = 123.0f;
+        y = 456.0f;
+        CIN_StripFillPoint(&x, &y, 640.0f, 360.0f, YX_16_9);
+        CIN_StripFillPointBack(&x, &y, 640.0f, 360.0f, YX_16_9);
+        okF(x, 123.0f, "there and back leaves a point where it was");
+        okF(y, 456.0f, "in either axis");
+
+        x = 123.0f;
+        y = 456.0f;
+        CIN_StripFillPointBack(&x, &y, 640.0f, 360.0f, YX_4_3);
+        okF(x, 123.0f, "and at 4:3 the way back is the identity too");
+        okF(y, 456.0f, "in either axis");
     }
 
     printf("-- what it declines to do\n");
