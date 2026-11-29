@@ -2053,11 +2053,11 @@ void STR_Render(tGameObjectMain* gao)
                     traced = 1;
                     STR_l_PlaceTraceText(str, sd, traceText, sizeof(traceText));
                     snprintf(traceLine, sizeof(traceLine),
-                        "[text] #%d \"%s\" str %dx%d box %d off %d cam %.0fx%.0f"
+                        "[text] %p#%d \"%s\" str %dx%d box %d off %d cam %.0fx%.0f"
                         " vp %d,%d pivot %.4f,%.4f px %d,%d"
                         " letter0 %d,%d %ux%u -> %d,%d"
                         " ortho %.0f..%.0f %.0f..%.0f view %d,%d %dx%d\n",
-                        stringIdx, traceText,
+                        (void*)gao, stringIdx, traceText,
                         (int)(uint16_t)str->width, (int)(uint16_t)str->height,
                         FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
                                     (int)gpst_DX_stDD->ct.cam.height),

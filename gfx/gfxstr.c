@@ -123,9 +123,9 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
                            gpst_DX_stDD->ct.cam.centerY,
                            surfaceYoverX);
         snprintf(traceLine, sizeof(traceLine),
-            "[gfxtext] letters %d str %dx%d cam %.0fx%.0f vp %d,%d"
+            "[gfxtext] %p letters %d str %dx%d cam %.0fx%.0f vp %d,%d"
             " frac0 %.4f,%.4f -> %.1f,%.1f\n",
-            gfx->num,
+            (void*)gfx->gao, gfx->num,
             (int)(uint16_t)str->width, (int)(uint16_t)str->height,
             gpst_DX_stDD->ct.cam.width, gpst_DX_stDD->ct.cam.height,
             gpst_DX_stDD->ct.cam.viewPortRealPosX,
