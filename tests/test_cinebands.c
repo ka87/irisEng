@@ -217,9 +217,61 @@ int main(void)
         CIN_gf_BandHeight = 0.10416666f;
     }
 
+    printf("-- a point in the un-zoomed frame, moved to follow the picture\n");
+
+    {
+        /* 1280x720: the middle at 640,360, and the band edges at
+           0.10417 and 0.89583 of 720, which is 75 and 645. What the
+           letterbox strip held has to arrive at the edges of the
+           screen, so those two have to come out as 0 and 720. */
+        float x;
+        float y;
+
+        x = 640.0f;
+        y = 360.0f;
+        CIN_StripFillPoint(&x, &y, 640.0f, 360.0f, YX_16_9);
+        okF(x, 640.0f, "the middle does not move");
+        okF(y, 360.0f, "in either axis");
+
+        x = 640.0f;
+        y = 75.0f;
+        CIN_StripFillPoint(&x, &y, 640.0f, 360.0f, YX_16_9);
+        okF(y, 0.0f, "the top band's edge reaches the top of the screen");
+
+        x = 640.0f;
+        y = 645.0f;
+        CIN_StripFillPoint(&x, &y, 640.0f, 360.0f, YX_16_9);
+        okF(y, 720.0f, "and the bottom band's edge the bottom");
+
+        /* Across as well as down, by the same factor: a quarter of the
+           width out from the middle becomes 1.2632 of that. */
+        x = 320.0f;
+        y = 360.0f;
+        CIN_StripFillPoint(&x, &y, 640.0f, 360.0f, YX_16_9);
+        okF(x, 640.0f - 320.0f * 1.2631578f, "across it moves out by the same zoom");
+
+        /* 4:3 earns no zoom, so the point is where it was -- the one
+           thing that keeps a window of the authored shape untouched. */
+        x = 200.0f;
+        y = 75.0f;
+        CIN_StripFillPoint(&x, &y, 640.0f, 360.0f, YX_4_3);
+        okF(x, 200.0f, "at 4:3 a point is left alone");
+        okF(y, 75.0f, "in either axis");
+
+        /* One axis at a time, for a caller that only has one. */
+        y = 75.0f;
+        CIN_StripFillPoint(NULL, &y, 640.0f, 360.0f, YX_16_9);
+        okF(y, 0.0f, "down the screen on its own");
+        x = 75.0f;
+        CIN_StripFillPoint(&x, NULL, 640.0f, 360.0f, YX_16_9);
+        okF(x, 640.0f - 565.0f * 1.2631578f, "and across on its own");
+    }
+
     printf("-- what it declines to do\n");
     CBD_Decide(NULL, YX_16_9);
     ok(1, "no output, no crash");
+    CIN_StripFillPoint(NULL, NULL, 640.0f, 360.0f, YX_16_9);
+    ok(1, "a point with neither axis is no crash either");
 
     printf("\n  %ld checks, %ld failure(s)\n", checks, fails);
     return fails ? 1 : 0;

@@ -70,6 +70,20 @@ int CIN_b_StripFill(float yOverX, float* zoom)
     return 1;
 }
 
+void CIN_StripFillPoint(float* x, float* y, float centreX, float centreY,
+                        float yOverX)
+{
+    float zoom;
+
+    if (!CIN_b_StripFill(yOverX, &zoom))
+        return;
+
+    if (x)
+        *x = centreX + (*x - centreX) * zoom;
+    if (y)
+        *y = centreY + (*y - centreY) * zoom;
+}
+
 void CBD_Decide(tCbd_Bands* out, float yOverX)
 {
     if (!out)

@@ -66,6 +66,20 @@ typedef struct sCbd_Bands
    then would crop gameplay that was never meant to be cropped. */
 int CIN_b_StripFill(float yOverX, float* zoom);
 
+/* Where the zoom above puts a point given in the surface's own pixels:
+   out from the middle by the zoom, so that something laid out in the
+   un-zoomed frame follows a picture that has been zoomed. The identity
+   wherever the zoom does not apply, so every point can be handed
+   through it.
+
+   For the 2D work that reaches the screen through an unprojection
+   rather than through a projection matrix: that pair cancels, so the
+   place asked for is the place drawn, and this is where the zoom has
+   to be asked for. What goes through the flat layer's own projection
+   needs none of this -- the bounds there carry it. */
+void CIN_StripFillPoint(float* x, float* y, float centreX, float centreY,
+                        float yOverX);
+
 /* Needs the surface's shape, because a window wide enough takes the
    zoom above instead of the bands and this is where the two are told
    apart. */
