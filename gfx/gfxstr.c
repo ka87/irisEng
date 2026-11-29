@@ -68,18 +68,22 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     GFX_NeedGeom(4 * gfx->num, 4 * gfx->num, 2 * gfx->num, 1);
     memcpy(GFX_gpst_Geo->UVs, gfx->UVs, 4 * sizeof(tGeoUVElem) * gfx->num);
 
-    // the quads hold fractions of the string's own box, which is what
-    // the letters were divided by when they were stored, so it is that
-    // box they are multiplied back out by. Taking the window's width
-    // instead stretched the string and carried it off its pivot
-    // wherever the two differ -- which is any window wider than the
-    // scenes were laid out for, and any string whose box is not the
-    // one the flat layer is using at this moment
+    // the quads hold fractions of the box the text is drawn into, which
+    // is the flat layer's and not the window's: taking the window's
+    // width stretched the string and carried it off its pivot on any
+    // window wider than the scenes were laid out for.
+    //
+    // The box is asked for here rather than read off the string,
+    // because a string's own copy is only refreshed by the 2D pass and
+    // one that is drawn solely this way still carries the width it was
+    // created with. The setter divides by this same box, so the pair
+    // agrees whatever the string holds
     str = STR_pst_Get(gfx->gao);
     if (!str)
         return 1;
-    layoutWidth = (float)(uint16_t)str->width;
-    layoutHeight = (float)(uint16_t)str->height;
+    layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
+                                     (int)gpst_DX_stDD->ct.cam.height);
+    layoutHeight = gpst_DX_stDD->ct.cam.height;
 
     // the surface's shape as the 2D layer sees it, for the letterbox
     // zoom below
@@ -124,10 +128,11 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
                            gpst_DX_stDD->ct.cam.centerY,
                            surfaceYoverX);
         snprintf(traceLine, sizeof(traceLine),
-            "[gfxtext] %p letters %d str %dx%d cam %.0fx%.0f vp %d,%d"
+            "[gfxtext] %p letters %d str %dx%d box %.0fx%.0f cam %.0fx%.0f vp %d,%d"
             " frac0 %.4f,%.4f -> %.1f,%.1f\n",
             (void*)gfx->gao, gfx->num,
             (int)(uint16_t)str->width, (int)(uint16_t)str->height,
+            layoutWidth, layoutHeight,
             gpst_DX_stDD->ct.cam.width, gpst_DX_stDD->ct.cam.height,
             gpst_DX_stDD->ct.cam.viewPortRealPosX,
             gpst_DX_stDD->ct.cam.viewPortRealPosY,
@@ -186,6 +191,8 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
     tFontGlypthElem* glyph;
     tGeoUVElem* uvs;
     Vec3* verts;
+    float layoutWidth;
+    float layoutHeight;
     Vec3 min;
     Vec3 max;
     double top;
@@ -219,6 +226,14 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
     gfx->UVs = (tGeoUVElem*)MEM_p_Alloc(4 * sizeof(tGeoUVElem) * count);
     gfx->num = count;
 
+    // the box the text is drawn into, which the render multiplies back
+    // out by: the string's own copy is refreshed only by the 2D pass
+    // and is the width it was created with for a string that pass
+    // never sees
+    layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
+                                     (int)gpst_DX_stDD->ct.cam.height);
+    layoutHeight = gpst_DX_stDD->ct.cam.height;
+
     string = STR_pst_GetString(str, idx);
     verts = gfx->ptr;
     uvs = gfx->UVs;
@@ -229,10 +244,10 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
     if ((string->flags & 0xF) != 0)
     {
         STR_GetRectShort(str, idx, 0, -1, &min, &max);
-        min.x = (float)(min.x / (double)(uint16_t)str->width);
-        min.y = (float)(min.y / (double)(uint16_t)str->height);
-        max.x = (float)(max.x / (double)(uint16_t)str->width);
-        max.y = (float)(max.y / (double)(uint16_t)str->height);
+        min.x = (float)(min.x / (double)layoutWidth);
+        min.y = (float)(min.y / (double)layoutHeight);
+        max.x = (float)(max.x / (double)layoutWidth);
+        max.y = (float)(max.y / (double)layoutHeight);
 
         if ((string->flags & 3) == 1)
         {
@@ -251,7 +266,7 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
             pivotX = (float)(pivotX - (max.x + min.x) * 0.5
                              + FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
                                              (int)gpst_DX_stDD->ct.cam.height)
-                                   / (double)(uint16_t)str->width);
+                                   / (double)layoutWidth);
         }
         else if ((string->flags & 3) == 2)
             pivotX = (float)(pivotX - (max.x - min.x));
@@ -278,8 +293,8 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
         glyphIdx = (ch < 32) ? 0 : ch - 32;
         glyph = &str->fontDesc->fge[glyphIdx];
 
-        texWidth = (float)(uint16_t)str->width;
-        texHeight = (float)(uint16_t)str->height;
+        texWidth = layoutWidth;
+        texHeight = layoutHeight;
         left = (float)((double)letter->x / texWidth + pivotX);
         top = (double)letter->y / texHeight + pivotY;
         advance = (float)((double)letter->width / texWidth);
