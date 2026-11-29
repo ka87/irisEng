@@ -89,4 +89,8 @@ extern int   PRJ_gai_LastFlatView[4];
 extern int   PRJ_gi_LastKind;
 extern int   PRJ_gi_LastFlags;
 extern int   PRJ_gi_LastSerial;
+/* The count as the flat layer's own ortho left it, so a reader can
+   ask whether that is still the one in force without printing a
+   number that changes every frame. */
+extern int   PRJ_gi_FlatSerial;
 extern float PRJ_gaf_LastTerms[2];

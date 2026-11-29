@@ -2102,12 +2102,18 @@ void STR_Render(tGameObjectMain* gao)
             // letters reach the renderer -- the flat pass set one at
             // the top of this function and anything between here and
             // there may have set another
+            /* No counter in the line: it changes every frame, and a
+               line that is never twice the same is never deduplicated,
+               which spends the whole burst before anything worth
+               seeing is reached. Whether the flat layer's own ortho is
+               still the one in force is the question, so ask it here
+               and print the answer. */
             snprintf(drawLine, sizeof(drawLine),
                      "[textdraw] projection kind %d flags 0x%X terms %.4f %.4f"
-                     " serial %d\n",
+                     " stillflat %d\n",
                      PRJ_gi_LastKind, (unsigned int)PRJ_gi_LastFlags,
                      PRJ_gaf_LastTerms[0], PRJ_gaf_LastTerms[1],
-                     PRJ_gi_LastSerial);
+                     PRJ_gi_LastSerial == PRJ_gi_FlatSerial);
             STR_PlaceTrace(drawLine);
         }
 

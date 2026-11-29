@@ -66,3 +66,4 @@ int   PRJ_gi_LastKind;
 int   PRJ_gi_LastFlags;
 int   PRJ_gi_LastSerial;
 float PRJ_gaf_LastTerms[2];
+int   PRJ_gi_FlatSerial;

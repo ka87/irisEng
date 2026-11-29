@@ -46,6 +46,7 @@ int   PRJ_gai_LastFlatView[4];
 int   PRJ_gi_LastKind;
 int   PRJ_gi_LastFlags;
 int   PRJ_gi_LastSerial;
+int   PRJ_gi_FlatSerial;
 float PRJ_gaf_LastTerms[2];
 
 void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
@@ -188,6 +189,7 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
         PRJ_gi_LastKind = 1;            /* the flat layer's ortho */
         PRJ_gi_LastFlags = cam->flags;
         PRJ_gi_LastSerial++;
+        PRJ_gi_FlatSerial = PRJ_gi_LastSerial;
         PRJ_gaf_LastTerms[0] = orthoLeft;
         PRJ_gaf_LastTerms[1] = orthoRight;
         PRJ_gaf_LastFlatOrtho[0] = orthoLeft;
