@@ -210,34 +210,73 @@ void CAM_AssignCameraToDevice(tDDContainerStruct2ForIDA* srcdd, tDDContainerStru
     dstdd->cam.centerY = (float)(winHeight / 2);
 }
 
+/* How far the picture reaches to one side, as an angle: half the
+   surface over the term the projection scales by. Zero for a camera
+   that has not been given to a device yet, which is the caller's cue
+   to keep the authored angle. */
+static float CAM_l_f_HalfAngleReached(float half, float factor)
+{
+    if (half <= 0.0f || factor <= 0.0f)
+        return 0.0f;
+    return (float)atan2((double)half, (double)factor);
+}
+
 void CAM_Engine_ComputePlans(tDDContainerStruct* dd)
 {
     float tmp;
     float halfFOV;
+    float halfAcross;
+    float halfDown;
+    float reached;
 
     if ((dd->cam.flags & 1) != 0)
     {
         halfFOV = dd->cam.focale * 0.5f;
-        tmp = MATH_GetCos(halfFOV);
+
+        /* The authored half angle is where the picture ends on a
+           window of the authored shape, and the four planes were all
+           built from it. On a wider window the projection reaches
+           further across than that while the angle does not, so
+           everything between the two was culled with it on screen --
+           at 5120x1440 the picture reaches 64.7 degrees and the plane
+           stood at 45.
+           
+           So each pair takes the angle its own axis reaches, and
+           neither may come inside the authored one. Down the screen
+           the picture reaches less than the authored angle and always
+           has, so that pair keeps the slack it was given rather than
+           narrowing onto the picture and culling what has always been
+           drawn. */
+        halfAcross = halfFOV;
+        reached = CAM_l_f_HalfAngleReached(dd->cam.centerX, dd->cam.factorX);
+        if (reached > halfAcross)
+            halfAcross = reached;
+
+        halfDown = halfFOV;
+        reached = CAM_l_f_HalfAngleReached(dd->cam.centerY, dd->cam.factorY);
+        if (reached > halfDown)
+            halfDown = reached;
+
+        tmp = MATH_GetCos(halfAcross);
 
         dd->cam.planeLeft.x = tmp;
         dd->cam.planeRight.x = -tmp;
         dd->cam.planeLeft.y = 0.0f;
         dd->cam.planeRight.y = 0.0f;
 
-        tmp = MATH_GetSin(halfFOV);
+        tmp = MATH_GetSin(halfAcross);
 
         dd->cam.planeLeft.z = tmp;
         dd->cam.planeRight.z = tmp;
         dd->cam.planeUp.x = 0.0f;
         dd->cam.planeDown.x = 0.0f;
 
-        tmp = MATH_GetCos(halfFOV);
+        tmp = MATH_GetCos(halfDown);
 
         dd->cam.planeUp.y = tmp;
         dd->cam.planeDown.y = -tmp;
 
-        tmp = MATH_GetSin(halfFOV);
+        tmp = MATH_GetSin(halfDown);
 
         dd->cam.planeUp.z = tmp;
         dd->cam.planeDown.z = tmp;
