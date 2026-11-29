@@ -1,3 +1,4 @@
+#include "../cinebands.h"
 #include "../time.h"
 #include "../memory.h"
 #include "gfxborderfade.h"
@@ -6,6 +7,15 @@ float bf_depth = 0.1f;
 uint16_t ai_Index[] = { 0, 0, 8, 0, 0x0B, 0, 3, 0, 8, 0, 9, 0, 5, 0, 4, 0, 9, 0, 1, 0, 2, 0, 0x0A, 0, 7, 0, 6, 0, 0x0A, 0, 0x0B, 0 };
 uint16_t ai_IndexLine[] = { 0, 0, 1, 0, 3, 0, 1, 0, 2, 0, 3, 0, 0, 0, 3, 0, 5, 0, 3, 0, 4, 0, 5, 0 };
 
+
+/* The shape of the surface as the 2D layer sees it, for the zoom the
+   two loops below take. */
+static float BF_l_SurfaceYoverX(void)
+{
+    if (gpst_DX_stDD->ct.cam.width <= 0.0f)
+        return 0.0f;
+    return gpst_DX_stDD->ct.cam.height / gpst_DX_stDD->ct.cam.width;
+}
 
 int GFX_i_BorderFade_Render(struct sGfxBorderFadeData* bf)
 {
@@ -130,8 +140,15 @@ int GFX_i_BorderFade_Render(struct sGfxBorderFadeData* bf)
     GFX_gpst_Geo->vertices[11].y = camEndHeight;
     GFX_gpst_Geo->vertices[11].z = bf_depth;
 
+    // in the surface's own pixels, and the rest of the 2D layer is
+    // zoomed about the middle, so these take the same zoom
     for (i = 1; i <= 12; i++)
     {
+        CIN_StripFillPoint(&GFX_gpst_Geo->vertices[i - 1].x,
+                           &GFX_gpst_Geo->vertices[i - 1].y,
+                           gpst_DX_stDD->ct.cam.centerX,
+                           gpst_DX_stDD->ct.cam.centerY,
+                           BF_l_SurfaceYoverX());
         CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &GFX_gpst_Geo->vertices[i - 1], &GFX_gpst_Geo->vertices[i - 1]);
         GFX_gpst_Geo->vertexColors[i] = bf->color2;
     }
@@ -270,6 +287,11 @@ int GFX_i_BorderFade_Render(struct sGfxBorderFadeData* bf)
 
         for (i = 1; i <= 24; i++)
         {
+            CIN_StripFillPoint(&GFX_gpst_Geo->vertices[i - 1].x,
+                               &GFX_gpst_Geo->vertices[i - 1].y,
+                               gpst_DX_stDD->ct.cam.centerX,
+                               gpst_DX_stDD->ct.cam.centerY,
+                               BF_l_SurfaceYoverX());
             CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &GFX_gpst_Geo->vertices[i - 1], &GFX_gpst_Geo->vertices[i - 1]);
             GFX_gpst_Geo->vertexColors[i] = bf->color;
         }
