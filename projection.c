@@ -143,13 +143,25 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
         {
             float strip = 1.0f;
             float zoom;
+            float centreX;
+            float centreY;
 
             if (CIN_b_StripFill(in->realYoverX, &zoom) && zoom > 0.0f)
                 strip = 1.0f / zoom;
-            orthoLeft = orthoW * 0.5f * (1.0f - strip);
-            orthoRight = orthoW * 0.5f * (1.0f + strip);
-            orthoBottom = orthoH * 0.5f * (1.0f - strip);
-            orthoTop = orthoH * 0.5f * (1.0f + strip);
+            /* About the middle of the space the layer is laid out in,
+               which is the camera's own size, and not the middle of
+               the surface. The two are the same number wherever the
+               camera covers the surface -- but a pass whose camera is
+               a different size lays its contents out about its own
+               middle, and zooming such a pass about the surface's
+               would carry everything it draws to one side. A camera
+               with no size falls back to the surface. */
+            centreX = cam->width > 0.0f ? cam->width * 0.5f : orthoW * 0.5f;
+            centreY = cam->height > 0.0f ? cam->height * 0.5f : orthoH * 0.5f;
+            orthoLeft = centreX * (1.0f - strip);
+            orthoRight = orthoLeft + orthoW * strip;
+            orthoBottom = centreY * (1.0f - strip);
+            orthoTop = orthoBottom + orthoH * strip;
         }
         else
         {

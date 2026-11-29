@@ -1,5 +1,4 @@
 #include "../cinebands.h"
-#include "../flatlayer.h"
 #include "../memory.h"
 #include "../time.h"
 #include "../graphicsobjects/geostr.h"
@@ -35,8 +34,10 @@ struct sGfxStrData* GFX_Str_Create(struct sGameObjectMain* gao)
 int GFX_i_Str_Render(struct sGfxStrData* gfx)
 {
     tGeoTriangleChunkElem* tris;
+    tGEOSTRStruct* str;
     Vec3 screenPos;
     float layoutWidth;
+    float layoutHeight;
     float surfaceYoverX;
     float remaining;
     float fade;
@@ -64,15 +65,18 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     GFX_NeedGeom(4 * gfx->num, 4 * gfx->num, 2 * gfx->num, 1);
     memcpy(GFX_gpst_Geo->UVs, gfx->UVs, 4 * sizeof(tGeoUVElem) * gfx->num);
 
-    // the quads below hold fractions of the width the text was laid
-    // out across, not of the window, and each letter already carries
-    // where that width starts -- so it is that width they are
-    // multiplied back out by. The two are the same number until the
-    // window is wider than the scenes were laid out for, and taking
-    // the window's width there stretched the string and carried it
-    // right of its pivot
-    layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
-                                     (int)gpst_DX_stDD->ct.cam.height);
+    // the quads hold fractions of the string's own box, which is what
+    // the letters were divided by when they were stored, so it is that
+    // box they are multiplied back out by. Taking the window's width
+    // instead stretched the string and carried it off its pivot
+    // wherever the two differ -- which is any window wider than the
+    // scenes were laid out for, and any string whose box is not the
+    // one the flat layer is using at this moment
+    str = STR_pst_Get(gfx->gao);
+    if (!str)
+        return 1;
+    layoutWidth = (float)(uint16_t)str->width;
+    layoutHeight = (float)(uint16_t)str->height;
 
     // the surface's shape as the 2D layer sees it, for the letterbox
     // zoom below
@@ -84,7 +88,7 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     {
         screenPos.x = (float)(layoutWidth * gfx->ptr[i].x
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosX);
-        screenPos.y = (float)(gfx->ptr[i].y * gpst_DX_stDD->ct.cam.height
+        screenPos.y = (float)(gfx->ptr[i].y * layoutHeight
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosY);
         // and then where the letterbox zoom puts it, so the string
         // follows the picture as the rest of the flat layer does. The
