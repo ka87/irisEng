@@ -2605,6 +2605,8 @@ int main(void)
         float wide;
         float banded;
         float plain;
+        float before;
+        float after;
         float strip = 1.0f - 2.0f * CIN_gf_BandHeight;
         int bandsWere = CIN_Bands;
         int flagsWere = W.dd.ct.cam.flags;
@@ -2648,6 +2650,39 @@ int main(void)
         }
         else
             printf("  and a pass with a surface of its own is left alone\n");
+
+        /* And that the zoom is about the middle of the space the pass
+           lays out in rather than the middle of the surface. A camera
+           half the surface's width lays its contents out about its own
+           middle, so that point has to come out where it was: the
+           whole of a loading screen moving sideways is what happens
+           when it does not. */
+        W.dd.ct.cam.flags = 0x401;
+        W.dd.ct.cam.width = 960.0f;
+        W.dd.ct.cam.height = 540.0f;
+
+        CIN_Bands = 0;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        before = s->projMtx->_11 * 480.0f + s->projMtx->_41;
+
+        CIN_Bands = 1;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        after = s->projMtx->_11 * 480.0f + s->projMtx->_41;
+
+        CIN_Bands = bandsWere;
+        W.dd.ct.cam.flags = flagsWere;
+        W.dd.ct.cam.width = 0.0f;
+        W.dd.ct.cam.height = 0.0f;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+
+        if (after - before > 0.0005f || before - after > 0.0005f)
+        {
+            printf("  the zoom moved a camera narrower than its surface: "
+                   "%.6f against %.6f\n", after, before);
+            diffs++;
+        }
+        else
+            printf("  and it zooms about the middle the pass lays out about\n");
     }
     if (diffs)
     {
