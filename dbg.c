@@ -33,6 +33,7 @@ float tweak_water_smoothy;
 float tweak_water_min_bv;
 int tweak_memstat;
 int tweak_shadow = 1;
+int tweak_textpos;
 
 /* Three of the tweaks are not variables of this module's: they are
    capability flags the renderer works out from the hardware when it
@@ -104,6 +105,11 @@ struct sTweakElem tweaks[] = {
        and still follow their objects, so turning it back on needs no
        reload. */
     {"shadow", 0, &tweak_shadow},
+    /* Where the 2D text pass puts a string: one line for the first
+       letter of each string, with the string's box, the camera, the
+       pivot and the letter's own place in it. A burst of a few dozen
+       lines each time it is switched on, not a stream. */
+    {"textpos", 0, &tweak_textpos},
     /* Sorted, and not by taste: the console finds a tweak by
        bsearching this table, so a name out of place is a tweak that
        cannot be set. water_min_bv sat above water_blur_normal and was

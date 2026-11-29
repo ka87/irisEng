@@ -3,6 +3,7 @@
 #include "../strings.h"
 #include "../time.h"
 #include "geostr.h"
+#include "../dbg.h"
 #include "../flatlayer.h"
 
 unsigned int ul_SubMatOrder[] = { 8, 9, 0x0D, 0x10, 0x0A, 0x0B, 0x0C, 0x0E, 0x0F, 0, 1, 2, 3, 4, 5, 6, 7, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17 };
@@ -1697,6 +1698,26 @@ void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData
     }
 }
 
+/* The placement trace's own gate. A burst rather than a stream,
+   because the string pass runs every frame: turning the switch on
+   starts a fresh burst and the burst stops itself, so a screen that
+   redraws cannot flood the log. Switching it off and on again asks
+   for another. */
+static int STR_l_PlaceTraceWanted(void)
+{
+    static int wasOn;
+    static int left;
+
+    if (tweak_textpos && !wasOn)
+        left = 32;
+    wasOn = tweak_textpos;
+
+    if (!tweak_textpos || left <= 0)
+        return 0;
+    --left;
+    return 1;
+}
+
 void STR_Render(tGameObjectMain* gao)
 {
     tGameObjectVisualObject* gaovo;
@@ -1733,6 +1754,7 @@ void STR_Render(tGameObjectMain* gao)
     int16_t frameLeft;
     int16_t frameRight;
     int16_t frameHeight;
+    int traced;
     int i;
 
     gaovo = gao->basic->actorObjectOrVisualObject;
@@ -1869,6 +1891,7 @@ void STR_Render(tGameObjectMain* gao)
             if ((sd->flags & 0x400) != 0)
                 continue;
 
+            traced = 0;
             STR_w_XPivot = (int)((double)(uint16_t)str->width * sd->pivotPoint.x);
             STR_w_XFramePivot = STR_w_XPivot;
             STR_w_YPivot = (int)((double)(uint16_t)str->height * sd->pivotPoint.y);
@@ -1957,6 +1980,31 @@ void STR_Render(tGameObjectMain* gao)
                 STR_AddSprite(baseQuad, letter->x + STR_w_XPivot - dx, top,
                               left + (uint16_t)letter->width, bottom,
                               0.0f, letter->textColor, glyph, chunkIdx);
+
+                // the console's placement trace: one line for the first
+                // letter of each string, with every number that decides
+                // where it lands
+                if (!traced && STR_l_PlaceTraceWanted())
+                {
+                    traced = 1;
+                    DBG_OutputDebugString(
+                        "[text] str %dx%d box %d off %d cam %.0fx%.0f"
+                        " vp %d,%d pivot %.4f,%.4f px %d,%d"
+                        " letter0 %d,%d %ux%u -> %d,%d\n",
+                        (int)(uint16_t)str->width, (int)(uint16_t)str->height,
+                        FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
+                                    (int)gpst_DX_stDD->ct.cam.height),
+                        FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                      (int)gpst_DX_stDD->ct.cam.height),
+                        gpst_DX_stDD->ct.cam.width, gpst_DX_stDD->ct.cam.height,
+                        gpst_DX_stDD->ct.cam.viewPortRealPosX,
+                        gpst_DX_stDD->ct.cam.viewPortRealPosY,
+                        sd->pivotPoint.x, sd->pivotPoint.y,
+                        (int)STR_w_XPivot, (int)STR_w_YPivot,
+                        (int)letter->x, (int)letter->y,
+                        letter->width, letter->height,
+                        (int)(letter->x + STR_w_XPivot - dx), (int)top);
+                }
 
                 // the effect pre-pass left the number of extra copies
                 // this letter wants in its own slot, and the slot then

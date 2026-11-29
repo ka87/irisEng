@@ -49,3 +49,9 @@ int STR_l_GetValidIndex(tGEOSTRStruct* str, tGEOSTRStringData* sd, int idx) { UN
 int STR_l_GetValidNumber(tGEOSTRStruct* str, tGEOSTRStringData* sd, int idx, int num) { UNREACHABLE("STR_l_GetValidNumber"); return 0; }
 struct sGEOSTRStringData* STR_pst_GetString(tGEOSTRStruct* str, int idx) { UNREACHABLE("STR_pst_GetString"); return 0; }
 struct sFontData* STR_pst_GetFontDesc(struct sGEOMAT* mat, int16_t id) { UNREACHABLE("STR_pst_GetFontDesc"); return 0; }
+
+/* The console's placement switch and the log it writes to. The reveal
+   effect is what this harness compares, and it reaches neither, but
+   the file they live in is compiled whole. */
+int tweak_textpos;
+void DBG_OutputDebugString(char* format, ...) { (void)format; }

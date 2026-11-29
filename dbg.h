@@ -46,6 +46,7 @@ extern int tweak_gl_cull;
 extern int tweak_gl_water_flip;
 extern int tweak_memstat;
 extern int tweak_shadow;
+extern int tweak_textpos;
 
 void DBG_assert(int isError, char* sourceCodeInfo, int lineNo, char* sourceCodeLine, const char* error, const char* extra, int showMsgBox);
 void DBG_OutputDebugString(char* Format, ...);
