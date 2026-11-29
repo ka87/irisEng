@@ -1,3 +1,4 @@
+#include "../cinebands.h"
 #include "../time.h"
 #include "../memory.h"
 #include "gfxfade.h"
@@ -10,6 +11,7 @@ int GFX_i_Fade_Render(struct sGfxFadeData* fade)
     float right;
     float bottom;
     float blend;
+    float surfaceYoverX;
     unsigned int color;
     int stage;
     int i;
@@ -68,11 +70,24 @@ int GFX_i_Fade_Render(struct sGfxFadeData* fade)
     verts[3].y = bottom;
     verts[3].z = fade->f;
 
+    // the quad covers the surface in its own pixels, and the rest of
+    // the 2D layer is zoomed about the middle, so it takes the same
+    // zoom -- a colour fade only grows past the edges it was already
+    // covering, and a fade carrying a texture keeps its place under
+    // the text drawn on it
+    surfaceYoverX = 0.0f;
+    if (gpst_DX_stDD->ct.cam.width > 0.0f)
+        surfaceYoverX = gpst_DX_stDD->ct.cam.height / gpst_DX_stDD->ct.cam.width;
+
     for (i = 0; i < 4; i++)
     {
         CAM_AssignCameraToDevice(&gpst_DX_stDD->ddcs2, &gpst_DX_stDD->ct,
                                  gpst_DX_stDD->winWidth, gpst_DX_stDD->winHeight);
         gpst_DX_stDD->SetProjectionMatrix(&gpst_DX_stDD->ct.cam);
+        CIN_StripFillPoint(&verts[i].x, &verts[i].y,
+                           gpst_DX_stDD->ct.cam.centerX,
+                           gpst_DX_stDD->ct.cam.centerY,
+                           surfaceYoverX);
         CAM_2Dto3D(&gpst_DX_stDD->ct.cam, &verts[i], &verts[i]);
     }
 

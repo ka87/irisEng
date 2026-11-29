@@ -1,4 +1,5 @@
 #include "../memory.h"
+#include "../cinebands.h"
 #include "../time.h"
 #include "gfxtable.h"
 
@@ -14,6 +15,7 @@ int GFX_i_Table_Render(struct sGfxTableData* table)
     double xLeft;
     float camWidth;
     float camHeight;
+    float surfaceYoverX;
     float yTop;
     int color;
     int baseVertex;
@@ -99,9 +101,23 @@ int GFX_i_Table_Render(struct sGfxTableData* table)
         }
     }
 
+    // the cells are placed in the surface's pixels, and the rest of
+    // the 2D layer is zoomed about the middle, so they take the same
+    // zoom. The middle is the viewport's here, because the
+    // unprojection below adds the viewport's origin itself
+    surfaceYoverX = 0.0f;
+    if (camWidth > 0.0f)
+        surfaceYoverX = camHeight / camWidth;
+
     verts = GFX_gpst_Geo->vertices;
     for (i = 0; i < 4 * cells; i++)
     {
+        CIN_StripFillPoint(&verts[i].x, &verts[i].y,
+                           gpst_DX_stDD->ct.cam.centerX
+                               - (float)gpst_DX_stDD->ct.cam.viewPortRealPosX,
+                           gpst_DX_stDD->ct.cam.centerY
+                               - (float)gpst_DX_stDD->ct.cam.viewPortRealPosY,
+                           surfaceYoverX);
         CAM_2Dto3DCamera2(&gpst_DX_stDD->ct.cam, &screenPos, &verts[i]);
         MATH_TransformVertex(&verts[i], &gpst_DX_stDD->ct.cam.objectMtx, &screenPos);
     }
