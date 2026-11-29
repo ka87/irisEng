@@ -35,8 +35,10 @@ struct sGfxStrData* GFX_Str_Create(struct sGameObjectMain* gao)
 int GFX_i_Str_Render(struct sGfxStrData* gfx)
 {
     tGeoTriangleChunkElem* tris;
+    tGEOSTRStruct* str;
     Vec3 screenPos;
     float layoutWidth;
+    float layoutHeight;
     float surfaceYoverX;
     float remaining;
     float fade;
@@ -64,15 +66,22 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     GFX_NeedGeom(4 * gfx->num, 4 * gfx->num, 2 * gfx->num, 1);
     memcpy(GFX_gpst_Geo->UVs, gfx->UVs, 4 * sizeof(tGeoUVElem) * gfx->num);
 
-    // the quads below hold fractions of the width the text was laid
-    // out across, not of the window, and each letter already carries
-    // where that width starts -- so it is that width they are
-    // multiplied back out by. The two are the same number until the
-    // window is wider than the scenes were laid out for, and taking
-    // the window's width there stretched the string and carried it
-    // right of its pivot
+    // the quads hold fractions of the box the text is drawn into, which
+    // is the flat layer's and not the window's: taking the window's
+    // width stretched the string and carried it off its pivot on any
+    // window wider than the scenes were laid out for.
+    //
+    // The box is asked for here rather than read off the string,
+    // because a string's own copy is only refreshed by the 2D pass and
+    // one that is drawn solely this way still carries the width it was
+    // created with. The setter divides by this same box, so the pair
+    // agrees whatever the string holds
+    str = STR_pst_Get(gfx->gao);
+    if (!str)
+        return 1;
     layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
                                      (int)gpst_DX_stDD->ct.cam.height);
+    layoutHeight = gpst_DX_stDD->ct.cam.height;
 
     // the surface's shape as the 2D layer sees it, for the letterbox
     // zoom below
@@ -84,7 +93,7 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     {
         screenPos.x = (float)(layoutWidth * gfx->ptr[i].x
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosX);
-        screenPos.y = (float)(gfx->ptr[i].y * gpst_DX_stDD->ct.cam.height
+        screenPos.y = (float)(gfx->ptr[i].y * layoutHeight
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosY);
         // and then where the letterbox zoom puts it, so the string
         // follows the picture as the rest of the flat layer does. The
@@ -151,6 +160,8 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
     tFontGlypthElem* glyph;
     tGeoUVElem* uvs;
     Vec3* verts;
+    float layoutWidth;
+    float layoutHeight;
     Vec3 min;
     Vec3 max;
     double top;
@@ -184,6 +195,14 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
     gfx->UVs = (tGeoUVElem*)MEM_p_Alloc(4 * sizeof(tGeoUVElem) * count);
     gfx->num = count;
 
+    // the box the text is drawn into, which the render multiplies back
+    // out by: the string's own copy is refreshed only by the 2D pass
+    // and is the width it was created with for a string that pass
+    // never sees
+    layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
+                                     (int)gpst_DX_stDD->ct.cam.height);
+    layoutHeight = gpst_DX_stDD->ct.cam.height;
+
     string = STR_pst_GetString(str, idx);
     verts = gfx->ptr;
     uvs = gfx->UVs;
@@ -194,13 +213,30 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
     if ((string->flags & 0xF) != 0)
     {
         STR_GetRectShort(str, idx, 0, -1, &min, &max);
-        min.x = (float)(min.x / (double)(uint16_t)str->width);
-        min.y = (float)(min.y / (double)(uint16_t)str->height);
-        max.x = (float)(max.x / (double)(uint16_t)str->width);
-        max.y = (float)(max.y / (double)(uint16_t)str->height);
+        min.x = (float)(min.x / (double)layoutWidth);
+        min.y = (float)(min.y / (double)layoutHeight);
+        max.x = (float)(max.x / (double)layoutWidth);
+        max.y = (float)(max.y / (double)layoutHeight);
 
         if ((string->flags & 3) == 1)
-            pivotX = (float)(pivotX - (max.x + min.x) * 0.5);
+        {
+            /* Centred: the two edges are letter positions, and every
+               letter carries where the flat layer's box begins, so
+               halving their sum takes that offset off the pivot along
+               with everything else. It has to go back on, or the
+               string centres on half the box's width taken as a place
+               in the window -- the box's own width short of the
+               middle. The string pass does the same thing at the same
+               point for the same reason.
+
+               Only here: the right-aligned arm below is a difference
+               of two edges, where it cancels, and a string with no
+               centring at all keeps it in the letters. */
+            pivotX = (float)(pivotX - (max.x + min.x) * 0.5
+                             + FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                             (int)gpst_DX_stDD->ct.cam.height)
+                                   / (double)layoutWidth);
+        }
         else if ((string->flags & 3) == 2)
             pivotX = (float)(pivotX - (max.x - min.x));
 
@@ -226,8 +262,8 @@ void GFX_Str_Seti(struct sGfxStrData* gfx, int id, unsigned int idx)
         glyphIdx = (ch < 32) ? 0 : ch - 32;
         glyph = &str->fontDesc->fge[glyphIdx];
 
-        texWidth = (float)(uint16_t)str->width;
-        texHeight = (float)(uint16_t)str->height;
+        texWidth = layoutWidth;
+        texHeight = layoutHeight;
         left = (float)((double)letter->x / texWidth + pivotX);
         top = (double)letter->y / texHeight + pivotY;
         advance = (float)((double)letter->width / texWidth);
