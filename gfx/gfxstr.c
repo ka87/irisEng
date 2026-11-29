@@ -1,3 +1,4 @@
+#include "../flatlayer.h"
 #include "../memory.h"
 #include "../time.h"
 #include "../graphicsobjects/geostr.h"
@@ -34,6 +35,7 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
 {
     tGeoTriangleChunkElem* tris;
     Vec3 screenPos;
+    float layoutWidth;
     float remaining;
     float fade;
     unsigned int topColor;
@@ -60,9 +62,19 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     GFX_NeedGeom(4 * gfx->num, 4 * gfx->num, 2 * gfx->num, 1);
     memcpy(GFX_gpst_Geo->UVs, gfx->UVs, 4 * sizeof(tGeoUVElem) * gfx->num);
 
+    // the quads below hold fractions of the width the text was laid
+    // out across, not of the window, and each letter already carries
+    // where that width starts -- so it is that width they are
+    // multiplied back out by. The two are the same number until the
+    // window is wider than the scenes were laid out for, and taking
+    // the window's width there stretched the string and carried it
+    // right of its pivot
+    layoutWidth = (float)FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
+                                     (int)gpst_DX_stDD->ct.cam.height);
+
     for (i = 0; i < 4 * gfx->num; i++)
     {
-        screenPos.x = (float)(gpst_DX_stDD->ct.cam.width * gfx->ptr[i].x
+        screenPos.x = (float)(layoutWidth * gfx->ptr[i].x
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosX);
         screenPos.y = (float)(gfx->ptr[i].y * gpst_DX_stDD->ct.cam.height
                               + (double)gpst_DX_stDD->ct.cam.viewPortRealPosY);
