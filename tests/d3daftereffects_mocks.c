@@ -383,6 +383,27 @@ void D3D_GetBandFractions(float* top, float* bottom)
     *bottom = 0.89583331f;
 }
 
+/* The surface's height over its width, which decides whether a frame
+   is banded or zoomed. Four to three, so not wide enough: these cases
+   are the letterbox's, and the frozen copy beside them predates the
+   zoom, so a wide surface here would differ from it by design rather
+   than by fault. The wide path is covered where it can be -- the
+   cutscene-bands unit test, which has no frozen copy to disagree with.
+
+   Not recorded, unlike the getter above. A call sequence is what the
+   pass did to the device, and asking the surface its shape is not
+   that; recording it would make the two copies differ on a query
+   while they agree on every effect. */
+float D3D_RealYoverX(void)
+{
+    return 0.75f;
+}
+
+/* Whether a projection follows the window's shape. On, as the engine
+   ships it, so that the decision above is the only thing keeping these
+   cases on the banded path. */
+int GDI_gi_Widescreen = 1;
+
 void D3D_AspectTrace(const char* where, int viewX, int viewY, int viewW, int viewH)
 {
     AEMOCK_Record("D3D_AspectTrace", 4, (long long)viewX, (long long)viewY,

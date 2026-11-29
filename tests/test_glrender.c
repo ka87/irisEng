@@ -4035,7 +4035,7 @@ static void caseAeDepthBlurBands(void)
        differ: the mix covers the band and the blur a margin either
        side of it, so that a tap at the band's own edge has blurred
        pixels to land on. */
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
     okEq((long)(bands.b_on != 0), 1, "the rig has the letterbox on");
     ok(bands.reachTop < bands.top, "the blur reaches above the band");
     ok(bands.reachBottom > bands.bottom, "and below it");

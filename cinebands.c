@@ -14,6 +14,16 @@
    The tweak stays where the other tweaks are. */
 extern int tweak_ae_nobands;
 
+/* Whether a projection is built from the window's shape at all. Taken
+   by name rather than by including the display settings, as the tweak
+   above is: this file is arithmetic about the picture and is linked
+   into a test that wants neither. */
+extern int GDI_gi_Widescreen;
+
+/* The shape at which the letterbox gives way to the zoom, as height
+   over width. Sixteen to nine, written as the division it is. */
+#define CIN_STRIP_YOVERX (9.0f / 16.0f)
+
 /* On while a cutscene is playing, which is what confines the picture
    to the strip. Set to one at startup, as the engine has it. */
 int CIN_Bands = 1;
@@ -35,7 +45,32 @@ void CIN_CutsceneMode(int on)
 /* How far past the strip the effects reach. */
 static const float CBD_MARGIN = 0.020833334f;
 
-void CBD_Decide(tCbd_Bands* out)
+int CIN_b_StripFill(float yOverX, float* zoom)
+{
+    float strip;
+
+    if (zoom)
+        *zoom = 1.0f;
+
+    /* Only in place of a letterbox that would otherwise be drawn. */
+    if (tweak_ae_nobands || !CIN_Bands)
+        return 0;
+    if (!GDI_gi_Widescreen)
+        return 0;
+    /* Height over width, so at least as wide as 16:9 means at most
+       its ratio. A surface with no shape yet is not wide enough. */
+    if (yOverX <= 0.0f || yOverX > CIN_STRIP_YOVERX)
+        return 0;
+
+    strip = 1.0f - 2.0f * CIN_gf_BandHeight;
+    if (strip <= 0.0f)
+        return 0;
+    if (zoom)
+        *zoom = 1.0f / strip;
+    return 1;
+}
+
+void CBD_Decide(tCbd_Bands* out, float yOverX)
 {
     if (!out)
         return;
@@ -45,6 +80,10 @@ void CBD_Decide(tCbd_Bands* out)
     out->reachBottom = 1.0f;
 
     if (tweak_ae_nobands || !CIN_Bands)
+        return;
+    /* Wide enough, and the picture is zoomed into the strip rather
+       than banded down to it. */
+    if (CIN_b_StripFill(yOverX, NULL))
         return;
 
     out->b_on = 1;

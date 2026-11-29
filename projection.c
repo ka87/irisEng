@@ -6,6 +6,7 @@
    in is the one the engine's projection matrices are already in --
    row-major, as Direct3D has them. A second renderer consumes the
    result rather than needing a convention of its own. */
+#include "cinebands.h"
 #include "matrixmath.h"
 
 #include <math.h>
@@ -152,6 +153,16 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
             float cotY = ((in->flags2 & 4) != 0)
                              ? cotFov
                              : (float)(cotFov / in->refYoverX);
+            float zoom;
+
+            /* A window wide enough takes the letterbox as a zoom
+               instead. A cotangent is the reciprocal of the half
+               angle's tangent, so narrowing the angle is a multiply,
+               and it goes on cotY alone -- the horizontal follows from
+               it a line below, so both axes scale together and nothing
+               is stretched. */
+            CIN_b_StripFill(in->realYoverX, &zoom);
+            cotY *= zoom;
 
             camMtx->v1.x = (float)(cotY * screenRatio);
             negCot = -cotY;

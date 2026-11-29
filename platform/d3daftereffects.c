@@ -888,7 +888,11 @@ void D3D_AE_CopyToScreen(IDirect3DTexture9* d3dtex)
     w = (int)D3DRenderParams.presentParams.BackBufferWidth;
     h = (int)D3DRenderParams.presentParams.BackBufferHeight;
 
-    if (tweak_ae_nobands || !CIN_Bands)
+    /* ...or the window is wide enough that the letterbox is taken as
+       a zoom instead, which the projection has already applied. Same
+       decision as the other renderer's, on the same ratio. */
+    if (tweak_ae_nobands || !CIN_Bands
+        || CIN_b_StripFill(D3D_RealYoverX(), NULL))
     {
         rects[1].left = 0;
         rects[1].top = 0;
@@ -2780,8 +2784,14 @@ void D3D_PC_AE(tWorld* param1)
        differential test records -- D3D_GetBandFractions is a pure
        getter, so nothing observable changes, but the comparison counts
        it and a behaviour-neutral change is not worth overriding that
-       for. Any change to the letterbox has to be made in both. */
-    if (tweak_ae_nobands || !CIN_Bands)
+       for. Any change to the letterbox has to be made in both.
+
+       The third arm is not spelled out, because it is not a reading of
+       the two switches: a window at least as wide as 16:9 takes the
+       letterbox as a zoom, which the projection applies, and then the
+       effects have the whole frame to work on. */
+    if (tweak_ae_nobands || !CIN_Bands
+        || CIN_b_StripFill(D3D_RealYoverX(), NULL))
     {
         bandsVal1 = 0.0f;
         bandsVal2 = 1.0f;

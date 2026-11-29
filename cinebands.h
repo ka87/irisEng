@@ -46,4 +46,27 @@ typedef struct sCbd_Bands
     float reachBottom;
 } tCbd_Bands;
 
-void CBD_Decide(tCbd_Bands* out);
+/* A window at least as wide as 16:9 does not get the letterbox. It
+   gets the picture zoomed until the strip fills the screen instead,
+   which is the same composition without the black.
+
+   yOverX is the surface's height over its width, which is how the
+   engine carries an aspect everywhere else -- so wider is smaller, and
+   16:9 is 0.5625.
+
+   The zoom is the strip's reciprocal and nothing else: it does not
+   grow with the window. A screen wider than 16:9 is zoomed the same
+   amount and simply shows more at the sides, which is what widescreen
+   mode does anyway. Returns 0 and writes a zoom of 1 when it does not
+   apply, so a caller can multiply by it unconditionally.
+
+   It applies only where the letterbox would otherwise have been --
+   during a cutscene, and not when the tweak has turned the whole
+   thing off. Outside one there is no band to reclaim, and zooming
+   then would crop gameplay that was never meant to be cropped. */
+int CIN_b_StripFill(float yOverX, float* zoom);
+
+/* Needs the surface's shape, because a window wide enough takes the
+   zoom above instead of the bands and this is where the two are told
+   apart. */
+void CBD_Decide(tCbd_Bands* out, float yOverX);

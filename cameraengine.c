@@ -1,6 +1,7 @@
 #include "math.h"
 #include "gdi.h"
 #include "cameraengine.h"
+#include "cinebands.h"
 
 int CAM_SetObjectMatrixFromCam(Mtx4x4* dest, Mtx4x4* src)
 {
@@ -181,7 +182,14 @@ void CAM_AssignCameraToDevice(tDDContainerStruct2ForIDA* srcdd, tDDContainerStru
             // down the screen the angle is the one the scenes were
             // laid out for, and across it the same scale, which is
             // what gets drawn whatever the window shape
-            dstdd->cam.factorY = (float)(finalHalfHeight / (tmp * GDI_gf_RefYoverX));
+            float zoom;
+
+            // and the same letterbox-as-zoom the renderer's projection
+            // applies, from the same decision and on the same ratio, so
+            // that what is picked and lit here is what gets drawn
+            CIN_b_StripFill(screenRatio, &zoom);
+            dstdd->cam.factorY =
+                (float)(finalHalfHeight / (tmp * GDI_gf_RefYoverX)) * zoom;
             dstdd->cam.factorX = dstdd->cam.factorY;
         }
         else

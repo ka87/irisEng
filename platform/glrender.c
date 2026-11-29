@@ -2618,9 +2618,19 @@ static void GL_l_BindScene(void)
 
    Said once because two places need the same rows -- what is copied
    to the screen, and what the after-effects wrote and no more. */
+/* The scene surface's height over its width, which is what decides
+   whether a frame is banded or zoomed. Nought when there is no surface
+   yet, which CIN_b_StripFill reads as not wide enough. */
+static float GL_l_SceneYoverX(void)
+{
+    if (gl_sceneW <= 0 || gl_sceneH <= 0)
+        return 0.0f;
+    return (float)gl_sceneH / (float)gl_sceneW;
+}
+
 static int GL_l_b_PictureRows(tCbd_Bands* bands, int* top, int* bottom)
 {
-    CBD_Decide(bands);
+    CBD_Decide(bands, GL_l_SceneYoverX());
 
     *top = (int)((1.0f - bands->bottom) * (float)gl_sceneH);
     *bottom = (int)((1.0f - bands->top) * (float)gl_sceneH);
@@ -4741,7 +4751,7 @@ static GLuint GL_l_i_RunAfterEffects(void)
     if (!GL_l_b_AeReady())
         return shown;
 
-    CBD_Decide(&bands);
+    CBD_Decide(&bands, GL_l_SceneYoverX());
 
     /* No depth, no culling, no blending and the whole colour written:
        a pass is one quad over the frame and every one of those would

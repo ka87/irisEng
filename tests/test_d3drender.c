@@ -1399,7 +1399,23 @@ static int RunSide(const tSide* s, int kind, unsigned int seed, float* fret)
                        (int)(seed % 900u), (int)(seed % 700u));
         break;
     case C_PROJECTION:
+    {
+        /* With the letterbox off for this one call. The copy on the
+           other side of the comparison predates the
+           letterbox-as-zoom, so a surface wide enough to earn the zoom
+           would differ from it by design: this differential is for
+           proving the extracted projection matches the renderer it
+           came out of, and that is a like-for-like question. The zoom
+           is checked on its own below, and in the cutscene-bands test.
+
+           Only this call needs it -- everything after turns the
+           widescreen flag off, and the zoom applies only with it on. */
+        int bandsWere = CIN_Bands;
+
+        CIN_Bands = 0;
         s->SetProjectionMatrix(&W.dd.ct.cam);
+        CIN_Bands = bandsWere;
+    }
         /* a square window with a fit ratio of exactly one, so the two
            fit-to-window tests are driven at the boundary where the
            fitted size equals the window's -- a random ratio never
@@ -1717,12 +1733,22 @@ static int RunSide(const tSide* s, int kind, unsigned int seed, float* fret)
         extra = 0;
         break;
     case C_SCENE:
+    {
+        /* With the letterbox off, for the reason given in the
+           projection case: InitEverything sets the projection, and a
+           surface wide enough would take the zoom the frozen copy
+           knows nothing about. */
+        int bandsWere = CIN_Bands;
+
+        CIN_Bands = 0;
         s->BeginSceneCall();
         s->SetRenderTargetAndDS();
         s->CycleThroughVBOs();
         (void)s->GetWaterTexture();
         s->InitEverything(&W.dd);
         s->Flip();
+        CIN_Bands = bandsWere;
+    }
         break;
     case C_MULTISTREAM:
         *s->multiStreamWorld = NULL;
@@ -2484,6 +2510,86 @@ int main(void)
     {
         printf("  call log overflowed\n");
         diffs++;
+    }
+
+    /* That the letterbox-as-zoom reaches the projection at all. The
+       comparison above cannot say so -- it runs with the letterbox off
+       on purpose, because the copy it compares against predates the
+       zoom -- so this asks the new side alone, and asks it for the one
+       number the zoom changes.
+
+       A cotangent is the reciprocal of the half angle's tangent, so
+       zooming in multiplies it: the horizontal term should come back
+       larger by exactly the strip's reciprocal, and unchanged at a
+       shape too narrow to earn it. */
+    {
+        tSide* s = &sides[1];
+        float narrow;
+        float wide;
+        float banded;
+        float strip = 1.0f - 2.0f * CIN_gf_BandHeight;
+        int bandsWere = CIN_Bands;
+
+        W.dd.ddcs2.selectedScreenRatio = -1;
+        W.dd.ddcs2.manualScreenRatio = 1.0f;
+        W.dd.ddcs2.pixelYoverX = 1.0f;
+        W.dd.ddcs2.flags2 = 0;
+        W.dd.ct.cam.YoverX = 1.0f;
+        W.dd.ct.cam.flags |= 1;              /* a perspective camera */
+        W.dd.ct.cam.focale = 1.0f;
+        W.dd.ct.cam.nearPlane = 1.0f;
+        W.dd.ct.cam.farPlane = 100.0f;
+        W.dd.ct.cam.viewPortSizeWidth = 1.0f;
+        W.dd.ct.cam.viewPortSizeHeight = 1.0f;
+        *s->wide = 1;
+        GDI_gf_RefYoverX = 0.75f;
+
+        /* 16:9, which earns it */
+        D3DRenderParams.Rect.left = 0;
+        D3DRenderParams.Rect.top = 0;
+        D3DRenderParams.Rect.right = 1920;
+        D3DRenderParams.Rect.bottom = 1080;
+        D3DRenderParams.presentParams.BackBufferWidth = 1920;
+        D3DRenderParams.presentParams.BackBufferHeight = 1080;
+
+        CIN_Bands = 0;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        wide = s->projMtx->_11;
+
+        CIN_Bands = 1;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        banded = s->projMtx->_11;
+
+        /* and 4:3, which does not */
+        D3DRenderParams.Rect.right = 1024;
+        D3DRenderParams.Rect.bottom = 768;
+        D3DRenderParams.presentParams.BackBufferWidth = 1024;
+        D3DRenderParams.presentParams.BackBufferHeight = 768;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        narrow = s->projMtx->_11;
+
+        CIN_Bands = 0;
+        s->SetProjectionMatrix(&W.dd.ct.cam);
+        CIN_Bands = bandsWere;
+
+        if (wide == 0.0f || banded / wide < 1.0f / strip - 0.0005f
+            || banded / wide > 1.0f / strip + 0.0005f)
+        {
+            printf("  the zoom did not reach the projection: %.6f, wanted %.6f\n",
+                   wide != 0.0f ? banded / wide : 0.0f, 1.0f / strip);
+            diffs++;
+        }
+        else
+            printf("  a 16:9 surface in a cutscene zooms the projection by %.4f\n",
+                   banded / wide);
+
+        if (narrow != s->projMtx->_11)
+        {
+            printf("  a 4:3 surface was zoomed and should not have been\n");
+            diffs++;
+        }
+        else
+            printf("  and a 4:3 one is left alone\n");
     }
     if (diffs)
     {
