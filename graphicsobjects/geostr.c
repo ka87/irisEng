@@ -7,6 +7,7 @@
 #include "geostr.h"
 #include "../dbg.h"
 #include "../flatlayer.h"
+#include "../projection.h"
 
 unsigned int ul_SubMatOrder[] = { 8, 9, 0x0D, 0x10, 0x0A, 0x0B, 0x0C, 0x0E, 0x0F, 0, 1, 2, 3, 4, 5, 6, 7, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17 };
 
@@ -2054,7 +2055,8 @@ void STR_Render(tGameObjectMain* gao)
                     snprintf(traceLine, sizeof(traceLine),
                         "[text] #%d \"%s\" str %dx%d box %d off %d cam %.0fx%.0f"
                         " vp %d,%d pivot %.4f,%.4f px %d,%d"
-                        " letter0 %d,%d %ux%u -> %d,%d\n",
+                        " letter0 %d,%d %ux%u -> %d,%d"
+                        " ortho %.0f..%.0f %.0f..%.0f view %d,%d %dx%d\n",
                         stringIdx, traceText,
                         (int)(uint16_t)str->width, (int)(uint16_t)str->height,
                         FLY_i_Width((int)gpst_DX_stDD->ct.cam.width,
@@ -2068,7 +2070,11 @@ void STR_Render(tGameObjectMain* gao)
                         (int)STR_w_XPivot, (int)STR_w_YPivot,
                         (int)letter->x, (int)letter->y,
                         letter->width, letter->height,
-                        (int)(letter->x + STR_w_XPivot - dx), (int)top);
+                        (int)(letter->x + STR_w_XPivot - dx), (int)top,
+                        PRJ_gaf_LastFlatOrtho[0], PRJ_gaf_LastFlatOrtho[1],
+                        PRJ_gaf_LastFlatOrtho[2], PRJ_gaf_LastFlatOrtho[3],
+                        PRJ_gai_LastFlatView[0], PRJ_gai_LastFlatView[1],
+                        PRJ_gai_LastFlatView[2], PRJ_gai_LastFlatView[3]);
                     STR_PlaceTrace(traceLine);
                 }
 

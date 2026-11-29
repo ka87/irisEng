@@ -55,3 +55,8 @@ struct sFontData* STR_pst_GetFontDesc(struct sGEOMAT* mat, int16_t id) { UNREACH
    the file they live in is compiled whole. */
 int tweak_textpos;
 void DBG_OutputDebugString(char* format, ...) { (void)format; }
+
+/* The flat layer's last projection, which the placement trace prints.
+   Nothing in this harness builds one. */
+float PRJ_gaf_LastFlatOrtho[4];
+int   PRJ_gai_LastFlatView[4];

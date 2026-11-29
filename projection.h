@@ -74,3 +74,10 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
    shipped; neither is tidied here. */
 void PRJ_OffCentre(Mtx4x4* out, float left, float right, float bottom,
                    float top, float nearZ, float farZ);
+
+/* The last flat-layer projection built: left, right, bottom, top, and
+   the viewport beside it. For the placement trace, which otherwise
+   reports where a letter was put without saying what it is put
+   through. */
+extern float PRJ_gaf_LastFlatOrtho[4];
+extern int   PRJ_gai_LastFlatView[4];

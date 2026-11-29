@@ -33,6 +33,12 @@ void PRJ_OffCentre(Mtx4x4* out, float left, float right,
     out->_m34 = (float)(-((nearZ + farZ) / depth));
 }
 
+/* The last flat-layer projection built, for the placement trace: what
+   a letter's pixels are actually mapped through, which the placement
+   numbers on their own cannot say. */
+float PRJ_gaf_LastFlatOrtho[4];
+int   PRJ_gai_LastFlatView[4];
+
 void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
                  tPrj_Output* out)
 {
@@ -170,6 +176,15 @@ void PRJ_Compute(struct sDDCamStruct* cam, const tPrj_Input* in,
             orthoBottom = 0.0f;
             orthoTop = orthoH;
         }
+        PRJ_gaf_LastFlatOrtho[0] = orthoLeft;
+        PRJ_gaf_LastFlatOrtho[1] = orthoRight;
+        PRJ_gaf_LastFlatOrtho[2] = orthoBottom;
+        PRJ_gaf_LastFlatOrtho[3] = orthoTop;
+        PRJ_gai_LastFlatView[0] = viewX;
+        PRJ_gai_LastFlatView[1] = viewY;
+        PRJ_gai_LastFlatView[2] = viewW;
+        PRJ_gai_LastFlatView[3] = viewH;
+
         MTX_p_OrthoOffCenterRH((Mtx4x4WithoutAdditionalData*)&orthoMtx,
                                    orthoLeft, orthoRight, orthoBottom, orthoTop,
                                    0.0, 1.0);
