@@ -250,3 +250,10 @@ char** LOA_ReadCharArray(char** offset, char* dest, unsigned int len, char readM
     STRMOCK_Record("LOA_ReadCharArray %u %d", len, (int)readMode);
     return offset;
 }
+
+/* The console's placement switch and the trace's sink. The string
+   machinery is what this harness compares and it reaches neither;
+   they are here because the file they are called from is compiled
+   whole. */
+int tweak_textpos;
+void STR_PlaceTrace(const char* line) { (void)line; }

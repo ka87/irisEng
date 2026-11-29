@@ -5,6 +5,8 @@
 #include "../gfx.h"
 #include "ai_worldfunctions.h"
 #include "ai_gfxfunctions.h"
+#include "../dbg.h"
+#include "../graphicsobjects/geostr.h"
 #include "../sound.h"
 #include "../video.h"
 #include "../platform/sndvideo.h"
@@ -58,6 +60,11 @@ int AI_EvalFunc_GFXAddWorld_C(int unused1, int unused2)
         // Én ezeket nem implementáltam itt meg, mert így se csinál semmit
 
         mainDisplay->presentationFlags |= 0x400000u;
+
+        // a mark in the placement trace: everything after this line
+        // belongs to a frame the loading loop asked to be shown
+        if (tweak_textpos)
+            STR_PlaceTrace("[load] the loading loop asked for a frame\n");
     }
     return -1;
 }

@@ -1,4 +1,6 @@
 #include "memory.h"
+#include <stdio.h>
+#include "dbg.h"
 #include "loading.h"
 #include "bigfiles.h"
 #include "ai.h"
@@ -2735,6 +2737,19 @@ void STR_Init3DStringExtExt(struct sGameObjectMain* gao, char* str, int maxLette
         count = gro->uvNum >> 2;
     if (maxLetters >= 0 && count > maxLetters)
         count = maxLetters;
+
+    // the placement trace: a string laid onto a 3D object's own
+    // geometry never reaches the 2D pass, so this is the one other
+    // way glyphs get on screen and the trace has to say so
+    if (tweak_textpos)
+    {
+        char traceLine[208];
+
+        snprintf(traceLine, sizeof(traceLine),
+                 "[3dtext] \"%.40s\" letters %d on a 3D object\n",
+                 str ? str : "", count);
+        STR_PlaceTrace(traceLine);
+    }
 
     // preserved: the scratch string takes the camera width as its height and the height as its width
     geostr.height = (unsigned int)gpst_DX_stDD->ct.cam.width;

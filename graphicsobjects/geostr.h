@@ -155,7 +155,7 @@ int16_t STR_w_LetterDY; // unused ?
 void STR_Reinit(struct sGroGeneric* gro);
 void STR_Init();
 
-/* Whether the console's placement trace wants a line right now. A
-   burst rather than a stream, shared by every path that places text
-   so that one switch covers them all. */
-int STR_b_PlaceTraceWanted(void);
+/* The console's placement trace, shared by every path that places
+   text so that one switch covers them all. A line already said is
+   free and silent, so a screen redrawing cannot spend the burst. */
+void STR_PlaceTrace(const char* line);

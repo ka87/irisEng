@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "../cinebands.h"
 #include "../dbg.h"
 #include "../memory.h"
@@ -108,9 +109,10 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
     // the console's placement trace, the same switch the string pass
     // uses: this is the other path text reaches the screen by, and a
     // line from here says which of the two drew what is on screen
-    if (STR_b_PlaceTraceWanted())
+    if (tweak_textpos)
     {
         Vec3 first;
+        char traceLine[208];
 
         first.x = (float)(layoutWidth * gfx->ptr[0].x
                           + (double)gpst_DX_stDD->ct.cam.viewPortRealPosX);
@@ -120,7 +122,7 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
                            gpst_DX_stDD->ct.cam.centerX,
                            gpst_DX_stDD->ct.cam.centerY,
                            surfaceYoverX);
-        DBG_OutputDebugString(
+        snprintf(traceLine, sizeof(traceLine),
             "[gfxtext] letters %d str %dx%d cam %.0fx%.0f vp %d,%d"
             " frac0 %.4f,%.4f -> %.1f,%.1f\n",
             gfx->num,
@@ -129,6 +131,7 @@ int GFX_i_Str_Render(struct sGfxStrData* gfx)
             gpst_DX_stDD->ct.cam.viewPortRealPosX,
             gpst_DX_stDD->ct.cam.viewPortRealPosY,
             gfx->ptr[0].x, gfx->ptr[0].y, first.x, first.y);
+        STR_PlaceTrace(traceLine);
     }
 
     tris = GFX_gpst_Geo->triangleChunks->triangleChunkElems;

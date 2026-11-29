@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <string.h>
 #include "../memory.h"
 #include "../loading.h"
 #include "../strings.h"
@@ -1732,24 +1734,48 @@ static void STR_l_PlaceTraceText(tGEOSTRStruct* str, tGEOSTRStringData* sd,
     out[n] = 0;
 }
 
-/* The placement trace's own gate. A burst rather than a stream,
-   because the string pass runs every frame: turning the switch on
-   starts a fresh burst and the burst stops itself, so a screen that
-   redraws cannot flood the log. Switching it off and on again asks
-   for another. */
-int STR_b_PlaceTraceWanted(void)
+/* The placement trace's gate and its sink in one, because the budget
+   has to be spent on new lines rather than on repetition: a screen
+   that draws the same string every frame ate a whole burst in half a
+   second, and whatever was to be looked at next never printed.
+
+   So a line that has already been said is free and silent, and the
+   burst is a count of *distinct* lines. The ring is the last few of
+   them, which is enough for a screen's worth of strings to repeat
+   between frames without any of them falling out of it. Switching the
+   trace off and on again forgets everything and starts another. */
+void STR_PlaceTrace(const char* line)
 {
+    static char seen[16][208];
     static int wasOn;
     static int left;
+    static int next;
+    int i;
 
     if (tweak_textpos && !wasOn)
-        left = 32;
+    {
+        left = 64;
+        next = 0;
+        for (i = 0; i < 16; i++)
+            seen[i][0] = 0;
+    }
     wasOn = tweak_textpos;
 
     if (!tweak_textpos || left <= 0)
-        return 0;
+        return;
+
+    for (i = 0; i < 16; i++)
+    {
+        if (seen[i][0] && !strcmp(seen[i], line))
+            return;
+    }
+
+    strncpy(seen[next], line, sizeof(seen[0]) - 1);
+    seen[next][sizeof(seen[0]) - 1] = 0;
+    next = (next + 1) % 16;
     --left;
-    return 1;
+
+    DBG_OutputDebugString("%s", (char*)line);
 }
 
 void STR_Render(tGameObjectMain* gao)
@@ -2018,13 +2044,14 @@ void STR_Render(tGameObjectMain* gao)
                 // the console's placement trace: one line for the first
                 // letter of each string, with every number that decides
                 // where it lands
-                if (!traced && STR_b_PlaceTraceWanted())
+                if (!traced && tweak_textpos)
                 {
                     char traceText[41];
+                    char traceLine[208];
 
                     traced = 1;
                     STR_l_PlaceTraceText(str, sd, traceText, sizeof(traceText));
-                    DBG_OutputDebugString(
+                    snprintf(traceLine, sizeof(traceLine),
                         "[text] #%d \"%s\" str %dx%d box %d off %d cam %.0fx%.0f"
                         " vp %d,%d pivot %.4f,%.4f px %d,%d"
                         " letter0 %d,%d %ux%u -> %d,%d\n",
@@ -2042,6 +2069,7 @@ void STR_Render(tGameObjectMain* gao)
                         (int)letter->x, (int)letter->y,
                         letter->width, letter->height,
                         (int)(letter->x + STR_w_XPivot - dx), (int)top);
+                    STR_PlaceTrace(traceLine);
                 }
 
                 // the effect pre-pass left the number of extra copies
