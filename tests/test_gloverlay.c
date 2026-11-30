@@ -2678,6 +2678,51 @@ static void caseMaterialState(void)
     }
 }
 
+/* Wireframe is for the world's geometry, and for nothing else.
+ *
+ * The polygon mode is one piece of global state, so a material drawn
+ * with the wireframe bit off leaves every later triangle drawing as
+ * three lines -- including the quads the passes lay over the picture,
+ * which are not geometry to look through. A full-screen quad drawn as
+ * four lines writes nothing into the target it was meant to fill, so
+ * the target keeps the frame before's picture and the picture stops
+ * moving: wireframe mode showed a frozen frame with a rectangle's
+ * edges over it.
+ *
+ * The other renderer forces its fill mode back in three places -- its
+ * sprite path, the state its after-effects run with, and its water
+ * blur -- and this renderer forced it nowhere.
+ */
+static void caseAPassIsFilledThroughWireframe(void)
+{
+    printf("-- a pass draws filled even when the world is wireframe\n");
+
+    /* Wireframe: the draw mask without its solid-fill bit. */
+    WG_Material(0, 0, 1);
+    okEq(WG_pc_Call("glPolygonMode", 0)->arg[1], GL_LINE,
+         "the material leaves the mode on edges");
+
+    GL_OverlayBegin();
+    wg_callLen = 0;
+    GL_OverlayDrawQuads(wg_flat, 2);
+    ok(WG_i_Count("glPolygonMode") >= 1, "the batch sets the mode itself");
+    okEq(WG_pc_Call("glPolygonMode", 0)->arg[1], GL_FILL, "and sets it filled");
+    okEq(WG_pc_Call("glPolygonMode", 0)->arg[0], GL_FRONT_AND_BACK,
+         "on both faces, as the material does");
+    GL_OverlayEnd();
+
+    /* And the material still decides for the world, which is the half
+       that must not be broken by the half above: the next material
+       sets the mode again from the mask, so nothing has to put it
+       back. */
+    WG_Material(0, 0, 1);
+    okEq(WG_pc_Call("glPolygonMode", 0)->arg[1], GL_LINE,
+         "and the next material has it back on edges");
+    WG_Material(0, 0x10, 1);
+    okEq(WG_pc_Call("glPolygonMode", 0)->arg[1], GL_FILL,
+         "or filled, as the mask says");
+}
+
 static void caseGeoDiffuse2x(void)
 {
     printf("-- the doubled modulate, and the two switches it needs\n");
@@ -7641,6 +7686,7 @@ int main(void)
     WG_CheckThePointers();
     caseLoadsTheRealShaders();
     caseState();
+    caseAPassIsFilledThroughWireframe();
     caseLayouts();
     caseFlatBatch();
     caseAtlas();
