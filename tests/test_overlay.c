@@ -663,6 +663,92 @@ static void panel(void)
     okEq(ovt_seenCount, 0, "an empty detail page prints nothing");
 }
 
+/* F1 walks the views: nothing, the summary, one detail page per group
+ * of rasters, nothing.
+ *
+ * The detail walk filters by PRO_FirstRasterPtr->group and shows that
+ * group and no other, so that pointer is which page is up. Nothing
+ * moved it off the head of the list, which is why there were two views
+ * and the groups the engine registers could not be reached.
+ */
+static void caseTheViewsF1Walks(void)
+{
+    printf("-- F1 walks the summary and then a page for each group\n");
+    resetAll();
+
+    /* Two groups: the newest raster is in gB, two older ones in gA. */
+    makeRaster(&rasters[0], "gB", "a", "m0", 3, 0.0f);
+    makeRaster(&rasters[1], "gA", "a", "m1", 3, 0.0f);
+    makeRaster(&rasters[2], "gA", "a", "m2", 3, 0.0f);
+    rasters[0].prev = &rasters[1];
+    rasters[1].prev = &rasters[2];
+    rasters[2].prev = NULL;
+    DBG_profiler_first_raster = &rasters[0];
+    PRO_rasterWindowIsOn = 0;
+    PRO_rasterDetailPage = 0;
+
+    OVL_RastersCycleView();
+    okEq(PRO_rasterWindowIsOn, 1, "the first press turns the panel on");
+    okEq(PRO_rasterDetailPage, 0, "at the summary");
+
+    OVL_RastersCycleView();
+    okEq(PRO_rasterDetailPage, 1, "the second press is the detail page");
+    ok(PRO_FirstRasterPtr == &rasters[0],
+       "showing the group the newest raster is in");
+
+    OVL_RastersCycleView();
+    ok(PRO_FirstRasterPtr == &rasters[1], "the third press steps to the next group");
+    okEq(PRO_rasterWindowIsOn, 1, "and the panel stays up");
+    okEq(PRO_rasterDetailPage, 1, "still on a detail page");
+
+    /* Both groups shown, so the next press is the way back to nothing
+       rather than a page that would repeat one. */
+    OVL_RastersCycleView();
+    okEq(PRO_rasterWindowIsOn, 0, "and off once the groups run out");
+    okEq(PRO_rasterDetailPage, 0, "with the page reset for next time");
+
+    /* A ring in the list is reported rather than hung on. The walk
+       follows prev three times over, so a raster registered twice --
+       which makes its prev point at itself or forward -- used to be a
+       frozen game with nothing on screen to say why. */
+    resetAll();
+    makeRaster(&rasters[0], "g", "a", "m0", 3, 0.0f);
+    makeRaster(&rasters[1], "g", "a", "m1", 3, 0.0f);
+    rasters[0].prev = &rasters[1];
+    rasters[1].prev = &rasters[0];          /* the ring */
+    DBG_profiler_first_raster = &rasters[0];
+    PRO_FirstRasterPtr = &rasters[0];
+    okEq(OVL_l_RastersDetail(), 24 + OVL_ROWHEIGHT,
+         "a ring is one row and no walk");
+    OVL_l_FlushText();
+    ok(sawText("raster list is a ring: one was registered twice"),
+       "and the row says what is wrong");
+    ok(!sawText("m0") && !sawText("m1"), "with none of the rasters drawn");
+
+    /* and a self-loop, which is the shape a double registration of the
+       head actually makes */
+    resetAll();
+    makeRaster(&rasters[0], "g", "a", "m0", 3, 0.0f);
+    rasters[0].prev = &rasters[0];
+    DBG_profiler_first_raster = &rasters[0];
+    PRO_FirstRasterPtr = &rasters[0];
+    okEq(OVL_l_RastersDetail(), 24 + OVL_ROWHEIGHT,
+         "a self-loop is caught too");
+
+    /* One group only: the summary, its page, and off. */
+    resetAll();
+    makeRaster(&rasters[0], "only", "a", "m0", 3, 0.0f);
+    rasters[0].prev = NULL;
+    DBG_profiler_first_raster = &rasters[0];
+    PRO_rasterWindowIsOn = 0;
+    PRO_rasterDetailPage = 0;
+    OVL_RastersCycleView();
+    OVL_RastersCycleView();
+    okEq(PRO_rasterDetailPage, 1, "a single group still gets its page");
+    OVL_RastersCycleView();
+    okEq(PRO_rasterWindowIsOn, 0, "and then the panel is done");
+}
+
 /* ------------------------------------------------------------ the caret */
 
 /* The caret sits at the end of the line, which means where the text
@@ -1379,6 +1465,7 @@ int main(void)
     afterEffects();
     memStat();
     f1Cycle();
+    caseTheViewsF1Walks();
     panel();
     pass();
     printf("  %ld checks, %ld failure(s)\n", checks, fails);
