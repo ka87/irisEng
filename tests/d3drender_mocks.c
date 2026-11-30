@@ -1166,7 +1166,7 @@ int PRO_rasterWindowIsOn;
 HWND PRO_rasterHWND;
 profilerRasterStructElem* PRO_CurrRaster;
 profilerRasterStructElem* PRO_FirstRasterPtr;
-profilerRasterStructElem* pointsToUnkRaster_dword_98F944;
+profilerRasterStructElem* PRO_CurrSubgroup;
 int AI_CompiledAIEnabled;
 
 void AI_ReinitUniverse(void) { L0("AI_ReinitUniverse"); }

@@ -251,7 +251,7 @@ void GRO_Render(struct sGameObjectMain* gao)
         dd->bigBuffer->flags = 0;
         if (geogro->intf->HasSomethingToRender(gaovo, &groRet))
         {
-            ++(dd->rasters[3].unk2);
+            ++(dd->rasters[3].valueFloat);
             if ((dd->presentationFlags & 0x80) != 0)
             {
                 PRO_PerfCounterStartBlock(&dd->rasters[24]);

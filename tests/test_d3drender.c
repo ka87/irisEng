@@ -523,7 +523,7 @@ static void Snapshot(const tSide* s, tShot* o, int ret, float fret)
     o->wtrPrim = wtr_primitiveCount;
     o->uvGlobal = GLOBAL_UVTransformMatrix;
     o->camMtx = d3dCameraMtx;
-    memcpy(o->rasterTimes, rastersUnkTimeFloats_dbl_990B58, sizeof(o->rasterTimes));
+    memcpy(o->rasterTimes, PRO_rasterSmoothedTicks, sizeof(o->rasterTimes));
     memcpy(o->rasters, W.rasters, sizeof(o->rasters));
     o->dd = W.dd;
     o->dd.Request = NULL;   /* the one side-dependent pointer */
@@ -632,7 +632,7 @@ static void ResetShared(void)
     memset(&d3dTransformMatrix2Backup, 0, sizeof(d3dTransformMatrix2Backup));
     memset(VBOs, 0, sizeof(VBOs));
     memset(gD3dSunSurfaces, 0, sizeof(gD3dSunSurfaces));
-    memset(rastersUnkTimeFloats_dbl_990B58, 0, sizeof(double) * RASTERS);
+    memset(PRO_rasterSmoothedTicks, 0, sizeof(double) * RASTERS);
     memset(&GLOBAL_UVTransformMatrix, 0, sizeof(GLOBAL_UVTransformMatrix));
     memset(&d3dCameraMtx, 0, sizeof(d3dCameraMtx));
     memset(PerfCounterStruct, 0, sizeof(LARGE_INTEGER) * 54);
@@ -969,7 +969,7 @@ static void Setup(const tSide* s, int kind, unsigned int seed)
         W.rasters[i].insideCounter = (int16_t)((seed + (unsigned)i) % 2u);
         W.rasters[i].startTick = (int)((seed + (unsigned)i) * 3u);
         W.rasters[i].sumTime = (int)((seed + (unsigned)i) * 5u);
-        W.rasters[i].unk1 = (int)((seed + (unsigned)i) % 7u);
+        W.rasters[i].kind = (int)((seed + (unsigned)i) % 7u);
     }
     gpst_DX_stDD = &W.dd;
 
@@ -1182,7 +1182,7 @@ static void Setup(const tSide* s, int kind, unsigned int seed)
     {
         PerfCountertimeSumArray[i] = (long long)((seed + (unsigned)i * 37u) % 4096u);
         PerfCounterStruct[i].QuadPart = (long long)((seed + (unsigned)i) % 3u);
-        rastersUnkTimeFloats_dbl_990B58[i] = (double)((seed * 7u + (unsigned)i * 13u) % 997u);
+        PRO_rasterSmoothedTicks[i] = (double)((seed * 7u + (unsigned)i * 13u) % 997u);
     }
     Guard(20, "perf raster mode", tweak_perf != 0);
     Guard(21, "perf detail", tweak_perf == 1);

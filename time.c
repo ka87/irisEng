@@ -109,9 +109,9 @@ void TIM_Clock_Update()
         dtTicks = 0.0099999998f;
     }
     TIM_dtTicks = dtTicks;
-    PRO_EngineRealDT.unk2 = TIM_dtTicks;
+    PRO_EngineRealDT.valueFloat = TIM_dtTicks;
     TIM_gf_dt = TIM_gf_SpeedFactor * dtTicks;
-    PRO_EngineDt.unk2 = TIM_gf_dt;
+    PRO_EngineDt.valueFloat = TIM_gf_dt;
        
     if (MAI_gst_MainHandles.displayData && (MAI_gst_MainHandles.displayData->presentationFlags & 0x800000) != 0)
         TIM_gf_dt = 0.016666666f;

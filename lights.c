@@ -118,7 +118,7 @@ void LIGHT_SendObjectToSpherical(unsigned int* colors, Vec3* normals)
     float dpSum;
 
     PRO_PerfCounterStartBlock(&gpst_DX_stDD->rasters[20]);
-    gpst_DX_stDD->rasters[6].unk2 += LIGHT_gpst_CurObject->vertexNum;
+    gpst_DX_stDD->rasters[6].valueFloat += LIGHT_gpst_CurObject->vertexNum;
     
     MATH_GetScale(&scales, &LIGHT_gst_NIM);
     avgScale = (scales.z + scales.y + scales.x) * 0.333f; // 1 / 3 = 0.333... [fast division]
@@ -295,7 +295,7 @@ void LIGHT_SendObjectToDirect(unsigned int* colors, Vec3* normals)
     unsigned int i;
 
     PRO_PerfCounterStartBlock(&gpst_DX_stDD->rasters[21]);
-    gpst_DX_stDD->rasters[7].unk2 += LIGHT_gpst_CurObject->vertexNum;
+    gpst_DX_stDD->rasters[7].valueFloat += LIGHT_gpst_CurObject->vertexNum;
 
     sqFar = LIGHT_gpst_Cur->fnear * LIGHT_gpst_Cur->fnear;
     sqNear = LIGHT_gpst_Cur->ffar * LIGHT_gpst_Cur->ffar;
@@ -458,7 +458,7 @@ void LIGHT_SendObjectToSpot(unsigned int* colors, Vec3* normals)
     float factor;
 
     PRO_PerfCounterStartBlock(&gpst_DX_stDD->rasters[22]);
-    gpst_DX_stDD->rasters[8].unk2 += LIGHT_gpst_CurObject->vertexNum;
+    gpst_DX_stDD->rasters[8].valueFloat += LIGHT_gpst_CurObject->vertexNum;
 
     MATH_VecInvert(&LIGHT_LightSourceMatrix.v2, &LIGHT_LightSourceMatrix.v2);
 
@@ -850,7 +850,7 @@ void LIGHT_ComputeVertexColor(int vertexNum)
     unsigned int* srcColorArr, *destColorArr;
     int selectedAmbientColor;
 
-    gpst_DX_stDD->rasters[5].unk2 += vertexNum;
+    gpst_DX_stDD->rasters[5].valueFloat += vertexNum;
     PRO_PerfCounterStartBlock(&gpst_DX_stDD->rasters[18]);
 
     if (vertexNum > 5000)

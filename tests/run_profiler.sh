@@ -24,7 +24,7 @@ syms="PRO_RasterAdd PRO_InitModule profiler_dbg_init ENG_ForceStartRasters \
 PRO_RecordTimeDecRef PRO_PerfCounterStartBlock PRO_PerfCounterEndBlock \
 PRO_QPC_RecordTimeDecRef PRO_ClearOneRaster PRO_ClearAllRasters PRO_InitRasters \
 PRO_rasterWindowIsOn PRO_rasterDetailPage PRO_FirstRasterPtr \
-pointsToUnkRaster_dword_98F944 PRO_CurrRaster gfDBGRasterSetTo60"
+PRO_CurrSubgroup PRO_CurrRaster gfDBGRasterSetTo60"
 
 defs() {
     prefix=$1

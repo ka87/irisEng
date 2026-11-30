@@ -557,11 +557,11 @@ static void CompareCase(const char* name)
         profilerRasterStructElem* a = &shot[0].rasters[i];
         profilerRasterStructElem* b = &shot[1].rasters[i];
         if (a->insideCounter != b->insideCounter || a->startTick != b->startTick
-            || a->sumTime != b->sumTime || memcmp(&a->unk2, &b->unk2, 4) != 0)
+            || a->sumTime != b->sumTime || memcmp(&a->valueFloat, &b->valueFloat, 4) != 0)
         {
             sprintf(buf, "%s raster %d: cnt %d/%d start %d/%d sum %d/%d val %08x/%08x",
                     name, i, a->insideCounter, b->insideCounter, a->startTick, b->startTick,
-                    a->sumTime, b->sumTime, *(unsigned int*)&a->unk2, *(unsigned int*)&b->unk2);
+                    a->sumTime, b->sumTime, *(unsigned int*)&a->valueFloat, *(unsigned int*)&b->valueFloat);
             Fail("raster", buf);
             break;
         }

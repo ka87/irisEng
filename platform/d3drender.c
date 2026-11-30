@@ -1348,9 +1348,9 @@ void Rasters_Update()
                                            PFB_BAND_H, 0);
             if (PFB_b_Rows(tweak_perf))
             {
-                PFB_Smooth(rastersUnkTimeFloats_dbl_990B58,
+                PFB_Smooth(PRO_rasterSmoothedTicks,
                            PerfCountertimeSumArray, PFB_RASTERS);
-                PFB_Order(order, rastersUnkTimeFloats_dbl_990B58,
+                PFB_Order(order, PRO_rasterSmoothedTicks,
                           PFB_RASTERS);
                 /* Narrowed on purpose, and the other display does
                    the same: the bars are measured from this number and
@@ -1370,7 +1370,7 @@ void Rasters_Update()
                 for (y = PFB_FIRST_Y; row < shown; ++row)
                 {
                     raster = order[row];
-                    kind = rasterNames[raster].unk1;
+                    kind = rasterNames[raster].category;
                     value = PFB_f_Value(PerfCountertimeSumArray[raster],
                                         scale);
                     if (kind && value > 0.01)
@@ -2046,8 +2046,8 @@ void D3D_l_Texture_Init(int textureID, int flags, char mode)
         D3D_SetAlphaTestParams(flags, flags & 0xFFF);
         D3D_SetAlphaBlendingOptions(flags, flags);
         D3D_SetFogParams(flags);
-        gpst_DX_stDD->rasters[2].unk1 = textureID; // TODO FIXME, itt nem volt az IDAban unk1, jó ez így?
-        gpst_DX_stDD->rasters[3].unk1 = flags; // TODO FIXME, itt nem volt az IDAban unk1, jó ez így?
+        gpst_DX_stDD->rasters[2].kind = textureID; // TODO FIXME, itt nem volt az IDAban kind, jó ez így?
+        gpst_DX_stDD->rasters[3].kind = flags; // TODO FIXME, itt nem volt az IDAban kind, jó ez így?
     }
 }
 
@@ -2211,7 +2211,7 @@ void D3D_InitEverything(tGdi_DisplayData* dd)
     decl[3].UsageIndex = 0;
     D3DRenderParams.d3dDev->lpVtbl->CreateVertexDeclaration(D3DRenderParams.d3dDev, decl, &D3DRenderParams.vertexDeclarationIFd3dUVVBISnotNull);
     gpst_DX_stDD = dd;
-    dd->rasters[3].unk1 = 0; // TODO FIXME ez biztos jó így ???? megnézni. az idaban csak siman a1->rasters[3] = 0 van de az nem jó
+    dd->rasters[3].kind = 0; // TODO FIXME ez biztos jó így ???? megnézni. az idaban csak siman a1->rasters[3] = 0 van de az nem jó
     D3D_SetViewPort(0,
         (D3DRenderParams.Rect.bottom - (D3DRenderParams.Rect.right - D3DRenderParams.Rect.left) - D3DRenderParams.Rect.top) / 2,
         D3DRenderParams.Rect.right - D3DRenderParams.Rect.left, D3DRenderParams.Rect.right - D3DRenderParams.Rect.left);

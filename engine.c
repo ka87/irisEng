@@ -772,14 +772,14 @@ void s_OneTrame()
         TEX_Anim_Update();
     }
 
-    if (!PRO_RasterGroup.unkRaster1.insideCounter)
-        PRO_RasterGroup.unkRaster1.startTick = TIM_GetTicksAsInt32();
-    ++PRO_RasterGroup.unkRaster1.insideCounter;
+    if (!PRO_RasterGroup.PRO_AfterUserRasters.insideCounter)
+        PRO_RasterGroup.PRO_AfterUserRasters.startTick = TIM_GetTicksAsInt32();
+    ++PRO_RasterGroup.PRO_AfterUserRasters.insideCounter;
 
-    if (PRO_RasterGroup.unkRaster1.insideCounter)
+    if (PRO_RasterGroup.PRO_AfterUserRasters.insideCounter)
     {
-        if (!--PRO_RasterGroup.unkRaster1.insideCounter)
-            PRO_RasterGroup.unkRaster1.sumTime += TIM_GetTicksAsInt32() - PRO_RasterGroup.unkRaster1.startTick;
+        if (!--PRO_RasterGroup.PRO_AfterUserRasters.insideCounter)
+            PRO_RasterGroup.PRO_AfterUserRasters.sumTime += TIM_GetTicksAsInt32() - PRO_RasterGroup.PRO_AfterUserRasters.startTick;
     }
     
     MEM_Defrag(1);

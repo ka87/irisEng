@@ -236,7 +236,7 @@ static int OVL_l_RasterRow(int y, profilerRasterStructElem* raster, int withSubg
 
     x = 10;
     lineY = y;
-    if (pointsToUnkRaster_dword_98F944)
+    if (PRO_CurrSubgroup)
     {
         OVL_l_PanelText(raster->module, 10, y, OVL_TEXT);
     }
@@ -254,37 +254,41 @@ static int OVL_l_RasterRow(int y, profilerRasterStructElem* raster, int withSubg
         OVL_l_PanelText(raster->module, x, lineY, OVL_TEXT);
     }
 
-    switch (raster->unk1)
+    switch (raster->kind)
     {
     case 1:
-        sprintf(text, "%d", *(int32_t*)&raster->unk2);
+        /* A count, and read as the number rather than as the slot's
+           bits: every writer in the engine stores it through
+           valueFloat, so the bits of a count of one are 0x3F800000 and
+           would show as 1065353216. */
+        sprintf(text, "%d", (int)raster->valueFloat);
         break;
     case 2:
-        strncpy(text, (char*)&raster->unk2, sizeof(text) - 1);
+        strncpy(text, raster->valueText, sizeof(text) - 1);
         text[sizeof(text) - 1] = 0;
         break;
     case 3:
         return lineY + OVL_ROWHEIGHT;
     case 4:
-        sprintf(text, "%.5f", raster->unk2);
+        sprintf(text, "%.5f", raster->valueFloat);
         break;
     default:
         ticks = raster->sumTime;
         if (ticks)
         {
-            raster->unk10 = ticks;
+            raster->lastSumTime = ticks;
             raster->sumTime = 0;
         }
         else
         {
-            ticks = raster->unk10;
+            ticks = raster->lastSumTime;
         }
         sprintf(text, "%.3f",
                 gfDBGRasterSetTo60 * ((double)ticks / (double)TIM_gul_TicksPerSecond));
         break;
     }
     OVL_l_PanelText(text, x + 150, lineY, OVL_TEXT);
-    raster->unk7 = 0;
+    raster->pending = 0;
     return lineY + OVL_ROWHEIGHT;
 }
 
@@ -342,20 +346,20 @@ static int OVL_l_RastersDetail(void)
     displayed = 0;
     for (start = DBG_profiler_first_raster; start; start = start->prev)
     {
-        if (start->unk7 && !strcasecmp(start->group, PRO_FirstRasterPtr->group))
+        if (start->pending && !strcasecmp(start->group, PRO_FirstRasterPtr->group))
         {
             for (head = start; head; head = head->prev)
             {
-                if (!head->unk7
+                if (!head->pending
                     || strcasecmp(head->group, PRO_FirstRasterPtr->group)
-                    || pointsToUnkRaster_dword_98F944
-                       && strcasecmp(head->subgroup, pointsToUnkRaster_dword_98F944->subgroup))
+                    || PRO_CurrSubgroup
+                       && strcasecmp(head->subgroup, PRO_CurrSubgroup->subgroup))
                 {
                     continue;
                 }
                 for (scan = head; scan; scan = scan->prev)
                 {
-                    if (!scan->unk7
+                    if (!scan->pending
                         || strcasecmp(scan->group, PRO_FirstRasterPtr->group)
                         || strcasecmp(scan->subgroup, head->subgroup))
                     {
@@ -377,7 +381,7 @@ static int OVL_l_RastersDetail(void)
             if (displayed)
                 return y;
         }
-        start->unk7 = 1;
+        start->pending = 1;
     }
     return y;
 }
@@ -463,7 +467,7 @@ void OVL_RastersCycleView(void)
             PRO_FirstRasterPtr = DBG_profiler_first_raster;
         }
     }
-    pointsToUnkRaster_dword_98F944 = NULL;
+    PRO_CurrSubgroup = NULL;
     PRO_CurrRaster = NULL;
 }
 

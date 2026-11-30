@@ -97,7 +97,7 @@ int PFB_i_Fitting(const int64_t* sums, const tRasterNames* names,
     {
         int raster = order[i];
 
-        if (names[raster].unk1
+        if (names[raster].category
             && (double)sums[raster] * scale > 0.01)
         {
             y = (float)(y + (double)PFB_ROW_H);

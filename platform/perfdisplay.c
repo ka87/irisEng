@@ -143,7 +143,7 @@ void PFD_Draw(void)
                 for (row = 0; row < shown; row++)
                 {
                     int   raster = order[row];
-                    int   kind = rasterNames[raster].unk1;
+                    int   kind = rasterNames[raster].category;
                     float value = PFB_f_Value(
                         PerfCountertimeSumArray[raster], scale);
 

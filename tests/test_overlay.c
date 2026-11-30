@@ -212,7 +212,7 @@ float AEM_f_Param(int effect, int slot)
     }
 }
 profilerRasterStructElem* PRO_FirstRasterPtr;
-profilerRasterStructElem* pointsToUnkRaster_dword_98F944;
+profilerRasterStructElem* PRO_CurrSubgroup;
 profilerRasterStructElem* PRO_CurrRaster;
 float gfDBGRasterSetTo60 = 60.0f;
 
@@ -296,7 +296,7 @@ static void resetAll(void)
     PRO_rasterWindowIsOn = 0;
     PRO_rasterDetailPage = 0;
     PRO_FirstRasterPtr = NULL;
-    pointsToUnkRaster_dword_98F944 = NULL;
+    PRO_CurrSubgroup = NULL;
     PRO_CurrRaster = NULL;
     ovt_ready = 1;
     ovt_drawWidth = 640;
@@ -534,9 +534,9 @@ static void makeRaster(profilerRasterStructElem* r, char* group, char* sub,
     r->group = group;
     r->subgroup = sub;
     r->module = module;
-    r->unk1 = kind;
-    r->unk2 = value;
-    r->unk7 = 1;
+    r->kind = kind;
+    r->valueFloat = value;
+    r->pending = 1;
 }
 
 static int sawText(const char* s)
@@ -550,22 +550,27 @@ static int sawText(const char* s)
 
 static void panel(void)
 {
-    int intBits;
-
     /* the five forms a raster's value can take */
     resetAll();
-    makeRaster(&rasters[0], "g", "sub", "mod", 1, 0.0f);
-    intBits = 4242;
-    memcpy(&rasters[0].unk2, &intBits, sizeof(intBits));
+    makeRaster(&rasters[0], "g", "sub", "mod", 1, 4242.0f);
     OVL_l_RasterRow(0, &rasters[0], 1);
     OVL_l_FlushText();
     ok(sawText("4242"), "kind 1 prints the value as an int");
     ok(sawText("sub"), "kind 1 prints the subgroup heading");
     ok(sawText("mod"), "kind 1 prints the module");
 
+    /* Every writer stores a count through valueFloat, so a row that
+       read the slot's bits instead would say 1065353216 for one. */
+    resetAll();
+    makeRaster(&rasters[0], "g", "sub", "mod", 1, 1.0f);
+    OVL_l_RasterRow(0, &rasters[0], 0);
+    OVL_l_FlushText();
+    ok(sawText("1"), "a count of one reads as 1");
+    ok(!sawText("1065353216"), "a count is not read as the slot's bits");
+
     resetAll();
     makeRaster(&rasters[0], "g", "sub", "mod", 2, 0.0f);
-    memcpy(&rasters[0].unk2, "hi", 3);
+    memcpy(rasters[0].valueText, "hi", 3);
     OVL_l_RasterRow(0, &rasters[0], 0);
     OVL_l_FlushText();
     ok(sawText("hi"), "kind 2 prints the value as a string");
@@ -593,16 +598,16 @@ static void panel(void)
     OVL_l_FlushText();
     ok(sawText("2.000"), "the timing form scales by the raster factor");
     okEq(rasters[0].sumTime, 0, "reading a timing raster clears the accumulator");
-    okEq(rasters[0].unk10, 1000, "reading a timing raster carries the ticks over");
-    okEq(rasters[0].unk7, 0, "a drawn raster is marked");
+    okEq(rasters[0].lastSumTime, 1000, "reading a timing raster carries the ticks over");
+    okEq(rasters[0].pending, 0, "a drawn raster is marked");
 
     /* with nothing accumulated it reports the carried value again */
     resetAll();
-    rasters[0].unk7 = 1;
+    rasters[0].pending = 1;
     OVL_l_RasterRow(0, &rasters[0], 0);
     OVL_l_FlushText();
     ok(sawText("2.000"), "an idle timing raster repeats its last value");
-    okEq(rasters[0].unk10, 1000, "an idle timing raster keeps its ticks");
+    okEq(rasters[0].lastSumTime, 1000, "an idle timing raster keeps its ticks");
     gfDBGRasterSetTo60 = 60.0f;
 
     /* a subgroup heading pushes the module onto the next line, but only
@@ -1343,11 +1348,11 @@ static void f1Cycle(void)
     memset(&walked, 0, sizeof(walked));
     DBG_profiler_first_raster = &walked;
     PRO_CurrRaster = &walked;
-    pointsToUnkRaster_dword_98F944 = &walked;
+    PRO_CurrSubgroup = &walked;
     PRO_FirstRasterPtr = NULL;
     OVL_RastersCycleView();
     ok(PRO_CurrRaster == NULL, "a step clears the drilled-into raster");
-    ok(pointsToUnkRaster_dword_98F944 == NULL, "a step clears the subgroup filter");
+    ok(PRO_CurrSubgroup == NULL, "a step clears the subgroup filter");
     ok(PRO_FirstRasterPtr == &walked, "a step restarts the walk");
     DBG_profiler_first_raster = NULL;
 }

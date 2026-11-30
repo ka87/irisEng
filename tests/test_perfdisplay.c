@@ -234,7 +234,7 @@ static void reset(void)
     memset(PerfCountertimeSumArray, 0, sizeof(PerfCountertimeSumArray));
     for (i = 0; i < PFB_RASTERS; i++)
     {
-        rasterNames[i].unk1 = 2;
+        rasterNames[i].category = 2;
         sprintf(rasterNames[i].name, "R%02d", i);
     }
     /* The busiest raster is deliberately the one with the **highest**
@@ -478,7 +478,7 @@ static void casePage(void)
     {
         reset();
         tweak_perf = 1;
-        rasterNames[40].unk1 = 0;
+        rasterNames[40].category = 0;
         PFD_Draw();
         okEq(pdt_b_Text("R40"), 0, "a raster with no kind is not drawn");
         ok(pdt_b_Text("R07"), "while the one beside it still is");

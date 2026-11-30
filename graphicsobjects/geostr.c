@@ -1760,10 +1760,10 @@ void STR_Render(tGameObjectMain* gao)
 
     gaovo = gao->basic->actorObjectOrVisualObject;
     str = (tGEOSTRStruct*)(gaovo->GROGEOOrSomethingElse);
-    if (str->renderCnt == gpst_DX_stDD->rasters[4].unk1)
+    if (str->renderCnt == gpst_DX_stDD->rasters[4].kind)
         return;
 
-    str->renderCnt = gpst_DX_stDD->rasters[4].unk1;
+    str->renderCnt = gpst_DX_stDD->rasters[4].kind;
     // the text is laid out across the width the scenes were laid
     // out for; where that sits in the window is added to each
     // letter as it is placed
