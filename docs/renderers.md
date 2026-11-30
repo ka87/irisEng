@@ -12,6 +12,28 @@ one it got**.
 backend = gl
 ```
 
+## Both ini files may say, and the player's wins
+
+`[render]` is the one section `engine.ini` and `settings.ini` may
+both carry. Which renderer to draw through is a choice a player makes
+and changes, while an install still wants to say what it was built to
+run on: so the install's `engine.ini` holds its preference, the
+player's `settings.ini` holds their answer to it, and
+`SET_pc_Backend` returns the player's if there is one and the
+install's otherwise. A player who has never chosen gets the install's.
+
+The reader keeps the two in separate variables rather than letting the
+later file overwrite the earlier, so the precedence is its own rule
+and not an accident of which file is opened first — the test reads
+them in both orders and expects the same answer. An empty value in the
+player's file is not a choice and leaves the install's standing.
+
+The settings application is what normally writes the player's, and it
+is also what the choice decides the rest of: the screens and
+resolutions it offers are enumerated through the renderer that has
+been chosen, because a stored adapter or mode number only means
+something to the renderer that will read it.
+
 ## The table is the preference
 
 `gdi.c` holds the table and `renderers.c` holds the picking:
@@ -1491,9 +1513,65 @@ geometry has is a question to answer by looking at the result rather
 than by reasoning here, and drawing both faces is the reading that
 cannot hide anything.
 
+## The OpenGL renderer's screen, mode and refresh rate
+
+It read none of the display settings for a long time: it stayed in the
+window `PLT_b_Open` made, on whichever screen SDL put it on, at
+whatever rate the desktop was running. The window's own comment said
+why — going fullscreen is the renderer's business, and SDL's
+fullscreen was to be what replaced the Direct3D device's mode change
+rather than a second route to it while that renderer was still doing
+it.
+
+It is that now:
+
+- `PLT_b_Open` places the window on the screen `[display] adapter`
+  names. SDL centres a new window on the primary display, so a player
+  with the game set to their second monitor had it open on the first.
+- `PLT_b_Fullscreen` takes the mode nearest a size and rate on that
+  screen and syncs the window, so the size the renderer reads for its
+  viewport is the new one and not the window's old one.
+- `GL_Init` asks for it unless `ENG_WindowedMode` is set or a debugger
+  is attached — the Direct3D renderer's own rule, and for its own
+  reason: an exclusive mode under a debugger wedges the machine.
+
+The size comes from the settings rather than from the window, even
+though the window was made at that size: a window's size is in the
+desktop's units and a display mode is in pixels, and on a scaled
+desktop those are different numbers. The player chose a mode off a
+list, so a mode is what to ask for.
+
+`PLT_C_MAXREFRESH` caps the rate at 60, for the reason the frame
+pacing exists at all — see `docs/settings-files.md`, which has the
+whole of it. A mode the system refuses leaves the window as it was and
+says so; it is not fatal.
+
+## A shader file that is not there
+
+`glshader.c` has four ways a shader file can be unusable: no path for
+it, no such file, empty, or longer than the buffer. All four were
+logged and nothing else, and the renderer then carried on with no
+program bound — so the game drew a black screen with nothing on it to
+say why. An install missing its shaders folder is not something a
+player can work that out from.
+
+They go through one function now that logs as before and puts the
+**first** of them in a message box, naming the file, where it was
+looked for and what was wrong with it. Once per run: there are more
+than a dozen programs, an incomplete folder fails every one of them,
+and a dozen boxes in a row is not a better message than one. The flag
+is static to the module, so no test can reset it — which is why the
+test for it runs first in its harness and asserts that the second
+failure adds no second box.
+
 ## What the ini does not decide
 
 Only *which* renderer. Everything about how a renderer behaves is the
 renderer's own business, and `settings.c` deliberately knows nothing
 about what the names mean: it carries the string across and `gdi.c`
 decides.
+
+The display settings are the one thing either renderer reads for
+itself, which is the same division: `settings.c` is a reader, and what
+an adapter number or a refresh rate means is settled by whichever
+renderer reads it.

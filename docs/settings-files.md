@@ -25,6 +25,9 @@ backend = gl
 
 ```ini
 ; settings.ini, in the player's own folder beside the saves
+[render]
+backend = gl
+
 [display]
 adapter    = 0
 mode       = 0
@@ -33,6 +36,7 @@ mipmapping = 1
 windowed   = 0
 width      = 640
 height     = 480
+refresh    = 60
 ```
 
 A copy of `engine.ini` ships in the repository root. **It belongs
@@ -64,6 +68,17 @@ than quietly obeying it. The install's sections in `settings.ini` are
 ignored the same way, and for a sharper reason: a file in the player's
 folder has no business saying where the game reads its data from.
 
+**`[render]` is the one exception, and both files may carry it.**
+Which renderer to draw through is a choice a player makes and changes
+— it is the one display setting that is not about the display — while
+an install still wants to say what it was built to run on. So
+`engine.ini`'s `backend` is the install's preference and
+`settings.ini`'s is the player's answer to it, and the player's wins.
+A player who has never chosen gets the install's. The reader keeps the
+two apart rather than letting the later file overwrite the earlier, so
+the precedence is its own rule and not an accident of which file is
+opened first.
+
 Everything the game only reads is found that way: the big file, the
 special array, this file itself, and `data/<folder>/` for the
 scripts, the shaders and the fonts. The two things it writes — saves
@@ -89,10 +104,33 @@ is D32. A format the card will not give is a device that will not come
 up, which is why the settings application lists only the ones the card
 reports. The shipped file says 75.
 
-`windowed`, `width` and `height` are optional and default to
-fullscreen at 640x480. `windowed` is the engine's own flag rather
+`windowed`, `width`, `height` and `refresh` are optional and default
+to fullscreen at 640x480. `windowed` is the engine's own flag rather
 than a property of the window: it is what the renderer reads when it
 decides whether to take an exclusive display mode.
+
+**`adapter` and `refresh` are what the OpenGL renderer reads**, and it
+is the only one that reads `refresh` — the Direct3D renderer gets a
+rate along with the mode it looks up by index. The window is opened on
+the screen `adapter` names, and when the run is not windowed that
+renderer takes the mode nearest `width` x `height` at `refresh` on
+that screen.
+
+**The stored `adapter` number means whatever the renderer that reads
+it means.** It is a Direct3D adapter ordinal under that renderer and
+an index into SDL's display list under the OpenGL one, and the two are
+the same number only by luck. That is why the settings application
+enumerates the screens through the renderer that has been chosen.
+
+**Nothing above 60 Hz is asked for**, whatever `refresh` says. The
+engine's clock floors a frame at 10 ms because that is as fast as a
+frame ever came, so a frame shorter than that still counts as 10 ms of
+game time and a faster display runs the game fast rather than smooth.
+`PLT_C_MAXREFRESH` is the cap, a hand-edited file is capped at it, and
+a player who has chosen no rate at all is asked for at it rather than
+at whatever the screen's fastest mode happens to be. A screen with
+nothing at or below it gets its slowest mode, with a line in the log
+saying so.
 
 ## The special array
 
@@ -198,7 +236,7 @@ a negated hex id, and hex with anything after it.
 
 ## The tests
 
-`tests/run_settings.sh`, 100 checks. New code with no earlier copy,
+`tests/run_settings.sh`, 126 checks. New code with no earlier copy,
 so it is a direct check. The driver includes `settings.c` so it can
 point the reader at files it writes itself, and **one case reads the
 shipped `engine.ini`** — so a typo in that file fails here rather

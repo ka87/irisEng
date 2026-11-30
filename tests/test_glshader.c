@@ -74,6 +74,28 @@ void DBG_OutputDebugString(char* format, ...)
     gsLogLen++;
 }
 
+/* ------------------------------------------------- the box, mocked
+
+   A shader file that cannot be read is said in the log every time and
+   to the player once, so what this records is how many boxes went up
+   and what the first of them said. The once is static inside
+   glshader.c and there is no resetting it from here -- which is the
+   point of the first case below, and the reason it runs first. */
+
+static char gsBox[1024];
+static int  gsBoxes;
+
+void PLT_Message(const char* title, const char* text, int error)
+{
+    (void)title;
+    gsBoxes++;
+    if (gsBoxes == 1 && text)
+        snprintf(gsBox, sizeof(gsBox), "%s", text);
+    /* an error, not a notice: a renderer with no shaders draws
+       nothing at all */
+    ok(error != 0, "the box is an error box");
+}
+
 static int GS_i_Logged(const char* needle)
 {
     int i, n = 0;
@@ -384,6 +406,39 @@ static void caseLoads(void)
     ok(1, "and freeing nothing is survivable");
 }
 
+/* The player is told, and told once.
+ *
+ * This runs before any other case that reads a file, because the once
+ * is a static inside glshader.c: whichever failure happens first in
+ * the run is the one that gets the box, and there is no resetting it
+ * from out here. That is the behaviour being checked -- an install
+ * with no shaders folder fails every program it loads, and a box for
+ * each is not a better message than one.
+ */
+static void caseTheBoxIsSaidOnce(void)
+{
+    tGlProgram p;
+
+    printf("-- a missing file is said to the player, once\n");
+    reset();
+    gsBoxes = 0;
+    gsBox[0] = 0;
+    GS_Remove("firstgone.vert");
+    GS_Write("ok.frag", "#version 450 core\nvoid main(){}\n");
+
+    ok(!GL_b_ProgramLoad(&p, "firstgone.vert", "ok.frag"), "it declines");
+    okEq(gsBoxes, 1, "and puts the first one in a box");
+    ok(strstr(gsBox, "firstgone.vert") != NULL, "naming the file");
+    ok(strstr(gsBox, "shaders") != NULL, "and where it should have been");
+
+    /* and the next one, which is the whole reason for the flag */
+    reset();
+    GS_Remove("secondgone.vert");
+    ok(!GL_b_ProgramLoad(&p, "secondgone.vert", "ok.frag"), "the next declines too");
+    okEq(gsBoxes, 1, "with no second box");
+    okEq(GS_i_Logged("secondgone.vert"), 1, "though the log still names it");
+}
+
 static void caseMissing(void)
 {
     tGlProgram p;
@@ -571,6 +626,8 @@ int main(void)
         mkdir(sub, 0777);
     }
 
+    /* first, because the box is said once per run -- see the case */
+    caseTheBoxIsSaidOnce();
     caseLoads();
     caseMissing();
     caseEmptyAndHuge();

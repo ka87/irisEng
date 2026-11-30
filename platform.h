@@ -20,10 +20,32 @@
  * assumed, and it is the only part of this that is platform-shaped.
  */
 
-/* Opens the window. Returns zero and says why in the log if SDL or the
-   window will not come up, which is fatal rather than something to
-   carry on past. */
+/* Opens the window, on the screen the display settings name. Returns
+   zero and says why in the log if SDL or the window will not come up,
+   which is fatal rather than something to carry on past. */
 int PLT_b_Open(const char* title, int width, int height);
+
+/* The most this will ask a screen for, in whole hertz.
+ *
+ * The engine's clock floors a frame at 10 ms because that is as fast
+ * as a frame ever came, and a faster display runs the game fast
+ * rather than smooth -- see the pacing in the OpenGL renderer, which
+ * is the other half of the same problem. So the mode taken here is
+ * capped, and the settings application offers nothing above it: the
+ * two agree on this number, which is written in both.
+ */
+#define PLT_C_MAXREFRESH 60
+
+/* Takes a fullscreen mode on the chosen screen: the one nearest the
+   given size, at the given refresh rate or the cap above, whichever
+   is lower. Zero and a line in the log when the screen has no mode
+   near it or the system refuses the change, which leaves the window
+   as it was rather than being fatal.
+ *
+ * Whether to call this at all is the renderer's decision and not this
+   module's -- a renderer may want an exclusive mode of its own
+   instead, and a debugged run wants neither. */
+int PLT_b_Fullscreen(int width, int height, int refresh);
 
 void PLT_Close(void);
 

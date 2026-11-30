@@ -11,14 +11,23 @@
     replaced without taking somebody's resolution with it, and a
     player's choices survive it.
 
-    - **engine.ini**, beside the executable: where the data is and
-      which renderer to ask for. Part of the install, and read-only as
-      far as the game is concerned.
+    - **engine.ini**, beside the executable: where the data is, and
+      which renderer the install would rather have. Part of the
+      install, and read-only as far as the game is concerned.
     - **settings.ini**, in the player's own directory beside the
-      saves: how the display is set up. This is the file the settings
-      application writes, which is why it is where the game can
-      certainly write -- an install folder under Program Files is not
-      that, and the saves are already there.
+      saves: how the display is set up, and which renderer this
+      player wants. This is the file the settings application writes,
+      which is why it is where the game can certainly write -- an
+      install folder under Program Files is not that, and the saves
+      are already there.
+
+    **[render] is the one section both files may carry**, and the
+    player's wins. Which renderer to draw through is a choice a player
+    makes and changes -- it is the one display setting that is not
+    really about the display -- while an install still wants to be
+    able to say what it was built to run on. So engine.ini's backend
+    is the install's preference and settings.ini's is the player's
+    answer to it, and a player who has not chosen gets the install's.
 
     Both are optional. When one is not there, or cannot be read,
     nothing is set from it and the game runs on its command line
@@ -38,6 +47,9 @@
         0x3001978F = BGEMakingOf.bik
 
         ; settings.ini, beside the saves
+        [render]
+        backend    = gl
+
         [display]
         adapter    = 0
         mode       = 0
@@ -46,6 +58,7 @@
         windowed   = 0
         width      = 640
         height     = 480
+        refresh    = 60
 
     Under [video] the key is the id the script passes to the
     fullscreen video function and the value is the file to play. What
@@ -80,9 +93,14 @@ const char* SET_pc_SpecialArray(void);
 /* Non-zero when the ini asked for binarized world files. */
 int SET_b_Binarized(void);
 
-/* The renderer the ini asked for, by name, or NULL if it named none.
+/* The renderer that was asked for, by name, or NULL if neither file
+   named one. The player's choice if there is one, and the install's
+   preference otherwise.
+
    What the names are is the renderer's business, not this module's:
-   it carries the string across and gdi.c decides what it means. */
+   it carries the string across and gdi.c decides what it means. A
+   name no renderer answers to is not an error here or there -- the
+   preference is simply not met, which gdi.c says in the log. */
 const char* SET_pc_Backend(void);
 
 /* The video file for an id, or NULL when the ini has no entry for
@@ -101,6 +119,11 @@ const char* SET_pc_Video(int id);
  * windowed is the engine's flag rather than a property of the window:
  * it is what the renderer reads when it decides whether to take an
  * exclusive display mode.
+ *
+ * refresh is in whole hertz and belongs to the mode the renderer
+ * takes when it is not windowed. Only the OpenGL path reads it: the
+ * Direct3D one looks its mode up by the stored index, and that index
+ * already carries a refresh rate with it.
  */
 int SET_b_DisplayAdapter(int* out);
 int SET_b_DisplayMode(int* out);
@@ -109,3 +132,4 @@ int SET_b_DisplayMipMapping(int* out);
 int SET_b_DisplayWindowed(int* out);
 int SET_b_DisplayWidth(int* out);
 int SET_b_DisplayHeight(int* out);
+int SET_b_DisplayRefresh(int* out);

@@ -41,10 +41,12 @@ SDL_GL_SwapWindow
 SDL_GetAudioStreamFormat
 SDL_GetAudioStreamQueued
 SDL_GetBasePath
+SDL_GetClosestFullscreenDisplayMode
 SDL_GetCurrentAudioDriver
 SDL_GetCurrentDisplayMode
 SDL_GetCurrentTime
 SDL_GetDisplayForWindow
+SDL_GetDisplays
 SDL_GetError
 SDL_GetKeyboardState
 SDL_GetModState
@@ -70,6 +72,9 @@ SDL_SeekIO
 SDL_SetAudioStreamFrequencyRatio
 SDL_SetAudioStreamGain
 SDL_SetHintWithPriority
+SDL_SetWindowFullscreen
+SDL_SetWindowFullscreenMode
+SDL_SetWindowPosition
 SDL_SetWindowRelativeMouseMode
 SDL_SetWindowTitle
 SDL_ShowSimpleMessageBox
@@ -78,6 +83,7 @@ SDL_SignalCondition
 SDL_SignalSemaphore
 SDL_StartTextInput
 SDL_StopTextInput
+SDL_SyncWindow
 SDL_TimeToDateTime
 SDL_UnbindAudioStream
 SDL_UnlockMutex
