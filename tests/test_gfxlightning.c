@@ -296,18 +296,18 @@ static void renderCases(void)
                 boltFill(&a, pa, nums[ni], nums[ni], flagSet[fi], lives[li],
                          1e30f, 1e30f, 0x400u);
                 rbase = BASE_GFX_i_Lightning_Render(&a);
-                g_rasterBase = gpst_DX_stDD->rasters[14].unk2;
+                g_rasterBase = gpst_DX_stDD->rasters[14].valueFloat;
                 GFXMOCK_SaveSide(0);
 
                 GFXMOCK_Reset();
                 boltFill(&b, pb, nums[ni], nums[ni], flagSet[fi], lives[li],
                          1e30f, 1e30f, 0x400u);
                 rnew = NEW_GFX_i_Lightning_Render(&b);
-                g_rasterNew = gpst_DX_stDD->rasters[14].unk2;
+                g_rasterNew = gpst_DX_stDD->rasters[14].valueFloat;
                 GFXMOCK_SaveSide(1);
 
                 if (!GFXMOCK_SameInt(rbase, rnew, "Render return", 0)
-                    || !GFXMOCK_Close(g_rasterBase, g_rasterNew, "raster14.unk2", 0)
+                    || !GFXMOCK_Close(g_rasterBase, g_rasterNew, "raster14.valueFloat", 0)
                     || !boltCompare(&a, &b, pa, pb))
                     GFXMOCK_fails++;
                 GFXMOCK_CompareSides();
@@ -404,7 +404,7 @@ static void renderCases(void)
             a.v1.z = zs[zi];
             a.v2.z = zs[zi];
             rbase = BASE_GFX_i_Lightning_Render(&a);
-            g_rasterBase = gpst_DX_stDD->rasters[14].unk2;
+            g_rasterBase = gpst_DX_stDD->rasters[14].valueFloat;
             GFXMOCK_SaveSide(0);
 
             GFXMOCK_Reset();
@@ -412,11 +412,11 @@ static void renderCases(void)
             b.v1.z = zs[zi];
             b.v2.z = zs[zi];
             rnew = NEW_GFX_i_Lightning_Render(&b);
-            g_rasterNew = gpst_DX_stDD->rasters[14].unk2;
+            g_rasterNew = gpst_DX_stDD->rasters[14].valueFloat;
             GFXMOCK_SaveSide(1);
 
             if (!GFXMOCK_SameInt(rbase, rnew, "Render return", 0)
-                || !GFXMOCK_Close(g_rasterBase, g_rasterNew, "raster14.unk2", 0)
+                || !GFXMOCK_Close(g_rasterBase, g_rasterNew, "raster14.valueFloat", 0)
                 || !boltCompare(&a, &b, pa, pb))
                 GFXMOCK_fails++;
             GFXMOCK_CompareSides();

@@ -279,13 +279,13 @@ int GFX_i_Lightning_Render(struct sGfxLightningData* bolt)
     MATH_TransformVertex(&endInCam, &gpst_DX_stDD->ct.cam.cameraMtx, &bolt->v2);
     if (startInCam.z < 0.0099999998 && endInCam.z < 0.0099999998)
     {
-        --gpst_DX_stDD->rasters[14].unk2;
+        --gpst_DX_stDD->rasters[14].valueFloat;
         return 1;
     }
     if (GFX_l_LightningCulled(&startInCam, &endInCam, &gpst_DX_stDD->ct.cam.planeLeft)
         || GFX_l_LightningCulled(&startInCam, &endInCam, &gpst_DX_stDD->ct.cam.planeRight))
     {
-        --gpst_DX_stDD->rasters[14].unk2;
+        --gpst_DX_stDD->rasters[14].valueFloat;
         return 1;
     }
 

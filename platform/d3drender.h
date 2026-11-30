@@ -117,7 +117,11 @@ extern int d3dTextureTransformFlags;
 extern int d3d_zEnable;
 extern int d3d_zWriteEnable;
 */
-double rastersUnkTimeFloats_dbl_990B58[54];
+/* Each raster's tick sum, smoothed frame over frame, which is what
+   the bars are drawn and ordered from rather than the raw sums. */
+double PRO_rasterSmoothedTicks[54];
+/* The frozen copies' spelling for it. */
+#define rastersUnkTimeFloats_dbl_990B58 PRO_rasterSmoothedTicks
 
 typedef struct sD3dSamplerConfigStruct
 {

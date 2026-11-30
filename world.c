@@ -1851,18 +1851,18 @@ void WOR_SetCam(tViewElem* view)
 
 static void WOR_l_ResetRasterStats(profilerRasterStructElem* rasters)
 {
-    rasters[3].unk2 = 0;
-    rasters[4].unk2 = 0;
-    rasters[5].unk2 = 0;
-    rasters[6].unk2 = 0;
-    rasters[7].unk2 = 0;
-    rasters[8].unk2 = 0;
-    rasters[9].unk2 = 0;
-    rasters[10].unk2 = 0;
-    rasters[11].unk2 = 0;
-    rasters[12].unk2 = 0;
-    rasters[13].unk2 = 0;
-    rasters[14].unk2 = 0;
+    rasters[3].valueFloat = 0;
+    rasters[4].valueFloat = 0;
+    rasters[5].valueFloat = 0;
+    rasters[6].valueFloat = 0;
+    rasters[7].valueFloat = 0;
+    rasters[8].valueFloat = 0;
+    rasters[9].valueFloat = 0;
+    rasters[10].valueFloat = 0;
+    rasters[11].valueFloat = 0;
+    rasters[12].valueFloat = 0;
+    rasters[13].valueFloat = 0;
+    rasters[14].valueFloat = 0;
 }
 
 void WOR_Render_All_GO(struct sWorld* world, struct sGdi_DisplayData* dxdd)
@@ -2135,7 +2135,7 @@ void WOR_Render(struct sWorld* world, struct sGdi_DisplayData* dxdd)
                     if (!newCounter)
                         raster->sumTime += TIM_GetTicksAsInt32() - raster->startTick;
                 }
-                dxdd->rasters[4].unk2 = (float) dxdd->lightList.actualLightNum; // FIXME: ennek mi a típusa? float?
+                dxdd->rasters[4].valueFloat = (float) dxdd->lightList.actualLightNum; // FIXME: ennek mi a típusa? float?
                 WOR_SetCam(view);
                 dxdd->PrepareWaterRendering();
                 SDW_UpdatePositions();

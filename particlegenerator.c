@@ -416,7 +416,7 @@ void PAG_RenderCommon(struct sGameObjectMain* gao, struct sPAGStruct* pag)
         SOFT_AddCurrentObjectInZList(gpst_DX_stDD, gao);
         return;
     }
-    if (pag->renderCnt != gpst_DX_stDD->rasters[4].unk1)
+    if (pag->renderCnt != gpst_DX_stDD->rasters[4].kind)
     {
         if (ENG_gb_EngineRunning && (flags & 0x80u) == 0)
         {
@@ -424,7 +424,7 @@ void PAG_RenderCommon(struct sGameObjectMain* gao, struct sPAGStruct* pag)
             PAG_Generate(gao, pag, TIM_gf_dt);
             dd = gpst_DX_stDD;
         }
-        pag->renderCnt = dd->rasters[4].unk1;
+        pag->renderCnt = dd->rasters[4].kind;
         dd = gpst_DX_stDD;
     }
     if (!pag->triangleNum2)

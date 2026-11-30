@@ -238,7 +238,7 @@ void MAT_DrawIndexedTriangle_MT(tGdi_DisplayData* dxdd, tGEOGRO* geogro, tGEOMAT
                         flags |= 0x20u;
                     dxdd->TextureInit(texElem->texElemIdx, flags, 0);
                     MAT_UV_ComputeAndSetTransform(geogro, triangleChunks, texElem);
-                    gpst_DX_stDD->rasters[9].unk2 += triangleChunks->triangleNum;
+                    gpst_DX_stDD->rasters[9].valueFloat += triangleChunks->triangleNum;
                     dxdd->DrawElementIndexedTriangles(triangleChunks, dxdd->verticesCurrent, (tGeoUVElem*)(bigBuff->UVData), geogro->vertexNum);
                     if (GDI_gi_Diffuse2x && !dxdd->b_CanDiffuse2x())
                     {
@@ -246,7 +246,7 @@ void MAT_DrawIndexedTriangle_MT(tGdi_DisplayData* dxdd, tGEOGRO* geogro, tGEOMAT
                         if (!materialsHaveAlphaBlending)
                             blurFlags = (texElem->subTextureFlags & ~0xA0000u) | 0x50020;
                         dxdd->TextureInit(texElem->texElemIdx, blurFlags, 0);
-                        gpst_DX_stDD->rasters[9].unk2 += triangleChunks->triangleNum;
+                        gpst_DX_stDD->rasters[9].valueFloat += triangleChunks->triangleNum;
                         dxdd->DrawElementIndexedTriangles(triangleChunks, dxdd->verticesCurrent, (tGeoUVElem*)(bigBuff->UVData), geogro->vertexNum);
                     }
                     GDI_gi_Diffuse2x = 0;
@@ -257,7 +257,7 @@ void MAT_DrawIndexedTriangle_MT(tGdi_DisplayData* dxdd, tGEOGRO* geogro, tGEOMAT
                     && (materialsHaveAlphaBlending || transparentObject))
                 {
                     dxdd->TextureInit(-1, 0, 1);
-                    gpst_DX_stDD->rasters[9].unk2 += triangleChunks->triangleNum;
+                    gpst_DX_stDD->rasters[9].valueFloat += triangleChunks->triangleNum;
                     dxdd->DrawElementIndexedTriangles(triangleChunks, dxdd->verticesCurrent, (tGeoUVElem*)(bigBuff->UVData), geogro->vertexNum);
                 }
             }
@@ -273,7 +273,7 @@ void MAT_DrawIndexedTriangle_MT(tGdi_DisplayData* dxdd, tGEOGRO* geogro, tGEOMAT
         bigBuff->vertexColorArray = (int*)bigBuff->data3FinalColorWithShadow;
         dxdd->currGEOMAT = gmat;
         dxdd->TextureInit(-1, 0, 1);
-        gpst_DX_stDD->rasters[9].unk2 += triangleChunks->triangleNum;
+        gpst_DX_stDD->rasters[9].valueFloat += triangleChunks->triangleNum;
         dxdd->DrawElementIndexedTriangles(triangleChunks, dxdd->verticesCurrent, (tGeoUVElem*)(bigBuff->UVData), geogro->vertexNum);
     }
     dxdd->flags &= ~0x12u;
@@ -343,7 +343,7 @@ void MAT_DrawIndexedTriangle(struct sGEOGRO* geogro, struct sGEOMAT* geomat, str
     }
     else if (selectedMaterial->intf->id == 3)
     {
-        gpst_DX_stDD->rasters[9].unk2 += triangleChunks->triangleNum;
+        gpst_DX_stDD->rasters[9].valueFloat += triangleChunks->triangleNum;
         MAT_DrawIndexedTriangle_ST(gpst_DX_stDD, geogro, selectedMaterial, triangleChunks);
     }
     PRO_QPC_RecordTimeDecRef(12);
@@ -444,7 +444,7 @@ void GEO_Render_TransparentTriangles(struct sGdi_DisplayData* dxdd, struct sGEOG
     SOFT_TransformInComputingBuffer(dxdd->bigBuffer, dxdd->verticesCurrent, vertexNum, &dxdd->ct);
     for (; chunk < chunkEnd; chunk++)
     {
-        dxdd->rasters[9].unk2 += chunk->triangleNum;
+        dxdd->rasters[9].valueFloat += chunk->triangleNum;
         chunkMaterial = GEO_GetMaterial((tGEOMAT*)visual->GROMAT, chunk->materialNum);
         points = (Vec3*)dxdd->bigBuffer->data6;
         tri = chunk->triangleChunkElems;

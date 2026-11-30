@@ -779,12 +779,18 @@ void GDI_BeforeDisplay(tGdi_DisplayData* dxdd)
         }
         
         dxdd->Request(1, &dxdd->fog);        
-        ++dxdd->rasters[4].unk1;
+        /* The engine's render count: particle generators, procedural
+           textures and geometry strips each keep their own copy and
+           compare it against this to tell one frame from the next.
+           It lives in the first word of raster 4, which is that
+           raster's display kind, so the row for it reads as
+           whichever kind the count has reached. */
+        ++dxdd->rasters[4].kind;
     }
     // TODO FIXME biztos jók ezek?
-    dxdd->rasters[0].unk2 = (float)dxdd->winWidth;
-    dxdd->rasters[1].unk2 = (float)dxdd->winHeight;
-    dxdd->rasters[2].unk2 = (float)dxdd->rasters[4].unk1;
+    dxdd->rasters[0].valueFloat = (float)dxdd->winWidth;
+    dxdd->rasters[1].valueFloat = (float)dxdd->winHeight;
+    dxdd->rasters[2].valueFloat = (float)dxdd->rasters[4].kind;
 
     CAM_AssignCameraToDevice(&dxdd->ddcs2, &dxdd->ct, dxdd->winWidth, dxdd->winHeight);
     dxdd->SetProjectionMatrix(&dxdd->ct.cam);

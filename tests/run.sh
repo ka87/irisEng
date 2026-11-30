@@ -533,6 +533,7 @@ for one in tests/run_sdl3.sh \
            tests/run_ffmpegtrees.sh \
            tests/projcheck.sh \
            tests/glconvcheck.sh \
+           tests/rastercheck.sh \
            tests/tweakcheck.sh \
            tests/warncheck.sh \
            tests/run_memdebug.sh \

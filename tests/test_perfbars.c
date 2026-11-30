@@ -206,7 +206,7 @@ static void caseFitting(void)
     for (i = 0; i < PFB_RASTERS; i++)
     {
         sums[i] = 1;            /* a value of one, well over a hundredth */
-        names[i].unk1 = 2;
+        names[i].category = 2;
         names[i].name[0] = 0;
         avg[i] = (double)(PFB_RASTERS - i);
     }
@@ -227,14 +227,14 @@ static void caseFitting(void)
     /* A raster with no kind is not a row at all, and nor is one under
        a hundredth. */
     for (i = 0; i < PFB_RASTERS; i++)
-        names[i].unk1 = 0;
+        names[i].category = 0;
     names[order[0]].unk1 = 2;
     names[order[1]].unk1 = 2;
     okEq(PFB_i_Fitting(sums, names, order, PFB_RASTERS, scale, 130.0f),
          PFB_RASTERS, "rasters with no kind are skipped, not counted");
 
     for (i = 0; i < PFB_RASTERS; i++)
-        names[i].unk1 = 2;
+        names[i].category = 2;
     okEq(PFB_i_Fitting(sums, names, order, PFB_RASTERS, 0.001, 130.0f),
          PFB_RASTERS, "and so are the ones under a hundredth");
 }

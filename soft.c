@@ -415,7 +415,7 @@ void SOFT_ZList_Draw()
                             ZList_RLIs = (int*)gpst_DX_stDD->bigBuffer->data3FinalColorWithShadow;
                         }
 
-                        ++gpst_DX_stDD->rasters[11].unk2;
+                        ++gpst_DX_stDD->rasters[11].valueFloat;
 
                         currGao = ((tZListObjElem*)(pCurrZElem->data))->gao;
                         gpst_DX_stDD->drawMaskAllowedStuffCurrent = pCurrZElem->renderingFlags;
@@ -449,7 +449,7 @@ void SOFT_ZList_Draw()
                     else
                     {
 
-                        ++gpst_DX_stDD->rasters[12].unk2;
+                        ++gpst_DX_stDD->rasters[12].valueFloat;
 
                         if (pCurrZElem->renderingFlags != gpst_DX_stDD->drawMaskAllowedStuffCurrent
                             || ZList_Mat != pCurrZElem->geomat

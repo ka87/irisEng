@@ -4,7 +4,7 @@
 int PRO_rasterWindowIsOn = 0; // game doesn't set it explicitly
 int PRO_rasterDetailPage = 0; // --||--
 profilerRasterStructElem* PRO_FirstRasterPtr = NULL; // --||--
-profilerRasterStructElem* pointsToUnkRaster_dword_98F944 = NULL; // --||--
+profilerRasterStructElem* PRO_CurrSubgroup = NULL; // --||--
 profilerRasterStructElem* PRO_CurrRaster = NULL; // --||--
 float gfDBGRasterSetTo60 = 60.0f;
 
@@ -14,71 +14,71 @@ float gfDBGRasterSetTo60 = 60.0f;
    place it belongs -- the names are the engine's own and the other
    renderer's performance display reads the same table. */
 tRasterNames rasterNames[] = {
-    {.name = "MisEng", .unk1 = 1},
-    {.name = "Lig", .unk1 = 2},
-    {.name = "SKN", .unk1 = 2},
-    {.name = "SDW", .unk1 = 2},
-    {.name = "DRW", .unk1 = 2},
-    {.name = "ANIr", .unk1 = 2},
-    {.name = "SRS", .unk1 = 2},
-    {.name = "GFX", .unk1 = 7},
-    {.name = "CVC", .unk1 = 2},
-    {.name = "CSpec", .unk1 = 2},
-    {.name = "CDAlp", .unk1 = 1},
-    {.name = "ANI", .unk1 = 1},
-    {.name = "MAT D", .unk1 = 2},
-    {.name = "Zlst S", .unk1 = 2},
-    {.name = "AI", .unk1 = 1},
-    {.name = "INO", .unk1 = 1},
-    {.name = "Col", .unk1 = 1},
-    {.name = "Rec", .unk1 = 1},
-    {.name = "Eng", .unk1 = 5},
-    {.name = "Dis", .unk1 = 6},
-    {.name = "TxProc", .unk1 = 2},
-    {.name = "Flip", .unk1 = 2},
-    {.name = "MRM", .unk1 = 2},
-    {.name = "1 - DRW", .unk1 = 2},
-    {.name = "GO - DRW", .unk1 = 2},
-    {.name = "SND", .unk1 = 1},
-    {.name = "TAM", .unk1 = 1},
-    {.name = "EngRei", .unk1 = 1},
-    {.name = "WorAct", .unk1 = 1},
-    {.name = "EOT", .unk1 = 1},
-    {.name = "SnP", .unk1 = 1},
-    {.name = "MdF", .unk1 = 1},
-    {.name = "EVE", .unk1 = 1},
-    {.name = "HIE", .unk1 = 1},
-    {.name = "DYN", .unk1 = 1},
-    {.name = "VIEW", .unk1 = 7},
-    {.name = "Visi", .unk1 = 7},
-    {.name = "Lens F", .unk1 = 2},
-    {.name = "FIFO", .unk1 = 6},
-    {.name = "AI - SND", .unk1 = 1},
-    {.name = "IOP", .unk1 = 1},
-    {.name = "VIDEO", .unk1 = 2},
-    {.name = "SPG", .unk1 = 2},
-    {.name = "BigVB", .unk1 = 2},
-    {.name = "GoodVB", .unk1 = 2},
-    {.name = "IndP", .unk1 = 2},
-    {.name = "Sprite", .unk1 = 2},
-    {.name = "Raster", .unk1 = 4},
-    {.name = "Water", .unk1 = 2},
-    {.name = "?????", .unk1 = 2},
-    {.name = "?????", .unk1 = 2},
-    {.name = "?????", .unk1 = 2},
-    {.name = "Morph", .unk1 = 2},
-    {.name = "Total", .unk1 = 7}
+    {.name = "MisEng", .category = 1},
+    {.name = "Lig", .category = 2},
+    {.name = "SKN", .category = 2},
+    {.name = "SDW", .category = 2},
+    {.name = "DRW", .category = 2},
+    {.name = "ANIr", .category = 2},
+    {.name = "SRS", .category = 2},
+    {.name = "GFX", .category = 7},
+    {.name = "CVC", .category = 2},
+    {.name = "CSpec", .category = 2},
+    {.name = "CDAlp", .category = 1},
+    {.name = "ANI", .category = 1},
+    {.name = "MAT D", .category = 2},
+    {.name = "Zlst S", .category = 2},
+    {.name = "AI", .category = 1},
+    {.name = "INO", .category = 1},
+    {.name = "Col", .category = 1},
+    {.name = "Rec", .category = 1},
+    {.name = "Eng", .category = 5},
+    {.name = "Dis", .category = 6},
+    {.name = "TxProc", .category = 2},
+    {.name = "Flip", .category = 2},
+    {.name = "MRM", .category = 2},
+    {.name = "1 - DRW", .category = 2},
+    {.name = "GO - DRW", .category = 2},
+    {.name = "SND", .category = 1},
+    {.name = "TAM", .category = 1},
+    {.name = "EngRei", .category = 1},
+    {.name = "WorAct", .category = 1},
+    {.name = "EOT", .category = 1},
+    {.name = "SnP", .category = 1},
+    {.name = "MdF", .category = 1},
+    {.name = "EVE", .category = 1},
+    {.name = "HIE", .category = 1},
+    {.name = "DYN", .category = 1},
+    {.name = "VIEW", .category = 7},
+    {.name = "Visi", .category = 7},
+    {.name = "Lens F", .category = 2},
+    {.name = "FIFO", .category = 6},
+    {.name = "AI - SND", .category = 1},
+    {.name = "IOP", .category = 1},
+    {.name = "VIDEO", .category = 2},
+    {.name = "SPG", .category = 2},
+    {.name = "BigVB", .category = 2},
+    {.name = "GoodVB", .category = 2},
+    {.name = "IndP", .category = 2},
+    {.name = "Sprite", .category = 2},
+    {.name = "Raster", .category = 4},
+    {.name = "Water", .category = 2},
+    {.name = "?????", .category = 2},
+    {.name = "?????", .category = 2},
+    {.name = "?????", .category = 2},
+    {.name = "Morph", .category = 2},
+    {.name = "Total", .category = 7}
 };
 
 
 void PRO_RasterAdd(profilerRasterStructElem* raster, char* group, char* subgroup, char* module, int kind, float value)
 {
     memset(raster, 0, sizeof(profilerRasterStructElem));
-    raster->unk1 = kind;
+    raster->kind = kind;
     raster->group = group;
     raster->subgroup = subgroup;
     raster->module = module;
-    raster->unk2 = value;
+    raster->valueFloat = value;
     if (DBG_profiler_first_raster)
     {
         DBG_profiler_first_raster->next = raster;
@@ -162,7 +162,7 @@ void ENG_ForceStartRasters()
         // preserved: a byte count stepping a typed pointer, so one raster is cleared and the loop ends
         raster += sizeof(profilerRasterStructElem);
     } while ((char*)raster
-             < (char*)&PRO_RasterGroup.unkRaster1.insideCounter);
+             < (char*)&PRO_RasterGroup.PRO_AfterUserRasters.insideCounter);
 }
 
 void PRO_RecordTimeDecRef(profilerRasterStructElem* raster)

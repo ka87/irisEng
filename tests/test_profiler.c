@@ -69,7 +69,7 @@ typedef struct sSide
     extern int p##PRO_rasterWindowIsOn; \
     extern int p##PRO_rasterDetailPage; \
     extern profilerRasterStructElem* p##PRO_FirstRasterPtr; \
-    extern profilerRasterStructElem* p##pointsToUnkRaster_dword_98F944; \
+    extern profilerRasterStructElem* p##PRO_CurrSubgroup; \
     extern profilerRasterStructElem* p##PRO_CurrRaster; \
     extern float p##gfDBGRasterSetTo60;
 
@@ -82,7 +82,7 @@ DECL(NEW_)
     p##PRO_QPC_RecordTimeDecRef, p##PRO_ClearOneRaster, p##PRO_ClearAllRasters, \
     p##PRO_InitRasters, \
     &p##PRO_rasterWindowIsOn, &p##PRO_rasterDetailPage, &p##PRO_FirstRasterPtr, \
-    &p##pointsToUnkRaster_dword_98F944, &p##PRO_CurrRaster, \
+    &p##PRO_CurrSubgroup, &p##PRO_CurrRaster, \
     &p##gfDBGRasterSetTo60 }
 
 static tSide sides[2] = { SIDE("base", BASE_), SIDE("new", NEW_) };
@@ -148,14 +148,14 @@ static int RasterIndex(const profilerRasterStructElem* p)
 
 typedef struct sRasterShot
 {
-    int unk1;
-    unsigned int unk2bits;
+    int kind;
+    unsigned int valueBits;
     int insideCounter;
-    int unk3s2;
-    int unk7;
+    int spareShort;
+    int pending;
     int startTick;
     int sumTime;
-    int unk10;
+    int lastSumTime;
     int prev;
     int next;
     char group[48];
@@ -197,14 +197,14 @@ static void TakeShot(tShot* s)
     for (i = 0; i < TOTAL; i++)
     {
         profilerRasterStructElem* p = RasterAt(i);
-        s->r[i].unk1 = p->unk1;
-        memcpy(&s->r[i].unk2bits, &p->unk2, 4);
+        s->r[i].kind = p->kind;
+        memcpy(&s->r[i].valueBits, &p->valueFloat, 4);
         s->r[i].insideCounter = p->insideCounter;
-        s->r[i].unk3s2 = p->unk3s2;
-        s->r[i].unk7 = p->unk7;
+        s->r[i].spareShort = p->spareShort;
+        s->r[i].pending = p->pending;
         s->r[i].startTick = p->startTick;
         s->r[i].sumTime = p->sumTime;
-        s->r[i].unk10 = p->unk10;
+        s->r[i].lastSumTime = p->lastSumTime;
         s->r[i].prev = RasterIndex(p->prev);
         s->r[i].next = RasterIndex(p->next);
         CopyName(s->r[i].group, p->group);
@@ -266,12 +266,12 @@ static void CompareCase(const char* name)
         rasterFieldsCompared += 13;
         if (memcmp(a, b, sizeof(tRasterShot)) != 0)
         {
-            sprintf(buf, "%s raster %d: unk1 %d/%d unk2 %08x/%08x cnt %d/%d unk7 %d/%d "
-                         "start %d/%d sum %d/%d unk10 %d/%d prev %d/%d next %d/%d",
-                    name, i, a->unk1, b->unk1, a->unk2bits, b->unk2bits,
-                    a->insideCounter, b->insideCounter, a->unk7, b->unk7,
+            sprintf(buf, "%s raster %d: kind %d/%d value %08x/%08x cnt %d/%d pending %d/%d "
+                         "start %d/%d sum %d/%d lastSumTime %d/%d prev %d/%d next %d/%d",
+                    name, i, a->kind, b->kind, a->valueBits, b->valueBits,
+                    a->insideCounter, b->insideCounter, a->pending, b->pending,
                     a->startTick, b->startTick, a->sumTime, b->sumTime,
-                    a->unk10, b->unk10, a->prev, b->prev, a->next, b->next);
+                    a->lastSumTime, b->lastSumTime, a->prev, b->prev, a->next, b->next);
             Fail("raster", buf);
             if (strcmp(a->group, b->group) || strcmp(a->subgroup, b->subgroup)
                 || strcmp(a->module, b->module))

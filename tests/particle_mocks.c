@@ -451,7 +451,7 @@ void PMOCK_Reset(void)
     memset(PMOCK_rasters, 0, sizeof(PMOCK_rasters));
     /* Not zero, so a render whose generator has not run this frame
        takes the PAG_Update/PAG_Generate path rather than skipping it. */
-    PMOCK_rasters[4].unk1 = 7;
+    PMOCK_rasters[4].kind = 7;
     PMOCK_gfxVisual.GROMAT = NULL;
 }
 

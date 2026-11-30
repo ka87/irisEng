@@ -654,7 +654,7 @@ void GFX_Render(tGfxElem** list, int zlistLock)
     }
     for (elem = *list; elem; elem = next)
     {
-        ++gpst_DX_stDD->rasters[13].unk2;
+        ++gpst_DX_stDD->rasters[13].valueFloat;
         flags = elem->gfxFlags;
         next = elem->prevGfxElem;
         if (flags < 0 && (flags & 8) != 0)
@@ -756,7 +756,7 @@ void GFX_Render(tGfxElem** list, int zlistLock)
         }
         if (!rendered)
             elem->gfxFlags |= 0x80u;
-        ++gpst_DX_stDD->rasters[14].unk2;
+        ++gpst_DX_stDD->rasters[14].valueFloat;
     }
     gpst_DX_stDD->drawMaskAllowedStuffCurrent = savedDrawMask;
     gpst_DX_stDD->flags = savedFlags;

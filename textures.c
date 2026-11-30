@@ -511,9 +511,9 @@ void TEX_Procedural_Update(struct sGdi_DisplayData* dd)
     tTexUploadRequest tur;
 
     gpst_DX_stDD = dd;
-    if (TEXPRO_sul_UpdateCounter != dd->rasters[4].unk1)
+    if (TEXPRO_sul_UpdateCounter != dd->rasters[4].kind)
     {
-        TEXPRO_sul_UpdateCounter = dd->rasters[4].unk1;
+        TEXPRO_sul_UpdateCounter = dd->rasters[4].kind;
         pro = TEX_gdst_Procedural;
         for (i = 0; i < TEX_gi_NbProcedural; ++i, ++pro)
         {
