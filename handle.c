@@ -136,6 +136,13 @@ static int hdl_bucketsGrow(uint32_t want)
     while (newNum * HDL_BUCKET_LOAD_NUM < want * HDL_BUCKET_LOAD_DEN)
         newNum *= HDL_GROW_FACTOR;
 
+    /* Plain calloc, not memory.c's logging wrapper. This file is a
+       leaf on purpose -- common.h and its own header and nothing else
+       -- which is what lets sixteen harnesses compile it as it
+       stands. A dependency on the allocator for the sake of one line
+       in a log would be paid for by every one of them. The caller
+       below keeps the table it had and answers no, which is the part
+       that matters. */
     hdl_buckets = (HDL_Bucket*)calloc(newNum, sizeof(HDL_Bucket));
     if (!hdl_buckets)
     {

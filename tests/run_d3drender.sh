@@ -186,6 +186,10 @@ $CC $CFLAGS -c perfbars.c -o "$OUT/d3drender.pfb.o"
 # tests/run_pngsave.sh, which reads a file back with libpng's own
 # reader.
 $CC $CFLAGS -Ithirdparty/zlib -Ithirdparty/libpng -c pngsave.c -o "$OUT/d3drender.pngsave.o"
+# memory.c's two system-heap wrappers, which the screenshot writer asks
+# for its row pointers through. The real ones live in memory.c, which
+# would bring the pool and the rest of the engine into this link.
+$CC $CFLAGS -c tests/memsys_mocks.c -o "$OUT/d3drender.memsys.o"
 # waterreflect.c is the reflection pass's own share: the mirrored
 # transform, the size threshold and the clip plane. Also a move out
 # of platform/d3drender.c, so the frozen copy still has all three inline.
@@ -212,7 +216,8 @@ $CC $CFLAGS -c tests/test_d3drender.c -o "$OUT/d3drender.drv.o"
 $CC "$OUT/d3drender.new.o" "$OUT/d3drender.uv.o" "$OUT/d3drender.base.o" "$OUT/d3drender.math.o" \
     "$OUT/d3drender.wgmath.o" "$OUT/d3drender.proj.o" "$OUT/d3drender.gvx.o" \
     "$OUT/d3drender.rst.o" "$OUT/d3drender.fog.o" "$OUT/d3drender.gsp.o" "$OUT/d3drender.profiler.o" \
-    "$OUT/d3drender.wms.o" "$OUT/d3drender.pfb.o" "$OUT/d3drender.pngsave.o" "$OUT/libpng.a" \
+    "$OUT/d3drender.wms.o" "$OUT/d3drender.pfb.o" "$OUT/d3drender.pngsave.o" \
+    "$OUT/d3drender.memsys.o" "$OUT/libpng.a" \
     "$OUT/d3drender.wrf.o" "$OUT/d3drender.wsm.o" "$OUT/d3drender.dpb.o" \
     "$OUT/d3drender.mocks.o" "$OUT/d3drender.datapath.o" \
     "$OUT/d3drender.flatlayer.o" "$OUT/d3drender.cbd.o" \

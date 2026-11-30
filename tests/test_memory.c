@@ -800,6 +800,104 @@ static void check_pointer_element_size(void)
         fail("an array of four pointers is not four elements wide");
 }
 
+/* The two wrappers over the system heap, which are not the pool at
+ * all: they hand back exactly what malloc and calloc hand back, and
+ * the one thing they add is a line in the log when the answer is no.
+ *
+ * `mock_reports` is how the log is counted here -- the mock prints
+ * and tallies -- so each part below says how many lines it expects as
+ * well as what it got back.
+ */
+static void check_system_heap(void)
+{
+    void*          p;
+    unsigned char* bytes;
+    int            i;
+
+    printf("-- the system heap, and what it says when it will not\n");
+
+    /* An ordinary request: the memory is usable and nothing is said. */
+    mock_reports = 0;
+    p = MEM_p_Malloc(64, "a test");
+    if (!p)
+        fail("MEM_p_Malloc would not give 64 bytes");
+    else
+        memset(p, 0x5A, 64);
+    if (mock_reports)
+        failn("an allocation that worked said nothing", mock_reports, 0);
+    free(p);
+
+    /* calloc's zeroing is the whole reason a caller picks it, so it
+       is checked rather than assumed. */
+    mock_reports = 0;
+    bytes = (unsigned char*)MEM_p_Calloc(32, 4, "a test");
+    if (!bytes)
+        fail("MEM_p_Calloc would not give 32 lots of 4 bytes");
+    else
+    {
+        for (i = 0; i < 32 * 4; i++)
+        {
+            if (bytes[i] != 0)
+            {
+                fail("MEM_p_Calloc did not zero what it gave");
+                break;
+            }
+        }
+    }
+    if (mock_reports)
+        failn("a calloc that worked said nothing", mock_reports, 0);
+    free(bytes);
+
+    /* A request for nothing. malloc may answer NULL for it quite
+       legitimately, so it cannot be reported as the system running
+       out -- and a caller that computed a size of nought has usually
+       computed the wrong size, which is worth its own line. */
+    mock_reports = 0;
+    if (MEM_p_Malloc(0, "a test") != NULL)
+        fail("MEM_p_Malloc gave something for a request of nothing");
+    if (mock_reports != 1)
+        failn("a request for nothing is said once", mock_reports, 1);
+
+    mock_reports = 0;
+    if (MEM_p_Calloc(0, 16, "a test") != NULL)
+        fail("MEM_p_Calloc gave something for nought of something");
+    if (mock_reports != 1)
+        failn("nought of something is said once", mock_reports, 1);
+
+    mock_reports = 0;
+    if (MEM_p_Calloc(16, 0, "a test") != NULL)
+        fail("MEM_p_Calloc gave something for something of nought");
+    if (mock_reports != 1)
+        failn("something of nought is said once", mock_reports, 1);
+
+    /* And a real refusal. calloc answers NULL for a product that will
+       not fit as well as for memory it has not got, and it does it
+       without asking the system for anything -- which is what makes
+       this the one failure a test can provoke without either a huge
+       mapping or an allocator of its own.
+
+       It is also the case the second figure in the log is there for:
+       this is a caller's arithmetic gone wrong, not a full machine,
+       and the line says so by printing both numbers. */
+    mock_reports = 0;
+    p = MEM_p_Calloc((size_t)-1 / 2u, 4, "a test");
+    if (p != NULL)
+    {
+        fail("MEM_p_Calloc gave something for a product that cannot fit");
+        free(p);
+    }
+    else if (mock_reports != 1)
+        failn("a refusal is said once", mock_reports, 1);
+
+    /* A name is optional, and a wrapper that fell over without one
+       would fall over inside the log line rather than at the call. */
+    mock_reports = 0;
+    if (MEM_p_Malloc(0, NULL) != NULL)
+        fail("a nameless request for nothing gave something");
+    if (mock_reports != 1)
+        failn("and is still said once", mock_reports, 1);
+}
+
 int main(void)
 {
     unsigned long long base;
@@ -823,6 +921,7 @@ int main(void)
     check_tmp();
     check_too_big();
     check_double_free();
+    check_system_heap();
 
     if (failures)
     {

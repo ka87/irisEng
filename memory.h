@@ -141,3 +141,23 @@ BOOL MEM_b_CheckBlockHasBeenFreed(void* ptr);
    block that was overwritten from an address that was never one. */
 void MEM_DescribeBlock(const void* ptr, char* out, unsigned int n);
 BOOL MEM_CloseModule();
+/* The system's heap, with a line in the log when it says no.
+ *
+ * Not the pool above: these two are for the places that want memory
+ * from the system itself, because what they want is outside the
+ * pool's lifetime, larger than the pool should be asked for, or
+ * handed to a library that will free it. They return exactly what
+ * malloc and calloc returned, NULL included; the only thing added is
+ * that a failure is written down, where a plain malloc's was
+ * invisible.
+ *
+ * `what` is a few words naming what the memory was for, and is what
+ * the log line is worth having for. NULL is allowed and says so.
+ *
+ * A request for nothing answers NULL and is logged as its own thing,
+ * because malloc may answer NULL for it quite legitimately and a
+ * caller that computed a size of nought has usually computed the
+ * wrong size.
+ */
+void* MEM_p_Malloc(size_t size, const char* what);
+void* MEM_p_Calloc(size_t count, size_t size, const char* what);

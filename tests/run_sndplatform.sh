@@ -21,6 +21,6 @@ echo "=== sndplatform ==="
 
 $CC -g -O0 -fsanitize=address,undefined -std=gnu11 -fms-extensions \
     -I"$SDL3_INC" -Itests/stub \
-    tests/test_sndplatform.c -o "$OUT/sndplatform" \
+    tests/test_sndplatform.c tests/memsys_mocks.c -o "$OUT/sndplatform" \
     "$SDL3_LIB" -lm -lpthread -ldl
 "$OUT/sndplatform"

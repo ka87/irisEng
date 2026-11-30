@@ -9,6 +9,7 @@
 
 #include "sndplatform.h"
 #include "dbg.h"
+#include "memory.h"
 
 /* 48 kHz stereo, which is what the primary buffer was set to. Every
    voice's own rate is converted to it by the stream. */
@@ -169,11 +170,13 @@ tSplVoice* SPL_p_VoiceCreate(int channels, int freq, int bytes)
     if (!spl_device || bytes <= 0 || (channels != 1 && channels != 2) || freq <= 0)
         return NULL;
 
-    voice = (tSplVoice*)calloc(1, sizeof(*voice));
+    voice = (tSplVoice*)MEM_p_Calloc(1, sizeof(*voice), "a sound voice");
     if (!voice)
         return NULL;
-    voice->pcm = (uint8_t*)calloc(1, (size_t)bytes);
-    voice->pcmUsers = (int*)calloc(1, sizeof(int));
+    voice->pcm = (uint8_t*)MEM_p_Calloc(1, (size_t)bytes,
+                                        "a sound voice's samples");
+    voice->pcmUsers = (int*)MEM_p_Calloc(1, sizeof(int),
+                                         "a sound voice's user count");
     if (!voice->pcm || !voice->pcmUsers)
     {
         free(voice->pcm);
@@ -663,7 +666,7 @@ tSplThread* SPL_p_ThreadStart(int (*body)(void*), void* arg, const char* name)
 
     if (!body || !SPL_l_b_CmdOpen())
         return 0;
-    t = (tSplThread*)calloc(1, sizeof(*t));
+    t = (tSplThread*)MEM_p_Calloc(1, sizeof(*t), "a sound thread");
     if (!t)
         return 0;
     t->body = body;

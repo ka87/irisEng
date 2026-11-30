@@ -40,6 +40,10 @@ echo "=== GL overlay pass ==="
 $CC $CFLAGS -fsanitize=address -c tests/test_gloverlay.c -o "$OUT/wgo.drv.o"
 $CC $CFLAGS -fsanitize=address -c platform/glload.c -o "$OUT/wgo.load.o"
 $CC $CFLAGS -fsanitize=address -c platform/glshader.c -o "$OUT/wgo.shader.o"
+# memory.c's two system-heap wrappers, which the renderer and the shader
+# loader ask for memory through. The real ones live in memory.c, which
+# would bring the pool and most of the engine with it.
+$CC $CFLAGS -fsanitize=address -c tests/memsys_mocks.c -o "$OUT/wgo.memsys.o"
 $CC $CFLAGS -fsanitize=address -c datapath.c -o "$OUT/wgo.datapath.o"
 # The real camera fitting, vertex building and matrix helpers, which
 # are arithmetic with nothing to stand in for. math.c comes with them
@@ -96,5 +100,6 @@ $CC $CFLAGS -fsanitize=address -c math.c -o "$OUT/wgo.math.o"
 $CC -fsanitize=address "$OUT/wgo.drv.o" "$OUT/wgo.load.o" "$OUT/wgo.shader.o" \
     "$OUT/wgo.datapath.o" "$OUT/wgo.proj.o" "$OUT/wgo.gvx.o" \
     "$OUT/wgo.rst.o" "$OUT/wgo.dpb.o" "$OUT/wgo.fog.o" "$OUT/wgo.cbd.o" "$OUT/wgo.aem.o" "$OUT/wgo.aec.o" "$OUT/wgo.aef.o" "$OUT/wgo.wms.o" "$OUT/wgo.wrf.o" "$OUT/wgo.wsm.o" "$OUT/wgo.afd.o" "$OUT/wgo.ahu.o" "$OUT/wgo.amo.o" "$OUT/wgo.az2.o" "$OUT/wgo.gsp.o" \
-    "$OUT/wgo.wgmath.o" "$OUT/wgo.math.o" -o "$OUT/wgo" -lm
+    "$OUT/wgo.wgmath.o" "$OUT/wgo.math.o" "$OUT/wgo.memsys.o" \
+    -o "$OUT/wgo" -lm
 "$OUT/wgo"

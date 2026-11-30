@@ -1,6 +1,7 @@
 #include "sideload.h"
 #include "dbg.h"
 #include "datapath.h"
+#include "memory.h"
 
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_stdinc.h>
@@ -285,7 +286,7 @@ char* SIDE_pc_ReadByKey(uint32_t key, int* sizeRet)
     /* One byte over, for the same reason BIG_pc_ReadFileTmp asks for
        len + 1: a reader that runs to the end of the block and looks
        once more stays inside the allocation. */
-    buffer = (char*)malloc((size_t)size + 1);
+    buffer = (char*)MEM_p_Malloc((size_t)size + 1, "a sideloaded file");
     if (!buffer)
     {
         fclose(fh);

@@ -26,6 +26,9 @@ mkdir -p "$OUT"
 echo "=== the screenshot's file ==="
 $CC $CFLAGS -fsanitize=address,undefined -Ithirdparty/zlib \
     -Ithirdparty/libpng -c tests/test_pngsave.c -o "$OUT/pngsave.drv.o"
-$CC -fsanitize=address,undefined "$OUT/pngsave.drv.o" "$OUT/libpng.a" -lm \
-    -o "$OUT/pngsave"
+# memory.c's two system-heap wrappers, which the row pointers are asked
+# for through. The real ones would bring the whole engine in.
+$CC $CFLAGS -c tests/memsys_mocks.c -o "$OUT/pngsave.memsys.o"
+$CC -fsanitize=address,undefined "$OUT/pngsave.drv.o" "$OUT/pngsave.memsys.o" \
+    "$OUT/libpng.a" -lm -o "$OUT/pngsave"
 "$OUT/pngsave"
