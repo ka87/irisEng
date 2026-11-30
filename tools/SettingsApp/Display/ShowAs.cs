@@ -66,20 +66,5 @@ namespace IrisEngSettings
             return BorderlessFullscreen;
         }
 
-        /// What the chosen resolution does under this one, for the
-        /// line at the bottom of the window. The resolution is always
-        /// written -- it means something again as soon as another of
-        /// these is chosen -- but it is not always read.
-        public string ModeNote
-        {
-            get
-            {
-                if (this == BorderlessFullscreen)
-                    return "the screen's own resolution is used, not the one chosen here";
-                if (this == InAWindow)
-                    return "the chosen resolution sizes the window; its refresh rate is not used";
-                return "the chosen resolution and refresh rate are the mode taken";
-            }
-        }
     }
 }

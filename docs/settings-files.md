@@ -121,10 +121,18 @@ because `windowed` is the engine's own flag and has always been:
 Borderless is the default because it is what fullscreen means to a
 player now: it alt-tabs without a mode change, it does not black the
 screen on the way in or out, and a second monitor carries on working.
-It takes the whole of the chosen screen at the desktop's own
-resolution, so `width`, `height` and `refresh` are not read under it —
-they are still written, and mean something again the moment one of the
-other two is chosen.
+
+**It takes the chosen screen's own resolution, asked for at the time,
+and `width`, `height` and `refresh` are not read under it at all** —
+not even to size the window on the way in, which `PLT_b_Open` takes
+from the screen's current mode instead. They are still written, and
+mean something again the moment one of the other two is chosen: the
+window's size in windowed mode, and the mode to take in an exclusive
+one.
+
+`refresh` belongs to an exclusive mode alone. A window is drawn on the
+desktop's own vertical blank and has no mode of its own, so the
+settings application writes no rate for it, and nothing reads one.
 
 `PLT_i_HowToShow` is the one place the three come together, and both
 renderers ask it, so they cannot disagree. A debugger being attached
