@@ -29,6 +29,9 @@
 #include "../soft.h"
 #include "../dbg.h"
 #include "../platform.h"
+#include "../engine.h"
+#include "../settings.h"
+#include "syscompat.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -512,6 +515,40 @@ int GL_Init(HWND hwnd, struct sGdi_DisplayData* dd)
         DBG_OutputDebugString("GL: there is no window to draw on\n");
         return 0;
     }
+    /* The display mode, before anything reads a size off the window.
+     *
+       This renderer has no exclusive mode of its own to take -- the
+       other one asks its device for one -- so SDL's fullscreen is
+       what the engine's windowed flag means here, and it is taken on
+       the screen and at the refresh rate the player chose. The size
+       is the same one the window was made at, which is where the
+       settings' width and height already arrived.
+
+       The debugger rule is the other renderer's, for the same reason:
+       a mode change under a debugger wedges the machine, so a debugged
+       run stays in its window whatever the settings say.
+
+       The size comes from the settings rather than from the window,
+       even though the window was made at that size: a window's size is
+       in the desktop's own units and a display mode is in pixels, and
+       on a scaled desktop those are different numbers. What the player
+       chose was a mode off a list, so a mode is what to ask for. The
+       window's pixel size stands in where they chose nothing. */
+    if (!ENG_WindowedMode && !PLT_b_DebuggerAttached())
+    {
+        int width = 0;
+        int height = 0;
+        int refresh = 0;
+
+        if (!SET_b_DisplayWidth(&width) || !SET_b_DisplayHeight(&height)
+            || width <= 0 || height <= 0)
+            SDL_GetWindowSizeInPixels(gl_state.window, &width, &height);
+        if (!SET_b_DisplayRefresh(&refresh))
+            refresh = 0;        /* PLT_b_Fullscreen asks at its ceiling */
+        if (!PLT_b_Fullscreen(width, height, refresh))
+            DBG_OutputDebugString("GL: staying in the window\n");
+    }
+
     gl_state.context = GL_l_p_MakeContext(gl_state.window);
     if (!gl_state.context)
         return 0;

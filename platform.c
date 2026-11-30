@@ -28,6 +28,39 @@ static int         plt_up;
    it is and what it is not. */
 HWND MAI_gh_MainWindow;
 
+/* The screen the settings name, as the id SDL knows it by, or 0 when
+   they name none or name one that is not there.
+ *
+   The stored number is an index into whatever list the renderer that
+   reads it enumerates -- a Direct3D adapter ordinal under that
+   renderer and a display index here -- and the two are the same
+   number only by luck. That is why the settings application
+   enumerates through the renderer that has been chosen rather than
+   through whichever one the platform happens to offer: the index it
+   writes has to mean something to the renderer that will read it. */
+static SDL_DisplayID PLT_l_ChosenDisplay(void)
+{
+    SDL_DisplayID* list;
+    SDL_DisplayID  id = 0;
+    int            count = 0;
+    int            want;
+
+    if (!SET_b_DisplayAdapter(&want) || want < 0)
+        return 0;
+
+    list = SDL_GetDisplays(&count);
+    if (!list)
+        return 0;
+    if (want < count)
+        id = list[want];
+    else
+        DBG_OutputDebugString("PLT: the settings ask for screen %d, and there "
+                              "%s %d\n", want,
+                              count == 1 ? "is only" : "are only", count);
+    SDL_free(list);
+    return id;
+}
+
 void PLT_WindowSettings(int* width, int* height, int* windowed)
 {
     int value;
@@ -136,11 +169,94 @@ int PLT_b_Open(const char* title, int width, int height)
         return 0;
     }
 
+    /* On the screen the settings name. SDL puts a new window on the
+       primary display, so a player who has set the game to their
+       second monitor had it open on the first -- and a renderer that
+       then takes a mode does it on whichever screen the window turned
+       out to be on. */
+    {
+        SDL_DisplayID id = PLT_l_ChosenDisplay();
+
+        if (id)
+            SDL_SetWindowPosition(plt_window,
+                                  SDL_WINDOWPOS_CENTERED_DISPLAY(id),
+                                  SDL_WINDOWPOS_CENTERED_DISPLAY(id));
+    }
+
     /* The old procedure hid the cursor on the first mouse message it
        saw. Said once here instead, which is the same thing without
        waiting for a mouse to move. */
     SDL_HideCursor();
     SDL_ShowWindow(plt_window);
+    return 1;
+}
+
+int PLT_b_Fullscreen(int width, int height, int refresh)
+{
+    SDL_DisplayID   id;
+    SDL_DisplayMode mode;
+
+    if (!plt_window)
+        return 0;
+
+    /* The screen the settings name, and the one the window is on when
+       they name none. */
+    id = PLT_l_ChosenDisplay();
+    if (!id)
+        id = SDL_GetDisplayForWindow(plt_window);
+    if (!id)
+    {
+        DBG_OutputDebugString("PLT: no screen to go fullscreen on: %s\n",
+                              SDL_GetError());
+        return 0;
+    }
+
+    /* The ceiling, whatever the file says. The settings application
+       offers nothing above it either, so this is for a file that was
+       edited by hand -- and for the player who has chosen no refresh
+       rate at all, who gets asked for at the ceiling rather than at
+       whatever the screen's fastest mode happens to be. */
+    if (refresh <= 0 || refresh > PLT_C_MAXREFRESH)
+    {
+        if (refresh > PLT_C_MAXREFRESH)
+            DBG_OutputDebugString("PLT: %d Hz asked for; %d is the most this "
+                                  "asks for\n", refresh, PLT_C_MAXREFRESH);
+        refresh = PLT_C_MAXREFRESH;
+    }
+
+    if (!SDL_GetClosestFullscreenDisplayMode(id, width > 0 ? width : 640,
+                                             height > 0 ? height : 480,
+                                             (float)refresh, false, &mode))
+    {
+        DBG_OutputDebugString("PLT: that screen has no mode near %dx%d at "
+                              "%d Hz: %s\n", width, height, refresh,
+                              SDL_GetError());
+        return 0;
+    }
+
+    if (!SDL_SetWindowFullscreenMode(plt_window, &mode)
+        || !SDL_SetWindowFullscreen(plt_window, true))
+    {
+        DBG_OutputDebugString("PLT: %dx%d at %.0f Hz was refused: %s\n",
+                              mode.w, mode.h, mode.refresh_rate,
+                              SDL_GetError());
+        return 0;
+    }
+
+    /* Both of those are requests rather than changes: the window
+       takes the mode when the system gets round to it, and the size
+       the renderer is about to read its viewport from would otherwise
+       still be the window's old one. */
+    SDL_SyncWindow(plt_window);
+
+    DBG_OutputDebugString("PLT: fullscreen %dx%d at %.0f Hz\n",
+                          mode.w, mode.h, mode.refresh_rate);
+    /* A screen with nothing at or below the ceiling gets its slowest
+       mode and is worth a line, because the pacing that follows is
+       then not what was asked for. */
+    if (mode.refresh_rate > (float)PLT_C_MAXREFRESH + 0.5f)
+        DBG_OutputDebugString("PLT: that screen offers nothing at or below "
+                              "%d Hz\n", PLT_C_MAXREFRESH);
     return 1;
 }
 

@@ -55,7 +55,13 @@ static tDatSetting set_mipmapping;
 static tDatSetting set_windowed;
 static tDatSetting set_width;
 static tDatSetting set_height;
+static tDatSetting set_refresh;
+/* Two, because [render] is in both files and the player's answer wins
+   over the install's preference. Kept apart rather than letting the
+   later read overwrite the earlier, so the precedence is this
+   module's rule and not an accident of which file is opened first. */
 static char      set_backend[SET_NAMEMAX];
+static char      set_userBackend[SET_NAMEMAX];
 static int       set_binarized;
 static tDatVideo set_videos[SET_MAXVIDEOS];
 static int       set_videoNum;
@@ -208,7 +214,7 @@ static void SET_l_AddVideo(unsigned id, const char* file)
     set_videoNum++;
 }
 
-static void SET_l_Setting(int section, char* key, char* value)
+static void SET_l_Setting(int which, int section, char* key, char* value)
 {
     unsigned id;
 
@@ -228,7 +234,8 @@ static void SET_l_Setting(int section, char* key, char* value)
     if (section == SET_SECTION_RENDER)
     {
         if (SET_l_b_SameWord(key, "backend"))
-            SET_l_CopyName(set_backend, value);
+            SET_l_CopyName(which == SET_FILE_USER ? set_userBackend
+                                                  : set_backend, value);
         else
             DBG_OutputDebugString("%s: [render] has no setting \"%s\"\n",
                                   set_reading, key);
@@ -243,7 +250,8 @@ static void SET_l_Setting(int section, char* key, char* value)
             { "mipmapping", &set_mipmapping },
             { "windowed",   &set_windowed },
             { "width",      &set_width },
-            { "height",     &set_height }
+            { "height",     &set_height },
+            { "refresh",    &set_refresh }
         };
         int i;
 
@@ -289,12 +297,13 @@ static void SET_l_Reset(void)
 {
     static tDatSetting* const display[] = {
         &set_adapter, &set_mode, &set_zbuffer, &set_mipmapping,
-        &set_windowed, &set_width, &set_height
+        &set_windowed, &set_width, &set_height, &set_refresh
     };
     int i;
 
     set_bigFile[0] = '\0';
     set_backend[0] = '\0';
+    set_userBackend[0] = '\0';
     set_binarized = 0;
     set_videoNum = 0;
     /* The display settings as well, which nothing used to clear
@@ -368,6 +377,16 @@ static void SET_l_Read(const char* path, const char* shown, int which)
                         " and is ignored here\n", set_reading, SET_USERFILE);
                 }
             }
+            else if (SET_l_b_SameWord(s, "render"))
+            {
+                /* The one section both files may carry. Which
+                   renderer to draw through is the player's choice to
+                   make and change, and the install's to have an
+                   opinion about; SET_pc_Backend settles which of the
+                   two is in force, so neither file has to be read
+                   before the other for the answer to come out right. */
+                section = SET_SECTION_RENDER;
+            }
             else if (which == SET_FILE_USER)
             {
                 /* And the other way about: the install's sections are
@@ -382,8 +401,6 @@ static void SET_l_Read(const char* path, const char* shown, int which)
                 section = SET_SECTION_DATA;
             else if (SET_l_b_SameWord(s, "video"))
                 section = SET_SECTION_VIDEO;
-            else if (SET_l_b_SameWord(s, "render"))
-                section = SET_SECTION_RENDER;
             else
             {
                 section = SET_SECTION_NONE;
@@ -401,7 +418,7 @@ static void SET_l_Read(const char* path, const char* shown, int which)
             continue;
         }
         *eq = '\0';
-        SET_l_Setting(section, SET_l_pc_Trim(s),
+        SET_l_Setting(which, section, SET_l_pc_Trim(s),
                       SET_l_pc_Unquote(SET_l_pc_Trim(eq + 1)));
     }
 
@@ -455,6 +472,7 @@ SET_DISPLAY_READER(SET_b_DisplayMipMapping, set_mipmapping)
 SET_DISPLAY_READER(SET_b_DisplayWindowed,   set_windowed)
 SET_DISPLAY_READER(SET_b_DisplayWidth,      set_width)
 SET_DISPLAY_READER(SET_b_DisplayHeight,     set_height)
+SET_DISPLAY_READER(SET_b_DisplayRefresh,    set_refresh)
 
 const char* SET_pc_BigFile(void)
 {
@@ -463,6 +481,12 @@ const char* SET_pc_BigFile(void)
 
 const char* SET_pc_Backend(void)
 {
+    /* The player's answer first. An install that would rather have
+       one renderer still says so in engine.ini, and that is what a
+       player who has never chosen gets -- but a player who has chosen
+       is not overruled by the install they chose it on. */
+    if (set_userBackend[0])
+        return set_userBackend;
     return set_backend[0] ? set_backend : NULL;
 }
 

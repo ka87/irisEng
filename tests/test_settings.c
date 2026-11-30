@@ -116,21 +116,28 @@ int DPT_b_UserPath(const char* name, char* out, size_t n)
 /* ------------------------------------------------------------ the driver */
 
 #define TMP "tests/build/settings_case.ini"
+/* A second one, for the cases that need both files at once -- which
+   is [render], the one section they may both carry. */
+#define TMP2 "tests/build/settings_case_user.ini"
 
-/* Writes an ini and reads it back through the module. */
-static void load(const char* text)
+static void writeFile(const char* path, const char* text)
 {
-    FILE* f = fopen(TMP, "wb");
+    FILE* f = fopen(path, "wb");
 
     if (!f)
     {
-        printf("  FAIL cannot write %s\n", TMP);
+        printf("  FAIL cannot write %s\n", path);
         fails++;
         return;
     }
     fwrite(text, 1, strlen(text), f);
     fclose(f);
+}
 
+/* Writes an ini and reads it back through the module. */
+static void load(const char* text)
+{
+    writeFile(TMP, text);
     dmLogLen = 0;
     SET_l_Reset();
     SET_l_Read(TMP, SET_INIFILE, SET_FILE_ENGINE);
@@ -141,17 +148,7 @@ static void load(const char* text)
    part of what it is saying. */
 static void loadUser(const char* text)
 {
-    FILE* f = fopen(TMP, "wb");
-
-    if (!f)
-    {
-        printf("  FAIL cannot write %s\n", TMP);
-        fails++;
-        return;
-    }
-    fwrite(text, 1, strlen(text), f);
-    fclose(f);
-
+    writeFile(TMP, text);
     dmLogLen = 0;
     SET_l_Reset();
     SET_l_Read(TMP, SET_USERFILE, SET_FILE_USER);
@@ -184,7 +181,8 @@ static void theDisplaySettings(void)
          "mipmapping = 0\n"
          "windowed = 1\n"
          "width = 1280\n"
-         "height = 720\n");
+         "height = 720\n"
+         "refresh = 60\n");
 
     v = -1; okInt(SET_b_DisplayAdapter(&v) && v == 1, 1, "the adapter");
     v = -1; okInt(SET_b_DisplayMode(&v) && v == 7, 1, "the mode");
@@ -193,7 +191,18 @@ static void theDisplaySettings(void)
     v = -1; okInt(SET_b_DisplayWindowed(&v) && v == 1, 1, "windowed");
     v = -1; okInt(SET_b_DisplayWidth(&v) && v == 1280, 1, "the width");
     v = -1; okInt(SET_b_DisplayHeight(&v) && v == 720, 1, "the height");
+    v = -1; okInt(SET_b_DisplayRefresh(&v) && v == 60, 1, "the refresh rate");
     okInt(dmLogLen, 0, "and nothing to complain about");
+
+    /* The refresh rate is read as written. What the most of it is is
+       the renderer's question and not the reader's: the cap lives
+       where the mode is asked for, so a file that was edited by hand
+       is capped rather than being mistrusted here. */
+    loadUser("[display]\nrefresh = 144\n");
+    v = -1; okInt(SET_b_DisplayRefresh(&v) && v == 144, 1,
+                  "and a high one is carried across as it stands");
+    okInt(SET_b_DisplayWidth(NULL), 0,
+          "with the settings it does not mention left unset");
 }
 
 static void theSpecialArray(void)
@@ -517,6 +526,63 @@ static void theRenderer(void)
     okStr(SET_pc_Backend(), NULL, "a second read clears it");
 }
 
+/* [render] is the one section both files may carry, and the player's
+   wins.
+ *
+ * Written as one reset and two reads, which is what SET_InitModule
+ * does: the order the two files are read in must not decide the
+ * answer, so both orders are tried.
+ */
+static void theRendererIsThePlayersToChange(void)
+{
+    printf("-- the renderer is the player's choice, over the install's\n");
+
+    /* the install's file, then the player's */
+    writeFile(TMP, "[render]\nbackend = d3d\n");
+    writeFile(TMP2, "[render]\nbackend = gl\n");
+    dmLogLen = 0;
+    SET_l_Reset();
+    SET_l_Read(TMP, SET_INIFILE, SET_FILE_ENGINE);
+    SET_l_Read(TMP2, SET_USERFILE, SET_FILE_USER);
+    okStr(SET_pc_Backend(), "gl", "the player's choice is what is asked for");
+    okInt(dmLogLen, 0, "and [render] in the player's file is not complained about");
+
+    /* and the other way round, which must come out the same */
+    dmLogLen = 0;
+    SET_l_Reset();
+    SET_l_Read(TMP2, SET_USERFILE, SET_FILE_USER);
+    SET_l_Read(TMP, SET_INIFILE, SET_FILE_ENGINE);
+    okStr(SET_pc_Backend(), "gl",
+          "whichever order the two files are read in");
+
+    /* the install's alone, which is what a player who has never
+       chosen gets */
+    dmLogLen = 0;
+    SET_l_Reset();
+    SET_l_Read(TMP, SET_INIFILE, SET_FILE_ENGINE);
+    okStr(SET_pc_Backend(), "d3d",
+          "a player who has not chosen gets the install's preference");
+
+    /* and the player's alone, which is the ordinary case: an install
+       that says nothing and a player who has pressed Save */
+    dmLogLen = 0;
+    SET_l_Reset();
+    SET_l_Read(TMP2, SET_USERFILE, SET_FILE_USER);
+    okStr(SET_pc_Backend(), "gl", "or the player's own with no install opinion");
+
+    /* an empty value in the player's file is not a choice, so it does
+       not overrule the install's */
+    writeFile(TMP2, "[render]\nbackend =\n");
+    dmLogLen = 0;
+    SET_l_Reset();
+    SET_l_Read(TMP, SET_INIFILE, SET_FILE_ENGINE);
+    SET_l_Read(TMP2, SET_USERFILE, SET_FILE_USER);
+    okStr(SET_pc_Backend(), "d3d",
+          "and an empty choice leaves the install's standing");
+
+    remove(TMP2);
+}
+
 static void mistakesAreReported(void)
 {
     load("[data]\nbigfle = typo.bf\n");
@@ -645,6 +711,7 @@ int main(void)
     videoIds();
     idsAreThirtyTwoBitKeys();
     theRenderer();
+    theRendererIsThePlayersToChange();
     mistakesAreReported();
     theLimits();
     readingAgainStartsClean();

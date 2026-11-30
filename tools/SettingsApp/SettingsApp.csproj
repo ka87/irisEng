@@ -17,26 +17,22 @@
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
 
-  <!-- The engine is 32-bit on Windows, and an adapter can offer a
-       different mode list to a 32-bit caller than to a 64-bit one.
-       The stored mode is an index into that list, so this has to ask
-       as the engine will.
+  <!-- No bitness and no runtime identifier.
 
-       Both properties, not one: PlatformTarget settles the assembly
-       and the runtime identifier settles the architecture of the .exe
-       the SDK generates to launch it. A runtime identifier does not
-       mean self-contained; this stays framework-dependent, as it was,
-       and the README says what that asks of the machine it runs on.
+       This used to pin itself to x86 and win-x86, because the engine
+       was 32-bit on Windows and an adapter can offer a different mode
+       list to a 32-bit caller than to a 64-bit one: the stored mode is
+       an index into that list, so the program had to ask as the engine
+       would. The engine runs as 64-bit now, and the default build is
+       the same bitness as the machine it is built on -- which is the
+       engine's. Pinning it to x86 would now be the thing that made the
+       two disagree.
 
-       There is no such thing off Windows. .NET has no 32-bit Linux
-       runtime, and it does not matter there: the engine's OpenGL path
-       reads the width and the height, not an index into anyone's
-       list. -->
-  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
-    <PlatformTarget>x86</PlatformTarget>
-    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
-    <SelfContained>false</SelfContained>
-  </PropertyGroup>
+       Nothing here is Windows-only either. The window is Avalonia, the
+       Direct3D backend is plain P/Invoke that is only ever called on
+       Windows, and the OpenGL backend asks SDL, the system or the
+       kernel. So there is no condition on the operating system and no
+       second property group: one build, both platforms. -->
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.10" />

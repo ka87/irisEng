@@ -1,10 +1,52 @@
 #include "glshader.h"
 #include "../datapath.h"
 #include "../dbg.h"
+#include "../platform.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* Whether the player has already been told that a shader file cannot
+   be read.
+ *
+ * A game whose shaders folder is missing or incomplete fails every
+ * program it tries to load -- there are more than a dozen -- and a
+ * dozen message boxes one after another is not a better message than
+ * one. The log still carries every file by name; the box names the
+ * first, which is the one worth acting on.
+ */
+static int gl_saidAboutAShaderFile;
+
+/* A shader file that cannot be used, said in the log always and to
+   the player once.
+ *
+ * It is worth a box rather than a log line because of what the
+ * symptom is otherwise: the loader declines, the renderer carries on
+ * with no program bound, and the game draws a black screen with
+ * nothing on screen to say why. An install missing its shaders is not
+ * something a player can be expected to work out from that.
+ */
+static void GL_l_SayFileTrouble(const char* name, const char* path,
+                                const char* why)
+{
+    char text[768];
+
+    DBG_OutputDebugString("GL: %s: %s\n", path ? path : name, why);
+    if (gl_saidAboutAShaderFile)
+        return;
+    gl_saidAboutAShaderFile = 1;
+
+    snprintf(text, sizeof(text),
+             "The OpenGL renderer cannot read one of its shader files, so it "
+             "has nothing to draw with.\n\n"
+             "%s\n%s\n\n"
+             "The shaders belong in a shaders folder beside the game's data. "
+             "Putting that folder back, or choosing another renderer in the "
+             "settings application, is the way on.",
+             path ? path : name, why);
+    PLT_Message("IRISEngine", text, 1);
+}
 
 /* Reads a whole shader file into buf. Returns its length, or -1. */
 static int GL_l_i_ReadFile(const char* name, char* buf, int max)
@@ -15,13 +57,14 @@ static int GL_l_i_ReadFile(const char* name, char* buf, int max)
 
     if (!DPT_b_DataPath("shaders", name, path, sizeof(path)))
     {
-        DBG_OutputDebugString("GL: cannot work out where %s should be\n", name);
+        GL_l_SayFileTrouble(name, NULL, "there is no working out where this "
+                                        "should be");
         return -1;
     }
     f = fopen(path, "rb");
     if (!f)
     {
-        DBG_OutputDebugString("GL: no %s\n", path);
+        GL_l_SayFileTrouble(name, path, "there is no such file");
         return -1;
     }
     n = (int)fread(buf, 1, (size_t)max - 1, f);
@@ -34,14 +77,17 @@ static int GL_l_i_ReadFile(const char* name, char* buf, int max)
        wrong thing. */
     if (n == max - 1)
     {
-        DBG_OutputDebugString("GL: %s is longer than %d bytes\n", name, max - 1);
+        char why[64];
+
+        snprintf(why, sizeof(why), "it is longer than %d bytes", max - 1);
         fclose(f);
+        GL_l_SayFileTrouble(name, path, why);
         return -1;
     }
     fclose(f);
     if (n == 0)
     {
-        DBG_OutputDebugString("GL: %s is empty\n", name);
+        GL_l_SayFileTrouble(name, path, "it is empty");
         return -1;
     }
     return n;

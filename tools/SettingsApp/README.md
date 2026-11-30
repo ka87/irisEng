@@ -1,11 +1,12 @@
 # irisEng settings
 
-Writes the display settings the engine reads when it starts into the
-`[display]` section of `settings.ini`, in the player's own folder
-beside the saves. Without them it stops with
-"Application settings not correctly set or invalid" before opening a
-window, and a wrong depth format or display mode shows up later as
-"IDirect3D9_CreateDevice failed".
+Writes the settings the engine reads when it starts that belong to the
+player rather than to the install: the `[display]` section of
+`settings.ini` in the player's own folder beside the saves, and the
+renderer to draw through. Without the display settings the Direct3D
+renderer stops with "Application settings not correctly set or invalid"
+before opening a window, and a wrong depth format or display mode shows
+up later as "IDirect3D9_CreateDevice failed".
 
 It used to write these as registry values under
 `HKEY_CURRENT_USER\Software\IRISEng`, and then into `engine.ini`
@@ -20,70 +21,94 @@ and `engine.ini` is the install's file rather than the player's -- a
 Produces `irisEngSettings`, or `irisEngSettings.exe` on Windows. It is
 an Avalonia program on .NET 10 and runs on Windows and on Linux.
 
-On Windows it builds x86, because an adapter can offer a different
-mode list to a 32-bit caller and the engine is 32-bit -- the stored
-mode is an index into that list. Off Windows there is no such
-constraint and .NET has no 32-bit Linux runtime anyway; nothing there
-stores an index.
+No bitness is pinned. It used to build x86 on Windows, because an
+adapter can offer a different mode list to a 32-bit caller and the
+engine was 32-bit -- the stored mode is an index into that list. The
+engine runs as 64-bit now, and the default build is the same bitness as
+the machine, which is the engine's.
 
 It is a framework-dependent build, so the machine needs the **.NET 10
-runtime**: the desktop runtime and specifically the **x86** one on
-Windows, which is a separate download from the x64. That is a change
-from the .NET Framework 4.8 version, which ran on what Windows already
-had. To hand someone the program without asking them to install
-anything:
+desktop runtime**. That is a change from the .NET Framework 4.8
+version, which ran on what Windows already had. To hand someone the
+program without asking them to install anything:
 
-    dotnet publish -c Release -r win-x86   --self-contained true -p:PublishSingleFile=true
+    dotnet publish -c Release -r win-x64   --self-contained true -p:PublishSingleFile=true
     dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true
+
+## The renderer decides what the rest of the window shows
+
+The first control is the renderer, and it is not just another setting
+to write: the screens and the resolutions are enumerated through the
+renderer that has been chosen, because the numbers that get written are
+only meaningful to the renderer that will read them. A `mode` is an
+index into Direct3D's own list; a depth format is Direct3D's idea
+rather than a property of the screen.
+
+Direct3D is offered on Windows only. It is not built anywhere else, and
+asking the engine for a renderer that cannot run leaves it drawing
+through OpenGL anyway.
+
+The choice goes into `[render]` in the player's own file, and wins over
+the `backend` in the install's `engine.ini` -- so a player changes
+renderer here without an installed file being edited, and a player who
+has never chosen gets whatever the install asked for.
+
+A file naming a renderer this machine has not got -- `d3d` read on
+Linux -- shows as the one it does have, and saving writes that. This is
+the one setting a dual boot cannot keep both halves of, the key holding
+one name; the depth format and the mip-mapping flag are written back
+untouched instead, which is what that is for.
 
 ## Where the modes come from
 
-Two backends, because they answer for two renderers rather than being
-two ways of asking the same question.
+**Direct3D 9**, when that renderer is chosen, which is also where the
+depth-buffer formats and the mip-mapping flag come from. The `mode`
+stored is an index into Direct3D's own list of X8R8G8B8 modes.
 
-**Windows** asks Direct3D 9, because the engine's Direct3D renderer is
-what reads the answer, and the `mode` it stores is an index into
-Direct3D's own list of X8R8G8B8 modes. It also offers the depth-buffer
-formats that adapter supports, and the mip-mapping flag.
-
-**Linux** asks SDL first and the kernel second:
+**OpenGL** asks three things in turn:
 
 - **SDL** is the same library the engine opens its window with, so its
   list is the one that will actually be honoured, and it is the only
-  one of the two that speaks both X11 and Wayland. Wayland has no
+  one of the three that speaks both X11 and Wayland. Wayland has no
   protocol for a client to ask a monitor what modes it has -- the
   compositor tells the toolkit, and SDL is the toolkit.
-- **`/sys/class/drm`** is the fallback, for a machine with no
-  `libSDL3.so` installed -- which is most of them, since the engine
-  links SDL statically and so does not leave one about. It is the
-  driver's own mode list, needs nothing installed, and is readable
-  with no display server running at all. It carries sizes but no
-  refresh rates, which is enough: the engine does not store one.
+- **The system's own list** is next, which is what SDL is reading when
+  it answers: Windows' display settings, through `EnumDisplayDevices`
+  and `EnumDisplaySettings`. The adapter's description there is the
+  card, which is what the window shows for a screen. Only the 32-bit
+  modes are offered, because that is the format the engine's window
+  asks for.
+- **`/sys/class/drm`** on Linux, which is the driver's own mode list,
+  needs nothing installed and is readable with no display server
+  running at all. It carries sizes but no refresh rates.
 
-The depth-buffer and mip-mapping controls are hidden on Linux. They
-are not shy about being unsupported -- the engine's OpenGL path never
-reads them. Off the Direct3D path it reads `width`, `height` and
-`windowed` and nothing else. Whatever those two keys already held is
-written back untouched rather than cleared, so a dual boot does not
-lose the Windows side's settings.
-Produces `irisEngSettings.exe`. It targets .NET 10 and builds as x86,
-so the display modes it enumerates are the ones the engine will see --
-an adapter can offer a different list to a 32-bit caller, and the
-engine is 32-bit.
+The last two are not fallbacks for a broken machine. The engine links
+SDL statically and so leaves no `libSDL3.so` or `SDL3.dll` about for
+this program to load, so most machines reach one of them.
 
-It is a framework-dependent build, so the machine it runs on needs the
-**.NET Desktop Runtime 10, x86**. That is a change: it used to target
-.NET Framework 4.8, which is part of Windows and is therefore already
-on every machine the game runs on. The x86 runtime is the one to
-install even on a 64-bit Windows, and it is a separate download from
-the x64 one.
+The depth-buffer and mip-mapping controls are hidden when OpenGL is
+chosen. They are not shy about being unsupported -- that renderer never
+reads them. Whatever those two keys already held is written back
+untouched rather than cleared, so changing renderer, or a dual boot,
+does not lose the other one's settings.
 
-To hand someone the program without asking them to install anything:
+## Nothing above 60 Hz
 
-    dotnet publish -c Release -r win-x86 --self-contained true \
-        -p:PublishSingleFile=true
+No mode faster than 60 Hz is offered, and 60 is the most that is ever
+written.
 
-which produces one larger .exe with the runtime inside it.
+The engine's clock floors a frame at 10 ms, because under Direct3D a
+frame never came faster than that: a frame shorter than 10 ms still
+counts as 10 ms of game time, so a faster display runs the game fast
+rather than smooth. The engine caps the mode it takes at the same
+number -- `PLT_C_MAXREFRESH` in `platform.h` -- and the two sides agree
+on the value by it being written in both, there being nowhere for a
+program in another language to read it from.
+
+A screen with nothing at or below 60 Hz keeps its whole list rather
+than being left with none, and what gets written is still capped. The
+engine does the same: it takes the slowest mode the screen has and says
+so in its log.
 
 ## Where it writes
 
@@ -110,51 +135,62 @@ the other.
 
 ## What it writes
 
-Seven keys under `[display]`:
+Eight keys under `[display]`:
 
 | Key | Meaning |
 |---|---|
-| `adapter` | adapter ordinal |
+| `adapter` | the screen, as the chosen renderer numbers them |
 | `mode` | **index** into the adapter's X8R8G8B8 display-mode list |
 | `zbuffer` | a `D3DFORMAT`, used directly as the auto depth-stencil format |
 | `mipmapping` | 0 or 1 |
 | `windowed` | 0 or 1; run in a window rather than fullscreen |
 | `width` | the chosen mode's width, used to size the window |
 | `height` | the chosen mode's height, used to size the window |
+| `refresh` | the chosen mode's refresh rate in whole hertz, never above 60 |
+
+and one under `[render]`:
+
+| Key | Meaning |
+|---|---|
+| `backend` | `d3d` or `gl` |
 
 `mode` is a list position, not a resolution, so it only means anything
-next to the adapter it was enumerated from. Changing the adapter
-re-reads the list and re-picks the mode.
+next to the adapter it was enumerated from, under the renderer that
+enumerated it. Changing the adapter re-reads the list and re-picks the
+mode; changing the renderer re-reads everything.
 
-`adapter`, `mode`, `zbuffer` and `mipmapping` are all required: the
-renderer checks each one is there and a number, and exits if any is
-missing.
+`adapter`, `mode`, `zbuffer` and `mipmapping` are all required by the
+Direct3D renderer: it checks each one is there and a number, and exits
+if any is missing.
 
-`windowed`, `width` and `height` are optional. Without them the engine
-runs fullscreen and creates its window at 640x480, which is what it did
-before they existed. `windowed` only ever turns windowed mode on: a
-debugger being attached, and the `/WINDOWED` command line switch, each
-still force it on by themselves, and a zero here does not override
-them.
+`windowed`, `width`, `height` and `refresh` are optional. Without them
+the engine runs fullscreen and creates its window at 640x480, which is
+what it did before they existed. `windowed` only ever turns windowed
+mode on: a debugger being attached, and the `/WINDOWED` command line
+switch, each still force it on by themselves, and a zero here does not
+override them.
 
-Only the modes and depth formats the chosen adapter actually reports
-are offered, so a saved configuration should not fail device creation.
+`adapter` and `refresh` are what the OpenGL renderer reads to place its
+window and take its fullscreen mode; the Direct3D one gets the refresh
+rate with the mode it looks up by index.
+
+Only the modes and depth formats the chosen screen actually reports are
+offered, so a saved configuration should not fail device creation.
 `mode` is only consulted for fullscreen. Windowed mode takes its size
 from the window, which is created at `width` x `height` -- the same
 resolution the mode names, written out separately so the engine can
-size the window before Direct3D exists.
+size the window before a renderer exists.
 
 ## The rest of the file is left alone
 
 `settings.ini` may be hand-edited, and anything in it that is not one
-of the seven keys is none of this application's business -- its
-comments above all. Saving therefore edits the file rather than
-writing it out afresh. Each of the seven keys already in `[display]` has its
-value replaced where it stands, keeping any comment on the end of that
-line; only the ones that are not there yet are added, at the end of the
-section. Nothing else is touched, down to the file's line endings. A
-file with no `[display]` section gets one appended, and a file that is
-not there at all is created.
+of these keys is none of this application's business -- its comments
+above all. Saving therefore edits the file rather than writing it out
+afresh. Each key already in its section has its value replaced where it
+stands, keeping any comment on the end of that line; only the ones that
+are not there yet are added, at the end of the section. Nothing else is
+touched, down to the file's line endings. A section that is not in the
+file gets appended, and a file that is not there at all is created.
 
 Values are read the way the engine reads them: section and key names
 without regard to case, whitespace trimmed, a line beginning with `;`

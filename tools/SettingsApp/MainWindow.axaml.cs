@@ -11,6 +11,18 @@ namespace IrisEngSettings
 {
     public partial class MainWindow : Window
     {
+        /// The fastest refresh rate this will offer, in whole hertz.
+        ///
+        /// The engine's clock floors a frame at 10 ms because that is
+        /// as fast as a frame ever came, so a faster display runs the
+        /// game fast rather than smooth. The engine caps the mode it
+        /// takes at the same number -- PLT_C_MAXREFRESH in platform.h
+        /// -- and the two agree on the value by it being written in
+        /// both; there is nowhere for a program in another language to
+        /// read it from.
+        private const int MaxRefresh = 60;
+
+        private readonly ComboBox _renderer;
         private readonly ComboBox _adapter;
         private readonly ComboBox _mode;
         private readonly ComboBox _depth;
@@ -20,16 +32,20 @@ namespace IrisEngSettings
         private readonly TextBlock _status;
         private readonly Button _save;
 
+        private List<RendererChoice> _renderers = new List<RendererChoice>();
         private List<Adapter> _adapters = new List<Adapter>();
         private bool _loading;
 
-        /* What this platform's engine actually reads. Off Windows the
-           OpenGL renderer takes the size and the windowed flag and
-           nothing else, so the two Direct3D controls are hidden rather
-           than offering a choice nothing will act on -- and the values
-           already in the file are written back untouched, so a dual
-           boot does not lose the Windows side's. */
-        private readonly bool _hasDepth;
+        /* What the chosen renderer actually reads. The OpenGL renderer
+           takes the screen, the size, the refresh rate and the
+           windowed flag and nothing else, so the two Direct3D controls
+           are hidden rather than offering a choice nothing will act on
+           -- and the values already in the file are written back
+           untouched, so changing renderer, or a dual boot, does not
+           lose the other one's. */
+        private bool _hasDepth;
+        private bool _hasModeIndex;
+        private string _backendName = string.Empty;
         private int _keptDepth;
         private int _keptMipMapping;
 
@@ -37,6 +53,7 @@ namespace IrisEngSettings
         {
             InitializeComponent();
 
+            _renderer = this.FindControl<ComboBox>("RendererBox");
             _adapter = this.FindControl<ComboBox>("AdapterBox");
             _mode = this.FindControl<ComboBox>("ModeBox");
             _depth = this.FindControl<ComboBox>("DepthBox");
@@ -50,16 +67,22 @@ namespace IrisEngSettings
             this.FindControl<Button>("DefaultsButton").Click += (s, e) => ApplyDefaults();
             _save.Click += (s, e) => Save();
             _adapter.SelectionChanged += (s, e) => AdapterChanged();
+            _renderer.SelectionChanged += (s, e) => RendererChanged();
 
-            using (IDisplayBackend backend = MakeBackend())
-            {
-                _hasDepth = backend.HasDepthFormats;
-                Populate(backend);
-            }
+            /* The renderer the player has already chosen, or the one
+               this machine prefers when they have not: the engine's
+               own order, which is Direct3D first where there is one. */
+            _renderers = RendererChoice.Available();
+            RendererChoice chosen = RendererChoice.FromIni(Settings.ReadBackend());
+            if (chosen == null || !_renderers.Contains(chosen))
+                chosen = _renderers[0];
 
-            _depthLabel.IsVisible = _hasDepth;
-            _depth.IsVisible = _hasDepth;
-            _mipMapping.IsVisible = _hasDepth;
+            _loading = true;
+            _renderer.ItemsSource = _renderers;
+            _renderer.SelectedItem = chosen;
+            _loading = false;
+
+            Reload();
         }
 
         private void InitializeComponent()
@@ -67,11 +90,69 @@ namespace IrisEngSettings
             AvaloniaXamlLoader.Load(this);
         }
 
-        private static IDisplayBackend MakeBackend()
+        private RendererChoice CurrentRenderer
         {
-            if (OperatingSystem.IsWindows())
-                return new Direct3DBackend();
-            return new LinuxBackend();
+            get { return _renderer.SelectedItem as RendererChoice ?? _renderers[0]; }
+        }
+
+        private void RendererChanged()
+        {
+            if (_loading) return;
+            Reload();
+        }
+
+        /// Asks the chosen renderer what the screens are and what each
+        /// can do, and then loads the file over the top of it.
+        ///
+        /// Run again whenever the renderer changes, because the answer
+        /// is the renderer's and not the machine's: a mode index means
+        /// something to Direct3D and nothing to OpenGL, and a depth
+        /// format is Direct3D's idea rather than a property of the
+        /// screen.
+        private void Reload()
+        {
+            IDisplayBackend backend;
+
+            /* Whatever a previous renderer's failure disabled. */
+            _save.IsEnabled = true;
+            _adapter.IsEnabled = true;
+            _mode.IsEnabled = true;
+            _depth.IsEnabled = true;
+
+            _adapters = new List<Adapter>();
+            _hasDepth = false;
+            _hasModeIndex = false;
+            _backendName = string.Empty;
+
+            try
+            {
+                backend = CurrentRenderer.MakeBackend();
+            }
+            catch (Exception ex)
+            {
+                /* Direct3D picked on a machine that has none is the
+                   case this is here for, and it is worth saying rather
+                   than letting the window come up empty. */
+                ShowDepthControls(false);
+                Fail("There is no " + CurrentRenderer.Name + " here: " + ex.Message);
+                return;
+            }
+
+            using (backend)
+            {
+                _hasDepth = backend.HasDepthFormats;
+                _hasModeIndex = backend.HasModeIndex;
+                _backendName = backend.Name;
+                ShowDepthControls(_hasDepth);
+                Populate(backend);
+            }
+        }
+
+        private void ShowDepthControls(bool shown)
+        {
+            _depthLabel.IsVisible = shown;
+            _depth.IsVisible = shown;
+            _mipMapping.IsVisible = shown;
         }
 
         private void Populate(IDisplayBackend backend)
@@ -110,11 +191,35 @@ namespace IrisEngSettings
             _adapter.IsEnabled = false;
             _mode.IsEnabled = false;
             _depth.IsEnabled = false;
+            _adapter.ItemsSource = null;
+            _mode.ItemsSource = null;
+            _depth.ItemsSource = null;
         }
 
         private Adapter Current
         {
             get { return _adapter.SelectedItem as Adapter; }
+        }
+
+        /// The modes a screen is offered for, which is not everything
+        /// it reports: nothing above the refresh cap is offered, since
+        /// the engine will not take it.
+        ///
+        /// A rate of nought means the list does not carry one -- the
+        /// kernel's does not, and Windows says nought for "whatever the
+        /// hardware does" -- and that is not a rate above the cap, so
+        /// those stay.
+        ///
+        /// A screen with nothing at or below the cap keeps its whole
+        /// list rather than being left with none: the engine's own cap
+        /// does the same, taking the slowest mode there is and saying
+        /// so. Better a resolution that can be chosen than an empty
+        /// box.
+        private static List<DisplayMode> Offered(Adapter a)
+        {
+            List<DisplayMode> slow = a.Modes.Where(m => m.RefreshRate <= MaxRefresh)
+                                            .ToList();
+            return slow.Count > 0 ? slow : a.Modes;
         }
 
         private void AdapterChanged()
@@ -123,7 +228,7 @@ namespace IrisEngSettings
             Adapter a = Current;
             if (a == null) return;
 
-            _mode.ItemsSource = a.Modes;
+            _mode.ItemsSource = Offered(a);
             _depth.ItemsSource = a.DepthFormats;
 
             SelectBestMode(a);
@@ -133,11 +238,12 @@ namespace IrisEngSettings
 
         /// Prefers the size the screen is already running at, then the
         /// largest on offer, and among equal sizes the highest refresh
-        /// rate at or below 60 Hz -- the engine's clock is happier
-        /// there, and a mode list is usually sorted the other way.
+        /// rate -- which is already capped by Offered above.
         private void SelectBestMode(Adapter a)
         {
-            if (a.Modes.Count == 0) return;
+            List<DisplayMode> offered = Offered(a);
+
+            if (offered.Count == 0) return;
 
             int deskW = 0, deskH = 0;
             Screen primary = Screens != null ? Screens.Primary : null;
@@ -147,20 +253,15 @@ namespace IrisEngSettings
                 deskH = primary.Bounds.Height;
             }
 
-            List<DisplayMode> pool = a.Modes
+            List<DisplayMode> pool = offered
                 .Where(m => m.Width == deskW && m.Height == deskH).ToList();
             if (pool.Count == 0)
             {
-                int widest = a.Modes.Max(m => m.Width);
-                pool = a.Modes.Where(m => m.Width == widest).ToList();
+                int widest = offered.Max(m => m.Width);
+                pool = offered.Where(m => m.Width == widest).ToList();
             }
 
-            DisplayMode best = pool.Where(m => m.RefreshRate <= 60)
-                                   .OrderByDescending(m => m.RefreshRate)
-                                   .FirstOrDefault()
-                               ?? pool.OrderBy(m => m.RefreshRate).First();
-
-            _mode.SelectedItem = best;
+            _mode.SelectedItem = pool.OrderByDescending(m => m.RefreshRate).First();
             if (_mode.SelectedItem == null)
                 _mode.SelectedIndex = 0;
         }
@@ -174,6 +275,7 @@ namespace IrisEngSettings
             int? win = Settings.ReadDisplayValue(Settings.Windowed);
             int? width = Settings.ReadDisplayValue(Settings.Width);
             int? height = Settings.ReadDisplayValue(Settings.Height);
+            int? refresh = Settings.ReadDisplayValue(Settings.Refresh);
 
             _keptDepth = depth ?? 0;
             _keptMipMapping = mip ?? 1;
@@ -189,20 +291,28 @@ namespace IrisEngSettings
             _loading = false;
             AdapterChanged();
 
-            /* Windows looks the mode up by the index it stored, because
-               that index is what its renderer will use. Off Windows
-               there is no index to trust -- the list is whatever SDL or
+            /* Direct3D looks the mode up by the index it stored, because
+               that index is what its renderer will use. OpenGL has no
+               index to trust -- the list is whatever SDL, Windows or
                the kernel reported this time -- so the size is matched
-               instead. */
-            if (_hasDepth && mode.HasValue)
+               instead, and the refresh rate chooses between the modes
+               that share it. */
+            if (_hasModeIndex && mode.HasValue)
             {
-                DisplayMode m = chosen.Modes.FirstOrDefault(x => x.Index == mode.Value);
+                DisplayMode m = Offered(chosen).FirstOrDefault(x => x.Index == mode.Value);
                 if (m != null) _mode.SelectedItem = m;
             }
             else if (width.HasValue && height.HasValue)
             {
-                DisplayMode m = chosen.Modes.FirstOrDefault(
-                    x => x.Width == width.Value && x.Height == height.Value);
+                List<DisplayMode> sized = Offered(chosen)
+                    .Where(x => x.Width == width.Value && x.Height == height.Value)
+                    .ToList();
+                DisplayMode m = null;
+
+                if (refresh.HasValue)
+                    m = sized.FirstOrDefault(x => x.RefreshRate == refresh.Value);
+                if (m == null)
+                    m = sized.FirstOrDefault();
                 if (m != null) _mode.SelectedItem = m;
             }
 
@@ -217,13 +327,9 @@ namespace IrisEngSettings
             _windowed.IsChecked = win.HasValue && win.Value != 0;
 
             _status.Text = complete
-                ? "Existing settings loaded. Modes come from " + BackendNote() + "."
+                ? "Existing settings loaded. Screens and modes come from "
+                  + _backendName + "; nothing above " + MaxRefresh + " Hz is offered."
                 : "No usable settings found; defaults selected. Press Save to write them.";
-        }
-
-        private string BackendNote()
-        {
-            return _hasDepth ? "Direct3D" : "the system";
         }
 
         private void ApplyDefaults()
@@ -269,10 +375,17 @@ namespace IrisEngSettings
                 mip = _keptMipMapping != 0;
             }
 
+            /* The cap again, in the one place a number leaves this
+               program: a list that had nothing at or below it is
+               offered whole, and what is written then is still not
+               allowed to ask the engine for more than it takes. */
+            int refresh = m.RefreshRate > MaxRefresh ? MaxRefresh : m.RefreshRate;
+
             try
             {
                 Settings.Write(a.Ordinal, m.Index, depthValue, mip,
-                               _windowed.IsChecked == true, m.Width, m.Height);
+                               _windowed.IsChecked == true, m.Width, m.Height,
+                               refresh, CurrentRenderer.Key);
             }
             catch (Exception ex)
             {

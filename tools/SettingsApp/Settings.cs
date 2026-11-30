@@ -6,13 +6,20 @@ using System.Text;
 
 namespace IrisEngSettings
 {
-    /// The display settings the engine reads at start-up. They used to
-    /// be registry values under Software\IRISEng, then the [display]
-    /// section of engine.ini beside the game; they are now settings.ini
-    /// in the player's own folder, beside the saves. The first four
-    /// must be there or the renderer stops with a message box before
-    /// opening a window; the other three are optional and the engine
-    /// falls back to fullscreen at 640x480 without them.
+    /// The settings the engine reads at start-up that belong to the
+    /// player rather than to the install. They used to be registry
+    /// values under Software\IRISEng, then the [display] section of
+    /// engine.ini beside the game; they are now settings.ini in the
+    /// player's own folder, beside the saves. The first four of
+    /// [display] must be there or the Direct3D renderer stops with a
+    /// message box before opening a window; the rest are optional and
+    /// the engine falls back to fullscreen at 640x480 without them.
+    ///
+    /// [render] is the other section here, and holds one setting: the
+    /// renderer to draw through. engine.ini has a backend of its own
+    /// -- what the install was built to run on -- and this one wins
+    /// over it, so a player can change renderer without an installed
+    /// file being edited.
     ///
     /// Beside the saves rather than beside the game because this is a
     /// file that gets written. The game can certainly write there,
@@ -29,14 +36,15 @@ namespace IrisEngSettings
         /// this.
         private const string GameFolder = "irisEng";
         private const string DisplaySection = "display";
+        private const string RenderSection = "render";
 
-        /// The longest of the seven key names, which is what a setting
-        /// line written from scratch pads its key out to so the values
-        /// line up the way the shipped file's do.
+        /// The longest of the key names, which is what a setting line
+        /// written from scratch pads its key out to so the values line
+        /// up the way the shipped file's do.
         private const int KeyColumn = 10;
 
-        // The seven [display] keys. The engine matches them without
-        // regard to case, and so does the reader below.
+        // The [display] keys. The engine matches them without regard
+        // to case, and so does the reader below.
         public const string VideoAdapter = "adapter";
         public const string Mode = "mode";
         public const string ZBufferDepth = "zbuffer";
@@ -44,13 +52,20 @@ namespace IrisEngSettings
         public const string Windowed = "windowed";
         public const string Width = "width";
         public const string Height = "height";
+        public const string Refresh = "refresh";
+
+        /// And the one [render] key.
+        public const string Backend = "backend";
 
         /// In the order the shipped file lists them, which is the order
         /// any of them that are missing get added in.
         private static readonly string[] DisplayKeys =
         {
-            VideoAdapter, Mode, ZBufferDepth, MipMapping, Windowed, Width, Height
+            VideoAdapter, Mode, ZBufferDepth, MipMapping, Windowed, Width,
+            Height, Refresh
         };
+
+        private static readonly string[] RenderKeys = { Backend };
 
         /// The player's own folder, which is where the engine looks:
         /// Documents\irisEng\settings.ini. Not the folder this
@@ -84,21 +99,34 @@ namespace IrisEngSettings
         {
             string value;
 
-            if (!ReadDisplaySection().TryGetValue(key, out value))
+            if (!ReadSection(DisplaySection).TryGetValue(key, out value))
                 return null;
             return ParseNumber(value);
         }
 
-        /// Reads the [display] section the way the engine's own reader
-        /// does: section and key names without regard to case,
-        /// whitespace trimmed off both, a line beginning with ; or # a
-        /// comment, a value optionally in double quotes, and the last
-        /// value given for a repeated key.
-        private static Dictionary<string, string> ReadDisplaySection()
+        /// The renderer the player has chosen, as the ini spells it, or
+        /// null when they have not chosen one. Not a number, and not
+        /// matched against anything here: RendererChoice.FromIni says what
+        /// a name means, with the engine's own spellings.
+        public static string ReadBackend()
+        {
+            string value;
+
+            if (!ReadSection(RenderSection).TryGetValue(Backend, out value))
+                return null;
+            return string.IsNullOrEmpty(value) ? null : value;
+        }
+
+        /// Reads one section the way the engine's own reader does:
+        /// section and key names without regard to case, whitespace
+        /// trimmed off both, a line beginning with ; or # a comment, a
+        /// value optionally in double quotes, and the last value given
+        /// for a repeated key.
+        private static Dictionary<string, string> ReadSection(string wanted)
         {
             var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             string[] lines;
-            bool inDisplay = false;
+            bool inWanted = false;
 
             try
             {
@@ -124,11 +152,11 @@ namespace IrisEngSettings
 
                 if (TrySection(line, out section))
                 {
-                    inDisplay = string.Equals(section, DisplaySection,
-                                              StringComparison.OrdinalIgnoreCase);
+                    inWanted = string.Equals(section, wanted,
+                                             StringComparison.OrdinalIgnoreCase);
                     continue;
                 }
-                if (!inDisplay)
+                if (!inWanted)
                     continue;
 
                 eq = line.IndexOf('=');
@@ -243,22 +271,22 @@ namespace IrisEngSettings
             return v < numberBase;
         }
 
-        /// Writes the seven [display] settings and leaves the rest of
-        /// the file exactly as it was.
+        /// Writes the [display] settings and the renderer, and leaves
+        /// the rest of the file exactly as it was.
         ///
         /// settings.ini may be hand-edited, and anything in it that is
-        /// not one of the seven keys this application knows nothing
-        /// about -- its comments above all -- so it is edited line by
-        /// line rather than written out afresh: each of the seven keys
-        /// already in [display] has its value replaced where it stands,
-        /// any that are missing are added at the end of that section,
-        /// and a file with no [display] section at all gets one
-        /// appended. A file that is not there at all is created, folder
-        /// and all.
+        /// not one of the keys this application knows nothing about --
+        /// its comments above all -- so it is edited line by line
+        /// rather than written out afresh: each key already in its
+        /// section has its value replaced where it stands, any that are
+        /// missing are added at the end of that section, and a section
+        /// that is not in the file at all gets appended. A file that is
+        /// not there at all is created, folder and all.
         public static void Write(int adapter, int mode, uint zBufferDepth, bool mipMapping,
-                                 bool windowed, int width, int height)
+                                 bool windowed, int width, int height, int refresh,
+                                 string backend)
         {
-            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            var display = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
                 { VideoAdapter, Text(adapter) },
                 { Mode, Text(mode) },
@@ -267,6 +295,11 @@ namespace IrisEngSettings
                 { Windowed, Text(windowed ? 1 : 0) },
                 { Width, Text(width) },
                 { Height, Text(height) },
+                { Refresh, Text(refresh) },
+            };
+            var render = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { Backend, backend ?? string.Empty },
             };
             string path = FilePath;
             string existing = null;
@@ -305,65 +338,8 @@ namespace IrisEngSettings
                     lines.RemoveAt(lines.Count - 1);
             }
 
-            var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            var missing = new List<string>();
-            bool inDisplay = false;
-            int sectionEnd = -1;
-
-            for (int i = 0; i < lines.Count; i++)
-            {
-                string trimmed = lines[i].Trim();
-                string section;
-                string key;
-                string value;
-                int eq;
-
-                if (trimmed.Length == 0 || trimmed[0] == ';' || trimmed[0] == '#')
-                    continue;
-
-                if (TrySection(trimmed, out section))
-                {
-                    inDisplay = string.Equals(section, DisplaySection,
-                                              StringComparison.OrdinalIgnoreCase);
-                    if (inDisplay)
-                        sectionEnd = i;     // an empty section grows from its header
-                    continue;
-                }
-                if (!inDisplay)
-                    continue;
-
-                sectionEnd = i;
-                eq = lines[i].IndexOf('=');
-                if (eq < 0)
-                    continue;
-                key = lines[i].Substring(0, eq).Trim();
-                if (!values.TryGetValue(key, out value))
-                    continue;
-                // Every occurrence is replaced, not just the first: the
-                // engine takes the last value given for a repeated key,
-                // so leaving an earlier one standing would be harmless
-                // but leaving a later one would not.
-                lines[i] = ReplaceValue(lines[i], eq, value);
-                written.Add(key);
-            }
-
-            foreach (string key in DisplayKeys)
-            {
-                if (!written.Contains(key))
-                    missing.Add(SettingLine(key, values[key]));
-            }
-
-            if (sectionEnd < 0)
-            {
-                if (lines.Count > 0 && lines[lines.Count - 1].Trim().Length != 0)
-                    lines.Add(string.Empty);
-                lines.Add("[" + DisplaySection + "]");
-                lines.AddRange(missing);
-            }
-            else
-            {
-                lines.InsertRange(sectionEnd + 1, missing);
-            }
+            ApplySection(lines, DisplaySection, DisplayKeys, display);
+            ApplySection(lines, RenderSection, RenderKeys, render);
 
             string text = string.Join(newline, lines);
 
@@ -384,6 +360,79 @@ namespace IrisEngSettings
             catch (Exception ex)
             {
                 throw new InvalidOperationException("Could not write " + path + ".", ex);
+            }
+        }
+
+        /// Puts one section's values into the file's lines: a key
+        /// already there has its value replaced where it stands, one
+        /// that is missing is added at the end of the section, and a
+        /// section that is not in the file is appended with all of
+        /// them.
+        ///
+        /// The lines are edited in place, so this may be called for one
+        /// section after another: each call scans the list as it stands.
+        private static void ApplySection(List<string> lines, string section,
+                                         string[] order,
+                                         Dictionary<string, string> values)
+        {
+            var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var missing = new List<string>();
+            bool inSection = false;
+            int sectionEnd = -1;
+
+            for (int i = 0; i < lines.Count; i++)
+            {
+                string trimmed = lines[i].Trim();
+                string name;
+                string key;
+                string value;
+                int eq;
+
+                if (trimmed.Length == 0 || trimmed[0] == ';' || trimmed[0] == '#')
+                    continue;
+
+                if (TrySection(trimmed, out name))
+                {
+                    inSection = string.Equals(name, section,
+                                              StringComparison.OrdinalIgnoreCase);
+                    if (inSection)
+                        sectionEnd = i;     // an empty section grows from its header
+                    continue;
+                }
+                if (!inSection)
+                    continue;
+
+                sectionEnd = i;
+                eq = lines[i].IndexOf('=');
+                if (eq < 0)
+                    continue;
+                key = lines[i].Substring(0, eq).Trim();
+                if (!values.TryGetValue(key, out value))
+                    continue;
+                // Every occurrence is replaced, not just the first: the
+                // engine takes the last value given for a repeated key,
+                // so leaving an earlier one standing would be harmless
+                // but leaving a later one would not.
+                lines[i] = ReplaceValue(lines[i], eq, value);
+                written.Add(key);
+            }
+
+            foreach (string key in order)
+            {
+                if (!written.Contains(key))
+                    missing.Add(SettingLine(key, values[key]));
+            }
+
+            if (sectionEnd < 0)
+            {
+                if (lines.Count > 0 && lines[lines.Count - 1].Trim().Length != 0)
+                    lines.Add(string.Empty);
+                lines.Add("[" + section + "]");
+                lines.AddRange(missing);
+            }
+            else
+            {
+                lines.InsertRange(sectionEnd + 1, missing);
             }
         }
 

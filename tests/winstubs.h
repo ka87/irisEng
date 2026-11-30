@@ -90,3 +90,24 @@ void     SDL_DelayPrecise(Uint64 ns) { (void)ns; }
 /* The window the renderer asks the platform layer for. Null, which is
    what makes GL_Init decline -- and neither harness calls it. */
 void*    PLT_p_Window(void) { return NULL; }
+
+/* And the rest of what GL_Init reaches for on its way to a window:
+   the engine's windowed flag, whether a debugger is watching, the
+   fullscreen mode and the refresh rate the player chose. Nothing here
+   makes a window, so these answer as they do for a run that is
+   staying in one. */
+int      ENG_WindowedMode = 1;
+int      PLT_b_DebuggerAttached(void) { return 0; }
+int      PLT_b_Fullscreen(int w, int h, int hz)
+{
+    (void)w; (void)h; (void)hz; return 0;
+}
+int      SET_b_DisplayRefresh(int* out) { (void)out; return 0; }
+int      SET_b_DisplayWidth(int* out) { (void)out; return 0; }
+int      SET_b_DisplayHeight(int* out) { (void)out; return 0; }
+/* The box a missing shader file puts up, which neither harness is
+   there to read. tests/test_glshader.c has its own, and counts them. */
+void     PLT_Message(const char* title, const char* text, int error)
+{
+    (void)title; (void)text; (void)error;
+}
