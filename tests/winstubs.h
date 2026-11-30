@@ -118,9 +118,15 @@ void     PLT_FramePaceWait(void) { }
 int      SET_b_DisplayRefresh(int* out) { (void)out; return 0; }
 int      SET_b_DisplayWidth(int* out) { (void)out; return 0; }
 int      SET_b_DisplayHeight(int* out) { (void)out; return 0; }
-/* The box a missing shader file puts up, which neither harness is
-   there to read. tests/test_glshader.c has its own, and counts them. */
-void     PLT_Message(const char* title, const char* text, int error)
+/* Stopping the game, which a shader file that cannot be read asks
+   for. The real one shows a box and exits; here it does neither,
+   because neither harness has a shaders folder problem and a stub
+   that exited would take the harness with it.
+   tests/test_glshader.c has its own, and checks what it was asked. */
+void     DBG_assert(int isError, char* sourceCodeInfo, int lineNo,
+                    char* sourceCodeLine, const char* error,
+                    const char* extra, int showMsgBox)
 {
-    (void)title; (void)text; (void)error;
+    (void)isError; (void)sourceCodeInfo; (void)lineNo; (void)sourceCodeLine;
+    (void)error; (void)extra; (void)showMsgBox;
 }
