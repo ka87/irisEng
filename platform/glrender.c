@@ -158,6 +158,7 @@ static void GL_l_ForgetAe(void);
 static void GL_l_ForgetWater(void);
 static void GL_l_ForgetWaterSmooth(void);
 static void GL_l_SmoothWater(void);
+static void GL_l_FilledPass(void);
 static int  GL_l_b_WantsReflection(void);
 static void GL_l_ReflectStaged(int count);
 static Mtx4x4 gl_viewProjMtx;
@@ -568,6 +569,13 @@ int GL_Init(HWND hwnd, struct sGdi_DisplayData* dd)
         return 0;
 
     GL_l_SayWhatThisIs();
+
+    /* Filled until the engine says otherwise, which is the state the
+       other renderer sets up with the rest of its defaults. Without
+       it the mode is whatever the driver starts a context in -- which
+       is filled, so this is saying so rather than fixing anything. */
+    GL_l_FilledPass();
+
     GL_l_PacingInit(gl_state.window);
     GL_l_SizeFromWindow(gl_state.window);
     GLFN_glViewport(0, 0, gl_state.width, gl_state.height);
@@ -2197,6 +2205,33 @@ static void GL_l_Blend(const tRst_State* st)
     GLFN_glBlendFunc(src, dst);
 }
 
+/* Filled, whatever the world is being drawn as.
+ *
+ * The polygon mode is one piece of global state and the engine sets
+ * it from the draw mask, in GL_TextureInit below: with the wireframe
+ * bit off, every triangle after that draws as three lines. That is
+ * what the player asked for and it is right for the world's geometry.
+ *
+ * It is wrong for everything else, and the other renderer says so by
+ * forcing the fill mode back in exactly three places: its sprite
+ * path, the state its after-effects run with, and its water blur. A
+ * pass that lays a quad over the picture is not geometry to look
+ * through -- drawn as four lines it writes nothing into the target it
+ * was meant to fill, so the target keeps the frame before's picture
+ * and the picture stops moving. Wireframe mode then shows a frozen
+ * frame with a rectangle's edges drawn over it.
+ *
+ * Called by the passes rather than by the thing that sets LINE,
+ * because the renderer has no idea which draw comes next and a pass
+ * knows exactly what it is. GL_TextureInit sets the mode again from
+ * the mask on the next material, so nothing has to be put back.
+ */
+static void GL_l_FilledPass(void)
+{
+    if (gl_state.context)
+        GLFN_glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+}
+
 void GL_TextureInit(int textureID, int flags, char mode)
 {
     tRst_State  st;
@@ -2459,6 +2494,12 @@ int GL_DrawSprites(tGeoSprites* sprites, Vec3* positions, int num)
     src.waveSprite = GDI_gb_WaveSprite;
 
     GSP_Walk(sprites, &src, GL_l_EmitSprite, NULL);
+
+    /* Solid, as the other renderer's sprite path forces it. A sprite
+       is a textured quad standing in for something -- a flare, a
+       shadow blob, a piece of the display -- and its outline is not a
+       wireframe of anything. */
+    GL_l_FilledPass();
 
     /* Never the blur pass, and never normals: both are the world's
        geometry only. */
@@ -3487,6 +3528,10 @@ static void GL_l_DrawBatch(GLuint vao, const void* vertices, int triangleCount,
                            size_t vertexSize)
 {
     GLsizei count = (GLsizei)(triangleCount * 3);
+
+    /* Every after-effect pass and every overlay batch comes through
+       here, and none of them is world geometry. */
+    GL_l_FilledPass();
 
     GLFN_glBindVertexArray(vao);
     GLFN_glBindBuffer(GL_ARRAY_BUFFER, gl_quadBuffer);
@@ -5968,6 +6013,7 @@ static void GL_l_WaterSmoothPass(const tWsm_Rect* from, GLuint srcTex,
     GLFN_glDisable(GL_BLEND);
     GLFN_glDisable(GL_CULL_FACE);
     GL_l_SetColorMask(1, 1, 1, 1);
+    GL_l_FilledPass();
 
     GLFN_glBindVertexArray(gl_wsmVao);
     GLFN_glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
