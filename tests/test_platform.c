@@ -151,6 +151,12 @@ static void theWindow(void)
 
     printf("-- the window the settings asked for\n");
 
+    /* Windowed, so the size asked for is the size made. Borderless is
+       the default and takes the screen's own instead, which is the
+       case below -- and the reason this one says which it wants
+       rather than leaving it to the default. */
+    ENG_WindowedMode = 1;
+
     ok(PLT_b_Open("test", 320, 240), "it opens");
     ok(PLT_p_NativeWindow() != NULL || 1,
        "the native handle is asked for without crashing");
@@ -175,6 +181,56 @@ static void theWindow(void)
     ok(PLT_b_Open("test", 640, 480), "opening again answers yes");
     ok(SDL_GetWindowSize(plt_window, &w, &h) && w == 320,
        "and leaves the first window alone");
+
+    ENG_WindowedMode = 0;
+}
+
+/* Borderless fullscreen takes the screen's resolution and not the
+ * stored one.
+ *
+ * The renderer takes the whole screen a moment later either way, so
+ * this is not what settles the resolution -- but a window made at the
+ * stored size and then stretched is a flash on the way in, and
+ * anything that reads a size between the window being made and the
+ * renderer's device would read the wrong one.
+ *
+ * The mock screen is 1024x768, and 320x240 is asked for.
+ */
+static void borderlessTakesTheScreen(void)
+{
+    int w = 0;
+    int h = 0;
+
+    printf("-- borderless opens at the screen's size, not the settings'\n");
+
+    PLT_Close();
+    plt_saidBorderless = -1;    /* nothing said, which means borderless */
+    ENG_WindowedMode = 0;
+    plt_debugger = 0;
+
+    ok(PLT_b_Open("test", 320, 240), "it opens");
+    ok(SDL_GetWindowSize(plt_window, &w, &h), "its size is answered");
+    okEq(w, 1024, "the screen's width, not the one asked for");
+    okEq(h, 768, "and the screen's height");
+
+    /* And the exclusive mode does not do this: that one is the stored
+       mode, which is the whole point of storing it. */
+    PLT_Close();
+    plt_saidBorderless = 0;
+    ok(PLT_b_Open("test", 320, 240), "it opens for an exclusive mode");
+    ok(SDL_GetWindowSize(plt_window, &w, &h), "its size is answered");
+    okEq(w, 320, "at the size asked for");
+
+    /* And the window is left as the case before this one left it:
+       open, windowed, at the size it asked for. Everything after this
+       -- the focus, the typing, the devices, the caption -- wants a
+       window to be there, and closing one out from under them is how
+       fifteen checks failed on the way to this line. */
+    PLT_Close();
+    plt_saidBorderless = -1;
+    ENG_WindowedMode = 1;
+    ok(PLT_b_Open("test", 320, 240), "and a window is left open for what follows");
+    ENG_WindowedMode = 0;
 }
 
 static void theLaunch(void)
@@ -572,6 +628,7 @@ int main(void)
     SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "dummy");
 
     theWindow();
+    borderlessTakesTheScreen();
     theLaunch();
     focus();
     closing();

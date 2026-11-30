@@ -126,6 +126,34 @@ int PLT_b_Open(const char* title, int width, int height)
        still doing it. */
     flags = SDL_WINDOW_RESIZABLE;
 
+    /* Except for its size in borderless fullscreen, which is the
+       screen's own and not the one in the settings.
+     *
+       The renderer takes the whole screen a moment later either way,
+       so this is not what settles the resolution -- but a window made
+       at 640x480 and then stretched is a visible flash on the way in,
+       and anything that reads a size between here and the renderer's
+       device would read the wrong one. The stored width and height
+       belong to the other two ways of showing the window: they are
+       the window's size in windowed mode and the mode to take in an
+       exclusive one. */
+    if (PLT_i_HowToShow() == PLT_SHOW_BORDERLESS)
+    {
+        SDL_DisplayID          id = PLT_l_ChosenDisplay();
+        const SDL_DisplayMode* mode;
+
+        if (!id)
+            id = SDL_GetPrimaryDisplay();
+        mode = id ? SDL_GetCurrentDisplayMode(id) : NULL;
+        if (mode && mode->w > 0 && mode->h > 0)
+        {
+            width = mode->w;
+            height = mode->h;
+            DBG_OutputDebugString("PLT: borderless, so %dx%d from the screen "
+                                  "rather than the settings\n", width, height);
+        }
+    }
+
     /* A window a GL context can go on, and the format that context
        will want: eight bits a channel, a 24-bit depth buffer and
        eight of stencil, which is what both renderers draw against.

@@ -52,6 +52,7 @@ SDL_GetKeyboardState
 SDL_GetModState
 SDL_GetPathInfo
 SDL_GetPrefPath
+SDL_GetPrimaryDisplay
 SDL_GetRelativeMouseState
 SDL_GetScancodeName
 SDL_GetTicksNS

@@ -147,7 +147,7 @@ Nine keys under `[display]`:
 | `borderless` | 0 or 1; which kind of fullscreen. 1, and the default |
 | `width` | the chosen mode's width, used to size the window |
 | `height` | the chosen mode's height, used to size the window |
-| `refresh` | the chosen mode's refresh rate in whole hertz, never above 60 |
+| `refresh` | the chosen mode's refresh rate in whole hertz, never above 60; nought for a window, which has none |
 
 and one under `[render]`:
 
@@ -181,11 +181,24 @@ always been:
 **Borderless is the default**, and is what the engine assumes when the
 file says nothing: it is what fullscreen means to a player now. It
 alt-tabs without a mode change, it does not black the screen on the
-way in or out, and a second monitor carries on working. It takes the
-whole of the chosen screen at the desktop's own resolution, so the
-resolution chosen here is not read under it — it is still written, and
-means something again the moment one of the other two is chosen. The
-line at the bottom of the window says which of those is the case.
+way in or out, and a second monitor carries on working.
+
+The **Display** control comes before the resolution because it decides
+whether there is a resolution to choose and what it would mean:
+
+- **Borderless fullscreen** takes the screen's own resolution, asked
+  for when the game starts. There is nothing to choose, so the
+  resolution row is hidden; whatever the file already held is written
+  back, so switching away from borderless finds the resolution that
+  was chosen before it.
+- **Fullscreen, exclusive mode** is a display mode: a resolution and a
+  refresh rate, nothing above 60 Hz.
+- **Windowed** is a size. The row says "Windowed resolution" and the
+  refresh rates are gone from it, because a window is drawn on the
+  desktop's own vertical blank and has no mode of its own. The sizes
+  offered are the screen's, plus 640x480 — the size the engine opens
+  at by itself, and the default here — since a window can be any size
+  and the mode list is only a menu.
 
 `windowed` only ever turns windowed mode on: a debugger being
 attached, and the `/WINDOWED` command line switch, each still force it
