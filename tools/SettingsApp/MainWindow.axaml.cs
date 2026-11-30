@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+// Screen, which Screens.Primary gives back; the Screens property
+// itself is on Window and lives in Avalonia.Controls.
+using Avalonia.Platform;
 
 namespace IrisEngSettings
 {
