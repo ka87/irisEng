@@ -73,3 +73,53 @@ if bad:
 print("  every engine source the tests build is in the project"
       " (%d of them)" % len(wanted))
 PY
+
+# And every XML file in the tree parses.
+#
+# The project files, the Avalonia markup and the settings application's
+# csproj are all XML, and none of them is built by anything here: a
+# malformed one is found by the user running MSVC or dotnet, which is
+# how a comment in SettingsApp.csproj reached them.
+#
+# That comment is worth naming, because the hazard is this repository's
+# own prose style rather than a typo. XML forbids "--" inside a
+# comment, and the long explanatory comments everywhere in this tree
+# use "--" as a dash. In C that is fine; in XML the file will not load,
+# with an error about position 55 of line 27 and nothing about what is
+# actually wrong with it.
+
+echo "=== xml ==="
+
+python3 - <<'PY'
+import os, sys, xml.etree.ElementTree as ET
+
+SUFFIXES = ('.csproj', '.vcxproj', '.axaml', '.xaml', '.filters',
+            '.props', '.targets', '.xml', '.config', '.manifest')
+SKIP = {'thirdparty', '.git', 'obj', 'bin', 'build'}
+
+bad = 0
+seen = 0
+for root, dirs, files in os.walk('.'):
+    dirs[:] = [d for d in dirs if d not in SKIP]
+    for name in sorted(files):
+        if not name.lower().endswith(SUFFIXES):
+            continue
+        path = os.path.join(root, name)
+        seen += 1
+        try:
+            ET.parse(path)
+        except Exception as e:
+            bad += 1
+            print("  FAIL %s does not parse: %s" % (path[2:], e))
+            # The one that has happened, named, because the parser's
+            # own message does not say it.
+            if 'not well-formed' in str(e) or 'mismatched' in str(e):
+                print("       (a '--' inside an XML comment is the usual"
+                      " cause here)")
+
+if bad:
+    print("\n  %d XML file(s) will not load; the build that reads them"
+          " will fail" % bad)
+    sys.exit(1)
+print("  every XML file in the tree parses (%d of them)" % seen)
+PY

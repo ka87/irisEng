@@ -27,13 +27,39 @@ engine was 32-bit -- the stored mode is an index into that list. The
 engine runs as 64-bit now, and the default build is the same bitness as
 the machine, which is the engine's.
 
-It is a framework-dependent build, so the machine needs the **.NET 10
-desktop runtime**. That is a change from the .NET Framework 4.8
-version, which ran on what Windows already had. To hand someone the
-program without asking them to install anything:
+A build leaves the program as an executable and a heap of Avalonia
+DLLs beside it, which is what a build is for: the assemblies are loose
+and the symbols are next to them.
 
-    dotnet publish -c Release -r win-x64   --self-contained true -p:PublishSingleFile=true
-    dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true
+## One file to ship
+
+    dotnet publish -c Release -r win-x64 -p:SelfContained=true
+
+Produces **one** `irisEngSettings.exe` in
+`bin/Release/net10.0/win-x64/publish/`, with no DLLs, no `.pdb`, no
+`.deps.json` and no runtime to install. `linux-x64` instead of
+`win-x64` for the Linux build. Everything else that single-file
+publishing needs is in the csproj, so the runtime identifier and that
+one flag are all the command carries.
+
+It is about 35 MB, which is the whole .NET runtime compressed inside
+it. If the machine already has the **.NET 10 desktop runtime**, leave
+the flag off:
+
+    dotnet publish -c Release -r win-x64
+
+and the same one file comes out at about 2 MB, needing that runtime
+present. Which of the two to ship is a question about who is running
+it: a player should not have to install a runtime to change their
+resolution, and whoever is working on the engine already has one.
+
+(The .NET Framework 4.8 version this replaced ran on what Windows
+already had, and needed neither.)
+
+Not trimmed, in either case. Avalonia finds its own types by
+reflection, so a trimmed build of it fails by throwing when the window
+opens rather than by failing to build, which is the worst way for this
+to go wrong.
 
 ## The renderer decides what the rest of the window shows
 
