@@ -135,7 +135,7 @@ the other.
 
 ## What it writes
 
-Eight keys under `[display]`:
+Nine keys under `[display]`:
 
 | Key | Meaning |
 |---|---|
@@ -144,6 +144,7 @@ Eight keys under `[display]`:
 | `zbuffer` | a `D3DFORMAT`, used directly as the auto depth-stencil format |
 | `mipmapping` | 0 or 1 |
 | `windowed` | 0 or 1; run in a window rather than fullscreen |
+| `borderless` | 0 or 1; which kind of fullscreen. 1, and the default |
 | `width` | the chosen mode's width, used to size the window |
 | `height` | the chosen mode's height, used to size the window |
 | `refresh` | the chosen mode's refresh rate in whole hertz, never above 60 |
@@ -163,12 +164,33 @@ mode; changing the renderer re-reads everything.
 Direct3D renderer: it checks each one is there and a number, and exits
 if any is missing.
 
-`windowed`, `width`, `height` and `refresh` are optional. Without them
-the engine runs fullscreen and creates its window at 640x480, which is
-what it did before they existed. `windowed` only ever turns windowed
-mode on: a debugger being attached, and the `/WINDOWED` command line
-switch, each still force it on by themselves, and a zero here does not
-override them.
+`windowed`, `borderless`, `width`, `height` and `refresh` are
+optional. Without them the engine runs borderless fullscreen and
+creates its window at 640x480 on the way there.
+
+The **Display** control writes the two of them together, because three
+ways need two keys — `windowed` is the engine's own flag and has
+always been:
+
+| | `windowed` | `borderless` |
+|---|---|---|
+| Borderless fullscreen | 0 | 1 |
+| Fullscreen, exclusive mode | 0 | 0 |
+| Windowed | 1 | 1 |
+
+**Borderless is the default**, and is what the engine assumes when the
+file says nothing: it is what fullscreen means to a player now. It
+alt-tabs without a mode change, it does not black the screen on the
+way in or out, and a second monitor carries on working. It takes the
+whole of the chosen screen at the desktop's own resolution, so the
+resolution chosen here is not read under it — it is still written, and
+means something again the moment one of the other two is chosen. The
+line at the bottom of the window says which of those is the case.
+
+`windowed` only ever turns windowed mode on: a debugger being
+attached, and the `/WINDOWED` command line switch, each still force it
+on by themselves, and a zero here does not override them. Neither is
+this program's to write.
 
 `adapter` and `refresh` are what the OpenGL renderer reads to place its
 window and take its fullscreen mode; the Direct3D one gets the refresh

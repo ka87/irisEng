@@ -2729,6 +2729,20 @@ void D3D_Flip()
         D3DRenderParams.d3dNeedToCallEndScene = 0;
     }
     result = D3DRenderParams.d3dDev->lpVtbl->Present(D3DRenderParams.d3dDev, NULL, NULL, NULL, NULL); 
+
+    /* The frame limiter, which matters here for the same reason it
+       matters in the other renderer: presenting on the vertical blank
+       is what used to hold a frame to the rate the game was written
+       for, and a window -- borderless fullscreen included -- presents
+       on the desktop's blank, which may be far faster. The engine's
+       clock floors a frame at 10 ms, so that runs the game fast
+       rather than drawing it smoothly. In an exclusive mode the rate
+       is the one the player chose and this never fires.
+
+       After the present and before the lost-device handling, so a
+       frame that is being recovered rather than drawn is not paced. */
+    PLT_FramePaceWait();
+
     status = result;
     if (!ENG_gb_ExitApplication && !ENG_gb_ForceEndEngine)
     {
@@ -2866,6 +2880,7 @@ int D3D_l_Init(HWND hWnd, struct sGdi_DisplayData* dd)
     HMODULE libHandle;
     void (*DisableD3DSpy)(void);
     int adapterMode;
+    int howToShow;
     D3DDISPLAYMODE dispMode;
 
     if (D3D_l_Close())
@@ -2892,12 +2907,26 @@ int D3D_l_Init(HWND hWnd, struct sGdi_DisplayData* dd)
         exit(1);
     }
 
-    /* An exclusive display mode under a debugger wedges the machine,
-       so a debugged run presents in a window whatever the settings
-       say. The question used to be asked by loading kernel32 and
-       looking the answer up in it; it is asked by name now, and the
-       platform answers it however it can. */
-    if (PLT_b_DebuggerAttached() || ENG_WindowedMode)
+    /* Windowed, borderless or an exclusive mode of its own. That is
+       one decision for both renderers, so it is made in one place:
+       the debugger rule this used to ask here is inside it -- an
+       exclusive mode under a debugger wedges the machine -- and so is
+       the engine's windowed flag.
+
+       Borderless presents in a window, exactly as the windowed case
+       does. What makes it borderless is the window, which the
+       platform takes over the whole screen before the client
+       rectangle is read below -- so the rectangle is the screen's,
+       the back buffer is the screen's size, and nothing after this
+       point has to know which of the two it got. */
+    howToShow = PLT_i_HowToShow();
+    if (howToShow == PLT_SHOW_BORDERLESS && !PLT_b_Borderless())
+    {
+        DBG_OutputDebugString("D3D: borderless was refused; staying in the window\n");
+        howToShow = PLT_SHOW_WINDOWED;
+    }
+
+    if (howToShow != PLT_SHOW_FULLSCREEN)
     {
         D3DRenderParams.d3d_if->lpVtbl->GetAdapterDisplayMode(D3DRenderParams.d3d_if, D3DRenderParams.d3d_Adapter, &dispMode);
         D3DRenderParams.d3d_AdapterFormat = dispMode.Format;
@@ -2912,6 +2941,11 @@ int D3D_l_Init(HWND hWnd, struct sGdi_DisplayData* dd)
         D3DRenderParams.Rect.right = dispMode.Width;
         D3DRenderParams.Rect.bottom = dispMode.Height;
     }
+    /* The rate frames will really arrive at, which both branches
+       above have just read into dispMode: the chosen mode's in an
+       exclusive one, and the desktop's in a window. */
+    PLT_FramePaceSet((float)dispMode.RefreshRate);
+
     D3DRenderParams.hwnd2_dword_B3162C = hWnd;
     D3DRenderParams.dword_B317A0 = 0;
     D3DRenderParams.argbIsSupportedForTextures = 0;

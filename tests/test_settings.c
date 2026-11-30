@@ -180,6 +180,7 @@ static void theDisplaySettings(void)
          "zbuffer = 24\n"
          "mipmapping = 0\n"
          "windowed = 1\n"
+         "borderless = 0\n"
          "width = 1280\n"
          "height = 720\n"
          "refresh = 60\n");
@@ -192,12 +193,23 @@ static void theDisplaySettings(void)
     v = -1; okInt(SET_b_DisplayWidth(&v) && v == 1280, 1, "the width");
     v = -1; okInt(SET_b_DisplayHeight(&v) && v == 720, 1, "the height");
     v = -1; okInt(SET_b_DisplayRefresh(&v) && v == 60, 1, "the refresh rate");
+    v = -1; okInt(SET_b_DisplayBorderless(&v) && v == 0, 1,
+                  "borderless off, which is not the same as unset");
     okInt(dmLogLen, 0, "and nothing to complain about");
 
     /* The refresh rate is read as written. What the most of it is is
        the renderer's question and not the reader's: the cap lives
        where the mode is asked for, so a file that was edited by hand
        is capped rather than being mistrusted here. */
+    /* Not set is the interesting case for borderless, because it is
+       the one that has to come out as on -- and this reader is not
+       where that default lives. It says "nothing was said", and
+       PLT_i_HowToShow is what turns that into borderless; the engine
+       test for the three-way decision is in tests/test_platform.c. */
+    loadUser("[display]\nwidth = 800\n");
+    okInt(SET_b_DisplayBorderless(NULL), 0,
+          "and a file that says nothing about it says nothing");
+
     loadUser("[display]\nrefresh = 144\n");
     v = -1; okInt(SET_b_DisplayRefresh(&v) && v == 144, 1,
                   "and a high one is carried across as it stands");

@@ -34,6 +34,7 @@ mode       = 0
 zbuffer    = 75
 mipmapping = 1
 windowed   = 0
+borderless = 1
 width      = 640
 height     = 480
 refresh    = 60
@@ -104,17 +105,42 @@ is D32. A format the card will not give is a device that will not come
 up, which is why the settings application lists only the ones the card
 reports. The shipped file says 75.
 
-`windowed`, `width`, `height` and `refresh` are optional and default
-to fullscreen at 640x480. `windowed` is the engine's own flag rather
-than a property of the window: it is what the renderer reads when it
-decides whether to take an exclusive display mode.
+`windowed`, `borderless`, `width`, `height` and `refresh` are
+optional. Without them the game runs **borderless fullscreen**, and
+creates its window at 640x480 on the way there.
+
+**There are three ways the window can be shown**, written as two keys
+because `windowed` is the engine's own flag and has always been:
+
+| `windowed` | `borderless` | |
+| --- | --- | --- |
+| 0 | 1 or unset | borderless fullscreen — the default |
+| 0 | 0 | the exclusive mode the game shipped with |
+| 1 | either | an ordinary window at `width` x `height` |
+
+Borderless is the default because it is what fullscreen means to a
+player now: it alt-tabs without a mode change, it does not black the
+screen on the way in or out, and a second monitor carries on working.
+It takes the whole of the chosen screen at the desktop's own
+resolution, so `width`, `height` and `refresh` are not read under it —
+they are still written, and mean something again the moment one of the
+other two is chosen.
+
+`PLT_i_HowToShow` is the one place the three come together, and both
+renderers ask it, so they cannot disagree. A debugger being attached
+is windowed before any of this is read — an exclusive mode under a
+debugger wedges the machine and a borderless window over the
+debugger's own is not much better — and `windowed` only ever turns
+windowed mode *on*, so a zero there does not overrule `/WINDOWED`.
 
 **`adapter` and `refresh` are what the OpenGL renderer reads**, and it
 is the only one that reads `refresh` — the Direct3D renderer gets a
 rate along with the mode it looks up by index. The window is opened on
-the screen `adapter` names, and when the run is not windowed that
-renderer takes the mode nearest `width` x `height` at `refresh` on
-that screen.
+the screen `adapter` names, and in the exclusive mode that renderer
+takes the mode nearest `width` x `height` at `refresh` on that screen.
+
+`adapter` matters in borderless too: it is the screen the window is
+taken over.
 
 **The stored `adapter` number means whatever the renderer that reads
 it means.** It is a Direct3D adapter ordinal under that renderer and
@@ -131,6 +157,23 @@ a player who has chosen no rate at all is asked for at it rather than
 at whatever the screen's fastest mode happens to be. A screen with
 nothing at or below it gets its slowest mode, with a line in the log
 saying so.
+
+**And the frame limiter is the other half of that**, because in a
+window and in borderless fullscreen there is no mode to cap: frames
+arrive on the desktop's vertical blank, and the desktop may be running
+at 144 Hz or 240. `PLT_FramePaceSet` is told the rate the display is
+actually running at and decides from it which of the two is holding
+the frame rate down:
+
+- **at or below the cap** the blank is doing it, and the limiter keeps
+  a period a little shorter than the display's so that the two never
+  fight;
+- **above the cap** the limiter *is* what holds the rate, and its
+  period is exact — a 5 per cent slack there would be a game 5 per
+  cent fast, which is the whole fault being avoided.
+
+Both renderers call it, and both wait on it after presenting. In an
+exclusive mode at a rate the player chose it never fires.
 
 ## The special array
 
@@ -236,7 +279,7 @@ a negated hex id, and hex with anything after it.
 
 ## The tests
 
-`tests/run_settings.sh`, 126 checks. New code with no earlier copy,
+`tests/run_settings.sh`, 128 checks. New code with no earlier copy,
 so it is a direct check. The driver includes `settings.c` so it can
 point the reader at files it writes itself, and **one case reads the
 shipped `engine.ini`** — so a typo in that file fails here rather

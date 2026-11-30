@@ -110,6 +110,27 @@ int SET_b_DisplayWindowed(int* o)   { (void)o; return 0; }
 int SET_b_DisplayWidth(int* o)      { (void)o; return 0; }
 int SET_b_DisplayHeight(int* o)     { (void)o; return 0; }
 
+/* Except this one, which the three-way decision below reads: -1
+   stands for the file saying nothing, which is the case that has to
+   come out as borderless. */
+static int plt_saidBorderless = -1;
+int SET_b_DisplayBorderless(int* o)
+{
+    if (plt_saidBorderless < 0)
+        return 0;
+    if (o)
+        *o = plt_saidBorderless;
+    return 1;
+}
+
+/* And the two answers that are not the settings': the engine's
+   windowed flag, which is also what /WINDOWED sets, and whether a
+   debugger is watching. Both are settable here because the decision
+   is a rule about the three of them together. */
+int ENG_WindowedMode = 0;
+static int plt_debugger;
+int PLT_b_DebuggerAttached(void) { return plt_debugger; }
+
 #include "../platform.c"
 
 /* ------------------------------------------------------------ the cases */
@@ -458,6 +479,92 @@ static void timing(void)
     okEq(plt_blocks, 0, "its profiler block is opened and closed");
 }
 
+/* The three-way decision, which both renderers read and so must agree
+   on. The rule is a precedence and not three independent questions,
+   which is why each case below sets all three answers. */
+static void howTheWindowIsShown(void)
+{
+    printf("-- windowed, borderless or a mode of its own\n");
+
+    plt_debugger = 0;
+    ENG_WindowedMode = 0;
+
+    plt_saidBorderless = -1;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_BORDERLESS,
+         "a file that says nothing about it means borderless");
+
+    plt_saidBorderless = 1;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_BORDERLESS, "and so does saying so");
+
+    plt_saidBorderless = 0;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_FULLSCREEN,
+         "nought is the exclusive mode the game shipped with");
+
+    /* The windowed flag wins over either kind of fullscreen. It is
+       the settings' value and the command line's switch both, and it
+       only ever turns windowed on. */
+    ENG_WindowedMode = 1;
+    plt_saidBorderless = 1;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_WINDOWED,
+         "the windowed flag wins over borderless");
+    plt_saidBorderless = 0;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_WINDOWED, "and over the exclusive mode");
+
+    /* And the debugger wins over everything, including a file that
+       asks for the exclusive mode by name. */
+    ENG_WindowedMode = 0;
+    plt_debugger = 1;
+    plt_saidBorderless = 0;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_WINDOWED,
+         "a debugger is windowed whatever the file says");
+    plt_saidBorderless = 1;
+    okEq(PLT_i_HowToShow(), PLT_SHOW_WINDOWED, "borderless included");
+
+    plt_debugger = 0;
+    plt_saidBorderless = -1;
+}
+
+/* The frame limiter's arithmetic. The period is what the limiter
+   waits on, so it is what the cases read -- the waiting itself is a
+   sleep and not worth a test. */
+static void framePacing(void)
+{
+    double period60 = 1000000000.0 / 60.0;
+
+    printf("-- the frame limiter, and the cap it will not go past\n");
+
+    /* A display at the cap: the vertical blank is doing the work, so
+       the period is a little short of it and this never fires. */
+    PLT_FramePaceSet(60.0f);
+    ok(plt_framePeriodNS < (Uint64)period60
+       && plt_framePeriodNS > (Uint64)(period60 * 0.9),
+       "at 60 the limiter stays just inside the display's own period");
+
+    /* A faster display: this is the limiter now, and an exact period
+       is the point of it. A frame shorter than 10 ms still counts as
+       10 ms of game time, so 5 per cent of slack here would be a
+       game 5 per cent fast. */
+    PLT_FramePaceSet(144.0f);
+    okEq((long)plt_framePeriodNS, (long)period60,
+         "at 144 it is exactly the cap's period, with no slack");
+
+    PLT_FramePaceSet(240.0f);
+    okEq((long)plt_framePeriodNS, (long)period60, "and at 240");
+
+    /* A slower display is left alone: 30 Hz is not a problem this
+       has, and holding frames back to 60 there would be inventing
+       one. */
+    PLT_FramePaceSet(30.0f);
+    ok(plt_framePeriodNS > (Uint64)period60,
+       "a display slower than the cap keeps its own period");
+
+    /* Nothing usable: the cap, which is the safe answer. */
+    PLT_FramePaceSet(0.0f);
+    okEq((long)plt_framePeriodNS, (long)period60, "an unknown rate is the cap");
+    PLT_FramePaceSet(100000.0f);
+    okEq((long)plt_framePeriodNS, (long)period60, "and so is an absurd one");
+}
+
 int main(void)
 {
     printf("=== platform ===\n");
@@ -472,6 +579,8 @@ int main(void)
     devices();
     stats();
     timing();
+    howTheWindowIsShown();
+    framePacing();
 
     PLT_Close();
     ok(plt_window == NULL, "closing gives the window back");

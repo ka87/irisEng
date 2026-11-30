@@ -22,6 +22,9 @@
 #include "../matrixmath.h"
 #include "../platform/d3dtex.h"
 #include "../math.h"
+/* For the PLT_ prototypes and PLT_SHOW_*, so a stub that drifts from
+   the real thing is a compile error here. */
+#include "../platform.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -1236,6 +1239,23 @@ int MessageBoxA(HWND h, LPCSTR a, LPCSTR b, UINT u)
 void PLT_Message(const char* t, const char* x, int e)
 { (void)t; (void)x; (void)e; }
 void OutputDebugStringA(LPCSTR s) { (void)s; }
+
+/* How the window is to be shown, and the frame limiter. The frozen
+   copy asks the debugger question itself and presents with no
+   limiter; the rewrite asks the platform for both. Neither records
+   anything, so the two read the same in the call log -- which is what
+   the cases compare.
+
+   The exclusive mode is the answer because that is the branch the
+   frozen copy's own question takes here, with no debugger attached
+   and the windowed flag off, and the rewrite has to take the same
+   one for the two to be comparable. There is no display to make
+   either way. */
+int PLT_i_HowToShow(void) { return PLT_SHOW_FULLSCREEN; }
+int PLT_b_Borderless(void) { return 0; }
+void PLT_FramePaceSet(float hz) { (void)hz; }
+void PLT_FramePaceWait(void) { }
+void DBG_OutputDebugString(char* fmt, ...) { (void)fmt; }
 BOOL CreateProcessA(LPCSTR a, LPSTR b, void* c, void* d, BOOL e, DWORD f, void* g,
     LPCSTR h, STARTUPINFOA* i, PROCESS_INFORMATION* j)
 { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; (void)h; (void)i; (void)j; return 0; }

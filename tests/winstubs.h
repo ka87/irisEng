@@ -35,6 +35,12 @@
 
 #include <SDL3/SDL_video.h>
 
+/* For the same reason the SDL header is included: a PLT_ prototype
+   that drifts from the real one is then a compile error here rather
+   than a stub standing in for a different function. It is also where
+   PLT_SHOW_WINDOWED comes from. */
+#include "../platform.h"
+
 /* The window and the context, which the renderer asks SDL for now
    rather than Windows. Neither harness makes one: one mocks OpenGL
    outright and the other gets its context from EGL, so these answer
@@ -98,10 +104,17 @@ void*    PLT_p_Window(void) { return NULL; }
    staying in one. */
 int      ENG_WindowedMode = 1;
 int      PLT_b_DebuggerAttached(void) { return 0; }
+int      PLT_i_HowToShow(void) { return PLT_SHOW_WINDOWED; }
+int      PLT_b_Borderless(void) { return 0; }
 int      PLT_b_Fullscreen(int w, int h, int hz)
 {
     (void)w; (void)h; (void)hz; return 0;
 }
+/* The frame limiter, which the harnesses do not wait on: one of them
+   draws a few frames through a software renderer and the other mocks
+   OpenGL outright, and neither is pacing anything. */
+void     PLT_FramePaceSet(float hz) { (void)hz; }
+void     PLT_FramePaceWait(void) { }
 int      SET_b_DisplayRefresh(int* out) { (void)out; return 0; }
 int      SET_b_DisplayWidth(int* out) { (void)out; return 0; }
 int      SET_b_DisplayHeight(int* out) { (void)out; return 0; }
