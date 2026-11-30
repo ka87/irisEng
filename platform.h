@@ -36,16 +36,65 @@ int PLT_b_Open(const char* title, int width, int height);
  */
 #define PLT_C_MAXREFRESH 60
 
+/* How the window is to be shown, which is one decision and so lives
+ * in one place: both renderers ask, and they must agree.
+ *
+ *   PLT_SHOW_WINDOWED     an ordinary window at the chosen size
+ *   PLT_SHOW_BORDERLESS   no border, covering the chosen screen at
+ *                         the desktop's own resolution
+ *   PLT_SHOW_FULLSCREEN   the exclusive mode the game shipped with
+ *
+ * Borderless is the answer when the settings say nothing, because it
+ * is what fullscreen means to a player now: it alt-tabs without a
+ * mode change, it does not black the screen on the way in or out, and
+ * a second monitor keeps working.
+ *
+ * A debugger being attached answers windowed before anything else is
+ * read. An exclusive mode under a debugger wedges the machine, and a
+ * borderless window over the debugger's own is not much better.
+ */
+enum { PLT_SHOW_WINDOWED, PLT_SHOW_BORDERLESS, PLT_SHOW_FULLSCREEN };
+
+int PLT_i_HowToShow(void);
+
+/* Takes the whole of the chosen screen with no border and no mode
+   change, at whatever the desktop is running. Zero and a line in the
+   log if the system refuses, which leaves the window as it was rather
+   than being fatal. */
+int PLT_b_Borderless(void);
+
 /* Takes a fullscreen mode on the chosen screen: the one nearest the
    given size, at the given refresh rate or the cap above, whichever
    is lower. Zero and a line in the log when the screen has no mode
    near it or the system refuses the change, which leaves the window
-   as it was rather than being fatal.
- *
- * Whether to call this at all is the renderer's decision and not this
-   module's -- a renderer may want an exclusive mode of its own
-   instead, and a debugged run wants neither. */
+   as it was rather than being fatal. */
 int PLT_b_Fullscreen(int width, int height, int refresh);
+
+/* The frame limiter, which both renderers share because both need it
+ * for the same reason.
+ *
+ * The engine's clock floors a frame's dt at 10 ms, so a display that
+ * presents faster than 100 Hz runs the *game* fast rather than
+ * drawing it smoothly -- a frame that really took 7 ms still counts
+ * as 10 ms of game time. Presenting on the vertical blank is what
+ * used to keep that in hand, and it stops keeping it the moment the
+ * screen is faster than the game was written for.
+ *
+ * PLT_FramePaceSet is told the rate the display is actually running
+ * at, and works out from it whether the blank is enough:
+ *
+ *   at or below the cap   the blank is doing it, and this stays a
+ *                         little looser than the period so that it
+ *                         never fights it
+ *   above the cap         this is the limiter, and is exact: a frame
+ *                         does not finish before 1/cap has passed
+ *
+ * PLT_FramePaceWait is called at the end of a frame, after the
+ * present. A rate of nought or an absurd one is read as unknown and
+ * the cap is used.
+ */
+void PLT_FramePaceSet(float displayHz);
+void PLT_FramePaceWait(void);
 
 void PLT_Close(void);
 

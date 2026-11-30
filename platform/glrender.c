@@ -412,7 +412,7 @@ void GL_DestroyDevice(void* rendererState)
     GL_Close();
 }
 
-/* Frame pacing.
+/* Vsync, and the frame limiter behind it.
 
    The engine's clock floors a frame's dt at 0.01 s (TIM_Clock_Update),
    because under Direct3D a frame never came faster than that: that
@@ -421,16 +421,12 @@ void GL_DestroyDevice(void* rendererState)
    of game time, so a renderer that runs unthrottled at 260 fps runs the
    game 2.6 times too fast.
 
-   So: ask for vsync, which is the same thing the other renderer does,
-   and because a virtual machine or a driver may accept the request and
-   then not wait anyway, also refuse to finish a frame sooner than the
-   display's refresh period. The limit is a little under the period so
-   that when vsync does work this never sleeps and cannot fight it. */
-#define GL_C_PaceSlack 0.95
-
-static Uint64 gl_framePeriodNS;
-static Uint64 gl_lastFrameEndNS;
-
+   So: ask for vsync, which is the same thing the other renderer does.
+   And because a virtual machine or a driver may accept the request and
+   then not wait anyway -- and because a desktop faster than the game
+   was written for makes waiting for the blank not enough -- hand the
+   rate to the platform's limiter, which both renderers share. What it
+   does with it is in platform.h. */
 static void GL_l_PacingInit(SDL_Window* window)
 {
     const SDL_DisplayMode* mode;
@@ -442,29 +438,18 @@ static void GL_l_PacingInit(SDL_Window* window)
         DBG_OutputDebugString("GL: vsync could not be turned on: %s\n",
                               SDL_GetError());
 
+    /* The rate the display is running at, which is not the rate the
+       player chose: in a window and in borderless fullscreen it is
+       the desktop's, and the desktop may be far faster than the game
+       was written for. The limiter is what answers that, and it is
+       the platform's because the other renderer needs the same one.
+
+       Asked after the mode has been taken, so it is the rate the
+       frames will really arrive at. */
     mode = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(window));
-    if (mode && mode->refresh_rate > 1.0f)
+    if (mode)
         hz = mode->refresh_rate;
-    if (hz <= 1.0f || hz > 1000.0f)
-        hz = 60.0f;
-
-    gl_framePeriodNS = (Uint64)(1000000000.0 / hz * GL_C_PaceSlack);
-    gl_lastFrameEndNS = 0;
-    DBG_OutputDebugString("GL: frames paced to at most %.1f per second\n",
-                          hz / GL_C_PaceSlack);
-}
-
-static void GL_l_PaceFrame(void)
-{
-    Uint64 now = SDL_GetTicksNS();
-
-    if (gl_lastFrameEndNS && gl_framePeriodNS
-        && now - gl_lastFrameEndNS < gl_framePeriodNS)
-    {
-        SDL_DelayPrecise(gl_framePeriodNS - (now - gl_lastFrameEndNS));
-        now = SDL_GetTicksNS();
-    }
-    gl_lastFrameEndNS = now;
+    PLT_FramePaceSet(hz);
 }
 
 /* What the driver says it is. Logged once, because the first question
@@ -515,26 +500,31 @@ int GL_Init(HWND hwnd, struct sGdi_DisplayData* dd)
         DBG_OutputDebugString("GL: there is no window to draw on\n");
         return 0;
     }
-    /* The display mode, before anything reads a size off the window.
+    /* How the window is shown, before anything reads a size off it.
      *
        This renderer has no exclusive mode of its own to take -- the
        other one asks its device for one -- so SDL's fullscreen is
-       what the engine's windowed flag means here, and it is taken on
-       the screen and at the refresh rate the player chose. The size
-       is the same one the window was made at, which is where the
-       settings' width and height already arrived.
+       what the engine's display settings mean here. Which of the
+       three it is is PLT_i_HowToShow's decision and not this
+       renderer's, so that both renderers answer it the same way: the
+       debugger rule, the windowed flag and the borderless default are
+       all there.
 
-       The debugger rule is the other renderer's, for the same reason:
-       a mode change under a debugger wedges the machine, so a debugged
-       run stays in its window whatever the settings say.
+       For the exclusive kind the size comes from the settings rather
+       than from the window, even though the window was made at that
+       size: a window's size is in the desktop's own units and a
+       display mode is in pixels, and on a scaled desktop those are
+       different numbers. What the player chose was a mode off a list,
+       so a mode is what to ask for. The window's pixel size stands in
+       where they chose nothing. */
+    switch (PLT_i_HowToShow())
+    {
+    case PLT_SHOW_BORDERLESS:
+        if (!PLT_b_Borderless())
+            DBG_OutputDebugString("GL: staying in the window\n");
+        break;
 
-       The size comes from the settings rather than from the window,
-       even though the window was made at that size: a window's size is
-       in the desktop's own units and a display mode is in pixels, and
-       on a scaled desktop those are different numbers. What the player
-       chose was a mode off a list, so a mode is what to ask for. The
-       window's pixel size stands in where they chose nothing. */
-    if (!ENG_WindowedMode && !PLT_b_DebuggerAttached())
+    case PLT_SHOW_FULLSCREEN:
     {
         int width = 0;
         int height = 0;
@@ -547,6 +537,11 @@ int GL_Init(HWND hwnd, struct sGdi_DisplayData* dd)
             refresh = 0;        /* PLT_b_Fullscreen asks at its ceiling */
         if (!PLT_b_Fullscreen(width, height, refresh))
             DBG_OutputDebugString("GL: staying in the window\n");
+        break;
+    }
+
+    default:
+        break;      /* windowed: the window is already what it should be */
     }
 
     gl_state.context = GL_l_p_MakeContext(gl_state.window);
@@ -909,7 +904,7 @@ void GL_Flip(void)
     if (gl_state.window)
     {
         SDL_GL_SwapWindow(gl_state.window);
-        GL_l_PaceFrame();
+        PLT_FramePaceWait();
     }
 
     /* And back to the scene target for the next frame, so that

@@ -34,8 +34,10 @@
     <ComboBox Grid.Row="3" Grid.Column="1" x:Name="DepthBox"
               HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
 
-    <CheckBox Grid.Row="4" Grid.Column="1" x:Name="WindowedBox"
-              Content="Windowed"/>
+    <TextBlock Grid.Row="4" Grid.Column="0" Text="Display"
+               VerticalAlignment="Center" Margin="0,0,0,8"/>
+    <ComboBox Grid.Row="4" Grid.Column="1" x:Name="ShowBox"
+              HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
 
     <CheckBox Grid.Row="5" Grid.Column="1" x:Name="MipMappingBox"
               Content="Mip mapping"/>

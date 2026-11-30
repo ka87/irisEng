@@ -1513,6 +1513,50 @@ geometry has is a question to answer by looking at the result rather
 than by reasoning here, and drawing both faces is the reading that
 cannot hide anything.
 
+## Windowed, borderless or a mode of its own
+
+One decision, in one place: `PLT_i_HowToShow` returns
+`PLT_SHOW_WINDOWED`, `PLT_SHOW_BORDERLESS` or `PLT_SHOW_FULLSCREEN`,
+and both renderers ask it. It used to be a condition written out in
+`D3D_l_Init` — `if (PLT_b_DebuggerAttached() || ENG_WindowedMode)` —
+and a second copy of that condition in the OpenGL path was the sort of
+thing that drifts.
+
+Borderless fullscreen is the default, which the two renderers reach in
+their own ways and for the same reason — neither takes a mode:
+
+- **OpenGL** asks SDL for fullscreen with no mode, which is SDL's
+  desktop-fullscreen: the whole screen at whatever the desktop is
+  running.
+- **Direct3D** presents *windowed*, exactly as it does for a window,
+  and what makes it borderless is the window — `PLT_b_Borderless`
+  takes that over the whole screen before `D3D_l_Init` reads its
+  client rectangle, so the back buffer comes out the screen's size and
+  nothing after that point knows which of the two it got.
+
+A borderless request the system refuses is not fatal in either: the
+window stays as it was and the renderer says so in the log.
+
+## The frame limiter
+
+Presenting on the vertical blank is what used to hold a frame to the
+rate the game was written for, and it stops doing that the moment the
+display is faster than that rate. The engine's clock floors a frame's
+dt at 10 ms, so a frame that really took 7 ms still counts as 10 ms of
+game time: on a 144 Hz display the game runs about 1.4 times too fast,
+and it is the *game* that is fast rather than the drawing being
+smooth.
+
+An exclusive mode is capped at 60 Hz, so it never had this problem. A
+window never had a mode to cap — and borderless fullscreen is a window
+too, which is what makes this worth fixing rather than noting: the
+default is now the case that needs the limiter.
+
+`PLT_FramePaceSet` takes the rate the display is actually running at
+and `PLT_FramePaceWait` is called after the present. Both renderers do
+both. The slack is the only subtle part of it and
+`docs/settings-files.md` has that.
+
 ## The OpenGL renderer's screen, mode and refresh rate
 
 It read none of the display settings for a long time: it stayed in the
@@ -1531,9 +1575,9 @@ It is that now:
 - `PLT_b_Fullscreen` takes the mode nearest a size and rate on that
   screen and syncs the window, so the size the renderer reads for its
   viewport is the new one and not the window's old one.
-- `GL_Init` asks for it unless `ENG_WindowedMode` is set or a debugger
-  is attached — the Direct3D renderer's own rule, and for its own
-  reason: an exclusive mode under a debugger wedges the machine.
+- `GL_Init` asks for whichever of the three `PLT_i_HowToShow` names,
+  so the debugger rule and the windowed flag are read in one place for
+  both renderers rather than twice.
 
 The size comes from the settings rather than from the window, even
 though the window was made at that size: a window's size is in the

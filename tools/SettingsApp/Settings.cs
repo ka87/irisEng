@@ -50,6 +50,7 @@ namespace IrisEngSettings
         public const string ZBufferDepth = "zbuffer";
         public const string MipMapping = "mipmapping";
         public const string Windowed = "windowed";
+        public const string Borderless = "borderless";
         public const string Width = "width";
         public const string Height = "height";
         public const string Refresh = "refresh";
@@ -61,8 +62,8 @@ namespace IrisEngSettings
         /// any of them that are missing get added in.
         private static readonly string[] DisplayKeys =
         {
-            VideoAdapter, Mode, ZBufferDepth, MipMapping, Windowed, Width,
-            Height, Refresh
+            VideoAdapter, Mode, ZBufferDepth, MipMapping, Windowed, Borderless,
+            Width, Height, Refresh
         };
 
         private static readonly string[] RenderKeys = { Backend };
@@ -274,6 +275,10 @@ namespace IrisEngSettings
         /// Writes the [display] settings and the renderer, and leaves
         /// the rest of the file exactly as it was.
         ///
+        /// How the window is shown goes in as the two keys the engine
+        /// reads, `windowed` and `borderless`, which ShowAs holds the
+        /// pairs of.
+        ///
         /// settings.ini may be hand-edited, and anything in it that is
         /// not one of the keys this application knows nothing about --
         /// its comments above all -- so it is edited line by line
@@ -283,7 +288,7 @@ namespace IrisEngSettings
         /// that is not in the file at all gets appended. A file that is
         /// not there at all is created, folder and all.
         public static void Write(int adapter, int mode, uint zBufferDepth, bool mipMapping,
-                                 bool windowed, int width, int height, int refresh,
+                                 ShowAs showAs, int width, int height, int refresh,
                                  string backend)
         {
             var display = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -292,7 +297,8 @@ namespace IrisEngSettings
                 { Mode, Text(mode) },
                 { ZBufferDepth, Text(unchecked((int)zBufferDepth)) },
                 { MipMapping, Text(mipMapping ? 1 : 0) },
-                { Windowed, Text(windowed ? 1 : 0) },
+                { Windowed, Text(showAs.Windowed) },
+                { Borderless, Text(showAs.Borderless) },
                 { Width, Text(width) },
                 { Height, Text(height) },
                 { Refresh, Text(refresh) },

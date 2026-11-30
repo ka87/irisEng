@@ -28,7 +28,7 @@ namespace IrisEngSettings
         private readonly ComboBox _depth;
         private readonly TextBlock _depthLabel;
         private readonly CheckBox _mipMapping;
-        private readonly CheckBox _windowed;
+        private readonly ComboBox _showAs;
         private readonly TextBlock _status;
         private readonly Button _save;
 
@@ -46,6 +46,7 @@ namespace IrisEngSettings
         private bool _hasDepth;
         private bool _hasModeIndex;
         private string _backendName = string.Empty;
+        private string _statusMessage = string.Empty;
         private int _keptDepth;
         private int _keptMipMapping;
 
@@ -59,7 +60,7 @@ namespace IrisEngSettings
             _depth = this.FindControl<ComboBox>("DepthBox");
             _depthLabel = this.FindControl<TextBlock>("DepthLabel");
             _mipMapping = this.FindControl<CheckBox>("MipMappingBox");
-            _windowed = this.FindControl<CheckBox>("WindowedBox");
+            _showAs = this.FindControl<ComboBox>("ShowBox");
             _status = this.FindControl<TextBlock>("StatusText");
             _save = this.FindControl<Button>("SaveButton");
 
@@ -68,6 +69,7 @@ namespace IrisEngSettings
             _save.Click += (s, e) => Save();
             _adapter.SelectionChanged += (s, e) => AdapterChanged();
             _renderer.SelectionChanged += (s, e) => RendererChanged();
+            _showAs.SelectionChanged += (s, e) => ShowAsChanged();
 
             /* The renderer the player has already chosen, or the one
                this machine prefers when they have not: the engine's
@@ -80,6 +82,12 @@ namespace IrisEngSettings
             _loading = true;
             _renderer.ItemsSource = _renderers;
             _renderer.SelectedItem = chosen;
+            /* How the window is shown is the same question for both
+               renderers, so it is filled once here and a change of
+               renderer leaves it alone. The file's own answer arrives
+               with the rest of the settings. */
+            _showAs.ItemsSource = ShowAs.All();
+            _showAs.SelectedItem = ShowAs.BorderlessFullscreen;
             _loading = false;
 
             Reload();
@@ -99,6 +107,51 @@ namespace IrisEngSettings
         {
             if (_loading) return;
             Reload();
+        }
+
+        private ShowAs CurrentShowAs
+        {
+            get { return _showAs.SelectedItem as ShowAs ?? ShowAs.BorderlessFullscreen; }
+        }
+
+        private void ShowAsChanged()
+        {
+            if (_loading) return;
+            SayWhatTheModeDoes();
+        }
+
+        /// The line at the bottom, which is a message plus what the
+        /// chosen resolution does under the chosen way of showing the
+        /// window.
+        ///
+        /// The two are kept apart and rendered together rather than
+        /// appended, because the second half changes on its own every
+        /// time that combo moves -- appending would pile one sentence
+        /// on the last.
+        ///
+        /// The resolution is written whichever of the three is chosen,
+        /// because it means something again as soon as another one is,
+        /// but it is not always read: a player who picks borderless
+        /// and then a resolution deserves to be told which.
+        private void Say(string message)
+        {
+            _statusMessage = message;
+            SayWhatTheModeDoes();
+        }
+
+        private void SayWhatTheModeDoes()
+        {
+            if (!_save.IsEnabled)
+            {
+                /* A renderer with no list to offer: the reason is the
+                   whole of the line, and a note about a resolution
+                   nobody can choose would be noise. */
+                _status.Text = _statusMessage;
+                return;
+            }
+            _status.Text = _statusMessage + " In "
+                           + CurrentShowAs.Name.ToLowerInvariant() + ", "
+                           + CurrentShowAs.ModeNote + ".";
         }
 
         /// Asks the chosen renderer what the screens are and what each
@@ -186,6 +239,7 @@ namespace IrisEngSettings
 
         private void Fail(string why)
         {
+            _statusMessage = why;
             _status.Text = why;
             _save.IsEnabled = false;
             _adapter.IsEnabled = false;
@@ -276,6 +330,7 @@ namespace IrisEngSettings
             int? width = Settings.ReadDisplayValue(Settings.Width);
             int? height = Settings.ReadDisplayValue(Settings.Height);
             int? refresh = Settings.ReadDisplayValue(Settings.Refresh);
+            int? borderless = Settings.ReadDisplayValue(Settings.Borderless);
 
             _keptDepth = depth ?? 0;
             _keptMipMapping = mip ?? 1;
@@ -324,12 +379,18 @@ namespace IrisEngSettings
             }
 
             _mipMapping.IsChecked = mip.HasValue ? mip.Value != 0 : true;
-            _windowed.IsChecked = win.HasValue && win.Value != 0;
 
-            _status.Text = complete
+            /* The two keys back together, the way the engine puts
+               them: windowed first, then which kind of fullscreen,
+               and a missing borderless means borderless. */
+            _loading = true;
+            _showAs.SelectedItem = ShowAs.FromIni(win, borderless);
+            _loading = false;
+
+            Say(complete
                 ? "Existing settings loaded. Screens and modes come from "
                   + _backendName + "; nothing above " + MaxRefresh + " Hz is offered."
-                : "No usable settings found; defaults selected. Press Save to write them.";
+                : "No usable settings found; defaults selected. Press Save to write them.");
         }
 
         private void ApplyDefaults()
@@ -339,8 +400,10 @@ namespace IrisEngSettings
             _loading = false;
             AdapterChanged();
             _mipMapping.IsChecked = true;
-            _windowed.IsChecked = false;
-            _status.Text = "Defaults selected. Press Save to write them.";
+            _loading = true;
+            _showAs.SelectedItem = ShowAs.BorderlessFullscreen;
+            _loading = false;
+            Say("Defaults selected. Press Save to write them.");
         }
 
         private void Save()
@@ -349,7 +412,7 @@ namespace IrisEngSettings
             DisplayMode m = _mode.SelectedItem as DisplayMode;
             if (a == null || m == null)
             {
-                _status.Text = "Pick a screen and a resolution first.";
+                Say("Pick a screen and a resolution first.");
                 return;
             }
 
@@ -360,7 +423,7 @@ namespace IrisEngSettings
                 DepthFormat d = _depth.SelectedItem as DepthFormat;
                 if (d == null)
                 {
-                    _status.Text = "Pick a depth buffer first.";
+                    Say("Pick a depth buffer first.");
                     return;
                 }
                 depthValue = d.Value;
@@ -384,16 +447,16 @@ namespace IrisEngSettings
             try
             {
                 Settings.Write(a.Ordinal, m.Index, depthValue, mip,
-                               _windowed.IsChecked == true, m.Width, m.Height,
+                               CurrentShowAs, m.Width, m.Height,
                                refresh, CurrentRenderer.Key);
             }
             catch (Exception ex)
             {
-                _status.Text = "Could not write the settings: " + ex.Message;
+                Say("Could not write the settings: " + ex.Message);
                 return;
             }
 
-            _status.Text = "Saved to " + Settings.FilePath + ".";
+            Say("Saved to " + Settings.FilePath + ".");
         }
     }
 }

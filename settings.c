@@ -56,6 +56,7 @@ static tDatSetting set_windowed;
 static tDatSetting set_width;
 static tDatSetting set_height;
 static tDatSetting set_refresh;
+static tDatSetting set_borderless;
 /* Two, because [render] is in both files and the player's answer wins
    over the install's preference. Kept apart rather than letting the
    later read overwrite the earlier, so the precedence is this
@@ -251,7 +252,8 @@ static void SET_l_Setting(int which, int section, char* key, char* value)
             { "windowed",   &set_windowed },
             { "width",      &set_width },
             { "height",     &set_height },
-            { "refresh",    &set_refresh }
+            { "refresh",    &set_refresh },
+            { "borderless", &set_borderless }
         };
         int i;
 
@@ -297,7 +299,8 @@ static void SET_l_Reset(void)
 {
     static tDatSetting* const display[] = {
         &set_adapter, &set_mode, &set_zbuffer, &set_mipmapping,
-        &set_windowed, &set_width, &set_height, &set_refresh
+        &set_windowed, &set_width, &set_height, &set_refresh,
+        &set_borderless
     };
     int i;
 
@@ -473,6 +476,7 @@ SET_DISPLAY_READER(SET_b_DisplayWindowed,   set_windowed)
 SET_DISPLAY_READER(SET_b_DisplayWidth,      set_width)
 SET_DISPLAY_READER(SET_b_DisplayHeight,     set_height)
 SET_DISPLAY_READER(SET_b_DisplayRefresh,    set_refresh)
+SET_DISPLAY_READER(SET_b_DisplayBorderless, set_borderless)
 
 const char* SET_pc_BigFile(void)
 {

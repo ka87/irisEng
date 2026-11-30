@@ -56,6 +56,7 @@
         zbuffer    = 77
         mipmapping = 1
         windowed   = 0
+        borderless = 1
         width      = 640
         height     = 480
         refresh    = 60
@@ -124,6 +125,15 @@ const char* SET_pc_Video(int id);
  * takes when it is not windowed. Only the OpenGL path reads it: the
  * Direct3D one looks its mode up by the stored index, and that index
  * already carries a refresh rate with it.
+ *
+ * borderless says which kind of fullscreen, and **is on when the file
+ * says nothing**: a window with no border covering the screen at the
+ * desktop's own resolution, which is what a player expects of
+ * fullscreen now and what alt-tabs without a mode change. Nought
+ * means the exclusive mode the game shipped with. It is read only
+ * where windowed is off, and not at all where a debugger is attached;
+ * PLT_i_HowToShow puts those three together, so both renderers decide
+ * the same way.
  */
 int SET_b_DisplayAdapter(int* out);
 int SET_b_DisplayMode(int* out);
@@ -133,3 +143,4 @@ int SET_b_DisplayWindowed(int* out);
 int SET_b_DisplayWidth(int* out);
 int SET_b_DisplayHeight(int* out);
 int SET_b_DisplayRefresh(int* out);
+int SET_b_DisplayBorderless(int* out);

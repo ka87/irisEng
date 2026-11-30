@@ -191,6 +191,121 @@ int PLT_b_Open(const char* title, int width, int height)
     return 1;
 }
 
+/* The frame limiter. See platform.h for why there is one at all; what
+   is here is the arithmetic.
+
+   The slack is what keeps this out of the way of the vertical blank
+   when the blank is already doing the work: a period a little shorter
+   than the display's means a frame is never held back by this, so the
+   two cannot fight. It is only applied in that case. Where the
+   display is faster than the game was written for, this *is* the
+   limiter and an exact period is the whole point of it -- a 5 per
+   cent slack there would be a 5 per cent fast game. */
+#define PLT_C_PACESLACK 0.95
+
+static Uint64 plt_framePeriodNS;
+static Uint64 plt_lastFrameEndNS;
+
+void PLT_FramePaceSet(float displayHz)
+{
+    double hz = (double)displayHz;
+    double slack = PLT_C_PACESLACK;
+
+    /* Nought, a negative, or a number no display runs at: taken as
+       not knowing. The cap then, and exactly -- the slack is only
+       right where the blank is known to be doing the work, and an
+       unknown rate is not that. */
+    if (!(hz > 1.0) || hz > 1000.0 || hz > (double)PLT_C_MAXREFRESH)
+    {
+        hz = (double)PLT_C_MAXREFRESH;
+        slack = 1.0;
+    }
+
+    plt_framePeriodNS = (Uint64)(1000000000.0 / hz * slack);
+    plt_lastFrameEndNS = 0;
+    DBG_OutputDebugString("PLT: frames paced to at most %.1f per second\n",
+                          hz / slack);
+}
+
+void PLT_FramePaceWait(void)
+{
+    Uint64 now = SDL_GetTicksNS();
+
+    if (plt_lastFrameEndNS && plt_framePeriodNS
+        && now - plt_lastFrameEndNS < plt_framePeriodNS)
+    {
+        SDL_DelayPrecise(plt_framePeriodNS - (now - plt_lastFrameEndNS));
+        now = SDL_GetTicksNS();
+    }
+    plt_lastFrameEndNS = now;
+}
+
+int PLT_i_HowToShow(void)
+{
+    int borderless = 1;    /* the answer when the file says nothing */
+
+    /* Before anything else is read: an exclusive mode under a
+       debugger wedges the machine, and a borderless window over the
+       debugger's own window is not much better. This is the rule the
+       Direct3D renderer has always had, asked here so that the other
+       one cannot disagree with it. */
+    if (PLT_b_DebuggerAttached())
+        return PLT_SHOW_WINDOWED;
+
+    /* The engine's flag, which is the settings' windowed value and
+       the command line's /WINDOWED both. It only ever turns windowed
+       mode on, so a zero in the file does not overrule the switch. */
+    if (ENG_WindowedMode)
+        return PLT_SHOW_WINDOWED;
+
+    SET_b_DisplayBorderless(&borderless);
+    return borderless ? PLT_SHOW_BORDERLESS : PLT_SHOW_FULLSCREEN;
+}
+
+int PLT_b_Borderless(void)
+{
+    if (!plt_window)
+        return 0;
+
+    /* The chosen screen, if the window is not already on it: SDL
+       takes the display the window is on, so moving it is how the
+       screen gets chosen. PLT_b_Open has already done this, and doing
+       it again costs nothing and covers a window that has since been
+       dragged. */
+    {
+        SDL_DisplayID id = PLT_l_ChosenDisplay();
+
+        if (id)
+            SDL_SetWindowPosition(plt_window,
+                                  SDL_WINDOWPOS_CENTERED_DISPLAY(id),
+                                  SDL_WINDOWPOS_CENTERED_DISPLAY(id));
+    }
+
+    /* No mode: that is what makes this the borderless kind. SDL takes
+       the whole screen at whatever the desktop is running, with no
+       mode change -- so alt-tab is instant, the screen does not go
+       black on the way in or out, and a second monitor carries on. */
+    if (!SDL_SetWindowFullscreenMode(plt_window, NULL)
+        || !SDL_SetWindowFullscreen(plt_window, true))
+    {
+        DBG_OutputDebugString("PLT: borderless fullscreen was refused: %s\n",
+                              SDL_GetError());
+        return 0;
+    }
+
+    /* A request rather than a change, as below. */
+    SDL_SyncWindow(plt_window);
+
+    {
+        int w = 0;
+        int h = 0;
+
+        SDL_GetWindowSizeInPixels(plt_window, &w, &h);
+        DBG_OutputDebugString("PLT: borderless fullscreen, %dx%d\n", w, h);
+    }
+    return 1;
+}
+
 int PLT_b_Fullscreen(int width, int height, int refresh)
 {
     SDL_DisplayID   id;
