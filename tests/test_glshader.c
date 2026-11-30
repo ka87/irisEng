@@ -74,26 +74,40 @@ void DBG_OutputDebugString(char* format, ...)
     gsLogLen++;
 }
 
-/* ------------------------------------------------- the box, mocked
+/* ------------------------------------- stopping the game, mocked
 
-   A shader file that cannot be read is said in the log every time and
-   to the player once, so what this records is how many boxes went up
-   and what the first of them said. The once is static inside
-   glshader.c and there is no resetting it from here -- which is the
-   point of the first case below, and the reason it runs first. */
+   A shader file that cannot be read stops the game: the loader hands
+   it to DBG_assert, which logs it, shows it to the player and exits.
+   Here it records and returns instead -- the real one does not come
+   back, so a case that let it through would take the harness with it,
+   and what the cases want to check is that the loader asks for it at
+   all and tidies up on the way.
 
-static char gsBox[1024];
-static int  gsBoxes;
+   What is recorded is the text and the thing it was about, which in
+   this loader is always the file. */
 
-void PLT_Message(const char* title, const char* text, int error)
+static char gsStopText[2048];
+static char gsStopExtra[512];
+static int  gsStops;
+
+void DBG_assert(int isError, char* sourceCodeInfo, int lineNo,
+                char* sourceCodeLine, const char* error, const char* extra,
+                int showMsgBox)
 {
-    (void)title;
-    gsBoxes++;
-    if (gsBoxes == 1 && text)
-        snprintf(gsBox, sizeof(gsBox), "%s", text);
-    /* an error, not a notice: a renderer with no shaders draws
-       nothing at all */
-    ok(error != 0, "the box is an error box");
+    (void)sourceCodeInfo; (void)lineNo; (void)sourceCodeLine;
+
+    gsStops++;
+    snprintf(gsStopText, sizeof(gsStopText), "%s", error ? error : "");
+    snprintf(gsStopExtra, sizeof(gsStopExtra), "%s", extra ? extra : "");
+
+    /* Nought for isError: a missing file is the install's mistake and
+       not a broken invariant in the code, which is what the engine's
+       other error sites pass too -- it is the difference between the
+       box saying "Error detected" and "Assertion failed". And the box
+       is asked for: a player with no shaders needs to be told
+       something, not just have the game close. */
+    ok(isError == 0, "it is reported as an error and not an assertion");
+    ok(showMsgBox != 0, "and the player is shown it");
 }
 
 static int GS_i_Logged(const char* needle)
@@ -406,37 +420,46 @@ static void caseLoads(void)
     ok(1, "and freeing nothing is survivable");
 }
 
-/* The player is told, and told once.
+/* A file that cannot be read stops the game.
  *
- * This runs before any other case that reads a file, because the once
- * is a static inside glshader.c: whichever failure happens first in
- * the run is the one that gets the box, and there is no resetting it
- * from out here. That is the behaviour being checked -- an install
- * with no shaders folder fails every program it loads, and a box for
- * each is not a better message than one.
+ * Carrying on is what this is instead of: the loader would decline,
+ * the caller would treat its feature as not ready, and the game would
+ * run drawing nothing with nothing on screen to say why.
+ *
+ * The real DBG_assert does not return, so everything the loader does
+ * after asking for it is unreachable in earnest. The cases still
+ * check it -- the mock returns -- because that is what keeps them
+ * able to check the tidying up below, and because a loader that
+ * leaked an object before stopping would leak it again if this ever
+ * became recoverable.
  */
-static void caseTheBoxIsSaidOnce(void)
+static void caseAMissingFileStopsTheGame(void)
 {
     tGlProgram p;
 
-    printf("-- a missing file is said to the player, once\n");
+    printf("-- a file that cannot be read stops the game\n");
     reset();
-    gsBoxes = 0;
-    gsBox[0] = 0;
+    gsStops = 0;
+    gsStopText[0] = 0;
+    gsStopExtra[0] = 0;
     GS_Remove("firstgone.vert");
     GS_Write("ok.frag", "#version 450 core\nvoid main(){}\n");
 
-    ok(!GL_b_ProgramLoad(&p, "firstgone.vert", "ok.frag"), "it declines");
-    okEq(gsBoxes, 1, "and puts the first one in a box");
-    ok(strstr(gsBox, "firstgone.vert") != NULL, "naming the file");
-    ok(strstr(gsBox, "shaders") != NULL, "and where it should have been");
+    ok(!GL_b_ProgramLoad(&p, "firstgone.vert", "ok.frag"), "the loader declines");
+    okEq(gsStops, 1, "having asked for the game to stop");
+    ok(strstr(gsStopExtra, "firstgone.vert") != NULL, "naming the file");
+    ok(strstr(gsStopText, "shaders") != NULL, "and where it should have been");
 
-    /* and the next one, which is the whole reason for the flag */
+    /* Each of the four kinds, because each is its own call: a file
+       that is there and unusable is as fatal as one that is not
+       there, and it was the four of them that used to be four log
+       lines nobody saw. */
     reset();
-    GS_Remove("secondgone.vert");
-    ok(!GL_b_ProgramLoad(&p, "secondgone.vert", "ok.frag"), "the next declines too");
-    okEq(gsBoxes, 1, "with no second box");
-    okEq(GS_i_Logged("secondgone.vert"), 1, "though the log still names it");
+    gsStops = 0;
+    GS_Write("empty2.vert", "");
+    ok(!GL_b_ProgramLoad(&p, "empty2.vert", "ok.frag"), "an empty file declines");
+    okEq(gsStops, 1, "and stops the game too");
+    ok(strstr(gsStopText, "empty") != NULL, "saying which it was");
 }
 
 static void caseMissing(void)
@@ -626,8 +649,7 @@ int main(void)
         mkdir(sub, 0777);
     }
 
-    /* first, because the box is said once per run -- see the case */
-    caseTheBoxIsSaidOnce();
+    caseAMissingFileStopsTheGame();
     caseLoads();
     caseMissing();
     caseEmptyAndHuge();

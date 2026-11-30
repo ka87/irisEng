@@ -1599,14 +1599,35 @@ program bound — so the game drew a black screen with nothing on it to
 say why. An install missing its shaders folder is not something a
 player can work that out from.
 
-They go through one function now that logs as before and puts the
-**first** of them in a message box, naming the file, where it was
-looked for and what was wrong with it. Once per run: there are more
-than a dozen programs, an incomplete folder fails every one of them,
-and a dozen boxes in a row is not a better message than one. The flag
-is static to the module, so no test can reset it — which is why the
-test for it runs first in its harness and asserts that the second
-failure adds no second box.
+They go through one function now, and it **stops the game**. Carrying
+on is what that is instead of: the loader declines, the caller treats
+its feature as not ready, and the game runs drawing nothing — or
+drawing without one effect — with nothing on screen to say why. An
+install without its shaders does not get better by being played
+through.
+
+It stops through `DBG_assert`, which is the engine's own way of
+stopping and what `bigfiles.c`, `sound.c` and `memory.c` already use:
+the text goes in the log with the file and line it came from, the
+player gets it in a box, and the process exits. `isError` is nought,
+as at those other sites — the box then says "Error detected" rather
+than "Assertion failed", which is right for a fault in the install
+rather than in the code.
+
+Because the real one does not return, the harness has a stub that
+does. The cases still check what was asked for and what the loader
+tidied up on the way, which is the part that would otherwise only show
+on a machine that had run out of objects.
+
+**Note what this means for the shaders loaded on demand.** The
+geometry and overlay programs load at startup, so a missing shaders
+folder stops the game immediately. The water, after-effect and video
+programs load the first time they are needed, so a shader file missing
+from one of *those* stops the game at that moment instead — the first
+time water comes into view. That is the price of the lazy loading
+rather than a decision taken here; loading all fourteen at startup
+would move it, at the cost of compiling programs a level may never
+use.
 
 ## What the ini does not decide
 
