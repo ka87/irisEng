@@ -288,6 +288,37 @@ static int OVL_l_RasterRow(int y, profilerRasterStructElem* raster, int withSubg
     return lineY + OVL_ROWHEIGHT;
 }
 
+// Whether the raster list is a list and not a ring.
+//
+// The detail walk follows prev three times over, so a ring makes every
+// one of those loops run forever and the game stops with nothing on
+// screen to say why -- which is exactly what happened.
+//
+// The cause is always the same: a raster registered twice. PRO_RasterAdd
+// memsets what it is given and links it as the head, so an element that
+// is already in the chain ends up with its prev pointing at itself, or
+// forward into the chain. Two of the ray builtins shared a raster
+// behind two separate flags and did just that.
+//
+// Tortoise and hare, so this cannot loop either. A line on the panel is
+// a better answer than a frozen game, and it names the fault rather
+// than hiding it: the walk below would otherwise be the thing that
+// looks broken.
+static int OVL_l_b_RasterListIsSane(void)
+{
+    profilerRasterStructElem* slow = DBG_profiler_first_raster;
+    profilerRasterStructElem* fast = DBG_profiler_first_raster;
+
+    while (fast && fast->prev)
+    {
+        slow = slow->prev;
+        fast = fast->prev->prev;
+        if (slow == fast)
+            return 0;
+    }
+    return 1;
+}
+
 // The detail page: the same group, subgroup and module walk the window
 // did, with the rows going to the overlay instead of a device context.
 static int OVL_l_RastersDetail(void)
@@ -302,6 +333,12 @@ static int OVL_l_RastersDetail(void)
     y = 24;
     if (!PRO_FirstRasterPtr)
         return y;
+    if (!OVL_l_b_RasterListIsSane())
+    {
+        OVL_l_PanelText("raster list is a ring: one was registered twice",
+                        10, y, OVL_TEXT);
+        return y + OVL_ROWHEIGHT;
+    }
     displayed = 0;
     for (start = DBG_profiler_first_raster; start; start = start->prev)
     {
@@ -358,28 +395,74 @@ static int OVL_l_RastersSummary(void)
     return 60;
 }
 
-// F1 steps the panel through its states and then off again: nothing,
-// the summary, the detail page, nothing. It used to alternate between
-// the two pages once it was up, with no way back to nothing short of
-// restarting. The walk is restarted at every step, so a raster that
-// was drilled into does not survive the change.
+// The group the detail page is to show after this one: the next raster
+// walking back through the list whose group name differs, or NULL once
+// the list runs out.
+//
+// The detail walk filters everything by PRO_FirstRasterPtr->group, so
+// that pointer is which page is up, and moving it to the next group is
+// what turns the page.
+static profilerRasterStructElem* OVL_l_pst_NextRasterGroup(void)
+{
+    profilerRasterStructElem* scan;
+
+    if (!PRO_FirstRasterPtr)
+        return DBG_profiler_first_raster;
+
+    for (scan = PRO_FirstRasterPtr->prev; scan; scan = scan->prev)
+    {
+        if (!scan->group || !PRO_FirstRasterPtr->group)
+            continue;
+        if (strcasecmp(scan->group, PRO_FirstRasterPtr->group))
+            return scan;
+    }
+    return NULL;
+}
+
+// F1 steps the panel through its views and then off again: nothing,
+// the summary, then one detail page per group of rasters, then nothing.
+//
+// It used to alternate between the summary and *one* detail page --
+// whichever group the newest raster belonged to -- because nothing
+// moved PRO_FirstRasterPtr off the head of the list, and the detail
+// walk shows the group that pointer names and no other. The groups the
+// engine registers ("Display Bench", "Display Rasters", "Trame Loop")
+// were there the whole time with no way to reach them.
+//
+// A raster that was drilled into with F4 does not survive a step, and
+// neither does a chosen subgroup: a new page is a new walk.
 void OVL_RastersCycleView(void)
 {
     if (!PRO_rasterWindowIsOn)
     {
+        /* On, at the summary. */
         PRO_rasterWindowIsOn = 1;
         PRO_rasterDetailPage = 0;
+        PRO_FirstRasterPtr = DBG_profiler_first_raster;
     }
     else if (!PRO_rasterDetailPage)
     {
+        /* The first detail page, which is the group the newest raster
+           belongs to. */
         PRO_rasterDetailPage = 1;
+        PRO_FirstRasterPtr = DBG_profiler_first_raster;
     }
     else
     {
-        PRO_rasterWindowIsOn = 0;
-        PRO_rasterDetailPage = 0;
+        /* The next group, and off again when there is none left. */
+        profilerRasterStructElem* next = OVL_l_pst_NextRasterGroup();
+
+        if (next)
+        {
+            PRO_FirstRasterPtr = next;
+        }
+        else
+        {
+            PRO_rasterWindowIsOn = 0;
+            PRO_rasterDetailPage = 0;
+            PRO_FirstRasterPtr = DBG_profiler_first_raster;
+        }
     }
-    PRO_FirstRasterPtr = DBG_profiler_first_raster;
     pointsToUnkRaster_dword_98F944 = NULL;
     PRO_CurrRaster = NULL;
 }

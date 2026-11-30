@@ -2,9 +2,6 @@
 #include "ai_colfunctions.h"
 
 // Each ray builtin registers its profiler raster once, on first use.
-static int i_RasterRayObjectDist;
-static int i_RasterRayObjectVector;
-static int i_RasterRaySingleObjectDist;
 
 // A bounding-volume overlap query only answers once the object is in
 // the sweep-and-prune list, so the three that ask put it there first.
@@ -26,13 +23,25 @@ static void AI_l_EnsureInSnP(tGameObjectMain* gao)
 
 // Opens a profiler raster for one of the ray builtins, registering it
 // the first time through.
-static void AI_l_RayProfilerEnter(profilerRasterStructElem* raster, int* registered, char* name)
+//
+// Whether it has been registered is asked of the raster itself rather
+// than of a flag beside it. PRO_RasterAdd is the only thing that fills
+// in a module name, so a raster with one is a raster that is in the
+// list.
+//
+// It used to be a flag, one per call site, and two call sites share a
+// raster: PRO_RayObjectDist is opened by the object-distance builtin
+// and again by the single-object one. Whichever ran second found its
+// own flag clear and registered a raster that was already in the list
+// -- and PRO_RasterAdd memsets what it is given before linking it as
+// the head, so that element's prev came to point at itself, or forward
+// into the chain. Every walk of the raster list then never ended, and
+// the game hung in the profiler overlay as soon as the detail page was
+// up. A raster cannot disagree with itself.
+static void AI_l_RayProfilerEnter(profilerRasterStructElem* raster, char* name)
 {
-    if (!*registered)
-    {
+    if (!raster->module)
         PRO_RasterAdd(raster, "Trame Loop", "Game Engine", name, 0, 0.0f);
-        *registered = 1;
-    }
     if (!raster->insideCounter)
         raster->startTick = TIM_GetTicksAsInt32();
     ++raster->insideCounter;
@@ -398,7 +407,7 @@ tAINode* AI_EvalFunc_COLRayObjectDist(tAINode* node)
     AI_gpst_CurrentUltra = AI_gpst_CurrentGameObject;
     AI_gpst_CurrentInstanceUltra = AI_gpst_CurrentInstance;
 
-    AI_l_RayProfilerEnter(&PRO_RayObjectDist, &i_RasterRayObjectDist, "Ray Object Dist");
+    AI_l_RayProfilerEnter(&PRO_RayObjectDist, "Ray Object Dist");
     hit = AI_EvalFunc_COLRayObjectDist_C(gaoUltra, &rayV1, &rayV2, rayF1,
                                          flagMustHave, flagMustNothave, whatToTest, castKind);
     AI_PutRefToStack(hit, AI_gaw_EnumLink[40]);
@@ -439,7 +448,7 @@ tAINode* AI_EvalFunc_COLRayObjectVector(tAINode* node)
     AI_gpst_CurrentUltra = AI_gpst_CurrentGameObject;
     AI_gpst_CurrentInstanceUltra = AI_gpst_CurrentInstance;
 
-    AI_l_RayProfilerEnter(&PRO_RayObjectVector, &i_RasterRayObjectVector, "Ray Object Vector");
+    AI_l_RayProfilerEnter(&PRO_RayObjectVector, "Ray Object Vector");
     hit = AI_EvalFunc_COLRayObjectVector_C(gaoUltra, &rayV1, &ray,
                                            flagMustHave, flagMustNothave, whatToTest, castKind);
     AI_PutRefToStack(hit, AI_gaw_EnumLink[40]);
@@ -1122,7 +1131,7 @@ tAINode* AI_EvalFunc_COLRaySingleObjectDist(tAINode* node)
     AI_GetVecFromStack(&rayV1);
     target = (tGameObjectMain*)AI_GetObjectFromStack();
 
-    AI_l_RayProfilerEnter(&PRO_RayObjectDist, &i_RasterRaySingleObjectDist, "Ray Object Dist");
+    AI_l_RayProfilerEnter(&PRO_RayObjectDist, "Ray Object Dist");
     hit = AI_EvalFunc_COLRaySingleObjectDist_C(target, &rayV1, &rayV2, rayF1,
                                                flagMustHave, flagMustNothave, whatToTest, castKind);
     AI_PutRefToStack(hit, AI_gaw_EnumLink[40]);
