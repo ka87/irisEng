@@ -34,6 +34,9 @@ $CC $CFLAGS -fsanitize=address -c tests/test_glshader.c -o "$OUT/glsh.drv.o"
 $CC $CFLAGS -fsanitize=address -c platform/glshader.c -o "$OUT/glsh.o"
 $CC $CFLAGS -fsanitize=address -c platform/glload.c -o "$OUT/glsh.load.o"
 $CC $CFLAGS -fsanitize=address -c datapath.c -o "$OUT/glsh.datapath.o"
+# memory.c's two system-heap wrappers, which the loader asks for its
+# shader source through. The real ones would bring the whole engine in.
+$CC $CFLAGS -fsanitize=address -c tests/memsys_mocks.c -o "$OUT/glsh.memsys.o"
 $CC -fsanitize=address "$OUT/glsh.drv.o" "$OUT/glsh.o" "$OUT/glsh.load.o" \
-    "$OUT/glsh.datapath.o" -o "$OUT/glsh"
+    "$OUT/glsh.datapath.o" "$OUT/glsh.memsys.o" -o "$OUT/glsh"
 "$OUT/glsh"

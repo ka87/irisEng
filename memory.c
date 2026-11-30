@@ -115,7 +115,8 @@ void MEM_InitDynamic(SIZE_T dwBytes)
        which is one allocator asking another for forty megabytes and
        then never using any of its services: everything below carves
        this block up itself. */
-    MEM_gst_MemoryInfo.memoryStartPointer = (MEM_Word)malloc(dwBytes);
+    MEM_gst_MemoryInfo.memoryStartPointer =
+        (MEM_Word)MEM_p_Malloc(dwBytes, "the engine's memory pool");
     i = 0;
     currSizeBlockStart = MEM_gst_MemoryInfo.memInfoElems;
     do
@@ -1003,6 +1004,81 @@ int MEM_MemBlockSizeGetAligned(void* ptr) {
    apart; this one is for a pointer already known to be the buffer's. */
 int MEM_MemBlockSizeGetTmpAddressSpace(void* ptr) {
     return (int)*((MEM_TmpWord*)ptr - 1);
+}
+
+/* ----------------------------------------------- the system's heap
+
+   The pool above is where the engine's own memory comes from. These
+   two are for the handful of places that want memory from the system
+   itself instead -- a screenshot's rows, a shader's source, a texture
+   table, a decoded sound -- because what they want is outside the
+   pool's lifetime, or larger than it should be asked for, or handed
+   to a library that will free it.
+
+   They were plain malloc and calloc calls, and a failure at one of
+   them was invisible: the caller saw NULL and did whatever it does
+   about that, and nothing anywhere said the system had run out. The
+   only thing these add is that the failure is written down -- the
+   return is exactly what malloc or calloc returned, NULL included,
+   and what to do about it stays the caller's decision.
+
+   Deliberately not the pool's out-of-memory path, which puts up a box
+   and stops: a failure here may well be survivable. A screenshot that
+   cannot be taken is a screenshot that is not taken.
+
+   `what` is a few words naming what the memory was for. It is the
+   difference between a line somebody can act on and a line with a
+   number in it, and it is why these take an argument the C functions
+   do not.
+*/
+
+void* MEM_p_Malloc(size_t size, const char* what)
+{
+    void* ptr;
+
+    /* A request for nothing is allowed to answer NULL, so it would
+       otherwise be reported as a failure for ever after. It is worth
+       a line of its own: a caller that works out a size of nought has
+       usually worked out the wrong size. */
+    if (size == 0)
+    {
+        DBG_OutputDebugString("MEM: nothing asked for, for %s\n",
+                              what ? what : "something unnamed");
+        return NULL;
+    }
+
+    ptr = malloc(size);
+    if (!ptr)
+        DBG_OutputDebugString("MEM: the system would not give %llu bytes "
+                              "for %s\n", (unsigned long long)size,
+                              what ? what : "something unnamed");
+    return ptr;
+}
+
+void* MEM_p_Calloc(size_t count, size_t size, const char* what)
+{
+    void* ptr;
+
+    if (count == 0 || size == 0)
+    {
+        DBG_OutputDebugString("MEM: nothing asked for, for %s\n",
+                              what ? what : "something unnamed");
+        return NULL;
+    }
+
+    ptr = calloc(count, size);
+    if (!ptr)
+        /* Both figures, because calloc answers NULL for a product
+           that will not fit as well as for memory it has not got, and
+           the two read quite differently: 4294967296 lots of 8 bytes
+           is a caller's arithmetic gone wrong rather than a full
+           machine. */
+        DBG_OutputDebugString("MEM: the system would not give %llu lots of "
+                              "%llu bytes for %s\n",
+                              (unsigned long long)count,
+                              (unsigned long long)size,
+                              what ? what : "something unnamed");
+    return ptr;
 }
 
 #ifdef IRIS_MEM_DEBUG /* the replacements for the names renamed at the top */

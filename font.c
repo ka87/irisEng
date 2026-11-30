@@ -2,6 +2,7 @@
 #include "gdi.h"
 #include "datapath.h"
 #include "dbg.h"
+#include "memory.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -130,7 +131,8 @@ static int FNT_l_b_BuildAtlas(tFntFace* f, int pixelHeight)
     }
     cols = size / cellW;
 
-    cover = (unsigned char*)calloc((size_t)size * (size_t)size, 1);
+    cover = (unsigned char*)MEM_p_Calloc((size_t)size * (size_t)size, 1,
+                                         "the font atlas's coverage");
     if (!cover)
         return 0;
 

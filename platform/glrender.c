@@ -40,6 +40,25 @@
 #include <SDL3/SDL_video.h>
 #include <SDL3/SDL_timer.h>
 
+/* The system heap, declared rather than included for the reason the
+   pool's two are further down: memory.h collides with the mocks in
+   more than one harness. These are memory.h's own signatures.
+
+   Not the pool -- the screenshots, the texture table, the water's
+   indices and the video display's pixels all want memory outside the
+   pool's lifetime or larger than it should be asked for. What these
+   add over plain malloc and calloc is a line in the log when the
+   system says no, which a NULL on its own never gave anybody.
+
+   Up here rather than beside the first caller because the callers are
+   spread over the file, and a call with no declaration in scope is an
+   implicit int: the pointer comes back truncated, the harnesses pass
+   -w so nothing says so, and the crash is wherever the memory is
+   first written. That is exactly what happened on the way to this
+   line. */
+void* MEM_p_Malloc(size_t size, const char* what);
+void* MEM_p_Calloc(size_t count, size_t size, const char* what);
+
 static tGlRenderState gl_state;
 
 typedef struct sGlTexture
@@ -686,8 +705,9 @@ static void GL_l_Snapshot(tGdi_SnapshotRequest* req)
     if ((req->flags & 0xff) != 0 || ((req->flags >> 8) & 0xff) == 2)
         return;
 
-    rows = (unsigned char*)malloc((size_t)req->width
-                                  * (size_t)req->height * 4u);
+    rows = (unsigned char*)MEM_p_Malloc((size_t)req->width
+                                        * (size_t)req->height * 4u,
+                                        "a photo's pixels");
     if (!rows)
         return;
 
@@ -752,7 +772,8 @@ static void GL_l_TakeScreenshot(void)
     gl_screenshotWanted = 0;
     if (w <= 0 || h <= 0)
         return;
-    rows = (unsigned char*)malloc((size_t)w * (size_t)h * 4u);
+    rows = (unsigned char*)MEM_p_Malloc((size_t)w * (size_t)h * 4u,
+                                        "a screenshot's pixels");
     if (!rows)
         return;
 
@@ -1836,7 +1857,9 @@ int GL_TextureStore(struct sGdi_DisplayData* dd, int textureNum)
        does index the extra one. */
     count = textureNum ? textureNum : 1;
     GL_ReleaseTextures(dd);
-    gl_textures = (tGlTexture*)calloc((size_t)count + 1, sizeof(tGlTexture));
+    gl_textures = (tGlTexture*)MEM_p_Calloc((size_t)count + 1,
+                                            sizeof(tGlTexture),
+                                            "the renderer's texture table");
     if (!gl_textures)
         return 0;
     gl_textureNum = count + 1;
@@ -5261,7 +5284,8 @@ static int GL_l_i_WaterStrip(unsigned int columns, int rows)
     if (want <= 0)
         return 0;
 
-    strip = (unsigned short*)malloc((size_t)want * sizeof(*strip));
+    strip = (unsigned short*)MEM_p_Malloc((size_t)want * sizeof(*strip),
+                                          "the water surface's indices");
     if (!strip)
         return 0;
     if (WMS_i_StripIndices(columns, rows, strip, want) != want)
@@ -6133,7 +6157,8 @@ int GL_b_VideoDisplayCreate(int width, int height)
         return 0;
 
     bytes = (size_t)width * (size_t)height * 4u;
-    gl_videoPixels = (unsigned char*)calloc(1, bytes);
+    gl_videoPixels = (unsigned char*)MEM_p_Calloc(1, bytes,
+                                                  "the video display's pixels");
     if (!gl_videoPixels)
         return 0;
 

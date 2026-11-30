@@ -56,8 +56,12 @@ done
 # drive it -- a missing file, no path at all, a path too long -- still
 # drive it through font.c, which is where it is used.
 $CC $CFLAGS -c datapath.c -o "$OUT/font.datapath.o"
+# memory.c's two system-heap wrappers, which the atlas's coverage map
+# is asked for through. The real ones would bring the whole engine in.
+$CC $CFLAGS -c tests/memsys_mocks.c -o "$OUT/font.memsys.o"
 # shellcheck disable=SC2086
 $CC $CFLAGS $FTFLAGS -c tests/test_font.c -o "$OUT/font.drv.o"
 # shellcheck disable=SC2086
-$CC "$OUT/font.drv.o" "$OUT/font.datapath.o" $ftobjs -o "$OUT/font" -lm
+$CC "$OUT/font.drv.o" "$OUT/font.datapath.o" "$OUT/font.memsys.o" $ftobjs \
+    -o "$OUT/font" -lm
 "$OUT/font"

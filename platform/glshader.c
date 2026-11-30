@@ -1,6 +1,7 @@
 #include "glshader.h"
 #include "../datapath.h"
 #include "../dbg.h"
+#include "../memory.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -114,7 +115,7 @@ static GLuint GL_l_ui_CompileStage(GLenum type, const char* name)
     GLint              ok = GL_FALSE;
     int                len;
 
-    source = (char*)malloc(GL_SHADERMAX);
+    source = (char*)MEM_p_Malloc(GL_SHADERMAX, "a shader's source");
     if (!source)
         return 0;
     len = GL_l_i_ReadFile(name, source, GL_SHADERMAX);

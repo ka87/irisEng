@@ -49,6 +49,10 @@ $CC $CFLAGS -c tests/test_glrender.c -o "$OUT/glr.drv.o"
 $CC $CFLAGS -c tests/eglheadless.c -o "$OUT/glr.egl.o"
 $CC $CFLAGS -c platform/glload.c -o "$OUT/glr.load.o"
 $CC $CFLAGS -c platform/glshader.c -o "$OUT/glr.shader.o"
+# memory.c's two system-heap wrappers, which the renderer, the shader
+# loader and the screenshot writer all ask for memory through. The real
+# ones live in memory.c, which would bring most of the engine with it.
+$CC $CFLAGS -c tests/memsys_mocks.c -o "$OUT/glr.memsys.o"
 $CC $CFLAGS -c datapath.c -o "$OUT/glr.datapath.o"
 # The same real arithmetic the other GL harness links: the camera
 # fitting, the vertex building, the flags decode and the matrix
@@ -110,7 +114,7 @@ $CC "$OUT/glr.drv.o" "$OUT/glr.egl.o" "$OUT/glr.load.o" \
     "$OUT/glr.shader.o" "$OUT/glr.datapath.o" "$OUT/glr.proj.o" \
     "$OUT/glr.gvx.o" "$OUT/glr.pngsave.o" "$OUT/libpng.a" "$OUT/glr.rst.o" "$OUT/glr.dpb.o" "$OUT/glr.fog.o" "$OUT/glr.cbd.o" "$OUT/glr.aem.o" "$OUT/glr.aec.o" "$OUT/glr.aef.o" "$OUT/glr.wms.o" "$OUT/glr.wrf.o" "$OUT/glr.wsm.o" "$OUT/glr.afd.o" "$OUT/glr.ahu.o" "$OUT/glr.amo.o" "$OUT/glr.az2.o" "$OUT/glr.gsp.o" \
     "$OUT/glr.wgmath.o" \
-    "$OUT/glr.math.o" -o "$OUT/glr" -lm -ldl
+    "$OUT/glr.math.o" "$OUT/glr.memsys.o" -o "$OUT/glr" -lm -ldl
 # Software rendering, so the answer does not depend on whose card the
 # machine has.
 LIBGL_ALWAYS_SOFTWARE=1 "$OUT/glr"

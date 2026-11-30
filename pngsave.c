@@ -1,4 +1,5 @@
 #include "pngsave.h"
+#include "memory.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,8 +34,9 @@
 static png_bytep* PNG_l_Rows(const unsigned char* pixels, int pitch,
                              int height, int bottomUp)
 {
-    png_bytep* rows = (png_bytep*)malloc((size_t)height
-                                         * sizeof(png_bytep));
+    png_bytep* rows = (png_bytep*)MEM_p_Malloc((size_t)height
+                                               * sizeof(png_bytep),
+                                               "a PNG's row pointers");
     int        y;
 
     if (!rows)
