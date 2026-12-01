@@ -13,7 +13,11 @@
 /data/*
 !/data/fonts/
 !/data/shaders/
-/x64/Debug
+/x64
+# Visual Studio's own output for the other two configurations, beside
+# the /Debug and /Release above: publish.ps1 does not redirect it.
+/DebugWithASAN
+/Win32
 /jade.spe
 /sally.idx
 /sally_clean.bf
