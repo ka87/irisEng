@@ -400,6 +400,28 @@ int main(void)
         return 1;
     }
 
+#ifndef _WIN32
+    /* And which directory SDL was asked for, which the answer above
+       cannot show: SDL joins the two names into "<org>/<app>/" when an
+       organisation is named and "<app>/" when it is not, so naming the
+       game as both puts the player's files a level below everything
+       that documents them. It did, and this harness could not see it
+       while the seam threw the two names away. */
+    if (dpt_prefOrg[0] != 0)
+    {
+        printf("  FAIL the player's directory is asked for under an "
+               "organisation (\"%s\"), so it is one level deeper than "
+               "it reads\n", dpt_prefOrg);
+        return 1;
+    }
+    if (strcmp(dpt_prefApp, "irisEng") != 0)
+    {
+        printf("  FAIL the player's directory is asked for as \"%s\"\n",
+               dpt_prefApp);
+        return 1;
+    }
+#endif
+
     caseStampShape();
     caseBothLoggers();
     caseDumpsAreNotStamped();
