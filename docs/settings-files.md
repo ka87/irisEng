@@ -109,11 +109,10 @@ reports. The shipped file says 75.
 `relativemouse` are optional. Without them the game runs **borderless
 fullscreen**, and creates its window at 640x480 on the way there.
 
-**`relativemouse` is for a window system that grants the pointer lock
-and then sends nothing through it.** Relative mouse mode is what lets
-the pointer go on turning the camera once the cursor would be against
-the edge of the screen, and the mode is taken whenever the game has
-the input.
+**`relativemouse` is for a pointer that has no movement to give.**
+Relative mouse mode is what lets the pointer go on turning the camera
+once the cursor would be against the edge of the screen, and the mode
+is taken whenever the game has the input.
 
 | `relativemouse` | |
 | --- | --- |
@@ -121,25 +120,36 @@ the input.
 | 1 | the same, said out loud |
 | 0 | do not take it |
 
-Whether the window system really gave the mode cannot be asked: SDL
-sets a flag on the window and answers yes whichever way the backend
-went. So a compositor that takes the pointer lock and then delivers no
-relative movement leaves the pointer completely dead -- locked, so no
+**A virtual machine is the case this exists for.** VirtualBox with
+mouse integration on, and other hypervisors that do the same, give the
+guest an *absolute* pointing device: the host says where the pointer
+now is, and no stream of movements exists for the mode to carry. The
+mode is granted, the pointer is locked, and nothing arrives -- so no
 ordinary movement arrives either, while the buttons and the wheel go
-on working -- and nothing in the engine can see why. `relativemouse =
-0` is how it is told: without the mode, ordinary pointer movement
-comes back, at the cost of the camera stopping once the cursor is
-against an edge of the screen.
+on working.
+
+Turning the integration off at the host is the better fix, because the
+guest then has a real relative mouse and the camera works as it does
+anywhere else; in VirtualBox that is Host+I, or Input, Mouse
+Integration. `relativemouse = 0` is the answer when the host cannot be
+changed: ordinary pointer movement comes back, at the cost of the
+camera stopping once the cursor is against an edge of the screen.
+
+The engine can see a refusal -- SDL puts the window flag back and
+answers no when a backend turns the mode down, which is what happens
+on X11 without XInput2. What it cannot see is the case above, where
+the mode is granted and then silent, and that is why this is a setting
+and not something decided for the player.
 
 `IRISENG_NORELATIVE` in the environment does the same thing without
 editing the file, and wins over it.
 
-**`videodriver` picks the window system**, and on Linux it is the
-better answer to the problem above. SDL's Wayland backend has had
-relative mouse mode fail outright on some compositors, while the same
-machine through XWayland is fine -- so `videodriver = x11` keeps
-relative mode, and with it a camera that goes on turning, where
-`relativemouse = 0` only gets the pointer working again.
+**`videodriver` picks the window system.** It is a way out of a
+backend that behaves badly on a particular machine rather than a fix
+for anything in particular: a Wayland desktop can run the game through
+XWayland with `x11`, and a Wayland session that SDL did not choose can
+be asked for by name. It does not help with the pointer above -- an
+absolute device is absolute through either backend.
 
 | `videodriver` | |
 | --- | --- |
