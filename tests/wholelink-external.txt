@@ -45,6 +45,7 @@ SDL_GetClosestFullscreenDisplayMode
 SDL_GetCurrentAudioDriver
 SDL_GetCurrentDisplayMode
 SDL_GetCurrentTime
+SDL_GetCurrentVideoDriver
 SDL_GetDisplayForWindow
 SDL_GetDisplays
 SDL_GetError

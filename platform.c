@@ -750,10 +750,11 @@ void PLT_WaitKeyRelease(int key)
 static void PLT_l_MouseTrace(const char* where, float dx, float dy,
                              SDL_MouseButtonFlags buttons, const int* mouse)
 {
-    static int on = -1;
-    static int frame;
-    float      ax = 0.0f;
-    float      ay = 0.0f;
+    static int  on = -1;
+    static int  frame;
+    const char* driver;
+    float       ax = 0.0f;
+    float       ay = 0.0f;
 
     if (on < 0)
         on = SDL_getenv("IRISENG_MOUSETRACE") ? 1 : 0;
@@ -772,10 +773,16 @@ static void PLT_l_MouseTrace(const char* where, float dx, float dy,
        and not that the pointer is still; both staying put means no
        pointer motion is reaching the window at all. */
     SDL_GetMouseState(&ax, &ay);
+    /* Which backend, because the two reach the pointer differently and
+       a Wayland desktop may still be running the game through
+       XWayland, where the X11 answer is the one that applies. */
+    driver = SDL_GetCurrentVideoDriver();
     DBG_OutputDebugString(
-        "PLT mouse: %s frame %d window %s held %d relative %d focus %d "
-        "sdl %+.3f %+.3f at %.1f %.1f -> %+d %+d wheel %d buttons %02x\n",
-        where, frame, plt_window ? "yes" : "none", plt_inputHeld,
+        "PLT mouse: %s driver %s frame %d window %s held %d relative %d "
+        "focus %d sdl %+.3f %+.3f at %.1f %.1f -> %+d %+d wheel %d "
+        "buttons %02x\n",
+        where, driver ? driver : "none",
+        frame, plt_window ? "yes" : "none", plt_inputHeld,
         plt_window ? (int)SDL_GetWindowRelativeMouseMode(plt_window) : -1,
         plt_window ? (int)(SDL_GetMouseFocus() == plt_window) : -1,
         (double)dx, (double)dy, (double)ax, (double)ay,

@@ -191,21 +191,24 @@ set(SDL_STATIC ON  CACHE BOOL "" FORCE)
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 add_subdirectory(thirdparty/SDL3 EXCLUDE_FROM_ALL)
 
-# On X11 the mouse needs XInput2, and SDL loses it quietly.
+# What the mouse needs from the window system, which SDL loses quietly.
 #
-# SDL's own SDL_X11_XINPUT option is on by default, and it turns the
-# feature off without a word when X11/extensions/XInput2.h is not
-# there -- the configure says nothing and the build says nothing. What
-# it costs is relative mouse mode: SDL's X11 backend answers that it
-# is unsupported without XInput2, and it has no warp-based fallback.
-# Ordinary motion still arrives, so the pointer still turns the
-# camera, but there is no grab -- the cursor reaches the edge of the
-# screen and the camera stops there, which plays as a mouse that does
-# not work.
+# Relative mouse mode is what keeps the pointer turning the camera once
+# the cursor would be against the edge of the screen. Each backend
+# reaches it differently and each can be compiled out of SDL without a
+# word, because SDL's options for them are on by default and turn
+# themselves off when the development files are missing. The configure
+# says nothing, the build says nothing, and the game then plays as
+# though the mouse were dead.
 #
-# So it is said here, where it can still be acted on. A warning and
-# not an error: the engine builds and runs without it, and a headless
-# or server build has no use for the pointer anyway.
+# On X11 it needs XInput2: SDL's X11 backend answers that relative
+# mode is unsupported without it, and there is no warp-based fallback.
+# On Wayland it needs the Wayland backend to be built at all --
+# without it a Wayland desktop still runs the game, through XWayland,
+# and the X11 answer is the one that applies.
+#
+# Warnings and not errors: the engine builds and runs without either,
+# and a headless build has no use for the pointer.
 if(NOT WIN32 AND NOT APPLE)
     include(CheckIncludeFile)
     check_include_file("X11/extensions/XInput2.h" IRIS_HAVE_XINPUT2_H)
@@ -213,12 +216,35 @@ if(NOT WIN32 AND NOT APPLE)
         message(WARNING
             "X11/extensions/XInput2.h was not found, so the SDL built "
             "here will have no XInput2 and relative mouse mode will be "
-            "refused at run time. The game runs, but the mouse stops "
-            "turning the camera once the cursor is against an edge of "
-            "the screen. The headers come with the -dev package:\n"
+            "refused in an X11 or XWayland session. The game runs, but "
+            "the mouse stops turning the camera once the cursor is "
+            "against an edge of the screen. The headers come with the "
+            "-dev package:\n"
             "  sudo apt install libxi-dev\n"
             "and the engine says so in its log as well, where "
             "PLT_InputCapture reports a refused relative mouse mode.")
+    endif()
+
+    # SDL needs wayland-client and the scanner to build that backend.
+    # HAVE_WAYLAND is SDL's own answer and it is set in SDL's directory
+    # scope, so it cannot be read from here -- this asks the same
+    # question rather than reporting SDL's conclusion.
+    find_package(PkgConfig QUIET)
+    if(PkgConfig_FOUND)
+        pkg_check_modules(IRIS_WAYLAND QUIET wayland-client)
+    endif()
+    find_program(IRIS_WAYLAND_SCANNER wayland-scanner)
+    if(NOT IRIS_WAYLAND_FOUND OR NOT IRIS_WAYLAND_SCANNER)
+        message(WARNING
+            "The Wayland development files were not both found, so the "
+            "SDL built here will have no Wayland backend. On a Wayland "
+            "desktop the game then runs through XWayland, where it is "
+            "XInput2 above that decides whether the mouse keeps "
+            "turning the camera:\n"
+            "  sudo apt install libwayland-dev wayland-protocols\n"
+            "The engine names the backend it actually got in its log, "
+            "in the line PLT_ReadDevices writes under "
+            "IRISENG_MOUSETRACE.")
     endif()
 endif()
 
