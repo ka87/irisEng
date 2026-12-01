@@ -609,6 +609,25 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(irisEng PRIVATE -fcommon)
 endif()
 
+# Beside the sources by default, because that is where data/ is and the
+# game looks for its shaders and fonts next to the executable. A build
+# that is going somewhere else -- publish.sh, which assembles an
+# install -- says so rather than having its binary land in the working
+# tree and sit on whatever was there.
+if(NOT IRIS_RUNTIME_OUTPUT_DIRECTORY)
+    set(IRIS_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
+
 set_target_properties(irisEng PROPERTIES
     C_STANDARD 11
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    RUNTIME_OUTPUT_DIRECTORY "${IRIS_RUNTIME_OUTPUT_DIRECTORY}")
+
+# A multi-config generator puts the configuration's own name under
+# whatever it is given, which would bury the binary one level down from
+# where the script is told to look. Pinned per configuration so it does
+# not.
+foreach(cfg ${CMAKE_CONFIGURATION_TYPES})
+    string(TOUPPER "${cfg}" cfgUpper)
+    set_target_properties(irisEng PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY_${cfgUpper} "${IRIS_RUNTIME_OUTPUT_DIRECTORY}")
+endforeach()

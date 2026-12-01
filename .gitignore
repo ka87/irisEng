@@ -18,7 +18,7 @@
 /sally.idx
 /sally_clean.bf
 /ship
-/tools/SettingsApp/bin/Release/net48
+/tools/SettingsApp/bin
 /.vs
 /tools/SettingsApp/obj
 /iriseng.zip
@@ -34,3 +34,13 @@
 /tests/build
 # Agent worktrees
 /.claude
+
+# What publish.sh assembles, and what it builds on the way: a build,
+# not a source.
+/publish
+/build
+
+# The AI compiler's build output, as for the settings application.
+/tools/AiCompiler/*/bin
+/tools/AiCompiler/*/obj
+/tools/SettingsApp/bin
