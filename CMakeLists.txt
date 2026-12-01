@@ -1,10 +1,9 @@
 # irisEng, built with CMake.
 #
-# The engine builds and runs as a 32-bit program. The check below
-# refuses a 64-bit configure, and its own comment is a ledger of what
-# that refusal rests on -- the short version is that the port is
-# unfinished and has never been run, which is a different thing from
-# anything in the engine making it impossible.
+# The engine was a 32-bit program and builds at both widths now. The
+# 32-bit build is the one that has been run; the pointer-width section
+# below is the ledger of what the 64-bit port has and has not
+# established.
 #
 # What this links today is the Windows game. Off Windows it builds
 # every engine source but the Direct3D renderer's six, which are left
@@ -15,6 +14,8 @@
 # platform/d3drow.c now.
 #
 #   cmake -S . -B build -A Win32            Visual Studio, 32-bit
+#   cmake -S . -B build -A x64              Visual Studio, 64-bit
+#   cmake -S . -B build                     Linux, the machine's width
 #   cmake --build build --config Release
 #
 cmake_minimum_required(VERSION 3.21)
@@ -33,29 +34,45 @@ if(NOT IRIS_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
     message(STATUS "irisEng: no build type given, defaulting to Debug")
 endif()
 
-# ---------------------------------------------------------------- 32-bit
+# --------------------------------------------------------- pointer width
 #
-# This refuses a 64-bit configure. An earlier version of this comment
-# gave the file formats as the reason and put a figure on it -- 65
-# places advancing a load cursor by the sizeof of a struct. That figure
-# was a grep, not a finding, and reading the list took it apart: 45 of
-# the 65 are write-only memory tallies that nothing in the engine ever
-# reads, one is commented out, and of the 19 real cursors exactly one
-# strides over a type that changes size. So the ledger below is what
-# has been measured, and the refusal rests on the last two lines of it
-# rather than on the formats.
+# Both widths configure and build. The engine was a 32-bit program and
+# the 64-bit port is what the ledger below is about.
 #
-# What a 64-bit port has established:
+#   cmake -S . -B build -A Win32            Visual Studio, 32-bit
+#   cmake -S . -B build -A x64              Visual Studio, 64-bit
+#   cmake -S . -B build                     Linux, the machine's width
+#   cmake -S . -B build --toolchain cmake/linux-i386.cmake
+#                                           Linux, 32-bit
+#
+# Use that toolchain file for a 32-bit Linux build rather than passing
+# -m32 by hand: -m32 moves the compiler and leaves CMake's library
+# search and pkg-config on the 64-bit paths, which shows up as a
+# library that cannot be found with the file in plain sight. The
+# toolchain file sets all three together, and its header says what
+# each one is for and which packages have to be the i386 ones.
+#
+# An earlier version of this file refused a 64-bit configure outright.
+# It rested on two grounds, and the project's own checks now answer
+# both of them:
+#
+#   - that addresses were still being kept in four-byte slots, each
+#     one waiting to go onto the handle layer.
+#     tests/run_ptrcast.sh is the ratchet on exactly that: it compiles
+#     every one of the 181 built sources at -m64 with the
+#     pointer-to-integer cast warnings as errors, and its list of
+#     sources still to convert is empty. It ratchets both ways, so a
+#     new cast is a build failure rather than a line in a report;
+#   - that nothing had been linked into a running program at 64 bits.
+#     The differential tests are 64-bit programs. They compile the
+#     engine's own sources and run them against the frozen copies, so
+#     the engine's code has been running at this width throughout.
+#
+# The rest of what the port established, which has not changed:
 #
 #   - all 181 engine sources compile at -m64, none failing, and the
 #     181 objects relocatably link with nothing engine-internal
 #     unresolved (tests/run_wholelink.sh);
-#   - 12 pointer/int cast sites are left, and every one is an internal
-#     four-byte slot wanting a wider declaration. None needs an
-#     address-translation layer. Six belong to the generated
-#     compiled-script C rather than the engine, two to the Direct3D
-#     renderer that is not compiled off Windows, and three are
-#     unreachable from anything the project file builds;
 #   - a world file does not depend on a struct's layout. It is read
 #     field by field, through about 1,700 typed LOA_ReadLong,
 #     LOA_ReadFloat, LOA_ReadChar and LOA_ReadShort calls, so only a
@@ -67,51 +84,34 @@ endif()
 #     header, file table and FAT, and all three are plain integer
 #     fields that measure the same at both widths.
 #
-# What it has not established, and this is the refusal:
+# What is still not established:
 #
-#   - the four-byte reference slots the file formats fix cannot widen
-#     with the pointer, so each one has to go through the handle layer
-#     instead, and that is still being carried through the engine;
-#   - nothing has been linked into a running program at 64 bits, let
-#     alone run.
+#   - no 64-bit build has been played. Nothing here has drawn a frame
+#     or loaded a save at this width. A 64-bit build is the untested
+#     one, and the 32-bit build is still the one that has been run.
 #
-# So this refuses because the port is unfinished and unverified, not
-# because the engine cannot get there.
-#
-# IRIS_CONFIGURE_ONLY_64 configures 64-bit anyway. It is for looking at
-# this file's own workings where there is no 32-bit toolchain to hand
-# -- it was how the source list and the library targets below were
-# checked -- and it does not make a 64-bit build work.
+# An earlier figure in this comment -- 65 places advancing a load
+# cursor by the sizeof of a struct -- was a grep rather than a
+# finding, and reading the list took it apart: 45 are write-only
+# memory tallies nothing ever reads, one is commented out, and of the
+# 19 real cursors exactly one strides over a type that changes size.
+# It is the raster walk named above.
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-    if(IRIS_CONFIGURE_ONLY_64)
-        message(WARNING
-            "Configuring 64-bit because IRIS_CONFIGURE_ONLY_64 is set. "
-            "The sources compile at this width, but the file formats' "
-            "four-byte reference slots are not all on the handle layer "
-            "yet and nothing has been run here, so anything this builds "
-            "must not be run. This is for inspecting the configuration "
-            "and nothing else.")
-    else()
-        message(FATAL_ERROR
-            "irisEng builds 32-bit. The sources compile and link at 64 "
-            "bits, but the four-byte reference slots the file formats fix "
-            "are still being moved onto the handle layer, and no 64-bit "
-            "build has ever been run. This file's 32-bit section is the "
-            "ledger of what has and has not been established.\n"
-            "  Visual Studio:  cmake -S . -B build -A Win32\n"
-            "  Linux:          cmake -S . -B build --toolchain "
-            "cmake/linux-i386.cmake\n"
-            "\n"
-            "To configure 64-bit anyway, for inspection and not for "
-            "running, pass -DIRIS_CONFIGURE_ONLY_64=ON.\n"
-            "\n"
-            "Passing -m32 by hand instead moves the compiler and leaves "
-            "CMake's library search and pkg-config on the 64-bit paths, "
-            "which shows up as a library that cannot be found with the "
-            "file in plain sight. The toolchain file above sets all "
-            "three together; its header says what each one is for and "
-            "which packages have to be the i386 ones.")
-    endif()
+    message(STATUS
+        "irisEng: configuring 64-bit. The sources compile, link and run "
+        "at this width in the differential tests, but no 64-bit build "
+        "has been played -- this file's pointer-width section says what "
+        "is and is not established.")
+endif()
+
+# IRIS_CONFIGURE_ONLY_64 was how a 64-bit configure got past that
+# refusal. It is accepted and does nothing, so a script that still
+# passes it keeps working. Naming it here is also what stops CMake
+# reporting it as an unused variable.
+if(DEFINED IRIS_CONFIGURE_ONLY_64)
+    message(STATUS
+        "irisEng: IRIS_CONFIGURE_ONLY_64 is no longer needed and is "
+        "ignored; 64-bit configures on its own now.")
 endif()
 
 # ------------------------------------------------------- what to compile
@@ -255,19 +255,37 @@ if(WIN32)
     # The vendored tree is split by pointer width: the libraries and the
     # headers they belong to differ between the two, and a header that
     # does not match its DLL goes wrong at run time rather than at the
-    # link. thirdparty/ffmpeg/x64 is not committed; its README says what
-    # goes in it.
+    # link. Each directory's README says what goes in it.
     if(CMAKE_SIZEOF_VOID_P EQUAL 8)
         set(IRIS_FFMPEG_DIR thirdparty/ffmpeg/x64)
+        set(IRIS_FFMPEG_WIN win64)
     else()
         set(IRIS_FFMPEG_DIR thirdparty/ffmpeg/x32)
+        set(IRIS_FFMPEG_WIN win32)
     endif()
     if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${IRIS_FFMPEG_DIR}/include/libavcodec/avcodec.h")
         message(FATAL_ERROR
-            "${IRIS_FFMPEG_DIR} has no libav headers. Put a win"
-            "${CMAKE_SIZEOF_VOID_P}0 LGPL shared build's include, lib and "
+            "${IRIS_FFMPEG_DIR} has no libav headers. Put a "
+            "${IRIS_FFMPEG_WIN} LGPL shared build's include, lib and "
             "bin there, laid out as thirdparty/ffmpeg/x32 is; that "
             "directory's README.md says which build and what goes where.")
+    endif()
+    # The headers can be there without the import libraries, which is
+    # what the x64 directory holds today: include and bin, no lib. Said
+    # here it names the directory and what is missing; left to the link
+    # it arrives as avcodec not being found, with nothing to say why.
+    if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${IRIS_FFMPEG_DIR}/lib")
+        message(FATAL_ERROR
+            "${IRIS_FFMPEG_DIR} has the libav headers but no lib "
+            "directory, so this would configure and then fail at the "
+            "link. The import libraries belonging to those headers go "
+            "there -- avcodec.lib and the other four for Visual Studio, "
+            "libavcodec.dll.a and its four otherwise -- laid out as "
+            "thirdparty/ffmpeg/x32/lib is. They come with the same "
+            "${IRIS_FFMPEG_WIN} LGPL shared build as the headers and "
+            "the DLLs already there; taking them from a build of "
+            "another version is what the split by width is there to "
+            "prevent.")
     endif()
     target_include_directories(irisEngFFmpeg INTERFACE ${IRIS_FFMPEG_DIR}/include)
     # These libraries are not built by this project and not built by
@@ -306,20 +324,34 @@ else()
     pkg_check_modules(IRIS_FFMPEG IMPORTED_TARGET
         libavcodec libavformat "libavutil>=57.28" libswscale libswresample)
     if(NOT IRIS_FFMPEG_FOUND)
+        # The advice has to match the width being configured: telling a
+        # 64-bit build to install the i386 packages sends it after the
+        # wrong ones, and they would not be found either.
+        if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+            set(IRIS_APT_ARCH ":i386")
+            # One string, not several arguments: set() with more than one
+            # makes a list, and a list interpolates with semicolons
+            # through the middle of the sentence.
+            string(CONCAT IRIS_APT_TAIL
+                "\nBuild with --toolchain cmake/linux-i386.cmake, which "
+                "points pkg-config at the i386 directory. Without it the "
+                "64-bit ones are found here and the link fails later.")
+        else()
+            set(IRIS_APT_ARCH "")
+            set(IRIS_APT_TAIL "")
+        endif()
         message(FATAL_ERROR
             "ffmpeg's development files were not found for this "
-            "architecture. On a 32-bit build of a 64-bit Debian or "
-            "Ubuntu they are the i386 ones, and the runtime packages "
-            "are not enough -- the .pc files and the headers come "
-            "with -dev:\n"
-            "  sudo apt install libavcodec-dev:i386 "
-            "libavformat-dev:i386 libavutil-dev:i386 "
-            "libswscale-dev:i386 libswresample-dev:i386\n"
-            "\n"
-            "Build with --toolchain cmake/linux-i386.cmake, which "
-            "points pkg-config at the i386 directory. Without it the "
-            "64-bit ones are found here and the link fails later. "
-            "ffmpeg 5.1 or newer is needed, for AVChannelLayout.")
+            "architecture. The runtime packages are not enough -- the "
+            ".pc files and the headers come with -dev:\n"
+            "  sudo apt install "
+            "libavcodec-dev${IRIS_APT_ARCH} "
+            "libavformat-dev${IRIS_APT_ARCH} "
+            "libavutil-dev${IRIS_APT_ARCH} "
+            "libswscale-dev${IRIS_APT_ARCH} "
+            "libswresample-dev${IRIS_APT_ARCH}\n"
+            "${IRIS_APT_TAIL}"
+            "\nffmpeg 5.1 or newer is needed, for AVChannelLayout.")
     endif()
     target_link_libraries(irisEngFFmpeg INTERFACE PkgConfig::IRIS_FFMPEG)
     message(STATUS "ffmpeg: the distribution's, libavutil ${IRIS_FFMPEG_libavutil_VERSION}")

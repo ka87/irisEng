@@ -11,6 +11,13 @@
 
 int pcINO_SelectedControlMode = 0xffffffff;
 int pcINO_SelectedControlSubmode = 0xffffffff;
+/* The sensitivity the pointer deltas are scaled by, which the options
+   screen replaces the moment the player moves the slider. It needs a
+   value before then, and nothing else gives it one: at zero the two
+   deltas multiply out to nothing and the mouse does not turn the
+   camera at all, while the buttons and the wheel -- which do not go
+   through it -- carry on working. */
+float pcINO_mouseSensitivity = 0.5f;
 Vec3 pcINO_joyPositionBeforeControlSubmodeSet = { 1.0f, 0.0f, 0.0f };
 
 char prefixSpaces[12] = "\\P4\\\x8F     \x90\0";

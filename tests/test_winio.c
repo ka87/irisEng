@@ -2124,6 +2124,18 @@ int main(void)
 
     printf("=== inputbackend differential test ===\n");
 
+    /* Read before any sweep assigns one: the pointer deltas are
+       scaled by this, and nothing sets it until the options screen
+       does. At zero the mouse cannot turn the camera while the
+       buttons and the wheel, which do not go through it, still
+       work. */
+    if (!(pcINO_mouseSensitivity > 0.0f))
+    {
+        printf("  mouse sensitivity starts at %g, so the pointer is dead\n",
+               pcINO_mouseSensitivity);
+        diffs++;
+    }
+
     sweepPure();
     printf("  after pure:     %ld cases\n", cases);
     sweepHandlers();
