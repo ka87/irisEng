@@ -52,13 +52,33 @@ const char* SDL_GetBasePath(void)
 
 /* The real one allocates, and the caller frees it; so does this, or a
    leak checker would have nothing to say about the caller. */
+/* What the module last asked for. Kept because SDL joins these two
+   into the directory it answers with -- "<org>/<app>/" when an
+   organisation is named, "<app>/" when it is not -- so the pair is
+   the whole of where the player's files land, and a stub that threw
+   them away could not see the game's name being given as both. It
+   was, and the directory came out one level deeper than everything
+   documenting it. */
+char dpt_prefOrg[128];
+char dpt_prefApp[128];
+
 char* SDL_GetPrefPath(const char* org, const char* app)
 {
     char*  out;
     size_t len;
 
-    (void)org;
-    (void)app;
+    dpt_prefOrg[0] = 0;
+    dpt_prefApp[0] = 0;
+    if (org)
+    {
+        strncpy(dpt_prefOrg, org, sizeof(dpt_prefOrg) - 1);
+        dpt_prefOrg[sizeof(dpt_prefOrg) - 1] = 0;
+    }
+    if (app)
+    {
+        strncpy(dpt_prefApp, app, sizeof(dpt_prefApp) - 1);
+        dpt_prefApp[sizeof(dpt_prefApp) - 1] = 0;
+    }
     if (!dpt_prefPath[0])
         return NULL;
     len = strlen(dpt_prefPath);

@@ -12,8 +12,12 @@
    in these paths a person sees. */
 #define DPT_GAMENAME "irisEng"
 /* SDL wants a publisher as well as a program for its preferences
-   path, and uses it as a folder on the systems that have one. */
-#define DPT_ORGNAME  "irisEng"
+   path, and joins the two it is given: "<org>/<app>/" when an
+   organisation is named and "<app>/" when it is not. So this is empty
+   on purpose -- naming the game as both put the player's directory at
+   ~/.local/share/irisEng/irisEng/, a level below everything that
+   documents it. There is no publisher to name, so there is none. */
+#define DPT_ORGNAME  ""
 
 /* Joins a directory that already ends in a separator to the rest of a
    path. Truncation is a failure rather than a short path that fails to
@@ -83,7 +87,8 @@ int DPT_b_UserPath(const char* name, char* out, size_t n)
        the user's home rather than a documents folder. SDL's
        preferences path is exactly that -- $XDG_DATA_HOME/<game>/,
        which is ~/.local/share/<game>/ unless the user says otherwise
-       -- and it makes the directory on the way.
+       -- and it makes the directory on the way. The organisation it is
+       given is empty, for the reason DPT_ORGNAME gives.
 
        The two locals are declared in here rather than at the top of
        the function because the branch above has no use for them, and
