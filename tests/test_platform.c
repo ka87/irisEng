@@ -123,6 +123,19 @@ int SET_b_DisplayBorderless(int* o)
     return 1;
 }
 
+/* The same three-way shape for relative mouse mode: -1 is the file
+   saying nothing, which has to come out as the engine deciding for
+   itself. */
+static int plt_saidRelative = -1;
+int SET_b_DisplayRelativeMouse(int* o)
+{
+    if (plt_saidRelative < 0)
+        return 0;
+    if (o)
+        *o = plt_saidRelative;
+    return 1;
+}
+
 /* And the two answers that are not the settings': the engine's
    windowed flag, which is also what /WINDOWED sets, and whether a
    debugger is watching. Both are settable here because the decision
@@ -450,6 +463,42 @@ static void devices(void)
     PLT_InputCapture(0);
     ok(SDL_GetWindowRelativeMouseMode(plt_window) == false,
        "and giving it back lets it go");
+
+    /* The three answers the relativemouse setting gives. Nought means
+       never take the mode, one means take it whatever happens, and the
+       file saying nothing leaves the engine to decide -- which is the
+       taking above. */
+    plt_saidRelative = 0;
+    PLT_InputCapture(1);
+    ok(SDL_GetWindowRelativeMouseMode(plt_window) == false,
+       "relativemouse 0 means the pointer is not locked at all");
+    plt_saidRelative = 1;
+    PLT_InputCapture(1);
+    ok(SDL_GetWindowRelativeMouseMode(plt_window) != false,
+       "relativemouse 1 takes it");
+
+    /* And the mode is given up when nothing arrives through it, which
+       is what a compositor that locks the pointer and then sends no
+       relative movement leaves the game with. Forced on, it stays. */
+    {
+        int n;
+
+        for (n = 0; n <= 130; n++)
+            PLT_ReadDevices(keys, mouse);
+        ok(SDL_GetWindowRelativeMouseMode(plt_window) != false,
+           "relativemouse 1 keeps the mode even with no movement");
+
+        /* Taking the input again judges it afresh, so the next case
+           is not answered by the last one's verdict. */
+        plt_saidRelative = -1;
+        PLT_InputCapture(1);
+        for (n = 0; n <= 130; n++)
+            PLT_ReadDevices(keys, mouse);
+        ok(SDL_GetWindowRelativeMouseMode(plt_window) == false,
+           "and with no answer in the file it is given up when nothing "
+           "arrives through it");
+    }
+    plt_saidRelative = -1;
 
     /* And it has to turn typed text on, or the command field gets the
        keys that arrive as keys and none of the characters. A window

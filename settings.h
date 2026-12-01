@@ -144,3 +144,10 @@ int SET_b_DisplayWidth(int* out);
 int SET_b_DisplayHeight(int* out);
 int SET_b_DisplayRefresh(int* out);
 int SET_b_DisplayBorderless(int* out);
+/* Whether to take relative mouse mode, which is what lets the
+   pointer go on turning the camera once the cursor would be
+   against the edge of the screen. Not said at all means the
+   engine decides: it takes the mode and gives it up if no
+   movement arrives through it. Nought means never take it, one
+   means take it and keep it whatever happens. */
+int SET_b_DisplayRelativeMouse(int* out);

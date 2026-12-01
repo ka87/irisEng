@@ -57,6 +57,7 @@ static tDatSetting set_width;
 static tDatSetting set_height;
 static tDatSetting set_refresh;
 static tDatSetting set_borderless;
+static tDatSetting set_relativemouse;
 /* Two, because [render] is in both files and the player's answer wins
    over the install's preference. Kept apart rather than letting the
    later read overwrite the earlier, so the precedence is this
@@ -253,7 +254,8 @@ static void SET_l_Setting(int which, int section, char* key, char* value)
             { "width",      &set_width },
             { "height",     &set_height },
             { "refresh",    &set_refresh },
-            { "borderless", &set_borderless }
+            { "borderless", &set_borderless },
+            { "relativemouse", &set_relativemouse }
         };
         int i;
 
@@ -300,7 +302,7 @@ static void SET_l_Reset(void)
     static tDatSetting* const display[] = {
         &set_adapter, &set_mode, &set_zbuffer, &set_mipmapping,
         &set_windowed, &set_width, &set_height, &set_refresh,
-        &set_borderless
+        &set_borderless, &set_relativemouse
     };
     int i;
 
@@ -477,6 +479,7 @@ SET_DISPLAY_READER(SET_b_DisplayWidth,      set_width)
 SET_DISPLAY_READER(SET_b_DisplayHeight,     set_height)
 SET_DISPLAY_READER(SET_b_DisplayRefresh,    set_refresh)
 SET_DISPLAY_READER(SET_b_DisplayBorderless, set_borderless)
+SET_DISPLAY_READER(SET_b_DisplayRelativeMouse, set_relativemouse)
 
 const char* SET_pc_BigFile(void)
 {

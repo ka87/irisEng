@@ -210,6 +210,19 @@ static void theDisplaySettings(void)
     okInt(SET_b_DisplayBorderless(NULL), 0,
           "and a file that says nothing about it says nothing");
 
+    /* relativemouse has three answers rather than two, so the reader
+       has to keep "nothing was said" apart from a nought. The engine
+       decides for itself on the first and never takes the mode on the
+       second; tests/test_platform.c has that decision. */
+    okInt(SET_b_DisplayRelativeMouse(NULL), 0,
+          "relativemouse unsaid says nothing");
+    loadUser("[display]\nrelativemouse = 0\n");
+    v = -1; okInt(SET_b_DisplayRelativeMouse(&v) && v == 0, 1,
+                  "relativemouse off, which is not the same as unset");
+    loadUser("[display]\nrelativemouse = 1\n");
+    v = -1; okInt(SET_b_DisplayRelativeMouse(&v) && v == 1, 1,
+                  "and on");
+
     loadUser("[display]\nrefresh = 144\n");
     v = -1; okInt(SET_b_DisplayRefresh(&v) && v == 144, 1,
                   "and a high one is carried across as it stands");

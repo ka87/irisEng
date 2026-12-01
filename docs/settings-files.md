@@ -105,9 +105,29 @@ is D32. A format the card will not give is a device that will not come
 up, which is why the settings application lists only the ones the card
 reports. The shipped file says 75.
 
-`windowed`, `borderless`, `width`, `height` and `refresh` are
-optional. Without them the game runs **borderless fullscreen**, and
-creates its window at 640x480 on the way there.
+`windowed`, `borderless`, `width`, `height`, `refresh` and
+`relativemouse` are optional. Without them the game runs **borderless
+fullscreen**, and creates its window at 640x480 on the way there.
+
+**`relativemouse` has three answers, not two.** Relative mouse mode is
+what lets the pointer go on turning the camera once the cursor would be
+against the edge of the screen, and whether the window system really
+gives it cannot be asked -- SDL sets a flag on the window and answers
+yes either way. So the engine watches the result instead: it takes the
+mode, and if no movement has come through it after two seconds it gives
+it up and reads the pointer as it moves about the screen, which it says
+in the log.
+
+| `relativemouse` | |
+| --- | --- |
+| unset | the engine decides, as above — the default |
+| 0 | never take the mode |
+| 1 | take it and keep it, whatever arrives through it |
+
+A compositor that locks the pointer and then sends no relative movement
+is what the middle answer is for; the last is for a setup where the
+engine's two seconds of watching gets it wrong, which it can only do if
+the mouse is not touched in that time.
 
 **There are three ways the window can be shown**, written as two keys
 because `windowed` is the engine's own flag and has always been:
