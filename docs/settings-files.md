@@ -129,6 +129,30 @@ is what the middle answer is for; the last is for a setup where the
 engine's two seconds of watching gets it wrong, which it can only do if
 the mouse is not touched in that time.
 
+**`videodriver` picks the window system**, and on Linux it is the
+better answer to the problem above. SDL's Wayland backend has had
+relative mouse mode fail outright on some compositors, while the same
+machine through XWayland is fine -- so `videodriver = x11` keeps
+relative mode, and with it a camera that goes on turning, where
+`relativemouse = 0` only gets the pointer working again.
+
+| `videodriver` | |
+| --- | --- |
+| unset | SDL chooses — the default, and normally right |
+| `x11` | X11, which on a Wayland desktop means XWayland |
+| `wayland` | Wayland, asked for by name |
+
+It is read before the video system starts, because afterwards it is
+too late to choose. `SDL_VIDEODRIVER` in the environment is left alone
+where it is set, so that stays the way to try one without editing a
+file.
+
+Two things to know about running through XWayland: relative mouse mode
+there needs XInput2, which the build warns about if its headers were
+missing; and window decorations come from the window manager rather
+than from the game, so a windowed game has a title bar even where a
+Wayland one would not.
+
 **There are three ways the window can be shown**, written as two keys
 because `windowed` is the engine's own flag and has always been:
 

@@ -151,3 +151,9 @@ int SET_b_DisplayBorderless(int* out);
    movement arrives through it. Nought means never take it, one
    means take it and keep it whatever happens. */
 int SET_b_DisplayRelativeMouse(int* out);
+/* Which window-system backend SDL is to use -- "x11" or
+   "wayland" on Linux. Nothing said leaves the choice to SDL,
+   which is the normal case; it is here for a machine where the
+   one SDL picks does not serve. SDL_VIDEODRIVER in the
+   environment wins over it. */
+const char* SET_pc_VideoDriver(void);

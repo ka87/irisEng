@@ -64,6 +64,7 @@ static tDatSetting set_relativemouse;
    module's rule and not an accident of which file is opened first. */
 static char      set_backend[SET_NAMEMAX];
 static char      set_userBackend[SET_NAMEMAX];
+static char      set_videoDriver[SET_NAMEMAX];
 static int       set_binarized;
 static tDatVideo set_videos[SET_MAXVIDEOS];
 static int       set_videoNum;
@@ -245,6 +246,13 @@ static void SET_l_Setting(int which, int section, char* key, char* value)
     }
     if (section == SET_SECTION_DISPLAY)
     {
+        /* The one setting in this section that is a name rather than a
+           number, so it is taken before the table of numbers. */
+        if (SET_l_b_SameWord(key, "videodriver"))
+        {
+            SET_l_CopyName(set_videoDriver, value);
+            return;
+        }
         static const struct { const char* name; tDatSetting* where; } known[] = {
             { "adapter",    &set_adapter },
             { "mode",       &set_mode },
@@ -309,6 +317,7 @@ static void SET_l_Reset(void)
     set_bigFile[0] = '\0';
     set_backend[0] = '\0';
     set_userBackend[0] = '\0';
+    set_videoDriver[0] = '\0';
     set_binarized = 0;
     set_videoNum = 0;
     /* The display settings as well, which nothing used to clear
@@ -484,6 +493,14 @@ SET_DISPLAY_READER(SET_b_DisplayRelativeMouse, set_relativemouse)
 const char* SET_pc_BigFile(void)
 {
     return set_bigFile[0] ? set_bigFile : NULL;
+}
+
+/* Which of SDL's window-system backends to draw through, for a
+   machine where the one it would choose does not serve. Nothing says
+   nothing: SDL picks, which is what it should normally do. */
+const char* SET_pc_VideoDriver(void)
+{
+    return set_videoDriver[0] ? set_videoDriver : NULL;
 }
 
 const char* SET_pc_Backend(void)
