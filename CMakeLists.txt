@@ -274,7 +274,47 @@ add_subdirectory(thirdparty/SDL3 EXCLUDE_FROM_ALL)
 # the engine's headers, which is why they are a target rather than part
 # of the engine's.
 
+# These libraries exist outside this program as well, and the game
+# loads code that uses them: a Wayland desktop's window decorations are
+# drawn by a libdecor plugin the system loads into this process, and
+# that plugin's GTK pulls in a libpng and a freetype of its own. Two
+# copies of libpng in one process is not a cosmetic problem -- a call
+# from one can land in the other's code, with the other's idea of a
+# struct and the other's allocator.
+#
+# libdecor checks for exactly that and refuses a plugin whose symbols
+# are already taken, which arrives as
+#
+#   Plugin "GTK3 plugin" uses conflicting symbol "png_free"
+#   No plugins found, falling back on no decorations
+#
+# so the first thing it costs is the title bar. Keeping these symbols
+# out of the program's dynamic symbol table settles both: the copies
+# cannot be confused for each other, and the plugin has nothing to
+# conflict with. Hidden is about what leaves the executable, so the
+# engine goes on calling them as before.
+#
+# Hidden visibility settles libpng, zlib and jpeg. It does not settle
+# freetype, which marks its own exports
+# __attribute__((visibility("default"))) and so cannot be hidden by a
+# compiler switch -- for that the archive is excluded from the
+# executable's exports at the link instead. Measured rather than
+# assumed: with -rdynamic, a hidden symbol stays out of the dynamic
+# table and an explicitly-default one does not, and --exclude-libs
+# removes it.
+#
+# Only these two targets. The engine's own symbols are no risk, and
+# SDL builds itself.
+set(IRIS_HIDE_VENDOR_SYMBOLS OFF)
+if(NOT WIN32 AND NOT MSVC)
+    set(IRIS_HIDE_VENDOR_SYMBOLS ON)
+endif()
+
 add_library(irisEngFreeType STATIC ${IRIS_FREETYPE_SOURCES})
+if(IRIS_HIDE_VENDOR_SYMBOLS)
+    set_target_properties(irisEngFreeType PROPERTIES
+        C_VISIBILITY_PRESET hidden)
+endif()
 target_compile_definitions(irisEngFreeType PRIVATE
     FT2_BUILD_LIBRARY
     "FT_CONFIG_MODULES_H=<ftmodule.h>")
@@ -298,6 +338,10 @@ endif()
 # because that is where the project keeps it, and it is the only file
 # here that the warnings-off below is hiding engine code from.
 add_library(irisEngVendor STATIC ${IRIS_VENDOR_SOURCES})
+if(IRIS_HIDE_VENDOR_SYMBOLS)
+    set_target_properties(irisEngVendor PROPERTIES
+        C_VISIBILITY_PRESET hidden)
+endif()
 target_include_directories(irisEngVendor PRIVATE
     thirdparty/zlib thirdparty/libpng thirdparty/jpeg-6b)
 if(MSVC)
@@ -436,6 +480,21 @@ endif()
 # ------------------------------------------------------------ the engine
 
 add_executable(irisEng WIN32 ${IRIS_ENGINE_SOURCES})
+
+# And freetype's exports, which the compiler switch above cannot reach.
+# Whether the executable exports anything at all depends on the link --
+# CMake passes -rdynamic in some versions and not others -- so this is
+# asked for rather than relied upon being unnecessary.
+if(IRIS_HIDE_VENDOR_SYMBOLS)
+    include(CheckLinkerFlag)
+    check_linker_flag(C "-Wl,--exclude-libs,libirisEngFreeType.a"
+                      IRIS_HAVE_EXCLUDE_LIBS)
+    if(IRIS_HAVE_EXCLUDE_LIBS)
+        target_link_options(irisEng PRIVATE
+            "-Wl,--exclude-libs,libirisEngFreeType.a"
+            "-Wl,--exclude-libs,libirisEngVendor.a")
+    endif()
+endif()
 
 # The source directory is deliberately NOT here, and the project file
 # does not have it either. The engine keeps a header called strings.h,
