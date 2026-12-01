@@ -538,7 +538,8 @@ for one in tests/run_sdl3.sh \
            tests/warncheck.sh \
            tests/run_memdebug.sh \
            tests/implicitcheck.sh \
-           tests/publishcheck.sh
+           tests/publishcheck.sh \
+           tests/versioncheck.sh
 do
     name=$(basename "$one" .sh)
     [ -n "$FILTER" ] && case "$name" in *"$FILTER"*) ;; *) continue ;; esac

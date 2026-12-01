@@ -16,6 +16,7 @@ Windows, through Visual Studio. Both produce the same install in
 | `--jobs <n>` | — | parallel compiles; MSBuild is given `/m` and decides for itself |
 | `--no-self-contained` | `-NoSelfContained` | tools that need .NET installed, and are 2MB rather than 35MB |
 | `--skip-dotnet` | `-SkipDotnet` | the game alone, for a machine with no .NET SDK |
+| `--no-zip` | `-NoZip` | leave it as a folder, with no archive |
 | — | `-MSBuild <path>` | a particular MSBuild.exe, rather than the one it finds |
 
 `publish.sh` needs cmake, a C compiler and ffmpeg's development files
@@ -61,6 +62,30 @@ lives beside the saves, which is `~/.local/share/irisEng` or
 `Documents\irisEng`. [`settings-files.md`](settings-files.md) has the
 whole of that, and the reason.
 
+## And an archive beside it
+
+    publish/irisEng-linux-release-x64-0.2.0.zip
+    publish/irisEng-windows-release-x64-0.2.0.zip
+
+`irisEng-<platform>-<config>-<arch>-<version>.zip`, holding the
+**contents** of the folder at its root rather than the folder itself,
+so unpacking it over an install replaces that install rather than
+nesting another one inside it. `--no-zip` and `-NoZip` leave the folder
+alone.
+
+The version comes out of `version.h`, which is where it lives, so a
+release is one edit and there is no number in these scripts to forget.
+`tests/versioncheck.sh` holds `irisEng.rc`'s `VERSIONINFO` to the same
+number -- the one other place the version is written, since the
+resource compiler is not asked to read the header -- and the two had
+already drifted: the resource said 1.0.0.0 while the engine said 0.1.0.
+
+On Linux `zip` writes it where there is one, because it keeps the
+executable bit; where there is not, python3's `zipfile` does, with the
+mode written into each entry by hand, since a game that unpacks without
+its executable bit does not run. Windows uses `Compress-Archive`, which
+is part of PowerShell.
+
 ## What it cannot put there
 
 The game's data. `sally_clean.bf` and `jade.spe` are the player's, and
@@ -99,6 +124,13 @@ implementations of one layout get wrong: every program, every directory
 and every kind of data file the Linux publish produced has to be named
 in `publish.ps1`. Not file by file, since both take the shaders and the
 fonts by pattern — what the Windows script has to name is the pattern.
+
+The archive is checked too: that it is there, that it is named for the
+platform, the configuration, the width and the version in `version.h`,
+that the install's files are at its root, and that `--no-zip` really
+does leave it out. Both failures were provoked to make sure they fail
+-- zipping the folder instead of its contents, and a version only one
+of the two files knows about.
 
 `publish.ps1` itself is not run by any test. There is no PowerShell and
 no Visual Studio where these tests run, so it has been read rather than

@@ -5,6 +5,7 @@
 #   ./publish.sh --config Debug         a debug one, in its own folder
 #   ./publish.sh --no-self-contained    tools that need .NET installed
 #   ./publish.sh --skip-dotnet          the game alone, no .NET needed
+#   ./publish.sh --no-zip               leave it as a folder
 #   ./publish.sh --jobs 4
 #
 # Everything lands in publish/<arch>-<config>, laid out the way the
@@ -23,6 +24,11 @@
 # What it cannot put there is the game's own data: the big file and the
 # special array are the player's and are named at the end of a run.
 #
+# The folder is then packaged beside itself as
+# irisEng-<platform>-<config>-<arch>-<version>.zip, with its contents
+# at the root of the archive, and the version read out of version.h so
+# there is no second place to bump.
+#
 # Needs cmake and a C compiler, and the .NET SDK for the two tools.
 
 set -e
@@ -33,6 +39,7 @@ ARCH=
 JOBS=
 SELF_CONTAINED=true
 SKIP_DOTNET=0
+ZIP=1
 
 # An option that takes a value and was given none would otherwise fail
 # on the shift, which under set -e ends the script without saying why.
@@ -66,6 +73,10 @@ while [ $# -gt 0 ]; do
         ;;
     --skip-dotnet)
         SKIP_DOTNET=1
+        shift
+        ;;
+    --no-zip)
+        ZIP=0
         shift
         ;;
     -h | --help)
@@ -106,6 +117,29 @@ Darwin)
 *)
     HOST=linux
     EXE=
+    ;;
+esac
+
+# What to call the platform in the archive's name. The .NET runtime
+# identifiers below want their own spelling, which is why this is a
+# second name for the same thing rather than the same one.
+case $(uname -s) in
+MINGW* | MSYS* | CYGWIN*) PLATFORM=windows ;;
+Darwin) PLATFORM=macos ;;
+Linux) PLATFORM=linux ;;
+*) PLATFORM=$(uname -s | tr 'A-Z' 'a-z') ;;
+esac
+
+# The version, out of version.h, which is the one place it lives.
+VERSION=$(sed -n 's/^#define IRISENG_VERSION_MAJOR  *\([0-9][0-9]*\).*/\1/p;
+                  s/^#define IRISENG_VERSION_MINOR  *\([0-9][0-9]*\).*/\1/p;
+                  s/^#define IRISENG_VERSION_PATCH  *\([0-9][0-9]*\).*/\1/p' \
+    version.h | tr '\n' '.' | sed 's/\.$//')
+case $VERSION in
+[0-9]*.[0-9]*.[0-9]*) ;;
+*)
+    echo "publish.sh: version.h did not give a version (got '$VERSION')" >&2
+    exit 1
     ;;
 esac
 
@@ -248,6 +282,55 @@ if [ "$SKIP_DOTNET" -eq 0 ]; then
         irisEngAiCompiler "$OUT/tools"
 else
     say "skipping the .NET programs"
+fi
+
+# ------------------------------------------------------------- the archive
+
+# The contents at the root of the archive rather than the folder
+# itself, so unpacking it over an install replaces the install.
+#
+# zip where there is one, because it keeps the executable bit and
+# nothing else here has to; python3's zipfile otherwise, with the mode
+# written into the entry by hand, since a game that unpacks without its
+# executable bit does not run.
+if [ "$ZIP" -eq 1 ]; then
+    ARCHIVE=publish/irisEng-$PLATFORM-$CONFIG_LC-$ARCH-$VERSION.zip
+    say "packaging $ARCHIVE"
+    rm -f "$ARCHIVE"
+    if command -v zip >/dev/null 2>&1; then
+        (cd "$OUT" && zip -q -r -X "$OLDPWD/$ARCHIVE" .)
+    else
+        echo "   no zip on this machine, so python3 is writing it"
+        python3 - "$OUT" "$ARCHIVE" <<'PYZIP'
+import os
+import stat
+import sys
+import zipfile
+
+src, dest = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
+    for root, dirs, files in os.walk(src):
+        dirs.sort()
+        for name in sorted(files):
+            full = os.path.join(root, name)
+            rel = os.path.relpath(full, src)
+            info = zipfile.ZipInfo.from_file(full, rel)
+            # The top half of external_attr is the Unix mode, which is
+            # where the executable bit has to go for an unpack to keep
+            # it. With the file-type bits as well, or a listing shows
+            # the type as unknown.
+            info.external_attr = (
+                (stat.S_IFREG | stat.S_IMODE(os.stat(full).st_mode)) << 16)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            with open(full, 'rb') as f:
+                z.writestr(info, f.read())
+PYZIP
+    fi
+    if [ ! -f "$ARCHIVE" ]; then
+        echo "publish.sh: $ARCHIVE was not written" >&2
+        exit 1
+    fi
+    echo "   $(wc -c < "$ARCHIVE" | tr -d ' ') bytes"
 fi
 
 # ---------------------------------------------------------------- the word
