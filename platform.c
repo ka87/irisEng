@@ -95,6 +95,23 @@ int PLT_b_Open(const char* title, int width, int height)
     if (plt_window)
         return 1;
 
+    /* Which backend to draw through, before the video system is
+       started, because afterwards it is too late to choose.
+       SDL_VIDEODRIVER in the environment is left alone where it is
+       set, so it goes on being the way to try one without editing a
+       file. */
+    {
+        const char* driver = SET_pc_VideoDriver();
+
+        if (driver && !SDL_getenv("SDL_VIDEODRIVER"))
+        {
+            SDL_SetHint(SDL_HINT_VIDEO_DRIVER, driver);
+            DBG_OutputDebugString(
+                "PLT: the display settings ask for the %s backend\n",
+                driver);
+        }
+    }
+
     /* Video and events only. The gamepads come up with the input work
        and the audio with the sound work, each where it is used. */
     if (!SDL_InitSubSystem(SDL_INIT_VIDEO))

@@ -223,6 +223,16 @@ static void theDisplaySettings(void)
     v = -1; okInt(SET_b_DisplayRelativeMouse(&v) && v == 1, 1,
                   "and on");
 
+    /* videodriver is a name rather than a number, so it is read apart
+       from the rest of the section. Nothing said leaves the choice to
+       SDL. */
+    okInt(SET_pc_VideoDriver() == NULL, 1,
+          "no backend asked for leaves the choice to SDL");
+    loadUser("[display]\nvideodriver = x11\nwidth = 640\n");
+    okStr(SET_pc_VideoDriver(), "x11", "a named backend is carried across");
+    v = -1; okInt(SET_b_DisplayWidth(&v) && v == 640, 1,
+                  "and the numbers either side of it still read");
+
     loadUser("[display]\nrefresh = 144\n");
     v = -1; okInt(SET_b_DisplayRefresh(&v) && v == 144, 1,
                   "and a high one is carried across as it stands");

@@ -245,6 +245,25 @@ if(NOT WIN32 AND NOT APPLE)
             "The engine names the backend it actually got in its log, "
             "in the line PLT_ReadDevices writes under "
             "IRISENG_MOUSETRACE.")
+    else()
+        # A Wayland window has no decorations unless the client draws
+        # them, and SDL draws them with libdecor. Without it a windowed
+        # game has no title bar and no buttons -- nothing to drag it by
+        # and nothing to close it with -- while the same build under
+        # X11 looks normal, because there the decorations are the
+        # window manager's to draw.
+        if(PkgConfig_FOUND)
+            pkg_check_modules(IRIS_LIBDECOR QUIET libdecor-0)
+        endif()
+        if(NOT IRIS_LIBDECOR_FOUND)
+            message(WARNING
+                "libdecor was not found, so the SDL built here will "
+                "draw no window decorations on Wayland: a windowed "
+                "game will have no title bar and no close button. "
+                "Fullscreen is unaffected, and the same build under "
+                "X11 is unaffected.\n"
+                "  sudo apt install libdecor-0-dev")
+        endif()
     endif()
 endif()
 

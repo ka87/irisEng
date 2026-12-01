@@ -123,6 +123,9 @@ int SET_b_DisplayBorderless(int* o)
     return 1;
 }
 
+/* No backend asked for, which is the normal case: SDL picks. */
+const char* SET_pc_VideoDriver(void) { return NULL; }
+
 /* The same three-way shape for relative mouse mode: -1 is the file
    saying nothing, which has to come out as the engine deciding for
    itself. */
