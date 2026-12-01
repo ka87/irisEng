@@ -168,6 +168,45 @@ else
     echo "-- each publish starts from an empty folder"
 fi
 
+# Windows is published by publish.ps1, which cannot be run here -- so
+# what is checked is that the two scripts still agree about what an
+# install holds: every program, every directory and every kind of data
+# file this one laid out has to be named in that one. A file added to
+# the install on one side and forgotten on the other then fails here
+# rather than being missing from half the releases.
+#
+# Not file by file: both scripts take the shaders and the fonts by
+# pattern, so what the Windows one has to name is the pattern. The
+# extension is that name, and it is read off what was published rather
+# than written here.
+echo "=== and the same list on Windows ==="
+for f in "$DIR"/* "$DIR"/tools/*; do
+    [ -f "$f" ] || continue
+    base=$(basename "$f")
+    if ! grep -q -- "$base" publish.ps1; then
+        note "the install holds $base and publish.ps1 does not name it"
+    fi
+done
+for d in shaders fonts tools; do
+    if ! grep -q -- "$d" publish.ps1; then
+        note "the install has a $d directory and publish.ps1 does not name it"
+    fi
+done
+for f in $(cd "$DIR/data" && find . -type f | sed 's|^\./||'); do
+    base=$(basename "$f")
+    case $base in
+    *.*) want=".${base##*.}" ;;
+    *) want=$base ;;
+    esac
+    case $base in
+    LICENSE.txt) want=LICENSE.txt ;;
+    esac
+    if ! grep -q -- "$want" publish.ps1; then
+        note "data/ holds a $want and publish.ps1 does not name that"
+    fi
+done
+echo "-- publish.ps1 names every program, directory and kind of data file"
+
 rm -rf publish/check-release publish/check-debug
 rmdir publish 2>/dev/null || true
 if [ "$HAD_SETTINGS_BIN" -eq 0 ]; then rm -rf "$SETTINGS_BIN"; fi
