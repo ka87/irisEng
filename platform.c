@@ -668,7 +668,20 @@ void PLT_InputCapture(int on)
     plt_inputHeld = on ? 1 : 0;
     if (plt_window)
     {
-        SDL_SetWindowRelativeMouseMode(plt_window, plt_inputHeld ? true : false);
+        /* Relative mode is what keeps the pointer delivering movement
+           once the cursor would otherwise be against the edge of the
+           screen, and it can be refused -- on X11 it needs XInput2,
+           and without it SDL answers that it is unsupported. Taken
+           silently, that leaves the engine believing it has the
+           pointer while the camera stops at the first edge the cursor
+           reaches, so it is said out loud. */
+        if (!SDL_SetWindowRelativeMouseMode(plt_window,
+                                            plt_inputHeld ? true : false)
+            && plt_inputHeld)
+            DBG_OutputDebugString(
+                "PLT: relative mouse mode was refused: %s -- the pointer "
+                "will stop turning the camera once the cursor is against "
+                "an edge of the screen\n", SDL_GetError());
         /* Typed text is delivered only to a window that has asked for
            it, and a window has not asked by default -- so without
            this the command field saw the keys that arrive as keys,
@@ -728,6 +741,48 @@ void PLT_WaitKeyRelease(int key)
     }
 }
 
+/* Everything this layer knows about the mouse, for a pointer that does
+   not move. Set IRISENG_MOUSETRACE in the environment to turn it on.
+   A pointer that is dead can be any one of these -- the game not
+   holding the input, no window, the compositor not giving the window
+   the pointer, relative mode refused, or SDL reporting no motion --
+   and they are not distinguishable from the symptom. */
+static void PLT_l_MouseTrace(const char* where, float dx, float dy,
+                             SDL_MouseButtonFlags buttons, const int* mouse)
+{
+    static int on = -1;
+    static int frame;
+    float      ax = 0.0f;
+    float      ay = 0.0f;
+
+    if (on < 0)
+        on = SDL_getenv("IRISENG_MOUSETRACE") ? 1 : 0;
+    if (!on)
+        return;
+    frame++;
+    /* The first call, every frame it moved, and one in sixty when it
+       did not -- so a dead pointer still says what it looks like
+       without filling the log sixty times a second, and the first
+       line proves the trace is on. */
+    if (frame != 1 && dx == 0.0f && dy == 0.0f && (frame % 60) != 0)
+        return;
+    /* The pointer's own position as well as the movement, because the
+       two answer different questions. Relative movement arriving as
+       nothing while this changes means the relative reading is empty
+       and not that the pointer is still; both staying put means no
+       pointer motion is reaching the window at all. */
+    SDL_GetMouseState(&ax, &ay);
+    DBG_OutputDebugString(
+        "PLT mouse: %s frame %d window %s held %d relative %d focus %d "
+        "sdl %+.3f %+.3f at %.1f %.1f -> %+d %+d wheel %d buttons %02x\n",
+        where, frame, plt_window ? "yes" : "none", plt_inputHeld,
+        plt_window ? (int)SDL_GetWindowRelativeMouseMode(plt_window) : -1,
+        plt_window ? (int)(SDL_GetMouseFocus() == plt_window) : -1,
+        (double)dx, (double)dy, (double)ax, (double)ay,
+        mouse ? mouse[0] : 0, mouse ? mouse[1] : 0,
+        mouse ? mouse[2] : 0, (unsigned int)buttons);
+}
+
 void PLT_ReadDevices(unsigned char* keys, int* mouse)
 {
     const bool* state;
@@ -742,7 +797,10 @@ void PLT_ReadDevices(unsigned char* keys, int* mouse)
     if (mouse)
         memset(mouse, 0, 5 * sizeof(int));
     if (!plt_window || !plt_inputHeld)
+    {
+        PLT_l_MouseTrace("gated", 0.0f, 0.0f, 0, mouse);
         return;
+    }
 
     PLT_l_KeymapBuild();
 
@@ -774,6 +832,7 @@ void PLT_ReadDevices(unsigned char* keys, int* mouse)
                        | ((buttons & SDL_BUTTON_X1MASK) ? 0x80000000u : 0u));
         mouse[4] = (buttons & SDL_BUTTON_X2MASK) ? 0x80 : 0;
     }
+    PLT_l_MouseTrace("read", dx, dy, buttons, mouse);
     plt_wheel = 0;
 }
 

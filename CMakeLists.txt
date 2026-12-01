@@ -191,6 +191,37 @@ set(SDL_STATIC ON  CACHE BOOL "" FORCE)
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 add_subdirectory(thirdparty/SDL3 EXCLUDE_FROM_ALL)
 
+# On X11 the mouse needs XInput2, and SDL loses it quietly.
+#
+# SDL's own SDL_X11_XINPUT option is on by default, and it turns the
+# feature off without a word when X11/extensions/XInput2.h is not
+# there -- the configure says nothing and the build says nothing. What
+# it costs is relative mouse mode: SDL's X11 backend answers that it
+# is unsupported without XInput2, and it has no warp-based fallback.
+# Ordinary motion still arrives, so the pointer still turns the
+# camera, but there is no grab -- the cursor reaches the edge of the
+# screen and the camera stops there, which plays as a mouse that does
+# not work.
+#
+# So it is said here, where it can still be acted on. A warning and
+# not an error: the engine builds and runs without it, and a headless
+# or server build has no use for the pointer anyway.
+if(NOT WIN32 AND NOT APPLE)
+    include(CheckIncludeFile)
+    check_include_file("X11/extensions/XInput2.h" IRIS_HAVE_XINPUT2_H)
+    if(NOT IRIS_HAVE_XINPUT2_H)
+        message(WARNING
+            "X11/extensions/XInput2.h was not found, so the SDL built "
+            "here will have no XInput2 and relative mouse mode will be "
+            "refused at run time. The game runs, but the mouse stops "
+            "turning the camera once the cursor is against an edge of "
+            "the screen. The headers come with the -dev package:\n"
+            "  sudo apt install libxi-dev\n"
+            "and the engine says so in its log as well, where "
+            "PLT_InputCapture reports a refused relative mouse mode.")
+    endif()
+endif()
+
 # -------------------------------------------------------------- FreeType
 #
 # The thirteen amalgamations the project compiles, each of which pulls

@@ -50,12 +50,15 @@ SDL_GetDisplays
 SDL_GetError
 SDL_GetKeyboardState
 SDL_GetModState
+SDL_GetMouseFocus
+SDL_GetMouseState
 SDL_GetPathInfo
 SDL_GetPrefPath
 SDL_GetPrimaryDisplay
 SDL_GetRelativeMouseState
 SDL_GetScancodeName
 SDL_GetTicksNS
+SDL_GetWindowRelativeMouseMode
 SDL_GetWindowSizeInPixels
 SDL_GlobDirectory
 SDL_HideCursor
@@ -92,6 +95,7 @@ SDL_WaitConditionTimeout
 SDL_WaitSemaphore
 SDL_WaitThread
 SDL_free
+SDL_getenv
 TranslateMessage
 __ctype_b_loc
 __errno_location
