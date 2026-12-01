@@ -374,7 +374,10 @@ void D3D_SetTexCoordIndex(int stage, int source);
 void D3D_SetTexCoordMatrix(int stage, const Mtx4x4* matrix);
 void D3D_SetTextureTransformFlags(int stage, int transform);
 
-void D3D_CheckReturnAndRunSettingsApplicationIfProblem(int result);
+/* A failed Direct3D result is the end of the run, and this is where
+   every unhandled one goes: the device is let go and an assertion says
+   what happened. It does not return on a failure. */
+void D3D_ExitIfFailed(int result);
 
 // temp
 int D3D_CalculateStride(unsigned int fvf);

@@ -1,4 +1,3 @@
-DestroyWindow
 Direct3DCreate9
 DispatchMessageA
 FT_Done_Face
