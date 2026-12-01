@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BgeAi.Compiler</AssemblyName>
+    <RootNamespace>BgeAi.Compiler</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../BgeAi.Core/BgeAi.Core.csproj" />
+    <ProjectReference Include="../BgeAi.VarCompiler/BgeAi.VarCompiler.csproj" />
+  </ItemGroup>
+
+</Project>
