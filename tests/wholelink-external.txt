@@ -49,6 +49,7 @@ SDL_GetCurrentVideoDriver
 SDL_GetDisplayForWindow
 SDL_GetDisplays
 SDL_GetError
+SDL_GetKeyboardFocus
 SDL_GetKeyboardState
 SDL_GetModState
 SDL_GetMouseFocus
