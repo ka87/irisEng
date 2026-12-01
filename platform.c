@@ -716,18 +716,18 @@ void PLT_InputCapture(int on)
            cursor would otherwise be against the edge of the screen,
            and it is taken whenever the game has the input.
 
-           Whether the window system actually gave it cannot be asked:
-           SDL sets a flag on the window and answers true whichever way
-           the backend went. So a setup where the mode is granted and
-           nothing arrives through it -- a compositor that takes the
-           pointer lock and then sends no relative movement -- is one
-           the engine cannot detect, and relativemouse is how it is
-           told. Nought there, or IRISENG_NORELATIVE in the
-           environment, and the mode is not taken: on Wayland ordinary
-           pointer movement is delivered whenever the window has the
-           pointer, with nothing about relative mode in the way, so
-           going without gives the movement back at the cost of the
-           cursor stopping at the edge of the screen. */
+           A refusal is reported -- the window flag goes back and the
+           call answers false, which is what a backend without the
+           extension it needs does. What cannot be seen is a pointer
+           with no movement to give: a virtual machine whose host
+           hands the guest absolute positions has no stream of
+           movements for the mode to carry, so the mode is granted,
+           the pointer is locked and nothing arrives. relativemouse is
+           how the engine is told. Nought there, or IRISENG_NORELATIVE
+           in the environment, and the mode is not taken: ordinary
+           pointer movement is read instead, which gives the camera
+           back at the cost of it stopping once the cursor is against
+           an edge of the screen. */
         if (plt_inputHeld && !PLT_l_b_RelativeAsked())
         {
             SDL_SetWindowRelativeMouseMode(plt_window, false);
@@ -807,9 +807,15 @@ void PLT_WaitKeyRelease(int key)
 /* Everything this layer knows about the mouse, for a pointer that does
    not move. Set IRISENG_MOUSETRACE in the environment to turn it on.
    A pointer that is dead can be any one of these -- the game not
-   holding the input, no window, the compositor not giving the window
-   the pointer, relative mode refused, or SDL reporting no motion --
-   and they are not distinguishable from the symptom. */
+   holding the input, no window, the window system not giving the
+   window the pointer, relative mode refused, or the mode granted over
+   a pointer that reports position rather than movement -- and they are
+   not distinguishable from the symptom.
+
+   The position as well as the movement, because the two separate the
+   last two: a position that moves while the movement reads zero is a
+   mode that was refused, and both frozen is a mode that was granted
+   and is carrying nothing. */
 static void PLT_l_MouseTrace(const char* where, float dx, float dy,
                              SDL_MouseButtonFlags buttons, const int* mouse)
 {

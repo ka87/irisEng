@@ -150,10 +150,11 @@ int SET_b_DisplayBorderless(int* out);
    says nought; one and a file that says nothing both take it.
 
    It is a setting rather than something the engine works out
-   because it cannot be worked out: SDL answers that the mode was
-   taken whichever way the window system went, so a compositor that
-   grants the pointer lock and then sends no relative movement
-   leaves the pointer dead with nothing to see. */
+   because the case it is for cannot be worked out: a refusal is
+   reported, but a mode granted over a pointer that reports
+   position rather than movement -- a virtual machine's, whose host
+   hands the guest absolute positions -- is a locked pointer with
+   nothing arriving and nothing to see. */
 int SET_b_DisplayRelativeMouse(int* out);
 /* Which window-system backend SDL is to use -- "x11" or
    "wayland" on Linux. Nothing said leaves the choice to SDL,
