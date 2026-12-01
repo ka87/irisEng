@@ -663,12 +663,91 @@ static int plt_wheel;
    releasing. */
 static int plt_inputHeld;
 
+/* How long relative mode has been on with no movement arriving, and
+   whether that has been settled one way or the other already. Two
+   seconds at the frame rate the limiter aims for: long enough that a
+   player who simply has not touched the mouse yet is the only false
+   reading left, and short enough that one does not play through it. */
+#define PLT_C_MOTIONSTALL 120
+static int plt_motionStall;
+static int plt_motionSaidNothing;
+
+/* Whether to ask for relative mouse mode at all.
+ *
+ * Three answers, and the player's file is the middle one.
+ * IRISENG_NORELATIVE in the environment is the diagnostic way past it
+ * and wins; then the relativemouse setting, where nought means never
+ * take the mode; and otherwise it is taken. */
+static int PLT_l_b_RelativeAsked(void)
+{
+    static int envNo = -1;
+    int        said = 0;
+
+    /* The environment is read once, because it cannot change under a
+       running program. The setting is read each time: this is asked
+       at startup and when the command field takes the keyboard, not
+       per frame, so there is nothing to save by holding on to it, and
+       holding on to it would mean the first answer were the only one
+       the engine could ever give. */
+    if (envNo < 0)
+        envNo = SDL_getenv("IRISENG_NORELATIVE") ? 1 : 0;
+    if (envNo)
+        return 0;
+    if (SET_b_DisplayRelativeMouse(&said) && !said)
+        return 0;
+    return 1;
+}
+
+/* Whether to keep the mode whatever happens, which is relativemouse
+   set to one. Without it the engine gives the mode up if no movement
+   arrives through it. */
+static int PLT_l_b_RelativeForced(void)
+{
+    int said = 0;
+
+    return SET_b_DisplayRelativeMouse(&said) && said;
+}
+
 void PLT_InputCapture(int on)
 {
     plt_inputHeld = on ? 1 : 0;
     if (plt_window)
     {
-        SDL_SetWindowRelativeMouseMode(plt_window, plt_inputHeld ? true : false);
+        /* Relative mode keeps the pointer delivering movement once the
+           cursor would otherwise be against the edge of the screen.
+           Whether the window system actually gave it cannot be asked:
+           SDL sets a window flag and answers true whichever way the
+           backend went, so there is nothing here to test. What the
+           engine can see is the result -- no movement arriving while
+           the mode is on -- and PLT_ReadDevices says so.
+
+           IRISENG_NORELATIVE asks for the mode not to be taken. On
+           Wayland ordinary pointer movement is delivered whenever the
+           window has the pointer, with nothing about relative mode in
+           the way, so going without it gives the movement back at the
+           cost of the cursor stopping at the edge of the screen. */
+        if (plt_inputHeld && !PLT_l_b_RelativeAsked())
+        {
+            SDL_SetWindowRelativeMouseMode(plt_window, false);
+            DBG_OutputDebugString(
+                "PLT: IRISENG_NORELATIVE is set, so relative mouse mode "
+                "is not being taken; the pointer will stop turning the "
+                "camera at the edge of the screen\n");
+        }
+        else
+        {
+            SDL_SetWindowRelativeMouseMode(plt_window,
+                                           plt_inputHeld ? true : false);
+        }
+        /* Each taking of the input is judged on its own: whether the
+           mode is delivering is a fact about the window system as it
+           is now, and the game takes the input again every time the
+           command field gives the keyboard back. */
+        if (plt_inputHeld)
+        {
+            plt_motionStall = 0;
+            plt_motionSaidNothing = 0;
+        }
         /* Typed text is delivered only to a window that has asked for
            it, and a window has not asked by default -- so without
            this the command field saw the keys that arrive as keys,
@@ -728,6 +807,63 @@ void PLT_WaitKeyRelease(int key)
     }
 }
 
+/* Everything this layer knows about the mouse, for a pointer that does
+   not move. Set IRISENG_MOUSETRACE in the environment to turn it on.
+   A pointer that is dead can be any one of these -- the game not
+   holding the input, no window, the compositor not giving the window
+   the pointer, relative mode refused, or SDL reporting no motion --
+   and they are not distinguishable from the symptom. */
+static void PLT_l_MouseTrace(const char* where, float dx, float dy,
+                             SDL_MouseButtonFlags buttons, const int* mouse)
+{
+    static int  on = -1;
+    static int  frame;
+    const char* driver;
+    float       ax = 0.0f;
+    float       ay = 0.0f;
+
+    if (on < 0)
+        on = SDL_getenv("IRISENG_MOUSETRACE") ? 1 : 0;
+    if (!on)
+        return;
+    frame++;
+    /* The first call, every frame it moved, and one in sixty when it
+       did not -- so a dead pointer still says what it looks like
+       without filling the log sixty times a second, and the first
+       line proves the trace is on. */
+    if (frame != 1 && dx == 0.0f && dy == 0.0f && (frame % 60) != 0)
+        return;
+    /* The pointer's own position as well as the movement, because the
+       two answer different questions. Relative movement arriving as
+       nothing while this changes means the relative reading is empty
+       and not that the pointer is still; both staying put means no
+       pointer motion is reaching the window at all. */
+    SDL_GetMouseState(&ax, &ay);
+    /* Which backend, because the two reach the pointer differently and
+       a Wayland desktop may still be running the game through
+       XWayland, where the X11 answer is the one that applies.
+
+       Keyboard focus as well as pointer focus, because it is the one
+       that decides whether relative mode is really on: SDL turns the
+       mode on for the window that has the keyboard, so the window flag
+       this reports as `relative` can be set while the mode itself is
+       not active. Without the mode there is no pointer lock, and
+       ordinary movement should then be arriving. */
+    driver = SDL_GetCurrentVideoDriver();
+    DBG_OutputDebugString(
+        "PLT mouse: %s driver %s frame %d window %s held %d relative %d "
+        "focus %d kbfocus %d sdl %+.3f %+.3f at %.1f %.1f -> %+d %+d "
+        "wheel %d buttons %02x\n",
+        where, driver ? driver : "none",
+        frame, plt_window ? "yes" : "none", plt_inputHeld,
+        plt_window ? (int)SDL_GetWindowRelativeMouseMode(plt_window) : -1,
+        plt_window ? (int)(SDL_GetMouseFocus() == plt_window) : -1,
+        plt_window ? (int)(SDL_GetKeyboardFocus() == plt_window) : -1,
+        (double)dx, (double)dy, (double)ax, (double)ay,
+        mouse ? mouse[0] : 0, mouse ? mouse[1] : 0,
+        mouse ? mouse[2] : 0, (unsigned int)buttons);
+}
+
 void PLT_ReadDevices(unsigned char* keys, int* mouse)
 {
     const bool* state;
@@ -742,7 +878,10 @@ void PLT_ReadDevices(unsigned char* keys, int* mouse)
     if (mouse)
         memset(mouse, 0, 5 * sizeof(int));
     if (!plt_window || !plt_inputHeld)
+    {
+        PLT_l_MouseTrace("gated", 0.0f, 0.0f, 0, mouse);
         return;
+    }
 
     PLT_l_KeymapBuild();
 
@@ -773,6 +912,47 @@ void PLT_ReadDevices(unsigned char* keys, int* mouse)
                        | ((buttons & SDL_BUTTON_MMASK) ? 0x800000u : 0u)
                        | ((buttons & SDL_BUTTON_X1MASK) ? 0x80000000u : 0u));
         mouse[4] = (buttons & SDL_BUTTON_X2MASK) ? 0x80 : 0;
+    }
+    PLT_l_MouseTrace("read", dx, dy, buttons, mouse);
+    /* Relative mode can be on and deliver nothing at all, and the
+       engine has no way to ask whether the window system really gave
+       it. What it can see is this: the mode on, the window holding the
+       pointer, and not one count of movement arriving. Said once,
+       because it is either a fault worth knowing about or a player who
+       has not touched the mouse for ten seconds. */
+    if (plt_inputHeld && !plt_motionSaidNothing
+        && SDL_GetWindowRelativeMouseMode(plt_window))
+    {
+        if (dx != 0.0f || dy != 0.0f)
+        {
+            /* It works here, so stop watching for good. */
+            plt_motionStall = 0;
+            plt_motionSaidNothing = 1;
+        }
+        else if (++plt_motionStall >= PLT_C_MOTIONSTALL)
+        {
+            plt_motionSaidNothing = 1;
+            if (PLT_l_b_RelativeForced())
+            {
+                DBG_OutputDebugString(
+                    "PLT: relative mouse mode has delivered no movement "
+                    "in %d frames, and relativemouse in the settings "
+                    "asks for it to be kept, so it is kept\n",
+                    PLT_C_MOTIONSTALL);
+            }
+            else
+            {
+                SDL_SetWindowRelativeMouseMode(plt_window, false);
+                DBG_OutputDebugString(
+                    "PLT: relative mouse mode delivered no movement in "
+                    "%d frames, so it has been given up and the pointer "
+                    "is being read as it moves about the screen instead. "
+                    "The camera will stop turning once the cursor is "
+                    "against an edge. Set relativemouse to 1 in the "
+                    "display settings to keep the mode regardless\n",
+                    PLT_C_MOTIONSTALL);
+            }
+        }
     }
     plt_wheel = 0;
 }
