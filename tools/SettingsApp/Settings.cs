@@ -68,21 +68,45 @@ namespace IrisEngSettings
 
         private static readonly string[] RenderKeys = { Backend };
 
-        /// The player's own folder, which is where the engine looks:
-        /// Documents\irisEng\settings.ini. Not the folder this
-        /// application is in -- that is the install, and the install is
-        /// not what these settings are.
+        /// The player's own folder, which is where the engine looks.
+        /// Not the folder this application is in -- that is the
+        /// install, and the install is not what these settings are.
         ///
-        /// The engine asks SDL for the documents folder and puts its own
-        /// name under it; Environment is the same answer, and the one
-        /// place the two have to agree is spelled in GameFolder above.
+        /// Two places, because the engine has two. On Windows it is
+        /// Documents\irisEng, where a Windows player looks for a
+        /// game's saves. Everywhere else the convention is a data
+        /// directory under the user's home, and the engine uses SDL's
+        /// preference path for it -- XDG_DATA_HOME, or ~/.local/share
+        /// when that is not set.
+        ///
+        /// That second path is spelled out here rather than asked of
+        /// Environment.SpecialFolder, so that it says what it is and
+        /// can be read against the engine's. MyDocuments on Linux is
+        /// the home directory or ~/Documents depending on the
+        /// machine, and this used to use it everywhere: the
+        /// application wrote a file in a folder of its own and the
+        /// engine went on reading the one it had always read.
         public static string FolderPath
         {
             get
             {
-                return Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                    GameFolder);
+                if (OperatingSystem.IsWindows())
+                {
+                    return Path.Combine(
+                        Environment.GetFolderPath(
+                            Environment.SpecialFolder.MyDocuments),
+                        GameFolder);
+                }
+
+                string data = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+                if (string.IsNullOrEmpty(data))
+                {
+                    data = Path.Combine(
+                        Environment.GetFolderPath(
+                            Environment.SpecialFolder.UserProfile),
+                        ".local", "share");
+                }
+                return Path.Combine(data, GameFolder);
             }
         }
 

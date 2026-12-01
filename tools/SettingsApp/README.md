@@ -138,8 +138,15 @@ so in its log.
 
 ## Where it writes
 
-`Documents\irisEng\settings.ini` -- the player's own folder, the same
-one the saves and the screenshots are in, and where the engine looks.
+The player's own folder, the same one the saves and the screenshots
+are in, and where the engine looks -- which is two different places,
+because the engine has two:
+
+| | |
+| --- | --- |
+| Windows | `Documents\irisEng\settings.ini` |
+| anywhere else | `$XDG_DATA_HOME/irisEng/settings.ini`, or `~/.local/share/irisEng/settings.ini` when that is not set |
+
 The folder is created if it is not there yet, which it will not be if
 this is run before the game ever has been; the engine creates it too,
 on its way to the same file, so whichever runs first does it.
@@ -153,11 +160,24 @@ certainly be written -- the game has already had to write there to
 save at all, where an install folder under Program Files is not
 somewhere either program can count on.
 
-The engine asks SDL for the documents folder and puts `irisEng` under
-it; this asks .NET for the same folder and uses the same name. That
-name is the one thing the two have to agree on, and it is a constant
-in `Settings.cs` on this side and `DPT_GAMENAME` in `datapath.c` on
-the other.
+On Windows the engine asks SDL for the documents folder and puts
+`irisEng` under it, and this asks .NET for the same folder. Off
+Windows the engine does not use a documents folder at all -- the
+convention there is a data directory under the user's home, and it
+takes SDL's preference path, which is `$XDG_DATA_HOME` or
+`~/.local/share`. This spells that out rather than asking
+`Environment.SpecialFolder` for it, so that the two can be read
+against each other.
+
+**This used to use the documents folder on every platform**, which on
+Linux is the home directory or `~/Documents` depending on the machine.
+Neither is where the engine reads, so the application wrote a file in
+a folder of its own and the engine went on reading the one it had
+always read, with nothing to say they were different files.
+
+The folder's name is the one thing the two sides have to agree on, and
+it is a constant in `Settings.cs` here and `DPT_GAMENAME` in
+`datapath.c` there.
 
 ## What it writes
 
