@@ -1,6 +1,6 @@
 /*
   Simple DirectMedia Layer
-  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
+  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
 
   This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
@@ -223,9 +223,7 @@ static void OPENSLES_DestroyPCMRecorder(SDL_AudioDevice *device)
         audiodata->playsem = NULL;
     }
 
-    if (audiodata->mixbuff) {
-        SDL_free(audiodata->mixbuff);
-    }
+    SDL_free(audiodata->mixbuff);
 }
 
 // !!! FIXME: make this non-blocking!
@@ -419,13 +417,13 @@ static void OPENSLES_DestroyPCMPlayer(SDL_AudioDevice *device)
         audiodata->playsem = NULL;
     }
 
-    if (audiodata->mixbuff) {
-        SDL_free(audiodata->mixbuff);
-    }
+    SDL_free(audiodata->mixbuff);
 }
 
 static bool OPENSLES_CreatePCMPlayer(SDL_AudioDevice *device)
 {
+    struct SDL_PrivateAudioData *audiodata = NULL;
+
     /* according to https://developer.android.com/ndk/guides/audio/opensl/opensl-for-android,
        Android's OpenSL ES only supports Uint8 and _littleendian_ Sint16.
        (and float32, with an extension we use, below.) */
@@ -587,7 +585,7 @@ static bool OPENSLES_CreatePCMPlayer(SDL_AudioDevice *device)
     }
 #endif
 
-    struct SDL_PrivateAudioData *audiodata = device->hidden;
+    audiodata = device->hidden;
 
     // Create the audio buffer semaphore
     audiodata->playsem = SDL_CreateSemaphore(NUM_BUFFERS - 1);
@@ -659,12 +657,21 @@ static bool OPENSLES_WaitDevice(SDL_AudioDevice *device)
 
     while (!SDL_GetAtomicInt(&device->shutdown)) {
         // this semaphore won't fire when the app is in the background (OPENSLES_PauseDevices was called).
-        if (SDL_WaitSemaphoreTimeout(audiodata->playsem, 100)) {
+        if (SDL_WaitSemaphoreTimeout(audiodata->playsem, -1)) {
             return true;  // semaphore was signaled, let's go!
         }
         // Still waiting on the semaphore (or the system), check other things then wait again.
     }
     return true;
+}
+
+static void OPENSLES_UnblockWaitDevice(SDL_AudioDevice *device)
+{
+    struct SDL_PrivateAudioData *audiodata = device->hidden;
+    LOGV("OPENSLES_UnblockWaitDevice()");
+    if (audiodata) {
+        SDL_SignalSemaphore(audiodata->playsem);
+    }
 }
 
 static bool OPENSLES_PlayDevice(SDL_AudioDevice *device, const Uint8 *buffer, int buflen)
@@ -765,6 +772,7 @@ static bool OPENSLES_Init(SDL_AudioDriverImpl *impl)
     impl->ThreadInit = Android_AudioThreadInit;
     impl->OpenDevice = OPENSLES_OpenDevice;
     impl->WaitDevice = OPENSLES_WaitDevice;
+    impl->UnblockWaitDevice = OPENSLES_UnblockWaitDevice;
     impl->PlayDevice = OPENSLES_PlayDevice;
     impl->GetDeviceBuf = OPENSLES_GetDeviceBuf;
     impl->WaitRecordingDevice = OPENSLES_WaitDevice;

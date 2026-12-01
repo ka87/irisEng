@@ -1,6 +1,6 @@
 /*
   Simple DirectMedia Layer
-  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
+  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
 
   This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
@@ -53,31 +53,80 @@
 
 @end
 
-@interface SDL_uikitwindow : UIWindow
-
-- (void)layoutSubviews;
-
-@end
-
-@implementation SDL_uikitwindow
-
-- (void)layoutSubviews
+// Return whether a window can take input, e.g. it isn't on a non-interactive external display
+static bool UIKit_IsFocusableWindow(UIWindow *uiwindow)
 {
-#ifndef SDL_PLATFORM_VISIONOS
-    // Workaround to fix window orientation issues in iOS 8.
-    /* As of July 1 2019, I haven't been able to reproduce any orientation
-     * issues with this disabled on iOS 12. The issue this is meant to fix might
-     * only happen on iOS 8, or it might have been fixed another way with other
-     * code... This code prevents split view (iOS 9+) from working on iPads, so
-     * we want to avoid using it if possible. */
-    if (!UIKit_IsSystemVersionAtLeast(9.0)) {
-        self.frame = self.screen.bounds;
+#ifdef SDL_PLATFORM_VISIONOS
+    return true;
+#else
+    if (@available(iOS 13.0, tvOS 13.0, *)) {
+        UIWindowScene *scene = uiwindow.windowScene;
+        if (scene) {
+            return [scene.session.role isEqualToString:UIWindowSceneSessionRoleApplication];
+        }
     }
+    return (uiwindow.screen == [UIScreen mainScreen]);
 #endif
-    [super layoutSubviews];
 }
 
-@end
+static SDL_Window *UIKit_GetSDLWindow(UIWindow *uiwindow)
+{
+    SDL_VideoDevice *_this = SDL_GetVideoDevice();
+    if (_this) {
+        for (SDL_Window *window = _this->windows; window; window = window->next) {
+            SDL_UIKitWindowData *data = (__bridge SDL_UIKitWindowData *)window->internal;
+            if (data && data.uiwindow == uiwindow) {
+                return window;
+            }
+        }
+    }
+    return NULL;
+}
+
+static id SDL_BecomeKeyObserver;
+static id SDL_ResignKeyObserver;
+
+// Track keyboard focus with the key window of scenes that can take input
+void UIKit_InitWindowFocus(void)
+{
+    NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+
+    SDL_BecomeKeyObserver = [center addObserverForName:UIWindowDidBecomeKeyNotification
+                                                object:nil
+                                                 queue:nil
+                                            usingBlock:^(NSNotification *notification) {
+        UIWindow *uiwindow = (UIWindow *)notification.object;
+        SDL_Window *window = UIKit_GetSDLWindow(uiwindow);
+        if (window && UIKit_IsFocusableWindow(uiwindow)) {
+            SDL_SetKeyboardFocus(window);
+        }
+    }];
+
+    SDL_ResignKeyObserver = [center addObserverForName:UIWindowDidResignKeyNotification
+                                                object:nil
+                                                 queue:nil
+                                            usingBlock:^(NSNotification *notification) {
+        UIWindow *uiwindow = (UIWindow *)notification.object;
+        SDL_Window *window = UIKit_GetSDLWindow(uiwindow);
+        if (window && SDL_GetKeyboardFocus() == window) {
+            SDL_SetKeyboardFocus(NULL);
+        }
+    }];
+}
+
+void UIKit_QuitWindowFocus(void)
+{
+    NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+
+    if (SDL_BecomeKeyObserver) {
+        [center removeObserver:SDL_BecomeKeyObserver];
+        SDL_BecomeKeyObserver = nil;
+    }
+    if (SDL_ResignKeyObserver) {
+        [center removeObserver:SDL_ResignKeyObserver];
+        SDL_ResignKeyObserver = nil;
+    }
+}
 
 static bool SetupWindowData(SDL_VideoDevice *_this, SDL_Window *window, UIWindow *uiwindow, bool created)
 {
@@ -197,13 +246,30 @@ bool UIKit_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properti
         }
 #endif // !SDL_PLATFORM_TVOS
 
-        // ignore the size user requested, and make a fullscreen window
-        // !!! FIXME: can we have a smaller view?
-#ifdef SDL_PLATFORM_VISIONOS
-        UIWindow *uiwindow = [[SDL_uikitwindow alloc] initWithFrame:CGRectMake(window->x, window->y, window->w, window->h)];
-#else
-        UIWindow *uiwindow = [[SDL_uikitwindow alloc] initWithFrame:data.uiscreen.bounds];
+        UIWindow *uiwindow = nil;
+        if (@available(iOS 13.0, tvOS 13.0, *)) {
+            UIWindowScene *scene = (__bridge UIWindowScene *)SDL_GetPointerProperty(create_props, SDL_PROP_WINDOW_CREATE_WINDOWSCENE_POINTER, NULL);
+#ifndef SDL_PLATFORM_VISIONOS
+            if (!scene) {
+                // Use the scene on the window's display, if there is one
+                scene = UIKit_GetWindowSceneForScreen(data.uiscreen);
+            }
 #endif
+            if (!scene) {
+                scene = UIKit_GetActiveWindowScene();
+            }
+            if (scene) {
+                uiwindow = [[UIWindow alloc] initWithWindowScene:scene];
+            }
+        }
+        if (!uiwindow) {
+            // ignore the size user requested, and make a fullscreen window
+#ifdef SDL_PLATFORM_VISIONOS
+            uiwindow = [[UIWindow alloc] initWithFrame:CGRectMake(0, 0, SDL_XR_SCREENWIDTH, SDL_XR_SCREENHEIGHT)];
+#else
+            uiwindow = [[UIWindow alloc] initWithFrame:data.uiscreen.bounds];
+#endif
+        }
 
         // put the window on an external display if appropriate.
 #ifndef SDL_PLATFORM_VISIONOS
@@ -215,6 +281,10 @@ bool UIKit_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Properti
         if (!SetupWindowData(_this, window, uiwindow, true)) {
             return false;
         }
+
+#ifdef SDL_PLATFORM_VISIONOS
+        SDL_SetWindowSize(window, window->w, window->h);
+#endif
     }
 
     return true;
@@ -228,6 +298,21 @@ void UIKit_SetWindowTitle(SDL_VideoDevice *_this, SDL_Window *window)
     }
 }
 
+void UIKit_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
+{
+#ifdef SDL_PLATFORM_VISIONOS
+    @autoreleasepool {
+        SDL_UIKitWindowData *data = (__bridge SDL_UIKitWindowData *)window->internal;
+        UIWindowScene *scene = data.uiwindow.windowScene;
+        CGSize size = { window->pending.w, window->pending.h };
+        UIWindowSceneGeometryPreferences *preferences = [[UIWindowSceneGeometryPreferencesVision alloc] initWithSize:size];
+        [scene requestGeometryUpdateWithPreferences:preferences errorHandler:^(NSError * _Nonnull error) {
+            // Request failed, no worries
+        }];
+    }
+#endif
+}
+
 void UIKit_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
 {
     @autoreleasepool {
@@ -235,12 +320,7 @@ void UIKit_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
         [data.uiwindow makeKeyAndVisible];
 
         // Make this window the current mouse focus for touch input
-        SDL_VideoDisplay *display = SDL_GetVideoDisplayForWindow(window);
-        SDL_UIKitDisplayData *displaydata = (__bridge SDL_UIKitDisplayData *)display->internal;
-#ifndef SDL_PLATFORM_VISIONOS
-        if (displaydata.uiscreen == [UIScreen mainScreen])
-#endif
-        {
+        if (UIKit_IsFocusableWindow(data.uiwindow)) {
             SDL_SetMouseFocus(window);
             SDL_SetKeyboardFocus(window);
         }

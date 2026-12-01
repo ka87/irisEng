@@ -1,6 +1,6 @@
 /*
   Simple DirectMedia Layer
-  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
+  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
 
   This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
@@ -36,6 +36,12 @@
 #include "../SDL_sysprocess.h"
 #include "../../io/SDL_iostream_c.h"
 
+
+#if defined(HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR_NP) && \
+    !defined(HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR)
+#define HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR
+#define posix_spawn_file_actions_addchdir posix_spawn_file_actions_addchdir_np
+#endif
 
 #define READ_END 0
 #define WRITE_END 1
@@ -156,6 +162,7 @@ bool SDL_SYS_CreateProcessWithProperties(SDL_Process *process, SDL_PropertiesID 
     char * const *args = SDL_GetPointerProperty(props, SDL_PROP_PROCESS_CREATE_ARGS_POINTER, NULL);
     SDL_Environment *env = SDL_GetPointerProperty(props, SDL_PROP_PROCESS_CREATE_ENVIRONMENT_POINTER, SDL_GetEnvironment());
     char **envp = NULL;
+    const char *working_directory = SDL_GetStringProperty(props, SDL_PROP_PROCESS_CREATE_WORKING_DIRECTORY_STRING, NULL);
     SDL_ProcessIO stdin_option = (SDL_ProcessIO)SDL_GetNumberProperty(props, SDL_PROP_PROCESS_CREATE_STDIN_NUMBER, SDL_PROCESS_STDIO_NULL);
     SDL_ProcessIO stdout_option = (SDL_ProcessIO)SDL_GetNumberProperty(props, SDL_PROP_PROCESS_CREATE_STDOUT_NUMBER, SDL_PROCESS_STDIO_INHERITED);
     SDL_ProcessIO stderr_option = (SDL_ProcessIO)SDL_GetNumberProperty(props, SDL_PROP_PROCESS_CREATE_STDERR_NUMBER, SDL_PROCESS_STDIO_INHERITED);
@@ -190,6 +197,30 @@ bool SDL_SYS_CreateProcessWithProperties(SDL_Process *process, SDL_PropertiesID 
     if (posix_spawn_file_actions_init(&fa) != 0) {
         SDL_SetError("posix_spawn_file_actions_init failed: %s", strerror(errno));
         goto posix_spawn_fail_attr;
+    }
+
+    if (working_directory) {
+#ifdef HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR
+#ifdef SDL_PLATFORM_APPLE
+        if (__builtin_available(macOS 10.15, *)) {
+            if (posix_spawn_file_actions_addchdir_np(&fa, working_directory) != 0) {
+                SDL_SetError("posix_spawn_file_actions_addchdir failed: %s", strerror(errno));
+                goto posix_spawn_fail_all;
+            }
+        } else {
+            SDL_SetError("Setting the working directory is only supported on macOS 10.15 and newer");
+            goto posix_spawn_fail_all;
+        }
+#else
+        if (posix_spawn_file_actions_addchdir(&fa, working_directory) != 0) {
+            SDL_SetError("posix_spawn_file_actions_addchdir failed: %s", strerror(errno));
+            goto posix_spawn_fail_all;
+        }
+#endif // SDL_PLATFORM_APPLE
+#else
+        SDL_SetError("Setting the working directory is not supported");
+        goto posix_spawn_fail_all;
+#endif
     }
 
     // Background processes don't have access to the terminal
@@ -307,42 +338,57 @@ bool SDL_SYS_CreateProcessWithProperties(SDL_Process *process, SDL_PropertiesID 
     }
 
     // Spawn the new process
+    int result = 0;
     if (process->background) {
         int status = -1;
-        #ifdef SDL_PLATFORM_APPLE  // Apple has vfork marked as deprecated and (as of macOS 10.12) is almost identical to calling fork() anyhow.
+        int pid_pipe[2];
+        if (!CreatePipe(pid_pipe)) {
+            goto posix_spawn_fail_all;
+        }
         const pid_t pid = fork();
-        const char *forkname = "fork";
-        #else
-        const pid_t pid = vfork();
-        const char *forkname = "vfork";
-        #endif
         switch (pid) {
         case -1:
-            SDL_SetError("%s() failed: %s", forkname, strerror(errno));
+            SDL_SetError("fork() failed: %s", strerror(errno));
             goto posix_spawn_fail_all;
 
         case 0:
             // Detach from the terminal and launch the process
             setsid();
-            if (posix_spawnp(&data->pid, args[0], &fa, &attr, args, envp) != 0) {
+            result = posix_spawnp(&data->pid, args[0], &fa, &attr, args, envp);
+            if (result != 0) {
+                _exit(result);
+            }
+            // Write the PID back to the parent so it can be waited on
+            close(pid_pipe[READ_END]);
+            if (write(pid_pipe[WRITE_END], &data->pid, sizeof(data->pid)) != sizeof(data->pid)) {
                 _exit(errno);
             }
+            close(pid_pipe[WRITE_END]);
             _exit(0);
 
         default:
+            // Wait for the child to launch and report the PID back
+            close(pid_pipe[WRITE_END]);
+            ssize_t bytes_read = read(pid_pipe[READ_END], &data->pid, sizeof(data->pid));
+            close(pid_pipe[READ_END]);
+            if ((size_t)bytes_read != sizeof(data->pid)) {
+                SDL_SetError("Failed to read child PID from pipe: %s", strerror(errno));
+                goto posix_spawn_fail_all;
+            }
             if (waitpid(pid, &status, 0) < 0) {
                 SDL_SetError("waitpid() failed: %s", strerror(errno));
                 goto posix_spawn_fail_all;
             }
             if (status != 0) {
-                SDL_SetError("posix_spawn() failed: %s", strerror(status));
+                SDL_SetError("posix_spawn() failed: %d", status);
                 goto posix_spawn_fail_all;
             }
             break;
         }
     } else {
-        if (posix_spawnp(&data->pid, args[0], &fa, &attr, args, envp) != 0) {
-            SDL_SetError("posix_spawn() failed: %s", strerror(errno));
+        result = posix_spawnp(&data->pid, args[0], &fa, &attr, args, envp);
+        if (result != 0) {
+            SDL_SetError("posix_spawn() failed: %s", strerror(result));
             goto posix_spawn_fail_all;
         }
     }
@@ -438,7 +484,14 @@ bool SDL_SYS_WaitProcess(SDL_Process *process, bool block, int *exitcode)
     } else {
         ret = waitpid(pid, &wstatus, block ? 0 : WNOHANG);
         if (ret < 0) {
-            return SDL_SetError("Could not waitpid(): %s", strerror(errno));
+            if (errno == ECHILD) {
+                // We can't get the status because something else waited or
+                // set the SIGCHLD signal to SIG_IGN.
+                *exitcode = SDL_PROCESS_EXITCODE_UNKNOWN;
+                return true;
+            } else {
+                return SDL_SetError("Could not waitpid(): %s", strerror(errno));
+            }
         }
 
         if (ret == 0) {
@@ -451,7 +504,7 @@ bool SDL_SYS_WaitProcess(SDL_Process *process, bool block, int *exitcode)
         } else if (WIFSIGNALED(wstatus)) {
             *exitcode = -WTERMSIG(wstatus);
         } else {
-            *exitcode = -255;
+            *exitcode = SDL_PROCESS_EXITCODE_UNKNOWN;
         }
 
         return true;
