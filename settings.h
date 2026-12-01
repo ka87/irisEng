@@ -146,10 +146,14 @@ int SET_b_DisplayRefresh(int* out);
 int SET_b_DisplayBorderless(int* out);
 /* Whether to take relative mouse mode, which is what lets the
    pointer go on turning the camera once the cursor would be
-   against the edge of the screen. Not said at all means the
-   engine decides: it takes the mode and gives it up if no
-   movement arrives through it. Nought means never take it, one
-   means take it and keep it whatever happens. */
+   against the edge of the screen. The mode is taken unless this
+   says nought; one and a file that says nothing both take it.
+
+   It is a setting rather than something the engine works out
+   because it cannot be worked out: SDL answers that the mode was
+   taken whichever way the window system went, so a compositor that
+   grants the pointer lock and then sends no relative movement
+   leaves the pointer dead with nothing to see. */
 int SET_b_DisplayRelativeMouse(int* out);
 /* Which window-system backend SDL is to use -- "x11" or
    "wayland" on Linux. Nothing said leaves the choice to SDL,

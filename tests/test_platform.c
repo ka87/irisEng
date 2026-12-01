@@ -467,10 +467,9 @@ static void devices(void)
     ok(SDL_GetWindowRelativeMouseMode(plt_window) == false,
        "and giving it back lets it go");
 
-    /* The three answers the relativemouse setting gives. Nought means
-       never take the mode, one means take it whatever happens, and the
-       file saying nothing leaves the engine to decide -- which is the
-       taking above. */
+    /* What relativemouse says. Nought means the mode is not taken at
+       all; one means it is; and a file that says nothing gets it, which
+       is the taking above. */
     plt_saidRelative = 0;
     PLT_InputCapture(1);
     ok(SDL_GetWindowRelativeMouseMode(plt_window) == false,
@@ -479,29 +478,25 @@ static void devices(void)
     PLT_InputCapture(1);
     ok(SDL_GetWindowRelativeMouseMode(plt_window) != false,
        "relativemouse 1 takes it");
+    plt_saidRelative = -1;
+    PLT_InputCapture(1);
+    ok(SDL_GetWindowRelativeMouseMode(plt_window) != false,
+       "and a file that says nothing about it takes it too");
 
-    /* And the mode is given up when nothing arrives through it, which
-       is what a compositor that locks the pointer and then sends no
-       relative movement leaves the game with. Forced on, it stays. */
+    /* And the mode is kept however long nothing arrives through it.
+       The engine used to give it up after a couple of seconds of
+       silence and read the pointer as it moved about the screen
+       instead; it does not any more, so a setup where the mode is
+       granted and delivers nothing is told about it in the settings
+       rather than guessed at here. */
     {
         int n;
 
-        for (n = 0; n <= 130; n++)
+        for (n = 0; n <= 200; n++)
             PLT_ReadDevices(keys, mouse);
         ok(SDL_GetWindowRelativeMouseMode(plt_window) != false,
-           "relativemouse 1 keeps the mode even with no movement");
-
-        /* Taking the input again judges it afresh, so the next case
-           is not answered by the last one's verdict. */
-        plt_saidRelative = -1;
-        PLT_InputCapture(1);
-        for (n = 0; n <= 130; n++)
-            PLT_ReadDevices(keys, mouse);
-        ok(SDL_GetWindowRelativeMouseMode(plt_window) == false,
-           "and with no answer in the file it is given up when nothing "
-           "arrives through it");
+           "and keeps it however long no movement arrives");
     }
-    plt_saidRelative = -1;
 
     /* And it has to turn typed text on, or the command field gets the
        keys that arrive as keys and none of the characters. A window

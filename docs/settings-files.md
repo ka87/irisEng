@@ -109,25 +109,30 @@ reports. The shipped file says 75.
 `relativemouse` are optional. Without them the game runs **borderless
 fullscreen**, and creates its window at 640x480 on the way there.
 
-**`relativemouse` has three answers, not two.** Relative mouse mode is
-what lets the pointer go on turning the camera once the cursor would be
-against the edge of the screen, and whether the window system really
-gives it cannot be asked -- SDL sets a flag on the window and answers
-yes either way. So the engine watches the result instead: it takes the
-mode, and if no movement has come through it after two seconds it gives
-it up and reads the pointer as it moves about the screen, which it says
-in the log.
+**`relativemouse` is for a window system that grants the pointer lock
+and then sends nothing through it.** Relative mouse mode is what lets
+the pointer go on turning the camera once the cursor would be against
+the edge of the screen, and the mode is taken whenever the game has
+the input.
 
 | `relativemouse` | |
 | --- | --- |
-| unset | the engine decides, as above — the default |
-| 0 | never take the mode |
-| 1 | take it and keep it, whatever arrives through it |
+| unset | take the mode — the default |
+| 1 | the same, said out loud |
+| 0 | do not take it |
 
-A compositor that locks the pointer and then sends no relative movement
-is what the middle answer is for; the last is for a setup where the
-engine's two seconds of watching gets it wrong, which it can only do if
-the mouse is not touched in that time.
+Whether the window system really gave the mode cannot be asked: SDL
+sets a flag on the window and answers yes whichever way the backend
+went. So a compositor that takes the pointer lock and then delivers no
+relative movement leaves the pointer completely dead -- locked, so no
+ordinary movement arrives either, while the buttons and the wheel go
+on working -- and nothing in the engine can see why. `relativemouse =
+0` is how it is told: without the mode, ordinary pointer movement
+comes back, at the cost of the camera stopping once the cursor is
+against an edge of the screen.
+
+`IRISENG_NORELATIVE` in the environment does the same thing without
+editing the file, and wins over it.
 
 **`videodriver` picks the window system**, and on Linux it is the
 better answer to the problem above. SDL's Wayland backend has had
