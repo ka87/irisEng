@@ -186,86 +186,86 @@ endforeach()
 # which SDL they are talking about. Static, because the game ships as
 # one executable.
 
+# What SDL needs from the window system, named before SDL asks.
+#
+# SDL stops the configure when a window-system development package is
+# missing, which is the right way round -- an earlier SDL quietly
+# turned the feature off instead, and the game then played as though
+# the hardware were at fault. Two that were lost that way:
+#
+#   - XInput2, without which relative mouse mode is refused on X11 and
+#     an XWayland session, so the camera stops turning once the cursor
+#     is against the edge of the screen;
+#   - libdecor, without which a Wayland window has no decorations at
+#     all, since there a client draws its own -- no title bar and no
+#     close button, while the same build under X11 looks normal.
+#
+# This says which package each one is, because SDL's own message gives
+# a wiki link rather than a name, and it runs first so that the names
+# are on screen above whatever SDL then stops for. It only warns: it
+# is SDL's refusal that decides, and a build that deliberately turns
+# one off with -DSDL_X11_XCURSOR=OFF and the like should not be nagged
+# about it twice.
+if(NOT WIN32 AND NOT APPLE)
+    find_package(PkgConfig QUIET)
+    find_program(IRIS_WAYLAND_SCANNER wayland-scanner)
+    include(CheckIncludeFile)
+
+    # Header to look for, the option that turns it off, the package.
+    # Separated by bars and not semicolons: a semicolon inside a list
+    # element is what CMake splits a list on, so three fields in one
+    # element arrive as three elements.
+    set(IRIS_WS_WANTED
+        "X11/extensions/XInput2.h|SDL_X11_XINPUT|libxi-dev"
+        "X11/Xcursor/Xcursor.h|SDL_X11_XCURSOR|libxcursor-dev"
+        "X11/extensions/Xfixes.h|SDL_X11_XFIXES|libxfixes-dev"
+        "X11/extensions/Xrandr.h|SDL_X11_XRANDR|libxrandr-dev"
+        "X11/extensions/scrnsaver.h|SDL_X11_XSCRNSAVER|libxss-dev"
+        "X11/extensions/XTest.h|SDL_X11_XTEST|libxtst-dev")
+    set(IRIS_WS_MISSING "")
+    foreach(one IN LISTS IRIS_WS_WANTED)
+        string(REPLACE "|" ";" parts "${one}")
+        list(GET parts 0 header)
+        list(GET parts 1 switch)
+        list(GET parts 2 package)
+        string(MAKE_C_IDENTIFIER "IRIS_HAVE_${header}" cached)
+        check_include_file("${header}" ${cached})
+        if(NOT ${cached} AND NOT DEFINED ${switch})
+            list(APPEND IRIS_WS_MISSING "${package} (${header})")
+        endif()
+    endforeach()
+
+    if(PkgConfig_FOUND)
+        pkg_check_modules(IRIS_WAYLAND QUIET wayland-client)
+        pkg_check_modules(IRIS_LIBDECOR QUIET libdecor-0)
+    endif()
+    if(NOT DEFINED SDL_WAYLAND)
+        if(NOT IRIS_WAYLAND_FOUND OR NOT IRIS_WAYLAND_SCANNER)
+            list(APPEND IRIS_WS_MISSING
+                 "libwayland-dev and wayland-protocols (the Wayland backend)")
+        elseif(NOT IRIS_LIBDECOR_FOUND)
+            list(APPEND IRIS_WS_MISSING
+                 "libdecor-0-dev (window decorations on Wayland)")
+        endif()
+    endif()
+
+    if(IRIS_WS_MISSING)
+        string(REPLACE ";" "\n  " IRIS_WS_LIST "${IRIS_WS_MISSING}")
+        message(WARNING
+            "Development files SDL wants are not installed:\n"
+            "  ${IRIS_WS_LIST}\n"
+            "SDL stops the configure for most of these rather than "
+            "building without them. Relative mouse mode needs XInput2, "
+            "and window decorations on Wayland need libdecor; without "
+            "either, the game runs and the mouse or the window is wrong "
+            "with nothing to say why.")
+    endif()
+endif()
+
 set(SDL_SHARED OFF CACHE BOOL "" FORCE)
 set(SDL_STATIC ON  CACHE BOOL "" FORCE)
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 add_subdirectory(thirdparty/SDL3 EXCLUDE_FROM_ALL)
-
-# What the mouse needs from the window system, which SDL loses quietly.
-#
-# Relative mouse mode is what keeps the pointer turning the camera once
-# the cursor would be against the edge of the screen. Each backend
-# reaches it differently and each can be compiled out of SDL without a
-# word, because SDL's options for them are on by default and turn
-# themselves off when the development files are missing. The configure
-# says nothing, the build says nothing, and the game then plays as
-# though the mouse were dead.
-#
-# On X11 it needs XInput2: SDL's X11 backend answers that relative
-# mode is unsupported without it, and there is no warp-based fallback.
-# On Wayland it needs the Wayland backend to be built at all --
-# without it a Wayland desktop still runs the game, through XWayland,
-# and the X11 answer is the one that applies.
-#
-# Warnings and not errors: the engine builds and runs without either,
-# and a headless build has no use for the pointer.
-if(NOT WIN32 AND NOT APPLE)
-    include(CheckIncludeFile)
-    check_include_file("X11/extensions/XInput2.h" IRIS_HAVE_XINPUT2_H)
-    if(NOT IRIS_HAVE_XINPUT2_H)
-        message(WARNING
-            "X11/extensions/XInput2.h was not found, so the SDL built "
-            "here will have no XInput2 and relative mouse mode will be "
-            "refused in an X11 or XWayland session. The game runs, but "
-            "the mouse stops turning the camera once the cursor is "
-            "against an edge of the screen. The headers come with the "
-            "-dev package:\n"
-            "  sudo apt install libxi-dev\n"
-            "and the engine says so in its log as well, where "
-            "PLT_InputCapture reports a refused relative mouse mode.")
-    endif()
-
-    # SDL needs wayland-client and the scanner to build that backend.
-    # HAVE_WAYLAND is SDL's own answer and it is set in SDL's directory
-    # scope, so it cannot be read from here -- this asks the same
-    # question rather than reporting SDL's conclusion.
-    find_package(PkgConfig QUIET)
-    if(PkgConfig_FOUND)
-        pkg_check_modules(IRIS_WAYLAND QUIET wayland-client)
-    endif()
-    find_program(IRIS_WAYLAND_SCANNER wayland-scanner)
-    if(NOT IRIS_WAYLAND_FOUND OR NOT IRIS_WAYLAND_SCANNER)
-        message(WARNING
-            "The Wayland development files were not both found, so the "
-            "SDL built here will have no Wayland backend. On a Wayland "
-            "desktop the game then runs through XWayland, where it is "
-            "XInput2 above that decides whether the mouse keeps "
-            "turning the camera:\n"
-            "  sudo apt install libwayland-dev wayland-protocols\n"
-            "The engine names the backend it actually got in its log, "
-            "in the line PLT_ReadDevices writes under "
-            "IRISENG_MOUSETRACE.")
-    else()
-        # A Wayland window has no decorations unless the client draws
-        # them, and SDL draws them with libdecor. Without it a windowed
-        # game has no title bar and no buttons -- nothing to drag it by
-        # and nothing to close it with -- while the same build under
-        # X11 looks normal, because there the decorations are the
-        # window manager's to draw.
-        if(PkgConfig_FOUND)
-            pkg_check_modules(IRIS_LIBDECOR QUIET libdecor-0)
-        endif()
-        if(NOT IRIS_LIBDECOR_FOUND)
-            message(WARNING
-                "libdecor was not found, so the SDL built here will "
-                "draw no window decorations on Wayland: a windowed "
-                "game will have no title bar and no close button. "
-                "Fullscreen is unaffected, and the same build under "
-                "X11 is unaffected.\n"
-                "  sudo apt install libdecor-0-dev")
-        endif()
-    endif()
-endif()
 
 # -------------------------------------------------------------- FreeType
 #

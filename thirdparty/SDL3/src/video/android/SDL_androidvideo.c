@@ -1,6 +1,6 @@
 /*
   Simple DirectMedia Layer
-  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
+  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
 
   This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
@@ -142,7 +142,6 @@ static SDL_VideoDevice *Android_CreateDevice(void)
     device->HasScreenKeyboardSupport = Android_HasScreenKeyboardSupport;
     device->ShowScreenKeyboard = Android_ShowScreenKeyboard;
     device->HideScreenKeyboard = Android_HideScreenKeyboard;
-    device->IsScreenKeyboardShown = Android_IsScreenKeyboardShown;
 
     // Clipboard
     device->SetClipboardText = Android_SetClipboardText;
@@ -214,15 +213,15 @@ static Uint32 format_to_pixelFormat(int format)
 {
     Uint32 pf;
     if (format == AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM) { // 1
-        pf = SDL_PIXELFORMAT_RGBA8888;
+        pf = SDL_PIXELFORMAT_RGBA32;
     } else if (format == AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM) { // 2
-        pf = SDL_PIXELFORMAT_RGBX8888;
+        pf = SDL_PIXELFORMAT_RGBX32;
     } else if (format == AHARDWAREBUFFER_FORMAT_R8G8B8_UNORM) { // 3
         pf = SDL_PIXELFORMAT_RGB24;
     } else if (format == AHARDWAREBUFFER_FORMAT_R5G6B5_UNORM) { // 4
         pf = SDL_PIXELFORMAT_RGB565;
     } else if (format == 5) {
-        pf = SDL_PIXELFORMAT_BGRA8888;
+        pf = SDL_PIXELFORMAT_BGRA32;
     } else if (format == 6) {
         pf = SDL_PIXELFORMAT_RGBA5551;
     } else if (format == 7) {
