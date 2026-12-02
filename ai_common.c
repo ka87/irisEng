@@ -1568,7 +1568,12 @@ tAIModel* AI_ul_CallbackLoadModel(uint32_t offset)
     {
         aiModel->funcs = (tAIFunction**)MEM_p_Alloc(
                     sizeof(*aiModel->funcs) * funcNum);
-        LOA_ul_FileTypeSize_36 += 4 * funcNum;
+        /* Host pointers, so the total follows the allocation. Nothing
+           of this array is read: the file holds eight-byte key and
+           type records, the .ofc ones get a slot, and LOA_MakeFileRef
+           writes a resolved pointer into each. The 4 is what a pointer
+           measured when the figure was written. */
+        LOA_ul_FileTypeSize_36 += IRIS_SIZEOF(tAIFunction*, 4) * funcNum;
     }
     
     aiModel->funcNum = funcNum;

@@ -2,6 +2,7 @@
 #include "../font.h"
 #include "../gdi.h"
 #include "../memory.h"
+#include "../loadstat.h"
 #include "../profiler.h"
 #include "../time.h"
 #include "../dbg.h"
@@ -744,6 +745,57 @@ static int OVL_l_MemRow(int y, const char* label, unsigned int bytes,
     return y + OVL_ROWHEIGHT;
 }
 
+/* What the loader has read, by kind. These only ever go up -- nothing
+   subtracts when a world is torn down -- so the heading says loaded
+   rather than held, and the figures are for the run and not for the
+   moment.
+
+   A kind that has read nothing gets no row, as with the bands above:
+   twenty rows of zero say nothing, and which kind is eating the pool
+   is the whole question. The total is of the rows, so it is the same
+   question asked once. */
+static int OVL_l_LoadedRows(int y)
+{
+    tLoaFileTypeStat stat[LOA_FILETYPE_COUNT];
+    char             text[32];
+    unsigned long    total = 0;
+    int              num;
+    int              i;
+    int              shown = 0;
+
+    num = LOA_i_FileTypeStat(stat, LOA_FILETYPE_COUNT);
+    for (i = 0; i < num; i++)
+        total += stat[i].bytes;
+    if (!total)
+        return y;
+
+    y += 4;
+    OVL_l_PanelText("loaded, by kind", 10, y, OVL_GREEN);
+    y += OVL_ROWHEIGHT;
+    for (i = 0; i < num; i++)
+    {
+        if (!stat[i].bytes)
+            continue;
+        OVL_l_PanelText(stat[i].label, 10, y, OVL_TEXT);
+        OVL_l_Bytes(text, sizeof(text), (unsigned int)stat[i].bytes);
+        OVL_l_PanelText(text, OVL_MEM_NUMX, y, OVL_TEXT);
+        snprintf(text, sizeof(text), "%u%%",
+                 (unsigned int)((double)stat[i].bytes * 100.0
+                                / (double)total + 0.5));
+        OVL_l_PanelText(text, OVL_MEM_SUBX, y, OVL_DIM);
+        y += OVL_ROWHEIGHT;
+        shown++;
+    }
+    if (shown > 1)
+    {
+        OVL_l_PanelText("read in all", 10, y, OVL_TEXT);
+        OVL_l_Bytes(text, sizeof(text), (unsigned int)total);
+        OVL_l_PanelText(text, OVL_MEM_NUMX, y, OVL_TEXT);
+        y += OVL_ROWHEIGHT;
+    }
+    return y;
+}
+
 static int OVL_l_MemRows(void)
 {
     char text[48];
@@ -790,6 +842,8 @@ static int OVL_l_MemRows(void)
         OVL_l_PanelText("none free", 10, y, OVL_DIM);
         y += OVL_ROWHEIGHT;
     }
+
+    y = OVL_l_LoadedRows(y);
     return y;
 }
 

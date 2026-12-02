@@ -1398,14 +1398,21 @@ void COL_DuplicateInstance(struct sGameObjectMain* dest, struct sGameObjectMain*
 
     destInstance->selectedInstElemPtrs = (tColInstanceElem**)MEM_p_Alloc(
         sizeof(*destInstance->selectedInstElemPtrs) * colSet->instElemNum);
-    LOA_ul_FileTypeSize_38 += 4 * colSet->instElemNum;
+    /* Host pointers, not file bytes: only the count comes out of the
+       file, and the array is filled in at load. So the total follows
+       what was allocated. The 4 is what a pointer measured when the
+       figure was written. */
+    LOA_ul_FileTypeSize_38 += IRIS_SIZEOF(tColInstanceElem*, 4)
+                              * colSet->instElemNum;
 
     if (srcInstance->instElemNum)
     {
         destInstance->colInstElems = (tColInstanceElem*)MEM_p_Alloc(
             IRIS_SIZEOF(tColInstanceElem, 8) * srcInstance->instElemNum);
-        /* The running total stays in the figures the file is
-           written in, like the pointer array's 4 above it. */
+        /* This one does stay in the figure the file is written in:
+           eight bytes an element is what was read, however much the
+           struct measures here. Unlike the pointer array above it,
+           which holds no file bytes at all. */
         LOA_ul_FileTypeSize_38 += 8 * srcInstance->instElemNum;
         memcpy(destInstance->colInstElems, srcInstance->colInstElems,
                IRIS_SIZEOF(tColInstanceElem, 8) * srcInstance->instElemNum);
@@ -1500,7 +1507,9 @@ void COL_DuplicateColMap(struct sGameObjectMain* dest, struct sGameObjectMain* s
     destColMap->colObjectID = srcColMap->colObjectID;
     destColMap->collisionObjectPtr = (tColCollisionObject**)MEM_p_Alloc(
         sizeof(*destColMap->collisionObjectPtr) * srcColMap->colObjectID);
-    LOA_ul_FileTypeSize_38 += 4 * srcColMap->colObjectID;
+    /* Host pointers again, so the total follows the allocation. */
+    LOA_ul_FileTypeSize_38 += IRIS_SIZEOF(tColCollisionObject*, 4)
+                              * srcColMap->colObjectID;
 
     cob = srcColMap->collisionObjectPtr;
     end = &cob[srcColMap->colObjectID];
