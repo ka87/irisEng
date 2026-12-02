@@ -184,15 +184,30 @@ int LOA_ul_SearchAddress(int pos)
 char* SIDE_pc_ReadByKey(uint32_t key, int* sizeRet)
 {
     (void)key;
+    if (!AiLoadWatch.side)
+    {
+        if (sizeRet)
+            *sizeRet = 0;
+        return NULL;
+    }
+    /* The engine replaces both the data and its length with the file's,
+       so the bound the readers measure against moves with it. A file
+       that disagrees with the world about anything is the normal case
+       -- it is how a recovery is tried before it matches. */
+    AiLoadWatch.chunk = AiLoadWatch.side;
+    AiLoadWatch.size = AiLoadWatch.sideSize;
+    AiLoadWatch.furthest = 0;
     if (sizeRet)
-        *sizeRet = 0;
-    return NULL;
+        *sizeRet = AiLoadWatch.sideSize;
+    return AiLoadWatch.side;
 }
 
 BOOL SIDE_b_Overrides(uint32_t key)
 {
     (void)key;
-    return FALSE;
+    /* A key the folder answers for runs from its nodes, so the compiled
+       function is not looked up for it. */
+    return AiLoadWatch.side ? TRUE : FALSE;
 }
 
 void SIDE_Free(char* buffer)
@@ -272,6 +287,11 @@ void DBG_OutputDebugString(char* Format, ...)
     if (strstr(line, "truncated"))
     {
         AiLoadWatch.truncatedLogged++;
+        snprintf(AiLoadWatch.lastLog, sizeof(AiLoadWatch.lastLog), "%s", line);
+    }
+    else if (strstr(line, "has no node block"))
+    {
+        AiLoadWatch.notCarriedLogged++;
         snprintf(AiLoadWatch.lastLog, sizeof(AiLoadWatch.lastLog), "%s", line);
     }
     else if (strstr(line, "no end node"))
