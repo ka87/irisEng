@@ -6,8 +6,10 @@
 
 typedef struct sAiLoadWatch
 {
-    char*  chunk;            /* what BIG_pc_ReadFileTmp hands over */
-    int    size;             /* and the length it reports for it */
+    char*  chunk;            /* the buffer the parse must stay inside */
+    int    size;             /* and its length */
+    char*  side;             /* a sideloaded file, if the test set one */
+    int    sideSize;         /* which replaces both of the above */
     int    key;              /* what LOA_ul_GetCurrentKey answers */
     int    verbose;          /* echo the engine's log lines */
 
@@ -21,6 +23,7 @@ typedef struct sAiLoadWatch
     unsigned long hugeAllocBytes;
 
     int    truncatedLogged;  /* log lines naming a truncated chunk */
+    int    notCarriedLogged; /* ones naming a block the world omitted */
     int    endNodeLogged;    /* and ones naming a missing end node */
     char   lastLog[1024];
 } tAiLoadWatch;

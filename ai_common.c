@@ -1174,6 +1174,49 @@ static int AI_b_Mode2Present(void)
     return !(LOA_gb_SpeedMode && BIG_gi_ReadMode == 2);
 }
 
+/* A node block the world does not carry, which is not a damaged world.
+
+   A record holds the node block only when the build that binarized the
+   world had no compiled function for the key: with one, the loader
+   skips the block without advancing the cursor, so writing it would
+   desync everything read after it. The length is written either way.
+
+   This build took the other arm, because it has no function for the
+   key, and there is nothing there to interpret. Say so in the terms
+   that fix it -- a sideloaded .ofc, or the behaviour compiled in --
+   rather than calling the world truncated. */
+static tAIFunction* AI_pst_FunctionNotCarried(tAIFunction* func, int key,
+                                              unsigned int nodeSizeSum,
+                                              int size, char* sideData,
+                                              int sideSpeedMode)
+{
+    DBG_OutputDebugString("AI: %08x has no node block in this world: its"
+        " record is %d bytes and carries the block's length (%u bytes, %u"
+        " nodes) without the block, which is what a world binarized with"
+        " this key compiled in looks like. %s\n",
+        key, size, nodeSizeSum, nodeSizeSum / AI_NODE_FILE_BYTES,
+        func->funcPtr ? "This build has its function, so it runs from that"
+                      : "Supply a sideloaded .ofc for it or compile it in;"
+                        " running it as an empty function");
+
+    func->stackOffsetNum = 0;
+    func->localStringConstsData = NULL;
+    /* A behaviour that is compiled in runs from its own C and needs no
+       nodes, and the walk is never given its block. */
+    if (!func->funcPtr)
+    {
+        if (!func->nodes)
+            func->nodes = (tAINode*)MEM_p_AllocAligned(AI_NODE_FILE_BYTES, 64);
+        func->nodes[0].val      = 0;
+        func->nodes[0].val2     = 0;
+        func->nodes[0].flags    = 0;
+        func->nodes[0].category = 31;
+    }
+
+    AI_SideloadDone(sideData, sideSpeedMode);
+    return func;
+}
+
 /* A length the chunk cannot honour: report it against the key and leave
    the behaviour empty.
 
@@ -1192,12 +1235,27 @@ static tAIFunction* AI_pst_FunctionTruncated(tAIFunction* func, int key,
                                              const char* field,
                                              unsigned int wanted,
                                              unsigned int left,
+                                             int size,
                                              char* sideData,
                                              int sideSpeedMode)
 {
+    /* Where the chunk came from is the whole of the diagnosis, so the
+       line carries it. A sideloaded file is its own length and a world
+       read with every field present ends where it says it does; a
+       world read through the binarized fast path writes only the
+       fields that path reads, so a key whose nodes were left out of it
+       -- one that had a compiled function when the world was
+       binarized -- has a node block length and no node block. */
     DBG_OutputDebugString("AI: %08x is truncated: it wants %u bytes for its"
-        " %s and %u remain in the chunk; running it as an empty function\n",
-        key, wanted, field, left);
+        " %s and %u of %d remain, from %s%s; running it as an empty"
+        " function\n",
+        key, wanted, field, left, size,
+        sideData ? "a sideloaded file"
+                 : (SIDE_b_Overrides(key) ? "the world, for a key listed to"
+                                            " be interpreted"
+                                          : "the world"),
+        (LOA_gb_SpeedMode && BIG_gi_ReadMode == 2)
+            ? " through the binarized fast path" : "");
 
     func->stackOffsetNum = 0;
     func->localStringConstsData = NULL;
@@ -1308,7 +1366,7 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
             if (left < 2 * sizeof(uint32_t))
                 return AI_pst_FunctionTruncated(newAiFunc, currKey,
                     "stack size and node block length",
-                    (unsigned int)(2 * sizeof(uint32_t)), left,
+                    (unsigned int)(2 * sizeof(uint32_t)), left, size,
                     sideData, sideSpeedMode);
 
             newAiFunc->stackOffsetNum = LOA_ReadLong(&currOffset, 0, 1);
@@ -1322,9 +1380,8 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
 
                     left = AI_ui_BytesLeft(rawData, size, currOffset);
                     if (nodeSizeSum > left)
-                        return AI_pst_FunctionTruncated(newAiFunc, currKey,
-                            "node block", nodeSizeSum, left,
-                            sideData, sideSpeedMode);
+                        return AI_pst_FunctionNotCarried(newAiFunc, currKey,
+                            nodeSizeSum, size, sideData, sideSpeedMode);
 
                     if (!newAiFunc->funcPtr)
                         /* Room for a node even when the length is less
@@ -1375,13 +1432,18 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
                     }
                 }
             }
+            /* Only when the field is in the record. Where it is not,
+               the four bytes it would have occupied are not there to be
+               measured, and the read below answers nought and advances
+               nothing -- so the length check that follows cannot
+               misfire either. */
             if (AI_b_Mode2Present())
             {
                 left = AI_ui_BytesLeft(rawData, size, currOffset);
                 if (left < sizeof(uint32_t))
                     return AI_pst_FunctionTruncated(newAiFunc, currKey,
                         "second node block length",
-                        (unsigned int)sizeof(uint32_t), left,
+                        (unsigned int)sizeof(uint32_t), left, size,
                         sideData, sideSpeedMode);
             }
             extraAiNodeSizeSum = LOA_ReadLong(&currOffset, 0, 2);
@@ -1390,7 +1452,7 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
                 left = AI_ui_BytesLeft(rawData, size, currOffset);
                 if (extraAiNodeSizeSum > left)
                     return AI_pst_FunctionTruncated(newAiFunc, currKey,
-                        "second node block", extraAiNodeSizeSum, left,
+                        "second node block", extraAiNodeSizeSum, left, size,
                         sideData, sideSpeedMode);
 
                 for (i = 0; i < (extraAiNodeSizeSum / AI_NODE_FILE_BYTES); i++)
@@ -1402,7 +1464,7 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
             if (left < sizeof(uint32_t))
                 return AI_pst_FunctionTruncated(newAiFunc, currKey,
                     "string block length", (unsigned int)sizeof(uint32_t),
-                    left, sideData, sideSpeedMode);
+                    left, size, sideData, sideSpeedMode);
 
             binarizedLocalDataSize = LOA_ReadLong(&currOffset, 0, 1);
             newAiFunc->localStringConstsData = NULL;
@@ -1413,7 +1475,7 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
                     || (unsigned int)binarizedLocalDataSize > left)
                     return AI_pst_FunctionTruncated(newAiFunc, currKey,
                         "string block", (unsigned int)binarizedLocalDataSize,
-                        left, sideData, sideSpeedMode);
+                        left, size, sideData, sideSpeedMode);
 
                 newAiFunc->localStringConstsData = (char*)MEM_p_Alloc(binarizedLocalDataSize);
                 LOA_ReadString(&currOffset, (char*)newAiFunc->localStringConstsData, binarizedLocalDataSize, 1);
@@ -1421,14 +1483,20 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
             /* The original tested the cursor against the end for
                inequality, which also passes for a cursor that has gone
                past it. Nothing can overshoot now, but the question
-               being asked is whether anything is left. */
+               being asked is whether anything is left.
+
+               This block needs no test of its own for whether its
+               fields are in the record: speed mode being off is what
+               lets it run at all, and that is the stronger of the two
+               conditions a mode-2 read skips on, so every read inside
+               here takes a value and advances. */
             left = AI_ui_BytesLeft(rawData, size, currOffset);
             if (!LOA_gb_SpeedMode && left)
             {
                 if (left < sizeof(uint32_t))
                     return AI_pst_FunctionTruncated(newAiFunc, currKey,
                         "local table length", (unsigned int)sizeof(uint32_t),
-                        left, sideData, sideSpeedMode);
+                        left, size, sideData, sideSpeedMode);
 
                 localDataNodeNum = LOA_ReadLong(&currOffset, 0, 2);
                 if (localDataNodeNum)
@@ -1436,7 +1504,7 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
                     left = AI_ui_BytesLeft(rawData, size, currOffset);
                     if (localDataNodeNum > left)
                         return AI_pst_FunctionTruncated(newAiFunc, currKey,
-                            "local table", localDataNodeNum, left,
+                            "local table", localDataNodeNum, left, size,
                             sideData, sideSpeedMode);
 
                     for (i = 0; i < localDataNodeNum / sizeof(tAILocal); i++)

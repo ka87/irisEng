@@ -125,8 +125,21 @@ static void expectEmpty(const char* what, tAIFunction* f)
 
 static void expectLogged(const char* what)
 {
-    if (!AiLoadWatch.truncatedLogged)
+    if (!AiLoadWatch.truncatedLogged && !AiLoadWatch.notCarriedLogged)
         fail(what, "nothing in the log naming the key");
+}
+
+/* The node-block case has a report of its own, because a record that
+   carries the block's length without the block is a world binarized
+   with that key compiled in and not a damaged one. Calling it
+   truncated sends a reader looking for a broken file. */
+static void expectNotCarried(const char* what)
+{
+    if (!AiLoadWatch.notCarriedLogged)
+        fail(what, "reported as something other than a block the world"
+                   " does not carry");
+    if (AiLoadWatch.truncatedLogged)
+        fail(what, "reported as truncated");
 }
 
 /* ---- the cases ---------------------------------------------------- */
@@ -177,8 +190,35 @@ static void case_reported(void)
 
     printf("reported crash: %s", AiLoadWatch.lastLog);
     expectNoOutsideRead("reported crash");
-    expectLogged("reported crash");
+    expectNotCarried("reported crash");
     expectEmpty("reported crash", f);
+}
+
+/* The same shape as the case above, met in the field: a key whose node
+   block the world records the length of and does not carry, because the
+   build that binarized it had the behaviour compiled in. 488 bytes is
+   61 nodes, and the record is the three longs a block-less behaviour
+   needs. Nothing is wrong with the world, and the message has to say
+   what fixes it rather than calling the record truncated. */
+static void case_blockNotCarried(void)
+{
+    tAIFunction* f;
+
+    begin();
+    putLong(20);                /* stackOffsetNum */
+    putLong(488);               /* nodeSizeSum, 61 nodes, not written */
+    putLong(0);                 /* string block */
+    f = load(0x3D002991, put);
+
+    printf("block not carried: %s", AiLoadWatch.lastLog);
+    expectNoOutsideRead("block not carried");
+    expectNotCarried("block not carried");
+    expectEmpty("block not carried", f);
+    if (!strstr(AiLoadWatch.lastLog, "61 nodes")
+        || !strstr(AiLoadWatch.lastLog, ".ofc"))
+        fail("block not carried",
+             "the report does not say how many nodes are missing or what"
+             " to do about it");
 }
 
 /* The string block alone: everything before it fits, and the length is
@@ -282,6 +322,12 @@ static void case_compiledIn(void)
 
     expectNoOutsideRead("compiled in");
     expectLogged("compiled in");
+    /* Reporting the missing block is right -- it says why the record is
+       twelve bytes -- but the advice is not, because this behaviour has
+       its own function and needs no file. */
+    if (strstr(AiLoadWatch.lastLog, ".ofc"))
+        fail("compiled in", "told to supply a .ofc for a key that has its"
+                            " own function");
     if (!f->funcPtr)
         fail("compiled in", "lost its compiled function");
     if (f->nodes)
@@ -321,6 +367,110 @@ static void case_speedMode(void)
     printf("speed mode, 12-byte chunk: loaded\n");
 }
 
+/* A binarized world, read through the fast path, for a behaviour the
+   binarizing build did NOT compile in: the node block is there and is
+   read with mode 1, while the second node block's length and the local
+   table are fields a mode-2 read skips and are absent from the record.
+   So the whole record is the stack size, the node block's length, the
+   block, and the string block's length -- and nothing may be measured
+   against four bytes that were never written. */
+static void case_fastPathWithNodes(void)
+{
+    tAIFunction* f;
+
+    LOA_gb_SpeedMode = 1;
+    BIG_gi_ReadMode = 2;
+
+    begin();
+    putLong(16);                /* stackOffsetNum */
+    putLong(2 * AI_NODE_FILE_BYTES);
+    putNode(1);
+    putNode(31);
+    putLong(0);                 /* string block length, read with mode 1 */
+    f = load(0x3D002991, put);
+
+    LOA_gb_SpeedMode = 0;
+    BIG_gi_ReadMode = 0;
+
+    expectNoOutsideRead("fast path with nodes");
+    if (AiLoadWatch.truncatedLogged || AiLoadWatch.notCarriedLogged)
+        fail("fast path with nodes", AiLoadWatch.lastLog);
+    if (!f->nodes || f->nodes[1].category != 31)
+        fail("fast path with nodes", "the node block did not survive");
+    if (f->stackOffsetNum != 16)
+        fail("fast path with nodes", "the local stack size did not survive");
+    if ((int)AiLoadWatch.furthest != put)
+        fail("fast path with nodes",
+             "the parse did not consume the whole record");
+    printf("fast path with nodes: %d bytes, parse reached %lu\n",
+           put, (unsigned long)AiLoadWatch.furthest);
+}
+
+/* A sideloaded file that disagrees with the world, which is the whole
+   point of the folder: the world's record for this key says 488 bytes
+   of nodes and carries none, and the file says three. The file wins,
+   and the bound every length is measured against is the file's own
+   length -- nothing about the world is consulted once a file is in
+   play, or a recovery could never be tried before it matched. */
+static void case_sideloadDiffers(void)
+{
+    static char file[512];
+    tAIFunction* f;
+    int at = 0;
+
+    /* the world's record: twelve bytes claiming 61 nodes it lacks */
+    begin();
+    putLong(20);
+    putLong(488);
+    putLong(0);
+
+    /* the file: three nodes, a string block, a local, all its own */
+    memset(file, 0xA5, sizeof(file));
+    memcpy(&file[at], "\x07\x00\x00\x00", 4); at += 4;   /* stack 7 */
+    memcpy(&file[at], "\x18\x00\x00\x00", 4); at += 4;   /* 24 = 3 nodes */
+    {
+        tAINode n;
+        int k;
+        for (k = 0; k < 3; k++)
+        {
+            memset(&n, 0, sizeof(n));
+            n.category = (char)(k == 2 ? 31 : 1);
+            memcpy(&file[at], &n, AI_NODE_FILE_BYTES);
+            at += AI_NODE_FILE_BYTES;
+        }
+    }
+    memcpy(&file[at], "\x00\x00\x00\x00", 4); at += 4;   /* no extra block */
+    memcpy(&file[at], "\x06\x00\x00\x00", 4); at += 4;   /* 6-byte strings */
+    memcpy(&file[at], "hello", 6); at += 6;
+    memcpy(&file[at], "\x00\x00\x00\x00", 4); at += 4;   /* no local table */
+
+    AiLoadWatch_Set(buf, put);
+    AiLoadWatch.key = 0x3D002991;
+    AiLoadWatch.side = file;
+    AiLoadWatch.sideSize = at;
+    f = AI_ul_CallbackLoadFunction(0x1000);
+    AiLoadWatch.side = NULL;
+
+    expectNoOutsideRead("sideload differs");
+    if (AiLoadWatch.truncatedLogged || AiLoadWatch.notCarriedLogged)
+        fail("sideload differs", AiLoadWatch.lastLog);
+    if (f->funcPtr)
+        fail("sideload differs", "took a compiled function for a key the"
+                                 " folder answers for");
+    if (f->stackOffsetNum != 7)
+        fail("sideload differs", "took the world's local stack size");
+    if (!f->nodes || f->nodes[2].category != 31)
+        fail("sideload differs", "the file's node block did not survive");
+    if (!f->localStringConstsData
+        || strcmp(f->localStringConstsData, "hello"))
+        fail("sideload differs", "the file's string block did not survive");
+    if ((int)AiLoadWatch.furthest != at)
+        fail("sideload differs", "the parse did not consume the whole file");
+    printf("sideload differs from the world: file of %d bytes, 3 nodes"
+           " against the world's 61, parse reached %lu\n",
+           at, (unsigned long)AiLoadWatch.furthest);
+}
+
 /* The repair that was already there: a node block with no terminator is
    logged and made empty. It is checked here because the node count it
    walks moved when the bounds checks went in. */
@@ -355,12 +505,15 @@ int main(int argc, char** argv)
 
     case_good();
     case_reported();
+    case_blockNotCarried();
     case_hugeStringBlock();
     case_shortChunks();
     case_noData();
     case_badLocalTable();
     case_compiledIn();
     case_speedMode();
+    case_fastPathWithNodes();
+    case_sideloadDiffers();
     case_noEndNode();
 
     printf("\n");
