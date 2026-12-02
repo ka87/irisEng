@@ -14,9 +14,9 @@
  * read field for field first, so a differing bit is a regression and
  * not rounding.
  *
- * What is NOT covered, and why, is in docs/cleanup/root.md: anything
- * that walks a cob mesh out of a loaded world, the ray-cast entry
- * points that write through COL_gst_Ray.worldSetInColMapRayCast, and
+ * What is NOT covered: anything that walks a cob mesh out of a loaded
+ * world, the ray-cast entry points that write through
+ * COL_gst_Ray.worldSetInColMapRayCast, and
  * COL_ComputeReport, which needs a tColGlobal wired to a world, an
  * instance and a collision map at once.
  */

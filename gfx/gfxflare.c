@@ -174,7 +174,7 @@ int GFX_i_Flare_TestDepth(tGfxFlareData* flare)
         // The cursor starts at the head of the table and reads one float
         // behind it, so the first of the nine samples takes its x from the
         // float in front of f_9Factor_296 and never reads the last entry.
-        // Left as it stands; see docs/cleanup/gfx.md.
+        // Left as it stands.
         dir = f_9Factor_296;
         do
         {
