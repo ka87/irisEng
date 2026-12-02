@@ -30,6 +30,7 @@
 #include "../gdi.h"
 #include "../font.h"
 #include "../memory.h"
+#include "../loadstat.h"
 
 static int ovt_beginCalls;
 static int ovt_endCalls;
@@ -183,6 +184,22 @@ void MEM_GetPoolStat(memPoolStat* out)
         *out = ovt_pool;
 }
 
+/* The loader's per-kind tallies, as the panel reads them. The harness
+   owns the figures, so a row printing the wrong entry prints a number
+   that belongs to another row, and ovt_loadedNum is how a case says
+   how many kinds have read anything at all. */
+tLoaFileTypeStat ovt_loaded[LOA_FILETYPE_COUNT];
+int              ovt_loadedNum = 0;
+
+int LOA_i_FileTypeStat(tLoaFileTypeStat* out, int cap)
+{
+    int i;
+
+    for (i = 0; i < ovt_loadedNum && i < cap; i++)
+        out[i] = ovt_loaded[i];
+    return i;
+}
+
 int PC_AE_MASTER;
 float brightnessParam = 0.5f;
 float colorBalanceParam1 = 0.5f;
@@ -293,6 +310,8 @@ static void resetAll(void)
     ovl_memAt = 0.0f;
     ovt_clock = 0.0f;
     memset(&ovt_pool, 0, sizeof(ovt_pool));
+    memset(ovt_loaded, 0, sizeof(ovt_loaded));
+    ovt_loadedNum = 0;
     PRO_rasterWindowIsOn = 0;
     PRO_rasterDetailPage = 0;
     PRO_FirstRasterPtr = NULL;
@@ -1296,6 +1315,44 @@ static void memStat(void)
     ovt_pool.poolSize = 4u * 1024u * 1024u;
     OVL_Draw();
     ok(sawText("4.00 MB"), "past the half second, it samples again");
+
+    /* what the loader has read, by kind: a kind that has read nothing
+       gets no row, and the heading only appears once something has */
+    resetAll();
+    tweak_memstat = 1;
+    ovt_pool.poolSize = 1024u * 1024u;
+    OVL_Draw();
+    ok(!sawText("loaded, by kind"), "with nothing loaded, no such section");
+
+    resetAll();
+    tweak_memstat = 1;
+    ovt_pool.poolSize = 1024u * 1024u;
+    ovt_loaded[0].label = "geo vertices";
+    ovt_loaded[0].bytes = 768u * 1024u;
+    ovt_loaded[1].label = "geo normals";
+    ovt_loaded[1].bytes = 256u * 1024u;
+    ovt_loaded[2].label = "geo UVs";
+    ovt_loaded[2].bytes = 0;
+    ovt_loadedNum = 3;
+    OVL_Draw();
+    ok(sawText("loaded, by kind"), "something loaded, the section is up");
+    ok(sawText("geo vertices"), "a kind that read something gets its row");
+    ok(sawText("768.0 KB"), "with what it read");
+    ok(sawText("75%"), "and its share of what was read in all");
+    ok(!sawText("geo UVs"), "a kind that read nothing gets no row");
+    ok(sawText("read in all"), "and the total is of the rows shown");
+    ok(sawText("1.00 MB"), "which is what they come to");
+
+    /* one kind on its own needs no total: it would say the same twice */
+    resetAll();
+    tweak_memstat = 1;
+    ovt_pool.poolSize = 1024u * 1024u;
+    ovt_loaded[0].label = "world grid";
+    ovt_loaded[0].bytes = 4096;
+    ovt_loadedNum = 1;
+    OVL_Draw();
+    ok(sawText("world grid"), "the one kind gets its row");
+    ok(!sawText("read in all"), "and no total beside it");
 
     /* a clock that has gone backwards -- a reset -- samples rather
        than waiting out a period that will never pass */

@@ -10,6 +10,7 @@
 #include "fileio.h"
 #include "settings.h"
 #include "datapath.h"
+#include "loadstat.h"
 
 int LOA_gb_CompressBin = 1;
 
@@ -665,4 +666,49 @@ void LOA_EndSpeedMode()
 BOOL isSpeedModeAndBinFile()
 {
     return LOA_gb_SpeedMode && BIG_gi_ReadMode == 2;
+}
+
+/* The twenty tallies for a display, in the order the loader numbers
+   them. Each label says what the counter is fed by, and the list is
+   here rather than in the overlay because what a counter counts is
+   the loader's business.
+ */
+int LOA_i_FileTypeStat(tLoaFileTypeStat* out, int cap)
+{
+    static const struct
+    {
+        const unsigned long* counter;
+        const char*          label;
+    } rows[LOA_FILETYPE_COUNT] = {
+        { &LOA_ul_FileTypeSize_20, "geo vertices" },
+        { &LOA_ul_FileTypeSize_21, "geo normals" },
+        { &LOA_ul_FileTypeSize_22, "geo colours" },
+        { &LOA_ul_FileTypeSize_23, "geo UVs" },
+        { &LOA_ul_FileTypeSize_24, "geo triangles" },
+        { &LOA_ul_FileTypeSize_25, "geo MRM UVs" },
+        { &LOA_ul_FileTypeSize_26, "geo skin" },
+        { &LOA_ul_FileTypeSize_27, "GAO colours" },
+        { &LOA_ul_FileTypeSize_28, "geo chunk list" },
+        { &LOA_ul_FileTypeSize_29, "GAO matrices" },
+        { &LOA_ul_FileTypeSize_30, "event elements" },
+        { &LOA_ul_FileTypeSize_31, "event track data" },
+        { &LOA_ul_FileTypeSize_32, "event lists" },
+        { &LOA_ul_FileTypeSize_33, "event list elems" },
+        { &LOA_ul_FileTypeSize_34, "GAO parts" },
+        { &LOA_ul_FileTypeSize_35, "AI variables" },
+        { &LOA_ul_FileTypeSize_36, "AI models" },
+        { &LOA_ul_FileTypeSize_37, "GAO objects" },
+        { &LOA_ul_FileTypeSize_38, "collision, SnP" },
+        { &LOA_ul_FileTypeSize_39, "world grid" },
+    };
+    int i;
+    int num = 0;
+
+    for (i = 0; i < LOA_FILETYPE_COUNT && num < cap; i++)
+    {
+        out[num].label = rows[i].label;
+        out[num].bytes = *rows[i].counter;
+        num++;
+    }
+    return num;
 }

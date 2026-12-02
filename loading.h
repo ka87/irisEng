@@ -53,26 +53,37 @@ int LOA_sb_ActivateSoundLoadAfterBin;
 extern int LOA_gb_CompressBin;
 extern int ENG_PlatformID;
 
-unsigned long LOA_ul_FileTypeSize_20; // geometry vertexnum;
-unsigned long LOA_ul_FileTypeSize_21; // geometry normalnum;
-unsigned long LOA_ul_FileTypeSize_22; // geometry vertexcolornum;
-unsigned long LOA_ul_FileTypeSize_23; // geometry uvnum;
-unsigned long LOA_ul_FileTypeSize_24; // gerometry triangles
-unsigned long LOA_ul_FileTypeSize_25; // geometry mrm
-unsigned long LOA_ul_FileTypeSize_26; // gerometry skn
-unsigned long LOA_ul_FileTypeSize_27; // vertexcolors
-unsigned long LOA_ul_FileTypeSize_28; // geometry trianglechunknum
-unsigned long LOA_ul_FileTypeSize_29;
-unsigned long LOA_ul_FileTypeSize_30; // events (track metadata)
-unsigned long LOA_ul_FileTypeSize_31; // events (track data)
-unsigned long LOA_ul_FileTypeSize_32; // events
-unsigned long LOA_ul_FileTypeSize_33; // events
-unsigned long LOA_ul_FileTypeSize_34; // gao
-unsigned long LOA_ul_FileTypeSize_35; // AI vars
-unsigned long LOA_ul_FileTypeSize_36; // AI
-unsigned long LOA_ul_FileTypeSize_37;
-unsigned long LOA_ul_FileTypeSize_38;
-unsigned long LOA_ul_FileTypeSize_39;
+/* Twenty running totals of what has been loaded, one per kind of
+   data, and the number in each name is the slot it occupies. They
+   only ever go up: nothing subtracts when a world is torn down, so a
+   figure is how many bytes of that kind have been read since the
+   process started rather than how many are held now.
+   loadstat.h is how a display reads them. */
+unsigned long LOA_ul_FileTypeSize_20; // geometry vertex positions
+unsigned long LOA_ul_FileTypeSize_21; // geometry vertex normals
+unsigned long LOA_ul_FileTypeSize_22; // geometry vertex colours
+unsigned long LOA_ul_FileTypeSize_23; // geometry UVs
+unsigned long LOA_ul_FileTypeSize_24; // geometry triangles, per chunk
+unsigned long LOA_ul_FileTypeSize_25; // geometry MRM UV indices
+unsigned long LOA_ul_FileTypeSize_26; // geometry skin, and its subs
+unsigned long LOA_ul_FileTypeSize_27; // a game object's vertex colours
+unsigned long LOA_ul_FileTypeSize_28; // a geometry's chunk list
+unsigned long LOA_ul_FileTypeSize_29; // a game object's matrices
+unsigned long LOA_ul_FileTypeSize_30; // event track elements
+unsigned long LOA_ul_FileTypeSize_31; // event track data, as read
+unsigned long LOA_ul_FileTypeSize_32; // a game object's event list
+unsigned long LOA_ul_FileTypeSize_33; // that list's elements
+unsigned long LOA_ul_FileTypeSize_34; // a game object's parts
+unsigned long LOA_ul_FileTypeSize_35; // AI instance variables
+unsigned long LOA_ul_FileTypeSize_36; // AI models and functions
+unsigned long LOA_ul_FileTypeSize_37; // the game object itself, and
+                                      // what hangs off it: matrices,
+                                      // multipart, collision, the
+                                      // message box, the actor, the
+                                      // dynamics and the event data
+unsigned long LOA_ul_FileTypeSize_38; // collision maps and instances,
+                                      // and the sort-and-prune axes
+unsigned long LOA_ul_FileTypeSize_39; // the world grid
 
 void LOA_InitModule(void);
 void LOA_CloseModule(void);
