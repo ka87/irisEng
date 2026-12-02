@@ -129,7 +129,7 @@ typedef struct _GUID { DWORD Data1; WORD Data2, Data3; uint8_t Data4[8]; } GUID;
 /* The Windows API, the MSVC built-ins and the CRT spellings the engine
    names. Declarations only: the differential tests mock what they need.
    Enough of these that -Werror=implicit-function-declaration holds over
-   the whole corpus; see docs/cleanup/README.md. */
+   the whole corpus. */
 #ifndef LOBYTE
 #define LOBYTE(w)  ((BYTE)(((DWORD)(w)) & 0xff))
 #define HIBYTE(w)  ((BYTE)((((DWORD)(w)) >> 8) & 0xff))

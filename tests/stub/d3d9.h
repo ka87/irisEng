@@ -70,7 +70,7 @@ typedef struct _D3DCAPS9 {
 #define D3DTEXF_LINEAR                     0x2008
 #define D3DERR_WASSTILLDRAWING ((HRESULT)0x8876021CL)
 /* Just enough of the COM vtables for the calls the engine actually makes.
-   Grown per directory as a pass needs more; see docs/cleanup/README.md. */
+   Grown per directory as a pass needs more. */
 typedef struct IDirect3DDevice9Vtbl  IDirect3DDevice9Vtbl;
 typedef struct IDirect3DSurface9Vtbl IDirect3DSurface9Vtbl;
 typedef struct IDirect3DTexture9Vtbl IDirect3DTexture9Vtbl;

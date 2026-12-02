@@ -90,8 +90,7 @@ void GFX_Desintegrate_Init(tGfxDesintegrateData* desint)
         GEO_AllocElementContent(dstChunk);
         // The source is the first chunk's element array indexed by the chunk
         // number, so every chunk past the first copies from one element in
-        // rather than from its own array. Left as it stands; see
-        // docs/cleanup/gfx.md.
+        // rather than from its own array. Left as it stands.
         memcpy(dstChunk->triangleChunkElems,
                &source->triangleChunks->triangleChunkElems[chunk],
                sizeof(tGeoTriangleChunkElem) * dstChunk->triangleNum);

@@ -1407,8 +1407,7 @@ void D3D_CycleThroughVBOs()
    that asks has always tested -- and is narrower than what gets
    freed: PC_FreeABackCache below also releases the vertex buffers and
    the UV buffer array. A geometry holding those but no index buffer
-   would therefore be left holding them. Kept as it was; see
-   docs/renderers.md. */
+   would therefore be left holding them. Kept as it was. */
 int D3D_b_GeometryHasCache(struct sGEOGRO* gro)
 {
     return gro && gro->indexBuffer != NULL;

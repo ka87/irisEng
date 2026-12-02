@@ -558,7 +558,7 @@ static void soundOverflow(const char* path)
    clamp, exactly as a first attempt at the wrap check did. A test
    that can tell the two apart needs the queue to carry where each
    byte came from, which is more machinery than the forty lines it
-   would be guarding. See docs/video.md. */
+   would be guarding. */
 
 /* A file that really has an alpha plane, so withAlpha is told apart
    from a file that is opaque whatever is asked for. */

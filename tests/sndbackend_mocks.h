@@ -22,7 +22,7 @@
 #include "../sndplatform.h"
 
 #include <dsound.h>
-#include "../platform/eax/eax.h"
+#include <eax/eax.h>
 
 /* ---- the call log --------------------------------------------------- */
 void wsnd_log(const char* fmt, ...);

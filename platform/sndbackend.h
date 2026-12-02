@@ -2,7 +2,11 @@
 /* DirectSound's header and the EAX one are wanted by the frozen copy in
    tests/, which still calls through both, and by nothing in the game.
    The test build defines WINSOUND_FROZEN for every one of its
-   translation units; the game build gets neither. */
+   translation units; the game build gets neither.
+
+   Both come from tests/stub now. The EAX header used to be Creative's
+   own, in platform/eax/ with its library beside it, and this was the
+   only include of it anywhere. */
 #ifdef WINSOUND_FROZEN
 #include <dsound.h>
 #include "eax/eax.h"
