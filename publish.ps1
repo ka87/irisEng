@@ -19,10 +19,7 @@
 #   SDL3.dll                    built from the vendored source by the
 #                               solution, and loaded at run time
 #   avcodec-*.dll and the rest  the ffmpeg shared build the game links
-#   irisEngSettings.exe         the display settings, which the game
-#                               also offers to launch when it runs out
-#                               of video memory and so looks for beside
-#                               itself
+#   irisEngSettings.exe         the display settings
 #   engine.ini                  the install's settings
 #   data\shaders                the OpenGL renderer's shaders
 #   data\fonts                  the overlay's fonts, and their licence

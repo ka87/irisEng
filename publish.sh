@@ -14,9 +14,7 @@
 # directory.
 #
 #   irisEng                 the game
-#   irisEngSettings         the display settings, which the game also
-#                           offers to launch when it runs out of video
-#                           memory and so looks for beside itself
+#   irisEngSettings         the display settings
 #   engine.ini              the install's settings
 #   data/shaders            the OpenGL renderer's shaders
 #   data/fonts              the overlay's fonts, and their licence

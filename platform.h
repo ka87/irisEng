@@ -127,10 +127,12 @@ void PLT_Pump(void);
 
 /* Start a program and do not wait for it: the arguments, the first of
    them the program, and a null to end the list. True if it started.
-   
-   The one caller hands off to the settings application when the
-   display cannot be made and then leaves, so there is nothing to wait
-   for and nothing to read back. */
+
+   Nothing in the engine calls it any more. Its one caller handed off
+   to the settings application when the display could not be made, and
+   that now ends in an assertion saying what failed instead. It is kept
+   because it is a platform primitive with tests of its own rather than
+   a piece of that hand-off. */
 int PLT_b_Launch(const char* const* args);
 
 /* What the settings ask for. Left in one place so the rest of the

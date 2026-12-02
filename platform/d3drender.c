@@ -715,35 +715,31 @@ int D3D_l_Close()
     return 0;
 }
 
-void D3D_CheckReturnAndRunSettingsApplicationIfProblem(int result)
+/* A Direct3D call that failed is the end of the run: every caller here
+   passes a result it has no handling for, and the renderer cannot
+   carry on without the device.
+
+   The device goes first and the assertion last, which is the order it
+   has to be in. DBG_assert does not return -- it logs, puts a box up
+   and exits -- so anything after it would be unreachable, and a box
+   cannot be seen over an exclusive-fullscreen device, so the device
+   has to be gone before one is put up. The window is left for the
+   process to take with it rather than destroyed here, because the box
+   belongs to it.
+
+   The line the log names is this one rather than the caller's, since
+   the callers hand over a result and not a site. The result itself is
+   in the message, which is the part worth having. */
+void D3D_ExitIfFailed(int result)
 {
     if (result < 0)
     {
-        /* The settings application, told why it was called for. The
-           engine does not wait for it and never read anything back
-           from it: it starts it and goes, which is what the handle
-           pair being dropped on the floor meant.
+        char code[32];
 
-           By the name it is actually built under, and beside the game
-           rather than wherever a search path leads: it ships in the
-           same folder, and the game may have been started from
-           anywhere. */
-        {
-            char path[512];
-
-            if (DPT_b_ExePath("irisEngSettings.exe", path, sizeof(path)))
-            {
-                const char* const args[] = {
-                    path, "-OUTOFVIDEOMEMORY", NULL
-                };
-
-                PLT_b_Launch(args);
-            }
-        }
+        snprintf(code, sizeof(code), "0x%08X", (unsigned int)result);
         D3D_l_Close();
         D3DRenderParams.d3d_if->lpVtbl->Release(D3DRenderParams.d3d_if);
-        DestroyWindow(MAI_gh_MainWindow);
-        exit(0);
+        DBG_assert(0, __FILE__, __LINE__, "", "Direct3D call failed", code, 1);
     }
 }
 
@@ -1672,7 +1668,7 @@ void D3D_CreateThreeVbos()
             D3DPOOL_DEFAULT,
             &VBOs[i],
             NULL);
-        D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+        D3D_ExitIfFailed(result);
     }
 }
 
@@ -1694,7 +1690,7 @@ void D3D_CreateVBOs()
         D3DPOOL_DEFAULT,
         &D3DRenderParams.d3dXYZVB,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
     D3DRenderParams.sumVertexNumInDrawElementIndexedTriangle = 0;
     D3DRenderParams.currVertexStartOffset = 0;
     D3DRenderParams.currTargetGaoInDrawElementIndexedTriangle = 0;
@@ -1708,7 +1704,7 @@ void D3D_CreateVBOs()
         D3DPOOL_DEFAULT,
         &D3DRenderParams.d3dNormalsBuffer,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
     D3DRenderParams.prevVertexElemIdx = 0;
     D3DRenderParams.startVertexElemIdx = 0;
     D3DRenderParams.currTargetGaoInDrawElementIndexedTriangle2 = 0;
@@ -1722,7 +1718,7 @@ void D3D_CreateVBOs()
         D3DPOOL_DEFAULT,
         &D3DRenderParams.d3dColorsVB,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
 }
 
 void D3D_SetColorWriteEnable(char flags)
@@ -2088,7 +2084,7 @@ void D3D_CreateWaterTexture()
         D3DPOOL_DEFAULT,
         &waterTexture,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
     waterTexture->lpVtbl->GetSurfaceLevel(waterTexture, 0, &d3dWaterRTtoSet);
     format = D3D_SelectSupportedDeviceFormat(D3DFMT_A8R8G8B8);
     result = D3DRenderParams.d3dDev->lpVtbl->CreateDepthStencilSurface(D3DRenderParams.d3dDev,
@@ -2100,7 +2096,7 @@ void D3D_CreateWaterTexture()
         FALSE,
         &d3dDSSurfaceToSet,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
 }
 
 void D3D_CreateFullScreenTextureAndGetDepthStencilSurface()
@@ -2116,7 +2112,7 @@ void D3D_CreateFullScreenTextureAndGetDepthStencilSurface()
         D3DPOOL_DEFAULT,
         &D3DRenderParams.blurTex,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
     D3DRenderParams.d3dDev->lpVtbl->GetDepthStencilSurface(D3DRenderParams.d3dDev, &D3DRenderParams.newZStencil);
 }
 
@@ -2247,7 +2243,7 @@ void D3D_InitEverything(tGdi_DisplayData* dd)
     for (i = 7; i >= 0; i--)
     {
         result = D3DRenderParams.d3dDev->lpVtbl->CreateTexture(D3DRenderParams.d3dDev, 128, 128, 1, 1, 21, 0, &D3DRenderParams.d3dShadowTextures[i], 0);
-        D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+        D3D_ExitIfFailed(result);
         D3DRenderParams.d3dShadowTextures[i]->lpVtbl->GetSurfaceLevel(D3DRenderParams.d3dShadowTextures[i], 0, &surf);
         D3DRenderParams.d3dDev->lpVtbl->ColorFill(D3DRenderParams.d3dDev, surf, NULL, 0xffffffff);
         surf->lpVtbl->Release(surf);
@@ -2282,7 +2278,7 @@ void D3D_CreateAndCopySourceTexturesToThem()
                 D3DPOOL_DEFAULT,
                 &copy,
                 NULL);
-            D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+            D3D_ExitIfFailed(result);
             D3DRenderParams.d3dSourceTextures[i]->lpVtbl->AddDirtyRect(D3DRenderParams.d3dSourceTextures[i], NULL);
             if (copy)
                 D3DRenderParams.d3dDev->lpVtbl->UpdateTexture(D3DRenderParams.d3dDev, (IDirect3DBaseTexture9*)D3DRenderParams.d3dSourceTextures[i], (IDirect3DBaseTexture9*)copy);
@@ -2333,7 +2329,7 @@ void D3D_CreateIndexAndVertexBuffForElemsIfSuitable(tGameObjectMain* gao, tGEOGR
                     D3DPOOL_DEFAULT,
                     (IDirect3DVertexBuffer9**)&geogro->vertexBuffer,
                     NULL);
-                D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+                D3D_ExitIfFailed(result);
                 D3D_GEO_VB(geogro)->lpVtbl->Lock(D3D_GEO_VB(geogro), 0, 0, &locked, 0);
                 memcpy(locked, geogro->vertices, stride * geogro->vertexNum);
                 D3D_GEO_VB(geogro)->lpVtbl->Unlock(D3D_GEO_VB(geogro));
@@ -2349,7 +2345,7 @@ void D3D_CreateIndexAndVertexBuffForElemsIfSuitable(tGameObjectMain* gao, tGEOGR
                     D3DPOOL_DEFAULT,
                     (IDirect3DVertexBuffer9**)&geogro->vertexBuffer2,
                     NULL);
-                D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+                D3D_ExitIfFailed(result);
                 D3D_GEO_VB2(geogro)->lpVtbl->Lock(D3D_GEO_VB2(geogro), 0, 0, &locked, 0);
                 memcpy(locked, geogro->normals, stride * geogro->vertexNum);
                 D3D_GEO_VB2(geogro)->lpVtbl->Unlock(D3D_GEO_VB2(geogro));
@@ -2368,7 +2364,7 @@ void D3D_CreateIndexAndVertexBuffForElemsIfSuitable(tGameObjectMain* gao, tGEOGR
                 D3DPOOL_DEFAULT,
                 &(D3D_GEO_UVVB(geogro)[0]),
                 NULL);
-            D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+            D3D_ExitIfFailed(result);
 
             D3D_GEO_UVVB(geogro)[0]->lpVtbl->Lock(D3D_GEO_UVVB(geogro)[0], 0, 0, (void**)&uvBufs[0], 0);
 
@@ -2445,7 +2441,7 @@ void D3D_CreateIndexAndVertexBuffForElemsIfSuitable(tGameObjectMain* gao, tGEOGR
                         D3DPOOL_DEFAULT,
                         &D3D_GEO_UVVB(geogro)[newBuf],
                         NULL);
-                    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+                    D3D_ExitIfFailed(result);
                     D3D_GEO_UVVB(geogro)[newBuf]->lpVtbl->Lock(D3D_GEO_UVVB(geogro)[newBuf], 0, 0, (void**)&uvBufs[newBuf], 0);
                     uv = uvBufs[newBuf];
                     if (geogro->vertexNum)
@@ -2510,7 +2506,7 @@ void D3D_CreateIndexAndVertexBuffForElemsIfSuitable(tGameObjectMain* gao, tGEOGR
             D3DPOOL_DEFAULT,
             (IDirect3DIndexBuffer9**)&geogro->indexBuffer,
             NULL);
-        D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+        D3D_ExitIfFailed(result);
         D3D_GEO_IB(geogro)->lpVtbl->Lock(D3D_GEO_IB(geogro), 0, 0, (void**)&out, 0); // ide uj v75 kéne
         for (chunk = 0; chunk < (int)geogro->triangleChunkCount; chunk++)
         {
@@ -2657,7 +2653,7 @@ void D3D_CreateSunTextures(tGfxSunD3DSpecificData* sun)
             D3DPOOL_DEFAULT,
             &sun->d3dTexture,
             NULL);
-        D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+        D3D_ExitIfFailed(result);
         sun->d3dTexture->lpVtbl->GetSurfaceLevel(sun->d3dTexture, 0, &sun->d3dRenderTarget);
     }
 }
@@ -3577,7 +3573,7 @@ void D3D_Palette_Load(struct sGdi_DisplayData* dd, struct sEngTexListElemStruct*
             &dest,
             0);
     }
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(result);
+    D3D_ExitIfFailed(result);
     if (dest && source)
     {
         if (depth == 32)

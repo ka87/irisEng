@@ -353,6 +353,14 @@ float tweak_water_smoothy = 0.75f;
 
 /* ---- engine entry points ---- */
 
+/* Two names for one entry point, because the frozen copy calls it by
+   the name it had. Both record the same thing, so the two sides read
+   the same in the call log -- which is what the cases compare. */
+void D3D_ExitIfFailed(int hr)
+{
+    AEMOCK_Record("CheckReturn", 1, (long long)hr);
+}
+
 void D3D_CheckReturnAndRunSettingsApplicationIfProblem(int hr)
 {
     AEMOCK_Record("CheckReturn", 1, (long long)hr);

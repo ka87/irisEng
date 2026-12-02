@@ -156,7 +156,7 @@ void D3D_CreateBlurTextures()
         D3DPOOL_DEFAULT,
         &D3DRenderParams.pDestTexture,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(hr);
+    D3D_ExitIfFailed(hr);
     hr = D3DRenderParams.d3dDev->lpVtbl->CreateTexture(D3DRenderParams.d3dDev,
         256,
         1,
@@ -166,7 +166,7 @@ void D3D_CreateBlurTextures()
         D3DPOOL_SYSTEMMEM,
         &D3DRenderParams.pSourceTexture,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(hr);
+    D3D_ExitIfFailed(hr);
     PC_AE_MASTER &= ~0x1008u;
     depthBlurType0 = 0.0;
     depthBlurType1 = 0.0;
@@ -189,7 +189,7 @@ void D3D_CreateTextureAndBlankIt(IDirect3DTexture9 **texture)
         D3DPOOL_DEFAULT,
         texture,
         NULL);
-    D3D_CheckReturnAndRunSettingsApplicationIfProblem(hr);
+    D3D_ExitIfFailed(hr);
     (*texture)->lpVtbl->GetSurfaceLevel(*texture, 0, &surface);
     D3DRenderParams.d3dDev->lpVtbl->ColorFill(D3DRenderParams.d3dDev, surface, NULL, 0);
     surface->lpVtbl->Release(surface);

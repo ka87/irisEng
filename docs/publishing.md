@@ -52,10 +52,9 @@ The layout is not a convention — it is what the game looks for. Shaders
 and fonts are read from `data/` **beside the executable**, as are
 `engine.ini`, the big file and the special array, because a game
 started from a shortcut has whatever working directory the shortcut
-says rather than its own. On Windows the game also offers to launch
-`irisEngSettings.exe` from beside itself when it runs out of video
-memory, which is why the settings application is in the root rather
-than under `tools/`.
+says rather than its own. The settings application is in the root
+rather than under `tools/` because a player runs it; `tools/` is for
+the programs only whoever is working on the engine has any use for.
 
 The player's own settings are not here and should not be: `settings.ini`
 lives beside the saves, which is `~/.local/share/irisEng` or

@@ -10,10 +10,11 @@
  * The real math.c and profiler.c are linked rather than mocked.
  */
 #include "d3drender_mocks.h"
-/* The path module is linked here, and this is what answers it: the
-   renderer reaches it twice -- for a screenshot and for the
-   settings application it hands off to -- and both want the rule
-   rather than a hand-written nought. */
+/* The path module is linked here, and this is what answers it. The
+   rewrite reaches it for a screenshot; the frozen copy reaches it
+   again, for the settings application it hands off to when a call
+   fails, which is the part the rewrite replaced with an assertion.
+   Both want the rule rather than a hand-written nought. */
 #include "sdlpath.h"
 /* The engine no longer includes a D3DX header; this file still
    defines the handful of D3DX entry points the frozen copy calls,
@@ -1256,6 +1257,22 @@ int PLT_b_Borderless(void) { return 0; }
 void PLT_FramePaceSet(float hz) { (void)hz; }
 void PLT_FramePaceWait(void) { }
 void DBG_OutputDebugString(char* fmt, ...) { (void)fmt; }
+/* The rewrite ends a failed Direct3D call with an assertion where the
+   frozen copy started the settings application and exited. Neither is
+   reached by any case here -- nothing in the mock device fails unless
+   WGM_createFailEvery is set, and no case sets it -- so neither side
+   records anything and the two read the same in the call log.
+
+   The real one does not return. This one does, deliberately: a case
+   that ever did reach it should fail by reporting a difference rather
+   than by taking the harness down, which is what the frozen copy's
+   exit(0) would do on its side. */
+void DBG_assert(int isError, char* sourceCodeInfo, int lineNo, char* sourceCodeLine,
+                const char* error, const char* extra, int showMsgBox)
+{
+    (void)isError; (void)sourceCodeInfo; (void)lineNo; (void)sourceCodeLine;
+    (void)error; (void)extra; (void)showMsgBox;
+}
 BOOL CreateProcessA(LPCSTR a, LPSTR b, void* c, void* d, BOOL e, DWORD f, void* g,
     LPCSTR h, STARTUPINFOA* i, PROCESS_INFORMATION* j)
 { (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g; (void)h; (void)i; (void)j; return 0; }
