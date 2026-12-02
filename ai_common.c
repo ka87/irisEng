@@ -1143,6 +1143,78 @@ static void AI_SideloadDone(char* sideData, int speedMode)
     }
 }
 
+/* How much of the chunk is still ahead of the read cursor.
+
+   Answers zero for a cursor that is already at or past the end, and for
+   a chunk the archive gave no data for at all, so a caller can treat
+   "nothing left" and "nothing there" alike. */
+static unsigned int AI_ui_BytesLeft(const char* rawData, int size,
+                                    const char* currOffset)
+{
+    size_t read;
+
+    if (!rawData || size <= 0 || currOffset < rawData)
+        return 0;
+    read = (size_t)(currOffset - rawData);
+    if (read >= (size_t)size)
+        return 0;
+    return (unsigned int)((size_t)size - read);
+}
+
+/* Whether a field written for a reader that may skip it is in the chunk
+   at all.
+
+   In a binarized world read in speed mode those fields were never
+   written: a read with mode 2 takes no value and does not advance, so a
+   length read that way comes back as nought and asks for nothing. The
+   four bytes it would have occupied are not there to be measured
+   either, which is the only reason a check has to know. */
+static int AI_b_Mode2Present(void)
+{
+    return !(LOA_gb_SpeedMode && BIG_gi_ReadMode == 2);
+}
+
+/* A length the chunk cannot honour: report it against the key and leave
+   the behaviour empty.
+
+   The same repair as the missing end node below, and for the same
+   reason -- an empty function is what a behaviour with no code is, so
+   the world can finish loading and the key is named in the log rather
+   than in a backtrace. A behaviour that is compiled in keeps its
+   function and needs no nodes; one that is not gets a block holding
+   nothing but the terminator, because a NULL node block is handed
+   straight to the walk elsewhere.
+
+   Takes the sideload state so that a caller cannot return through here
+   without releasing it, and answers the function so the call site is a
+   single return. */
+static tAIFunction* AI_pst_FunctionTruncated(tAIFunction* func, int key,
+                                             const char* field,
+                                             unsigned int wanted,
+                                             unsigned int left,
+                                             char* sideData,
+                                             int sideSpeedMode)
+{
+    DBG_OutputDebugString("AI: %08x is truncated: it wants %u bytes for its"
+        " %s and %u remain in the chunk; running it as an empty function\n",
+        key, wanted, field, left);
+
+    func->stackOffsetNum = 0;
+    func->localStringConstsData = NULL;
+    if (!func->funcPtr)
+    {
+        if (!func->nodes)
+            func->nodes = (tAINode*)MEM_p_AllocAligned(AI_NODE_FILE_BYTES, 64);
+        func->nodes[0].val      = 0;
+        func->nodes[0].val2     = 0;
+        func->nodes[0].flags    = 0;
+        func->nodes[0].category = 31;
+    }
+
+    AI_SideloadDone(sideData, sideSpeedMode);
+    return func;
+}
+
 tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
 {
     tAINode* currNode;
@@ -1191,7 +1263,13 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
         
         if (size)
         {
-            newAiFunc->stackOffsetNum = LOA_ReadLong(&currOffset, 0, 1);
+            unsigned int left;
+            unsigned int nodeNum;
+
+            /* The behaviour's own C, if it has any, before a byte is
+               read: a key that is compiled in runs from its function
+               whatever the chunk holds, and the checks below want to
+               know whether there is one before they give up on it. */
             DBG_OutputDebugString("Trying to load function with key: 0x%x\n", currKey);
             /* A key the sideload folder names runs from its nodes,
                whatever the transcription has for it. That is how a
@@ -1214,20 +1292,53 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
             else {
                 DBG_OutputDebugString("...ok\n", currKey);
             }
+
+            /* Every length below is read out of the chunk itself, and
+               nothing downstream compares one against what is there to
+               read: the node blocks, the string block and the local
+               table are all taken on trust, and the only test in the
+               original sits at the very end, after the reads it would
+               have caught. So a chunk that is not the behaviour it
+               claims to be -- a key the archive does not really hold, a
+               sideloaded file that has been renamed away -- hands the
+               parse its own figures, and a variable name out of the
+               next file reads as a string block of 1.6 GB. Measure each
+               figure against the bytes that remain instead. */
+            left = AI_ui_BytesLeft(rawData, size, currOffset);
+            if (left < 2 * sizeof(uint32_t))
+                return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                    "stack size and node block length",
+                    (unsigned int)(2 * sizeof(uint32_t)), left,
+                    sideData, sideSpeedMode);
+
+            newAiFunc->stackOffsetNum = LOA_ReadLong(&currOffset, 0, 1);
             nodeSizeSum = LOA_ReadLong(&currOffset, 0, 1);
             newAiFunc->nodes = NULL;
             if (nodeSizeSum)
             {
                 if (!newAiFunc->funcPtr || (!LOA_gb_SpeedMode || BIG_gi_ReadMode != 2))
                 {
+                    nodeNum = nodeSizeSum / AI_NODE_FILE_BYTES;
+
+                    left = AI_ui_BytesLeft(rawData, size, currOffset);
+                    if (nodeSizeSum > left)
+                        return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                            "node block", nodeSizeSum, left,
+                            sideData, sideSpeedMode);
+
                     if (!newAiFunc->funcPtr)
-                        newAiFunc->nodes = (tAINode*)MEM_p_AllocAligned(nodeSizeSum, 64);
+                        /* Room for a node even when the length is less
+                           than one, so the terminator below always has
+                           somewhere to go. Trailing bytes that do not
+                           make up a whole node are unread either way. */
+                        newAiFunc->nodes = (tAINode*)MEM_p_AllocAligned(
+                            (nodeNum ? nodeNum : 1) * AI_NODE_FILE_BYTES, 64);
 
                     currNode = newAiFunc->nodes;
-                    for (i = 0; i < (nodeSizeSum / AI_NODE_FILE_BYTES); i++)
+                    for (i = 0; i < nodeNum; i++)
                     {
                         if (newAiFunc->funcPtr)
-                            LOA_ReadAINode(&currOffset, 0, 2); 
+                            LOA_ReadAINode(&currOffset, 0, 2);
                         else
                             LOA_ReadAINode(&currOffset, currNode++, 1);
                     }
@@ -1243,7 +1354,6 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
                        An empty function is what a behaviour with no code is. */
                     if (newAiFunc->nodes)
                     {
-                        unsigned int nodeNum = nodeSizeSum / AI_NODE_FILE_BYTES;
                         unsigned int n;
 
                         for (n = 0; n < nodeNum; n++)
@@ -1265,26 +1375,70 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
                     }
                 }
             }
+            if (AI_b_Mode2Present())
+            {
+                left = AI_ui_BytesLeft(rawData, size, currOffset);
+                if (left < sizeof(uint32_t))
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "second node block length",
+                        (unsigned int)sizeof(uint32_t), left,
+                        sideData, sideSpeedMode);
+            }
             extraAiNodeSizeSum = LOA_ReadLong(&currOffset, 0, 2);
             if (extraAiNodeSizeSum)
             {
+                left = AI_ui_BytesLeft(rawData, size, currOffset);
+                if (extraAiNodeSizeSum > left)
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "second node block", extraAiNodeSizeSum, left,
+                        sideData, sideSpeedMode);
+
                 for (i = 0; i < (extraAiNodeSizeSum / AI_NODE_FILE_BYTES); i++)
                 {
                     LOA_ReadAINode(&currOffset, 0, 2);
                 }
             }
+            left = AI_ui_BytesLeft(rawData, size, currOffset);
+            if (left < sizeof(uint32_t))
+                return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                    "string block length", (unsigned int)sizeof(uint32_t),
+                    left, sideData, sideSpeedMode);
+
             binarizedLocalDataSize = LOA_ReadLong(&currOffset, 0, 1);
             newAiFunc->localStringConstsData = NULL;
             if (binarizedLocalDataSize)
             {
+                left = AI_ui_BytesLeft(rawData, size, currOffset);
+                if (binarizedLocalDataSize < 0
+                    || (unsigned int)binarizedLocalDataSize > left)
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "string block", (unsigned int)binarizedLocalDataSize,
+                        left, sideData, sideSpeedMode);
+
                 newAiFunc->localStringConstsData = (char*)MEM_p_Alloc(binarizedLocalDataSize);
                 LOA_ReadString(&currOffset, (char*)newAiFunc->localStringConstsData, binarizedLocalDataSize, 1);
             }
-            if (!LOA_gb_SpeedMode && currOffset != &rawData[size])
+            /* The original tested the cursor against the end for
+               inequality, which also passes for a cursor that has gone
+               past it. Nothing can overshoot now, but the question
+               being asked is whether anything is left. */
+            left = AI_ui_BytesLeft(rawData, size, currOffset);
+            if (!LOA_gb_SpeedMode && left)
             {
+                if (left < sizeof(uint32_t))
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "local table length", (unsigned int)sizeof(uint32_t),
+                        left, sideData, sideSpeedMode);
+
                 localDataNodeNum = LOA_ReadLong(&currOffset, 0, 2);
                 if (localDataNodeNum)
                 {
+                    left = AI_ui_BytesLeft(rawData, size, currOffset);
+                    if (localDataNodeNum > left)
+                        return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                            "local table", localDataNodeNum, left,
+                            sideData, sideSpeedMode);
+
                     for (i = 0; i < localDataNodeNum / sizeof(tAILocal); i++)
                         LOA_ReadAILocal(&currOffset, 0, 2);
                 }
