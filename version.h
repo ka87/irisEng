@@ -3,11 +3,16 @@
 /* The engine's version, its build stamp and the machine it was built
  * for -- the three things the banner at the top of the log reports.
  *
- * The version lives here and nowhere else, so a release is one edit.
+ * This is where the version lives. The one other place that carries
+ * the number is irisEng.rc, whose VERSIONINFO is what Windows shows in
+ * a file's properties and which the resource compiler is not asked to
+ * read this header for -- tests/versioncheck.sh holds the two to the
+ * same number, so a release is still one edit and a forgotten second
+ * one fails rather than shipping.
  */
 
 #define IRISENG_VERSION_MAJOR 0
-#define IRISENG_VERSION_MINOR 1
+#define IRISENG_VERSION_MINOR 2
 #define IRISENG_VERSION_PATCH 0
 
 /* Built from the three numbers above rather than written out beside

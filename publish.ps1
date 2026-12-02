@@ -7,6 +7,7 @@
 #   .\publish.ps1 -Arch x86
 #   .\publish.ps1 -NoSelfContained     tools that need .NET installed
 #   .\publish.ps1 -SkipDotnet          the game alone, no .NET needed
+#   .\publish.ps1 -NoZip               leave it as a folder
 #   .\publish.ps1 -MSBuild <path>      a particular MSBuild.exe
 #
 # Everything lands in publish\<arch>-<config>, laid out the way the game
@@ -28,6 +29,11 @@
 # What it cannot put there is the game's own data: the big file and the
 # special array are the player's and are named at the end of a run.
 #
+# The folder is then packaged beside itself as
+# irisEng-windows-<config>-<arch>-<version>.zip, with its contents at
+# the root of the archive, and the version read out of version.h so
+# there is no second place to bump.
+#
 # Needs Visual Studio with the C++ workload, and the .NET SDK for the
 # two tools. ffmpeg's import libraries have to be in
 # thirdparty\ffmpeg\x64 or x32, as the build says if they are not.
@@ -44,6 +50,8 @@ param(
 
     [switch] $SkipDotnet,
 
+    [switch] $NoZip,
+
     [string] $MSBuild
 )
 
@@ -59,6 +67,20 @@ $out = Join-Path $root "publish\$Arch-$configLower"
 if ($Config -eq 'Debug') { $dotnetConfig = 'Debug' } else { $dotnetConfig = 'Release' }
 $rid = "win-$Arch"
 if ($NoSelfContained) { $selfContained = 'false' } else { $selfContained = 'true' }
+
+# The version, out of version.h, which is the one place it lives. Read
+# rather than written here, so a release is still one edit.
+$versionText = Get-Content (Join-Path $root 'version.h')
+$version = @('MAJOR', 'MINOR', 'PATCH') | ForEach-Object {
+    $line = $versionText |
+        Select-String -Pattern "^#define IRISENG_VERSION_$_\s+(\d+)" |
+        Select-Object -First 1
+    if (-not $line) {
+        Write-Error "version.h has no IRISENG_VERSION_$_"
+    }
+    $line.Matches[0].Groups[1].Value
+}
+$version = $version -join '.'
 
 function Say([string] $what) {
     Write-Host ""
@@ -262,6 +284,24 @@ if (-not $SkipDotnet) {
 }
 else {
     Say "skipping the .NET programs"
+}
+
+# ------------------------------------------------------------- the archive
+
+# The contents at the root of the archive rather than the folder
+# itself, so unpacking it over an install replaces the install.
+# Compress-Archive is in PowerShell itself, so there is nothing to
+# install for this.
+if (-not $NoZip) {
+    $archive = Join-Path $root ("publish\irisEng-windows-$configLower-$Arch-$version.zip")
+    Say "packaging $archive"
+    if (Test-Path $archive) { Remove-Item -Force $archive }
+    Compress-Archive -Path (Join-Path $out '*') -DestinationPath $archive `
+        -CompressionLevel Optimal
+    if (-not (Test-Path $archive)) {
+        Write-Error "$archive was not written"
+    }
+    Write-Host "   $((Get-Item $archive).Length) bytes"
 }
 
 # --------------------------------------------------------------- the word

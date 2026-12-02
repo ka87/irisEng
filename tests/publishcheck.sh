@@ -14,7 +14,8 @@
 # The shaders and the fonts are compared against data/ rather than
 # against a list written here, so a shader added with an extension the
 # script's globs do not match fails this rather than going missing from
-# an install.
+# an install. The archive's name is checked against version.h for the
+# same reason: so the two cannot disagree about which release this is.
 #
 # The stand-in dotnet writes where a real publish would, which is under
 # each project's own bin/. A bin/ that was not there before this ran is
@@ -95,6 +96,20 @@ PATH="$PWD/$OUT/bin:$PATH" ./publish.sh --arch check > "$OUT/log" 2>&1 || {
 
 DIR=publish/check-release
 
+# What the archive should be called, built from the same file the script
+# reads rather than from a number written here.
+VERSION=$(sed -n 's/^#define IRISENG_VERSION_MAJOR  *\([0-9][0-9]*\).*/\1/p;
+                  s/^#define IRISENG_VERSION_MINOR  *\([0-9][0-9]*\).*/\1/p;
+                  s/^#define IRISENG_VERSION_PATCH  *\([0-9][0-9]*\).*/\1/p' \
+    version.h | tr '\n' '.' | sed 's/\.$//')
+case $(uname -s) in
+MINGW* | MSYS* | CYGWIN*) PLATFORM=windows ;;
+Darwin) PLATFORM=macos ;;
+Linux) PLATFORM=linux ;;
+*) PLATFORM=$(uname -s | tr 'A-Z' 'a-z') ;;
+esac
+ARCHIVE=publish/irisEng-$PLATFORM-release-check-$VERSION.zip
+
 echo "=== the published layout ==="
 
 for f in irisEng engine.ini irisEngSettings tools/irisEngAiCompiler; do
@@ -130,6 +145,39 @@ if [ -f "$DIR/data/fonts/LICENSE.txt" ]; then
     echo "-- the fonts' licence travels with them"
 else
     note "the fonts shipped without their licence"
+fi
+
+# The archive beside the folder: named for the platform, the
+# configuration, the width and the version, and holding the install's
+# contents at its root so unpacking it over an install replaces one.
+echo "=== the archive ==="
+if [ -f "$ARCHIVE" ]; then
+    echo "-- $(basename "$ARCHIVE")"
+else
+    note "no archive at $ARCHIVE"
+fi
+if [ -f "$ARCHIVE" ] && command -v unzip >/dev/null 2>&1; then
+    names=$(unzip -Z1 "$ARCHIVE")
+    for want in irisEng engine.ini data/shaders/geometry.frag \
+        data/fonts/LICENSE.txt tools/irisEngAiCompiler; do
+        if ! printf '%s\n' "$names" | grep -qx -- "$want"; then
+            note "$want is not in the archive, or not at its root"
+        fi
+    done
+    echo "-- the install's contents are at the root of it"
+    if printf '%s\n' "$names" | grep -q "^check-release/"; then
+        note "the archive holds the folder rather than its contents"
+    fi
+fi
+
+# --no-zip leaves the folder alone.
+rm -f "$ARCHIVE"
+PATH="$PWD/$OUT/bin:$PATH" ./publish.sh --arch check --no-zip \
+    >> "$OUT/log" 2>&1
+if [ -f "$ARCHIVE" ]; then
+    note "--no-zip packaged it anyway"
+else
+    echo "-- --no-zip leaves it as a folder"
 fi
 
 # The folder is named for what is in it.
@@ -208,6 +256,7 @@ done
 echo "-- publish.ps1 names every program, directory and kind of data file"
 
 rm -rf publish/check-release publish/check-debug
+rm -f "$ARCHIVE" publish/irisEng-"$PLATFORM"-debug-check-"$VERSION".zip
 rmdir publish 2>/dev/null || true
 if [ "$HAD_SETTINGS_BIN" -eq 0 ]; then rm -rf "$SETTINGS_BIN"; fi
 if [ "$HAD_CLI_BIN" -eq 0 ]; then rm -rf "$CLI_BIN"; fi
