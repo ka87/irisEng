@@ -694,7 +694,7 @@ static void pcSND_StartSoundThread(void)
             sndPlayList[i].playListElemInUse = 1;
             sndPlayList[i].soundElem = 0;
         }
-        pcSNDhObject = SPL_p_ThreadStart(pcSND_SoundThread, 0, "BGE sound");
+        pcSNDhObject = SPL_p_ThreadStart(pcSND_SoundThread, 0, "irisEng sound");
     }
 }
 
