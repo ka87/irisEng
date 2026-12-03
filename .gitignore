@@ -48,3 +48,13 @@
 /tools/AiCompiler/*/bin
 /tools/AiCompiler/*/obj
 /tools/SettingsApp/bin
+/irisEng/Debug
+/irisEng/x64/Debug/irisEng.tlog
+/irisEng/x64/Debug
+/irisEng/x64/DebugWithASAN
+/irisEng/x64/Release
+/thirdparty/SDL3/VisualC/SDL/Win32
+/thirdparty/SDL3/VisualC/SDL/x64
+/tools/SettingsApp/.vs/SettingsApp
+/iriseng_0_1_0.rar
+/thirdparty/SDL3/VisualC/SDL/SDL.vcxproj.user
