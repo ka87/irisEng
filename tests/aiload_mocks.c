@@ -284,12 +284,14 @@ void DBG_OutputDebugString(char* Format, ...)
     vsnprintf(line, sizeof(line), Format, args);
     va_end(args);
 
-    if (strstr(line, "truncated"))
+    /* The two reports are told apart by a marker each line carries:
+       a figure against what was left, or a block the world omitted. */
+    if (strstr(line, " left of "))
     {
         AiLoadWatch.truncatedLogged++;
         snprintf(AiLoadWatch.lastLog, sizeof(AiLoadWatch.lastLog), "%s", line);
     }
-    else if (strstr(line, "has no node block"))
+    else if (strstr(line, "no node block"))
     {
         AiLoadWatch.notCarriedLogged++;
         snprintf(AiLoadWatch.lastLog, sizeof(AiLoadWatch.lastLog), "%s", line);

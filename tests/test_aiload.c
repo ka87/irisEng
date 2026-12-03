@@ -214,11 +214,9 @@ static void case_blockNotCarried(void)
     expectNoOutsideRead("block not carried");
     expectNotCarried("block not carried");
     expectEmpty("block not carried", f);
-    if (!strstr(AiLoadWatch.lastLog, "61 nodes")
-        || !strstr(AiLoadWatch.lastLog, ".ofc"))
+    if (!strstr(AiLoadWatch.lastLog, "61 nodes"))
         fail("block not carried",
-             "the report does not say how many nodes are missing or what"
-             " to do about it");
+             "the report does not say how many nodes are missing");
 }
 
 /* The string block alone: everything before it fits, and the length is
@@ -323,11 +321,10 @@ static void case_compiledIn(void)
     expectNoOutsideRead("compiled in");
     expectLogged("compiled in");
     /* Reporting the missing block is right -- it says why the record is
-       twelve bytes -- but the advice is not, because this behaviour has
-       its own function and needs no file. */
-    if (strstr(AiLoadWatch.lastLog, ".ofc"))
-        fail("compiled in", "told to supply a .ofc for a key that has its"
-                            " own function");
+       twelve bytes -- but it must not say the behaviour was emptied,
+       because this one has its own function. */
+    if (strstr(AiLoadWatch.lastLog, "made empty"))
+        fail("compiled in", "called empty although it has its own function");
     if (!f->funcPtr)
         fail("compiled in", "lost its compiled function");
     if (f->nodes)
