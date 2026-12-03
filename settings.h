@@ -1,5 +1,7 @@
 #pragma once
 
+#include <limits.h>
+
 /*
     Where the game's data files live and how the display is set up,
     read from ini files rather than compiled in or kept in the
@@ -162,3 +164,25 @@ int SET_b_DisplayRelativeMouse(int* out);
    one SDL picks does not serve. SDL_VIDEODRIVER in the
    environment wins over it. */
 const char* SET_pc_VideoDriver(void);
+
+/* The answer when a [texture.<id>] section does not name a usable
+   platform id. No platform is this, so nothing is substituted for it. */
+#define SET_NO_PLATFORM INT_MIN
+
+/* Texture keys a platform asks for in place of the ones the world
+   names, from the [texture.<platform id>] sections.
+ *
+ * Two kinds of substitution live there and both are per platform:
+ *
+ *   - whole keys, written out as a pair, for the handful of textures a
+ *     platform ships its own copy of;
+ *   - a number added to a reserved key, the ones of the form 0xN0 with
+ *     the low nibble clear, which are a family with one member per
+ *     platform rather than four named exceptions.
+ *
+ * Neither the engine nor these functions know which platforms exist. A
+ * platform with no section of its own substitutes nothing, which is the
+ * answer for every platform the install has not been told about --
+ * including the one the game runs as by default. */
+unsigned SET_ul_TextureKey(int platform, unsigned key);
+int SET_i_TextureVariant(int platform);

@@ -3,6 +3,7 @@
 #include "dbg.h"
 
 #include <errno.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,8 +17,14 @@
    a very long setting. */
 #define SET_LINEMAX   512
 
+/* Texture substitutions, over every platform together. Four keys per
+   platform is what the shipped file uses; the room is for a few more
+   and a few more platforms. */
+#define SET_MAXTEXSUBS     64
+#define SET_MAXTEXVARIANTS 16
+
 enum { SET_SECTION_NONE, SET_SECTION_DATA, SET_SECTION_VIDEO,
-       SET_SECTION_RENDER, SET_SECTION_DISPLAY };
+       SET_SECTION_RENDER, SET_SECTION_DISPLAY, SET_SECTION_TEXTURE };
 
 /* Which of the two files is being read. They take different sections
    and a section in the wrong one is worth saying so about rather than
@@ -65,6 +72,24 @@ static tDatSetting set_relativemouse;
 static char      set_backend[SET_NAMEMAX];
 static char      set_userBackend[SET_NAMEMAX];
 static char      set_videoDriver[SET_NAMEMAX];
+
+typedef struct sDatTexSub
+{
+    int      platform;
+    unsigned from;
+    unsigned to;
+} tDatTexSub;
+
+typedef struct sDatTexVariant
+{
+    int platform;
+    int add;
+} tDatTexVariant;
+
+static tDatTexSub     set_texSubs[SET_MAXTEXSUBS];
+static int            set_texSubNum;
+static tDatTexVariant set_texVariants[SET_MAXTEXVARIANTS];
+static int            set_texVariantNum;
 static int       set_binarized;
 static tDatVideo set_videos[SET_MAXVIDEOS];
 static int       set_videoNum;
@@ -217,7 +242,84 @@ static void SET_l_AddVideo(unsigned id, const char* file)
     set_videoNum++;
 }
 
-static void SET_l_Setting(int which, int section, char* key, char* value)
+/* A substitution for one platform. A repeated key replaces the earlier
+   one, as everywhere else in this reader. */
+static void SET_l_AddTexSub(int platform, unsigned from, unsigned to)
+{
+    int i;
+
+    for (i = 0; i < set_texSubNum; i++)
+    {
+        if (set_texSubs[i].platform == platform
+            && set_texSubs[i].from == from)
+        {
+            set_texSubs[i].to = to;
+            return;
+        }
+    }
+    if (set_texSubNum >= SET_MAXTEXSUBS)
+    {
+        DBG_OutputDebugString("%s: more than %d texture substitutions,"
+                              " 0x%08X for platform %d dropped\n",
+                              set_reading, SET_MAXTEXSUBS, from, platform);
+        return;
+    }
+    set_texSubs[set_texSubNum].platform = platform;
+    set_texSubs[set_texSubNum].from = from;
+    set_texSubs[set_texSubNum].to = to;
+    set_texSubNum++;
+}
+
+static void SET_l_SetTexVariant(int platform, int add)
+{
+    int i;
+
+    for (i = 0; i < set_texVariantNum; i++)
+    {
+        if (set_texVariants[i].platform == platform)
+        {
+            set_texVariants[i].add = add;
+            return;
+        }
+    }
+    if (set_texVariantNum >= SET_MAXTEXVARIANTS)
+    {
+        DBG_OutputDebugString("%s: more than %d platforms with a texture"
+                              " variant, %d dropped\n",
+                              set_reading, SET_MAXTEXVARIANTS, platform);
+        return;
+    }
+    set_texVariants[set_texVariantNum].platform = platform;
+    set_texVariants[set_texVariantNum].add = add;
+    set_texVariantNum++;
+}
+
+unsigned SET_ul_TextureKey(int platform, unsigned key)
+{
+    int i;
+
+    for (i = 0; i < set_texSubNum; i++)
+    {
+        if (set_texSubs[i].platform == platform && set_texSubs[i].from == key)
+            return set_texSubs[i].to;
+    }
+    return key;
+}
+
+int SET_i_TextureVariant(int platform)
+{
+    int i;
+
+    for (i = 0; i < set_texVariantNum; i++)
+    {
+        if (set_texVariants[i].platform == platform)
+            return set_texVariants[i].add;
+    }
+    return 0;
+}
+
+static void SET_l_Setting(int which, int section, int platform,
+                          char* key, char* value)
 {
     unsigned id;
 
@@ -298,6 +400,37 @@ static void SET_l_Setting(int which, int section, char* key, char* value)
                                   set_reading, key);
         return;
     }
+    if (section == SET_SECTION_TEXTURE)
+    {
+        unsigned to;
+
+        /* The one named setting in the section, so it is taken before
+           the keys are read as numbers. */
+        if (SET_l_b_SameWord(key, "variant"))
+        {
+            char* end = 0;
+            long  v = strtol(value, &end, 0);
+
+            if (end == value || (end && *end))
+                DBG_OutputDebugString("%s: [texture.%d] variant is not a"
+                                      " number: \"%s\"\n",
+                                      set_reading, platform, value);
+            else
+                SET_l_SetTexVariant(platform, (int)v);
+            return;
+        }
+        if (!SET_l_b_Id(key, &id))
+            DBG_OutputDebugString("%s: [texture.%d] key \"%s\" is not a"
+                                  " texture key\n",
+                                  set_reading, platform, key);
+        else if (!SET_l_b_Id(value, &to))
+            DBG_OutputDebugString("%s: [texture.%d] 0x%08X is given \"%s\","
+                                  " which is not a texture key\n",
+                                  set_reading, platform, id, value);
+        else
+            SET_l_AddTexSub(platform, id, to);
+        return;
+    }
     DBG_OutputDebugString("%s: \"%s\" is outside any section\n",
                           set_reading, key);
 }
@@ -320,6 +453,8 @@ static void SET_l_Reset(void)
     set_videoDriver[0] = '\0';
     set_binarized = 0;
     set_videoNum = 0;
+    set_texSubNum = 0;
+    set_texVariantNum = 0;
     /* The display settings as well, which nothing used to clear
        because nothing used to read twice. Leaving them would make a
        second pass keep what the first found in a file that has since
@@ -333,11 +468,53 @@ static void SET_l_Reset(void)
     }
 }
 
+/* [texture.<platform id>]. Answers 0 when the name is not a texture
+   section at all, so the caller carries on down its chain; answers 1
+   with the id, or 1 with SET_NO_PLATFORM when the name is a texture
+   section whose id is missing or unreadable, which is reported here
+   because the caller cannot tell the two apart afterwards. */
+static int SET_l_b_i_TexturePlatform(const char* s, int* platform)
+{
+    const char* p;
+    char* end;
+    long v;
+
+    if (strncmp(s, "texture", 7) != 0)
+        return 0;
+    p = s + 7;
+    *platform = SET_NO_PLATFORM;
+    if (*p != '.')
+    {
+        DBG_OutputDebugString("%s: [%s] names no platform, so nothing in it"
+                              " would apply; write [texture.<id>]\n",
+                              set_reading, s);
+        return 1;
+    }
+    p++;
+    if (!*p)
+    {
+        DBG_OutputDebugString("%s: [%s] has no platform id after the dot\n",
+                              set_reading, s);
+        return 1;
+    }
+    end = 0;
+    v = strtol(p, &end, 0);
+    if (end == p || (end && *end) || v < INT_MIN || v > INT_MAX)
+    {
+        DBG_OutputDebugString("%s: [%s] platform \"%s\" is not a number\n",
+                              set_reading, s, p);
+        return 1;
+    }
+    *platform = (int)v;
+    return 1;
+}
+
 static void SET_l_Read(const char* path, const char* shown, int which)
 {
     FILE* f;
     char line[SET_LINEMAX];
     int section = SET_SECTION_NONE;
+    int sectionPlatform = SET_NO_PLATFORM;
 
     set_reading = shown;
     f = fopen(path, "r");
@@ -415,6 +592,14 @@ static void SET_l_Read(const char* path, const char* shown, int which)
                 section = SET_SECTION_DATA;
             else if (SET_l_b_SameWord(s, "video"))
                 section = SET_SECTION_VIDEO;
+            else if (SET_l_b_i_TexturePlatform(s, &sectionPlatform))
+            {
+                /* A texture section. Whether its id was usable is the
+                   helper's to say, and it has said so: without one
+                   there is nothing for the entries to apply to. */
+                section = sectionPlatform != SET_NO_PLATFORM
+                        ? SET_SECTION_TEXTURE : SET_SECTION_NONE;
+            }
             else
             {
                 section = SET_SECTION_NONE;
@@ -432,7 +617,7 @@ static void SET_l_Read(const char* path, const char* shown, int which)
             continue;
         }
         *eq = '\0';
-        SET_l_Setting(which, section, SET_l_pc_Trim(s),
+        SET_l_Setting(which, section, sectionPlatform, SET_l_pc_Trim(s),
                       SET_l_pc_Unquote(SET_l_pc_Trim(eq + 1)));
     }
 
