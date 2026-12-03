@@ -33,6 +33,42 @@ int MOCKT_overflow;
 int gi_CurBin;
 int ENG_PlatformID;
 
+/* The install's texture substitutions, which the live function now asks
+   for instead of carrying. The frozen copy still carries them, so these
+   are the same figures: the differential compares the two functions,
+   and what it can still see is that the live one applies the
+   substitution it is given, for every platform the baseline knows and
+   for one it does not. The figures themselves are guarded in the
+   settings test, against the file that ships them. */
+int SET_i_TextureVariant(int platform)
+{
+    if (platform == 2) return 1;
+    if (platform == 3) return 2;
+    return 0;
+}
+
+unsigned SET_ul_TextureKey(int platform, unsigned key)
+{
+    static const struct { int platform; unsigned from, to; } subs[] = {
+        { 2, 0x1F0016B6u, 0x8F005893u },
+        { 2, 0x62000872u, 0x8F005895u },
+        { 2, 0x720006F4u, 0x8F005897u },
+        { 2, 0x62000F6Du, 0x8F005899u },
+        { 3, 0x1F0016B6u, 0x8F005894u },
+        { 3, 0x62000872u, 0x8F005896u },
+        { 3, 0x720006F4u, 0x8F005898u },
+        { 3, 0x62000F6Du, 0x8F00589Au }
+    };
+    int i;
+
+    for (i = 0; i < (int)(sizeof(subs) / sizeof(subs[0])); i++)
+    {
+        if (subs[i].platform == platform && subs[i].from == key)
+            return subs[i].to;
+    }
+    return key;
+}
+
 /* The jpeg buffer textures.c hands to the jpeg library. It is
    declared in jpeglib.h and defined in jmemjade.c, which this
    harness does not link -- it used to arrive because the

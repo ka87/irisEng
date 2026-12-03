@@ -397,7 +397,102 @@ static void theShippedFile(void)
     okStr(SET_pc_Backend(), "gl", "and asks for the OpenGL renderer");
     okStr(SET_pc_Video((int)0x490294C0u), "BGEMakingOf.bik",
           "and has the video under the id the trailer launcher asks for");
+
+    /* The texture substitutions, which used to be compiled into
+       textures.c. This is the only thing that holds the figures now, so
+       it checks every one of them rather than a sample. */
+    okInt(SET_i_TextureVariant(2), 1, "platform 2's reserved-key variant");
+    okInt(SET_i_TextureVariant(3), 2, "platform 3's reserved-key variant");
+    okInt((int)SET_ul_TextureKey(2, 0x1F0016B6u), (int)0x8F005893u, "2: 1F0016B6");
+    okInt((int)SET_ul_TextureKey(2, 0x62000872u), (int)0x8F005895u, "2: 62000872");
+    okInt((int)SET_ul_TextureKey(2, 0x720006F4u), (int)0x8F005897u, "2: 720006F4");
+    okInt((int)SET_ul_TextureKey(2, 0x62000F6Du), (int)0x8F005899u, "2: 62000F6D");
+    okInt((int)SET_ul_TextureKey(3, 0x1F0016B6u), (int)0x8F005894u, "3: 1F0016B6");
+    okInt((int)SET_ul_TextureKey(3, 0x62000872u), (int)0x8F005896u, "3: 62000872");
+    okInt((int)SET_ul_TextureKey(3, 0x720006F4u), (int)0x8F005898u, "3: 720006F4");
+    okInt((int)SET_ul_TextureKey(3, 0x62000F6Du), (int)0x8F00589Au, "3: 62000F6D");
+
+    /* The platform the engine actually runs as, which the file says
+       nothing about on purpose. */
+    okInt(SET_i_TextureVariant(0), 0, "platform 0 has no variant");
+    okInt((int)SET_ul_TextureKey(0, 0x1F0016B6u), (int)0x1F0016B6u,
+          "and substitutes nothing");
+
     okInt(dmLogLen, 0, "and the reader finds nothing to complain about");
+}
+
+/* The section is keyed by platform id and the engine names no platform,
+   so an id the install has never mentioned has to come back empty
+   rather than fall through to somebody else's table. */
+static void textureSubstitutions(void)
+{
+    printf("-- the texture substitutions, which textures.c used to carry\n");
+    load("[texture.7]\n"
+         "variant = 3\n"
+         "0x11112222 = 0x33334444\n"
+         "0x55556666 = 0x77778888\n"
+         "[texture.9]\n"
+         "0x11112222 = 0x99990000\n");
+
+    okInt(SET_i_TextureVariant(7), 3, "the variant of a platform");
+    okInt((int)SET_ul_TextureKey(7, 0x11112222u), (int)0x33334444u,
+          "a key it substitutes");
+    okInt((int)SET_ul_TextureKey(7, 0x55556666u), (int)0x77778888u,
+          "and another");
+    okInt((int)SET_ul_TextureKey(9, 0x11112222u), (int)0x99990000u,
+          "the same key on another platform is its own entry");
+    okInt(SET_i_TextureVariant(9), 0,
+          "a platform with entries but no variant has none");
+    okInt((int)SET_ul_TextureKey(7, 0x99990000u), (int)0x99990000u,
+          "a key with no entry is left alone");
+    okInt((int)SET_ul_TextureKey(5, 0x11112222u), (int)0x11112222u,
+          "and so is every key on a platform with no section");
+    okInt(SET_i_TextureVariant(5), 0, "which has no variant either");
+    okInt(dmLogLen, 0, "and none of that is worth a word");
+
+    /* Negative ids parse, because the id is whatever the engine sets
+       and nothing here constrains it. */
+    load("[texture.-1]\nvariant = 4\n");
+    okInt(SET_i_TextureVariant(-1), 4, "a negative platform id");
+
+    /* Last one wins, as everywhere else in this reader. */
+    load("[texture.2]\n"
+         "variant = 1\n"
+         "0x11112222 = 0x33334444\n"
+         "variant = 5\n"
+         "0x11112222 = 0x55556666\n");
+    okInt(SET_i_TextureVariant(2), 5, "a repeated variant: the last wins");
+    okInt((int)SET_ul_TextureKey(2, 0x11112222u), (int)0x55556666u,
+          "a repeated key: the last wins");
+
+    /* And the mistakes, each named rather than quietly becoming 0. */
+    load("[texture]\nvariant = 1\n");
+    ok(loggedAbout("names no platform"),
+       "[texture] with no id is reported");
+    load("[texture.]\nvariant = 1\n");
+    ok(loggedAbout("no platform id after the dot"),
+       "[texture.] is reported");
+    load("[texture.zz]\nvariant = 1\n");
+    ok(loggedAbout("is not a number"),
+       "a platform that is not a number is reported");
+    load("[texture.2]\nvariant = soon\n");
+    ok(loggedAbout("variant is not a number"),
+       "a variant that is not a number is reported");
+    okInt(SET_i_TextureVariant(2), 0, "and is not applied");
+    load("[texture.2]\nnotakey = 0x11112222\n");
+    ok(loggedAbout("is not a texture key"),
+       "a left-hand side that is not a key is reported");
+    load("[texture.2]\n0x11112222 = later\n");
+    ok(loggedAbout("which is not a texture key"),
+       "a right-hand side that is not a key is reported");
+    okInt((int)SET_ul_TextureKey(2, 0x11112222u), (int)0x11112222u,
+          "and nothing is substituted");
+
+    /* The install's section, so the player's file may not carry it. */
+    loadUser("[texture.2]\nvariant = 1\n");
+    okInt(SET_i_TextureVariant(2), 0,
+          "the player's file cannot substitute textures");
+    ok(loggedAbout("belongs in"), "and is told so");
 }
 
 static void layout(void)
@@ -740,6 +835,7 @@ int main(void)
     eachSectionBelongsToOneFile();
     bothFilesAreRead();
     theShippedFile();
+    textureSubstitutions();
     layout();
     quoting();
     theFlag();

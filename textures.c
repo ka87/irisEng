@@ -1,4 +1,5 @@
 #include "common.h"
+#include "settings.h"
 #include "memory.h"
 #include "loading.h"
 #include "bigfiles.h"
@@ -1286,6 +1287,7 @@ void ResetPreloadTexAll()
 int16_t TEX_w_List_AddTexture(tEngTexListStruct* list, int key)
 {
     int correctedKey;
+    int variant;
     int16_t result;
     int num;
     tEngTexListElemStruct* tle;
@@ -1293,46 +1295,16 @@ int16_t TEX_w_List_AddTexture(tEngTexListStruct* list, int key)
     correctedKey = key;
     if (key == -1)
         return -1;
-    if (ENG_PlatformID == 2)
-    {
-        if ((key & 0xFFFFFF0F) == 0 && (key & 0xF0) != 0)
-            correctedKey = key + 1;
-        switch (correctedKey)
-        {
-        case 0x1F0016B6:
-            correctedKey = 0x8F005893;
-            break;
-        case 0x62000872:
-            correctedKey = 0x8F005895;
-            break;
-        case 0x720006F4:
-            correctedKey = 0x8F005897;
-            break;
-        case 0x62000F6D:
-            correctedKey = 0x8F005899;
-            break;
-        }
-    }
-    else if (ENG_PlatformID == 3)
-    {
-        if ((key & 0xFFFFFF0F) == 0 && (key & 0xF0) != 0)
-            correctedKey = key + 2;
-        switch (correctedKey)
-        {
-        case 0x1F0016B6:
-            correctedKey = 0x8F005894;
-            break;
-        case 0x62000872:
-            correctedKey = 0x8F005896;
-            break;
-        case 0x720006F4:
-            correctedKey = 0x8F005898;
-            break;
-        case 0x62000F6D:
-            correctedKey = 0x8F00589A;
-            break;
-        }
-    }
+    /* What this platform substitutes, which the install says and this
+       file does not: the reserved keys -- 0xN0 with the low nibble
+       clear -- are a family with a member per platform, and a few whole
+       keys are named outright. A platform the install has said nothing
+       about substitutes nothing. */
+    variant = SET_i_TextureVariant(ENG_PlatformID);
+    if (variant && (key & 0xFFFFFF0F) == 0 && (key & 0xF0) != 0)
+        correctedKey = key + variant;
+    correctedKey = (int)SET_ul_TextureKey(ENG_PlatformID,
+                                         (unsigned)correctedKey);
     num = list->actTexElemNum;
     if (num)
     {
