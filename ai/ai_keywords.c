@@ -685,9 +685,9 @@ tAINode* AI_EvalKeyword_XorOp(tAINode* node)
     return node + 1;
 }
 
-/* The float path shifts the RIGHT operand by the LEFT one, the other
-   way round from the int path below it. Preserved as written; it looks
-   like a transcription slip in the original rather than intent. */
+/* Shifts the left operand by the right one, on both paths. The count
+   is its low five bits, which is what the shift instruction uses and
+   what the language's own behaviour rests on. */
 tAINode* AI_EvalKeyword_SLeft(tAINode* node)
 {
     int16_t leftType;
@@ -701,19 +701,18 @@ tAINode* AI_EvalKeyword_SLeft(tAINode* node)
 
     if (AI_l_PromoteToFloat(leftType, rightType, &left, &right))
     {
-        rounded = AI_l_RoundRawToInt(left);
-        AI_PutFloatToStack((float)(AI_l_RoundRawToInt(right) << *(int8_t*)&rounded));
+        rounded = AI_l_RoundRawToInt(right);
+        AI_PutFloatToStack((float)(AI_l_RoundRawToInt(left) << (rounded & 31)));
     }
     else
     {
-        AI_PutIntToStack(left << right);
+        AI_PutIntToStack(left << (right & 31));
     }
     return node + 1;
 }
 
-/* The float path shifts the RIGHT operand by the LEFT one, the other
-   way round from the int path below it. Preserved as written; it looks
-   like a transcription slip in the original rather than intent. */
+/* Shifts the left operand by the right one, on both paths, and it is
+   an arithmetic shift: the sign is carried down. */
 tAINode* AI_EvalKeyword_SRight(tAINode* node)
 {
     int16_t leftType;
@@ -727,12 +726,12 @@ tAINode* AI_EvalKeyword_SRight(tAINode* node)
 
     if (AI_l_PromoteToFloat(leftType, rightType, &left, &right))
     {
-        rounded = AI_l_RoundRawToInt(left);
-        AI_PutFloatToStack((float)(AI_l_RoundRawToInt(right) >> *(int8_t*)&rounded));
+        rounded = AI_l_RoundRawToInt(right);
+        AI_PutFloatToStack((float)(AI_l_RoundRawToInt(left) >> (rounded & 31)));
     }
     else
     {
-        AI_PutIntToStack(left >> right);
+        AI_PutIntToStack(left >> (right & 31));
     }
     return node + 1;
 }
@@ -936,12 +935,11 @@ tAINode* AI_EvalKeyword_SLeftAffect(tAINode* node)
     {
         rounded = AI_l_RoundRawToInt(right);
         *(float*)&result =
-            (float)(int)(AI_l_RoundRawToInt(target) << *(int8_t*)&rounded);
+            (float)(int)(AI_l_RoundRawToInt(target) << (rounded & 31));
     }
     else
     {
-        // the count is masked here and not in the plain shift keywords
-        result = target << (right & 0xff);
+        result = target << (right & 31);
     }
 
     *(int32_t*)targetSlot = result;
@@ -965,12 +963,11 @@ tAINode* AI_EvalKeyword_SRightAffect(tAINode* node)
     {
         rounded = AI_l_RoundRawToInt(right);
         *(float*)&result =
-            (float)(AI_l_RoundRawToInt(target) >> *(int8_t*)&rounded);
+            (float)(AI_l_RoundRawToInt(target) >> (rounded & 31));
     }
     else
     {
-        // the count is masked here and not in the plain shift keywords
-        result = target >> (right & 0xff);
+        result = target >> (right & 31);
     }
 
     *(int32_t*)targetSlot = result;
