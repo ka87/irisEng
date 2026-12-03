@@ -371,6 +371,7 @@ void MATH_NormalizeEqualVector(Vec3* v) { (void)v; unreached("MATH_NormalizeEqua
 void MATH_SubstractVec(Vec3* d, Vec3* a, Vec3* b) { (void)d; (void)a; (void)b; unreached("MATH_SubstractVec"); }
 void MATH_VecAddVec(Vec3* d, Vec3* a, Vec3* b) { (void)d; (void)a; (void)b; unreached("MATH_VecAddVec"); }
 float MATH_VecLen(Vec3* v) { (void)v; unreached("MATH_VecLen"); return 0.0f; }
+void MATH_VecInvert(Vec3* d, Vec3* s) { (void)d; (void)s; unreached("MATH_VecInvert"); }
 void PRO_RecordTimeDecRef(profilerRasterStructElem* raster) { (void)raster; }
 void PRO_QPC_RecordTimeDecRef(int id) { (void)id; }
 unsigned int TIM_GetTicksAsInt32(void) { return 0; }
