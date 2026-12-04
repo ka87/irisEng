@@ -2419,6 +2419,7 @@ struct sGameObjectMain* OBJ_ul_GameObjectCallback(uint32_t Offset)
     int nameLen;
     char* currRdrPtr;
     int Str1;
+    int loadKey;
     char sstr1[4];
     int fileFlags;
     int fileSize;
@@ -2426,6 +2427,9 @@ struct sGameObjectMain* OBJ_ul_GameObjectCallback(uint32_t Offset)
     char gameObjectName[256];
 
     currRdrPtr = BIG_pc_ReadFileTmp(Offset, &fileSize);
+    /* Taken before anything else reads, so a reference registered along
+       the way cannot change what the key is by the time it is wanted. */
+    loadKey = LOA_ul_GetCurrentKey();
     LOA_ReadCharArray(&currRdrPtr, sstr1, 4u, 1);
     if (strncmp(sstr1, ".gao", 4u))
         return 0;
@@ -2433,6 +2437,9 @@ struct sGameObjectMain* OBJ_ul_GameObjectCallback(uint32_t Offset)
     LOA_ReadLong(&currRdrPtr, 0, 1);
     fileFlags = LOA_ReadLong(&currRdrPtr, 0, 1) & ~4u;
     gameObject = OBJ_GameObject_Create(fileFlags);
+    /* The name stays empty until one is read; OBJ_GameObject_Create
+       has already zeroed the whole object. */
+    gameObject->gaoKey = loadKey;
     OBJ_gpst_ObjectToLoadIn = gameObject;
     gameObject->flags2 = 0x7B9C0080;
     fileFlags2 = LOA_ReadLong(&currRdrPtr, 0, 1);
@@ -2751,9 +2758,24 @@ struct sGameObjectMain* OBJ_ul_GameObjectCallback(uint32_t Offset)
         }
     }
     nameLen = LOA_ReadLong(&currRdrPtr, 0, 1);
-    if (nameLen) {
-        LOA_ReadString(&currRdrPtr, gameObjectName, nameLen, 1); //LOA_ReadString(&currRdrPtr, 0, v46, 1);
+    if (nameLen > 0 && nameLen <= (int)sizeof(gameObjectName)) {
+        LOA_ReadString(&currRdrPtr, gameObjectName, nameLen, 1);
+        /* Kept on the object as well as logged. The buffer is smaller
+           than the one read into, so a long name is cut rather than
+           dropped -- the front of it is what identifies the object. */
+        strncpy(gameObject->gaoName, gameObjectName,
+                sizeof(gameObject->gaoName) - 1);
+        gameObject->gaoName[sizeof(gameObject->gaoName) - 1] = '\0';
         DBG_OutputDebugString("Loading game object: %s (flags: %x, flags2: %x)\n", gameObjectName, gameObject->flags, gameObject->flags2);
+    }
+    else if (nameLen) {
+        /* A length the buffer cannot hold, which used to be read into
+           it regardless. Step over the name instead, so the rest of the
+           file still parses from the right place. */
+        LOA_ReadString(&currRdrPtr, 0, nameLen, 1);
+        DBG_OutputDebugString("Loading game object: a name of %d bytes is"
+                              " not a name (flags: %x, flags2: %x)\n",
+                              nameLen, gameObject->flags, gameObject->flags2);
     }
     else {
         DBG_OutputDebugString("Loading game object: <unnamed> (flags: %x, flags2: %x)\n", gameObject->flags, gameObject->flags2);

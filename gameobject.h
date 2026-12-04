@@ -173,6 +173,13 @@ typedef struct sGameObjectMain
     uint8_t LODDist;
     uint8_t designFlags;
     char process;
+    /* What the object was loaded as, kept for the same reason the world
+       keeps its own: nothing else can say which object a report is
+       about. The key is the one it was loaded under; the name is what
+       the .gao carries, truncated to fit. Diagnostic, and at the end of
+       the struct so nothing before it moves. */
+    int  gaoKey;
+    char gaoName[64];
 } tGameObjectMain;
 
 typedef struct sGameObjectVisualObject
