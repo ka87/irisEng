@@ -334,6 +334,11 @@ BOOL TAB_TableElemIsInvalid(void* p) { return p == 0 || p == (void*)-1; }
 
 void LOA_DeleteAddress(int a) { GMOCK_Log("LOA_DeleteAddress"); (void)a; }
 void LOA_MakeFileRef(int k, void* slot, void* (*cb)(uint32_t), char n) { (void)k; (void)slot; (void)cb; (void)n; unreached("LOA_MakeFileRef"); }
+/* The loader asks which key it is reading so the object can keep it.
+   Nothing here drives the loader -- OBJ_ul_GameObjectCallback is named
+   in this test's own header as uncovered -- so this answers a value
+   that is recognisable in a dump rather than aborting. */
+int LOA_ul_GetCurrentKey(void) { return 0x0BADC0DE; }
 int LOA_ReadLong(char** p, uint32_t* d, char m) { (void)p; (void)d; (void)m; unreached("LOA_ReadLong"); return 0; }
 char LOA_ReadChar(char** p, char* d, char m) { (void)p; (void)d; (void)m; unreached("LOA_ReadChar"); return 0; }
 uint16_t LOA_ReadShort(char** p, uint16_t* d, char m) { (void)p; (void)d; (void)m; unreached("LOA_ReadShort"); return 0; }
