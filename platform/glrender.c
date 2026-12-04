@@ -5674,10 +5674,25 @@ static void GL_l_AimAtReflection(void)
     Mtx4x4 flippedProj;
 
     gl_waterBackToFbo = (GLuint)GL_l_i_SceneFbo();
-    gl_waterBackToViewport[0] = 0;
-    gl_waterBackToViewport[1] = 0;
-    gl_waterBackToViewport[2] = gl_state.width;
-    gl_waterBackToViewport[3] = gl_state.height;
+    /* Asked for, not assumed.
+     *
+       The scene is not always drawn into the whole of the surface:
+       SetProjectionMatrix fits a viewport to the camera whenever the
+       projection says to, and a letterboxed or pillarboxed one is
+       narrower than the window. Writing the window's own rectangle
+       here threw that away, and since this runs between two ordinary
+       draws, every object after the first reflected one in a frame was
+       drawn into a viewport the engine never set -- displaced, and by
+       an amount that depends on how the camera was fitted.
+
+       That is also why it showed on some cameras and not others, and
+       why turning reflection off moved *more* than it fixed: with no
+       reflection nothing overwrote the viewport, so the whole frame
+       was consistent again.
+
+       The other renderer reads its viewport back for the same reason,
+       and the shadow target in this file already does it this way. */
+    GLFN_glGetIntegerv(GL_VIEWPORT, gl_waterBackToViewport);
     gl_waterWasCulling = gl_cullOn;
     gl_waterWasFrontFace = gl_frontFace;
 
