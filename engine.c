@@ -833,7 +833,14 @@ void ENG_Loop()
    engine's debug output, so this is the only thing that joins them. */
 static void ENG_l_HandleSays(const char* text)
 {
+    const char* was = AI_pc_BadSlot();
+
     DBG_OutputDebugString("%s", (char*)text);
+    /* The handle layer has only the number. If the AI module recognised
+       the slot it came out of, that is the half of the answer the layer
+       cannot reach. */
+    if (was)
+        DBG_OutputDebugString("  %s\n", (char*)was);
 }
 
 void ENG_InitApplication()

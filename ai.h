@@ -180,6 +180,11 @@ struct sGameObjectMain* AI_gpst_CurrentUltra;
 struct sGameObjectMain* AI_gpst_CurrentGameObject;
 struct sAINode** AI_gppst_CurrentJumpNode;
 struct sAIFunction* AI_gpst_CurrentFunction;
+
+/* What the last object slot that could not hold a reference was, named
+   from the variable table, or 0 when the last one read was fine. For a
+   diagnostic and nothing else. */
+const char* AI_pc_BadSlot(void);
 int AI_gul_CurrentTrack;
 int AI_gi_RunFctLevel;
 

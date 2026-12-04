@@ -107,9 +107,114 @@ char* AI_PopStackSlot(void)
  * way by the file formats, so all of them hold a handle. A C variable
  * is the first thing wide enough to hold the address itself, and this
  * is where one is handed to it. */
+/* What the last slot that could not hold a reference was, for the
+   handle layer's reporter to add to its own line.
+ *
+ * The layer is handed four bytes and nothing else, so on a value that
+ * was never issued it can say the value and no more. Up here the
+ * variable table is still to hand, so the slot can be named -- which is
+ * the difference between "0x64 is not a reference" and knowing which
+ * variable of which object holds 100 and what read it. */
+static char ai_badSlot[256];
+
+const char* AI_pc_BadSlot(void)
+{
+    return ai_badSlot[0] ? ai_badSlot : 0;
+}
+
+/* Which of the running instance's variables a slot falls in. The
+   variable block is one allocation and the table is offsets into it,
+   so this is a containment test over the table rather than a lookup. */
+static int AI_l_b_NameSlot(const uint32_t* slot, char* out, size_t cap)
+{
+    tAI* ai = AI_gpst_CurrentInstance;
+    const uint8_t* at = (const uint8_t*)slot;
+    unsigned int i;
+
+    if (!ai || !ai->model || !ai->model->vars || !ai->instanceVarDataCurrent)
+        return 0;
+    for (i = 0; i < ai->model->vars->varNum; i++)
+    {
+        const AIVarElem* el = &ai->model->vars->variables[i];
+        const uint8_t* base = ai->instanceVarDataCurrent + el->varOffset;
+        unsigned int count = el->variableArrayCount & 0x3fffffff;
+        unsigned int dims = el->variableArrayCount >> 30;
+        const uint8_t* from = base + 4 * dims;
+
+        if (at < from || at >= from + 4 * (size_t)count)
+            continue;
+        if (count > 1)
+            snprintf(out, cap, "%s[%u]",
+                     ai->model->vars->varNames
+                         ? ai->model->vars->varNames[i].varName : "?",
+                     (unsigned int)(((const uint8_t*)at - from) / 4));
+        else
+            snprintf(out, cap, "%s",
+                     ai->model->vars->varNames
+                         ? ai->model->vars->varNames[i].varName : "?");
+        return 1;
+    }
+    return 0;
+}
+
+/* Which behaviour of the running model is on the stack, by its slot in
+   the model's own list. The key is gone by now -- the loader replaced
+   each one with the resolved pointer -- so the slot is what there is,
+   and it is enough to find the behaviour in the model's function
+   list. */
+static int AI_l_i_RunningSlot(void)
+{
+    tAI* ai = AI_gpst_CurrentInstance;
+    unsigned int i;
+
+    if (!ai || !ai->model || !ai->model->funcs || !AI_gpst_CurrentFunction)
+        return -1;
+    for (i = 0; i < ai->model->funcNum; i++)
+    {
+        if (ai->model->funcs[i] == AI_gpst_CurrentFunction)
+            return (int)i;
+    }
+    return -1;
+}
+
+/* A value with a zero slot index can never have been issued, because
+   index 0 is never handed out. Anything else is either a reference the
+   layer will judge for itself or one of the few values a slot may hold
+   that is not an address, and neither is this function's business. */
+static void AI_l_NoteSlot(const uint32_t* slot)
+{
+    uint32_t value = *slot;
+    char name[64];
+    int which;
+
+    ai_badSlot[0] = '\0';
+    if (value == HDL_NO_OBJECT || value == HDL_MAIN_ACTOR_FIRST
+        || value == HDL_MAIN_ACTOR_LAST || value == HDL_NOT_FOUND)
+        return;
+    if ((value & HDL_TAG_MASK) != HDL_TAG_RESOLVED)
+        return;
+    if (((value >> HDL_IDX_SHIFT) & HDL_IDX_MASK) != 0)
+        return;
+
+    if (!AI_l_b_NameSlot(slot, name, sizeof(name)))
+        snprintf(name, sizeof(name), "a slot outside the variable block");
+    which = AI_l_i_RunningSlot();
+    if (which >= 0)
+        snprintf(ai_badSlot, sizeof(ai_badSlot),
+                 "read as an object from %s by behaviour %d of %u",
+                 name, which, AI_gpst_CurrentInstance->model->funcNum);
+    else
+        snprintf(ai_badSlot, sizeof(ai_badSlot),
+                 "read as an object from %s, with no behaviour running",
+                 name);
+}
+
 void* AI_GetObjectFromStack(void)
 {
-    return HDL_p_Pointer(*(uint32_t*)AI_PopStackSlot());
+    const uint32_t* slot = (const uint32_t*)AI_PopStackSlot();
+
+    AI_l_NoteSlot(slot);
+    return HDL_p_Pointer(*slot);
 }
 
 void AI_GetVarFromStack(void* dest, tVarStackElem* vse)
