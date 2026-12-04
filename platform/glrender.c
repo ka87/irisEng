@@ -1515,6 +1515,36 @@ void GL_SetProjectionMatrix(tDDCamStruct* cam)
 
     if (out.setViewport && gl_state.context)
     {
+        int x = out.viewX;
+        int y = out.viewY;
+        int w = out.viewWidth;
+        int h = out.viewHeight;
+
+        /* Held to the surface, which is not a tidy-up.
+         *
+           The fit can put the rectangle outside the window: the
+           camera's own viewPortPos moves it, and the width it is
+           measured against is computed in unsigned arithmetic, so a
+           fitted width wider than the window wraps instead of going
+           negative. Either way the x that arrives can be negative or
+           absurd, and OpenGL takes it literally -- the whole picture
+           slides, which reads as the world being drawn in the wrong
+           place rather than as a viewport that was never checked.
+
+           The other renderer clamps the same four numbers against its
+           back buffer before it sets them, so this is the behaviour
+           both have rather than a rule invented here. Clamped in the
+           engine's coordinates, before the flip below, so that the
+           two arrive at the same rectangle. */
+        if (x < 0)
+            x = 0;
+        if (y < 0)
+            y = 0;
+        if (x + w > gl_state.width)
+            w = gl_state.width - x;
+        if (y + h > gl_state.height)
+            h = gl_state.height - y;
+
         /* The rectangle is in the engine's window coordinates, whose
            origin is the top left. OpenGL's viewport origin is the
            bottom left, so the y has to be measured from the other
@@ -1522,9 +1552,8 @@ void GL_SetProjectionMatrix(tDDCamStruct* cam)
            on a full-height viewport and the wrong one on every
            letterboxed camera, which is the sort of thing that looks
            like a projection bug. */
-        GLFN_glViewport(out.viewX,
-                        gl_state.height - (out.viewY + out.viewHeight),
-                        out.viewWidth, out.viewHeight);
+        if (w > 0 && h > 0)
+            GLFN_glViewport(x, gl_state.height - (y + h), w, h);
     }
 }
 
