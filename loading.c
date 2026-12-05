@@ -455,7 +455,9 @@ void LOA_LoadSpecialArray()
             num = ((len - 1) >> 2) + 1;
             do
             {
-                fread(&key, 4u, 1u, fp);
+                size_t got = fread(&key, 4u, 1u, fp);
+
+                (void)got;
                 LOA_AddKeyToSpecialArray(key);
                 --num;
             } while (num);
