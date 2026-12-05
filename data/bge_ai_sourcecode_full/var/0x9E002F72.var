@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 11 3 5 7 10 2 6 8 9 1 4
+
+int SF_activation = -1;
+int SF_destruction = -1;
+int des_companion_ID;  // flags 0x000A
+int des_companion_status_objectif;  // flags 0x0002
+object des_OT_a_activer_en_attente;  // flags 0x0008
+int des_i_affiche_texte;  // flags 0x0002
+text des_t_texte_attente;  // flags 0x0008
+text des_t_texte_attente_mili;  // flags 0x0008
+object des_o_pos_reinit_perso;
+private int i_ind_compagnon = -1;  // flags 0x0009
+private object o_compagnon;  // flags 0x0009
+
+function track2 = "Zone_ChangeStatus_zcs_init";  // Zone_ChangeStatus_zcs_init = 0x9E002F75

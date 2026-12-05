@@ -1,0 +1,90 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_zob;
+
+if (!i_bv_pivot && !@o_BV_a_qui COL_BVObjectObject(acteur_a_detecter) || (i_bv_pivot && !@o_BV_a_qui COL_BV_PivotCollide(acteur_a_detecter)))
+{
+    if (!a_active)
+    {
+        if (active_dans_bv)
+        {
+            ti_zob = 1;
+        }
+        else
+        {
+            ti_zob = 0;
+        }
+        if (object_a_activer1)
+        {
+            if (ia_reinit1)
+            {
+                @object_a_activer1 AI_ReinitVars();
+            }
+            if (!ne_fait_pas_l_activation)
+            {
+                @object_a_activer1 OBJ_FlagInactiveSet(ti_zob);
+                if (@object_a_activer1 OBJ_FlagsIdentityTest(8388608))
+                {
+                    @object_a_activer1 GRP_FlagInactiveSet(ti_zob);
+                }
+            }
+        }
+        if (object_a_activer2)
+        {
+            if (ia_reinit2)
+            {
+                @object_a_activer2 AI_ReinitVars();
+            }
+            if (!ne_fait_pas_l_activation)
+            {
+                @object_a_activer2 OBJ_FlagInactiveSet(ti_zob);
+            }
+        }
+        if (object_a_activer3)
+        {
+            if (ia_reinit3)
+            {
+                @object_a_activer3 AI_ReinitVars();
+            }
+            if (!ne_fait_pas_l_activation)
+            {
+                @object_a_activer3 OBJ_FlagInactiveSet(ti_zob);
+            }
+        }
+        if (rend_invisible_aussi)
+        {
+            if (object_a_activer1)
+            {
+                @object_a_activer1 OBJ_FlagInvisibleSet(ti_zob);
+                if (@object_a_activer1 OBJ_FlagsIdentityTest(8388608))
+                {
+                    @object_a_activer1 GRP_FlagInvisibleSet(ti_zob);
+                }
+            }
+            if (object_a_activer2)
+            {
+                @object_a_activer2 OBJ_FlagInvisibleSet(ti_zob);
+            }
+            if (object_a_activer3)
+            {
+                @object_a_activer3 OBJ_FlagInvisibleSet(ti_zob);
+            }
+        }
+        if (!ne_fait_qu_activer)
+        {
+            AI_TrackCurChangeNow("BV_Active_Desactive_BV_Out");  // BV_Active_Desactive_BV_Out = 0x7100F571
+        }
+        a_active = 1;
+    }
+    if (se_desactive_apres)
+    {
+        a_active = 0;
+        OBJ_FlagInactiveSet(1);
+    }
+}
+else
+{
+    a_active = 0;
+}

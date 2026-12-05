@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_play = 1;
+AI_TrackCurChange("Snd_mdf_BVFrontiere_BVF_out_BV");  // Snd_mdf_BVFrontiere_BVF_out_BV = 0x26000240

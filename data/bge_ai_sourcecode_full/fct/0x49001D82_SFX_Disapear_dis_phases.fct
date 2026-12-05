@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float f_temp;
+float f_temp2;
+float f_z_target;
+vector v_temp;
+
+v_pos_target = @des_o_target OBJ_PosGet();
+f_z_target = v_pos_target.z;
+if (!i_phase)
+{
+    if (f_time1 >= f_time_phase0)
+    {
+        i_on_mat_flags = 4096;
+        i_off_mat_flags = 0;
+        OBJ_PagGeneratorFreqSet(1, des_i_particle_nbr);
+        i_phase++;
+        f_time1 = 0;
+    }
+    else
+    {
+        f_time1 += TIME_GetDt();
+        v_pos_target.z += MATH_FloatBlend(f_LightStart, f_LightEnd, f_time1 / f_time_phase0);
+    }
+}
+if (i_phase)
+{
+    if (f_time1 > f_time_phase1)
+    {
+        f_time1 = OBJ_PagGetf(17) + OBJ_PagGetf(15) + OBJ_PagGetf(13) - f_time2;
+        f_time2 = TIME_Get();
+        meta (!TIME_Elapsed(f_time2, f_time1))
+        {
+            v_pos_target = @des_o_target OBJ_PosGet() + cvector(0, 0, f_Light_Near);
+            OBJ_PosSet(v_pos_target);
+        }
+        AI_CBDel(des_o_target, 0, "SFX_Disapear_dis_before_display");  // SFX_Disapear_dis_before_display = 0x7100BB9E
+        AI_CBDel(des_o_target, 1, "SFX_Disapear_dis_after_display");  // SFX_Disapear_dis_after_display = 0x7100BB9F
+        @des_o_target OBJ_MaterialAdd(OBJ_Me(), -1);
+        OBJ_Destroy();
+    }
+    else
+    {
+        f_time1 += TIME_GetDt();
+        v_pos_target.z += MATH_FloatBlend(f_LightEnd, f_LightStart, f_time1 / f_time_phase1);
+        v_temp = @des_o_target OBJ_PosGet();
+        f_temp = v_temp.z - v_pos_target.z;
+        if (!des_i_emetteur_fixe)
+        {
+            f_temp2 = MATH_FloatBlend(f_GenStart, f_GenEnd, f_time1 / f_time_phase1);
+            if (f_temp2 < 0)
+            {
+                if (!f_time2)
+                {
+                    OBJ_PagGeneratorFreqSet(1, 0);
+                    f_time2 = f_time_phase1 - f_time1;
+                }
+            }
+            else
+            {
+                f_temp += f_temp2;
+            }
+        }
+        OBJ_PagSetf(0, f_temp);
+    }
+}
+OBJ_PosSet(v_pos_target);

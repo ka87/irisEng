@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_best;
+float tf_dist;
+int ti_ID;
+int ti_sf;
+object to_main;
+object to_camera;
+message tm_msg;
+
+i_after = 0;
+to_camera = VIEW_GetObject(0);
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 1)
+{
+    f_speed_apparition = tm_msg.msg_float1;
+    OBJ_CapaSet(tm_msg.msg_int1, 0);
+}
+if (OBJ_CapaGet())
+{
+    f_delay_eclaire = MATH_RandFloat(1.0, 4.0);
+}
+else
+{
+    f_delay_eclaire = MATH_RandFloat(4.0, 6.0);
+}
+f_time_eclaire = TIME_Get();
+OBJ_FlagInvisibleSet(1);
+if (2789 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+}
+if (2718 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    if (OBJ_CapaTest(1))
+    {
+        ti_ID = 0;
+    }
+    else
+    {
+        ti_ID = 2;
+    }
+    OBJ_PosSet(@o_position_spirale[ti_ID] OBJ_PosGet());
+    OBJ_BankingGeneralSet(@o_position_spirale[ti_ID] OBJ_SightGet(), @o_position_spirale[ti_ID] OBJ_BankingGet());
+    c_col_soleil = 0;
+    c_col_lune = 0;
+    if (@o_soleil LIGHT_FlagGet(3))
+    {
+        c_col_soleil = @o_soleil LIGHT_ColorGet();
+    }
+    if (@o_lune LIGHT_FlagGet(3))
+    {
+        c_col_lune = @o_lune LIGHT_ColorGet();
+    }
+    meta (OBJ_CapaTest(1))
+    {
+    }
+    if (!OBJ_CapaTest(2) && @"univers.oin" world_ID != 34)  // univers.oin = 0x71003FF9
+    {
+        SND_MdFPlay(0);
+        SND_MdFPlay(2);
+    }
+    f_time_attaque = TIME_Get();
+    AI_TrackCurChangeNow("Spirale_Domz_spd_apparition");  // Spirale_Domz_spd_apparition = 0x32000198
+}

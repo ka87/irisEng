@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("Dark_Trooper_DT_exec_clean");  // Dark_Trooper_DT_exec_clean = 0x72005BF0
+AI_TrackChange(0, "Dark_Trooper_DT_mode_destroy");  // Dark_Trooper_DT_mode_destroy = 0x72004EE6
+AI_TrackStop(1);
+AI_TrackStop(2);
+AI_TrackStop(3);
+AI_TrackStop(4);
+AI_CBDel(o_me, 2, "Dark_Trooper_DT_exec_after_rec");  // Dark_Trooper_DT_exec_after_rec = 0x72002646
+AI_CBDel(o_me, 3, "Dark_Trooper_DT_exec_after_blend");  // Dark_Trooper_DT_exec_after_blend = 0x72004CF0
+if (des_SF_mort)
+{
+    if (des_SF_mort > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+    }
+}
+OBJ_CapaSet(4, -1 - 4);
+OBJ_FlagInvisibleSet(1);
+COL_ColMapActivationSet(0, -1);
+COL_ColSetActivationSet(0, -1);
+returntrack;

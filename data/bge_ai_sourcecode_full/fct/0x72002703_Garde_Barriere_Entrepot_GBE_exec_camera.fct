@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_Z_aircraft;
+float tf_Z_me;
+
+if (@"_PJ_Camera.gao" o_gencam_mario && @"_PJ_Camera.gao" o_gencam_mario != o_aircraft)  // _PJ_Camera.gao = 0x71003F56
+{
+    return;
+}
+if (!(@"_PJ_CameraNew.gao" OBJ_FlagsControlGet() & 4194304))  // _PJ_CameraNew.gao = 0x3D002FBA
+{
+    return;
+}
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"_PJ_Camera.gao" current_camera_mode = 0;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" o_gencam_mario = o_aircraft;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" i_canuserctrl = 1;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" i_canusercut = 1;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" cam_i_priority = 2000;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" i_test_vis = 1;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" f_focal_gc = 1.6;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" f_dist_cut = 30.0;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" f_ideal_dist = 30.0;  // _PJ_Camera.gao = 0x71003F56
+if (MATH_VecDotProduct(@"_PJ_Camera.gao" OBJ_PosGet() - OBJ_PosGet(), OBJ_HorizonGet()) > 0)  // _PJ_Camera.gao = 0x71003F56
+{
+    tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), OBJ_HorizonGet(), 0.5);
+    MATH_VecSetHorzNormalize(tv_temp);
+}
+else
+{
+    tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), -OBJ_HorizonGet(), 0.5);
+    MATH_VecSetHorzNormalize(tv_temp);
+}
+@"_PJ_Camera_Target.gao" v_offset_sight_mario = cvector(0, 0, 5);  // _PJ_Camera_Target.gao = 0x35006499
+@"_PJ_Camera_Target.gao" f_speed_trans = 10;  // _PJ_Camera_Target.gao = 0x35006499
+@"_PJ_Camera_Target.gao" o_followed_actor1 = o_aircraft;  // _PJ_Camera_Target.gao = 0x35006499
+@"_PJ_Camera.gao" f_ideal_Z = @"_PJ_Aircraft.gao" OBJ_PosGet().z + 5;  // _PJ_Camera.gao = 0x71003F56; _PJ_Aircraft.gao = 0x7100BBDC
+@"_PJ_Camera.gao" f_inertie = 20;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" v_ideal_axis = tv_temp;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" f_AngleZ = 0.4;  // _PJ_Camera.gao = 0x71003F56

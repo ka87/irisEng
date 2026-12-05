@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_my_pos;
+float tf_offset;
+
+if (i_flag_on_coule)
+{
+    if (OBJ_PosGet().z < f_water_Z - 100.0)
+    {
+        m_msg.msg_id = 43;
+        m_msg.msg_int1 = 1;
+        MSG_Send(m_msg);
+    }
+    v_water_force = MATH_VecBlend(v_water_force, cvector(0, 0, 0), TIME_GetDt());
+    des_v_friction = MATH_VecBlend(des_v_friction, cvector(1.0, 2.0, 1.0), 4.0 * TIME_GetDt());
+    DYN_FrictionVectorSet(des_v_friction);
+    return;
+}
+else
+{
+    if (f_water_Z == -1000000000)
+    {
+        v_water_force = cvector(0, 0, 0);
+    }
+    else
+    {
+        tv_my_pos = OBJ_PosGet();
+        tf_offset = MATH_FloatMax(f_water_Z - (tv_my_pos.z + des_f_Z_water_offset), 0);
+        v_water_force = cvector(0, 0, tf_offset * 20);
+    }
+}
+if (TIME_Elapsed(f_time_ground_col, 0.3))
+{
+    if (v_water_force.z)
+    {
+        des_v_friction.z = 8;
+    }
+    else
+    {
+        des_v_friction.z = 0;
+    }
+}
+else
+{
+    des_v_friction.z = 0;
+}
+DYN_FrictionVectorSet(des_v_friction);

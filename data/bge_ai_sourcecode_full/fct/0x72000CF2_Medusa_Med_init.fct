@@ -1,0 +1,257 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF_value;
+int ti_SF;
+int ti_i;
+int ti_type;
+message tm_msg;
+
+o_me = OBJ_Me();
+OBJ_FlagsIdentitySet(64, 0);
+if (i_type_meduse == 2)
+{
+    ti_type = 13;
+}
+else
+{
+    ti_type = 20;
+}
+o_me.des_int3 = 0;
+o_me.des_float1 = 0;
+o_me.des_float2 = 0;
+if (i_type_meduse == 2)
+{
+    OBJ_InfoPhotoParamSet(4, ti_type, 0, 0, 0.05, 1, 0.5, 0.5);
+}
+else
+{
+    OBJ_InfoPhotoParamSet(4, ti_type, 0, 0, 0.05, 1, 0.5, 0.75);
+}
+OBJ_InfoPhotoSphereOffsetSet(cvector(0, 0, 0.5));
+OBJ_InfoPhotoInfoOffsetSet(cvector(0, 0, 0.5));
+if (des_SF_mort > 0)
+{
+    ti_SF_value = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF_value = 0;
+}
+if (ti_SF_value)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+if (o_activateur_apparition && @o_activateur_apparition AI_IsModel("<0x72000CF9>"))
+{
+    ti_SF = @o_activateur_apparition des_SF_mort;
+    if (ti_SF > 0)
+    {
+        ti_SF_value = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_SF);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF_value = 0;
+    }
+    if (ti_SF_value)
+    {
+        if (des_SF_mort > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+        }
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        stop;
+    }
+}
+local_int_48 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_44 = 0; local_int_44 < @"INV_manager.gao" i_Animals_Nb; local_int_44++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_44] == o_me)  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_44 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = o_me;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_etage << 8) + ti_type;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+COL_ZoneSizeSet(6, cvector(1.5, 1.5, 1.5));
+if (i_type_meduse == 2)
+{
+    f_scale = MATH_RandFloat(0.6, 0.8);
+    f_energie_max = 20;
+}
+else
+{
+    f_scale = MATH_RandFloat(1.2, 1.4);
+    f_energie_max = 20 * 3;
+}
+f_energie_courante = f_energie_max;
+if (des_f_dist_attack != 100000000000000.0)
+{
+    des_f_dist_attack *= des_f_dist_attack;
+}
+o_visual = ANI_CanalObjectGet(0);
+if (!o_visual)
+{
+    DBG_Error("Pas de shape, PB !!!");
+}
+ANI_ShapeSelect(0, i_type_meduse - 1);
+COL_PrioritySet(-1);
+o_visual = ANI_CanalObjectGet(0);
+@o_visual OBJ_MorphDataSet(0, 2, 0);
+@o_visual OBJ_MorphDataSet(0, 3, 1);
+@o_visual OBJ_MorphDataSet(0, 7, 2);
+@o_visual OBJ_MorphDataSet(0, 8, 3);
+@o_visual OBJ_MorphDataSet(0, 9, 4);
+@o_visual OBJ_MorphDataSet(0, 10, 5);
+@o_visual OBJ_MorphDataSet(0, 0, 6);
+@o_visual OBJ_MorphDataSet(0, 6, 7);
+@o_visual OBJ_MorphDataSet(0, 7, 8);
+@o_visual OBJ_MorphDataSet(0, 8, 9);
+@o_visual OBJ_MorphDataSet(0, 9, 10);
+@o_visual OBJ_MorphDataSet(0, 10, 11);
+@o_visual OBJ_MorphDataSet(0, 0, 12);
+@o_visual OBJ_MorphDataSet(0, 4, 13);
+@o_visual OBJ_MorphDataSet(0, 8, 14);
+@o_visual OBJ_MorphDataSet(0, 9, 15);
+@o_visual OBJ_MorphDataSet(0, 10, 16);
+@o_visual OBJ_MorphDataSet(0, 0, 17);
+@o_visual OBJ_MorphDataSet(0, 5, 18);
+ANI_ShapeSelect(0, i_type_meduse);
+i_nb_bzz = 1;
+ao_bzz_tab[0] = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+for (ti_i = 0; ti_i < 8; ti_i++)
+{
+    if (@"univers.oin" Perso_ID_actor[ti_i] && (@"univers.oin" Perso_ID_world_ID[ti_i] == @"univers.oin" world_ID && @"univers.oin" Perso_ID_status[ti_i] != 2))  // univers.oin = 0x71003FF9
+    {
+        ao_bzz_tab[i_nb_bzz] = @"univers.oin" Perso_ID_actor[ti_i];  // univers.oin = 0x71003FF9
+        i_nb_bzz++;
+    }
+}
+o_visual = ANI_CanalObjectGet(0);
+@o_visual OBJ_MorphDataSet(0, 2, 0);
+@o_visual OBJ_MorphDataSet(0, 3, 1);
+@o_visual OBJ_MorphDataSet(0, 7, 2);
+@o_visual OBJ_MorphDataSet(0, 8, 3);
+@o_visual OBJ_MorphDataSet(0, 9, 4);
+@o_visual OBJ_MorphDataSet(0, 10, 5);
+@o_visual OBJ_MorphDataSet(0, 0, 6);
+@o_visual OBJ_MorphDataSet(0, 6, 7);
+@o_visual OBJ_MorphDataSet(0, 7, 8);
+@o_visual OBJ_MorphDataSet(0, 8, 9);
+@o_visual OBJ_MorphDataSet(0, 9, 10);
+@o_visual OBJ_MorphDataSet(0, 10, 11);
+@o_visual OBJ_MorphDataSet(0, 0, 12);
+@o_visual OBJ_MorphDataSet(0, 4, 13);
+@o_visual OBJ_MorphDataSet(0, 8, 14);
+@o_visual OBJ_MorphDataSet(0, 9, 15);
+@o_visual OBJ_MorphDataSet(0, 10, 16);
+@o_visual OBJ_MorphDataSet(0, 0, 17);
+@o_visual OBJ_MorphDataSet(0, 5, 18);
+OBJ_ZoomSet(f_scale);
+OBJ_RotateLocalZ(MATH_RandFloat(0, 6.283185));  // gold's constant; 2*pi rounded, not the nearest float
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_FlagsTypeSet(2, 0);
+COL_LODSet(1, 1);
+COL_CrossableSet(16 + 32, 64 + 1);
+COL_ZoneSizeSet(0, cvector(0.5, 0.5, 0.5) / f_scale);
+COL_ZonePosSet(0, cvector(0, 0, 0.5) / f_scale);
+COL_ZoneSizeSet(1, cvector(0.75, 0.75, 0.75) / f_scale);
+COL_ZonePosSet(1, cvector(0, 0, 0.5) / f_scale);
+COL_ColSetActivationSet(-1, 0);
+COL_ColMapActivationSet(0, -1);
+f_traction_force = MATH_RandFloat(1, 2);
+f_angle = MATH_RandFloat(0, 6.283185);  // gold's 2*pi
+if (i_type_meduse != 4)
+{
+    GFX_Halo_4 = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_4, 4, 1);
+    GFX_MaterialSet(GFX_Halo_4, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_4, 21002, 1);
+    GFX_Seti(GFX_Halo_4, 21103, 1);
+    GFX_Seti(GFX_Halo_4, 21101, 0x8028FF28);
+    GFX_Setf(GFX_Halo_4, 21000, 0.35 * i_type_meduse);
+}
+local_int_44 = OBJ_Me().des_flags;
+local_int_44 &= ~0xFFFFF000;
+local_int_44 |= 0;
+OBJ_Me().des_flags = local_int_44;
+if (i_type_meduse == 4)
+{
+    local_int_44 = o_me.des_flags;
+    local_int_44 &= ~0;
+    local_int_44 |= 134217728 + 262144;
+    o_me.des_flags = local_int_44;
+}
+else
+{
+    local_int_44 = o_me.des_flags;
+    local_int_44 &= ~0;
+    local_int_44 |= 134217728;
+    o_me.des_flags = local_int_44;
+}
+if (MATH_RandFloat(0, 1) < des_f_nutrille_proba)
+{
+    o_nutrille = @"DUP_Nutrille.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_Nutrille.gao = 0x72000DB3
+    OBJ_RegisterKill(o_nutrille, o_nutrille);
+    @o_nutrille g_int_60 = 1;
+    @o_nutrille g_float_1C = 20;
+    @o_nutrille OBJ_FlagInvisibleSet(0);
+    @o_nutrille OBJ_FlagInactiveSet(1);
+}
+else
+{
+    o_nutrille = 0;
+}
+if (des_i_ouverte || des_flying_saucer)
+{
+    f_morph_progression = 7.0 + MATH_RandFloat(0, 5.0);
+}
+else
+{
+    f_morph_progression = 1.0;
+}
+tag_change_type = -1;
+v_init_pos = OBJ_PosInitGet();
+AI_TrackChange(3, "Medusa_Med_exec_set_morph_progression");  // Medusa_Med_exec_set_morph_progression; Medusa_Med_exec_set_morph_progression = 0x72000D01
+AI_CBAdd(o_me, 2, "Medusa_Med_exec_after");  // Medusa_Med_exec_after = 0x72000D38
+AI_CBAdd(o_me, 3, "Medusa_Med_exec_after");  // Medusa_Med_exec_after = 0x72000D38
+if (i_type_meduse != 4)
+{
+    AI_CBAdd(OBJ_Me(), 0, "Medusa_Med_Bdisp");  // Medusa_Med_Bdisp; Medusa_Med_Bdisp = 0x26003597
+    AI_CBAdd(OBJ_Me(), 1, "Medusa_Med_Adisp");  // Medusa_Med_Adisp; Medusa_Med_Adisp = 0x26003598
+}
+v_normale_sol = cvector(0, 0, 1);
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 2)
+    {
+        f_init_rotation_speed = MATH_RandFloat(4, 8);
+        f_rotation_speed = f_init_rotation_speed;
+        if (tm_msg.msg_int1)
+        {
+            i_nb_max_rebonds = 0;
+            f_impulsion_hauteur = tm_msg.msg_float1;
+            v_dest_pos = tm_msg.msg_vec1;
+            v_init_speed = cvector(0, 0, 0);
+        }
+        else
+        {
+            v_dest_pos = cvector(0, 0, 0);
+            v_init_speed = tm_msg.msg_vec1;
+        }
+        AI_TrackCurChangeNow("Medusa_Med_mode_projectile");  // Medusa_Med_mode_projectile = 0x72000D7D
+    }
+    tm_msg = MSG_Get();
+}
+f_offset_meduse = MATH_RandFloat(0, 5);
+AI_TrackCurChangeNow("Medusa_Med_mode_naissance");  // Medusa_Med_mode_naissance; Medusa_Med_mode_naissance = 0x72000CF4

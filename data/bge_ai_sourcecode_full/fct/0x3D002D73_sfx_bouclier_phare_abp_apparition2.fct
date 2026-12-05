@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_m;
+float tf_p;
+int ti_i;
+int j;
+color col;
+color col1;
+
+i_after = 0;
+if (!i_cine)
+{
+    if (!des_f_time3)
+    {
+        tf_m = 1.29;
+    }
+    else
+    {
+        tf_m = MATH_FloatBlend(1.0, 1.29, (TIME_Get() - f_time) / des_f_time3);
+    }
+    f_transparency_coef = 1.29 - tf_m;
+    OBJ_MorphProgSet(0, tf_m);
+    @des_o_dome OBJ_FlagInvisibleSet(0);
+    @des_o_dome OBJ_MorphProgSet(0, tf_m);
+}
+else
+{
+    tf_m = OBJ_MorphProgGet(0);
+    f_transparency_coef = 1.29 - tf_m;
+    tf_p = 1.0 - f_transparency_coef;
+    tf_p *= 2.0;
+    f_transparency_coef = 1.0 - tf_p;
+    @des_o_dome OBJ_FlagInvisibleSet(0);
+    @des_o_dome OBJ_MorphProgSet(0, tf_m);
+    des_f_time3 = 100000.0;
+}
+AI_Execute("sfx_bouclier_phare_sbp_exec_pos");  // sfx_bouclier_phare_sbp_exec_pos = 0x3D002D64
+if (!des_f_time3)
+{
+    col = 0;
+    col1 = 0;
+}
+else
+{
+    col = COLOR_Blend(c_col_plaques, 0, (TIME_Get() - f_time) / (des_f_time3 * 0.5));
+    col1 = COLOR_Blend(c_col_plaques1, 0, (TIME_Get() - f_time) / (des_f_time3 * 0.5));
+}
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    GFX_Seti(des_ai_eclaire[ti_i], 2102, col);
+    GFX_Setv(des_ai_eclaire[ti_i], 2201, des_v_pos[ti_i]);
+    GFX_Seti(i_idhalo1[ti_i], 21101, col1);
+}
+AI_Execute("sfx_bouclier_phare_sbp_exec_pos");  // sfx_bouclier_phare_sbp_exec_pos = 0x3D002D64
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    GFX_Setv(i_idhalo[ti_i], 21200, des_v_pos[ti_i]);
+    GFX_Setf(i_idhalo[ti_i], 21000, MATH_RandFloat(12.0, 15.0));
+}
+if (i_cine && !OBJ_CapaTest(4) || (!i_cine && !TIME_Elapsed(f_time, des_f_time3)))
+{
+    return;
+}
+if (OBJ_CapaTest(8))
+{
+    i_cine = 0;
+    OBJ_CapaSet(0, 8);
+    des_f_time0 = m_time0;
+    des_f_time1 = m_time1;
+    des_f_time2 = m_time2;
+    des_f_time3 = m_time3;
+}
+f_time = TIME_Get();
+if (!i_cine && des_f_time3)
+{
+    local_message_18.msg_id = 30;
+    local_message_18.msg_int1 = 0;
+    local_message_18.msg_int2 = 4502;
+    local_message_18.msg_float1 = 2.0;
+    local_message_18.msg_vec1 = cvector(0, 0, 0);
+    local_message_18.msg_vec2 = cvector(0, 0, 0);
+    local_message_18.msg_sender = 0;
+    local_message_18.msg_gao = 0;
+    @des_o_texte MSG_Send(local_message_18);
+}
+AI_TrackCurChangeNow("sfx_bouclier_phare_sbp_wait_eteind");  // sfx_bouclier_phare_sbp_wait_eteind = 0x3D002D74

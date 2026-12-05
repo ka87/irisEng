@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_queue_pos;
+int ti_i;
+
+v_speed = DYN_SpeedGetVector();
+tv_queue_pos = @o_queue OBJ_PosGet();
+v_queue_speed = (tv_queue_pos - v_queue_last_pos) / TIME_GetDt();
+v_queue_last_pos = tv_queue_pos;
+v_me_to_enemy = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+MATH_VecSetHorzNormalize(v_me_to_enemy);
+if (OBJ_PosGet().z < -22)
+{
+    for (ti_i = 0; ti_i < 20; ti_i++)
+    {
+        if (des_wp_tab[ti_i])
+        {
+            @des_wp_tab[ti_i] OBJ_FlagInactiveSet(0);
+            @des_wp_tab[ti_i] OBJ_PagGeneratorFreqSet(1, 2);
+            i_nb_wp = ti_i + 1;
+            v_centre_arene_pos += @des_wp_tab[ti_i] OBJ_PosGet();
+        }
+        else
+        {
+            break;
+        }
+    }
+    v_centre_arene_pos /= ti_i;
+    ti_i = ARR_ObjNearestOfPoint(des_wp_tab[0], i_nb_wp, v_centre_arene_pos);
+    o_center_wp = des_wp_tab[ti_i];
+    v_centre_arene_pos = @o_center_wp OBJ_PosGet();
+    o_me.des_int3 = 30 + (4 << 24);
+    des_o_oeil_gauche.des_int3 = 0;
+    des_o_oeil_gauche.des_flags = 0;
+    des_o_oeil_droit.des_int3 = 0;
+    des_o_oeil_droit.des_flags = 0;
+    AI_TrackChange(1, "Big_Snake_BS_reflex");  // Big_Snake_BS_reflex = 0x72000995
+    AI_TrackCurChangeNow("Big_Snake_BS_mode_hit_my_tail");  // Big_Snake_BS_mode_hit_my_tail = 0x720009DD
+}
+v_hor_sight = OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+MATH_VecSetHorzNormalize(v_hor_sight);
+AI_Execute("Big_Snake_BS_exec_S_B");  // Big_Snake_BS_exec_S_B = 0x720009A5

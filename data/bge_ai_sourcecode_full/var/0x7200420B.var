@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 32 model variable(s)
+
+// declaration order: 14 10 4 13 19 6 5 26 29 27 7 18 11 9 24 20 23 22 17 8 30 25 21 1 15 12 31 2 16 3 28 32
+
+int des_SF_activation = 2668;
+int des_SF_desactivation = 2452;
+object des_SFX_Sun;
+object des_o_wp[5];
+float des_f_rot_speed = 1.0;
+float des_f_angle_obscure = 0.25;
+float des_Z_offset = 2.0;
+int des_halo_2 = 1;  // flags 0x0002
+int des_halo_3 = 1;  // flags 0x0002
+float des_f_flash_extrude = 1.0;
+float des_f_light_length = 300.0;
+int des_halo_detail = 10;
+color des_c_halo = 0xFF060B0D;
+float des_f_halo_angle = 0.029999999329447746;
+object o_son_lumiere;
+private int i_nb_wp;
+private int i_wp_index;
+private int i_flag_en_mode_look;
+private float f_angle;
+private float af_angle[5];
+private float f_dist_to_cam;
+private float f_Halo_color;
+private float f_time_light_ON;
+private object o_camera;
+private color c_flash_color;
+private int GFX_Halo = -1;
+private int GFX_Halo_2 = -1;
+private int GFX_Halo_3 = -1;
+private int GFX_Flash = -1;
+private int i_snd_loop = -1;
+private int i_snd_loop2 = -1;
+private int i_snd_loop3 = -1;
+
+function track0 = "SFX_Phare_SFX_Phare_init";  // SFX_Phare_SFX_Phare_init = 0x7200420A

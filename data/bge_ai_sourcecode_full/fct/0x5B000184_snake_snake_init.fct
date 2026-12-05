@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector tv_temp;
+
+OBJ_CustomBitsSet(0, 65280);
+if (des_i_skeleton)
+{
+    i = 0;
+    while (i < des_i_numbones + des_i_numdeshie)
+    {
+        ao_obj[i] = ANI_CanalObjectGet(ai_canaux[i]);
+        i++;
+    }
+}
+i = 1;
+while (i < des_i_numbones)
+{
+    tv_temp = @ao_obj[i] OBJ_PosGet() - @ao_obj[i - 1] OBJ_PosGet();
+    af_lenos[i] = MATH_VecNorm(tv_temp);
+    i++;
+}
+if (des_i_skeleton)
+{
+    OBJ_FlagsIdentitySet(0, 4194304);
+    i = 0;
+    while (i < des_i_numbones + des_i_numdeshie)
+    {
+        @ao_obj[i] OBJ_FlagsIdentitySet(0, 4194304);
+        i++;
+    }
+}
+i_init_faite = 1;
+AI_TrackCurStop();

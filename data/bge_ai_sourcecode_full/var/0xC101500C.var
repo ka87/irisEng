@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_obj_detect = "_PJ_Enterprise.gao";  // flags 0x4F78; _PJ_Enterprise.gao = 0x71003F3E
+object o_laser = "DUP_DCA_Laser_Flotte@c2ee880.gao";  // DUP_DCA_Laser_Flotte@c2ee880.gao = 0xC1014A59
+float des_f_dist_text2 = 5000.0;  // flags 0x7874
+float des_f_dist_shoot = 3500.0;  // flags 0x0517
+float des_f_dist = 6500.0;

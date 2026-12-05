@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_entree_1 = "ES_55_2_entree_sortie_WP.gao";  // flags 0x05CB; ES_55_2_entree_sortie_WP.gao = 0xC1001A22
+object o_entree_2 = "ES_55_3_entree_sortie_WP.gao";  // ES_55_3_entree_sortie_WP.gao = 0xC10019C0
+float f_volume_fight = 0.5;

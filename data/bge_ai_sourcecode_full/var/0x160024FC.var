@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private float des_f_epaisseur_faisceau = 1.7715610265731812;  // flags 0x0065
+int des_i_decors = 1;  // flags 0xFCFC
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x5F6F; SFX_light&smoke.gao = 0x62000F8F
+float des_i_samples = 3.993000030517578;  // flags 0x7463
+saveal reinit int des_i_numdest = 3;  // flags 0x00FC
+int des_i_generator = 1;  // flags 0x656C
+int des_i_canreflect = 1;  // flags 0xFC00
+int des_i_type = 1;  // flags 0x735F
+object des_ao_dest[20] = ("WP_rec2.gao", "WP_em03.gao", "WP_rec4.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x696E; WP_rec2.gao = 0x1600250A; WP_em03.gao = 0x16002507; WP_rec4.gao = 0x16002510
+int des_i_spark = 2;

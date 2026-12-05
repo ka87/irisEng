@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private int i_key = 7;
+int SF_destruction = 1078;
+private text TXT_encart = text(1912604245, 39);
+int i_test_touche = 1;  // flags 0x0008
+private float f_delai_attente_autre_txt = 0.10000000149011612;
+object o_zone = "Encart_RUN.gao";  // Encart_RUN.gao = 0x26003D5F

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_o_acteur_suividesyeux = 0;
+if (@"GST_Board_panel.gao" OBJ_CustomBitsTest(2048) && @"GST_Board_panel.gao" o_dialogue_actor == OBJ_Me() || (i_regarde_si_talk && i_talk_propose))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    des_o_acteur_suividesyeux = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    des_f_RT_vitesse_de_rotation = 0.1;
+    des_i_RT_flags = 0x80000000 + 65536;
+}

@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+vector tv_pos;
+text txt_txt;
+object to_me;
+
+if (SF_Detruite)
+{
+    if (SF_Detruite > 0)
+    {
+        if (SF_Detruite >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Detruite - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Detruite);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        OBJ_Destroy();
+    }
+}
+if (!des_sound_event_pos)
+{
+    des_sound_event_pos = OBJ_Me();
+}
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_DrawMaskSet(8, 0);
+OBJ_FlagsTypeSet(2, 0);
+tv_pos = GRID_PosGet(OBJ_PosGet());
+tv_pos.z = OBJ_PosGet().z;
+OBJ_PosSet(tv_pos);
+if (tag_etage_force == -1)
+{
+    tag_etage_force = 0;
+}
+txt_txt = TEXT_Get(0xD00028B6, 13);
+to_me = OBJ_Me();
+to_me.des_flags = 64;
+to_me.des_text1 = txt_txt;
+tag_change_type = 1;
+AI_Execute("Caisse_Sol_Materia_CS_TagOn");  // Caisse_Sol_Materia_CS_TagOn = 0x2600372C
+AI_TrackCurChangeNow("Caisse_Sol_Materia_CS_Go");  // Caisse_Sol_Materia_CS_Go = 0x26003733

@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+int ti_loop;
+int ti_status;
+
+if (SF_a_tester > 0)
+{
+    if (SF_a_tester >= 10000)
+    {
+        ti_status = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_a_tester - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_status = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_a_tester);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_status = 0;
+}
+if (ti_status)
+{
+    ti_loop = 0;
+    while (ti_loop < 10)
+    {
+        if (SF_a_VRAI[ti_loop] > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_a_VRAI[ti_loop]);  // univers.oin = 0x71003FF9
+        }
+        if (SF_a_FAUX[ti_loop] > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_a_FAUX[ti_loop]);  // univers.oin = 0x71003FF9
+        }
+        ti_loop++;
+    }
+    if (SF_Destroy_if_test_ok)
+    {
+        if (!delay_not_first_trame || !first_trame)
+        {
+            TIME_Wait(f_wait_before_destroy);
+        }
+        OBJ_Destroy();
+    }
+}
+first_trame = 0;
+if (SF_Destroy_on_init)
+{
+    OBJ_Destroy();
+}

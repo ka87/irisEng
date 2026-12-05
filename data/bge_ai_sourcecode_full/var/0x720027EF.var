@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object acteur_musique_fight = "_PJ_Sally.gao";  // flags 0xC022; _PJ_Sally.gao = 0x71003F5A
+int des_reinit_if_secinvisible;  // flags 0x4020
+object des_o_alarme = "Detectocapa_WP.gao";  // Detectocapa_WP.gao = 0xC1001F1A
+int des_i_can_cine = 1;  // flags 0xBC7E
+int des_SF_mort = 4098;  // flags 0x4020
+object des_o_zone_safe[10] = ("DEC_1_6_cercueil_part03_NEW.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // DEC_1_6_cercueil_part03_NEW.gao = 0x02005D5A
+int des_death_mode = 1;  // flags 0x3F9F
+object des_o_wp_bv_garde = "PNJ_gardien2_BV_WP.gao";  // flags 0x4020; PNJ_gardien2_BV_WP.gao = 0xC1001A34
+object des_o_laser = "DUP_Gardien_Laser.gao";  // DUP_Gardien_Laser.gao = 0x720027E7
+object des_o_cinetexte = "TXT_Garde.gao";  // flags 0xBC7E; TXT_Garde.gao = 0x72004CD2
+int tag_etage_force;  // flags 0x4020
+object des_o_planton_wp[10] = ("PNJ_gardien2_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_gardien2_WP.gao = 0x02005D06

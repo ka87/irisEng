@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_temp;
+float time;
+
+OBJ_CapaSet(0, 256);
+time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (TIME_Elapsed(f_time_mine, 4) || MATH_VecNorm(OBJ_PosGet() - v_pos_togo) < 30)
+{
+    f_time_mine = TIME_Get();
+    v_pos_togo = @des_o_wp_de_base BV_RandomPosGet(0);
+    v_pos_togo.z = MATH_RandFloat(30, 40);
+}
+tv_temp = v_pos_togo - OBJ_PosGet();
+tv_temp = MATH_VecBlend(DYN_SpeedGetVector(), tv_temp, 4 * TIME_GetDt());
+if (MATH_VecNorm(tv_temp) > 40)
+{
+    MATH_VecSetNorm(tv_temp, 40);
+}
+DYN_SpeedSetVector(tv_temp);
+if (AI_MainActorGet(0) == "_PJ_Aircraft.gao")  // _PJ_Aircraft.gao = 0x7100BBDC
+{
+    tv_temp = @"_PJ_Aircraft.gao" OBJ_PosGet() - @des_o_wp_de_base OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+    if (MATH_VecNorm(tv_temp) < des_f_dist_att)
+    {
+        AI_TrackCurChange("Garde_Barriere_Mine_GBM_attaque");  // Garde_Barriere_Mine_GBM_attaque = 0x3D000DA5
+    }
+}

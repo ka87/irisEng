@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+vector visee;
+vector visee1;
+object to_mur_devant;
+float f;
+float basez;
+
+f_timedynplan = TIME_Get();
+tv_temp = @des_o_viseedynplan OBJ_PosGet();
+basez = tv_temp.z;
+tv_temp1 = des_v_offsetviseedynplan;
+tv_temp1.x = 0;
+tv_temp1.y = 0;
+visee = tv_temp + des_v_offsetviseedynplan;
+visee1 = tv_temp + tv_temp1;
+basez += des_f_zdynplan;
+if (des_i_dynplanviseedyn)
+{
+    des_v_dynplanvisee = cvector(0, 0, 0);
+}
+else
+{
+    des_i_dynplanviseedyn = 1;
+    des_v_dynplanvisee = @des_o_viseedynplan OBJ_PosGet();
+}
+if (!MATH_VecNull(des_v_sightdynplan))
+{
+    tv_temp1 = des_v_sightdynplan;
+    tv_temp1.z = 0;
+    des_v_sightdynplan = cvector(0, 0, 0);
+}
+else
+{
+    tv_temp1 = OBJ_PosGet() - @o_followed_actor OBJ_PosGet();
+    tv_temp1.z = 0;
+}
+MATH_VecSetNorm(tv_temp1, des_f_distdynplan);
+for (f = 0.392699; f < 6.283185; f += 0.392699)  // gold's constants; pi/8 and 2*pi rounded, not the nearest floats
+{
+    v_posdynplan = visee + tv_temp1;
+    v_posdynplan.z = basez;
+    to_mur_devant = @"_PJ_Sally.gao" COL_RayObject_Vector(visee1, v_posdynplan - visee1, 256, 2, 0, 1);  // _PJ_Sally.gao = 0x71003F5A
+    DBG_RenderVector(visee1, v_posdynplan - visee1, 16711680);
+    if (!to_mur_devant)
+    {
+        return;
+    }
+    tv_temp1 = MATH_VecRotate(tv_temp1, cvector(0, 0, 1.0), 0.392699);  // gold's pi/8
+}

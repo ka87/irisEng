@@ -1,0 +1,129 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_caisse_speed;
+vector tv_top_caisse;
+float tf_coef;
+float tf_dist;
+float tf_delai_contact;
+
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    v_axe_last_pos = OBJ_PosGet();
+    f_time_start_wait = TIME_Get();
+    i_orientation_mode = -1;
+    f_blend_speed = 0.0;
+    f_time_push = 0.0;
+    return;
+}
+if (OBJ_FlagsControlGet() & 131072)
+{
+    f_time_start_wait += TIME_GetDt();
+    f_time_compute += TIME_GetDt();
+    if (f_time_move)
+    {
+        f_time_move += TIME_GetDt();
+    }
+    if (f_time_push)
+    {
+        f_time_push += TIME_GetDt();
+    }
+    return;
+}
+if (!@o_waypoint_pop COL_BVObjectObject(o_caisse))
+{
+    AI_CBDel(o_caisse, 2, "Grue_Magnetique_GM_mode_go_pop");  // Grue_Magnetique_GM_mode_go_pop = 0x720004AB
+    o_caisse = 0;
+    if (des_pag)
+    {
+        @des_pag OBJ_PagGeneratorFreqSet(1, 0);
+    }
+    AI_TrackChange(1, "Grue_Magnetique_GM_mode_go_repos");   // Grue_Magnetique_GM_mode_go_repos = 0x7200051E
+    return;
+}
+if (o_next_wp == o_waypoint_repos)
+{
+    if (COL_Pivot_BVCollide(o_next_wp))
+    {
+        o_next_wp = o_waypoint_pop;
+    }
+    else
+    {
+        f_time_start_wait = TIME_Get();
+    }
+}
+if (o_next_wp == o_waypoint_pop && !TIME_Elapsed(f_time_start_wait, des_delai_before_pop))
+{
+    v_caisse_last_pos = @o_caisse OBJ_PosGet() + (@o_caisse OBJ_BankingGet() * f_caisse_offset);
+    v_caisse_last_speed = cvector(0, 0, 0);
+    return;
+}
+if (o_next_wp == o_waypoint_pop)
+{
+    AI_Execute("Grue_Magnetique_GM_exec_compute_interception");   // Grue_Magnetique_GM_exec_compute_interception = 0x72004DC2
+    if (f_interception_delai == -1.0)
+    {
+        AI_CBDel(o_caisse, 2, "Grue_Magnetique_GM_mode_go_pop");  // Grue_Magnetique_GM_mode_go_pop = 0x720004AB
+        o_caisse = 0;
+        if (des_pag)
+        {
+            @des_pag OBJ_PagGeneratorFreqSet(1, 0);
+        }
+        AI_TrackChange(1, "Grue_Magnetique_GM_mode_go_repos");
+        return;
+    }
+    else
+    {
+        tf_delai_contact = f_interception_delai;
+        tv_pos = v_interception_dir;
+        tv_pos *= des_grue_speed * TIME_GetDt();
+    }
+}
+else
+{
+    tv_pos = @o_waypoint_repos OBJ_PosGet();
+    tv_pos -= OBJ_PosGet();
+    tf_dist = MATH_VecNorm(tv_pos);
+    if (tf_dist)
+    {
+        tv_pos /= tf_dist;
+        tv_pos *= des_grue_speed * TIME_GetDt();
+    }
+    tf_delai_contact = 100000000000000.0;
+    v_axe_last_pos = OBJ_PosGet();
+}
+if (tf_delai_contact > TIME_GetDt())
+{
+    tv_pos += v_axe_last_pos;
+    v_axe_last_pos = tv_pos;
+    if (!des_mode && o_next_wp == o_waypoint_pop)
+    {
+        tf_coef = MATH_FloatLimit(f_interception_delai / f_1st_interception_delai, 0.0, 1.0);
+        tf_coef *= 3.141593;   // gold's constant; pi rounded, not the nearest float
+        tf_coef = MATH_Sin(tf_coef);
+        tv_pos += cvector(0.0, 0.0, tf_coef);
+    }
+    OBJ_PosSet(tv_pos);
+}
+else
+{
+    if (o_next_wp == o_waypoint_pop)
+    {
+        tv_pos = @o_caisse OBJ_PosGet();
+        tv_pos += @o_caisse OBJ_BankingGet() * f_caisse_offset;
+        OBJ_PosSet(tv_pos);
+        AI_CBDel(o_caisse, 2, "Grue_Magnetique_GM_mode_go_pop");  // Grue_Magnetique_GM_mode_go_pop = 0x720004AB
+        if (des_mode)
+        {
+            AI_CBAdd(o_caisse, 2, "Grue_Magnetique_GM_mode_do_remplissage");   // Grue_Magnetique_GM_mode_do_remplissage = 0x7200056E
+        }
+        else
+        {
+            AI_CBAdd(o_caisse, 2, "Grue_Magnetique_GM_mode_go_push");   // Grue_Magnetique_GM_mode_go_push = 0x720004D0
+        }
+    }
+}
+AI_Execute("Grue_Magnetique_GM_exec_caisse_lourde");   // Grue_Magnetique_GM_exec_caisse_lourde = 0x72004DC4

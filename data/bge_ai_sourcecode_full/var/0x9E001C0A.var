@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+// declaration order: 5 9 10 16 1 4 11 14 2 3 13 8 7 17 12 18 6 15
+
+private object o_jeter_surki;  // flags 0x0009
+private float f_time;  // flags 0x0009
+private float f_time_life;  // flags 0x0009
+private vector v_axe;  // flags 0x0009
+private vector v_sens;  // flags 0x0009
+private int i_sound;  // flags 0x0009
+private vector v_direction;
+private int halo = -1;
+private int GFX_Lightning_1 = -1;
+private int GFX_Lightning_2 = -1;
+private float i_sin;
+private vector v_impact;
+private float f_coef = 1.0;
+private vector v_start_pos;
+private int i_start_etage;
+private object o_PAF;
+private int GFX_Halo;
+private float f_size;
+
+function track2 = "frisbee_fr_init";  // frisbee_fr_init = 0x9E001C08

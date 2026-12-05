@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_dist_near;  // flags 0x6527
+float des_f_traction = 400.0;  // flags 0x554F
+float des_f_dist_far = 30.0;  // flags 0x20E9
+int des_caisse;  // flags 0x656C
+int des_dist_mode = 1;  // flags 0x6769
+object des_gao_list[30] = ("_PJ_Aircraft.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // _PJ_Aircraft.gao = 0x7100BBDC

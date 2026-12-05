@@ -1,0 +1,95 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 86 model variable(s)
+
+// declaration order: 68 45 39 46 78 72 19 20 80 60 81 49 1 73 35 10 25 74 40 21 63 32 5 41 6 75 42 7 11 22 26 33 76 12 27 82 61 2 64 47 28 8 48 50 83 23 84 13 29 30 57 14 58 69 15 65 31 85 16 77 3 51 43 70 66 52 9 36 37 44 71 24 17 53 79 62 86 54 67 55 56 38 4 34 18 59
+
+int des_i_vendeur_ID;  // flags 0x0008
+int des_i_SF_show_lecteur_code;
+int des_i_SF_pay_x_pognes;
+int i_nb_pognes;
+int des_monaie;  // flags 0x0002
+int des_i_type = 1;  // flags 0x0002
+object des_o_ma_BV;
+object des_o_acteur_txt;
+int i_pas_la_peine_de_carte;  // flags 0x0002
+object des_o_perle;
+object des_o_mamago_repar;
+object des_o_mamago_decor;
+object des_o_mamago_decor1;
+object des_o_mamago_decor_f;
+object des_o_sound_mamago;
+int correspondance_valeur_objet;  // flags 0x0002
+int des_i_art_type[10];  // flags 0x0008
+object des_o_art_wp[10];  // flags 0x0008
+int des_i_art_qte[10];  // flags 0x0008
+int des_i_art_prix_vente[10];  // flags 0x0008
+int des_i_art_prix_achat[10];  // flags 0x0008
+int des_i_art_SF[10];  // flags 0x0008
+int des_i_art_if_SF[10];  // flags 0x0008
+int des_i_destinataire[10] = (8, 8, 8, 8, 8, 8, 8, 8, 8, 8);  // flags 0x0008
+int des_i_art_SELL_if_SF[10];  // flags 0x0008
+int des_i_TXT_index[10];  // flags 0x0008
+int des_i_TXT_index_vente[10];  // flags 0x0008
+object des_o_art_cacher1[10];
+object des_o_art_cacher2[10];
+object des_o_art_cacher3[10];
+object des_o_art_cacher4[10];
+object des_o_art_cacher5[10];
+object des_o_art_Prefetch[10];
+float des_f_dist_buy = 1.0;  // flags 0x0008
+float des_f_delai_remplacement = 2.0;  // flags 0x0008
+object des_o_lecteur_code;
+int i_interdit_pendant_mili_malad = 1;  // flags 0x0002
+float des_f_distance_talk = 2.0;
+float des_f_angle_talk = 180.0;
+int ai_conditions[20][4];
+text at_questionsReponses[20][2];  // flags 0x0008
+int ai_consequences[20][3];  // flags 0x0008
+int ai_consequences_plus[20][7];  // flags 0x0008
+int ai_grisage[20];  // flags 0x0008
+text at_question_reponse_OK[2];
+int i_dialogue_on;  // flags 0x0002
+private message m_dialogue;
+int Valide_Effet_1_Question = 1;  // flags 0x000A
+private object o_papa;
+private int i_talk_propose;  // flags 0x0003
+private float f_time_fin_talk;
+object des_o_cam_wp;
+private int i_SF_gestion_pognes = 997;
+private int i_nb_articles;
+private int i_last_art_index = -1;  // flags 0x0009
+private int i_flag_vente;  // flags 0x0009
+private int i_dialog_index;
+private int i_flag_talk;
+private int i_last_thune;
+private int i_transaction_done = 1;
+private int i_reset_to_do;  // flags 0x000B
+private int i_show_art[10];
+private int i_flag_je_desactive_la_camera;
+private float f_time_decompte;
+private float f_time_transaction_done;
+private message m_msg;
+int i_comportement;  // flags 0x0002
+object o_pos_acheteur[5];
+private int i_status1;
+private int i_status2;
+private float f_counter;
+int i_active_la_rotationtete;  // flags 0x0002
+float f_dist_regarde_sally;
+int i_ne_tourne_que_la_tete;  // flags 0x0002
+int i_regarde_si_talk = 1;  // flags 0x000A
+int des_i_type_acteur;  // flags 0x0002
+private object des_o_acteur_suividesyeux;
+private vector des_v_hauteur_cible = cvector(0.0, 0.0, 1.5);
+private int des_i_RT_flags;
+private float des_f_RT_vitesse_de_rotation = 0.15000000596046448;
+private int i_mamago_replique;
+private int i_swap_force;
+private int i_snd_loop = -1;
+int des_i_animaux = -1;
+int des_i_etage;
+float f_time_stop_mamago;
+
+function track2 = "Vendeur_Vendeur_init";  // Vendeur_Vendeur_init = 0x72000A2A

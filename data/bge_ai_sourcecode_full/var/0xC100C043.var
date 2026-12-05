@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3302;
+int des_i_look_interdit;
+private int des_i_SndMdf_Voix;  // flags 0x0003
+object des_o_actor_capa1 = "ACC_Pass_triangle_X1_take.gao";  // flags 0x0002; ACC_Pass_triangle_X1_take.gao = 0xC100C4CE
+int des_i_capa_test1 = 128;
+float des_f_Fadergroup = 1.0;
+int des_i_msg_ID = 55;
+int des_i_specialFlag_test2 = 3302;
+int des_i_inventaire_interdit;

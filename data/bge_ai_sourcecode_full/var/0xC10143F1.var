@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x6500; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_Mdisk_pos_HH.gao";  // ES_Mdisk_pos_HH.gao = 0xC10143FE
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x5F66; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+vector des_offset_aircraft = cvector(0.0, 0.0, 1.0);  // flags 0x6176
+object des_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+object des_pos_target = "_PJ_Sally.gao";  // flags 0x745F; _PJ_Sally.gao = 0x71003F5A
+object des_pos_camera = "CAM_lecteur_MDISK@de2bf18.gao";  // CAM_lecteur_MDISK@de2bf18.gao = 0xC10143F0
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x5F69; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 43;
+object des_pos_sally = "ES_Mdisk_153_SallyPos@de2d0b8.gao";  // ES_Mdisk_153_SallyPos@de2d0b8.gao = 0xC10143F5
+object des_pos_peyj = "ES_Mdisk_pos_P.gao";  // flags 0x635F; ES_Mdisk_pos_P.gao = 0xC10143FF
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_pos_aircraft = "WP_ZON_DOCK.gao";  // flags 0x5F69; WP_ZON_DOCK.gao = 0x72005A08
+int des_mode_mdisk = 1;  // flags 0x6300
+object des_mode_mdisk_put_here = "ES_Mdisk_disk@de2d9d8.gao";  // ES_Mdisk_disk@de2d9d8.gao = 0xC10143F6

@@ -1,0 +1,85 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_force;
+float tf_puissance;
+vector tv_force_recul;
+vector tv_pos;
+vector tv_pos1;
+int ti_ind;
+int ti_nb;
+float tf_rand;
+
+if (i_mode != 5)
+{
+    f_color_duration = 0;
+    local_int_38 = GFX_Add(9);
+    GFX_FlagSet(local_int_38, 0, 1);
+    GFX_FlagSet(local_int_38, 2, 1);
+    GFX_MaterialSet(local_int_38, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(local_int_38, 9000, 1.047198 * 2);  // gold's constant; pi/3 rounded, not the nearest float
+    GFX_Setf(local_int_38, 9001, 0.5);
+    GFX_Setf(local_int_38, 9002, 6.0);
+    GFX_Setf(local_int_38, 9003, 0.95);
+    GFX_Setf(local_int_38, 9004, 0.04);
+    GFX_Setf(local_int_38, 9005, 0.2);
+    GFX_Setf(local_int_38, 9006, 1.0);
+    GFX_Setf(local_int_38, 9007, 3.0);
+    GFX_Setf(local_int_38, 9008, 0.0);
+    GFX_Setf(local_int_38, 9009, 0.2);
+    GFX_Setf(local_int_38, 9010, 1.0);
+    GFX_Seti(local_int_38, 9100, 30);
+    GFX_Seti(local_int_38, 9101, 0xC06BAFE3);
+    GFX_Seti(local_int_38, 9102, 24);
+    GFX_Setv(local_int_38, 9200, OBJ_PosGet() + cvector(0, 0, 1.5));
+    GFX_Setv(local_int_38, 9201, OBJ_SightGet());
+    GFX_Setv(local_int_38, 9202, cvector(0.0, 0.0, -1));
+    o_NMI.des_flags &= ~4194304;
+    ti_force = i_paf_type & 7;
+    o_me.des_int2 = i_flag_order;
+    if (ti_force)
+    {
+        i_sens_paf++;
+        if (i_sens_paf > 6)
+        {
+            i_sens_paf = 4;
+        }
+        ACT_ActionSet(i_sens_paf);
+        tv_force_recul = v_paf_sens_coup;
+        if (i_paf_type & 0x80000000)
+        {
+            MATH_VecSetNorm(tv_force_recul, 3.0);
+        }
+        else
+        {
+            MATH_VecSetNorm(tv_force_recul, 4.0);
+        }
+        DYN_SpeedSetVector(tv_force_recul);
+        DYN_FrictionVectorSet(cvector(5.0, 5.0, 1.0));
+    }
+    i_mode_avt_paf = i_mode;
+    i_mode = 5;
+}
+if (ACT_ActionFinished())
+{
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(5.0, 5.0, 1.0));
+    ACT_ActionSet(0);
+    i_mode = i_mode_avt_paf;
+    tv_pos = OBJ_PosGet() - @WP_pos_combat OBJ_PosGet();
+    tv_pos.z = 0;
+    tv_pos1 = @o_NMI OBJ_PosGet() - @WP_pos_combat OBJ_PosGet();
+    tv_pos1.z = 0;
+    f_pos_dist = MATH_VecNorm(tv_pos) / MATH_VecNorm(tv_pos1);
+    v_paf_speed = cvector(0, 0, 0);
+    f_pos_dt = 0.0;
+    AI_TrackCurChange("PNJ_Spectre_sp_mode_combat");  // PNJ_Spectre_sp_mode_combat = 0x9E006691
+    return;
+}
+if (MATH_VecDotProduct(OBJ_PosGet() + (DYN_SpeedGetVector() * f_dt) - @WP_pos_combat OBJ_PosGet(), @o_NMI OBJ_PosGet() - @WP_pos_combat OBJ_PosGet()) < 0)
+{
+    OBJ_PosSet(@WP_pos_combat OBJ_PosGet());
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+}
+OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @o_NMI OBJ_PosGet() - OBJ_PosGet(), 6.0 * TIME_GetDt()), cvector(0, 0, 1));

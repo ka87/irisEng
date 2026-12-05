@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+float tf_time;
+
+f_time_crt = TIME_Get();
+f_time_total = 0;
+i_SND = -1;
+AI_TrackCurChange("Grillon_Cigales_gc_play");  // Grillon_Cigales_gc_play = 0x9E005B48

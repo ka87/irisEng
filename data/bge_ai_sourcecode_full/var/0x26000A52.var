@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int i_occupation_type[30] = (4, 4, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3EFF
+int des_i_animaux = 46;  // flags 0x3EFF
+network n_occupation_network = "waylink_Net_Pass_009.gao";  // flags 0x3E4C; waylink_Net_Pass_009.gao = 0x26000A4C
+int des_i_type_acteur = 1;  // flags 0x3E4C
+object o_occupation_pos[30] = ("Net_Pass_ExitTheMap2.gao", "Net_Pass_ExitTheMap2.gao", "Net_Pass_002.gao", "Net_Pass_ExitTheMap2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3EFF; Net_Pass_ExitTheMap2.gao = 0xC100B928; Net_Pass_002.gao = 0x26000AA0
+float f_occupation_hour[30] = (8.0, 12.600000381469727, 19.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x3EFF
+int des_i_sf_jesuisla = 10057;  // flags 0x3E4C
+int i_perso_foule_id = 2;
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_canal;
+vector tv_offset;
+
+if (!des_perso_a_suivre)
+{
+    return;
+}
+if (des_bone_a_suivre >= 0)
+{
+    to_canal = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+    if (to_canal)
+    {
+        if (!MATH_VecNull(des_v_offset))
+        {
+            tv_offset = @to_canal MATH_VecLocalToGlobal(des_v_offset);
+        }
+        else
+        {
+            tv_offset = cvector(0, 0, 0);
+        }
+        OBJ_PosSet(@to_canal OBJ_PosGet() + tv_offset);
+        OBJ_SightSet(@to_canal OBJ_SightGet());
+        return;
+    }
+}
+if (!MATH_VecNull(des_v_offset))
+{
+    tv_offset = @des_perso_a_suivre MATH_VecLocalToGlobal(des_v_offset);
+}
+else
+{
+    tv_offset = cvector(0, 0, 0);
+}
+OBJ_PosSet(@des_perso_a_suivre OBJ_PosGet() + tv_offset);
+OBJ_SightSet(@des_perso_a_suivre OBJ_SightGet());

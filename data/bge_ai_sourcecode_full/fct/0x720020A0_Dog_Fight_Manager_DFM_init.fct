@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_val;
+object to_obj;
+
+if (des_gameplay_manager)
+{
+    if (2789 > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (!ti_val)
+    {
+        returntrack;
+    }
+    ti_i = @des_gameplay_manager g_int_1A4;
+    to_obj = @des_gameplay_manager g_object_D0[ti_i];
+    if (!to_obj || @to_obj AI_IsModel("<0x72004C60>"))
+    {
+        returntrack;
+    }
+}
+OBJ_FlagsIdentitySet(32768, 0);
+for (ti_i = 0; ti_i < 10; ti_i++)
+{
+    if (des_o_ennemi[ti_i])
+    {
+        ao_ennemi[i_ennemi_nb] = des_o_ennemi[ti_i];
+        i_ennemi_nb++;
+    }
+    else
+    {
+        break;
+    }
+}
+if (des_gameplay_manager == 0)
+{
+    ao_ami[0] = AI_MainActorGet(0);
+    i_ami_nb = 1;
+}
+for (ti_i = 0; ti_i < 30; ti_i++)
+{
+    if (des_o_ami[ti_i])
+    {
+        ao_ami[i_ami_nb] = des_o_ami[ti_i];
+        i_ami_nb++;
+    }
+    else
+    {
+        break;
+    }
+}
+for (ti_i = 0; ti_i < i_ennemi_nb; ti_i++)
+{
+    if (@g_object_1BC[ti_i] AI_IsModel("<0x72002063>"))
+    {
+        m_msg.msg_id = 16;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = ao_ami[i_next_friend_index];
+        m_msg.msg_int1 = 65280;
+        m_msg.msg_int2 = 1;
+        @g_object_1BC[ti_i] MSG_Send(m_msg);
+        ao_ennemi_cible[ti_i] = ao_ami[i_next_friend_index];
+        i_next_friend_index = MATH_Modulo(i_next_friend_index + 1, i_ami_nb);
+    }
+}
+for (ti_i = 0; ti_i < i_ami_nb; ti_i++)
+{
+    if (@g_object_BC[ti_i] AI_IsModel("<0x72002063>"))
+    {
+        m_msg.msg_id = 16;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = ao_ennemi[i_next_enemy_index];
+        m_msg.msg_int1 = 16639;
+        m_msg.msg_int2 = 0;
+        @g_object_BC[ti_i] MSG_Send(m_msg);
+        ao_ami_cible[ti_i] = ao_ennemi[i_next_enemy_index];
+        i_next_enemy_index = MATH_Modulo(i_next_enemy_index + 1, i_ennemi_nb);
+    }
+}
+AI_TrackCurChangeNow("Dog_Fight_Manager_DFM_comportement");  // Dog_Fight_Manager_DFM_comportement = 0x720020A1

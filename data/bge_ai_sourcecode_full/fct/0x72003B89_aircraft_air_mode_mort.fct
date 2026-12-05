@@ -1,0 +1,78 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_TractionSet(cvector(0, 0, 0));
+if (!@"GST_Global.gao" i_map_virtuelle)  // GST_Global.gao = 0x710047BC
+{
+    if (TIME_Elapsed(f_time_start_mode, 1.3))
+    {
+        @"univers.oin" Perso_ID_cran_de_vie_nini = 10;  // univers.oin = 0x71003FF9
+        if (2083 > 0)
+        {
+            local_int_0 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);
+        }
+        else
+        {
+            local_int_0 = 0;
+        }
+        if (local_int_0 && @"univers.oin" f_Delai_Avant_Mort_Mili < @"GST_Global.gao" f_time_reinit)
+        {
+            @"univers.oin" f_Delai_Avant_Mort_Mili = @"GST_Global.gao" f_time_reinit;
+        }
+        WOR_Reinit();
+    }
+    else
+    {
+        @"GST_Global.gao" f_game_speed = 0.25;
+        @"_PJ_Camera_Target.gao" f_rot_local_y -= TIME_GetDt() * 0.5;  // _PJ_Camera_Target.gao = 0x35006499
+        if (i_flag_on_ground)
+        {
+            f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, 0, 5 * TIME_GetDt());
+        }
+        else
+        {
+            f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, 0, TIME_GetDt());
+        }
+        AI_Execute("aircraft_air_exec_s_b");  // aircraft_air_exec_s_b = 0x7100BBCE
+        @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(256 + 512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907
+    }
+}
+else
+{
+    if (TIME_Elapsed(f_time_start_mode, 1.3))
+    {
+        if (i_current_mode != -1)
+        {
+            i_last_mode = i_current_mode;
+            i_current_mode = -1;
+            AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+            AI_TrackStop(0);
+            AI_TrackStop(1);
+            AI_TrackStop(2);
+            AI_TrackStop(3);
+            AI_TrackStop(4);
+            @"univers.oin" Perso_ID_cran_de_vie_nini = 10;
+            COL_ColMapActivationSet(0, -1);
+            COL_ColSetActivationSet(0, -1);
+        }
+    }
+    else
+    {
+        @"GST_Global.gao" f_game_speed = 0.25;
+        @"_PJ_Camera_Target.gao" f_rot_local_y -= TIME_GetDt() * 0.5;  // _PJ_Camera_Target.gao = 0x35006499
+        if (i_flag_on_ground)
+        {
+            f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, 0, 5 * TIME_GetDt());
+        }
+        else
+        {
+            f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, 0, TIME_GetDt());
+        }
+        AI_Execute("aircraft_air_exec_s_b");  // aircraft_air_exec_s_b = 0x7100BBCE
+        @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907
+    }
+}

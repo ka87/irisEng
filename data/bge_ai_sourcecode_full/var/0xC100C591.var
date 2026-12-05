@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_init_speed = 3.0;  // flags 0x3F00
+float des_f_angle_acceleration = 0.6000000238418579;  // flags 0x42C8
+float des_f_angle_rebound = 2.0;  // flags 0xC120
+float des_f_rebound_speed = 0.5;  // flags 0x430C
+int des_angle_sign = -1;  // flags 0x430D
+float des_f_rebound_friction = 0.699999988079071;
+int des_axe = 2;

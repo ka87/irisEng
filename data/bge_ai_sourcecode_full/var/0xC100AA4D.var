@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int des_i_cine_independante = 1;  // flags 0x0080
+int des_i_SPFlag_associe_vrai = 2350;  // flags 0x0C27
+int des_i_look_interdit;  // flags 0x0080
+object des_o_actor_capa1 = "GST_Board_panel.gao";  // flags 0x0C27; GST_Board_panel.gao = 0x6C00AD97
+object des_o_actor_zone1 = "ZONE_combat_XB24.gao";  // flags 0x0080; ZONE_combat_XB24.gao = 0x620014D9
+object des_o_actor_zone2 = "EVT_XB24_explose_INACTIF.gao";  // flags 0x0C27; EVT_XB24_explose_INACTIF.gao = 0xC100AA4B
+int des_i_capa_etat1;  // flags 0x0080
+float des_f_tempo = 3.0;  // flags 0x0C27
+int des_i_ripley = 1;  // flags 0x0080
+int des_i_collision_type2;  // flags 0x0C27
+object des_o_actor_detec2 = 1;  // flags 0x0080
+int des_i_specialFlag_test1 = 2300;  // flags 0x0C27
+int des_i_specialFlag_test2 = 2350;  // flags 0x0080
+int des_i_inventaire_interdit;

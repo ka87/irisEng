@@ -1,0 +1,185 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+o_me = OBJ_Me();
+if (des_seb_mode)
+{
+    des_mode = 1;
+    des_propulsion = 0;
+    des_water_type = 0;
+    des_f_gravity = -80.0;
+    des_f_archimede = 70.0;
+    des_f_speed = 90.0;
+    des_f_rotation_speed = 15.0;
+    des_v_water_friction = cvector(5.0, 1.5, 8.0);
+    des_v_air_friction = cvector(5.0, 1.5, 4.0);
+    des_wall_collision = 1;
+    des_ground_collision = 0;
+    des_torpille_collision = 0;
+    des_lock_target_mode = 1;
+    des_f_target_lock_dist = 80.0;
+    des_angle_lock = 80.0;
+    des_puissance = 4;
+    des_visuel = 1;
+}
+des_i_point_de_vie = 20;
+if (des_SF_ID)
+{
+    if (des_SF_ID > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_ID);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        OBJ_Destroy();
+    }
+}
+des_puissance += 1;
+des_puissance += 131072;
+des_puissance += 32;
+f_target_lock_sqr_dist = des_f_target_lock_dist * des_f_target_lock_dist;
+des_angle_lock /= 2;
+des_angle_lock *= 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+des_angle_lock = MATH_Cos(des_angle_lock);
+AI_PrioritySet(128);
+OBJ_FlagsIdentitySet(32768, 0);
+COL_CrossableSet(1, 0);
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 16777216 + 32768, 0);
+DYN_GravitySet(cvector(0, 0, des_f_gravity));
+m_msg = MSG_Get();
+if (m_msg.msg_id)
+{
+    if (m_msg.msg_gao)
+    {
+        des_o_target = m_msg.msg_gao;
+    }
+    if (m_msg.msg_float1)
+    {
+        des_f_speed = m_msg.msg_float1;
+    }
+    if (m_msg.msg_float2)
+    {
+        des_f_rotation_speed = m_msg.msg_float2;
+    }
+    if (!MATH_VecNull(m_msg.msg_vec1))
+    {
+        v_init_speed = m_msg.msg_vec1;
+    }
+    if (!MATH_VecNull(m_msg.msg_vec2))
+    {
+        OBJ_SightSet(m_msg.msg_vec2);
+    }
+    DYN_SpeedSetVector(v_init_speed);
+    MSG_Clear();
+}
+f_water_Z = -100000000000000.0;
+if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+{
+    f_time_start = -100000000000000.0;
+}
+else
+{
+    f_time_start = TIME_Get();
+}
+o_visuel = ANI_CanalObjectGet(0);
+AI_CBAdd(o_me, 2, "torpille_tor_exec_visuel");  // torpille_tor_exec_visuel = 0x72003A31
+if (des_visuel == 1)
+{
+    f_color_angle = MATH_RandFloat(0, 6.283185);  // gold's constant; 2*pi rounded, not the nearest float
+    c_color_pointe = @o_visuel MAT_ConstantGet(1);
+    AI_CBAdd(o_me, 0, "torpille_tor_exec_before_display");  // torpille_tor_exec_before_display = 0x72003ACA
+    AI_CBAdd(o_me, 1, "torpille_tor_exec_after_display");  // torpille_tor_exec_after_display = 0x72003ACB
+}
+else
+{
+    if (des_visuel == 2)
+    {
+        f_color_angle = MATH_RandFloat(0, 6.283185);  // gold's 2*pi
+        o_radar = ANI_CanalObjectGet(1);
+        c_color_pointe = @o_visuel MAT_ConstantGet(2);
+        c_color_oeil = @o_visuel MAT_ConstantGet(3);
+        AI_CBAdd(o_me, 0, "torpille_tor_exec_before_display");  // torpille_tor_exec_before_display = 0x72003ACA
+        AI_CBAdd(o_me, 1, "torpille_tor_exec_after_display");  // torpille_tor_exec_after_display = 0x72003ACB
+    }
+    else
+    {
+        f_color_angle = MATH_RandFloat(0, 6.283185);  // gold's 2*pi
+        c_color_pointe = MAT_ConstantGet(2);
+        AI_CBAdd(o_me, 0, "torpille_tor_exec_before_display");  // torpille_tor_exec_before_display = 0x72003ACA
+        AI_CBAdd(o_me, 1, "torpille_tor_exec_after_display");  // torpille_tor_exec_after_display = 0x72003ACB
+    }
+}
+if (des_mode == 2)
+{
+    i_flag_mode_mer = 1;
+    OBJ_FlagsTypeSet(8, 0);
+    local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, o_me);  // GST_Global.gao = 0x710047BC
+    if (local_int_4 == -1)
+    {
+        local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+        if (local_int_4 != -1)
+        {
+            @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_targets[local_int_4] = o_me;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[local_int_4] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        }
+    }
+    v_last_pos = OBJ_PosGet();
+    DYN_On();
+    DYN_FlagsSet(1835008 + 32768 + 16777216, 0);
+    i_flag_mode_mer = 1;
+    AI_CBAdd(o_me, 2, "torpille_tor_mode_mer");  // torpille_tor_mode_mer = 0x72000680
+}
+else
+{
+    if (des_mode == 1)
+    {
+        m_msg.msg_id = 77;
+        m_msg.msg_sender = o_me;
+        m_msg.msg_gao = 0;
+        m_msg.msg_int1 = 1;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_float1 = 0;
+        m_msg.msg_float2 = 0;
+        @des_o_target MSG_Send(m_msg);
+        DYN_FlagsSet(33554432 + 131072 + 32768 + 16777216, 0);
+        DYN_ApplyRecFactorSet(1);
+        DYN_ReboundSet(0.6);
+        f_sound_freq_coef = MATH_RandFloat(0.95, 1);
+        COL_LODSet(1, 3);
+    }
+    else
+    {
+        OBJ_FlagsTypeSet(8, 0);
+        local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, o_me);  // GST_Global.gao = 0x710047BC
+        if (local_int_4 == -1)
+        {
+            local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+            if (local_int_4 != -1)
+            {
+                @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" o_targets[local_int_4] = o_me;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_targets_offset[local_int_4] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+            }
+        }
+        f_angle = MATH_RandFloat(0, 6.283185);  // gold's 2*pi
+        OBJ_RotateGlobalZ(f_angle);
+        COL_LODSet(1, 1);
+        f_oscillation_speed = MATH_RandFloat(0.785398, 3.141593);  // gold's constant; pi/4 and pi rounded, not the nearest float
+        f_rotation_speed = MATH_RandFloat(0.2, 0.6);
+        f_sound_freq_coef = MATH_RandFloat(0.9, 1.05);
+        if (@"univers.oin" world_ID == 223 && !des_visuel)  // univers.oin = 0x71003FF9
+        {
+            f_rotation_speed *= 8;
+        }
+    }
+}
+AI_TrackCurChangeNow("torpille_tor_reflex");  // torpille_tor_reflex = 0x7200071F

@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_animal;
+
+if (126 > 0)
+{
+    ti_animal = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 126);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_animal = 0;
+}
+if (!ti_animal)
+{
+    OBJ_Destroy();
+}
+if (des_i_etage != -1)
+{
+    ti_animal = OBJ_InfoPhotoInfoGet();
+    if (ti_animal != -1)
+    {
+        local_int_8 = 0;
+        if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+        {
+            for (local_int_4 = 0; local_int_4 < @"INV_manager.gao" i_Animals_Nb; local_int_4++)  // INV_manager.gao = 0x4900FDB4
+            {
+                if (@"INV_manager.gao" ao_Animals[local_int_4] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+                {
+                    break;
+                }
+            }
+            if (local_int_4 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+            {
+                @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+                @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = ti_animal + (des_i_etage << 8);  // INV_manager.gao = 0x4900FDB4
+                @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+            }
+        }
+    }
+}
+AI_TrackCurChangeNow("Jumping_Snake_JS_init");  // Jumping_Snake_JS_init = 0x72002CF6

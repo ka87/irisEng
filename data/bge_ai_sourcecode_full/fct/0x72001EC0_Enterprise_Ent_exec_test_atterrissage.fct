@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_atterrissage_object[5];
+object to_BP;
+int ti_allowed;
+
+if (v_vert_banking.z < 0)
+{
+    return;
+}
+if (COL_Pivot_BVListGet(to_atterrissage_object[0], 64, 0, 1))
+{
+    if (i_reflex_prio_contextuel || OBJ_CapaTest(2048))
+    {
+        o_wp_atterrissage = to_atterrissage_object[0];
+        AI_TrackChange(1, "Enterprise_Ent_mode_landing");  // Enterprise_Ent_mode_landing = 0x72001EC4
+    }
+    else
+    {
+        if (i_SF_cant_landing && @to_atterrissage_object[0] OBJ_FlagsIdentityTest(64))
+        {
+            if (i_SF_cant_landing == to_atterrissage_object[0].des_int1)
+            {
+                if (i_SF_cant_landing > 0)
+                {
+                    ti_allowed = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_cant_landing);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    ti_allowed = 0;
+                }
+                if (!ti_allowed)
+                {
+                    return;
+                }
+            }
+        }
+        to_BP = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+        ti_allowed = 1;
+        if (ti_allowed && @to_BP g_float_18C < 500)  // g_float_18C is i_sally_priority
+        {
+            @to_BP g_object_184 = o_me;  // g_object_184 is o_sally_contextuel
+            @to_BP g_float_18C = 500;
+            @to_BP g_int_19C = 29;  // g_int_19C is i_sally_action
+            @to_BP g_vector_190 = cvector(0, 0, 0);  // g_vector_190 is v_sally_offset
+            @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+        }
+    }
+}

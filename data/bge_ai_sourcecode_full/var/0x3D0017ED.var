@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_focale = 1.399999976158142;  // flags 0x0B94
+object des_o_actor_CapaSwitch = "OBJ_Z1_Interrupteur_A.gao";  // flags 0x0B94; OBJ_Z1_Interrupteur_A.gao = 0x3D0017DD
+vector des_v_sight = cvector(0.0, 0.0, 0.001);  // flags 0x0B94
+int des_i_mode = 1;  // flags 0x0B96
+object des_o_actor_sight = "WP_TgtCamAnimal.gao";  // flags 0x0C26; WP_TgtCamAnimal.gao = 0x3D0017FD
+int des_i_cut_enter = 1;  // flags 0x0C27
+int des_i_test_ground;  // flags 0x0C26
+int des_i_user_ctrl = 1;  // flags 0x0C26
+int des_i_user_cut = 1;

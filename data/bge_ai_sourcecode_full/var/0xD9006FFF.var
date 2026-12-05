@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private int i_XB25_change_status = 1;  // flags 0x0073
+int i_Mili_change_status = 1;  // flags 0x6900
+int i_Domz_change_status = 1;  // flags 0x5F6F
+int i_XB26_change_status = 1;  // flags 0x6500
+int i_Peyj_change_status = 1;

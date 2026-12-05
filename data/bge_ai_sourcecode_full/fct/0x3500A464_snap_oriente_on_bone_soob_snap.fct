@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_module;
+
+if (!i_transit && des_perso_a_suivre)
+{
+    to_module = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+    OBJ_PosSet(@to_module OBJ_PosGet());
+    OBJ_SightGeneralSet(@to_module OBJ_SightGet(), @to_module OBJ_BankingGet());
+    if (des_suivre_taille)
+    {
+        OBJ_ScaleSet(@des_perso_a_suivre OBJ_ScaleGet());
+    }
+}

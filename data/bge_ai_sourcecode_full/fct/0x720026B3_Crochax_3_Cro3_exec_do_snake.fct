@@ -1,0 +1,148 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int ti_freq;
+vector tv_bone_sight;
+vector tv_bone_banking;
+vector tv_previous_bone_sight;
+vector tv_me_to_target;
+vector tv_temp;
+float tf_dot_result;
+float tf_dist;
+float tf_col_dist;
+float tf_coef;
+float tf_THE_DT_COEF;
+float tf_THE_DT_LENGTH;
+vector tv_collide_point_to_bone;
+
+if (i_flag_snake_done)
+{
+    return;
+}
+else
+{
+    i_flag_snake_done = 1;
+}
+ti_freq = i_sound_vol_freq;
+ti_freq += f_sin_angle_ailes * (i_sound_vol_freq * 0.4);
+SND_FreqSet(i_sound_vol, ti_freq);
+if (OBJ_CapaTest(1))
+{
+    f_vert_offset = MATH_FloatBlend(f_vert_offset, 0.0, 6.0 * TIME_GetDt());
+}
+else
+{
+    if (i_current_mode == 2 && i_mode_phase < 2)
+    {
+        f_vert_offset = -f_sin_angle_ailes * (f_scale * 0.5);
+    }
+    else
+    {
+        if (i_current_mode == 0 || (i_current_mode == 6 || (i_current_mode == 8 || i_current_mode == 10)))
+        {
+            f_vert_offset = -f_sin_angle_ailes * (f_scale * 0.5);
+        }
+        else
+        {
+            f_vert_offset = MATH_FloatBlend(f_vert_offset, 0.0, 6.0 * TIME_GetDt());
+        }
+    }
+}
+@ao_obj[0] OBJ_PosSet(OBJ_PosGet() + (f_vert_offset * OBJ_BankingGet()));
+if (GFX_Halo != -1)
+{
+    GFX_Setv(GFX_Halo, 21200, @ao_obj[0] OBJ_PosGet());
+}
+if (i_current_mode == 9)
+{
+    f_morph_progression = @ao_obj[0] OBJ_MorphProgGet(0);
+}
+else
+{
+    @ao_obj[0] OBJ_MorphFactorSet(0, 1.0);
+    @ao_obj[0] OBJ_MorphProgSet(0, f_morph_progression);
+}
+if (i_current_mode == 4)
+{
+    if (@o_FM_enemy COL_CollideType(64))
+    {
+        v_normale_sol = @o_FM_enemy COL_NormalGet(64);
+    }
+    v_collide_point = @o_FM_enemy OBJ_PosGet();
+}
+else
+{
+    if (COL_CollideType(64))
+    {
+        f_time_ground_col = TIME_Get();
+        v_normale_sol = COL_NormalGet(64);
+        v_collide_point = COL_CollidedPointGet(64);
+    }
+}
+if (i_current_mode == 3)
+{
+    tv_me_to_target = OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    MATH_VecSetHorzNormalize(tv_me_to_target);
+}
+tf_coef = 0.0;
+tf_THE_DT_COEF = @"GST_Global.gao" f_crochax_DT;  // GST_Global.gao = 0x710047BC
+if (tf_THE_DT_COEF == -1.0)
+{
+    tf_THE_DT_COEF = 1.0;
+    tf_THE_DT_LENGTH = TIME_GetDt();
+    for (tf_coef = tf_coef; tf_coef < tf_THE_DT_LENGTH; tf_coef += 0.004)
+    {
+        tf_THE_DT_COEF *= 0.946058;
+    }
+    tf_coef -= 0.004;
+    for (tf_coef = tf_coef; tf_coef < tf_THE_DT_LENGTH; tf_coef += 0.002)
+    {
+        tf_THE_DT_COEF *= 0.972655;
+    }
+    @"GST_Global.gao" f_crochax_DT = tf_THE_DT_COEF;  // GST_Global.gao = 0x710047BC
+}
+tf_col_dist = f_scale * 0.2;
+for (i = 1; i < des_i_numbones; i++)
+{
+    tv_bone_banking = MATH_VecBlendRotate(@ao_obj[i - 1] OBJ_BankingGet(), @ao_obj[i] OBJ_BankingGet(), tf_THE_DT_COEF);
+    tv_bone_sight = @ao_obj[i] OBJ_PosGet() - @ao_obj[i - 1] OBJ_PosGet();
+    MATH_VecSetNormalize(tv_bone_sight);
+    tv_previous_bone_sight = -@ao_obj[i - 1] OBJ_SightGet();
+    if (i_current_mode == 3 && i < 5)
+    {
+        tv_previous_bone_sight = MATH_VecBlendRotate(tv_previous_bone_sight, tv_me_to_target, i * 0.15);
+    }
+    tv_bone_sight = MATH_VecBlendRotate(tv_previous_bone_sight, tv_bone_sight, tf_THE_DT_COEF);
+    tv_bone_sight *= af_lenos[i];
+    if (!TIME_Elapsed(f_time_ground_col, 0.3) || i_current_mode == 4)
+    {
+        if (v_normale_sol.z > 0)
+        {
+            tv_collide_point_to_bone = @ao_obj[i - 1] OBJ_PosGet() + tv_bone_sight - v_collide_point;
+            tf_dot_result = MATH_VecDotProduct(tv_collide_point_to_bone, v_normale_sol);
+            if (tf_dot_result < tf_col_dist)
+            {
+                tv_bone_sight -= tf_dot_result - tf_col_dist * v_normale_sol;
+                MATH_VecSetNorm(tv_bone_sight, af_lenos[i]);
+            }
+        }
+    }
+    @ao_obj[i] OBJ_SightGeneralSet(-tv_bone_sight, tv_bone_banking);
+    tv_bone_sight += @ao_obj[i - 1] OBJ_PosGet();
+    @ao_obj[i] OBJ_PosSet(tv_bone_sight);
+}
+if (i_current_mode == 3)
+{
+    v_init_offset = @ao_obj[0] OBJ_SightGet();
+    v_init_banking = @ao_obj[0] OBJ_BankingGet();
+    @ao_obj[0] OBJ_SightGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+}
+if (des_o_INFO_PHOTO)
+{
+    @des_o_INFO_PHOTO OBJ_PosSet(@ao_obj[0] OBJ_PosGet());
+}
+AI_Execute("Crochax_3_Cro3_exec_zdm_posset");  // Crochax_3_Cro3_exec_zdm_posset = 0x72004F0F
+AI_Execute("Crochax_3_Cro3_exec_GFX_Paf");  // Crochax_3_Cro3_exec_GFX_Paf = 0x720041C7
+AI_Execute("Crochax_3_Cro3_exec_GFX_Crache");  // Crochax_3_Cro3_exec_GFX_Crache = 0x72005609

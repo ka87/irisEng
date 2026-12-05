@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x3EF6
+int des_i_cine_type = 3;  // flags 0x3EB4
+int des_i_blocage_joy = 1;  // flags 0x3DD7
+object des_o_actor_zone1 = "EVT_porte_secrete.gao";  // flags 0x3F54; EVT_porte_secrete.gao = 0xC100A23D
+float des_f_tempo = 0.5;  // flags 0x3DA9
+int des_i_ripley = 2;
+int des_i_specialFlag_test1 = 236;

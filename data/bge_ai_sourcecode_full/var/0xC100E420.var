@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int type_de_fonctionnement = 1;
+optim object Capa_qui_me_commande1 = "DETECT_ouverture_porteB.gao";  // DETECT_ouverture_porteB.gao = 0xC100D5EC
+int ne_touche_pas_aux_colmaps = 1;
+int snd_le_son_douverture_boucle = 1;

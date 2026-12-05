@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 3 4 5 7 6 1 2
+
+int des_SF_supplementaire;
+object des_wp_porte_ferme;
+float des_delai_av_fermeture;
+float des_delai_ouverture = 5.0;
+float des_delai_fermeture = 0.20000000298023224;
+private float f_time_changement_etat;
+private int i_snd_instance = -1;
+
+function track0 = "Porte_Anti_Domz_PAD_init";  // Porte_Anti_Domz_PAD_init = 0x72005581

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 10 2 13 14 11 6 9 7 12 3 1 4 8 5
+
+object des_o_detect = 1;
+object des_ao_portes[20];
+object des_ao_visible_portes[20];
+object des_ao_virer_les_secteurs[40];
+object des_ao_montrer_les_secteurs[40];
+object des_o_cacher_groupe_de;
+int des_i_culldoor = 1;  // flags 0x0002
+float des_f_distcut;
+int des_i_auto_hide;  // flags 0x0002
+int des_i_register = 1;  // flags 0x0002
+private int i_cptact;
+private int i_forceshow;
+private int myID = -1;
+private int i_ON;
+
+function track1 = "Activator_act_init";  // Activator_act_init = 0x5E008A18

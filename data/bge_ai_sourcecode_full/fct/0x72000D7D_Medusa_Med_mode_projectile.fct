@@ -1,0 +1,106 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dot_product;
+vector tv_temp;
+
+if (i_current_mode != 5)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 5;
+    DYN_On();
+    DYN_FlagsSet(4 + 4096 + 131072 + 33554432 + 16777216 + 32768, 0);
+    DYN_ApplyRecFactorSet(1.0);
+    DYN_ReboundSet(0.5);
+    DYN_SlideSet(0.0);
+    if (des_flying_saucer)
+    {
+        DYN_GravitySet(cvector(0.0, 0.0, -5.0));
+        DYN_FrictionVectorSet(cvector(1.0, 1.0, 1.0));
+    }
+    else
+    {
+        i_projectile = 1;
+        DYN_GravitySet(cvector(0, 0, -20));
+        DYN_FrictionVectorSet(cvector(2.0, 2.0, 0.0));
+    }
+    DYN_SpeedLimitSet(40.0);
+    COL_ColSetActivationSet(-1, 0);
+    COL_ColMapActivationSet(-1, 0);
+    f_morph_factor = 1;
+    f_time_start_mode = TIME_Get();
+    if (MATH_VecNull(v_dest_pos))
+    {
+        DYN_SpeedSetVector(v_init_speed);
+    }
+    else
+    {
+        DYN_Impulsion(v_dest_pos, f_impulsion_hauteur);
+    }
+    f_time_start_mode = TIME_Get();
+}
+if (des_flying_saucer)
+{
+    if (DYN_SpeedGet())
+    {
+        OBJ_FlagInvisibleSet(0);
+    }
+    if (DYN_SpeedGetVector().z < -2)
+    {
+        DYN_GravitySet(cvector(0, 0, 0));
+        AI_TrackCurChangeNow("Medusa_Med_mode_naissance");  // Medusa_Med_mode_naissance = 0x72000CF4
+    }
+    @o_visual OBJ_BankingSet(MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), 6 * TIME_GetDt()));
+    return;
+}
+if (i_nb_rebonds > i_nb_max_rebonds)
+{
+    @o_visual OBJ_BankingSet(MATH_VecBlendRotate(@o_visual OBJ_BankingGet(), cvector(0, 0, 1), 6 * TIME_GetDt()));
+    DYN_FrictionVectorSet(cvector(8.0, 8.0, 0.0));
+    if (!des_i_ouverte)
+    {
+        f_morph_factor = MATH_FloatBlend(f_morph_factor, 1, 8 * TIME_GetDt());
+    }
+    tf_dot_product = MATH_VecDotProduct(@o_visual OBJ_BankingGet(), cvector(0, 0, 1));
+    if (tf_dot_product > 0.996195 && MATH_FloatNullEpsilon(1 - f_morph_factor))  // gold's constant; cos 5 degrees rounded, not the nearest float
+    {
+        AI_TrackCurChangeNow("Medusa_Med_mode_naissance");  // Medusa_Med_mode_naissance = 0x72000CF4
+    }
+}
+else
+{
+    DYN_FlagsSet(8388608, 0);
+    if (COL_CollideType(64))
+    {
+        v_init_pos = OBJ_PosGet();
+        DYN_FrictionVectorSet(cvector(8.0, 8.0, 0.0));
+        i_nb_rebonds++;
+        f_rotation_speed = f_init_rotation_speed / (i_nb_rebonds * 2);
+        if (i_nb_rebonds == i_nb_max_rebonds)
+        {
+            DYN_ReboundSet(0);
+        }
+    }
+    if (!des_i_ouverte)
+    {
+        f_angle += 3.141593 * TIME_GetDt();  // gold's constant; pi rounded, not the nearest float
+        if (f_angle > 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+        {
+            f_angle -= 6.283185;  // gold's 2*pi
+        }
+        f_morph_factor = 1 + (MATH_Sin(f_angle) * 0.2);
+    }
+    tv_temp = MATH_VecCrossProduct(DYN_SpeedGetVector(), cvector(0, 0, 1));
+    if (MATH_VecNullEpsilon(tv_temp))
+    {
+        tv_temp = OBJ_SightGet();
+    }
+    else
+    {
+        MATH_VecSetNormalize(tv_temp);
+    }
+    @o_visual OBJ_SightSet(tv_temp);
+    f_rotation_speed = MATH_FloatBlend(f_rotation_speed, 0.0, 0.25 * TIME_GetDt());
+    @o_visual OBJ_RotateLocalY(-f_rotation_speed * TIME_GetDt());
+}

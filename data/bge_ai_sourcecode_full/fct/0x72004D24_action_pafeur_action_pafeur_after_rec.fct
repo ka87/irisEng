@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_action_num;
+int ti_i;
+float tf_speed;
+message tm_msg;
+
+if (COL_BV_PivotCollide(des_o_acteur))
+{
+    OBJ_CapaSet(256, 0);
+    ti_action_num = @des_o_acteur ACT_ActionGet();
+    for (ti_i = 0; ti_i < i_nb_actions; ti_i++)
+    {
+        if (des_paf_if_diff)
+        {
+            if (ti_action_num == des_num_action[ti_i])
+            {
+                break;
+            }
+        }
+        else
+        {
+            if (ti_action_num == des_num_action[ti_i])
+            {
+                break;
+            }
+        }
+    }
+    if (des_paf_if_diff)
+    {
+        if (ti_i == i_nb_actions)
+        {
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = des_paf_force;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = -v_paf_dir;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = des_point_de_vie;
+            tm_msg.msg_float2 = 1000;
+            @des_o_acteur MSG_Send(tm_msg);
+        }
+    }
+    else
+    {
+        if (ti_i != i_nb_actions)
+        {
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = des_paf_force;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = -v_paf_dir;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = des_point_de_vie;
+            tm_msg.msg_float2 = 1000;
+            @des_o_acteur MSG_Send(tm_msg);
+        }
+    }
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+    tf_speed = @des_o_acteur DYN_SpeedGet();
+    if (tf_speed)
+    {
+        v_paf_dir = @des_o_acteur DYN_SpeedGetVector() / tf_speed;
+    }
+}

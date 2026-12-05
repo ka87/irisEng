@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_taille_plaque_sortie = 50.0;
+optim object o_mdf_son1 = "SND_Ambiance_E_05-02.gao";  // SND_Ambiance_E_05-02.gao = 0xB3000569
+int des_vers_map_numero_bis = 10;
+optim int des_je_fais_entree_de_map;
+int des_Carte_Etage = 1;
+int des_entree_cine_auto;  // flags 0xFCFC
+int des_vers_entree_numero = 1;  // flags 0xFCFC
+float des_distance_je_change_de_map = 50.0;  // flags 0xFCFC
+int des_vers_map_numero = 90;

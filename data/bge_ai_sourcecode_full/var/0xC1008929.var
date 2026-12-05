@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_objet_a_tester = "Detectocapa_WP.gao";  // Detectocapa_WP.gao = 0xC1001F1A
+object des_o_acteur_a_flasher[5] = ("PNJ_gardien2.gao", nobody, nobody, nobody, nobody);  // PNJ_gardien2.gao = 0xC10019A2
+int des_capa_a_tester = 256;
+float des_f_intensite_max = 1.0;
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 4.900000095367432;

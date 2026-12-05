@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private int des_i_SPFlag_associe_vrai = 2162;  // flags 0x0005
+private int des_i_cine_type = 7;  // flags 0x000B
+save private int des_i_blocage_joy = 1;
+save private object des_o_actor_zone1 = "CINE_PEYJ_REPARLECTEUR_EVENTS.gao";  // flags 0x0017; CINE_PEYJ_REPARLECTEUR_EVENTS.gao = 0xBF000128
+save private int des_i_SndMdf_Ambiance;  // flags 0x001D
+reinit private float des_f_Fadergroup = 0.15000000596046448;  // flags 0x0023
+int des_i_specialFlag_test2 = 2162;

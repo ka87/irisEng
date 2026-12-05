@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private object des_o_objet_a_tester = "LD_OBJ_Inter_Barriere_alarme_OFF.gao";  // LD_OBJ_Inter_Barriere_alarme_OFF.gao = 0x10006D08
+private int des_activation_instantannee;
+private int des_i_franchissement = 2;
+private object des_o_acteur_a_flasher[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // _PJ_Militaire.gao = 0x7100596B
+private int des_capa_a_tester = 256;
+private object des_o_acteur_a_repousser[5] = (1, "_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody);  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+private int des_puissance = 3;
+private float des_f_largeur = 2.799999952316284;
+int des_i_axe_de_recalage = 1;

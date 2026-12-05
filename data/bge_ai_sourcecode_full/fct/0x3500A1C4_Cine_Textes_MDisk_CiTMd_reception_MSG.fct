@@ -1,0 +1,123 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector v_taille;
+
+m_message_in = MSG_Get();
+while (m_message_in.msg_id)
+{
+    if (m_message_in.msg_id == 30)
+    {
+        if (m_message_in.msg_int1 < 0)
+        {
+            i_index_ligne = -1;
+            i_affiche = 0;
+            if (i_sound >= 0)
+            {
+                SND_Stop(i_sound);
+                i_sound = -1;
+            }
+            if (m_message_in.msg_int1 == -2)
+            {
+                i_alpha = 0;
+            }
+            else
+            {
+                if (m_message_in.msg_int1 == -10)
+                {
+                    OBJ_FlagInactiveSet(1);
+                }
+            }
+        }
+        else
+        {
+            if (m_message_in.msg_int1 == 0)
+            {
+                i_index_ligne++;
+            }
+            else
+            {
+                if (m_message_in.msg_int1 > 0)
+                {
+                    if (m_message_in.msg_int1 >= 100)
+                    {
+                        i_alpha = 255;
+                        m_message_in.msg_int1 -= 100;
+                    }
+                    i_index_ligne_old = -1;
+                    i_index_ligne = m_message_in.msg_int1;
+                }
+            }
+            if (m_message_in.msg_float1 > 0)
+            {
+                f_duree_affichage = m_message_in.msg_float1;
+            }
+            else
+            {
+                f_duree_affichage = 0;
+            }
+            if (!MATH_VecNull(m_message_in.msg_vec1))
+            {
+                v_pos_text = m_message_in.msg_vec1;
+                if (!v_pos_text.x)
+                {
+                    v_pos_text.x = 0.5;
+                }
+                v_pos_text.y = 1 - v_pos_text.y;
+            }
+            else
+            {
+                v_pos_text = cvector(0.5, 1, 0);
+            }
+            if (!TEXT_IsEmpty(des_at_lignes_texte[i_index_ligne]))
+            {
+                i_affiche = 1;
+                OBJ_TextSet(0, des_at_lignes_texte[i_index_ligne]);
+                if ((OBJ_TextCharGet(0, 0) >> 8) > 8)
+                {
+                    OBJ_TextSet(1, " ");
+                    OBJ_TextCharSet(1, 0, OBJ_TextCharGet(0, 0));
+                    OBJ_TextFlagSet(1, 2 + 4 + 16);
+                    OBJ_TextDelete(0, 0, 1);
+                    OBJ_TextPosSet(0, 0, -1, cvector(0, 0, 0));
+                    OBJ_TextSizeSet(1, 0, -1, cvector(-1, 0, 0));
+                    OBJ_TextPivotSet(1, cvector(100, 100, 0));
+                    i_IconMode = 1;
+                }
+                else
+                {
+                    OBJ_TextSet(1, "");
+                    i_IconMode = 0;
+                }
+                OBJ_TextFlagSet(0, 1 + 16 + 32 + 256);
+                OBJ_TextFrameSet(0, 9, 49);
+                OBJ_TextFrameBorderSet(0, 0.02);
+                OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+                v_taille_ligne = OBJ_TextSizeGet(0, 0, -1);
+                if (i_IconMode)
+                {
+                    v_taille = OBJ_TextSizeGet(1, 0, -1);
+                    if (v_taille.y < v_taille_ligne.y)
+                    {
+                        OBJ_TextFlagSet(1, 2 + 16);
+                        i_IconMode = 2;
+                    }
+                }
+                OBJ_TextPivotSet(0, cvector(100, 100, 0));
+                GFX_AddSorted(17, 45);
+                GFX_FlagSet(45, 0, 1);
+                GFX_FlagSet(45, 2, 1);
+                AI_TrackChange(3, "Cine_Textes_MDisk_CiTMd_affiche");  // Cine_Textes_MDisk_CiTMd_affiche = 0x3500A1C2
+            }
+            else
+            {
+                i_index_ligne = -1;
+                i_affiche = 0;
+            }
+        }
+        MSG_Clear();
+        break;
+    }
+    m_message_in = MSG_Get();
+}

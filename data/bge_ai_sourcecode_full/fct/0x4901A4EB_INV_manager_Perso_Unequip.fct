@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_id;
+object to_obj;
+
+if (i_Obj3DType == 1)
+{
+    ti_id = @"univers.oin" Perso_ID_equipement[i_Obj3DIndex][0];  // univers.oin = 0x71003FF9
+    if (ti_id != -1)
+    {
+        to_obj = @"univers.oin" objet_liste_gao[ti_id];  // univers.oin = 0x71003FF9
+        if (to_obj)
+        {
+            @to_obj OBJ_FlagInvisibleSet(1);
+        }
+    }
+}

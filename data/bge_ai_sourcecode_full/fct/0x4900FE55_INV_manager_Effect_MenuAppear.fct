@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int last;
+int timefactor;
+vector v;
+float angledeb;
+float angle;
+float anglefin;
+float factor;
+float zoomfactor;
+
+if (i_UpdateMenu_CurCase == 15)
+{
+    timefactor = 8;
+    last = 7;
+    factor = 0.0;
+    zoomfactor = 0.0;
+}
+else
+{
+    timefactor = 5;
+    last = 7;
+    factor = 0.14;
+    zoomfactor = 0.9;
+}
+f_EffectValue -= TIME_GetDt() * timefactor;
+if (f_EffectValue < 0.0)
+{
+    f_EffectValue = 0.0;
+}
+if (i_CurPos < 6)
+{
+    angledeb = 16 + i_CurPos * 0.3927;  // gold's constant; pi/8 rounded, not the nearest float
+}
+else
+{
+    angledeb = i_CurPos * 0.3927;  // gold's pi/8
+}
+i = 0;
+while (i < last)
+{
+    anglefin = 16 + 3 - i * 0.3927;  // gold's pi/8
+    angle = f_EffectValue * (angledeb - anglefin) + anglefin;
+    v = cvector(MATH_Sin(angle), 0, -MATH_Cos(angle));
+    @ao_Case[i + 7] OBJ_SightSet(v);
+    @ao_Case[i + 7] OBJ_ZoomSet(1.0 - zoomfactor + (zoomfactor * (1.0 - f_EffectValue)));
+    v = @ao_Case[i + 7] OBJ_HorizonGet();
+    @ao_Case[i + 7] OBJ_PosSet(@ao_Case[0] OBJ_PosGet() + (v * (f_EffectValue * factor)));
+    i++;
+}

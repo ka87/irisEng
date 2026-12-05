@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_wp_cache;
+message m_msg;
+int i_cpt_petit;
+
+function track0 = "knaki_k_init";  // knaki_k_init = 0x3D001433

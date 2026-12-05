@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_taille_plaque_sortie = 20.0;
+int des_je_fais_entree_de_map;  // flags 0xC344
+int des_entree_cine_auto;  // flags 0x8000
+int des_numero_de_l_entree = 1;  // flags 0x3F80
+int des_vers_entree_numero = 1;
+float des_distance_je_change_de_map = 20.0;  // flags 0x0BB9
+int des_vers_map_numero = 120;

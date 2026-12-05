@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_look_interdit;  // flags 0x4110
+object des_o_actor_zone1 = "OBJ_cable4_colmap_WP.gao";  // flags 0x4040; OBJ_cable4_colmap_WP.gao = 0xC1001E57
+int des_i_ripley = 1;
+int des_i_inventaire_interdit;

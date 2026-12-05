@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 3 4 1 2
+
+int i_item;  // flags 0x0002
+int i_acteur;  // flags 0x0002
+int SF_Activation = -1;
+int SF_OFF = -1;
+object ao_gao_activer[6];  // flags 0x0008
+
+function track2 = "reactive_item_inventaire_rii_init";  // reactive_item_inventaire_rii_init = 0x9E006DF0

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int TAG_etage = 1;  // flags 0x06A4
+int nb_cases_x = 3;
+int nb_cases_y = 4;

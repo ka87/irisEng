@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_done = 0;
+if (!i_Detect || (i_Detect && COL_BV_PivotCollide(o_actor_a_detecter)))
+{
+    AI_TrackCurChangeNow("Zone_OrdreVala_zov_wait");  // Zone_OrdreVala_zov_wait = 0x9E003DCF
+}

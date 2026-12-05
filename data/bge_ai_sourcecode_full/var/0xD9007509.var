@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0xFFFF
+object des_o_actor_capa1 = "LD_OBJ_prism_exit.gao";  // flags 0xFFFF; LD_OBJ_prism_exit.gao = 0xD90074F9
+int des_i_capa_etat1;  // flags 0xFFFF
+int des_i_ripley = 2;  // flags 0xFFFF
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0xFFFF; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test1 = 9;

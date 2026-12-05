@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_actor;
+
+to_actor = OBJ_HierarchyGet();
+if (!to_actor)
+{
+    to_actor = OBJ_Me();
+}
+if (des_o_actor_1)
+{
+    if (@to_actor COL_BVObjectObject(des_o_actor_1))
+    {
+        OBJ_CapaSet(256, 0);
+        return;
+    }
+}
+if (des_o_actor_2)
+{
+    if (@to_actor COL_BVObjectObject(des_o_actor_2))
+    {
+        OBJ_CapaSet(256, 0);
+        return;
+    }
+}
+if (des_o_actor_3)
+{
+    if (@to_actor COL_BVObjectObject(des_o_actor_3))
+    {
+        OBJ_CapaSet(256, 0);
+        return;
+    }
+}
+OBJ_CapaSet(0, 256);

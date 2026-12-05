@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_look_interdit;  // flags 0xFCFC
+object des_o_actor_zone1 = "HLP_groberto1_cours.gao";  // flags 0xFC7E; HLP_groberto1_cours.gao = 0xC1011995
+float des_f_tempo = 1.0;  // flags 0xFCFC
+object des_ai_perso_localisation[5] = ("PNJ_garde_roberto.gao", nobody, nobody, nobody, nobody);  // flags 0xFCFC; PNJ_garde_roberto.gao = 0xC1011271
+int des_ai_son_associe[5] = (2, 0, 0, 0, 0);  // flags 0xFCFC
+int des_i_ripley = 2;  // flags 0xFCFC
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0xFCFC; _PJ_Sally.gao = 0x71003F5A
+text des_at_lignes_texte[5] = (text(3489677981, 2), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0xFCFC
+int des_i_inventaire_interdit;

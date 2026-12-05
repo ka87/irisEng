@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 36 model variable(s)
+
+// declaration order: 8 15 4 2 27 18 19 3 34 16 20 9 35 24 5 1 6 25 14 29 7 17 28 30 32 21 23 26 36 22 10 12 33 31 13 11
+
+network des_o_net;
+object des_o_bv_panne;
+object des_o_bv_panne1;
+object des_o_es_wp;
+object des_o_text;
+object des_o_cam_arrivee;
+object des_o_first_wp;
+object des_ventouse;
+private vector v_destpos;
+private object o_next_wp;
+private object o_end_wp;
+private float f_dist_aircraft_debut = 50.0;
+private float f_inertie_speed;
+private float f_cur_speed;
+private float f_dest_speed = 10.0;
+private int i_grappin_donne;
+private object o_aircraft;
+private int i_replique;
+private float f_time_grap;
+private int i_idhaloL = -1;
+private int i_idhaloR = -1;
+private float f_last_z;
+private float f_time_retour;
+private float f_delay_retour = 6.0;
+private int GFX_Line = -1;
+private object o_ventouse;
+private message m_msg;
+private float f_dist_cam;
+private int i_peut_y_aller;
+private int i_je_monte;
+private int i_retour;  // flags 0x0003
+private float f_surround;
+private float f_Z_cam = 5.0;
+private vector v_cam_axis;
+private int i_sound;
+private int en_route;
+
+function track0 = "depaneuse_dp_init";  // depaneuse_dp_init = 0x3D0021AF
+function track3 = "depaneuse_dp_reflex";  // depaneuse_dp_reflex = 0x3D0021BA
+function track4 = "depaneuse_dp_texte";  // depaneuse_dp_texte = 0x3D0021CE

@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@o_afterrec_gao OBJ_FlagsControlGet() & 0x400000)
+{
+    if (o_afterrec_gao == des_start_actor)
+    {
+        AI_CBDel(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_init");  // SFX_XMEN_SFX_XMEN_afterrec_init = 0x72005558
+        o_afterrec_gao = OBJ_Me();
+        AI_CBAdd(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_init");  // SFX_XMEN_SFX_XMEN_afterrec_init = 0x72005558
+        if (o_afterblend_gao)
+        {
+            AI_CBDel(o_afterblend_gao, 3, "SFX_XMEN_SFX_XMEN_afterrec_init");  // SFX_XMEN_SFX_XMEN_afterrec_init = 0x72005558
+            o_afterblend_gao = nobody;
+        }
+    }
+    else
+    {
+        AI_CBDel(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_move");  // SFX_XMEN_SFX_XMEN_afterrec_move = 0x7200555B
+        o_afterrec_gao = OBJ_Me();
+        AI_CBAdd(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_move");  // SFX_XMEN_SFX_XMEN_afterrec_move = 0x7200555B
+        if (o_afterblend_gao)
+        {
+            AI_CBDel(o_afterblend_gao, 3, "SFX_XMEN_SFX_XMEN_afterrec_move");  // SFX_XMEN_SFX_XMEN_afterrec_move = 0x7200555B
+            o_afterblend_gao = nobody;
+        }
+    }
+}

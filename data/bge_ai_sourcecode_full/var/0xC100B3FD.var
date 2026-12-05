@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_bv_pivot = 1;  // flags 0x06D7
+object object_a_activer1 = "ZONE_attente_multi.gao";  // ZONE_attente_multi.gao = 0xC100B3EF

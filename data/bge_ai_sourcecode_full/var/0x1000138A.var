@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_mode = 1;  // flags 0x0BC8
+object des_o_actor_sight = "ES_58_2_Entree.gao";  // ES_58_2_Entree.gao = 0x100008E6
+object des_o_actor_followed = "ES_58_2_Entree.gao";  // flags 0x0B48; ES_58_2_Entree.gao = 0x100008E6
+int des_i_cut_enter = 1;

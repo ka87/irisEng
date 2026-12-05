@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_snd = -1;
+int i_snd_play;
+
+function track2 = "SND_mine_manager_mine_go";  // SND_mine_manager_mine_go = 0x26001814

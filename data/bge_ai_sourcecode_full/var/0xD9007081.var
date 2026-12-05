@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_diametre_surface = 500.0;  // flags 0x0694
+int des_numero_de_l_entree = 3;
+int des_vers_entree_numero = 2;
+int des_vers_map_numero = 91;

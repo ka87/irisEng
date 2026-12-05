@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 3 6 5 9 7 2 4 8 1
+
+float des_diametre_surface;
+int des_numero_de_l_entree;
+object des_perso_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_vers_map_numero;  // flags 0x0008
+int des_vers_entree_numero;  // flags 0x0008
+private int world_ID;
+private int world_key;
+private int i_get_map_id;  // flags 0x000B
+private int i_must_freeze_joy;  // flags 0x0003
+
+function track2 = "ES_ciel_esc_enter_the_map";  // ES_ciel_esc_enter_the_map = 0x7100BD29
+function track3 = "ES_ciel_esc_joy";  // ES_ciel_esc_joy = 0x2600279D

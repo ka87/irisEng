@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 3 1 7 6 5 8 2 9 4
+
+object des_perso_a_suivre;  // flags 0x0008
+int des_bone_a_suivre;  // flags 0x0008
+int i_transit;  // flags 0x0002
+float des_f_vitesse = 2.0;
+int des_suivre_taille;  // flags 0x000A
+private vector v_pos_start;
+private vector v_sight_start;
+private vector v_bank_start;
+private float f_temps;
+
+function track0 = "snap_oriente_on_bone_soob_init";  // snap_oriente_on_bone_soob_init = 0x3500A7F5

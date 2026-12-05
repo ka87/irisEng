@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+save reinit int des_i_SPFlag_associe_vrai = 20;  // flags 0x00B2
+saveal object des_o_actor_capa1 = "Detect_SF.gao";  // flags 0x00C8; Detect_SF.gao = 0xC1009800
+saveal reinit private optim int des_i_cine_temporaire = 1;  // flags 0x016F
+optim int des_i_blocage_joy = 1;  // flags 0x0184
+saveal reinit private optim object des_o_actor_zone1 = "EVT_TXT_explication_matos.gao";  // flags 0x01E3; EVT_TXT_explication_matos.gao = 0xC1009452
+float des_f_duree_dialogues[5] = (5.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x0201
+int des_i_msg_ID = 10;  // flags 0x0242
+text des_at_lignes_texte[5] = (text(889233865, 6), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x025E
+int des_i_specialFlag_test2 = 2166;

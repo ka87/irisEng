@@ -1,0 +1,266 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_vitesse_laterale;
+float tf_friction_coef;
+float tf_ponderator;
+
+f_slide_coef = 0.0;
+if (i_flag_mode_cine)
+{
+    if (i_flag_in_water)
+    {
+        v_friction = v_cine_friction_water;
+    }
+    else
+    {
+        if (i_flag_on_ground)
+        {
+            v_friction = v_cine_friction_ground;
+        }
+        else
+        {
+            v_friction = cvector(4, 1, des_f_poids * 0.5);
+        }
+    }
+    if (i_flag_in_water || i_flag_on_ground)
+    {
+        tf_friction_coef = MATH_FloatLimit(f_hor_speed / 80, 0, 1);
+        tf_friction_coef = 1 - tf_friction_coef;
+        tf_friction_coef = tf_friction_coef * 10 + 1;
+        v_friction.x *= tf_friction_coef;
+    }
+    DYN_FrictionVectorSet(v_friction);
+    i_flag_slide = 0;
+    f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 6.0 * TIME_GetDt());
+    return;
+}
+if (i_flag_ES)
+{
+    if (i_flag_in_water)
+    {
+        v_friction = cvector(4, f_acceleration_eau, 8);
+    }
+    else
+    {
+        if (i_flag_on_ground)
+        {
+            v_friction = cvector(4, f_acceleration_sol, des_f_poids * 0.5);
+        }
+        else
+        {
+            v_friction = cvector(4, 1, des_f_poids * 0.5);
+        }
+    }
+    DYN_FrictionVectorSet(v_friction);
+    i_flag_slide = 0;
+    f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 6.0 * TIME_GetDt());
+    return;
+}
+if (!TIME_Elapsed(f_time_big_impact, 0.8) || MATH_AbsFloat(f_col_rotspeed) > 4.0)
+{
+    if (i_flag_in_water)
+    {
+        v_friction = cvector(f_acceleration_eau, f_acceleration_eau, f_friction_globale_z);
+    }
+    else
+    {
+        if (i_flag_on_ground)
+        {
+            v_friction = cvector(f_acceleration_sol, f_acceleration_sol, des_f_poids * 0.5);
+        }
+        else
+        {
+            v_friction = cvector(0.5, 0.5, des_f_poids * 0.5);
+        }
+    }
+    f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 6.0 * TIME_GetDt());
+    return;
+}
+if (i_flag_in_water && !i_flag_in_water_jump)
+{
+    if (pri_f_joy_norm)
+    {
+        if (des_i_mode >= 3)
+        {
+            v_friction = cvector(2.5, f_acceleration_eau, f_friction_globale_z);
+        }
+        else
+        {
+            v_friction = cvector(f_friction_laterale_eau, f_acceleration_eau, f_friction_globale_z);
+        }
+    }
+    else
+    {
+        v_friction = cvector(f_friction_laterale_eau, f_acceleration_eau, f_friction_globale_z);
+    }
+    tf_vitesse_laterale = MATH_VecDotProduct(v_speed, OBJ_HorizonGet());
+    tf_ponderator = des_f_speed_max / f_vitesse_max;
+    tf_ponderator *= tf_ponderator;
+    tf_vitesse_laterale *= tf_ponderator;
+    f_slide_coef = MATH_AbsFloat(tf_vitesse_laterale);
+    if (des_i_mode || i_current_mode != 3)
+    {
+        i_flag_slide = 0;
+    }
+    else
+    {
+        if (!i_flag_courant_ok || i_flag_en_panne)
+        {
+            i_flag_slide = 0;
+        }
+        else
+        {
+            if (f_slide_coef > 10.0)
+            {
+                i_flag_slide = 1;
+            }
+        }
+    }
+    if (i_flag_slide)
+    {
+        if (f_slide_coef < 5.0)
+        {
+            i_flag_slide = 0;
+        }
+        else
+        {
+            f_slide_coef = MATH_FloatMin(f_slide_coef - 5.0 / (30.0 - 5.0), 1.0);
+            f_slide_coef *= f_slide_coef;
+            f_slide_coef = MATH_FloatMin(f_slide_coef, 0.7);
+            f_Z_angle = MATH_FloatBlend(f_Z_angle, -f_slide_coef * 0.3 * MATH_FloatSign(tf_vitesse_laterale), 4.0 * TIME_GetDt());
+            tf_friction_coef = 1.0 - f_slide_coef;
+            if (!des_i_mode)
+            {
+                v_friction.x *= tf_friction_coef;
+            }
+        }
+    }
+    else
+    {
+        f_slide_coef = 0.0;
+        f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 2.0 * TIME_GetDt());
+    }
+}
+else
+{
+    if (i_flag_on_ground)
+    {
+        v_friction = cvector(f_friction_laterale_sol, f_acceleration_sol, des_f_poids * 0.5);
+        tf_vitesse_laterale = MATH_VecDotProduct(v_speed, OBJ_HorizonGet());
+        tf_ponderator = des_f_speed_max / f_vitesse_max;
+        tf_ponderator *= tf_ponderator;
+        tf_vitesse_laterale *= tf_ponderator;
+        f_slide_coef = MATH_AbsFloat(tf_vitesse_laterale);
+        if (des_i_mode || i_current_mode != 3)
+        {
+            i_flag_slide = 0;
+        }
+        else
+        {
+            if (!i_flag_courant_ok || i_flag_en_panne)
+            {
+                i_flag_slide = 0;
+            }
+            else
+            {
+                if (f_slide_coef > 10.0)
+                {
+                    i_flag_slide = 1;
+                }
+            }
+        }
+        if (i_flag_slide)
+        {
+            if (f_slide_coef < 5.0)
+            {
+                i_flag_slide = 0;
+            }
+            else
+            {
+                f_slide_coef = MATH_FloatMin(f_slide_coef - 5.0 / (30.0 - 5.0), 1.0);
+                f_slide_coef *= f_slide_coef;
+                f_slide_coef = MATH_FloatMin(f_slide_coef, 0.7);
+                f_Z_angle = MATH_FloatBlend(f_Z_angle, -f_slide_coef * 0.3 * MATH_FloatSign(tf_vitesse_laterale), 4.0 * TIME_GetDt());
+                tf_friction_coef = 1.0 - f_slide_coef;
+                if (!des_i_mode)
+                {
+                    v_friction.x *= tf_friction_coef;
+                }
+            }
+        }
+        else
+        {
+            f_slide_coef = 0.0;
+            f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 2.0 * TIME_GetDt());
+        }
+    }
+    else
+    {
+        if (i_flag_dash_gravity && !i_flag_dash)
+        {
+            v_friction = cvector(3.0, 3.0, des_f_poids * 0.5);
+        }
+        else
+        {
+            v_friction = cvector(0.5, 1.0, des_f_poids * 0.5);
+        }
+        tf_vitesse_laterale = MATH_VecDotProduct(v_speed, OBJ_HorizonGet());
+        tf_ponderator = des_f_speed_max / f_vitesse_max;
+        tf_ponderator *= tf_ponderator;
+        tf_vitesse_laterale *= tf_ponderator;
+        f_slide_coef = MATH_AbsFloat(tf_vitesse_laterale);
+        if (des_i_mode || i_current_mode != 3)
+        {
+            i_flag_slide = 0;
+        }
+        else
+        {
+            if (!i_flag_courant_ok || i_flag_en_panne)
+            {
+                i_flag_slide = 0;
+            }
+            else
+            {
+                if (f_slide_coef > 10.0)
+                {
+                    i_flag_slide = 1;
+                }
+            }
+        }
+        if (i_flag_slide)
+        {
+            if (f_slide_coef < 5.0)
+            {
+                i_flag_slide = 0;
+            }
+            else
+            {
+                f_slide_coef = MATH_FloatMin(f_slide_coef - 5.0 / (30.0 - 5.0), 1.0);
+                f_slide_coef *= f_slide_coef;
+                f_slide_coef = MATH_FloatMin(f_slide_coef, 0.7);
+                f_Z_angle = MATH_FloatBlend(f_Z_angle, -f_slide_coef * 0.3 * MATH_FloatSign(tf_vitesse_laterale), 4.0 * TIME_GetDt());
+                tf_friction_coef = 1.0 - f_slide_coef;
+                if (!des_i_mode)
+                {
+                    v_friction.x *= tf_friction_coef;
+                }
+            }
+        }
+        else
+        {
+            f_slide_coef = 0.0;
+            f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 2.0 * TIME_GetDt());
+        }
+    }
+}
+if (!i_flag_courant_ok && !(@"univers.oin" world_ID == 90))  // univers.oin = 0x71003FF9
+{
+    v_friction *= f_courant_off_friction_coef;
+}
+if (i_flag_dash)
+{
+    v_friction.y = 2.0;
+}
+DYN_FrictionVectorSet(v_friction);

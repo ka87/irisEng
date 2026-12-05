@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int i_capa_activ = 128;
+int i_key = 1;
+int SF_encart_valide = 1067;
+int SF_destruction;
+text TXT_encart = text(1912604245, 173);
+int i_test_touche = 1;
+int i_valide_meme_en_cine = 1;
+object o_capa_activ = "_PJ_Camera_Speciale.gao";  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+float f_duree_affichage_texte = 100000000.0;
+object o_zone = "Encart_EnterModeLook.gao";  // Encart_EnterModeLook.gao = 0x26003704
+int SF_activation = 2047;

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 10 3 5 1 11 2 12 4 7 6 8 9 13
+
+int des_ai_id[20] = (-218101610, -218101606, -218101604, -218101609, -218101608, -218101607, -218101611, -218101605, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_numid = 9;
+float des_f_heure_allume = 19.5;
+float des_f_heure_eteind = 6.5;
+color des_c_color_eteind = 0x005B4D46;
+color des_c_color_allume = 0x00E5E5E5;
+int des_ai_clignote[20] = (520098896, 520098897, 520098898, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_numclign = 3;
+private color ac_color_allume[20];
+private float af_blend_color[20];
+private int ai_allume[20];
+private float af_desync[20];
+private float af_clignote[20];
+
+function track0 = "eclairage_materiaux_am_init";  // eclairage_materiaux_am_init = 0x3D0032A7

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+o_bouclier = @des_cine_arac ANI_CanalObjectGet(1);
+OBJ_FlagsControlSet(268435456, 0);
+AI_CBAdd(o_enterprise, 2, "SFX_Tractor_Beam_SFX_TB_comportement");   // SFX_Tractor_Beam_SFX_TB_comportement; SFX_Tractor_Beam_SFX_TB_comportement = 0x72006325
+AI_TrackCurStop();

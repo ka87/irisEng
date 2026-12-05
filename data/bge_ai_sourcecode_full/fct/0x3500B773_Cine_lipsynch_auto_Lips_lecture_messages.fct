@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+float tf_float;
+vector tv_speed;
+
+m_blink = MSG_GetById(53);
+if (m_blink.msg_id == 53)
+{
+    if (m_blink.msg_sender)
+    {
+        des_o_acteur = m_blink.msg_sender;
+    }
+    tv_speed = m_blink.msg_vec2;
+    ti_int = tv_speed.y;
+    if (ti_int)
+    {
+        f_expr_speed[i_canal_tete_ouverture_bouche] = m_blink.msg_int1;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[i_canal_tete_ouverture_bouche] = (MATH_AbsFloat(tf_float) - 0.5) * 10.0;
+        f_expr_forme[i_canal_tete_ouverture_bouche] = ti_int;
+        f_expr_flag[i_canal_tete_ouverture_bouche] = 1.0;
+    }
+    if (tv_speed.y)
+    {
+        if (tf_float < 0)
+        {
+            i_expr_bouche_auto = 1;
+            f_expr_flag[i_canal_tete_ouverture_bouche] = 2.0;
+        }
+        else
+        {
+            i_expr_bouche_auto = 0;
+        }
+    }
+}

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_open_max = "wp_Porte1_up.gao";  // flags 0x06A0; wp_Porte1_up.gao = 0x590026AF
+object o_close_max = "wp_Porte1_dwn.gao";  // flags 0x06A0; wp_Porte1_dwn.gao = 0x590026AE
+int interdire_separation_equipe;
+int i_sound_BR = 1;
+int type_de_fonctionnement = 2;
+object o_halo_simple = "DEC_light_porte01.gao";  // DEC_light_porte01.gao = 0x8300112E
+int SF_qui_me_commande = 25;
+object Capa_qui_me_commande1 = "OBJ_PlaqueDetectPorte1.gao";  // OBJ_PlaqueDetectPorte1.gao = 0xC100E5B9
+int des_sound_event = 1;
+float f_close_speed = 0.3199999928474426;
+float attente_sup_apres_mvt = 0.0010000000474974513;
+int i_nbr_track_ouverture = 2;
+int snd_le_son_douverture_boucle = 1;
+object o_halo_simple_supl[3] = ("DEC_light_porte03.gao", nobody, nobody);  // DEC_light_porte03.gao = 0x850007ED

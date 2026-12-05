@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_temp;
+
+if (des_SF_destroy_on_load > 0)
+{
+    i_bit = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_destroy_on_load);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_bit = 0;
+}
+if (des_SF_inverse_status)
+{
+    if (i_bit)
+    {
+        i_bit = 0;
+    }
+    else
+    {
+        i_bit = 1;
+    }
+}

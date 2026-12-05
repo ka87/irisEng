@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("C_PNJ_garde_00.gao", "C_PNJ_garde_01.gao", "C_PNJ_garde_02.gao", "C_PNJ_garde_03.gao", "C_PNJ_garde_04.gao", nobody, nobody, nobody, nobody, nobody);  // C_PNJ_garde_00.gao = 0x1000693B; C_PNJ_garde_01.gao = 0x10006940; C_PNJ_garde_02.gao = 0x10006945; C_PNJ_garde_03.gao = 0x1000694A; C_PNJ_garde_04.gao = 0x1000694F
+int des_i_type_test = 1;

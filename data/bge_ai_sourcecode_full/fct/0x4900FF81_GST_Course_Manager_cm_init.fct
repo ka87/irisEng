@@ -1,0 +1,248 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i_avancement;
+int ti_SF;
+float tf_speed;
+float tf_sec;
+object to_obj;
+int ti_effect;
+int tt;
+int ti_loop;
+
+if (f_Speed_Up_Race != 0)
+{
+    @"GST_Global.gao" f_game_speed = f_Speed_Up_Race;  // GST_Global.gao = 0x710047BC
+}
+OBJ_CustomBitsSet(0, -1);
+TIME_Wait(0.01);
+txt_Icone = TEXT_Get(1224801733, 330);
+local_int_B4 = -1;
+for (ti_loop = 0; ti_loop < 8; ti_loop++)
+{
+    if (@"INV_manager.gao" ao_GameText[ti_loop] == 0)  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_B4 = ti_loop;
+        break;
+    }
+    if (@"INV_manager.gao" ao_GameText[ti_loop] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_B4 = ti_loop;
+        break;
+    }
+}
+if (local_int_B4 != -1)
+{
+    @"INV_manager.gao" ao_GameText[local_int_B4] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+}
+to_obj = "INTF_course.gao";  // INTF_course.gao = 0xD9009E73
+local_int_B4 = -1;
+for (ti_loop = 0; ti_loop < 8; ti_loop++)
+{
+    if (@"INV_manager.gao" ao_GameText[ti_loop] == 0)  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_B4 = ti_loop;
+        break;
+    }
+    if (@"INV_manager.gao" ao_GameText[ti_loop] == to_obj)  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_B4 = ti_loop;
+        break;
+    }
+}
+if (local_int_B4 != -1)
+{
+    @"INV_manager.gao" ao_GameText[local_int_B4] = to_obj;  // INV_manager.gao = 0x4900FDB4
+}
+@"univers.oin" o_course_manager = OBJ_Me();  // univers.oin = 0x71003FF9
+@"univers.oin" i_course_ON = 1;  // univers.oin = 0x71003FF9
+if (SF_COURSE > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_COURSE);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF == 0)
+{
+    return;
+}
+if (SF_COURSE > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_COURSE);  // univers.oin = 0x71003FF9
+}
+i_course_numero = i_course_numero - 1;
+@to_obj GFX_AddSorted(17, 90);
+GFX_Setf(90, 17000, 1.2);
+GFX_FlagSet(90, 0, 1);
+GFX_FlagSet(90, 2, 1);
+@to_obj OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+@to_obj OBJ_PosSet(cvector(0, -0.25, -0.07));
+@to_obj OBJ_ZoomSet(0.055);
+@to_obj OBJ_FlagInvisibleSet(0);
+@"INTF_course.gao" OBJ_MorphProgSet(0, 1);  // INTF_course.gao = 0xD9009E73
+GFX_AddSorted(17, 37);
+GFX_FlagSet(37, 0, 1);
+GFX_FlagSet(37, 2, 1);
+OBJ_CustomBitsSet(0, -1);
+v_pos_temp = cvector(0.142, 0.4, 0.1);
+OBJ_TextSet(0, "- - : - -");
+OBJ_TextFlagSet(0, 18);
+OBJ_TextPageSet(0, 0, -1, 2, -1);
+OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPosSet(0, 0, -1, v_pos_temp);
+OBJ_TextSet(3, "- - : - -");
+OBJ_TextFlagSet(3, 18);
+OBJ_TextPageSet(3, 0, -1, 2, -1);
+OBJ_TextSizeSet(3, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPosSet(3, 0, -1, v_pos_temp + cvector(0, 0.05, 0));
+OBJ_TextSet(6, "- - : - -");
+OBJ_TextFlagSet(6, 18);
+OBJ_TextPageSet(6, 0, -1, 2, -1);
+OBJ_TextSizeSet(6, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPosSet(6, 0, -1, v_pos_temp + cvector(0, 0.1, 0));
+f_TimeCur = @"univers.oin" af_record_courses[i_course_numero];  // univers.oin = 0x71003FF9
+tf_sec = f_TimeCur - 0.5;
+tt = tf_sec;
+tf_sec = MATH_Modulo(tt, 60);
+OBJ_TextFloatSet(19, tf_sec, 0);
+OBJ_TextFlagSet(19, 18);
+OBJ_TextPivotSet(19, cvector(0, 0, 0));
+if (tf_sec < 10)
+{
+    OBJ_TextInsert(19, 0, "0");
+}
+OBJ_TextInsert(19, -1, ":");
+if (f_TimeCur >= 60)
+{
+    OBJ_TextSet(20, ":");
+    OBJ_TextFlagSet(20, 18);
+    tf_speed = f_TimeCur / 60;
+    tf_speed = tf_speed - 0.5;
+    OBJ_TextFloatInsert(20, 0, tf_speed, 0);
+    OBJ_TextPosSet(20, 0, -1, cvector(0.475, 0.24, 0.1));
+    OBJ_TextPageSet(20, 0, -1, 2, -1);
+    OBJ_TextSizeSet(20, 0, -1, cvector(-1, 0, 0));
+}
+OBJ_TextPageSet(19, 0, -1, 2, -1);
+OBJ_TextSizeSet(19, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPosSet(19, 0, -1, cvector(0.52, 0.24, 0.1));
+OBJ_TextFloatSet(14, @"univers.oin" af_record_courses[i_course_numero], 2);  // univers.oin = 0x71003FF9
+OBJ_TextDelete(14, 0, OBJ_TextLength(14) - 2);
+OBJ_TextFlagSet(14, 16);
+OBJ_TextPosSet(14, 0, -1, cvector(0.52, 0.24, 0));
+OBJ_TextPageSet(14, 0, -1, 2, -1);
+OBJ_TextSizeSet(14, 0, -1, cvector(-1, 0, 0));
+OBJ_TextColorSet(19, 0, -1, 0xFF00BBFF);
+OBJ_TextColorSet(20, 0, -1, 0xFF00BBFF);
+OBJ_TextColorSet(14, 0, -1, 0xFF00BBFF);
+if (i_new_record != 0)
+{
+    OBJ_TextSet(18, txt_Icone + 40);
+}
+else
+{
+    OBJ_TextSet(18, txt_Icone + 41);
+}
+OBJ_TextFlagSet(18, 17);
+OBJ_TextPivotSet(18, cvector(0.508, 0.18, 0.1));
+OBJ_TextSizeSet(18, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPageSet(18, 0, -1, 1, -1);
+ti_effect = OBJ_TextEffectAdd(12, 18, 0, -1);
+OBJ_TextEffectSetf(ti_effect, 1150, 0.5);
+OBJ_TextEffectSetf(ti_effect, 1151, 4);
+o_wp_circuit[0][0] = @"_PJ_Aircraft.gao" WAY_WPNearestOfOBJ(des_n_network, 128, 0, 0);  // _PJ_Aircraft.gao = 0x7100BBDC
+i_avancement = 1;
+while (i_nbr_id_dans_reseau == 0)
+{
+    o_wp_circuit[i_avancement][0] = WAY_NetNextWP(des_n_network, o_wp_circuit[i_avancement - 1][0], 6, 0);
+    o_wp_circuit[i_avancement][1] = WAY_NetNextWP(des_n_network, o_wp_circuit[i_avancement - 1][0], 6, 1);
+    if (o_wp_circuit[i_avancement - 1][1] && !o_wp_circuit[i_avancement][1])
+    {
+        o_wp_circuit[i_avancement][1] = WAY_NetNextWP(des_n_network, o_wp_circuit[i_avancement - 1][1], 6, 0);
+    }
+    if (o_wp_circuit[i_avancement][0] == o_wp_circuit[i_avancement][1])
+    {
+        o_wp_circuit[i_avancement][1] = 0;
+    }
+    if (o_wp_circuit[0][0] == o_wp_circuit[i_avancement][0])
+    {
+        i_nbr_id_dans_reseau = i_avancement;
+        i_id_dans_reseau = i_avancement - 1;
+    }
+    i_avancement++;
+}
+i_aircraft_position = 1;
+ti_loop = 0;
+while (o_liste_concurants[ti_loop])
+{
+    @o_liste_concurants[ti_loop] OBJ_FlagInactiveSet(0);
+    @o_liste_concurants[ti_loop] OBJ_FlagsIdentitySet(64, 0);
+    o_liste_concurants[ti_loop].des_int1 = nbr_de_tour_total;
+    ti_loop++;
+}
+if (1010 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 1010);  // univers.oin = 0x71003FF9
+}
+if (1010 - 1 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 1010 - 1);  // univers.oin = 0x71003FF9
+}
+if (3047 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3047);  // univers.oin = 0x71003FF9
+}
+if (3048 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3048);  // univers.oin = 0x71003FF9
+}
+if (3049 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3049);  // univers.oin = 0x71003FF9
+}
+nbr_de_tour_old = -1;
+i_musique = 4;
+if (i_musique == 0)
+{
+    @o_acteur_musique SND_MdFPlay(1);
+    local_int_B4 = @o_acteur_musique SND_MdFInstanceGet(1);
+    if (local_int_B4 != -1)
+    {
+        @"GST_Global.gao" f_snd_mm_volume_cur[0] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" f_snd_mm_volume_ref[0] = SND_VolGet(local_int_B4);  // GST_Global.gao = 0x710047BC
+        SND_VolSet(local_int_B4, 0);
+        @"GST_Global.gao" i_snd_mm_instance[0] = local_int_B4;  // GST_Global.gao = 0x710047BC
+    }
+    @"GST_Global.gao" f_snd_mm_volume_tgt[0] = 1;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" f_snd_mm_vitessefade[0] = 0;  // GST_Global.gao = 0x710047BC
+    @o_acteur_musique SND_MdFPlay(2);
+    local_int_B4 = @o_acteur_musique SND_MdFInstanceGet(2);
+    if (local_int_B4 != -1)
+    {
+        @"GST_Global.gao" f_snd_mm_volume_cur[1] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" f_snd_mm_volume_ref[1] = SND_VolGet(local_int_B4);  // GST_Global.gao = 0x710047BC
+        SND_VolSet(local_int_B4, 0);
+        @"GST_Global.gao" i_snd_mm_instance[1] = local_int_B4;  // GST_Global.gao = 0x710047BC
+    }
+    @"GST_Global.gao" f_snd_mm_volume_tgt[1] = 1;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" f_snd_mm_vitessefade[1] = 0;  // GST_Global.gao = 0x710047BC
+    @o_acteur_musique SND_MdFPlay(3);
+    local_int_B4 = @o_acteur_musique SND_MdFInstanceGet(3);
+    if (local_int_B4 != -1)
+    {
+        @"GST_Global.gao" f_snd_mm_volume_cur[2] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" f_snd_mm_volume_ref[2] = SND_VolGet(local_int_B4);  // GST_Global.gao = 0x710047BC
+        SND_VolSet(local_int_B4, 0);
+        @"GST_Global.gao" i_snd_mm_instance[2] = local_int_B4;  // GST_Global.gao = 0x710047BC
+    }
+    @"GST_Global.gao" f_snd_mm_volume_tgt[2] = 1;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" f_snd_mm_vitessefade[2] = 0;  // GST_Global.gao = 0x710047BC
+    i_variante_musique = -1;
+}
+f_time_musik = TIME_Get() - 3;
+f_TimeCur = 0.0;
+f_TimeTour = 0.0;
+AI_TrackCurChange("GST_Course_Manager_cm_loop");  // GST_Course_Manager_cm_loop = 0x4900FF80

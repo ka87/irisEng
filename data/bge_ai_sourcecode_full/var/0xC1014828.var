@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+vector des_v_friction = cvector(0.05, 0.05, 0.05);
+float des_f_ON_speed_min = 3.0;
+float des_f_ON_speed_max = 6.0;
+float des_f_ON_size_min = 0.25;
+object des_o_BV = "SFX_flamme_debut_target.gao";  // SFX_flamme_debut_target.gao = 0xC101482A
+float des_f_wind;
+float des_f_wind_current_speed_coef;

@@ -1,0 +1,119 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int ti_fade;
+
+AI_TrackStop(1);
+AI_TrackStop(2);
+WTR_Enable(0);
+VIEW_ForceNoFog(1);
+OBJ_TextReset();
+if (i_Allocated)
+{
+    AI_Execute("INV_manager_INV_Exit");  // INV_manager_INV_Exit = 0x4900FF66
+}
+i_Exit = 0;
+i_Mode = i_OpeningMode;
+i_OpeningMode = 0;
+i_SubMode = 0;
+i_Validate = 0;
+i_MailBlinkEffect = -1;
+f_Timer = 0;
+v_ZOffset = cvector(0, -1, 0);
+i_Validate = 0;
+@"INV_reference_WP.gao" GRP_FlagInvisibleSet(0);  // INV_reference_WP.gao = 0x620013B8
+@"INV_reference_WP.gao" OBJ_PosSet(cvector(5000.1, 5001.95, 2.8));  // INV_reference_WP.gao = 0x620013B8
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+@o_Photo OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+@o_AnimauxIcone OBJ_FlagInvisibleSet(1);
+@o_AnimauxSelecteur OBJ_FlagInvisibleSet(1);
+@o_CadrePognes OBJ_FlagInvisibleSet(1);
+@o_LightForObject LIGHT_FlagSet(3, 0);
+i = 0;
+while (i < 50)
+{
+    if (o_Object[i])
+    {
+        @o_Object[i] OBJ_FlagInvisibleSet(1);
+    }
+    i++;
+}
+if (o_Perso)
+{
+    @o_Perso OBJ_FlagInvisibleSet(1);
+}
+@"INV_OBJ17_AccesSpoonCode.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ17_AccesSpoonCode.gao = 0x49025722
+@"INV_OBJ46_TicketBar_Code.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ46_TicketBar_Code.gao = 0x3D0045FA
+@"INV_OBJ29_CodeChaussureD.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ29_CodeChaussureD.gao = 0xD00033BB
+@"INV_OBJ29_CodeChaussureG.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ29_CodeChaussureG.gao = 0x7100F351
+@"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+o_Camera = ao_Camera[0];
+@o_Camera VIEW_AssignObject(0);
+VIEW_FocaleSet(0, 1);
+for (local_int_C = 0; local_int_C < 8; local_int_C++)
+{
+    if (@"INV_manager.gao" ao_GameText[local_int_C])  // INV_manager.gao = 0x4900FDB4
+    {
+        local_object_10 = @"INV_manager.gao" ao_GameText[local_int_C];  // INV_manager.gao = 0x4900FDB4
+        @local_object_10 OBJ_FlagInvisibleSet(1);
+    }
+}
+GFX_Del(10);
+ti_fade = GFX_AddSorted(11, 10);
+GFX_FlagSet(ti_fade, 0, 1);
+GFX_FlagSet(ti_fade, 2, 1);
+GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(ti_fade, 11100, 0xFF000000);
+GFX_Seti(ti_fade, 11101, 0);
+GFX_Setf(ti_fade, 11000, 0.15);
+GFX_Setf(ti_fade, 11001, 0.1);
+GFX_Setf(ti_fade, 11002, 0);
+GFX_Setf(ti_fade, 11003, 0);
+GFX_Setf(ti_fade, 11004, 0);
+GFX_AddSorted(17, 128);
+GFX_FlagSet(128, 0, 1);
+GFX_FlagSet(128, 2, 1);
+@o_PhotoText GFX_AddSorted(17, 50);
+GFX_FlagSet(50, 0, 1);
+GFX_FlagSet(50, 2, 1);
+txt_Gen = TEXT_Get(1224801733, 0);
+txt_ReportGen = TEXT_Get(1224836942, 0);
+txt_ReportAnimals = TEXT_Get(1224837814, 0);
+txt_Object = TEXT_Get(1224836977, 0);
+txt_ObjectSubTitle = TEXT_Get(1224840477, 0);
+txt_ObjectInfo = TEXT_Get(1224836982, 0);
+txt_ObjectInfoExt = TEXT_Get(1224837637, 0);
+txt_Mail = TEXT_Get(1224838678, 0);
+txt_GameNotes = TEXT_Get(1224838691, 0);
+txt_MapName = TEXT_Get(1224836882, 0);
+txt_RealMapName = TEXT_Get(637535806, 0);
+txt_MemCard = TEXT_Get(1224883814, 0);
+@o_Photo g_int_0 = 2;
+TIME_Wait(0.01);
+if (i_Mode == 26 || i_Mode == 27)
+{
+    i_JoyBlocage = IO_JoyFreeze(0xFFFFFFFF);
+    i_OpeningMode = 0;
+}
+else
+{
+    i_JoyBlocage = IO_JoyFreeze(0);
+}
+if (@"univers.oin" world_ID == 1001)  // univers.oin = 0x71003FF9
+{
+    i_Technology = -1;
+}
+else
+{
+    i_Technology = 3;
+}
+i_Send_State = 0;
+AI_TrackCurChange("INV_manager_INV_Init");  // INV_manager_INV_Init = 0x4900FDBB

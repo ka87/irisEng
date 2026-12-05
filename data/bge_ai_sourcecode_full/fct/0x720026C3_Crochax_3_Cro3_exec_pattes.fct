@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+int ti_i;
+
+if (i_current_mode == 2 || i_current_mode == 4)
+{
+    if (f_angle_pattes_G == 1)
+    {
+        return;
+    }
+    else
+    {
+        f_angle_pattes_G += TIME_GetDt();
+        f_angle_pattes_G = MATH_FloatMin(f_angle_pattes_G, 1);
+    }
+}
+else
+{
+    if (f_angle_pattes_G)
+    {
+        f_angle_pattes_G -= TIME_GetDt();
+        f_angle_pattes_G = MATH_FloatMax(f_angle_pattes_G, 0);
+    }
+    else
+    {
+        return;
+    }
+}
+tf_coef = f_angle_pattes_G * 0.8;
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    @ao_patte[ti_i] OBJ_RestoreInitMatrix();
+    @ao_patte[ti_i] OBJ_BankingSet(MATH_VecBlendRotate(@ao_patte[ti_i] OBJ_BankingGet(), @ao_patte[ti_i] OBJ_SightGet(), tf_coef));
+}

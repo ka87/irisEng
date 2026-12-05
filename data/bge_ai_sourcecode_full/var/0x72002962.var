@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+vector des_v_bas = cvector(-3.0, 10.0, 15.0);  // flags 0x05D4
+float des_f_longueur = 1.7000000476837158;

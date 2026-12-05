@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_SF = 2457;  // flags 0x6574
+saveal reinit private object des_o_att_capa = "OBJ_1_7_armoire_debarras_Switch.gao";  // flags 0x0065; OBJ_1_7_armoire_debarras_Switch.gao = 0x2000799E
+object des_o_main = "PNJ_Mange_NUTRILE.gao";  // flags 0x5F6F; PNJ_Mange_NUTRILE.gao = 0x02002DD5
+object des_o_repli = "WP_MangeNutrille_Fond.gao";  // flags 0x7075; WP_MangeNutrille_Fond.gao = 0x3D001632
+object des_o_pose = "ACC_Nutrile_Appat.gao";  // ACC_Nutrile_Appat.gao = 0x200079A5

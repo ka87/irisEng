@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_pianote;
+object to_perso;
+int loop;
+int ti_perso;
+int ti_new_status;
+
+ti_pianote = 0;
+ti_perso = 0;
+des_o_acteur_suividesyeux = 0;
+if (2272 > 0)
+{
+    ti_new_status = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2272);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_new_status = 0;
+}
+if (!i_status1 && ti_new_status)
+{
+    ti_pianote = 1;
+}
+i_status1 = ti_new_status;
+if (2273 > 0)
+{
+    ti_new_status = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2273);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_new_status = 0;
+}
+if (!i_status2 && ti_new_status)
+{
+    ti_pianote = 1;
+}
+i_status2 = ti_new_status;
+if (!ti_pianote)
+{
+    if (@"GST_Board_panel.gao" OBJ_CustomBitsTest(2048) && @"GST_Board_panel.gao" o_dialogue_actor == OBJ_Me())  // GST_Board_panel.gao = 0x6C00AD97
+    {
+        OBJ_CapaSet(256, 0);
+        des_o_acteur_suividesyeux = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        des_f_RT_vitesse_de_rotation = 0.1;
+        des_i_RT_flags = 0x80000000 + 65536;
+        f_counter = 0;
+    }
+    else
+    {
+        OBJ_CapaSet(0, 256);
+        for (loop = 0; loop < 5; loop++)
+        {
+            to_perso = o_pos_acheteur[loop];
+            if (to_perso && @to_perso OBJ_CapaGet() == 0)
+            {
+                des_o_acteur_suividesyeux = to_perso;
+                des_f_RT_vitesse_de_rotation = 0.1;
+                des_i_RT_flags = 0x80000000 + 65536;
+                des_v_hauteur_cible = cvector(0, 0, 1.5);
+                ti_perso = 1;
+                f_counter += TIME_GetDt();
+                if (f_counter > 2)
+                {
+                    ti_pianote = 1;
+                    f_counter = 0;
+                }
+                break;
+            }
+        }
+        if (!ti_perso)
+        {
+            f_counter = 0;
+        }
+    }
+}
+if (!ti_perso && (i_regarde_si_talk && i_talk_propose))
+{
+    des_o_acteur_suividesyeux = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    des_f_RT_vitesse_de_rotation = 0.1;
+    des_i_RT_flags = 0x80000000 + 65536;
+}
+if (ti_pianote)
+{
+    ACT_ActionSet(1);
+}
+else
+{
+    if (ACT_ActionFinished())
+    {
+        ACT_ActionSet(0);
+    }
+}

@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+float tf_norm;
+vector tv_temp;
+
+if (TIME_Elapsed(f_time_live, f_time_max))
+{
+    AI_TrackCurChangeNow("Flic_Tir_ft_explode");  // Flic_Tir_ft_explode = 0x3D001159
+    return;
+}
+to_obj = AI_MainActorGet(0);
+tv_temp = @to_obj OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetNormalize(tv_temp);
+tv_temp *= 10 * i_niveau_mechant;
+DYN_SpeedSetVector(v_speed + tv_temp);
+v_speed = MATH_VecBlend(v_speed, cvector(0, 0, 0), 0.3 * TIME_GetDt());
+if (COL_CollideType(128))
+{
+    o_send_paf = COL_ObjectGet(128);
+    if (o_send_paf != o_owner)
+    {
+        AI_TrackCurChangeNow("Flic_Tir_ft_explode");  // Flic_Tir_ft_explode = 0x3D001159
+    }
+}
+if (COL_CollideType(64))
+{
+    o_send_paf = COL_ObjectGet(64);
+    if (o_send_paf != o_owner)
+    {
+        AI_TrackCurChangeNow("Flic_Tir_ft_explode");  // Flic_Tir_ft_explode = 0x3D001159
+    }
+}
+if (OBJ_PosGet().z < @"GST_Global.gao" f_eau_hauteurZ)  // GST_Global.gao = 0x710047BC
+{
+    o_send_paf = 0;
+    AI_TrackCurChangeNow("Flic_Tir_ft_explode");  // Flic_Tir_ft_explode = 0x3D001159
+}

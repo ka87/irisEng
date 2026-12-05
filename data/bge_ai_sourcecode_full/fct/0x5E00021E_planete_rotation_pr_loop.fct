@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_rot;
+
+tf_rot = @"GST_Global.gao" Planetes_Rotations[des_i_numplanete] * TIME_GetDt();  // GST_Global.gao = 0x710047BC
+@des_o_env OBJ_RotateLocalZ(tf_rot);
+@"univers.oin" Planetes_CurRotation[des_i_numplanete] += tf_rot;  // univers.oin = 0x71003FF9

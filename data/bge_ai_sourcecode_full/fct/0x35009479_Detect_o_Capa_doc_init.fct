@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 256);
+if (des_o_actor_capa[0])
+{
+    if (!des_i_type_test)
+    {
+        AI_TrackCurChangeNow("Detect_o_Capa_doc_toutes_a_vrai");  // Detect_o_Capa_doc_toutes_a_vrai = 0x7200080A
+    }
+    else
+    {
+        if (des_i_type_test == 1)
+        {
+            AI_TrackCurChangeNow("Detect_o_Capa_doc_une_a_vrai");  // Detect_o_Capa_doc_une_a_vrai = 0x7200080B
+        }
+        else
+        {
+            if (des_i_type_test == 2)
+            {
+                AI_TrackCurChangeNow("Detect_o_Capa_doc_toutes_a_faux");  // Detect_o_Capa_doc_toutes_a_faux = 0x7200080C
+            }
+            else
+            {
+                if (des_i_type_test == 3)
+                {
+                    AI_TrackCurChangeNow("Detect_o_Capa_doc_une_a_faux");  // Detect_o_Capa_doc_une_a_faux = 0x7200080D
+                }
+                else
+                {
+                    AI_TrackCurChangeNow("Detect_o_Capa_doc_une_vrai_une_faux");  // Detect_o_Capa_doc_une_vrai_une_faux = 0x3500ADAE
+                }
+            }
+        }
+    }
+}
+DBG_Error("(Detect-o-Capa) Aucun acteur à tester");

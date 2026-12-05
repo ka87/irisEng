@@ -1,0 +1,123 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+color tc_current_color;
+
+AI_Execute("SFX_Halo_Dynamique_SFXHD_exec_looptest");  // SFX_Halo_Dynamique_SFXHD_exec_looptest = 0x3500B278
+if (i_flag_ON)
+{
+    f_time += TIME_GetDt();
+    if (GFX_Halo == -1)
+    {
+        GFX_Halo = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo, 4, 1);
+        GFX_MaterialSet(GFX_Halo, des_o_gmat_gao, des_i_gmat_nb);
+        GFX_Setf(GFX_Halo, 21002, des_f_extraction);
+        GFX_Seti(GFX_Halo, 21103, 1);
+    }
+    if (des_f_size_init)
+    {
+        f_size = MATH_FloatBlend(f_size, des_f_size, des_f_size_speed * TIME_GetDt());
+    }
+    GFX_Setf(GFX_Halo, 21000, f_size / 3.141593);  // gold's constant; pi rounded, not the nearest float
+    if (f_time >= des_f_delai_fade_in || des_halo_mode)
+    {
+        if (des_halo_mode == 1)
+        {
+            f_angle += des_f_freq * 3.141593 * TIME_GetDt();  // gold's pi
+            if (f_angle >= 3.141593)  // gold's pi
+            {
+                f_angle -= 3.141593;  // gold's pi
+            }
+            c_current_color = COLOR_Blend(des_c_color_ON_1, des_c_color_ON_2, MATH_Sin(f_angle));
+        }
+        else
+        {
+            if (des_halo_mode == 2)
+            {
+                f_angle += des_f_freq * 1.570796 * TIME_GetDt();  // gold's constant; pi/2 rounded, not the nearest float
+                if (f_angle >= 1.570796)  // gold's pi/2
+                {
+                    f_angle -= 1.570796;  // gold's pi/2
+                }
+                c_current_color = COLOR_Blend(des_c_color_ON_1, des_c_color_ON_2, MATH_Sin(f_angle));
+            }
+            else
+            {
+                c_current_color = des_c_color_ON_1;
+            }
+        }
+        GFX_Seti(GFX_Halo, 21101, c_current_color);
+        if (OBJ_FlagsIdentityTest(16))
+        {
+            f_light_near_c = des_f_light_near;
+            f_light_far_c = des_f_light_far;
+            LIGHT_NearFarSet(f_light_near_c, f_light_far_c);
+            LIGHT_ColorSet(c_current_color);
+        }
+        if (!des_mode)
+        {
+            f_time = -100000000000000.0;
+        }
+    }
+    else
+    {
+        tf_coef = f_time / des_f_delai_fade_in;
+        tc_current_color = COLOR_Blend(c_current_color, des_c_color_ON_1, tf_coef);
+        GFX_Seti(GFX_Halo, 21101, tc_current_color);
+        if (OBJ_FlagsIdentityTest(16))
+        {
+            f_light_near_c = MATH_FloatBlend(f_light_near_c, des_f_light_near, tf_coef);
+            f_light_far_c = MATH_FloatBlend(f_light_far_c, des_f_light_far, tf_coef);
+            LIGHT_NearFarSet(f_light_near_c, f_light_far_c);
+            LIGHT_ColorSet(tc_current_color);
+        }
+    }
+}
+else
+{
+    f_angle = 0.0;
+    f_time += TIME_GetDt();
+    if (f_time >= des_f_delai_fade_out || des_halo_mode)
+    {
+        c_current_color = des_c_color_OFF;
+        if (des_c_color_OFF)
+        {
+            GFX_Seti(GFX_Halo, 21101, c_current_color);
+        }
+        else
+        {
+            if (GFX_Halo != -1)
+            {
+                GFX_Del(GFX_Halo);
+                GFX_Halo = -1;
+            }
+        }
+        if (OBJ_FlagsIdentityTest(16))
+        {
+            f_light_near_c = 0.0;
+            f_light_far_c = 0.0;
+            LIGHT_NearFarSet(f_light_near_c, f_light_far_c);
+            LIGHT_ColorSet(c_current_color);
+        }
+        if (!des_mode)
+        {
+            f_time = -100000000000000.0;
+        }
+    }
+    else
+    {
+        tf_coef = f_time / des_f_delai_fade_out;
+        tc_current_color = COLOR_Blend(c_current_color, des_c_color_OFF, tf_coef);
+        GFX_Seti(GFX_Halo, 21101, tc_current_color);
+        if (OBJ_FlagsIdentityTest(16))
+        {
+            f_light_near_c = MATH_FloatBlend(f_light_near_c, 0.0, tf_coef);
+            f_light_far_c = MATH_FloatBlend(f_light_far_c, 0.0, tf_coef);
+            LIGHT_NearFarSet(f_light_near_c, f_light_far_c);
+            LIGHT_ColorSet(tc_current_color);
+        }
+    }
+}

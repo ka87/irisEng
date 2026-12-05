@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_meteore_base)
+{
+    des_o_meteore_base = OBJ_Me();
+}
+f_temps = TIME_Get();
+f_delai = des_f_intervalle;
+AI_TrackCurChangeNow("Cine_orage_Meteores_met_bombarde");  // Cine_orage_Meteores_met_bombarde = 0x3500BAE5

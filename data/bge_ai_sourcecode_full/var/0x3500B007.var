@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2556;  // flags 0xB500
+int des_i_cine_type = 7;  // flags 0x408D
+int des_i_SndMdf_Voix;
+object des_o_actor_capa1 = "GST_Fight_Manager.gao";  // flags 0x400D; GST_Fight_Manager.gao = 0x9E002FFA
+int des_i_cbit_test1 = 512;  // flags 0x408D
+int des_i_capa_etat1;
+float des_f_tempo = 1.0;  // flags 0x3F8D
+float des_f_aire_visibilite;  // flags 0x400D
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_o_actor_detec2 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xC00D; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_specialFlag_test1 = 2307;  // flags 0xB500
+int des_i_specialFlag_test2 = 2556;

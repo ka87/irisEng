@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int i_track = 1020;  // flags 0x3DCC
+object o_mdf_son1_V = "SND_Musique_Puit.gao";  // flags 0x4040; SND_Musique_Puit.gao = 0x87000F60
+float f_taille_hysteresis = 1.0;

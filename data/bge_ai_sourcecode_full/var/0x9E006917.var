@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int i_non_selectionnable = 1;  // flags 0xAAAA
+float f_time_wait = 0.30000001192092896;  // flags 0x9999
+float f_altitude_offset = 0.5;  // flags 0xCCCC
+object o_debrit = "FIGHT_Spectre_Debrit.gao";  // flags 0xCCCC; FIGHT_Spectre_Debrit.gao = 0x9E006913
+object WP_pos_combat = "FIGHT_Spectre_2Pos.gao";  // flags 0x9DB8; FIGHT_Spectre_2Pos.gao = 0x9E00691C
+object des_bras_gauche = "FIGHT_Spectre_Bras_G.gao";  // flags 0xAAAA; FIGHT_Spectre_Bras_G.gao = 0x2600361D
+int Partie_perdue = 2;  // flags 0x9A98
+int i_jattaque_le_dernier_qui_mef;  // flags 0x7788
+object des_bras_droit = "FIGHT_Spectre_Bras_D.gao";  // flags 0x5555; FIGHT_Spectre_Bras_D.gao = 0x26003619
+int i_depart = 3;  // flags 0xCCCC
+int i_position_start = 3;  // flags 0xAAAB
+int i_ZDM_ON_OFF = 10;

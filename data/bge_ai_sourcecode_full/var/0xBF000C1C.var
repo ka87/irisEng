@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float f_Interval = 1.0;  // flags 0x4449
+float BLMin = 50.0;  // flags 0x0599
+color c_Color = 0xFF89E3DE;  // flags 0x746F
+int i_Hide = 1;
+float Distance = 24.0;
+saveal float BWMin;  // flags 0x0044
+float Balpha = 100.0;  // flags 0x0593
+float BWMax;  // flags 0x705F
+int i_Number = 10;  // flags 0x6961
+float LRatio = 2.5999999046325684;

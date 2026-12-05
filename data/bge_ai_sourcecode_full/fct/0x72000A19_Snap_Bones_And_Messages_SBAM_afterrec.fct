@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_PosSet(@o_bone OBJ_PosGet());
+if (des_orientation)
+{
+    OBJ_BankingGeneralSet(@o_bone OBJ_SightGet(), @o_bone OBJ_BankingGet());
+}
+COL_ZonePosSet(1, des_v_offset);

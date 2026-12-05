@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_object = "TOR_LAUNCHER_Cuve.gao";  // TOR_LAUNCHER_Cuve.gao = 0x100023D8

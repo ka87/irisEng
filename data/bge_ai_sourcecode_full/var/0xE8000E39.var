@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+int des_i_active_Code;  // flags 0x0002
+
+function track0 = "ActCheatHove_Init";  // ActCheatHove_Init = 0xE8000E2F

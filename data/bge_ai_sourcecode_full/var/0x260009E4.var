@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 8 1 2 3 5 4 7 6
+
+object o_boss;
+object o_entree1;
+object o_entree2;
+object o_entree3;
+private int i_playing0;  // flags 0x0003
+private int i_playing12;  // flags 0x0003
+private int i_playing3;  // flags 0x0003
+private float f_time;
+
+function track2 = "SND_Musique_Fight_Boss_01_mfb_init";  // SND_Musique_Fight_Boss_01_mfb_init = 0x26000A42

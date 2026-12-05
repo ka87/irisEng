@@ -1,0 +1,100 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_me_to_main;
+vector tv_start_pos;
+vector tv_dest_pos;
+vector tv_axis;
+float tf_dist;
+float tf_norm;
+float tf_coef;
+float tf_Y_scale;
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+tf_coef = f_activation_coef;
+if (des_o_perso_localisation)
+{
+    if (des_dist_sound_off > @to_main_actor OBJ_SqrDist(des_o_perso_localisation))
+    {
+        if (i_instance == -1)
+        {
+            i_instance = SND_Request(0, 0x18000000);
+            SND_PlayLooped(i_instance);
+            i_instance_freqref = des_f_coef_frequence * SND_FreqGet(i_instance);
+            f_instance_volref = SND_VolGet(i_instance);
+        }
+        @des_o_perso_localisation SND_PlayLooped(i_instance);
+        tf_coef = 2.0 * tf_coef - (tf_coef * tf_coef);
+        SND_VolSet(i_instance, f_instance_volref * tf_coef);
+        SND_FreqSet(i_instance, MATH_FloatBlend(i_instance_freqref * 0.1, i_instance_freqref, tf_coef));
+    }
+    else
+    {
+        if (i_instance != -1)
+        {
+            SND_Destroy(i_instance);
+            i_instance = -1;
+        }
+    }
+    return;
+}
+if (tf_coef)
+{
+    tf_Y_scale = OBJ_ScaleGet().y;
+    tv_start_pos = OBJ_PosGet();
+    tv_start_pos -= f_sight_side * OBJ_SightGet() * (0.3 * tf_Y_scale);
+    if (tf_Y_scale != 1.0)
+    {
+        tf_Y_scale *= 2.2;
+    }
+    tv_dest_pos = OBJ_PosGet();
+    tv_dest_pos += f_sight_side * OBJ_SightGet() * (tf_Y_scale * des_f_largeur);
+    tv_axis = tv_dest_pos - tv_start_pos;
+    DBG_RenderVector(tv_start_pos, tv_axis, 0xFFFFFF);
+    tf_norm = MATH_VecNorm(tv_axis);
+    tv_axis /= tf_norm;
+    tv_me_to_main = @to_main_actor OBJ_PosGet() - tv_start_pos;
+    tf_dist = MATH_VecDotProduct(tv_me_to_main, tv_axis);
+    if (tf_dist >= 0.0 && tf_dist <= tf_norm)
+    {
+        tv_pos = tv_start_pos;
+        tv_pos += tf_dist * tv_axis;
+    }
+    else
+    {
+        if (tf_dist < 0.0)
+        {
+            tv_pos = tv_start_pos;
+        }
+        else
+        {
+            tv_pos = tv_dest_pos;
+        }
+    }
+    tv_me_to_main = tv_pos - @to_main_actor OBJ_PosGet();
+    tf_dist = MATH_VecDotProduct(tv_me_to_main, tv_me_to_main);
+    if (des_dist_sound_off > tf_dist)
+    {
+        DBG_RenderVector(@to_main_actor OBJ_PosGet(), tv_me_to_main, 0xFFFFFF);
+        if (i_instance == -1)
+        {
+            i_instance = SND_Request(0, 0x18000000);
+            SND_PlayLooped(i_instance);
+            i_instance_freqref = des_f_coef_frequence * SND_FreqGet(i_instance);
+            f_instance_volref = SND_VolGet(i_instance);
+        }
+        tf_coef = 2.0 * tf_coef - (tf_coef * tf_coef);
+        SND_VolSet(i_instance, f_instance_volref * tf_coef);
+        SND_FreqSet(i_instance, MATH_FloatBlend(i_instance_freqref * 0.1, i_instance_freqref, tf_coef));
+        SND_InstPosUpdate(i_instance, tv_pos);
+        return;
+    }
+}
+if (i_instance != -1)
+{
+    SND_Destroy(i_instance);
+    i_instance = -1;
+}

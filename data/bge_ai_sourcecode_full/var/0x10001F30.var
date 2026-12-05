@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_active_desactive;  // flags 0xFFF2
+object des_o_actor_who_activate = "CAM_sortie_ES_33_1_Cible.gao";  // CAM_sortie_ES_33_1_Cible.gao = 0x10001E83
+object des_o_actor_to_activate = "CAM_sortie_ES_33_1.gao";  // CAM_sortie_ES_33_1.gao = 0xC1008E7A

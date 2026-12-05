@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int i_numero_caisse_explose_chang = 2;  // flags 0x0C02
+int des_i_special_flag = 2719;  // flags 0x0C02
+object o_caisse_enchaine[6] = ("LD_OBJ_CaisseTNT_P3_0@6c778e4.gao", "LD_OBJ_CaisseTNT_P3_1@80fbfcc.gao", "LD_OBJ_CaisseTNT_P3_2@8104eb4.gao", nobody, nobody, nobody);  // flags 0x0C02; LD_OBJ_CaisseTNT_P3_0@6c778e4.gao = 0x260031ED; LD_OBJ_CaisseTNT_P3_1@80fbfcc.gao = 0x260031E9; LD_OBJ_CaisseTNT_P3_2@8104eb4.gao = 0x260031EB
+object o_debrit[6] = (nobody, "OBJ_5_01_Wagon02_roue_avant_vole.gao", "OBJ_5_01_Wagon02_roue_arriere_vole.gao", nobody, nobody, nobody);  // flags 0x0C01; OBJ_5_01_Wagon02_roue_avant_vole.gao = 0x9E005DA1; OBJ_5_01_Wagon02_roue_arriere_vole.gao = 0x9E005DA3
+int i_sfx_explode_type[6] = (20, 20, 20, 20, 20, 20);  // flags 0x0C01
+float f_sfx_explode_size[6] = (1.0, 2.0, 3.0, 0.0, 0.0, 1.0);  // flags 0x0C01
+object o_fragment = "LD_OBJ_CaisseTNT_fragment.gao";  // flags 0x0C01; LD_OBJ_CaisseTNT_fragment.gao = 0x9E005DCD
+object o_paf_qui = "OBJ_ChariotDyna1.gao";  // OBJ_ChariotDyna1.gao = 0x260031E3
+int i_nb_caise_enchaine = 3;

@@ -1,0 +1,79 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_vitesse;
+vector tv_temp;
+float tf_maxspeed;
+object to_obj;
+
+if (OBJ_SqrDist(AI_MainActorGet(0)) < 640000)
+{
+    if (i_snd_indice_loop == -1)
+    {
+        i_snd_indice_loop = SND_Request(0, 402653184);
+        SND_PlayLooped(i_snd_indice_loop);
+        SND_FreqSet(i_snd_indice_loop, f_freq * SND_FreqGet(i_snd_indice_loop));
+    }
+}
+else
+{
+    if (i_snd_indice_loop != -1)
+    {
+        SND_Destroy(i_snd_indice_loop);
+        i_snd_indice_loop = -1;
+    }
+}
+if (i_flag_gameover)
+{
+    AI_Execute("vaisseau_hyllis_vh_go_vrille");  // vaisseau_hyllis_vh_go_vrille = 0x72004D96
+    returntrack;
+}
+if (o_leader)
+{
+    if (!i_force_leader)
+    {
+        to_obj = @o_leader g_object_18;
+        if (!to_obj)
+        {
+            goto label_maxspeed;
+        }
+        if (!@o_next_wp OBJ_CapaTest(1) && @to_obj OBJ_CapaTest(1))
+        {
+            goto label_maxspeed;
+        }
+        if (@o_next_wp OBJ_CapaTest(1) && !@to_obj OBJ_CapaTest(1))
+        {
+            goto label_maxspeed;
+        }
+    }
+    i_force_leader = 1;
+    v_postogo = @o_leader OBJ_PosGet() - (@o_leader OBJ_SightGet() * f_forcepostogo);
+    tv_temp = @o_leader MATH_VecLocalToGlobal(v_forcepostogo);
+    DBG_RenderVector(v_postogo, tv_temp, 16776960);  // the colour is not in gold: the _C is an empty stub
+    v_postogo += tv_temp;
+    tf_maxspeed = @o_leader g_float_9C;
+    tf_vitesse = MATH_VecNorm(v_postogo - OBJ_PosGet());
+    if (tf_vitesse < 5)
+    {
+        v_postogo += OBJ_SightGet();
+    }
+    tf_vitesse /= 200;
+    if (tf_vitesse > 1.5)
+    {
+        tf_vitesse = 1.5;
+    }
+    if (tf_vitesse < 0.8)
+    {
+        tf_vitesse = 0.8;
+    }
+    tf_maxspeed *= tf_vitesse;
+}
+else
+{
+    i_force_leader = 0;
+label_maxspeed:
+    tf_maxspeed = des_f_max_speed;
+}
+f_speed = MATH_FloatBlend(f_speed, tf_maxspeed, des_f_blend_speed * TIME_GetDt());
+AI_Execute("vaisseau_hyllis_vh_go_move");  // vaisseau_hyllis_vh_go_move = 0x72004D0F

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_affiche_texte = 1;  // flags 0x074B
+int des_companion_ID = -1;  // flags 0x074B
+text des_t_texte_attente = text(4294967295, 0);  // flags 0x074C
+int des_companion_status_objectif = 1;  // flags 0x074D
+text des_t_texte_attente_mili = text(4294967295, 0);
+object des_OT_a_activer_en_attente = "ZONE_occupation3_militaire.gao";  // ZONE_occupation3_militaire.gao = 0xC1002137

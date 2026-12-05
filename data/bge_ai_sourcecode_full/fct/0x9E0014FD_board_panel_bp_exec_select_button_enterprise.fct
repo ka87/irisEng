@@ -1,0 +1,266 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main;
+int ti_sf;
+int ti_ind;
+
+AI_Execute("board_panel_bp_exec_choix_perso_pointe");  // board_panel_bp_exec_choix_perso_pointe = 0x9E000AF5
+i_acteur_pointe_visible = 1;
+if (IO_ButtonJustPressed(5))
+{
+    f_time_entre_look = TIME_Get();
+}
+else
+{
+    if (IO_ButtonJustReleased(5) && !OBJ_CustomBitsTest(512))
+    {
+        @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+    }
+}
+if (!IO_ButtonPressed(5) && !IO_ButtonPressed(9))
+{
+    i_bip_off = 0;
+}
+if ((IO_ButtonJustPressed(9) || OBJ_CapaTest(4096) || @"univers.oin" i_INV_OpenIt) && !OBJ_CustomBitsTest(256))  // univers.oin = 0x71003FF9
+{
+    if (!@"INV_manager.gao" i_OpeningMode || OBJ_CapaTest(4096) || @"univers.oin" i_INV_OpenIt)  // INV_manager.gao = 0x4900FDB4; univers.oin = 0x71003FF9
+    {
+        if (!OBJ_CapaTest(4096) && !@"univers.oin" i_INV_OpenIt || @"INV_manager.gao" i_CineMode)  // univers.oin = 0x71003FF9; INV_manager.gao = 0x4900FDB4
+        {
+            if (699 > 0)
+            {
+                ti_ind = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 699);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_ind = 0;
+            }
+            if (ti_ind)
+            {
+                @"INV_manager.gao" i_OpeningMode = 3;  // INV_manager.gao = 0x4900FDB4
+            }
+            else
+            {
+                @"INV_manager.gao" i_OpeningMode = 0;  // INV_manager.gao = 0x4900FDB4
+            }
+        }
+        @"univers.oin" i_INV_OpenIt = 0;  // univers.oin = 0x71003FF9
+        if (!i_inv_in)
+        {
+            AI_Execute("board_panel_bp_inventaire_in");  // board_panel_bp_inventaire_in = 0x9E000855
+        }
+    }
+    returntrack;
+}
+else
+{
+    if (IO_ButtonJustPressed(8) && !OBJ_CustomBitsTest(256))
+    {
+        if (!@"INV_manager.gao" i_OpeningMode)  // INV_manager.gao = 0x4900FDB4
+        {
+            if (699 > 0)
+            {
+                ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 699);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_sf = 0;
+            }
+            if (ti_sf)
+            {
+                @"INV_manager.gao" i_OpeningMode = 3;  // INV_manager.gao = 0x4900FDB4
+            }
+            else
+            {
+                @"INV_manager.gao" i_OpeningMode = 6;  // INV_manager.gao = 0x4900FDB4
+            }
+            if (!i_inv_in)
+            {
+                AI_Execute("board_panel_bp_inventaire_in");  // board_panel_bp_inventaire_in = 0x9E000855
+            }
+            returntrack;
+        }
+    }
+}
+if (OBJ_CustomBitsTest(512))
+{
+    if (i_current_mode == 64)
+    {
+        if (i_look_aircraft || i_look_aircraft_photo)
+        {
+            @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+            OBJ_CapaSet(0, 1024);
+            @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+            AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+        }
+        i_look_aircraft = 0;
+        i_look_aircraft_photo = 0;
+    }
+    else
+    {
+        if (i_current_mode == 32)
+        {
+            if (i_look_enterprise || i_look_enterprise_photo)
+            {
+                @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+                OBJ_CapaSet(0, 1024);
+                @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+            }
+            i_look_enterprise = 0;
+            i_look_enterprise_photo = 0;
+        }
+    }
+}
+if (IO_ButtonJustPressed(0))
+{
+    if (!i_look_enterprise_photo && !i_look_aircraft_photo)
+    {
+        AI_Execute("board_panel_bp_exec_button_valide_action_sally");  // board_panel_bp_exec_button_valide_action_sally = 0x9E0015BD
+    }
+    else
+    {
+        if (TIME_Elapsed(f_look_time_flash, 0.6))
+        {
+            f_look_time_flash = TIME_Get();
+            AI_Execute("board_panel_bp_exec_look_phototraitement");  // board_panel_bp_exec_look_phototraitement = 0x9E002D62
+        }
+    }
+    returntrack;
+}
+else
+{
+    if (IO_ButtonJustPressed(1))
+    {
+        AI_Execute("board_panel_bp_exec_button_valide_use");  // board_panel_bp_exec_button_valide_use = 0x9E000851
+        returntrack;
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(2))
+        {
+            AI_Execute("board_panel_bp_exec_button_valide_action_jump");  // board_panel_bp_exec_button_valide_action_jump = 0x9E000AFB
+            returntrack;
+        }
+        else
+        {
+            if (IO_ButtonJustPressed(5) && !i_swap_button_used && !OBJ_CustomBitsTest(512) || OBJ_CapaTest(1024))
+            {
+                if (!i_look_enterprise_photo && !i_look_aircraft_photo)
+                {
+                    f_time_en_mode_look = TIME_Get();
+                    OBJ_CapaSet(0, 1024);
+                    i_init_look = 1;
+                    if (i_current_mode == 32)
+                    {
+                        i_look_enterprise_photo = 1;
+                        i_look_aircraft = 0;
+                    }
+                    else
+                    {
+                        if (i_current_mode == 64)
+                        {
+                            i_look_aircraft = 0;
+                            i_look_aircraft_photo = 1;
+                        }
+                    }
+                    i_look_info_on = 1;
+                    to_main = AI_MainActorGet(0);
+                    v_look_before_inv = @to_main OBJ_SightGet();
+                    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                    returntrack;
+                }
+            }
+            else
+            {
+                if (IO_ButtonJustReleased(5) && !i_swap_button_used && !OBJ_CustomBitsTest(512))
+                {
+                    if (!TIME_Elapsed(f_time_en_mode_look, 0.4))
+                    {
+                        return;
+                    }
+                    f_time_en_mode_look = TIME_Get();
+                    OBJ_CapaSet(0, 1024);
+                    i_init_look = 1;
+                    if (i_current_mode == 32)
+                    {
+                        i_look_enterprise_photo = 1 - i_look_enterprise_photo;
+                        i_look_enterprise = 0;
+                    }
+                    else
+                    {
+                        if (i_current_mode == 64)
+                        {
+                            i_look_aircraft_photo = 1 - i_look_aircraft_photo;
+                            i_look_aircraft = 0;
+                        }
+                    }
+                    if (i_look_enterprise_photo || i_look_aircraft_photo)
+                    {
+                        i_look_info_on = 1;
+                        to_main = AI_MainActorGet(0);
+                        v_look_before_inv = @to_main OBJ_SightGet();
+                        @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                    }
+                    else
+                    {
+                        @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                        @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                        @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+                        AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+                    }
+                    returntrack;
+                }
+                else
+                {
+                    if (IO_ButtonJustPressed(3) && !OBJ_CustomBitsTest(512))
+                    {
+                        if (i_current_mode == 64)
+                        {
+                            if (i_look_aircraft)
+                            {
+                                @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+                            }
+                            if (i_look_aircraft_photo)
+                            {
+                                @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                                @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                                AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+                            }
+                            i_look_aircraft = 1 - i_look_aircraft;
+                            i_look_aircraft_photo = 0;
+                            if (1047 > 0)
+                            {
+                                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1047);  // univers.oin = 0x71003FF9
+                            }
+                        }
+                        else
+                        {
+                            if (i_current_mode == 32)
+                            {
+                                if (i_look_enterprise)
+                                {
+                                    @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+                                }
+                                if (i_look_enterprise_photo)
+                                {
+                                    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                                    @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                                    AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+                                }
+                                i_look_enterprise = 1 - i_look_enterprise;
+                                i_look_enterprise_photo = 0;
+                                if (1047 > 0)
+                                {
+                                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1047);  // univers.oin = 0x71003FF9
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

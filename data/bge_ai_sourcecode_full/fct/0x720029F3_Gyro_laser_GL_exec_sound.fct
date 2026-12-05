@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sound_instance;
+float tf_coef;
+
+if (TIME_Elapsed(f_time_bing, 0.2))
+{
+    f_time_bing = TIME_Get();
+    tf_coef = MATH_FloatMax(-v_grav_speed.z / 2, 0);
+    tf_coef *= 0.25;
+    if (i_flag_tombe)
+    {
+        tf_coef *= 4;
+    }
+    ti_sound_instance = SND_RequestPlay(1, tf_coef);
+}

@@ -1,0 +1,386 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float WaterZDelta;
+float tf_coef;
+float Largeur_A;
+float Largeur_B;
+float Largeur_C;
+float tf_amplitude_coef;
+float tf_rotation_coef;
+float tf_speed_coef;
+float tf_profondeur_coef;
+float tf_Y_offset;
+float tf_Y_speed;
+vector GX;
+vector GY;
+vector GZ;
+float noiseprop;
+int LColor;
+int RColor;
+float LAlpha;
+float RAlpha;
+int ti_flag_force_stop;
+vector tv_zdm_pied_pos;
+vector tv_pos;
+vector tv_temp;
+float tf_zdm_pied_size;
+float tf_vert_coef;
+float tf_left_coef;
+float tf_right_coef;
+int ti_flag_basse_def;
+
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))  // univers.oin = 0x71003FF9
+{
+    if (GFX_Airtrace != -1)
+    {
+        GFX_Del(GFX_Airtrace);
+        GFX_Airtrace = -1;
+    }
+    return;
+}
+ti_flag_basse_def = 0;
+if (des_visuel != 1)
+{
+    ti_flag_basse_def = 1;
+}
+if (GFX_Airtrace == -1)
+{
+    GFX_Airtrace = GFX_Add(12);
+    GFX_MaterialSet(GFX_Airtrace, "PJ_aircraft_material.gao", 0);  // PJ_aircraft_material.gao = 0x720006F2
+    if (ti_flag_basse_def)
+    {
+        GFX_Seti(GFX_Airtrace, 12100, 4);
+        GFX_Seti(GFX_Airtrace, 12101, 3);
+        GFX_Seti(GFX_Airtrace, 12102, 10);
+    }
+    else
+    {
+        GFX_Seti(GFX_Airtrace, 12100, 6);
+        GFX_Seti(GFX_Airtrace, 12101, 5);
+        GFX_Seti(GFX_Airtrace, 12102, 30);
+    }
+    GFX_Seti(GFX_Airtrace, 12103, 1);
+    GFX_Seti(GFX_Airtrace, 12111, 8);
+    GFX_Setf(GFX_Airtrace, 12004, 2.0);
+    GFX_Setv(GFX_Airtrace, 12202, cvector(0.2, 0.2, 0));
+    GFX_Seti(GFX_Airtrace, 12105, 0);
+    GFX_Seti(GFX_Airtrace, 12106, 0);
+    GFX_Seti(GFX_Airtrace, 12107, 1);
+    if (ti_flag_basse_def)
+    {
+        GFX_Setf(GFX_Airtrace, 12001, 0.0);
+        GFX_Setf(GFX_Airtrace, 12002, 0.33);
+    }
+    else
+    {
+        GFX_Setf(GFX_Airtrace, 12001, 1.0);
+        GFX_Setf(GFX_Airtrace, 12002, 0.75);
+    }
+    GFX_Seti(GFX_Airtrace, 12105, 1);
+    GFX_Seti(GFX_Airtrace, 12106, 1);
+    GFX_Seti(GFX_Airtrace, 12107, 2);
+    if (ti_flag_basse_def)
+    {
+        GFX_Setf(GFX_Airtrace, 12001, 0.33);
+        GFX_Setf(GFX_Airtrace, 12002, 0.66);
+    }
+    else
+    {
+        GFX_Setf(GFX_Airtrace, 12001, 0.75);
+        GFX_Setf(GFX_Airtrace, 12002, 0.5);
+    }
+    GFX_Seti(GFX_Airtrace, 12105, 2);
+    GFX_Seti(GFX_Airtrace, 12106, 2);
+    GFX_Seti(GFX_Airtrace, 12107, 3);
+    if (ti_flag_basse_def)
+    {
+        GFX_Setf(GFX_Airtrace, 12001, 0.66);
+        GFX_Setf(GFX_Airtrace, 12002, 1.0);
+    }
+    else
+    {
+        GFX_Setf(GFX_Airtrace, 12001, 0.5);
+        GFX_Setf(GFX_Airtrace, 12002, 0.5);
+    }
+    if (!ti_flag_basse_def)
+    {
+        GFX_Seti(GFX_Airtrace, 12105, 3);
+        GFX_Seti(GFX_Airtrace, 12106, 3);
+        GFX_Seti(GFX_Airtrace, 12107, 4);
+        GFX_Setf(GFX_Airtrace, 12001, 0.5);
+        GFX_Setf(GFX_Airtrace, 12002, 0.75);
+        GFX_Seti(GFX_Airtrace, 12105, 4);
+        GFX_Seti(GFX_Airtrace, 12106, 4);
+        GFX_Seti(GFX_Airtrace, 12107, 5);
+        GFX_Setf(GFX_Airtrace, 12001, 0.75);
+        GFX_Setf(GFX_Airtrace, 12002, 1.0);
+    }
+    GFX_FlagSet(GFX_Airtrace, 0, 1);
+    GFX_FlagSet(GFX_Airtrace, 2, 1);
+    i_flag_trace_on = 0;
+    f_profondeur_coef = 1.0;
+}
+tf_coef = MATH_FloatLimit(f_hor_speed / 60, 0.1, 2);
+GFX_Setf(GFX_Airtrace, 12004, tf_coef);
+ti_flag_force_stop = 0;
+tv_zdm_pied_pos = COL_ZonePosGet(0);
+tf_zdm_pied_size = COL_ZoneSizeGet(0);
+if (i_flag_real_water || f_water_Z != -100000000000000.0)
+{
+    if (i_block_accel)
+    {
+        i_block_accel = 0;
+    }
+    if (i_flag_real_water)
+    {
+        WaterZ = WTR_GetDif(OBJ_PosGet()).z;
+    }
+    else
+    {
+        WaterZ = f_water_Z + 0.5;
+    }
+    WaterZDelta = tv_zdm_pied_pos.z - WaterZ;
+}
+else
+{
+    if (i_flag_real_water)
+    {
+        WaterZ = WTR_GetDif(OBJ_PosGet()).z;
+    }
+    else
+    {
+        WaterZ += v_gravity.z * 2 * TIME_GetDt();
+    }
+    WaterZDelta = tv_zdm_pied_pos.z - WaterZ;
+}
+tf_coef = MATH_FloatMax(WaterZ - OBJ_PosGet().z, 0.0);
+tf_coef *= 1.0 + (f_speed / 200.0);
+f_snd_profondeur = tf_coef;
+if (!i_flag_real_water && MATH_VecDotProduct(v_normale_eau, cvector(0, 0, 1)) < 0.984808)
+{
+    ti_flag_force_stop = 1;
+}
+if (ti_flag_force_stop && !i_flag_trace_on)
+{
+    return;
+}
+if (des_visuel == 4)
+{
+    Largeur_A = 0;
+    Largeur_B = 0;
+    Largeur_C = 0;
+    LForce_Jet_UP = 12;
+    RForce_Jet_UP = 12;
+    LForce_Jet_SIDE = 20;
+    RForce_Jet_SIDE = 20;
+}
+else
+{
+    Largeur_A = 1.5;
+    Largeur_B = 0.85;
+    Largeur_C = 0.5;
+    LForce_Jet_UP = 12;
+    RForce_Jet_UP = 12;
+    LForce_Jet_SIDE = 20;
+    RForce_Jet_SIDE = 20;
+}
+noiseprop = 0.15;
+LAlpha = 1.0;
+RAlpha = 1.0;
+tf_speed_coef = MATH_FloatMin(f_hor_speed / 120.0, 1.0);
+tf_Y_speed = 0.0;
+tf_Y_offset = 1 + (tf_speed_coef * 2);
+if (MATH_FloatNullEpsilon(MATH_AbsFloat(MATH_VecDotProduct(v_normale_eau, v_normalized_speed)) - 1.0))
+{
+    GX = OBJ_HorizonGet();
+    GY = OBJ_SightGet();
+    GZ = cvector(0, 0, 1);
+    tf_vert_coef = 1.0;
+}
+else
+{
+    GZ = v_normale_eau;
+    GY = v_normalized_speed;
+    GX = MATH_VecCrossProduct(GY, GZ);
+    if (!MATH_VecNull(GX))
+    {
+        MATH_VecSetNormalize(GX);
+    }
+    GY = MATH_VecCrossProduct(GZ, GX);
+    tf_vert_coef = MATH_VecDotProduct(GZ, cvector(0, 0, 1));
+    tf_vert_coef = tf_vert_coef - 0.866025 / (1 - 0.866025);  // gold's constants; sqrt(3)/2 rounded, not the nearest float
+    tf_vert_coef = MATH_FloatMax(tf_vert_coef, 0.3);
+}
+GFX_Setf(GFX_Airtrace, 12000, -95.5 * tf_vert_coef);
+LAlpha *= MATH_FloatLimit(tf_speed_coef * 4, 0.1, 1);
+RAlpha *= MATH_FloatLimit(tf_speed_coef * 4, 0.1, 1);
+tf_speed_coef = MATH_FloatMax(tf_speed_coef, 0.4);
+tf_profondeur_coef = MATH_FloatLimit(MATH_AbsFloat(WaterZDelta) / (1 + tf_zdm_pied_size), 0.0, 1.0);
+if (tf_profondeur_coef == 1.0)
+{
+    if (MATH_FloatNullToler(1.0 - f_profondeur_coef, 0.01))
+    {
+        GFX_Seti(GFX_Airtrace, 12103, 0);
+        i_flag_trace_on = 0;
+        LAlpha = 0.0;
+        RAlpha = 0.0;
+        f_profondeur_coef = 1.0;
+        return;
+    }
+    f_profondeur_coef = MATH_FloatBlend(f_profondeur_coef, tf_profondeur_coef, 8 * TIME_GetDt());
+    tf_profondeur_coef = f_profondeur_coef;
+}
+else
+{
+    f_profondeur_coef = tf_profondeur_coef;
+}
+tf_coef = tf_profondeur_coef * tf_profondeur_coef;
+tf_coef *= tf_coef;
+tf_coef = 1 - tf_coef;
+LAlpha *= tf_coef;
+RAlpha *= tf_coef;
+tf_profondeur_coef = 1 - tf_profondeur_coef;
+if (v_speed.z < 0)
+{
+    RForce_Jet_UP *= tf_profondeur_coef * tf_speed_coef;
+    LForce_Jet_UP *= tf_profondeur_coef * tf_speed_coef;
+}
+else
+{
+    RForce_Jet_UP *= tf_speed_coef;
+    LForce_Jet_UP *= tf_speed_coef;
+}
+RForce_Jet_SIDE *= 1 - (tf_profondeur_coef * 0.5) * tf_speed_coef;
+LForce_Jet_SIDE *= 1 - (tf_profondeur_coef * 0.5) * tf_speed_coef;
+tf_rotation_coef = MATH_VecDotProduct(GY, OBJ_HorizonGet());
+tf_speed_coef = MATH_FloatMin(f_speed / 60.0, 1.0);
+tf_speed_coef *= 40.0;
+if (tf_rotation_coef > 0.0)
+{
+    LForce_Jet_SIDE *= 1.0 + (tf_rotation_coef * 8.0);
+    LForce_Jet_UP *= 1.0 + (tf_rotation_coef * 2.0);
+    LForce_Jet_SIDE -= f_Z_angle * tf_speed_coef;
+    LForce_Jet_UP -= f_Z_angle * tf_speed_coef;
+    tf_amplitude_coef = 1.0 - (tf_rotation_coef * 0.5);
+    RForce_Jet_SIDE *= tf_amplitude_coef;
+    RForce_Jet_UP *= tf_amplitude_coef;
+}
+else
+{
+    tf_amplitude_coef = 1.0 + (tf_rotation_coef * 0.5);
+    LForce_Jet_SIDE *= tf_amplitude_coef;
+    LForce_Jet_UP *= tf_amplitude_coef;
+    RForce_Jet_SIDE *= 1.0 - (tf_rotation_coef * 8.0);
+    RForce_Jet_UP *= 1.0 - (tf_rotation_coef * 2.0);
+    RForce_Jet_SIDE += f_Z_angle * tf_speed_coef;
+    RForce_Jet_UP += f_Z_angle * tf_speed_coef;
+}
+LAlpha *= 1 + (tf_rotation_coef * 0.25);
+RAlpha *= 1 - (tf_rotation_coef * 0.25);
+if (ti_flag_force_stop)
+{
+    GFX_Seti(GFX_Airtrace, 12103, 0);
+    LForce_Jet_UP = 0;
+    RForce_Jet_UP = 0;
+    LForce_Jet_SIDE = 0;
+    RForce_Jet_SIDE = 0;
+    i_flag_trace_on = 0;
+    return;
+}
+if (!i_flag_trace_on)
+{
+    LAlpha = 0.0;
+    RAlpha = 0.0;
+    i_flag_trace_on = 1;
+}
+c_water_color = COLOR_SetRGBA(COLOR_GetR(c_water_color), COLOR_GetG(c_water_color), COLOR_GetB(c_water_color), 255);
+c_water_color = COLOR_Blend(c_water_color, 0xFFFFFFFF, 0.75);
+LColor = COLOR_Blend(0, c_water_color, LAlpha);
+RColor = COLOR_Blend(0, c_water_color, RAlpha);
+Largeur_A *= 1.0 + (MATH_AbsFloat(tf_rotation_coef) * 4.0);
+Largeur_B *= 1.0 + (MATH_AbsFloat(tf_rotation_coef) * 2.0);
+Largeur_C *= 1.0 + (MATH_AbsFloat(tf_rotation_coef) * 1.0);
+tf_coef = f_profondeur_coef;
+tf_coef *= tf_coef;
+tf_coef = 1 - tf_coef;
+Largeur_A *= tf_coef;
+Largeur_B *= tf_coef;
+Largeur_C *= tf_coef;
+tf_left_coef = MATH_VecDotProduct(cvector(0, 0, 1), GX);
+tf_left_coef = MATH_FloatMax(tf_left_coef, 0);
+tf_right_coef = MATH_VecDotProduct(cvector(0, 0, 1), -GX);
+tf_right_coef = MATH_FloatMax(tf_right_coef, 0);
+LForce_Jet_UP += LForce_Jet_SIDE * tf_left_coef;
+RForce_Jet_UP += RForce_Jet_SIDE * tf_right_coef;
+GFX_Seti(GFX_Airtrace, 12104, 0);
+GFX_Seti(GFX_Airtrace, 12109, LColor);
+GFX_Setv(GFX_Airtrace, 12200, cvector(-Largeur_A, tf_Y_offset, Largeur_A * tf_left_coef));
+GFX_Setv(GFX_Airtrace, 12201, 2.0 * (1.0 - noiseprop) * cvector(-LForce_Jet_SIDE * 1.5, tf_Y_speed, LForce_Jet_UP));
+GFX_Setv(GFX_Airtrace, 12208, 2.0 * noiseprop * cvector(-LForce_Jet_SIDE * 1.5, tf_Y_speed, LForce_Jet_UP));
+GFX_Setf(GFX_Airtrace, 12003, f_last_valid_water_Z + 0.2);
+if (ti_flag_basse_def)
+{
+    GFX_Seti(GFX_Airtrace, 12104, 3);
+}
+else
+{
+    GFX_Seti(GFX_Airtrace, 12104, 5);
+}
+GFX_Seti(GFX_Airtrace, 12109, RColor);
+GFX_Setv(GFX_Airtrace, 12200, cvector(Largeur_A, tf_Y_offset, Largeur_A * tf_right_coef));
+GFX_Setv(GFX_Airtrace, 12201, 2.0 * (1.0 - noiseprop) * cvector(RForce_Jet_SIDE * 1.5, tf_Y_speed, RForce_Jet_UP));
+GFX_Setv(GFX_Airtrace, 12208, 2.0 * noiseprop * cvector(RForce_Jet_SIDE * 1.5, tf_Y_speed, RForce_Jet_UP));
+GFX_Setf(GFX_Airtrace, 12003, f_last_valid_water_Z + 0.2);
+GFX_Seti(GFX_Airtrace, 12104, 1);
+GFX_Seti(GFX_Airtrace, 12109, LColor);
+GFX_Setv(GFX_Airtrace, 12200, cvector(-Largeur_B, tf_Y_offset, Largeur_B * tf_left_coef));
+GFX_Setv(GFX_Airtrace, 12201, 1.0 - noiseprop * cvector(-LForce_Jet_SIDE, tf_Y_speed, LForce_Jet_UP * 1.5));
+GFX_Setv(GFX_Airtrace, 12208, noiseprop * cvector(-LForce_Jet_SIDE, tf_Y_speed, LForce_Jet_UP * 1.5));
+GFX_Setf(GFX_Airtrace, 12003, f_last_valid_water_Z + 0.2);
+if (ti_flag_basse_def)
+{
+    GFX_Seti(GFX_Airtrace, 12104, 2);
+}
+else
+{
+    GFX_Seti(GFX_Airtrace, 12104, 4);
+}
+GFX_Seti(GFX_Airtrace, 12109, RColor);
+GFX_Setv(GFX_Airtrace, 12200, cvector(Largeur_B, tf_Y_offset, Largeur_B * tf_right_coef));
+GFX_Setv(GFX_Airtrace, 12201, 1.0 - noiseprop * cvector(RForce_Jet_SIDE, tf_Y_speed, RForce_Jet_UP * 1.5));
+GFX_Setv(GFX_Airtrace, 12208, noiseprop * cvector(RForce_Jet_SIDE, tf_Y_speed, RForce_Jet_UP * 1.5));
+GFX_Setf(GFX_Airtrace, 12003, f_last_valid_water_Z + 0.2);
+if (!ti_flag_basse_def)
+{
+    GFX_Seti(GFX_Airtrace, 12104, 2);
+    GFX_Seti(GFX_Airtrace, 12109, LColor);
+    GFX_Setv(GFX_Airtrace, 12200, cvector(-Largeur_C, tf_Y_offset, Largeur_C * tf_left_coef));
+    GFX_Setv(GFX_Airtrace, 12201, 1.0 - noiseprop * cvector(2, tf_Y_speed, 0));
+    GFX_Setv(GFX_Airtrace, 12208, noiseprop * cvector(2, tf_Y_speed, 0));
+    GFX_Setv(GFX_Airtrace, 12207, cvector(0, 0, 0));
+    GFX_Setf(GFX_Airtrace, 12003, f_last_valid_water_Z + 0.2);
+    GFX_Seti(GFX_Airtrace, 12104, 3);
+    GFX_Seti(GFX_Airtrace, 12109, RColor);
+    GFX_Setv(GFX_Airtrace, 12200, cvector(Largeur_C, tf_Y_offset, Largeur_C * tf_right_coef));
+    GFX_Setv(GFX_Airtrace, 12201, 1.0 - noiseprop * cvector(-2, tf_Y_speed, 0));
+    GFX_Setv(GFX_Airtrace, 12208, noiseprop * cvector(-2, tf_Y_speed, 0));
+    GFX_Setv(GFX_Airtrace, 12207, cvector(0, 0, 0));
+    GFX_Setf(GFX_Airtrace, 12003, f_last_valid_water_Z + 0.2);
+}
+GFX_Setv(GFX_Airtrace, 12203, GX);
+GFX_Setv(GFX_Airtrace, 12204, GY);
+GFX_Setv(GFX_Airtrace, 12205, GZ);
+GFX_Seti(GFX_Airtrace, 12103, 1);
+if (i_flag_on_ground)
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos += GZ * 1.25;
+}
+else
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos -= MATH_VecDotProduct(GZ, cvector(0, 0, tv_pos.z - (f_last_valid_water_Z + 0.2))) * GZ;
+}
+GFX_Setv(GFX_Airtrace, 12206, tv_pos);

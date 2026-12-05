@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_fuseau_courant_valide = 0;
+if (OBJ_FlagsIdentityTest(0x2000000))
+{
+    EVT_Play(5);
+    EVT_Play(6);
+    EVT_Play(7);
+    EVT_Play(8);
+    EVT_Play(9);
+}
+if (SF_Fuseau_Horaire_Valide > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_Fuseau_Horaire_Valide);  // univers.oin = 0x71003FF9
+}
+AI_TrackCurChange("Detect_o_Time_dot_wait_chgt");  // Detect_o_Time_dot_wait_chgt = 0x9E003B98

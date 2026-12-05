@@ -1,0 +1,198 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_flag_shoot;
+float tf_coef;
+float tf_temp;
+vector tv_pos;
+vector tv_temp;
+object to_obj;
+object to_camera;
+color tc_color;
+message tm_msg;
+
+ti_flag_shoot = 0;
+if (i_current_mode == 3)
+{
+    ti_flag_shoot = 1;
+}
+else
+{
+    if (i_current_mode == 2 && i_alive_evil_HH_nb < 3)
+    {
+        ti_flag_shoot = 1;
+    }
+}
+if (GFX_Halo_G == -1 && !ti_flag_shoot)
+{
+    if (GFX_Halo_G != -1)
+    {
+        GFX_Del(GFX_Halo_G);
+        GFX_Halo_G = -1;
+    }
+    if (GFX_Halo_D != -1)
+    {
+        GFX_Del(GFX_Halo_D);
+        GFX_Halo_D = -1;
+    }
+    return;
+}
+if (TIME_Elapsed(f_time_tir_vert_shoot, f_delai_tir_vert_shoot))
+{
+    if (GFX_Halo_G != -1)
+    {
+        GFX_Del(GFX_Halo_G);
+        GFX_Halo_G = -1;
+    }
+    if (GFX_Halo_D != -1)
+    {
+        GFX_Del(GFX_Halo_D);
+        GFX_Halo_D = -1;
+    }
+    if (i_current_mode == 2)
+    {
+        f_delai_tir_vert_shoot = 2.5;
+    }
+    else
+    {
+        if (i_current_mode == 3)
+        {
+            f_delai_tir_vert_shoot = 8.844;
+        }
+    }
+    if (ti_flag_shoot)
+    {
+        f_time_tir_vert_shoot = TIME_Get();
+        m_msg.msg_id = 1;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        m_msg.msg_int1 = 8;
+        if (i_current_mode == 2)
+        {
+            m_msg.msg_int2 = 10;
+        }
+        else
+        {
+            m_msg.msg_int2 = 18;
+        }
+        m_msg.msg_vec1 = cvector(0, 0, 0);
+        m_msg.msg_vec2 = cvector(1, 1, 1);
+        for (ti_i = 0; ti_i < 10; ti_i++)
+        {
+            if (i_flag_tir_vert_side)
+            {
+                i_flag_tir_vert_side = 0;
+                tv_pos = @o_main_av_G OBJ_PosGet();
+                tv_pos += @o_main_av_G OBJ_BankingGet() * 1.5;
+            }
+            else
+            {
+                i_flag_tir_vert_side = 1;
+                tv_pos = @o_main_av_D OBJ_PosGet();
+                tv_pos += @o_main_av_D OBJ_BankingGet() * 1.5;
+            }
+            to_obj = @tir_vert OBJ_Duplicate(tv_pos);
+            tm_msg.msg_id = 2;
+            tm_msg.msg_sender = OBJ_Me();
+            if (ti_i)
+            {
+                tm_msg.msg_vec1 = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(MATH_RandFloat(-1.5, 1.5), MATH_RandFloat(-1.5, 1.5), 0);  // _PJ_Sally.gao = 0x71003F5A
+            }
+            else
+            {
+                tm_msg.msg_vec1 = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+            }
+            tm_msg.msg_int1 = i_PAF_qui;
+            @to_obj MSG_Send(tm_msg);
+            m_msg.msg_float1 = MATH_RandFloat(4.0, 4.0);
+            m_msg.msg_float2 = MATH_RandFloat(10.0, 20.0);
+            tv_pos = OBJ_HorizonGet() * MATH_RandFloat(-60.0, 60.0);
+            tv_pos += OBJ_BankingGet() * MATH_RandFloat(40.0, 60.0);
+            @to_obj OBJ_SightGeneralSet(tv_pos, cvector(0, 0, 1));
+            @to_obj MSG_Send(m_msg);
+        }
+    }
+}
+else
+{
+    if (TIME_Elapsed(f_time_tir_vert_shoot, f_delai_tir_vert_shoot - 1))
+    {
+        tf_coef = TIME_Get() - f_time_tir_vert_shoot - (f_delai_tir_vert_shoot - 1);
+        tc_color = COLOR_Blend(0, 16384, tf_coef);
+        if (GFX_Halo_G == -1)
+        {
+            GFX_Halo_G = GFX_Add(18);
+            GFX_MaterialSet(GFX_Halo_G, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_FlagSet(GFX_Halo_G, 2, 1);
+            GFX_Setf(GFX_Halo_G, 18010, 3.0);
+            GFX_Setf(GFX_Halo_G, 18012, 10000.0);
+            GFX_Setf(GFX_Halo_G, 18011, 0.25);
+            GFX_Seti(GFX_Halo_G, 18101, 16);
+            GFX_Seti(GFX_Halo_G, 18102, 3155232);
+            GFX_Seti(GFX_Halo_G, 18103, 4);
+            GFX_Setf(GFX_Halo_G, 18000, 0.1);
+            GFX_Setf(GFX_Halo_G, 18001, 10.0);
+            GFX_Setf(GFX_Halo_G, 18002, 20.0);
+            GFX_Setf(GFX_Halo_G, 18003, 1.0);
+            GFX_Setf(GFX_Halo_G, 18004, 2.0);
+            GFX_Setf(GFX_Halo_G, 18005, 0.1);
+            GFX_Setf(GFX_Halo_G, 18006, 8.0);
+            GFX_Setf(GFX_Halo_G, 18007, 16.0);
+            GFX_Setf(GFX_Halo_G, 18008, 3.0);
+            GFX_Setf(GFX_Halo_G, 18009, 4.0);
+        }
+        GFX_Setf(GFX_Halo_G, 18000, 1.0 - tf_coef);
+        GFX_Setf(GFX_Halo_G, 18005, 1.0 - tf_coef);
+        GFX_Seti(GFX_Halo_G, 18100, 1);
+        to_camera = VIEW_GetObject(0);
+        tv_pos = @o_main_av_G OBJ_PosGet();
+        tv_pos += @o_main_av_G OBJ_BankingGet() * 1.5;
+        tv_temp = @to_camera OBJ_PosGet() - tv_pos;
+        tf_temp = MATH_VecNorm(tv_temp);
+        GFX_Seti(GFX_Halo_G, 18102, tc_color);
+        GFX_Setf(GFX_Halo_G, 18013, tf_temp - 2.0);
+        GFX_Setv(GFX_Halo_G, 18200, tv_pos);
+        if (GFX_Halo_D == -1)
+        {
+            GFX_Halo_D = GFX_Add(18);
+            GFX_MaterialSet(GFX_Halo_D, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_FlagSet(GFX_Halo_D, 2, 1);
+            GFX_Setf(GFX_Halo_D, 18010, 3.0);
+            GFX_Setf(GFX_Halo_D, 18012, 10000.0);
+            GFX_Setf(GFX_Halo_D, 18011, 0.25);
+            GFX_Seti(GFX_Halo_D, 18101, 16);
+            GFX_Seti(GFX_Halo_D, 18102, 3155232);
+            GFX_Seti(GFX_Halo_D, 18103, 4);
+            GFX_Setf(GFX_Halo_D, 18000, 0.1);
+            GFX_Setf(GFX_Halo_D, 18001, 10.0);
+            GFX_Setf(GFX_Halo_D, 18002, 20.0);
+            GFX_Setf(GFX_Halo_D, 18003, 1.0);
+            GFX_Setf(GFX_Halo_D, 18004, 2.0);
+            GFX_Setf(GFX_Halo_D, 18005, 0.1);
+            GFX_Setf(GFX_Halo_D, 18006, 8.0);
+            GFX_Setf(GFX_Halo_D, 18007, 16.0);
+            GFX_Setf(GFX_Halo_D, 18008, 3.0);
+            GFX_Setf(GFX_Halo_D, 18009, 4.0);
+        }
+        GFX_Setf(GFX_Halo_D, 18000, 1.0 - tf_coef);
+        GFX_Setf(GFX_Halo_D, 18005, 1.0 - tf_coef);
+        GFX_Seti(GFX_Halo_D, 18100, 1);
+        to_camera = VIEW_GetObject(0);
+        tv_pos = @o_main_av_D OBJ_PosGet();
+        tv_pos += @o_main_av_D OBJ_BankingGet() * 1.5;
+        tv_temp = @to_camera OBJ_PosGet() - tv_pos;
+        tf_temp = MATH_VecNorm(tv_temp);
+        GFX_Seti(GFX_Halo_D, 18102, tc_color);
+        GFX_Setf(GFX_Halo_D, 18013, tf_temp - 2.0);
+        GFX_Setv(GFX_Halo_D, 18200, tv_pos);
+    }
+    else
+    {
+        if (TIME_Elapsed(f_time_tir_vert_shoot, f_delai_tir_vert_shoot - 2.15))
+        {
+            ACT_ActionSet(3);
+        }
+    }
+}

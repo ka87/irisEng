@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (o_locked_actor)
+{
+    if (o_paf_sender == o_locked_actor)
+    {
+        i_flag_paf = 0;
+    }
+    local_int_0 = o_locked_actor.des_flags;
+    local_int_0 &= ~536870912;
+    local_int_0 |= 0;
+    o_locked_actor.des_flags = local_int_0;
+    o_locked_actor = 0;
+}
+f_time_sort = TIME_Get();
+if (o_snaped_actor)
+{
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_id = 67;
+    m_msg.msg_int1 = 0;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 0;
+    m_msg.msg_vec1 = cvector(0, 0, 0);
+    m_msg.msg_vec2 = cvector(0, 0, 0);
+    @o_snaped_actor MSG_Send(m_msg);
+    o_snaped_actor = 0;
+}
+local_int_0 = OBJ_Me().des_flags;
+local_int_0 &= ~268435456;
+local_int_0 |= 0;
+OBJ_Me().des_flags = local_int_0;
+SND_Stop(i_sound_suce);

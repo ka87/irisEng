@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!OBJ_FlagsIdentityTest(33554432))
+{
+    DBG_Error("Il faut des track d Events");
+}
+i_track_crt = 0;
+i_track_last = 0;
+f_time_fin = TIME_Get();
+f_time_pause = 0;
+AI_TrackCurChange("Random_Track_Player_trp_play");  // Random_Track_Player_trp_play = 0x9E005B23

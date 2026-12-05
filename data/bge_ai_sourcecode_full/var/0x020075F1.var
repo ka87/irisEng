@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_acteur_a_flasher[5] = ("PNJ_garde_grue_00.gao", "PNJ_garde_grue_01.gao", "PNJ_garde_grue_02.gao", nobody, nobody);  // flags 0x6165; PNJ_garde_grue_00.gao = 0x100060AC; PNJ_garde_grue_01.gao = 0x100060B1; PNJ_garde_grue_02.gao = 0x100060B6
+int des_capa_a_tester = 256;  // flags 0x6972
+int des_i_point_de_vie = 20;  // flags 0x2065
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x6564
+int des_puissance = 3;  // flags 0x7169
+float des_f_largeur = 7.0;

@@ -1,0 +1,128 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_vol_min;
+vector tv_vol_max;
+float tf_coef;
+float tf_speed;
+float tf_size;
+float tf_rand;
+float tf_gen_rate;
+int halo;
+int spark;
+
+if (GFX == -1)
+{
+    halo = GFX_Add(21);
+    GFX_FlagSet(halo, 4, 1);
+    GFX_MaterialSet(halo, o_sfx_explode, 2);
+    GFX_Setf(halo, 21002, f_size_coef * 3);
+    GFX_Seti(halo, 21103, 1);
+    GFX_Seti(halo, 21101, 0xFFFFFFFF);
+    GFX_Setf(halo, 21000, f_size_coef * 2);
+    GFX_Setv(halo, 21200, OBJ_PosGet());
+    GFX_LifeTimeSet(halo, 0.1);
+    spark = GFX_Add(9);
+    GFX_FlagSet(spark, 0, 1);
+    GFX_FlagSet(spark, 2, 1);
+    GFX_MaterialSet(spark, o_sfx_explode, 3);
+    GFX_Setf(spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+    GFX_Setf(spark, 9001, 4);
+    GFX_Setf(spark, 9002, 10);
+    GFX_Setf(spark, 9003, 0.99);
+    GFX_Setf(spark, 9004, 0.6);
+    GFX_Setf(spark, 9005, 0.2);
+    GFX_Setf(spark, 9006, 0.4);
+    GFX_Setf(spark, 9007, 10);
+    GFX_Setf(spark, 9008, 0.005);
+    GFX_Setf(spark, 9009, 0.1);
+    GFX_Setf(spark, 9010, 1);
+    GFX_Seti(spark, 9100, 20);
+    GFX_Seti(spark, 9101, 0x80808080);
+    GFX_Seti(spark, 9102, 24);
+    GFX_Setv(spark, 9200, OBJ_PosGet());
+    GFX_Setv(spark, 9201, cvector(0, 0, 1));
+    GFX_Setv(spark, 9202, cvector(0, 0, -2));
+    GFX = GFX_Add(13);
+    GFX_Seti(GFX, 13100, 50);
+    GFX_Seti(GFX, 13106, 50);
+    GFX_MaterialSet(GFX, o_sfx_explode, -1);
+    GFX_Seti(GFX, 13101, 1);
+    GFX_Setv(GFX, 13200, OBJ_PosGet());
+    if (table_color[0])
+    {
+        GFX_Seti(GFX, 13103, table_color[3]);
+        GFX_Seti(GFX, 13104, table_color[4]);
+    }
+    else
+    {
+        GFX_Seti(GFX, 13103, 0xFFFFFFFF);
+        GFX_Seti(GFX, 13104, 0xFFFFFFFF);
+    }
+    GFX_Seti(GFX, 13105, 0);
+    GFX_Seti(GFX, 13107, 0);
+    GFX_Setf(GFX, 13000, -0.2);
+    GFX_Setf(GFX, 13001, -0.1);
+    GFX_Setf(GFX, 13002, 0.001);
+    GFX_Setf(GFX, 13003, 0.5);
+    GFX_Setf(GFX, 13004, 0.5);
+    GFX_Setf(GFX, 13005, 0.02 * f_size_coef);
+    GFX_Setf(GFX, 13006, 0.08 * f_size_coef);
+    GFX_Setf(GFX, 13007, -15 * f_size_coef);
+    GFX_Setf(GFX, 13008, 0.001);
+    GFX_Setf(GFX, 13009, 3 * f_size_coef);
+    GFX_Setf(GFX, 13010, 6 * f_size_coef);
+    GFX_Setf(GFX, 13011, OBJ_PosGet().z);
+    GFX_Setv(GFX, 13201, cvector(-0.5, -0.5, 0));
+    GFX_Setv(GFX, 13202, cvector(0.5, 0.5, 1));
+    GFX_Setv(GFX, 13203, cvector(0.01, 0.01, 0.0001));
+    GFX_Setv(GFX, 13204, cvector(0, 0, 0));
+    GFX_Seti(GFX, 13107, 0);
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    GFX_Setf(GFX, 13012, 0.75);
+}
+if (GFX_2 == -1)
+{
+    GFX_2 = GFX_Add(13);
+    GFX_Seti(GFX_2, 13100, 50 * Detail);
+    GFX_Seti(GFX_2, 13106, 50 * Detail);
+    GFX_MaterialSet(GFX_2, o_sfx_explode, -1);
+    GFX_Seti(GFX_2, 13101, 0);
+    if (table_color[0])
+    {
+        GFX_Seti(GFX_2, 13103, table_color[0]);
+        GFX_Seti(GFX_2, 13104, table_color[1]);
+        GFX_Seti(GFX_2, 13105, table_color[2]);
+    }
+    else
+    {
+        GFX_Seti(GFX_2, 13103, 0x801E371D);
+        GFX_Seti(GFX_2, 13104, 0xFF1E373D);
+        GFX_Seti(GFX_2, 13105, 0x1E372D);
+    }
+    GFX_Seti(GFX_2, 13107, 0);
+    GFX_Setf(GFX_2, 13000, 0.2);
+    GFX_Setf(GFX_2, 13001, 0.4);
+    GFX_Setf(GFX_2, 13002, 0.1);
+    GFX_Setf(GFX_2, 13003, 0.25);
+    GFX_Setf(GFX_2, 13004, 0.5);
+    GFX_Setf(GFX_2, 13007, 0.5);
+    GFX_Setv(GFX_2, 13201, cvector(-1, -1, -1));
+    GFX_Setv(GFX_2, 13202, cvector(1, 1, 1));
+    GFX_Setv(GFX_2, 13203, cvector(0.1, 0.1, 0.9));
+    GFX_Setv(GFX_2, 13204, cvector(0, 0, 0));
+    GFX_Setf(GFX_2, 13008, 0.001 / Detail);
+    GFX_Setf(GFX_2, 13005, f_size_coef * 0.25);
+    GFX_Setf(GFX_2, 13006, f_size_coef * 0.5);
+    GFX_Setf(GFX_2, 13009, f_size_coef * 8);
+    GFX_Setf(GFX_2, 13010, f_size_coef * 10);
+    GFX_FlagSet(GFX_2, 0, 1);
+    GFX_FlagSet(GFX_2, 2, 1);
+    GFX_Setf(GFX_2, 13012, 0.2);
+    GFX_Setv(GFX_2, 13200, OBJ_PosGet());
+}
+TIME_Wait(10);
+OBJ_Destroy();

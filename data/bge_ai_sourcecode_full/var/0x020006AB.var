@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x0B57
+object TAG_WP_extremite_1 = "OBJ_Z1_porte_Tag01.gao";  // flags 0x40C0; OBJ_Z1_porte_Tag01.gao = 0x020012B3
+object TAG_WP_extremite_2 = "OBJ_Z1_porte_Tag02.gao";  // OBJ_Z1_porte_Tag02.gao = 0x02002781
+int SF_qui_me_commande = 2079;
+object Capa_qui_me_commande1 = "WP_Interrupteur_DetectCapa2sur2.gao";  // WP_Interrupteur_DetectCapa2sur2.gao = 0x020006A8
+float attente_sup_apres_mvt = 3.0;
+int snd_le_son_douverture_boucle = 1;

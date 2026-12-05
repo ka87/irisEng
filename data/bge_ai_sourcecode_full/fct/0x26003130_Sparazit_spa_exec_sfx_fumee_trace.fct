@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(f_time_poussiere, 0.04))
+{
+    f_time_poussiere = TIME_Get();
+    GFX_Poussiere = GFX_Add(13);
+    GFX_Seti(GFX_Poussiere, 13100, 1);
+    GFX_Seti(GFX_Poussiere, 13106, 1);
+    GFX_MaterialSet(GFX_Poussiere, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Poussiere, 13101, 8);
+    GFX_Seti(GFX_Poussiere, 13110, 9);
+    GFX_Seti(GFX_Poussiere, 13111, 10);
+    GFX_Seti(GFX_Poussiere, 13112, 8);
+    GFX_Setf(GFX_Poussiere, 13000, 0.2);
+    GFX_Setf(GFX_Poussiere, 13001, 0.4);
+    GFX_Setf(GFX_Poussiere, 13002, 0.01);
+    GFX_Setf(GFX_Poussiere, 13003, 0.15);
+    GFX_Setf(GFX_Poussiere, 13004, 0.935);
+    GFX_Setf(GFX_Poussiere, 13007, 2);
+    GFX_Seti(GFX_Poussiere, 13103, 0xFF000000);
+    GFX_Seti(GFX_Poussiere, 13104, 0xC0484827);
+    GFX_Seti(GFX_Poussiere, 13105, 0);
+    GFX_Seti(GFX_Poussiere, 13107, 0);
+    GFX_Setf(GFX_Poussiere, 13005, 0.25);
+    GFX_Setf(GFX_Poussiere, 13006, 0.55);
+    GFX_Setv(GFX_Poussiere, 13201, cvector(-1.0, -1.0, 0.0));
+    GFX_Setv(GFX_Poussiere, 13202, cvector(1.0, 1.0, 0.0));
+    GFX_Setv(GFX_Poussiere, 13203, cvector(0.05, 0.05, 0.05));
+    GFX_Setv(GFX_Poussiere, 13205, cvector(0.0, 0.0, 0.0));
+    GFX_Setv(GFX_Poussiere, 13206, cvector(0.0, 0.0, 0.0));
+    GFX_FlagSet(GFX_Poussiere, 0, 1);
+    GFX_FlagSet(GFX_Poussiere, 2, 1);
+    GFX_Setf(GFX_Poussiere, 13008, 0);
+    GFX_Setf(GFX_Poussiere, 13009, 0.2);
+    GFX_Setf(GFX_Poussiere, 13010, 1.5);
+    GFX_Setv(GFX_Poussiere, 13200, OBJ_PosGet());
+}

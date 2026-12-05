@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+color des_c_color = 0x7F1D6A30;
+optim float des_f_delai = 3.0;
+float des_f_hauteur = 50.0;
+float des_f_rayon_max = 1000.0;

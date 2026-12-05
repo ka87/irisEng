@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_objet_a_tester = "OBJ_Interrupteur_Main_Cuve.gao";  // flags 0x3E80; OBJ_Interrupteur_Main_Cuve.gao = 0x1000101D
+int des_capa_a_tester = 256;  // flags 0x4120
+float des_f_sound_delay = 2.0;
+int des_f_sound_rayon = 20;

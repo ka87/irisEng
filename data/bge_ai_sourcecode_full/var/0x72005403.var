@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_msk_gao = "SND_Hover_Police.gao";  // SND_Hover_Police.gao = 0x72005661
+network n_net = "waylink_NET_Pompier_Home_01.gao";  // flags 0x0B94; waylink_NET_Pompier_Home_01.gao = 0x720053A1
+int des_type = 1;
+int des_mode = 1;

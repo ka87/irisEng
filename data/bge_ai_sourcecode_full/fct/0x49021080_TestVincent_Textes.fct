@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int csec;
+int sec;
+int min;
+float f;
+
+if (i_Texte & 1)
+{
+    f = f_GameTime;
+    min = f * 100;
+    csec = MATH_Modulo(min, 100);
+    min = (min - csec) / 100;
+    sec = MATH_Modulo(min, 60);
+    min = (min - sec) / 60;
+    @o_Texte OBJ_TextFloatSet(12, min, 0);
+    @o_Texte OBJ_TextInsert(12, -1, ":");
+    if (sec < 10)
+    {
+        @o_Texte OBJ_TextInsert(12, -1, "0");
+    }
+    @o_Texte OBJ_TextFloatInsert(12, -1, sec, 0);
+    @o_Texte OBJ_TextInsert(12, -1, ",");
+    if (csec < 10)
+    {
+        @o_Texte OBJ_TextInsert(12, -1, "0");
+    }
+    @o_Texte OBJ_TextFloatInsert(12, -1, csec, 0);
+    @o_Texte OBJ_TextFlagSet(12, 16);
+    @o_Texte OBJ_TextSizeSet(12, 0, -1, cvector(-1, 0, 0));
+    @o_Texte OBJ_TextPivotSet(12, cvector(0.8, 0.1, 0));
+}
+else
+{
+    @o_Texte OBJ_TextFlagSet(12, 1024);
+}

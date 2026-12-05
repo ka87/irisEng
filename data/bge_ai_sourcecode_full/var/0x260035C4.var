@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int i_capa_activ = 128;
+int i_joyD_lateral = 1;
+int i_capa_active_vrai;  // flags 0x0ACC
+text TXT_encart = text(1912604245, 166);  // flags 0x0C00
+int i_pivotBV = 1;
+object o_capa_activ = "_PJ_Camera_Speciale.gao";  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+object o_zone = "Encart_JOY_Camera.gao";  // Encart_JOY_Camera.gao = 0x260035C3

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_dist_centre_grav = 20.0;  // flags 0x6573
+saveal reinit private int i_max_gen_materia = 20;  // flags 0x0061
+vector des_v_offset_reward = cvector(0.0, 0.0, 1.0);  // flags 0x5F69
+saveal reinit private int des_i_sf_je_suis_la = 2189;  // flags 0x0061
+int des_i_settings = 5;

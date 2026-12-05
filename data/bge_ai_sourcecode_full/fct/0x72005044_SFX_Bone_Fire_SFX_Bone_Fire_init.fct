@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+OBJ_FlagsIdentitySet(32768, 0);
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    des_o_snap_actor = m_msg.msg_gao;
+    des_f_life_time = m_msg.msg_float1;
+    des_f_size_coef = m_msg.msg_float2;
+    des_i_bone_num = m_msg.msg_int1;
+    if (m_msg.msg_int2)
+    {
+        des_f_detail = m_msg.msg_int2;
+    }
+    des_v_bone_offset = m_msg.msg_vec1;
+    m_msg = MSG_Get();
+}
+f_time_start = TIME_Get();
+if (!des_o_snap_actor)
+{
+    des_o_snap_actor = OBJ_Me();
+}
+if (des_i_bone_num != -1)
+{
+    o_bone = @des_o_snap_actor ANI_CanalObjectGet(des_i_bone_num);
+}
+else
+{
+    if (OBJ_FlagsIdentityTest(131072))
+    {
+        o_bone = des_o_snap_actor;
+    }
+    else
+    {
+        o_bone = OBJ_Me();
+    }
+}
+for (ti_i = 0; ti_i < 20; ti_i++)
+{
+    GFX_Fire2[ti_i] = -1;
+}
+if (@des_o_snap_actor OBJ_FlagsIdentityTest(32))
+{
+    o_callback_gao = des_o_snap_actor;
+}
+else
+{
+    o_callback_gao = OBJ_Me();
+}
+AI_CBAdd(o_callback_gao, 2, "SFX_Bone_Fire_SFX_Bone_Fire_After_Rec");  // SFX_Bone_Fire_SFX_Bone_Fire_After_Rec = 0x72005045
+AI_CBAdd(o_callback_gao, 3, "SFX_Bone_Fire_SFX_Bone_Fire_After_Blend");  // SFX_Bone_Fire_SFX_Bone_Fire_After_Blend = 0x72005046
+BV_MinSet(cvector(-des_f_size_coef * 2.0, -des_f_size_coef * 2.0, -des_f_size_coef * 2.0));
+BV_MaxSet(cvector(des_f_size_coef * 2.0, des_f_size_coef * 2.0, des_f_size_coef * 2.0));
+if (!o_materiaux_fire)
+{
+    o_materiaux_fire = OBJ_Me();
+}
+v_last_pos = @o_bone OBJ_PosGet();
+v_last_pos += @o_bone MATH_VecLocalToGlobal(des_v_bone_offset);
+AI_TrackCurStop();

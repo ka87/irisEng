@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+int i_Gfx;
+int ripple;
+int i;
+
+tv_temp = OBJ_PosGet();
+tv_temp.z = f_water_Z;
+local_object_18 = @"SFX_explosion.gao" OBJ_Duplicate(tv_temp);  // SFX_explosion.gao = 0x9E0031D5
+local_message_1C.msg_id = 1;
+local_message_1C.msg_int1 = 38;
+local_message_1C.msg_float1 = 4;
+local_message_1C.msg_float2 = 0;
+local_message_1C.msg_vec1 = cvector(0, 0, 0);
+@local_object_18 MSG_Send(local_message_1C);
+AI_Execute("Raskass_r_ripple");  // Raskass_r_ripple = 0x3D000CEA

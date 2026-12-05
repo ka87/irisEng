@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_flash_nb = 5;
+float des_f_time_on = 0.10000000149011612;  // flags 0x4060
+int des_generer_un_magnet;
+int des_i_SF_mecanisme_en_fonctio = 3364;  // flags 0x4234
+int i_prio_action = 1;
+int i_valide_courant_aussi = 1;

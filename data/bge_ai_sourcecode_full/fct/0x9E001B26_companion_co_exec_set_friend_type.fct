@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_friend == 0)
+{
+    v_offset_accrochage = cvector(0, 0.68, 1.69);
+    v_offset_accrochage_coudes = cvector(0, 0.38, 0.62);
+    f_rayjump_raydistmarche = 1.0;
+    f_rayjump_raydisttrot = 1.2;
+    f_rayjump_raydistcourse = 1.5;
+    f_rayjump_raydist2marche = 1.5;
+    f_rayjump_raydist2trot = 3.0;
+    f_rayjump_raydist2course = 4.0;
+    f_amplitude_saut_accrochage_d = 0.05;
+    f_amplitude_saut_accrochage_c = 0.0;
+    f_Jump_hauteur_saut_pied = 0.85;
+    f_Jump_hauteur_saut_coude = 1.85;
+    f_Jump_hauteur_saut_rate = 2.5;
+    f_sight_lim_down = -0.15;
+    f_sight_lim_up = 0.6;
+    f_sight_lim_angle = 0.7;
+    ai_repartition[0] = 4;
+    ai_repartition[1] = 2;
+    ai_repartition[2] = 0;
+    ai_repartition[3] = 1;
+    ai_repartition[4] = 2;
+    ai_repartition[5] = 3;
+    ai_repartition[6] = 0;
+}
+else
+{
+    if (des_i_friend == 1 || des_i_friend == 2)
+    {
+        v_offset_accrochage = cvector(0, 0.45, 2.58);
+        v_offset_accrochage_coudes = cvector(0, 0.442, 1.56);
+        f_rayjump_raydistmarche = 1.0;
+        f_rayjump_raydisttrot = 1.2;
+        f_rayjump_raydistcourse = 1.5;
+        f_rayjump_raydist2marche = 1.5;
+        f_rayjump_raydist2trot = 3.0;
+        f_rayjump_raydist2course = 4.0;
+        f_amplitude_saut_accrochage_d = 0.05;
+        f_amplitude_saut_accrochage_c = 0.15;
+        f_Jump_hauteur_saut_pied = 1.0;
+        f_Jump_hauteur_saut_coude = 2.3;
+        f_Jump_hauteur_saut_rate = 3.1;
+        f_sight_lim_down = -0.5;
+        f_sight_lim_up = 0.5;
+        f_sight_lim_angle = 0.8;
+        ai_repartition[0] = 0;
+        ai_repartition[1] = 1;
+        ai_repartition[2] = 2;
+        ai_repartition[3] = 3;
+        ai_repartition[4] = 1;
+        ai_repartition[5] = 0;
+    }
+    else
+    {
+        if (des_i_friend >= 3)
+        {
+            v_offset_accrochage = cvector(0, 0.68, 1.69);
+            f_rayjump_raydistmarche = 1.0;
+            f_rayjump_raydisttrot = 1.2;
+            f_rayjump_raydistcourse = 1.5;
+            f_rayjump_raydist2marche = 1.5;
+            f_rayjump_raydist2trot = 3.0;
+            f_rayjump_raydist2course = 4.0;
+            f_Jump_hauteur_saut_pied = 2.5;
+        }
+    }
+}

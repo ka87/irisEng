@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_int_egout.gao";  // flags 0xFCA4; SND_Ambiance_int_egout.gao = 0x87000F15
+object des_sally = "_PJ_Sally.gao";  // flags 0xFC9C; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "Wp_Zone_Mili_Wait.gao";  // flags 0xFC4C; Wp_Zone_Mili_Wait.gao = 0x59002ED1
+int des_entree_cine_auto;  // flags 0xFC9A
+int des_je_fais_aussi_sortie_de_m;  // flags 0xFCFC
+int des_mode_checkpoint = 1;  // flags 0xFC94
+object des_pos_camera = "CAM_ES.gao";  // flags 0xFC7E; CAM_ES.gao = 0xC100DF2D
+object des_militaire = "_PJ_Militaire.gao";  // flags 0xFC9E; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 2;  // flags 0xFCE8
+int des_sortie_cine_auto;  // flags 0xFCDA
+int i_Milit_status = 2;

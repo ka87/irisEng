@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int Mode = 1;
+float des_f_delai;  // flags 0x40A0
+int SF_Desactivation = 2786;
+int des_i_qui;
+int des_i_nbWps = 1;
+object des_o_tabWps[5] = ("Cine_evt_Positionnement_Peyj_EVENT.gao", nobody, nobody, nobody, nobody);  // Cine_evt_Positionnement_Peyj_EVENT.gao = 0xBF002496

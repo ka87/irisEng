@@ -1,0 +1,312 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_me;
+message tm_msg;
+int ti_SF;
+vector tv_wind;
+
+if (o_cam_intro && !TIME_Elapsed(f_init_init_deplacement, f_delai_plan_intro))
+{
+    @"_PJ_Camera.gao" OBJ_PosSet(@o_cam_intro OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" COL_StartMatrixSet(@o_cam_intro OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" cam_i_priority = 1;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" i_must_cut = 1;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" OBJ_BankingGeneralSet(@o_cam_intro OBJ_SightGet(), cvector(0, 0, 1));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" i_echec_vis = 1;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" DYN_SpeedSetVector(cvector(0, 0, 0));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" DYN_TractionSet(cvector(0, 0, 0));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera_Target.gao" v_global_pos = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 0.5);  // _PJ_Camera_Target.gao = 0x35006499; _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Camera_Target.gao" f_speed_trans = 0;  // _PJ_Camera_Target.gao = 0x35006499
+}
+else
+{
+    if (!OBJ_CapaTest(4))
+    {
+        @"_PJ_Camera.gao" i_must_cut = 1;  // _PJ_Camera.gao = 0x71003F56
+        OBJ_CapaSet(4, 0);
+        @"_PJ_Camera_Target.gao" f_speed_trans = 0;  // _PJ_Camera_Target.gao = 0x35006499
+    }
+}
+if (SF_changement_mode > 0)
+{
+    if (SF_changement_mode >= 10000)
+    {
+        ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_changement_mode - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_changement_mode);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    i_fight_on = 0;
+    AI_TrackChange(1, "DarkV7_dv7_reflex");  // DarkV7_dv7_reflex = 0x9E003EFC
+    AI_TrackChange(2, "DarkV7_dv7_mode_wait");  // DarkV7_dv7_mode_wait = 0x9E003EFF
+}
+o_NMI = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+i_mode_BV = 1;
+i_in_zone_fight = @o_Zone_Fight COL_BV_PivotCollide(o_NMI);
+if (i_in_zone_fight)
+{
+    if (1)
+    {
+        OBJ_CustomBitsSet(4096, 0);
+        @"_PJ_Sally.gao" ao_Fight_list_of_actors[@"_PJ_Sally.gao" i_Fight_list_nbr] = OBJ_Me();  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" af_Fight_list_of_distances[@"_PJ_Sally.gao" i_Fight_list_nbr] = 248;  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" ai_Fight_list_of_bits[@"_PJ_Sally.gao" i_Fight_list_nbr] = 0;  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" i_Fight_list_nbr++;  // _PJ_Sally.gao = 0x71003F5A
+    }
+    if (!i_fight_on)
+    {
+        i_fight_on = 1;
+        OBJ_CustomBitsSet(4096, 0);
+        if (f_NRJ_max)
+        {
+            local_int_48 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (local_int_48 != -1)
+            {
+                local_int_4C = OBJ_Me().des_flags;
+                local_int_4C &= ~0x80000000;
+                OBJ_Me().des_flags = local_int_4C;
+                @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_48] = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" af_Evil_NRJ_Courante[local_int_48] = f_NRJ_max;  // GST_Fight_Manager.gao = 0x9E002FFA
+                if (!@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Fight_Manager.gao = 0x9E002FFA
+                {
+                    @"GST_Fight_Manager.gao" i_Evil_NbActorAlive = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive++;  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" i_Evil_NbActor++;  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_48] = f_NRJ_max;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+        }
+        else
+        {
+            @"GST_Fight_Manager.gao" o_last_mort = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+            local_int_48 = -1;
+            if (OBJ_Me())
+            {
+                local_int_48 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            local_int_50 = -1;
+            if (0)
+            {
+                local_int_50 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            local_int_58 = -1;
+            if (OBJ_Me())
+            {
+                local_int_58 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_58 != -1 && @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58])  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                local_int_54 = -1;
+                if (@"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58])  // GST_Fight_Manager.gao = 0x9E002FFA
+                {
+                    local_int_54 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58]);  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+                if (local_int_54 != -1)
+                {
+                    @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_54]--;  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+            }
+            if (local_int_50 != -1)
+            {
+                @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_50]++;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_58 != -1)
+            {
+                @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                OBJ_Me().des_object1 = 0;
+            }
+            @"GST_Fight_Manager.gao" ai_Evil_Targeted[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" i_Evil_NbActor--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            local_int_4C = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Target[0], 12, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (local_int_4C != -1)
+            {
+                @"GST_Fight_Manager.gao" ao_Good_Target[local_int_4C] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (f_NRJ_max)
+            {
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (!@"GST_Fight_Manager.gao" i_Evil_NbActor && !@"GST_Fight_Manager.gao" i_Evil_NbActorAlive)  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                @"GST_Fight_Manager.gao" OBJ_CapaSet(2, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        @"GST_Fight_Manager.gao" af_Evil_Dmin[local_int_48] = 3;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_DMax[local_int_48] = 8;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Angle[local_int_48] = 3.141593;  // gold's constant; pi rounded, not the nearest float; GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ai_Evil_Icone[local_int_48] = 6;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Hit[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ao_Evil_Last_Good[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Dmg[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Eff[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Cumul_Dmg[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        if (acteur_musique_fight)
+        {
+            if (acteur_musique_fight == "GST_Fight_Manager.gao")  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                @"GST_Fight_Manager.gao" o_musique_fight = @"GST_Global.gao" o_musique_fight_list[12];  // GST_Fight_Manager.gao = 0x9E002FFA; GST_Global.gao = 0x710047BC
+            }
+            else
+            {
+                @"GST_Fight_Manager.gao" o_musique_fight = acteur_musique_fight;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+        }
+    }
+}
+else
+{
+    f_time_tir = TIME_Get() - (f_delai_entre_vague / 3.0);
+    if (i_fight_on)
+    {
+        i_fight_on = 0;
+        OBJ_CustomBitsSet(0, 4096);
+        if (0)
+        {
+            local_int_48 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (local_int_48 != -1)
+            {
+                local_int_4C = OBJ_Me().des_flags;
+                local_int_4C &= ~0x80000000;
+                OBJ_Me().des_flags = local_int_4C;
+                @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_48] = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" af_Evil_NRJ_Courante[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                if (!@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Fight_Manager.gao = 0x9E002FFA
+                {
+                    @"GST_Fight_Manager.gao" i_Evil_NbActorAlive = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive++;  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" i_Evil_NbActor++;  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_48] = 1;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+        }
+        else
+        {
+            @"GST_Fight_Manager.gao" o_last_mort = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+            local_int_48 = -1;
+            if (OBJ_Me())
+            {
+                local_int_48 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            local_int_50 = -1;
+            if (0)
+            {
+                local_int_50 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            local_int_58 = -1;
+            if (OBJ_Me())
+            {
+                local_int_58 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_58 != -1 && @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58])  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                local_int_54 = -1;
+                if (@"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58])  // GST_Fight_Manager.gao = 0x9E002FFA
+                {
+                    local_int_54 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58]);  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+                if (local_int_54 != -1)
+                {
+                    @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_54]--;  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+            }
+            if (local_int_50 != -1)
+            {
+                @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_50]++;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_58 != -1)
+            {
+                @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_58] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                OBJ_Me().des_object1 = 0;
+            }
+            @"GST_Fight_Manager.gao" ai_Evil_Targeted[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" i_Evil_NbActor--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            local_int_4C = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Target[0], 12, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (local_int_4C != -1)
+            {
+                @"GST_Fight_Manager.gao" ao_Good_Target[local_int_4C] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (1)
+            {
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (!@"GST_Fight_Manager.gao" i_Evil_NbActor && !@"GST_Fight_Manager.gao" i_Evil_NbActorAlive)  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                @"GST_Fight_Manager.gao" OBJ_CapaSet(2, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        @"GST_Fight_Manager.gao" af_Evil_Dmin[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_DMax[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Angle[local_int_48] = 3.141593;  // gold's pi; GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ai_Evil_Icone[local_int_48] = 1;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Hit[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ao_Evil_Last_Good[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Dmg[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Eff[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Cumul_Dmg[local_int_48] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    }
+}
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 37)
+    {
+        if (!(tm_msg.msg_int1 & 1073741824))
+        {
+            to_me = tm_msg.msg_sender;
+            if (to_me && @to_me OBJ_FlagsTypeGet() & 2)
+            {
+                o_NMI = tm_msg.msg_sender;
+            }
+            v_paf_recul = tm_msg.msg_vec1;
+            v_paf_pos = tm_msg.msg_vec2;
+            AI_Execute("DarkV7_dv7_tourelle_GFX");  // DarkV7_dv7_tourelle_GFX = 0x9E006AD6
+            AI_TrackChange(2, "DarkV7_dv7_tourelle_mode_paf");  // DarkV7_dv7_tourelle_mode_paf = 0x9E006AD2
+        }
+    }
+    tm_msg = MSG_Get();
+}
+if (GFX_Plasma != -1)
+{
+    tv_wind = @o_TuyaireD OBJ_PosGet();
+    tv_wind -= v_last_pos;
+    tv_wind /= TIME_GetDt();
+    if (o_pos_tir_new == o_pos_tir)
+    {
+        tv_wind *= 0.6;
+    }
+    else
+    {
+        tv_wind *= 0.9;
+    }
+    tv_wind += @o_TuyaireD OBJ_SightGet() * 1.75;
+    GFX_Setv(GFX_Plasma, 13204, tv_wind);
+    v_last_pos = @o_TuyaireD OBJ_PosGet();
+    tv_wind = @o_TuyaireG OBJ_PosGet();
+    tv_wind -= v_last_pos2;
+    tv_wind /= TIME_GetDt();
+    if (o_pos_tir_new == o_pos_tir)
+    {
+        tv_wind *= 0.6;
+    }
+    else
+    {
+        tv_wind *= 0.9;
+    }
+    tv_wind += @o_TuyaireG OBJ_SightGet() * 1.75;
+    GFX_Setv(GFX_Plasma2, 13204, tv_wind);
+    v_last_pos2 = @o_TuyaireG OBJ_PosGet();
+}

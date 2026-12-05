@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_queue;
+
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+OBJ_InfoPhotoParamSet(4, des_i_animal, des_i_snap, des_i_snap, 0.05, 1, 0.5, 0.4);
+OBJ_InfoPhotoInfoOffsetSet(cvector(0, -0.25, 0.25));
+OBJ_InfoPhotoSphereOffsetSet(cvector(0, -0.25, 0.25));
+to_obj.des_int3 = 0;
+local_int_C = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_8 = 0; local_int_8 < @"INV_manager.gao" i_Animals_Nb; local_int_8++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_8] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_8 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = des_i_etage << 8 + des_i_animal;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+if (i_computebv)
+{
+    BV_MaxSet(cvector(0.75, 0.75, 0.75));
+    BV_MinSet(cvector(-0.75, -0.75, -0.75));
+}
+DYN_On();
+DYN_FlagsSet(4 | 134217728, 0);
+DYN_GravitySet(cvector(0, 0, 0));
+COL_LODSet(0, 0);
+OBJ_FlagsTypeSet(2, 0);
+f_delay_reinit = MATH_RandFloat(5, 10);
+i_etatavance = 2;
+f_random = MATH_RandFloat(0.5, 1.5);
+to_obj = ANI_CanalObjectGet(0);
+v_sight_tete = @to_obj OBJ_BankingGet();
+AI_CBAdd(OBJ_Me(), 3, "Rat_Rat_Tete");  // Rat_Rat_Tete = 0x3D00065F
+o_WP_safe_de_reinit = 0;
+if (des_o_network)
+{
+    o_nextwp = WAY_WPNearestOfOBJ(des_o_network, -1, 0, 0);
+    o_prevwp = o_nextwp;
+    v_nextpos = @o_nextwp OBJ_PosGet();
+}
+v_last_tag = OBJ_PosGet();
+if (des_i_animal == 38)
+{
+    GRID_Tag(OBJ_PosGet(), 1, 64);
+}
+i_comp_a_tester = 0;
+AI_TrackChange(4, "Rat_Rat_shape");  // Rat_Rat_shape = 0x5E000424
+AI_TrackCurChangeNow("Rat_Rat_avance");  // Rat_Rat_avance = 0x5E0003C1

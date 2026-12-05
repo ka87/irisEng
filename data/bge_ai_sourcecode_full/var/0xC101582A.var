@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_both = 1;
+object des_o_mode_ext = "SCT_aircraft_ext.gao";  // SCT_aircraft_ext.gao = 0xC1015829

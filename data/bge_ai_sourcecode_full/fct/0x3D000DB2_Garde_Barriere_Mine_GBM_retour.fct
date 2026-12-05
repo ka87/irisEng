@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+if (i_mode_arrdep == 0)
+{
+    v_pos_togo = OBJ_PosGet();
+    v_pos_togo.z = 300;
+}
+else
+{
+    if (i_mode_arrdep == 1)
+    {
+        v_pos_togo = OBJ_PosInitGet();
+        v_pos_togo.z = 300;
+    }
+    else
+    {
+        v_pos_togo = OBJ_PosInitGet();
+    }
+}
+tv_temp = v_pos_togo - OBJ_PosGet();
+tv_temp = MATH_VecBlend(DYN_SpeedGetVector(), tv_temp, 4 * TIME_GetDt());
+DYN_SpeedSetVector(tv_temp);
+DYN_FrictionSet(100);
+if (MATH_VecNorm(v_pos_togo - OBJ_PosGet()) < 5)
+{
+    i_mode_arrdep++;
+    if (i_mode_arrdep == 3)
+    {
+        AI_TrackCurChangeNow("Garde_Barriere_Mine_GBM_depart");  // Garde_Barriere_Mine_GBM_depart = 0x3D000DB0
+    }
+}

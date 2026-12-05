@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_aircraft = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_o_ToLanceEvent = "EVT_SallyCourt.gao";  // EVT_SallyCourt.gao = 0x59002D2C

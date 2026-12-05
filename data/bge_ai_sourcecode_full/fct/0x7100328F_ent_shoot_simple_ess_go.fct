@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int t_int;
+vector t_vector;
+message tm_msg;
+
+if (TIME_Elapsed(f_time, 5))
+{
+    OBJ_Destroy();
+    return;
+}
+else
+{
+    t_int = COL_BVGetAllOverlaps(o_list[0], 2, 0, 1);
+    if (t_int)
+    {
+        DYN_SpeedSet(0);
+        o_perso_cible = o_list[0];
+        tm_msg.msg_id = 12;
+        @o_perso_cible MSG_Send(tm_msg);
+        OBJ_Destroy();
+    }
+}

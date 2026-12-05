@@ -1,0 +1,110 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+o_me = OBJ_Me();
+f_time_face_de_mort = TIME_Get();
+o_me.des_flags = 64;
+f_sens = 1 * MATH_FloatSign(MATH_RandFloat(-10, 10));
+f_time_last_gaz = TIME_Get() - 10;
+f_desynch = MATH_RandFloat(6, 8);
+g_int_23C = 1;  // i_flag_calcul_horizontal_aide at +572; the .ova name field is 30 bytes, so two variables share this name
+g_int_238 = 1;  // i_flag_calcul_horizontal_aide at +568
+OBJ_FlagsIdentitySet(64, 0);
+COL_SwapToSpecific(6);
+OBJ_InfoPhotoParamSet(4, 12, 0, 0, 0.05, 1, 0.5, 0.5);
+if (SF_je_suis_mort > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_je_suis_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    OBJ_Destroy();
+}
+if (SF_je_meurt > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_je_meurt);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    OBJ_Destroy();
+}
+tag_change_type = -1;
+local_int_8 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_4 = 0; local_int_4 < @"INV_manager.gao" i_Animals_Nb; local_int_4++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_4] == o_me)  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_4 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = o_me;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_etage << 8) + 12;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+BV_MinSet(cvector(-1.2, -1.2, -0.6));
+BV_MaxSet(cvector(1.2, 1.2, 2));
+COL_ColMapActivationSet(0, 2);
+AI_TrackChange(0, "Sparazit_spa_tag_off");  // Sparazit_spa_tag_off = 0x7100F70D
+AI_TrackChange(1, "Sparazit_spa_reflex");  // Sparazit_spa_reflex = 0x7100F713
+AI_TrackChange(4, "Sparazit_spa_tag_on");  // Sparazit_spa_tag_on = 0x7100F70B
+DYN_On();
+DYN_FlagsSet(131072 + 4 + 4096 + 1073741824 + 0x80000000, 0);
+DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+DYN_FrictionVectorSet(cvector(0, 0, 0));
+DYN_ReboundSet(0);
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_FlagsTypeSet(2, 0);
+COL_CrossableSet(2 + 64 + 1, 0);
+OBJ_FlagsTypeSet(32, 0);
+if (!f_scale_ratio)
+{
+    f_scale_ratio = MATH_RandFloat(0.4, 0.5);
+}
+OBJ_ZoomSet(f_scale_ratio);
+f_distance_react_hauteur *= f_distance_react_hauteur;
+o_tete = ANI_CanalObjectGet(10);
+@o_tete OBJ_MorphProgSet(1, 1);
+f_aide_au_tir_decalage_latera = 0.5;
+f_angle_plug_aide_au_tir = 0.96;
+if (!i_etat_initial)
+{
+    i_FM = 1;
+    AI_TrackCurChangeNow("Sparazit_spa_action_attente_detect_au_sol");  // Sparazit_spa_action_attente_detect_au_sol = 0x7100F71E
+}
+else
+{
+    if (i_etat_initial == 1)
+    {
+        i_FM = 0;
+        AI_TrackCurChangeNow("Sparazit_spa_action_attente_detect_en_hauteur");  // Sparazit_spa_action_attente_detect_en_hauteur = 0x26000010
+    }
+    else
+    {
+        if (i_etat_initial == 2)
+        {
+            i_FM = 0;
+            AI_TrackCurChangeNow("Sparazit_spa_action_attente_dans_grotte");  // Sparazit_spa_action_attente_dans_grotte = 0x2600110D
+        }
+        else
+        {
+            i_FM = 0;
+            AI_TrackCurChangeNow("Sparazit_spa_action_attente_chute");  // Sparazit_spa_action_attente_chute = 0x260018B2
+        }
+    }
+}

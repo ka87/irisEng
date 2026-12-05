@@ -1,0 +1,115 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_FM = 0;
+if (SF_je_suis_mort > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_je_suis_mort);  // univers.oin = 0x71003FF9
+}
+COL_ColSetActivationSet(0, -1);
+COL_ColMapActivationSet(0, -1);
+i_FM_des_flags = o_me.des_flags;
+i_FM_des_flags |= 0x80000000 + 536870912;
+o_me.des_flags = i_FM_des_flags;
+TIME_Wait(2);
+if (i_FM_je_suis_deja_dans_le_FM)
+{
+    i_FM_je_suis_deja_dans_le_FM = 0;
+    if (0)
+    {
+        local_int_0 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+        if (local_int_0 != -1)
+        {
+            local_int_4 = OBJ_Me().des_flags;
+            local_int_4 &= ~0x80000000;
+            OBJ_Me().des_flags = local_int_4;
+            @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_0] = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" af_Evil_NRJ_Courante[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (!@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            @"GST_Fight_Manager.gao" i_Evil_NbActorAlive++;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" i_Evil_NbActor++;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_0] = 1;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+    }
+    else
+    {
+        @"GST_Fight_Manager.gao" o_last_mort = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+        local_int_0 = -1;
+        if (OBJ_Me())
+        {
+            local_int_0 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        local_int_8 = -1;
+        if (0)
+        {
+            local_int_8 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        local_int_10 = -1;
+        if (OBJ_Me())
+        {
+            local_int_10 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (local_int_10 != -1 && @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_10])  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            local_int_C = -1;
+            if (@"GST_Fight_Manager.gao" ao_Evil_Target[local_int_10])  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                local_int_C = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_10]);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_C != -1)
+            {
+                @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_C]--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+        }
+        if (local_int_8 != -1)
+        {
+            @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_8]++;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (local_int_10 != -1)
+        {
+            @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_10] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            OBJ_Me().des_object1 = 0;
+        }
+        @"GST_Fight_Manager.gao" ai_Evil_Targeted[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" i_Evil_NbActor--;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        local_int_4 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Target[0], 12, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+        if (local_int_4 != -1)
+        {
+            @"GST_Fight_Manager.gao" ao_Good_Target[local_int_4] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (1)
+        {
+            @"GST_Fight_Manager.gao" i_Evil_NbActorAlive--;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (!@"GST_Fight_Manager.gao" i_Evil_NbActor && !@"GST_Fight_Manager.gao" i_Evil_NbActorAlive)  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            @"GST_Fight_Manager.gao" OBJ_CapaSet(2, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    }
+    @"GST_Fight_Manager.gao" af_Evil_Dmin[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" af_Evil_DMax[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" af_Evil_Angle[local_int_0] = 3.141593;  // gold's constant; pi rounded, not the nearest float; GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" ai_Evil_Icone[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" af_Evil_Last_Hit[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" ao_Evil_Last_Good[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" af_Evil_Last_Dmg[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" af_Evil_Last_Eff[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    @"GST_Fight_Manager.gao" af_Evil_Cumul_Dmg[local_int_0] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+}
+for (local_int_0 = 0; local_int_0 < @"INV_manager.gao" i_Animals_Nb; local_int_0++)  // INV_manager.gao = 0x4900FDB4
+{
+    if (@"INV_manager.gao" ao_Animals[local_int_0] == o_me)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" i_Animals_Nb--;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ao_Animals[local_int_0] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[local_int_0] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+        break;
+    }
+}
+OBJ_Destroy();

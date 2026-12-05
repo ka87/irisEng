@@ -1,0 +1,163 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_traction;
+vector tv_temp;
+float tf_dist;
+float tf_dot_product_1;
+float tf_speed;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    COL_ColSetActivationSet(2 + 1, 0);
+    i_flag_devant_aircraft = 0;
+    f_cam_horizon_offset = MATH_RandFloat(-5, 5);
+    f_angle_banking = 0;
+    if (!i_flag_do_snake)
+    {
+        i_flag_do_snake = 1;
+        AI_CBAdd(OBJ_Me(), 2, "Crochax_2_Cro_exec_do_snake");  // Crochax_2_Cro_exec_do_snake = 0x72001CCE
+    }
+    if (!i_FM_already_in)
+    {
+        f_time_enter_in_FM = TIME_Get();
+        i_FM_already_in = 1;
+        OBJ_CustomBitsSet(4096, 0);
+        if (des_i_resistance)
+        {
+            local_int_24 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (local_int_24 != -1)
+            {
+                local_int_28 = OBJ_Me().des_flags;
+                local_int_28 &= ~0x80000000;
+                OBJ_Me().des_flags = local_int_28;
+                @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_24] = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" af_Evil_NRJ_Courante[local_int_24] = des_i_resistance;  // GST_Fight_Manager.gao = 0x9E002FFA
+                if (!@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Fight_Manager.gao = 0x9E002FFA
+                {
+                    @"GST_Fight_Manager.gao" i_Evil_NbActorAlive = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive++;  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" i_Evil_NbActor++;  // GST_Fight_Manager.gao = 0x9E002FFA
+                @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_24] = des_i_resistance;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+        }
+        else
+        {
+            @"GST_Fight_Manager.gao" o_last_mort = OBJ_Me();  // GST_Fight_Manager.gao = 0x9E002FFA
+            local_int_24 = -1;
+            if (OBJ_Me())
+            {
+                local_int_24 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            local_int_2C = -1;
+            if (0)
+            {
+                local_int_2C = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            local_int_34 = -1;
+            if (OBJ_Me())
+            {
+                local_int_34 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_34 != -1 && @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_34])  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                local_int_30 = -1;
+                if (@"GST_Fight_Manager.gao" ao_Evil_Target[local_int_34])  // GST_Fight_Manager.gao = 0x9E002FFA
+                {
+                    local_int_30 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_34]);  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+                if (local_int_30 != -1)
+                {
+                    @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_30]--;  // GST_Fight_Manager.gao = 0x9E002FFA
+                }
+            }
+            if (local_int_2C != -1)
+            {
+                @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_2C]++;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_34 != -1)
+            {
+                @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_34] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+                OBJ_Me().des_object1 = 0;
+            }
+            @"GST_Fight_Manager.gao" ai_Evil_Targeted[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" i_Evil_NbActor--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            @"GST_Fight_Manager.gao" ao_Evil_Actor[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            local_int_28 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Target[0], 12, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (local_int_28 != -1)
+            {
+                @"GST_Fight_Manager.gao" ao_Good_Target[local_int_28] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (des_i_resistance)
+            {
+                @"GST_Fight_Manager.gao" i_Evil_NbActorAlive--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (!@"GST_Fight_Manager.gao" i_Evil_NbActor && !@"GST_Fight_Manager.gao" i_Evil_NbActorAlive)  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                @"GST_Fight_Manager.gao" OBJ_CapaSet(2, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            @"GST_Fight_Manager.gao" af_Evil_NRJShieldMax[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        @"GST_Fight_Manager.gao" af_Evil_Dmin[local_int_24] = 2;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_DMax[local_int_24] = 5;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Angle[local_int_24] = 3.141593;  // gold's constant; pi rounded, not the nearest float; GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ai_Evil_Icone[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Hit[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" ao_Evil_Last_Good[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Dmg[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Last_Eff[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" af_Evil_Cumul_Dmg[local_int_24] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    }
+}
+if (!@o_target COL_Pivot_BVCollide(des_o_BV) && (!des_o_BV_2 || !@o_target COL_Pivot_BVCollide(des_o_BV_2)))
+{
+    AI_TrackCurChangeNow("Crochax_2_Cro_mode_balade");  // Crochax_2_Cro_mode_balade = 0x72001C44
+}
+AI_Execute("Crochax_2_Cro_exec_get_best_bone");  // Crochax_2_Cro_exec_get_best_bone = 0x72001C6A
+tf_dist = OBJ_SqrDist(o_plug);
+f_angle_sight += TIME_GetDt() * 6.283185;  // gold's constant; 2*pi rounded, not the nearest float
+if (f_angle_sight >= 6.283185)  // gold's 2*pi
+{
+    f_angle_sight -= 6.283185;  // gold's 2*pi
+}
+AI_Execute("Crochax_2_Cro_exec_s_b");  // Crochax_2_Cro_exec_s_b = 0x72001C59
+AI_Execute("Crochax_2_Cro_exec_ailes");  // Crochax_2_Cro_exec_ailes = 0x72001C5B
+if (i_flag_devant_aircraft || @o_target g_int_558)
+{
+    DYN_FrictionSet(0.9);
+    if (des_f_dist_plug > tf_dist)
+    {
+        i_flag_mode_plug = 1;
+        AI_CBAdd(OBJ_Me(), 2, "Crochax_2_Cro_mode_plug");  // Crochax_2_Cro_mode_plug = 0x72001C62
+        AI_TrackCurStop();
+    }
+    tv_traction = @o_plug OBJ_PosGet();
+    tv_traction += cvector(0, 0, 3);
+    tv_traction -= OBJ_PosGet();
+    MATH_VecSetNormalize(tv_traction);
+}
+else
+{
+    DYN_FrictionSet(1.5);
+    tf_dot_product_1 = MATH_VecDotProduct(-v_me_to_target, @"_PJ_Camera.gao" OBJ_SightGet());  // _PJ_Camera.gao = 0x71003F56
+    if (tf_dot_product_1 > 0.707107 && (tf_dist > 400 && tf_dist < 1600))  // gold's constant; sqrt(1/2) rounded, not the nearest float
+    {
+        i_flag_devant_aircraft = 1;
+    }
+    tv_temp = @"_PJ_Camera.gao" OBJ_SightGet();  // _PJ_Camera.gao = 0x71003F56
+    MATH_VecSetHorzNormalize(tv_temp);
+    tv_traction = @o_target OBJ_PosGet();
+    tv_traction += tv_temp * 25;
+    tv_traction += @"_PJ_Camera.gao" OBJ_HorizonGet() * f_cam_horizon_offset;  // _PJ_Camera.gao = 0x71003F56
+    tv_traction += cvector(0, 0, 10);
+    tv_traction -= OBJ_PosGet();
+    MATH_VecSetNormalize(tv_traction);
+}
+tf_speed = @"_PJ_Aircraft.gao" DYN_SpeedGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+tf_speed += des_f_attack_speed;
+tf_speed = MATH_FloatMin(des_f_max_speed, tf_speed);
+tf_speed *= DYN_FrictionGet();
+DYN_TractionSet(tv_traction * tf_speed);

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2535;  // flags 0x3E00
+int des_i_cine_type = 6;  // flags 0x3E80
+int des_i_HlpTxt_Interdit = 1;  // flags 0x3EC0
+int des_i_SndMdf_Voix;  // flags 0x3F00
+object des_o_actor_zone1 = "CINE_ARRIV_CYCLOP_EVENT.gao";  // flags 0x3F20; CINE_ARRIV_CYCLOP_EVENT.gao = 0xBF000DF7
+int des_i_specialFlag_test1 = 2046;  // flags 0x3F40
+int des_i_specialFlag_test2 = 2449;

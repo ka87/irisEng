@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bitstate;
+int ti_indice;
+
+if (COL_ZDE_PivotCollide(des_acteur_detecte1, 2))
+{
+    if (!i_IN)
+    {
+        i_IN = 1;
+        OBJ_CapaSet(256, 0);
+        if (des_i_SPFlag_set01 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_set01);  // univers.oin = 0x71003FF9
+        }
+        if (des_i_SPFlag_reset01 > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_reset01);  // univers.oin = 0x71003FF9
+        }
+        if (des_i_SPFlag_invert01 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_invert01);  // univers.oin = 0x71003FF9
+        }
+        if (des_f_minuterie && !f_temps)
+        {
+            f_temps = TIME_Get();
+        }
+    }
+}
+else
+{
+    if (i_IN)
+    {
+        OBJ_CapaSet(0, 256);
+        if (!des_f_minuterie)
+        {
+            if (des_i_SPFlag_invert01 > 0)
+            {
+                ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_invert01);  // univers.oin = 0x71003FF9
+            }
+        }
+        i_IN = 0;
+    }
+}
+if (des_f_minuterie && f_temps)
+{
+    if (TIME_Elapsed(f_temps, des_f_minuterie))
+    {
+        if (des_i_SPFlag_set01 > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_set01);  // univers.oin = 0x71003FF9
+        }
+        if (des_i_SPFlag_reset01 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_reset01);  // univers.oin = 0x71003FF9
+        }
+        if (des_i_SPFlag_invert01 > 0)
+        {
+            ARR_BitChange(@"univers.oin" Flag_speciaux_sauve[0], MATH_Modulo(des_i_SPFlag_invert01, 10000));  // univers.oin = 0x71003FF9
+        }
+        f_temps = 0;
+    }
+}

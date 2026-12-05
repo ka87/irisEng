@@ -1,0 +1,105 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_stop;
+object to_gao;
+vector new_pos;
+vector pos_courante;
+vector pos_dest;
+vector tv_vector;
+vector tv_axe;
+
+OBJ_CapaSet(0, 256);
+if (i_freeze_in_mvt)
+{
+    if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        IO_JoyFreeze(0xFFFFFFFF);
+    }
+    if (i_freeze_avec_blindage_lune)
+    {
+        if (OBJ_SqrDist("_PJ_Sally.gao") > f_freeze_dist_max * f_freeze_dist_max)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            tv_axe = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+            tv_axe.z = 0;
+            MATH_VecSetNorm(tv_axe, f_freeze_dist_max);
+            @"_PJ_Sally.gao" OBJ_PosSet_Teleport(OBJ_PosGet() + tv_axe);  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+}
+if (@"_PJ_Sally.gao" OBJ_HierarchyGet() == OBJ_Me())  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+}
+if (etage_next)
+{
+    if (SF_etage_0ou1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_etage_0ou1);  // univers.oin = 0x71003FF9
+    }
+    OBJ_CapaSet(0, 32768);
+}
+else
+{
+    if (SF_etage_0ou1 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_etage_0ou1);  // univers.oin = 0x71003FF9
+    }
+    OBJ_CapaSet(32768, 0);
+}
+if (perso_col_map && !i_cmap_active)
+{
+    AI_Execute("ascenseur_as_paf");  // ascenseur_as_paf = 0x7100BF52
+    @perso_col_map COL_ColMapActivationSet(1 << id_colmap_a_activer, 0);
+}
+pos_courante = OBJ_PosGet();
+pos_dest = @liste_ordonne_des_etages[etage_next] OBJ_PosGet();
+tv_vector = pos_dest - pos_courante;
+ti_flag_stop = 0;
+if (MATH_VecNull(tv_vector))
+{
+    ti_flag_stop = 1;
+}
+else
+{
+    new_pos = pos_courante + (MATH_VecNormalize(tv_vector) * (TIME_GetDt() * speed));
+    if (MATH_VecDotProduct(tv_vector, pos_dest - new_pos) <= 0)
+    {
+        ti_flag_stop = 1;
+    }
+}
+if (ti_flag_stop)
+{
+    OBJ_PosSet(pos_dest);
+    etage_courant = etage_next;
+    MSG_Clear();
+    if (ascenseur_avec_porte)
+    {
+        @liste_ordonne_des_etages[etage_courant] OBJ_CapaSet(256, 0);
+    }
+    i_snd_instance2 = -1;
+    if (i_snd_instance != -1)
+    {
+        SND_Destroy(i_snd_instance);
+        i_snd_instance = -1;
+    }
+    SND_RequestPlay(1, -1);
+    if (i_freeze_in_mvt)
+    {
+        IO_JoyFreeze(0);
+    }
+    AI_TrackCurChange("ascenseur_as_arret");  // ascenseur_as_arret = 0x7100BD36
+    return;
+}
+OBJ_PosSet(new_pos);
+if (i_snd_instance == -1)
+{
+    i_snd_instance = SND_Request(0, 402653184);
+    SND_PlayLooped(i_snd_instance);
+}
+if (i_snd_instance2 == -1)
+{
+    i_snd_instance2 = SND_RequestPlay(2, -1);
+}

@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_actor;
+int ti_ind;
+int ti_SF;
+
+if (SF_Activation)
+{
+    if (SF_Activation > 0)
+    {
+        if (SF_Activation >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Activation - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Activation);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        return;
+    }
+}
+ti_ind = 0;
+while (ti_ind < des_i_nbWps)
+{
+    @des_o_tabWps[ti_ind] OBJ_FlagsIdentitySet(8192, 0);
+    ti_ind++;
+}
+if (des_i_qui == -1)
+{
+    o_Actor_Test = AI_MainActorGet(1);
+    i_Actor_Test = @"univers.oin" Perso_ID_Companion;
+    if (i_Actor_Test > 5)
+    {
+        return;
+    }
+}
+else
+{
+    o_Actor_Test = @"univers.oin" Perso_ID_actor[des_i_qui];
+    i_Actor_Test = des_i_qui;
+}
+if (!o_Actor_Test)
+{
+    return;
+}
+ti_ind = des_i_nbWps;
+while (ti_ind < 5)
+{
+    des_o_tabWps[ti_ind] = 0;
+    ti_ind++;
+}
+AI_TrackCurChange("Zone_OccupationTerrain_zo_dehors");  // Zone_OccupationTerrain_zo_dehors = 0x9E002535

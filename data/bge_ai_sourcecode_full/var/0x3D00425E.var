@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_pum = "PUM_Perle.gao";  // PUM_Perle.gao = 0xE60020A1
+object o_perle_init = "OBJ_Perle.gao";  // flags 0x3F80; OBJ_Perle.gao = 0x3D003D82
+object o_perle = "OBJ_PerlePrendre.gao";  // OBJ_PerlePrendre.gao = 0x3D003D85

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_unused;
+
+for (ti_sf = 0; ti_sf < 100; ti_sf++)
+{
+    if (des_SF_Help + ti_sf > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_SF_Help + ti_sf);  // univers.oin = 0x71003FF9
+    }
+}
+i_indice = des_i_force_indice;
+f_time = TIME_Get();
+AI_TrackCurChangeNow("Detect_o_SF_Avancement_DSFA_comportement");  // Detect_o_SF_Avancement_DSFA_comportement = 0x72000AC9

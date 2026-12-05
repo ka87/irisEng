@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+vector des_v_amplitude = cvector(0.01, 0.01, 0.05);
+float des_f_periode = 0.03999999910593033;
+int des_i_type = 3;

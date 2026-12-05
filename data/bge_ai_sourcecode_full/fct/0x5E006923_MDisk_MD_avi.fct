@@ -1,0 +1,245 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_move;
+vector tv_joy;
+float tf_prog;
+int ti_canexit;
+
+if (des_o_snd_mdf)
+{
+    i_snd_instance = SND_MdFInstanceGet(0);
+    if (i_snd_instance != -1)
+    {
+        if (i_snd_freq == 0)
+        {
+            i_snd_freq = SND_FreqGet(i_snd_instance);
+        }
+        if (f_snd_volume == 0)
+        {
+            f_snd_volume = SND_VolGet(i_snd_instance);
+        }
+    }
+}
+OBJ_TextFlagSet(1, 1024);
+OBJ_TextFlagSet(3, 1024);
+OBJ_TextFlagSet(2, 1024);
+if (f_abstime > f_total_time_read)
+{
+    f_total_time_read = f_abstime;
+}
+if (f_abstime >= des_f_duree_avi * 0.99)
+{
+    OBJ_TextFlagSet(1, 21);
+    i_can_exit = 1;
+    ti_canexit = 1;
+    if (des_o_snd_mdf)
+    {
+        SND_MdFStop(0);
+    }
+}
+else
+{
+    if (inpause)
+    {
+        OBJ_TextFlagSet(3, 21);
+        if (des_o_snd_mdf)
+        {
+            if (i_snd_instance != -1)
+            {
+                SND_FreqSet(i_snd_instance, 0);
+                SND_VolSet(i_snd_instance, 0);
+            }
+        }
+    }
+    else
+    {
+        OBJ_TextFlagSet(2, 21);
+        if (des_o_snd_mdf)
+        {
+            if (i_snd_instance != -1)
+            {
+                if (f_snd_volume != 0)
+                {
+                    SND_VolSet(i_snd_instance, f_snd_volume);
+                }
+                SND_FreqSet(i_snd_instance, i_snd_freq);
+            }
+            if (i_snd_mode == 0)
+            {
+                SND_MdFPlay(0);
+            }
+            else
+            {
+                if (i_snd_mode == 1)
+                {
+                    if (i_snd_instance != -1)
+                    {
+                        SND_Stop(i_snd_instance);
+                        SND_ExtPlay(i_snd_instance, 6, f_abstime, -1);
+                    }
+                    i_snd_mode = 0;
+                }
+            }
+        }
+    }
+}
+if (inpause == 0)
+{
+    f_abstime += TIME_GetDt();
+    if (f_abstime > des_f_duree_avi)
+    {
+        f_abstime = des_f_duree_avi;
+        WOR_Pause(0, -1);
+        inpause = 1;
+    }
+}
+tf_prog = f_abstime / des_f_duree_avi;
+@des_o_Board OBJ_MorphProgSet(0, tf_prog);
+tv_joy = IO_JoyGetMove1();
+if (MATH_AbsFloat(tv_joy.x) < 0.5)
+{
+    tv_joy.x = 0;
+}
+if (tv_joy.x > 0)
+{
+    if (inpause)
+    {
+        if (f_abstime != des_f_duree_avi)
+        {
+            f_abstime += tv_joy.x * 0.6;
+            if (f_abstime > des_f_duree_avi)
+            {
+                f_abstime = des_f_duree_avi;
+            }
+            if (des_o_snd_mdf)
+            {
+                i_snd_instance = @des_o_snd_mdf SND_MdFInstanceGet(3);
+                if (i_snd_instance != -1)
+                {
+                    SND_VolSet(i_snd_instance, 1);
+                    SND_PlayLooped(i_snd_instance);
+                }
+                i_snd_mode = 1;
+            }
+            WOR_PlayAbsTime(f_abstime, 0.16666667);  // one sixth of a second per step
+        }
+    }
+    else
+    {
+        WOR_Pause(0, -1);
+        autoplay = 1;
+        inpause = 1;
+    }
+}
+if (tv_joy.x < 0)
+{
+    if (inpause)
+    {
+        if (f_abstime != 0)
+        {
+            f_abstime += tv_joy.x * 0.6;
+            if (f_abstime < 0)
+            {
+                f_abstime = 0;
+            }
+            if (des_o_snd_mdf)
+            {
+                i_snd_instance = @des_o_snd_mdf SND_MdFInstanceGet(3);
+                if (i_snd_instance != -1)
+                {
+                    SND_VolSet(i_snd_instance, 1);
+                    SND_PlayLooped(i_snd_instance);
+                }
+                i_snd_mode = 1;
+            }
+            WOR_PlayAbsTime(f_abstime, 0.16666667);  // one sixth of a second per step
+            autoplay = 1;
+        }
+    }
+    else
+    {
+        WOR_Pause(0, -1);
+        autoplay = 1;
+        inpause = 1;
+    }
+}
+if (tv_joy.x == 0)
+{
+    if (des_o_snd_mdf)
+    {
+        i_snd_instance = @des_o_snd_mdf SND_MdFInstanceGet(3);
+        if (i_snd_instance != -1)
+        {
+            SND_Stop(i_snd_instance);
+        }
+    }
+    if (autoplay != 0)
+    {
+        WOR_UnPause(0, -1);
+        inpause = 0;
+        autoplay = 0;
+    }
+}
+if (IO_ButtonJustPressed(3) != 0)
+{
+    if (des_o_snd_mdf)
+    {
+        @des_o_snd_mdf SND_MdFPlay(1);
+        i_snd_mode = 1;
+    }
+    f_focal_cur = f_focalinitcamera;
+    f_cur_h = 0;
+    f_cur_v = 0;
+    if (inpause == 0)
+    {
+        WOR_Pause(0, -1);
+        autoplay = 1;
+        inpause = 1;
+    }
+    f_abstime = 0.01;
+    WOR_PlayAbsTime(f_abstime, 0.16666667);  // one sixth of a second per step
+}
+if (IO_ButtonJustPressed(0) != 0)
+{
+    if (photomode == 0)
+    {
+        if (ti_canexit)
+        {
+            if (des_o_snd_mdf)
+            {
+                @des_o_snd_mdf SND_MdFPlay(2);
+            }
+            i_force_exit = 1;
+        }
+        else
+        {
+            if (inpause)
+            {
+                if (des_o_snd_mdf)
+                {
+                    @des_o_snd_mdf SND_MdFPlay(1);
+                }
+                if (f_abstime < des_f_duree_avi)
+                {
+                    WOR_UnPause(0, -1);
+                    inpause = 0;
+                }
+            }
+            else
+            {
+                if (des_o_snd_mdf)
+                {
+                    @des_o_snd_mdf SND_MdFPlay(2);
+                }
+                WOR_Pause(0, -1);
+                inpause = 1;
+            }
+        }
+    }
+}
+OBJ_PosSet(@des_o_camera_AVI OBJ_PosGet());
+tv_move = MATH_VecLocalToGlobal(cvector(-f_cur_h, 0, f_cur_v));
+OBJ_Move(tv_move);
+OBJ_SightGeneralSet(@des_o_camera_AVI OBJ_SightGet(), @des_o_camera_AVI OBJ_BankingGet());

@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ai_TablePerso[12];
+int i;
+int sf;
+
+if (ai_Slice2Case[5 + 5] == 1000)
+{
+    i_PersoNumber = 0;
+    return;
+}
+local_int_3C = 0;
+while (local_int_3C < 12)
+{
+    ai_TablePerso[local_int_3C] = 0;
+    local_int_3C++;
+}
+local_int_3C = 0;
+while (local_int_3C < 12)
+{
+    // univers.oin = 0x71003FF9
+    if (@"univers.oin" Perso_ID_actor[local_int_3C] && (@"univers.oin" Perso_ID_actor[local_int_3C] == AI_MainActorGet(0) || @"univers.oin" Perso_ID_world_ID[local_int_3C] == @"univers.oin" world_ID) && (@"univers.oin" Perso_ID_status[local_int_3C] != 3 && @"univers.oin" Perso_ID_status[local_int_3C] != 2) || @"univers.oin" world_ID == 181)
+    {
+        local_object_44 = @"univers.oin" Perso_ID_actor[local_int_3C];  // univers.oin = 0x71003FF9
+        local_object_48 = AI_MainActorGet(0);
+        if (@"univers.oin" world_ID == 181 || MATH_VecDistance(@local_object_44 OBJ_PosGet(), @local_object_48 OBJ_PosGet()) < 10.0)  // univers.oin = 0x71003FF9
+        {
+            if (1500 + local_int_3C > 0)
+            {
+                local_int_40 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500 + local_int_3C);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                local_int_40 = 0;
+            }
+            ai_TablePerso[local_int_3C] = local_int_40;
+        }
+    }
+    // univers.oin = 0x71003FF9
+    if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << local_int_3C) || @"univers.oin" Perso_ID_passengers_list[10] & (1 << local_int_3C))
+    {
+        if (1500 + local_int_3C > 0)
+        {
+            local_int_40 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500 + local_int_3C);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            local_int_40 = 0;
+        }
+        ai_TablePerso[local_int_3C] = local_int_40;
+    }
+    local_int_3C++;
+}
+ai_TablePerso[8] = 1;
+for (i = 0; i < 12; i++)
+{
+    if (ai_TablePerso[i])
+    {
+        ai_TablePerso[i] = 2;
+    }
+    if (1500 + i > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500 + i);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf)
+    {
+        ai_TablePerso[i]++;
+    }
+}
+i_PersoNumber = 0;
+if (ai_TablePerso[8] > 1)
+{
+    i_PersoId[0] = 8;
+    i_PersoNumber++;
+    ai_TablePerso[8] = 0;
+}
+if (i_Technology < 3)
+{
+    return;
+}
+for (i = 0; i < 12; i++)
+{
+    if (ai_TablePerso[i])
+    {
+        i_PersoId[i_PersoNumber] = i;
+        if (ai_TablePerso[i] == 1)
+        {
+            i_PersoId[i_PersoNumber] += 1000;
+        }
+        i_PersoNumber++;
+    }
+}

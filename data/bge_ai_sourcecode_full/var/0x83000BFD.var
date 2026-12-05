@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_capa_actor = "LD_Detect_Sally_04.gao";  // LD_Detect_Sally_04.gao = 0x83000C02
+object des_o_laser = "DUP_Gardien_Laser@b968818.gao";  // DUP_Gardien_Laser@b968818.gao = 0x83000FCB

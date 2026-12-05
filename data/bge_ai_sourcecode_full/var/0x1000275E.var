@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_f_idealzangle = 0.6000000238418579;
+float des_f_coef_speed = 52.0;  // flags 0x06F1
+float des_f_coef_inertie = 20.0;
+float des_f_focale = 1.600000023841858;  // flags 0x06A0
+int des_i_mode = 1;
+int des_i_cut_always = 1;  // flags 0x06F1
+float des_f_idealdist = 40.0;
+float des_f_trans_factor = 0.30000001192092896;  // flags 0x06F1
+object des_o_actor_sight = "CAM_Cuve_Trans_Tgt.gao";  // CAM_Cuve_Trans_Tgt.gao = 0x3D0040E2
+int des_i_user_to_mario;  // flags 0x06F1
+int des_i_cut_enter = 1;
+int des_i_cut_leave = 1;  // flags 0x06F1
+int des_i_user_ctrl = 1;
+int des_i_user_cut = 1;

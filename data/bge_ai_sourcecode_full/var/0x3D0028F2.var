@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 80 model variable(s)
+
+// declaration order: 60 64 1 34 58 25 51 65 43 12 13 61 66 35 52 36 26 2 29 53 16 3 67 41 17 30 18 37 75 48 62 19 49 76 4 77 44 68 27 54 20 69 14 70 31 78 71 72 45 38 5 9 32 6 21 55 73 50 7 56 79 10 42 80 74 57 22 39 46 40 63 47 11 8 15 23 33 24 59 28
+
+int des_i_type;
+object o_perle;
+object o_perle_dist;
+object o_monstro_plante;
+object o_prison_1;
+object o_tige;
+object o_ref;
+object o_pag;
+object o_faisceau;
+object o_pag_tir;
+network o_vala;
+object o_txt_peyj;
+object o_musique_fight;
+object o_checkpoint_bas;
+object o_zde_bas;
+object o_text_intro;
+object o_texte_daijo;
+private int i_nb_paf;
+private int i_gen_mat;
+private float f_morph;
+private float f_dest_morph;
+private float f_time_debut_libe;
+private int i_prison_x_sortie;
+private int i_paf;
+private float f_time_paf;
+private int i_num_materia;
+private int i_meurt;
+private int i_sandwich = 1;
+private float f_time_wait_prison = 10.0;
+private int i_plan_mamama;
+private float f_time_sa;
+private int i_shoot;
+private float f_time_shoot;
+private vector v_shoot_end;
+private vector v_shoot_dir;
+private float f_delay_rayon_sans_paf;
+private object o_main_suivi;
+private int i_shoot_peyj;
+private int i_plan_first_sw;
+private float f_debut_sand;
+private int i_force_shoot_peyj;
+private int i_plan_cut;
+private int i_plan_peyj;
+private float f_time_vala;
+private object o_net[100];
+private int i_net;
+private float f_time_cam_peyj;
+private float f_z_move = 41.0;
+private float f_dist_move = 2.0;
+private int i_gfx_halo_tete = -1;
+private float f_time_mort;
+private int f_time_text_prison;
+private int i_play_sound;
+private int i_fight_on;
+private float f_time_mini_paf;
+private int i_mini_paf;
+private int i_count_mini;
+private object o_flash;
+private int i_count_tot;
+private int i_paf_type;
+private int i_snd_prepa_tir = -1;
+private float f_volume_prepa;
+private int i_snd_tir = -1;
+private float f_snd_vol_tir;
+private int i_mode_txt_paf;
+private float f_time_sp;
+private int i_sound_descend;
+private float f_morph_tete;
+int i_accessoir;
+int i_first_socle;
+private float f_time_socle;
+private int i_paf_ext;
+private int i_mini_paf1;
+private float f_time_mini_paf1;
+private float f_first_wait;
+private float f_duree_paf;
+float f_morph_tete_target;
+object o_prefetch;
+private int halo = -1;
+private int halo_tete = -1;
+
+function track0 = "Monstroplante_socle_mp_init";  // Monstroplante_socle_mp_init = 0x3D0028F1
+function track3 = "Monstroplante_socle_mp_tige";  // Monstroplante_socle_mp_tige = 0x3D002936
+function track4 = "Monstroplante_socle_mp_morph";  // Monstroplante_socle_mp_morph = 0x3D002926

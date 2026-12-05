@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+// declaration order: 3 13 10 16 14 6 15 12 1 9 2 7 4 11 5 8
+
+int des_tab[5][10][4];  // flags 0x0008
+int des_step_SF[5][2];  // flags 0x0008
+int des_step_sons_Reussi[5];  // flags 0x0008
+int des_step_sons_PasAssezFort[5];  // flags 0x0008
+int des_SF_mode;  // flags 0x000A
+int des_i_sally_text_index = -1;  // flags 0x0008
+int des_i_peyj_text_index = -1;  // flags 0x0008
+int des_i_militaire_text_index = -1;  // flags 0x0008
+int des_enterprise_target;  // flags 0x0002
+int des_tesla_target;  // flags 0x0002
+private int i_step_id;  // flags 0x0009
+private int i_last_step_id;  // flags 0x0009
+private int ai_mask[9];  // flags 0x0009
+private message m_msg;
+int i_mdf_a_lancer1 = -1;  // flags 0x0008
+int i_mdf_a_lancer2 = -1;  // flags 0x0008
+
+function track1 = "Paf_Universel_Manager_PUM_init";  // Paf_Universel_Manager_PUM_init = 0x72000427

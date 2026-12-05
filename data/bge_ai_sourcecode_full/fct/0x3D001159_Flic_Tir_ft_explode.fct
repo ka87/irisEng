@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+vector tv_hit_direction;
+
+if (o_send_paf)
+{
+    tv_hit_direction = @o_send_paf OBJ_PosGet() - OBJ_PosGet();
+    msg.msg_id = 37;
+    msg.msg_sender = OBJ_Me();
+    msg.msg_gao = 0;
+    msg.msg_int1 = 5 + 96;
+    msg.msg_int2 = 0;
+    msg.msg_vec1 = tv_hit_direction;
+    msg.msg_vec2 = OBJ_PosGet();
+    msg.msg_float1 = 20;
+    msg.msg_float2 = 1000;
+    @o_send_paf MSG_Send(msg);
+}
+local_object_40 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+local_message_44.msg_id = 1;
+local_message_44.msg_int1 = 20;
+local_message_44.msg_float1 = 4;
+local_message_44.msg_float2 = 1;
+local_message_44.msg_vec1 = cvector(1, 0, 1);
+@local_object_40 MSG_Send(local_message_44);
+GFX_Del(GFX_Halo);
+OBJ_Destroy();

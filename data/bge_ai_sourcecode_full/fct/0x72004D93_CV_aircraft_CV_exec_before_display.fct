@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+
+if (i_flag_on_coule)
+{
+    tf_coef = f_water_Z - 5.0 - OBJ_PosGet().z;
+    tf_coef /= 50.0;
+    tf_coef = MATH_FloatLimit(tf_coef, 0.0, 1.0);
+    tf_coef = 1.0 - tf_coef;
+    MAT_MT_SetLocalAlpha(0, 0, 255 * tf_coef);
+}

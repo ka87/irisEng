@@ -1,0 +1,149 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 140 model variable(s)
+
+// declaration order: 1 22 62 48 23 85 118 63 73 64 8 92 119 86 65 36 37 49 99 136 55 38 87 120 24 25 74 108 26 109 88 27 121 110 70 75 9 76 137 56 2 77 78 10 11 138 3 50 66 39 122 79 93 100 123 40 94 127 12 89 101 13 28 41 128 29 67 139 124 102 14 129 15 103 111 68 51 71 104 112 42 57 130 80 140 52 58 30 16 113 95 69 53 54 81 114 59 4 105 31 5 17 43 44 18 45 131 96 32 90 132 33 133 125 134 135 60 46 6 115 61 82 116 126 19 106 72 83 20 117 84 91 34 35 97 7 21 47 107 98
+
+int load_world;  // flags 0x000A
+save reinit int world_ID = -1;  // flags 0x0038
+save reinit int world_entrance_ID = -1;  // flags 0x0038
+save reinit float world_entrance_percent;  // flags 0x0038
+save reinit float world_entrance_angle;  // flags 0x0038
+int world_key;  // flags 0x0008
+int world_loaded_id;  // flags 0x0008
+int i_engine_mode;  // flags 0x000A
+int i_force_newgame_reinit;  // flags 0x000A
+int i_last_loaded_world_key;  // flags 0x0008
+save reinit int Perso_ID_equipement[12][8];  // flags 0x0038
+save reinit int Perso_ID_inventaire_max[12];  // flags 0x0038
+save reinit int Perso_ID_status[12];  // flags 0x0038
+save reinit int Perso_ID_world_ID[12];  // flags 0x0038
+save reinit vector Perso_ID_pos[12];  // flags 0x0038
+save reinit vector Perso_ID_sight[12];  // flags 0x0038
+save reinit int Perso_ID_action[12];  // flags 0x0038
+save reinit int Perso_ID_passengers_list[12];  // flags 0x0038
+reinit object Perso_ID_actor[12];  // flags 0x0028
+save int Perso_ID_Companion = -1;  // flags 0x0018
+int Perso_ID_CarteEtage[12];  // flags 0x0008
+save reinit float Perso_ID_Energie_max[12];
+save reinit float Perso_ID_Energie_courante[12];
+save int f_sally_fric;
+save int i_sally_frictotal;
+save int i_sally_nbmorts;
+save reinit int deguisement_status;  // flags 0x0038
+save reinit int deguisement_world_ID;  // flags 0x0038
+save reinit vector deguisement_pos;  // flags 0x0038
+save reinit vector deguisement_sight;  // flags 0x0038
+reinit private float f_enterprise_Puissance_max;
+reinit private float f_enterprise_Puissance_couran;
+reinit private float f_enterprise_Chaleur_max;
+reinit private float f_enterprise_Chaleur_courante;
+reinit private float f_enterprise_Protection_max;
+reinit private float f_enterprise_Protection_coura;
+reinit private float f_enterprise_Carburant_max;
+reinit private float f_enterprise_Carburant_couran;
+reinit object objet_liste_gao[50];  // flags 0x0028
+save reinit int objet_inventaire[12][50];  // flags 0x0038
+save reinit int objet_appareil_photo_objectif;  // flags 0x0038
+save reinit int objet_appareil_photo_connaiss;  // flags 0x0038
+int objet_status[50];  // flags 0x0008
+save int objet_valeur1[50];  // flags 0x0018
+reinit private object Carte_ao_Object[20];  // flags 0x0029
+reinit private int Carte_ai_Flags[20];  // flags 0x0029
+reinit private int Carte_i_NbSpot;  // flags 0x0029
+reinit private object Carte3D_o_Object;  // flags 0x0029
+int Carte3D_i_CurCarte = -1;  // flags 0x0008
+int Carte3D_i_CurEtage = -1;  // flags 0x0008
+save reinit int Flag_speciaux_sauve[192];
+save reinit vector Special_vectors[60];
+save float Planetes_CurRotation[32] = (-1.399999976158142, -1.399999976158142, -1.399999976158142, -1.399999976158142, -1.399999976158142, -1.399999976158142, -1.399999976158142, -1.399999976158142, -1.399999976158142, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+float Planetes_CurHour;
+save float Planetes_CurHourOld;
+save int Planetes_CurDay;
+save reinit int ai_Photos[90];
+int ai_AnimauxData[65];
+save reinit int mdisk_possessionflags;  // flags 0x0038
+int mdisk_retour_map;  // flags 0x0008
+int mdisk_retour_entree;  // flags 0x0008
+int i_current_SF = 1500;  // flags 0x0008
+int i_display_status;  // flags 0x0008
+int i_display_Perso_ID;  // flags 0x0008
+int i_special_init;  // flags 0x0002
+save int i_num_codes;
+save int ai_codes[30][7];
+int i_INV_CheatFlags;
+int i_INV_LoadMapID;
+int i_INV_LoadMapEntrance;
+reinit int i_INV_OpenIt;  // flags 0x0028
+reinit int i_INV_PhotoDisplayed;  // flags 0x0028
+saveal int i_INV_OptionsFlags;  // flags 0x0058
+reinit private object o_course_manager;  // flags 0x0029
+reinit private int i_course_ON;  // flags 0x002B
+save int ai_VEND_art_qte[10][10];
+int Perso_ID_cran_de_vie_nini = -1;  // flags 0x0008
+save int i_NbMails;
+save int ai_Mail[60];
+save int i_BONTO_fric = 500;
+save int i_BONTO_day;
+save float f_TempsDeJeuTotal;
+save float af_record_courses[5];
+save float af_record_courses_perso[5];
+save float af_record_arenes[5];
+save float af_record_arenes_perso[5];
+save int ai_Pseudo[4][4];  // flags 0x0018
+save int i_num_amendes;
+save reinit int i_PALET_fric = 500;
+save reinit int i_PALET_frictotal;
+save reinit int i_PALET_NbGames;
+save reinit int i_PALET_NbWin;
+save reinit int i_PALET_LastDay;
+save reinit int i_PALET_TrainingLevel;
+save reinit float f_PALET_TimePerle1;
+reinit int i_PALET_Mode;
+save int ai_TimeProgress[1900];
+object INV_manager;
+int i_NoteAsked;
+private int i_indice_de_map[110] = (31, 32, 33, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 72, 74, 77, 90, 91, 92, 93, 94, 95, 182, 183, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 130, 131, 132, 133, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 170, 171, 172, 173, 180, 181, 190, 191, 192, 193, 194, 195, 220, 221, 222, 223, 224, 225, 226, 228, 229, 230, 233, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112, 616, 621, 227, 235, 1113, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float f_var_custom1;
+float f_var_custom2;
+private vector mem_pos;
+private vector mem_sight;
+private vector mem_bank;
+private vector mem_pos_X;
+private vector mem_sight_X;
+private vector mem_bank_X;
+float f_foule_time[20];
+int i_foule_entrance[20];
+int i_foule_flags[20];
+int WORLD_Key_Map_ID[150];
+int WORLD_Key_Map_Key[150];
+int WORLD_Key_Map_Nbr;
+int i_get_map_id;  // flags 0x0002
+float af_coureur_time[3];
+text at_coureur_name[3];
+int ai_coureur_indice[3];
+int E3world_ID;
+int E3world_entrance_ID;
+float f_Delai_Avant_Mort_Mili;
+save int i_Nb_Perles;
+int ai_GP2Perle[70][4];
+int ai_GPOrder[70];
+int ai_PerleOrder[150];
+int i_PerleNbMax;
+save int i_Hyllis_Attaques;
+float f_volume_inventaire[3];
+float f_volume_infodesign[3];
+save int tmp_save_pour_pas_killer_les_[25];
+reinit int i_text1_trucquiblock;
+reinit int i_text2_trucquiblock;
+reinit int i_no_secto;
+int i_show_credits;
+reinit int i_fade_fx;
+int i_dbg_1500;
+int i_dbg_1500_old;
+int i_dbg_2604;
+int i_dbg_2604_old;
+int i_stealthID = -1;
+
+function track2 = "univers_univ_init";  // univers_univ_init = 0x71003FF1

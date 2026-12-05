@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_activation_delay = 0.10000000149011612;  // flags 0xFCF8
+object des_o_objet_a_tester = "PNJ_garde_A1.gao";  // flags 0xFC78; PNJ_garde_A1.gao = 0xC100DD88
+int des_capa_a_tester = 256;  // flags 0xFCF0
+object des_o_objet_actif = "CAM_course2.gao";  // flags 0xFCF0; CAM_course2.gao = 0xC100DE30
+int des_mode_test3;  // flags 0xFCF0
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0xFCF0
+int des_puissance = 3;  // flags 0xFCF0
+float des_f_largeur = 6.0;

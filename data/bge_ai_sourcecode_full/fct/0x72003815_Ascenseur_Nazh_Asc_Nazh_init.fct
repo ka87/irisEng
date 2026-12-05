@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_dist_sound_off *= des_dist_sound_off;
+if (@o_wp_1 OBJ_PosGet().z > @o_wp_2 OBJ_PosGet().z)
+{
+    o_up_wp = o_wp_1;
+    if (des_WP_1_entree)
+    {
+        i_flag_particules_down = 1;
+    }
+    o_down_wp = o_wp_2;
+    if (des_WP_2_entree)
+    {
+        i_flag_particules_up = 1;
+    }
+}
+else
+{
+    o_up_wp = o_wp_2;
+    if (des_WP_2_entree)
+    {
+        i_flag_particules_down = 1;
+    }
+    o_down_wp = o_wp_1;
+    if (des_WP_1_entree)
+    {
+        i_flag_particules_up = 1;
+    }
+}
+f_GFX_wind_Z_speed = 20.0;
+f_GFX_life_time = MATH_VecNorm(@o_up_wp OBJ_PosGet() - @o_down_wp OBJ_PosGet());
+f_GFX_life_time /= f_GFX_wind_Z_speed;
+if (des_GFX)
+{
+    AI_TrackChange(1, "Ascenseur_Nazh_Asc_Nazh_exec_GFX");  // Ascenseur_Nazh_Asc_Nazh_exec_GFX = 0x72004381
+}
+AI_CBAdd(OBJ_Me(), 2, "Ascenseur_Nazh_Asc_Nazh_exec_sound");  // Ascenseur_Nazh_Asc_Nazh_exec_sound = 0x870010AD
+AI_TrackCurChangeNow("Ascenseur_Nazh_Asc_Nazh_mode_wait");  // Ascenseur_Nazh_Asc_Nazh_mode_wait = 0x72003816

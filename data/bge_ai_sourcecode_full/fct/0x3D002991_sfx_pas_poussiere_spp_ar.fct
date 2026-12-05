@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int alpha;
+int col;
+int col1;
+int col2;
+
+if (i_generated)
+{
+    if (!TIME_Elapsed(f_time_gen, 0.3))
+    {
+        to_obj = AI_MainActorGet(i_actor);
+        if (to_obj)
+        {
+            OBJ_PosSet(@to_obj OBJ_PosGet());
+        }
+        OBJ_PagGeneratorFreqSet(1, 5);
+        done = 1;
+    }
+    des_f_alpha = MATH_FloatBlend(des_f_alpha, 0, 2.0 * TIME_GetDt());
+    if (des_f_alpha < 0.01)
+    {
+        OBJ_Destroy();
+    }
+    col = des_f_alpha * 255 << 24;
+    col2 = COLOR_Blend(WOR_AmbiantColGet(0), 0xFFFFFFFF, 0.2);
+    col2 &= 16777215;
+    col1 = col2 + col;
+    OBJ_PagSetColor(col1);
+}

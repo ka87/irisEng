@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color tc_color;
+object to_camera;
+vector tv_pos;
+vector tv_camera_to_secundo;
+float tf_coef;
+
+to_camera = VIEW_GetObject(0);
+tv_pos = @o_secundo_gmat OBJ_PosGet();
+tv_camera_to_secundo = tv_pos - @to_camera OBJ_PosGet();
+tv_camera_to_secundo.z = 0.0;
+tf_coef = MATH_VecNorm(tv_camera_to_secundo);
+f_global_alpha = @o_secundo_gmat MAT_MT_GetLocalAlpha(0, 1);
+c_ambiant_2 = WOR_Ambiant2ColGet(0);
+if (OBJ_CapaTest(1))
+{
+    @o_secundo_gmat MAT_MT_SetLocalAlpha(0, 1, 0);
+}
+else
+{
+    f_MAT_MT_U_pos = MATH_RandFloat(-1.0, 1.0);
+    f_MAT_MT_V_pos = MATH_RandFloat(-1.0, 1.0);
+    @o_secundo_gmat MAT_MT_SetUV(0, 1, 0, f_MAT_MT_U_pos);
+    @o_secundo_gmat MAT_MT_SetUV(0, 1, 1, f_MAT_MT_V_pos);
+    @o_secundo_gmat MAT_MT_SetUV(0, 1, 2, 8.0 / tf_coef);
+    @o_secundo_gmat MAT_MT_SetUV(0, 1, 3, 1.0 / tf_coef);
+    if (f_ext_local_alpha != -1.0)
+    {
+        @o_secundo_gmat MAT_MT_SetLocalAlpha(0, 1, f_ext_local_alpha);
+    }
+    else
+    {
+        @o_secundo_gmat MAT_MT_SetLocalAlpha(0, 1, f_local_alpha);
+    }
+    if (f_ext_light_factor != -1.0)
+    {
+        tc_color = COLOR_Blend(c_ambiant_2, 0, f_ext_light_factor);
+    }
+    else
+    {
+        tc_color = COLOR_Blend(c_ambiant_2, 0x402020, 0.5);
+        tc_color = COLOR_Blend(tc_color, 0, f_light_factor);
+    }
+    WOR_Ambiant2ColSet(0, tc_color);
+}

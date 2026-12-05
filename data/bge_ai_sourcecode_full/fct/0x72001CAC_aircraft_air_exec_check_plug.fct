@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+f_plug_malus = 1;
+if (des_i_mode)
+{
+    return;
+}
+if (!i_pod_nb)
+{
+    return;
+}
+for (ti_i = 0; ti_i < 5; ti_i++)
+{
+    if (ao_pod[ti_i] && @ao_pod[ti_i] AI_IsModel("<0x72001C77>"))
+    {
+        if (@ao_pod[ti_i] g_int_C4 == 3)
+        {
+            f_plug_malus -= 0.4;
+        }
+    }
+}
+f_plug_malus = MATH_FloatMax(f_plug_malus, 0.1);

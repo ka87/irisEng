@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+// declaration order: 2 3 4 14 21 15 18 6 8 9 10 11 24 19 5 7 22 16 23 12 1 17 13 20
+
+float des_f_life_time = 2.0;  // flags 0x0008
+float des_f_traction = 30.0;  // flags 0x0008
+float des_f_init_speed;  // flags 0x0008
+float des_f_rot_coef_blend_speed = 0.5;  // flags 0x0008
+float des_f_rotation_speed = 2.0;  // flags 0x0008
+float des_f_rotation_speed_max = 10.0;  // flags 0x0008
+float des_f_friction;  // flags 0x0008
+float des_f_friction_max = 8.0;
+float des_f_friction_blend_speed = 4.0;
+vector des_v_gravity;  // flags 0x0008
+private int GFX_Halo = -1;
+private color c_color;
+private float f_time_start;
+private float f_time_start_fade;
+private float f_largeur_X_men = 1.0;
+private vector v_offset;
+private object o_sender;
+private message m_msg;
+private float f_time_disp;
+private float f_size_halo;
+private int i_snd_loop = -1;
+private float f_snd_vol;
+private float f_snd_freq;
+private int i_snd_col = -1;
+
+function track0 = "Ventouse_Ventouse_init";  // Ventouse_Ventouse_init = 0x72004C14

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+TIME_Wait(5.0);
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(0.1);
+OBJ_Destroy();

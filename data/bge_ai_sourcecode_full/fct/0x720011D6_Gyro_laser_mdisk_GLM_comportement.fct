@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_fin_laser_pos;
+object to_elec;      // declared, never read -- gold shows only the pool
+message msg;         // declared, never read
+int i_flag_flash_off;  // declared, never read
+int ti_color;          // declared, never read
+
+@o_tourelle OBJ_RotateLocalZ(des_f_speedrotation * TIME_GetDt());
+tv_fin_laser_pos = @o_canon OBJ_PosGet() + (@o_canon OBJ_SightGet() * des_f_lenray);
+GFX_Setv(halo_canon, 21200, @o_canon OBJ_PosGet() + (@o_canon OBJ_SightGet() * 0.2));
+GFX_Setv(halo_impact, 21200, tv_fin_laser_pos);
+GFX_Setv(i_ideclaire, 1200, @o_canon OBJ_PosGet());
+GFX_Setv(i_ideclaire, 1201, tv_fin_laser_pos);

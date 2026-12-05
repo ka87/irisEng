@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_nbr = 0;
+if (i_perso1 != -1)
+{
+    i_nbr++;
+}
+if (i_perso2 != -1)
+{
+    i_nbr++;
+}
+if (i_perso3 != -1)
+{
+    i_nbr++;
+}
+if (i_perso4 != -1)
+{
+    i_nbr++;
+}
+f_time = TIME_Get();
+AI_TrackCurChange("Detect_o_Inventaire_doi_test");   // Detect_o_Inventaire_doi_test = 0x7100F7AA

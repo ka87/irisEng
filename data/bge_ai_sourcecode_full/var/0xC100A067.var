@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_05-00_A.gao";  // flags 0x3F00; SND_Ambiance_05-00_A.gao = 0xFF000068
+object des_sally = "_PJ_Sally.gao";  // flags 0x3F00; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_130_1_companion_position.gao";  // flags 0x3F00; ES_130_1_companion_position.gao = 0xC100A069
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3F00; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_Carte_Etage = 1;  // flags 0x3F80
+int des_entree_cine_auto;  // flags 0x3F80
+int des_je_fais_aussi_sortie_de_m;  // flags 0x3F80
+int des_mode_checkpoint = 1;  // flags 0x3F80
+object des_pos_camera = "CAM_ES1.gao";  // flags 0x3F00; CAM_ES1.gao = 0xC100A06A
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x3F00; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 1;  // flags 0x3F00
+object des_pos_peyj = "ES_130_1_companion_position.gao";  // flags 0x3F00; ES_130_1_companion_position.gao = 0xC100A069
+object des_pos_aircraft = "Accostage_triche_WP.gao";  // Accostage_triche_WP.gao = 0xC1009639
+int des_sortie_cine_auto;

@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+float des_f_Z_lever = 1000.0;  // flags 0xC0BC
+color des_c_moon_light = 0x00C9B8A9;  // flags 0x40F2
+object des_o_sun = "ENV_HIL_03-Soleil_LGT.gao";  // ENV_HIL_03-Soleil_LGT.gao = 0x62000994
+object des_o_env = "ENV_HIL_03-Atmos.gao";  // flags 0xC0BC; ENV_HIL_03-Atmos.gao = 0x620009E8
+object des_o_desactivate = "ENV_HIL_01-Cycle.gao";  // flags 0x40F2; ENV_HIL_01-Cycle.gao = 0x5E000054
+object des_o_fog = "ENV_HIL_03-Brouillard.gao";  // ENV_HIL_03-Brouillard.gao = 0x62000983
+color des_ac_aurore[10] = (0x0045353A, 0x00332A30, 0x00000000, 0x00764A53, 0x00332A2E, 0x00735961, 0x00B3B2C3, 0x00484E3D, 0x00514840, 0x00000000);  // flags 0xC0BC
+object des_o_moon_light = "ENV_HIL_03-Lune_LGT.gao";  // flags 0x40F2; ENV_HIL_03-Lune_LGT.gao = 0x620009EA
+object des_o_sky = "ENV_HIL_03-Ciel.gao";  // ENV_HIL_03-Ciel.gao = 0x62000977
+object des_o_teleport = 1;  // flags 0xC0BC
+object des_o_moon_rayon = "ENV_rayon_lune.gao";  // flags 0x40F2; ENV_rayon_lune.gao = 0x62001E39
+color des_ac_nuit[10] = (0x00322D15, 0xFF34270C, 0x00000000, 0x00533D14, 0xFF1F1512, 0x00837637, 0x00DBD0D7, 0x003C415A, 0x000D0400, 0x00000000);
+float des_f_distance = 100000.0;  // flags 0x40F2
+float des_f_Z_nuit = -3000.0;  // flags 0x41A8
+float des_f_fog_near = 1.0;
+color des_ac_jour[10] = (0x00504739, 0x00A4A873, 0xFF86D3FD, 0x00B2B98B, 0xFFA09E7E, 0x00695C4B, 0x00BCBCBC, 0x00331000, 0x00797559, 0x0014212C);  // flags 0x4165
+float des_f_Z_jour = 5000.0;  // flags 0x41A8
+color des_ac_coucher[10] = (0x00385852, 0x006B6F9B, 0xFF3C8FF0, 0x00927E9A, 0xFF6B6F9B, 0x004C4F6F, 0x00B3B2C3, 0x004F3F2B, 0x00382B30, 0x000D1A33);
+object des_o_moon = "ENV_Lune_HIL.gao";  // flags 0x4165; ENV_Lune_HIL.gao = 0x62001E26
+float des_f_Z_aurore = -1000.0;  // flags 0x41A8
+float des_f_fog_far = 1500.0;

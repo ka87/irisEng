@@ -1,0 +1,139 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+int ti_trot;
+int ti_course;
+int ti_marche;
+int ti_attente;
+int ti_SF;
+float tf_modifier;
+object to_me;
+
+if (ANI_IsInBlend() && !ACT_ActionFinished())
+{
+    return;
+}
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    ti_attente = 121;
+    ti_marche = 126;
+    ti_trot = 126;
+    ti_course = 126;
+}
+else
+{
+    ti_attente = 0;
+    ti_marche = 1;
+    ti_trot = 3;
+    ti_course = 2;
+}
+if (i_way_moving)
+{
+    if (i_stop)
+    {
+        i_stop = 0;
+        tf_modifier = @des_o_leader DYN_SpeedGet();
+        if (tf_modifier < 2)
+        {
+            tf_modifier = 2.5;
+        }
+        else
+        {
+            if (tf_modifier < 4)
+            {
+                tf_modifier = 1.5;
+            }
+            else
+            {
+                tf_modifier = 1;
+            }
+        }
+        tf_modifier /= 2.0;
+        f_distance_blend = 0.5 + 1.5 * tf_modifier;
+    }
+    tv_pos = OBJ_PosGet();
+    tv_pos.z = v_way_destpos.z;
+    f_distance_blend = MATH_VecNorm(tv_pos - v_way_destpos);
+    if (i_slave_run)
+    {
+        if (f_distance_blend >= 3 || i_slave_type == 10)
+        {
+            ACT_ActionSet(ti_course);
+        }
+        else
+        {
+            if (f_distance_blend >= 0.5)
+            {
+                ACT_ActionSet(ti_trot);
+            }
+            else
+            {
+                ACT_ActionSet(ti_attente);
+                i_way_moving = 0;
+            }
+        }
+    }
+    else
+    {
+        if (f_distance_blend < 0.5)
+        {
+            ACT_ActionSet(ti_attente);
+            i_way_moving = 0;
+        }
+        else
+        {
+            if (f_distance_blend >= 3)
+            {
+                ACT_ActionSet(ti_trot);
+            }
+            else
+            {
+                ACT_ActionSet(ti_marche);
+            }
+        }
+    }
+}
+if (!i_way_moving)
+{
+    AI_Execute("companion_co_exec_anim_arret");  // companion_co_exec_anim_arret = 0x6C00AA8F
+}
+else
+{
+    if (COL_CollideType(128))
+    {
+        f_time_nouvelle_case += TIME_GetDt();
+    }
+    if (f_time_nouvelle_case > 2.0)
+    {
+        to_me = OBJ_Me();
+        local_message_28.msg_id = 6;
+        local_message_28.msg_int1 = 0;
+        local_message_28.msg_int2 = 0;
+        local_message_28.msg_float1 = 0;
+        local_message_28.msg_float2 = 1;
+        local_message_28.msg_vec1 = cvector(0, 0, 0);
+        local_message_28.msg_vec2 = cvector(0, 0, 0);
+        local_message_28.msg_sender = OBJ_Me();
+        local_message_28.msg_gao = 0;
+        @to_me MSG_Send(local_message_28);
+        if (i_slave_autocancel)
+        {
+            i_interdit_action &= ~2;
+        }
+    }
+    f_time_delai = TIME_Get();
+    f_time_regard_vague = TIME_Get();
+    f_time_regardeSally = -1;
+    f_time_regardeVide = 0;
+    f_time_regarde_delai = 5;
+}

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_change && @"GST_Global.gao" OBJ_CustomBitsGet() & 256)  // GST_Global.gao = 0x710047BC
+{
+    i_change = 0;
+    @o_musique_normale SND_MdFStop(0);
+    meta (SND_TrackStatusGet(1020))
+    {
+    }
+    @o_musique_alarme SND_MdFPlay(0);
+}
+else
+{
+    if (!i_change && !(@"GST_Global.gao" OBJ_CustomBitsGet() & 256))  // GST_Global.gao = 0x710047BC
+    {
+        @o_musique_alarme SND_MdFStop(0);
+        meta (SND_TrackStatusGet(1020))
+        {
+        }
+        i_change = 1;
+    }
+}

@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_On();
+DYN_FlagsSet(4 + 32768 + 16777216, 0);
+DYN_GravitySet(des_v_gravity);
+DYN_Impulsion(des_v_dest_pos, des_f_hauteur_saut);
+OBJ_FlagsIdentitySet(64, 0);
+COL_ColSetActivationSet(64, 1);
+f_time_start = TIME_Get();
+GFX_Halo = GFX_Add(21);
+GFX_FlagSet(GFX_Halo, 4, 1);
+GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(GFX_Halo, 21000, des_f_halo_size);
+GFX_Setf(GFX_Halo, 21002, 0);
+GFX_Seti(GFX_Halo, 21101, des_c_halo_color);
+GFX_Seti(GFX_Halo, 21103, 1);
+GFX_Smoke = GFX_Add(13);
+GFX_Seti(GFX_Smoke, 13100, 200);
+GFX_Seti(GFX_Smoke, 13106, 50000000000);
+GFX_MaterialSet(GFX_Smoke, des_sfx_explode, -1);
+GFX_Seti(GFX_Smoke, 13101, 8);
+GFX_Seti(GFX_Smoke, 13110, 9);
+GFX_Seti(GFX_Smoke, 13111, 10);
+GFX_Seti(GFX_Smoke, 13112, 8);
+GFX_Setf(GFX_Smoke, 13003, 0.1);
+GFX_Setf(GFX_Smoke, 13004, 1.5);
+GFX_Setf(GFX_Smoke, 13008, 0.01);
+GFX_Seti(GFX_Smoke, 13103, 0xFF000000);
+GFX_Seti(GFX_Smoke, 13104, 1073750032);
+GFX_Seti(GFX_Smoke, 13105, 0);
+GFX_Seti(GFX_Smoke, 13107, 0);
+GFX_Setf(GFX_Smoke, 13000, -0.1);
+GFX_Setf(GFX_Smoke, 13001, -0.2);
+GFX_Setf(GFX_Smoke, 13002, 0.01);
+GFX_Setv(GFX_Smoke, 13203, cvector(0.15, 0.15, 0));
+GFX_FlagSet(GFX_Smoke, 0, 1);
+GFX_FlagSet(GFX_Smoke, 2, 1);
+GFX_Setf(GFX_Smoke, 13012, 0.5);
+GFX_Setf(GFX_Smoke, 13009, 3 * 0.75);
+GFX_Setf(GFX_Smoke, 13010, 3 * 1.5);
+GFX_Setf(GFX_Smoke, 13005, 3 * 0.1);
+GFX_Setf(GFX_Smoke, 13006, 3 * 0.2);
+AI_CBAdd(OBJ_Me(), 2, "Mollard_Mollard_mode_tir");  // Mollard_Mollard_mode_tir = 0x72003F45
+AI_TrackCurStop();

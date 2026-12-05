@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_CBAdd(OBJ_Me(), 0, "Onde_de_choc_cine_ODCc_bdisplay");  // Onde_de_choc_cine_ODCc_bdisplay = 0x3500C021
+AI_CBAdd(OBJ_Me(), 1, "Onde_de_choc_cine_ODCc_adisplay");  // Onde_de_choc_cine_ODCc_adisplay = 0x3500C022
+des_f_rayon_max *= MATH_RandFloat(0.5, 1.5);
+f_speed_coef = MATH_RandFloat(0.800000012, 1.20000005);
+des_f_delai = 1 / des_f_delai;
+AI_TrackCurChangeNow("Onde_de_choc_cine_ODCc_comportement");  // Onde_de_choc_cine_ODCc_comportement = 0x3500C020

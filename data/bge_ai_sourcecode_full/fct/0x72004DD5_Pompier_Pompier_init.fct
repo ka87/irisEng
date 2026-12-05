@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_mode)
+{
+    i_snd_motor_loop = SND_Request(0, 402653184);
+    SND_PlayLooped(i_snd_motor_loop);
+    i_snd_sirene_loop = SND_Request(4, 402653184);
+}
+if (!des_type)
+{
+    if (!des_mode)
+    {
+        i_snd_psss_loop = SND_Request(5, 402653184);
+        SND_PlayLooped(i_snd_sirene_loop);
+        AI_TrackCurChange("Pompier_Pompier_mode_canaux");  // Pompier_Pompier_mode_canaux = 0x7200533A
+    }
+    else
+    {
+        o_start_pos_wp = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+        OBJ_FlagInvisibleSet(1);
+        AI_TrackCurChangeNow("Pompier_Pompier_mode_wait");  // Pompier_Pompier_mode_wait = 0x72004DD6
+    }
+}
+else
+{
+    if (!des_mode)
+    {
+        AI_TrackCurChange("Pompier_Police_mode_canaux");  // Pompier_Police_mode_canaux = 0x720053D4
+    }
+    else
+    {
+        o_start_pos_wp = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+        OBJ_FlagInvisibleSet(1);
+        AI_TrackCurChangeNow("Pompier_Police_mode_wait");  // Pompier_Police_mode_wait = 0x72005407
+    }
+}

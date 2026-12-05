@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x0080
+int SF_qui_me_commande = 2757;  // flags 0x0BD0
+object Capa_qui_me_commande1 = "LD_OBJ_inter_sol_DETECT.gao";  // flags 0x0080; LD_OBJ_inter_sol_DETECT.gao = 0xD900801D
+float attente_sup_apres_mvt = 10.0;  // flags 0x0BD0
+int i_nbr_track_ouverture = 3;  // flags 0x0080
+int snd_le_son_douverture_boucle = 1;

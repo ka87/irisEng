@@ -1,0 +1,74 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+float tf_sally_fric;
+
+if (i_current_mode != 5)
+{
+    i_current_mode = 5;
+    OBJ_FlagInvisibleSet(1);
+    if (i_snd_motor_loop != -1)
+    {
+        SND_Destroy(i_snd_motor_loop);
+        i_snd_motor_loop = -1;
+    }
+    if (i_snd_sirene_loop != -1)
+    {
+        SND_Destroy(i_snd_sirene_loop);
+        i_snd_sirene_loop = -1;
+    }
+    if (GFX_Halo_1 != -1)
+    {
+        GFX_Del(GFX_Halo_1);
+        GFX_Halo_1 = -1;
+    }
+    if (GFX_Halo_2 != -1)
+    {
+        GFX_Del(GFX_Halo_2);
+        GFX_Halo_2 = -1;
+    }
+    if (GFX_Halo_3 != -1)
+    {
+        GFX_Del(GFX_Halo_3);
+        GFX_Halo_3 = -1;
+    }
+    if (GFX_Halo_4 != -1)
+    {
+        GFX_Del(GFX_Halo_4);
+        GFX_Halo_4 = -1;
+    }
+    if (GFX_Halo_5 != -1)
+    {
+        GFX_Del(GFX_Halo_5);
+        GFX_Halo_5 = -1;
+    }
+    if (GFX_Halo_6 != -1)
+    {
+        GFX_Del(GFX_Halo_6);
+        GFX_Halo_6 = -1;
+    }
+}
+if (2718 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    f_time_domz_attack = TIME_Get();
+}
+tf_sally_fric = @"univers.oin" f_sally_fric;  // univers.oin = 0x71003FF9
+if (!TIME_Elapsed(f_time_domz_attack, 5.0) || !tf_sally_fric)
+{
+    OBJ_CapaSet(0, 256);
+    returntrack;
+}
+if (OBJ_CapaTest(256))
+{
+    AI_TrackCurChangeNow("Pompier_Police_mode_hyllis");  // Pompier_Police_mode_hyllis = 0x720053D3
+}

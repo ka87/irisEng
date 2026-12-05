@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+object des_etincelles[5] = ("WP_signal00.gao", "WP_signal01.gao", "WP_signal02.gao", "WP_signal03.gao", nobody);  // WP_signal00.gao = 0x590022F3; WP_signal01.gao = 0x59002304; WP_signal02.gao = 0x59002308; WP_signal03.gao = 0x5900230C
+object des_1st_wp = "PR_wp_89.gao";  // PR_wp_89.gao = 0x59002550
+object des_caisses[40] = ("OBJ_Caisse_Bois_REV_00.gao", "OBJ_Caisse_Bois_REV_01.gao", "OBJ_Caisse_Bois_REV_02.gao", "OBJ_Caisse_Bois_REV_03.gao", "OBJ_Caisse_Bois_REV_04.gao", "OBJ_Caisse_Bois_REV_05.gao", "OBJ_Caisse_Bois_REV_06.gao", "OBJ_Caisse_Bois_REV_07.gao", "OBJ_Caisse_Bois_REV_08.gao", "OBJ_Caisse_Bois_REV_09.gao", "OBJ_Caisse_Bois_REV_10.gao", "OBJ_Caisse_Bois_REV_11.gao", "OBJ_Caisse_Bois_REV_12.gao", "OBJ_Caisse_Bois_REV_13.gao", "OBJ_Caisse_Bois_REV_14.gao", "OBJ_Caisse_Bois_REV_15.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F67; OBJ_Caisse_Bois_REV_00.gao = 0x060001E4; OBJ_Caisse_Bois_REV_01.gao = 0x060001EE; OBJ_Caisse_Bois_REV_02.gao = 0x060001F3; OBJ_Caisse_Bois_REV_03.gao = 0x060001E9; OBJ_Caisse_Bois_REV_04.gao = 0x060001F8; OBJ_Caisse_Bois_REV_05.gao = 0x060001FD; OBJ_Caisse_Bois_REV_06.gao = 0x06000202; OBJ_Caisse_Bois_REV_07.gao = 0x06000207; OBJ_Caisse_Bois_REV_08.gao = 0x0600020C; OBJ_Caisse_Bois_REV_09.gao = 0x06000211; OBJ_Caisse_Bois_REV_10.gao = 0x06000216; OBJ_Caisse_Bois_REV_11.gao = 0x0600021B; OBJ_Caisse_Bois_REV_12.gao = 0x06000220; OBJ_Caisse_Bois_REV_13.gao = 0x06000225; OBJ_Caisse_Bois_REV_14.gao = 0x0600022F; OBJ_Caisse_Bois_REV_15.gao = 0x0600022A
+object des_final_fight_zone = "ZONE_arene.gao";  // flags 0x3F7F; ZONE_arene.gao = 0x06000768
+int des_SF_cine_done = 3324;  // flags 0x3F7E
+int des_mili_replique_nb = 2;  // flags 0x3F7F
+int des_SF_desactivation = 4008;  // flags 0x3F76
+object des_ES_sortie_target = "DME_WP_ES_Target_Sort.gao";  // flags 0x3F7F; DME_WP_ES_Target_Sort.gao = 0x8300154F
+object des_ES_reinit = "DME_ES_1.gao";  // flags 0x3F7F; DME_ES_1.gao = 0x59002690
+int des_mode_loin;  // flags 0x3F6B
+int des_SF_revisite_done = 4058;  // flags 0x3F53
+object des_Porte_reinit = "OBJ_Porte_Pirates2.gao";  // flags 0x3F7F; OBJ_Porte_Pirates2.gao = 0x5900268B
+object des_Musique_GAO = "SND_Musique_Course.gao";  // flags 0x3F7F; SND_Musique_Course.gao = 0x87000EC3
+object des_ES_sortie = "DME_ES.gao";  // flags 0x3F7F; DME_ES.gao = 0x59001D4A
+object des_perle = "PNJ_Pirates_Perle.gao";  // flags 0x3F7F; PNJ_Pirates_Perle.gao = 0x59002683
+object des_zone_detection = "PNJ_Pirates_Aircraft_Magnet.gao";  // flags 0x3F7F; PNJ_Pirates_Aircraft_Magnet.gao = 0x59002680
+object des_o_acteur_texte = "TXT_HH.gao";  // TXT_HH.gao = 0x720062F4

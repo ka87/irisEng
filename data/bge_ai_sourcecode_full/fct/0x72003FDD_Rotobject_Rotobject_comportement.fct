@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_angle_speed += des_f_angle_acceleration * TIME_GetDt();
+f_angle += f_angle_speed * TIME_GetDt();
+if (f_angle_speed >= 6.283185)   // gold's constant; 2*pi rounded, not the nearest float
+{
+    f_angle_speed -= 6.283185;   // gold's 2*pi
+}
+if (f_angle > des_f_angle_rebound)
+{
+    f_angle = des_f_angle_rebound;
+    f_angle_speed = -MATH_FloatMin(des_f_rebound_speed, f_angle_speed * des_f_rebound_friction);
+}
+OBJ_RestoreInitMatrix();
+if (!des_axe)
+{
+    OBJ_RotateLocalX(f_angle * des_angle_sign);
+}
+else
+{
+    if (des_axe == 1)
+    {
+        OBJ_RotateLocalY(f_angle * des_angle_sign);
+    }
+    else
+    {
+        OBJ_RotateLocalZ(f_angle * des_angle_sign);
+    }
+}

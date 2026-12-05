@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_target;
+float tf_dist;
+object to_cible;
+
+tf_dist = 0;
+tv_pos = OBJ_PosGet();
+tf_dist = OBJ_SqrDistHorz("_PJ_Sally.gao");  // _PJ_Sally.gao = 0x71003F5A; _PJ_Sally.gao = 0x71003F5A
+to_cible = "_PJ_Sally.gao".des_object1;  // _PJ_Sally.gao = 0x71003F5A; _PJ_Sally.gao = 0x71003F5A
+if (!to_cible)
+{
+    to_cible = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A; _PJ_Sally.gao = 0x71003F5A
+}
+if ((tf_dist <= 25.0) && to_cible)
+{
+    i_fight_pos_ok = 0;
+    i_fight_action_ok = 1;
+    tv_target = @to_cible OBJ_PosGet();
+    ACT_ActionSet(110);
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_target - tv_pos, f_blend_coef * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 8.0 * TIME_GetDt()));
+}
+else
+{
+    i_fight_pos_ok = 1;
+    i_fight_action_ok = 0;
+}

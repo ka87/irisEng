@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+vector v_offset_water = cvector(0.0, 0.0, 2.0);  // flags 0x3C23
+int des_i_reward_force;  // flags 0x41A0
+float des_f_dist_centre_grav = 20.0;  // flags 0x4220
+vector des_v_offset_reward = cvector(0.0, 0.0, 4.0);  // flags 0x40C0
+int des_i_settings = 2;  // flags 0x3F40
+object o_explode_me[5] = ("OBJ_Flottant_PAF1.gao", "OBJ_Flottant_PAF2.gao", nobody, nobody, nobody);  // flags 0x0691; OBJ_Flottant_PAF1.gao = 0x26003C24; OBJ_Flottant_PAF2.gao = 0x26003C25
+object o_shoot_hover = "DUP_HovercraftShoot.gao";  // DUP_HovercraftShoot.gao = 0x490207F5

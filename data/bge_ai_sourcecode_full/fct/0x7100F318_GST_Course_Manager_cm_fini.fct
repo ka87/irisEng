@@ -1,0 +1,456 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+int ti_decal;
+int ti_ind;
+int ti_nb_arrive;
+int ti_loop;
+int ti_loop2;
+int ti_check;
+int ti_check_1st;
+int ti_check_2nd;
+int ti_temp;
+int tt;
+int ti_effect;
+int ti_id_req;
+object to_perso;
+object to_obj;
+object to_obj1;
+float tf_time1;
+float tf_sec;
+float tf_speed;
+text txt_Object;
+
+@"GST_Board_panel.gao" Gen_Show = 0;  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(0, 256);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+if (o_encarts)
+{
+    @o_encarts OBJ_FlagInactiveSet(0);
+}
+SND_RequestPlay(4, -1);
+SND_RequestPlay(5, -1);
+if (f_TimeCur < @"univers.oin" af_record_courses_perso[i_course_numero])  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" af_record_courses_perso[i_course_numero] = f_TimeCur;  // univers.oin = 0x71003FF9
+}
+i_new_record = 0;
+if (f_TimeCur < @"univers.oin" af_record_courses[i_course_numero])  // univers.oin = 0x71003FF9
+{
+    i_new_record = 1;
+    @"univers.oin" af_record_courses[i_course_numero] = f_TimeCur;  // univers.oin = 0x71003FF9
+    if (4001 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 4001);  // univers.oin = 0x71003FF9
+    }
+}
+txt_Object = TEXT_Get("<0xD000309C>", 7);
+ti_decal = i_course_numero * 5;
+if (i_aircraft_position == 1)
+{
+    if (3047 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3047);  // univers.oin = 0x71003FF9
+    }
+    if (ti_decal + 1014 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], ti_decal + 1014);  // univers.oin = 0x71003FF9
+    }
+    if (1010 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1010);  // univers.oin = 0x71003FF9
+    }
+    if (SF_1ereVictoire > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_1ereVictoire);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        if (SF_2ndVictoire > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_2ndVictoire);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF)
+        {
+        }
+        else
+        {
+            if (SF_1ereVictoire > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_1ereVictoire);  // univers.oin = 0x71003FF9
+            }
+            if (i_item_aircraft >= 1100)
+            {
+                @"univers.oin" mdisk_possessionflags |= 1 << (i_item_aircraft - 1100);  // univers.oin = 0x71003FF9
+                @"univers.oin" Perso_ID_equipement[10][0] = 27;  // univers.oin = 0x71003FF9
+                @"univers.oin" objet_valeur1[27] = i_item_aircraft - 1100;  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                if (!(@"univers.oin" objet_status[i_item_aircraft] & 4194304) || !@"univers.oin" objet_inventaire[10][i_item_aircraft])  // univers.oin = 0x71003FF9
+                {
+                    if (@"univers.oin" objet_inventaire[10][i_item_aircraft] < 99)  // univers.oin = 0x71003FF9
+                    {
+                        @"univers.oin" objet_inventaire[10][i_item_aircraft]++;  // univers.oin = 0x71003FF9
+                    }
+                }
+                if (1100 + i_item_aircraft > 0)
+                {
+                    ti_ind = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1100 + i_item_aircraft);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    ti_ind = 0;
+                }
+                if (ti_ind)
+                {
+                    to_obj1 = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+                    ti_ind = @"univers.oin" objet_status[i_item_aircraft] & 117440512;  // univers.oin = 0x71003FF9
+                    ti_ind >>= 24;
+                    if (ti_ind != 7)
+                    {
+                        if (@"univers.oin" objet_status[i_item_aircraft] & 65535 & (1 << 10))  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Perso_ID_equipement[10][ti_ind] = i_item_aircraft;  // univers.oin = 0x71003FF9
+                            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 10;  // GST_Global.gao = 0x710047BC
+                        }
+                    }
+                    if (i_item_aircraft == 28 && 10 < 9 || (i_item_aircraft == 14 && 10 >= 9))
+                    {
+                        @"univers.oin" Perso_ID_Energie_courante[10] += 20 * 49;  // univers.oin = 0x71003FF9
+                        if (10 < 9)
+                        {
+                            @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+                            if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+                            {
+                                @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+                            }
+                        }
+                        else
+                        {
+                            @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+                            if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+                            {
+                                @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (SF_2ndVictoire > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_2ndVictoire);  // univers.oin = 0x71003FF9
+        }
+        @"univers.oin" f_sally_fric += i_pogne_1er;  // univers.oin = 0x71003FF9
+    }
+}
+if (i_aircraft_position == 2)
+{
+    if (3048 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3048);  // univers.oin = 0x71003FF9
+    }
+    if (ti_decal + 1013 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], ti_decal + 1013);  // univers.oin = 0x71003FF9
+    }
+    if (1010 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1010);  // univers.oin = 0x71003FF9
+    }
+}
+if (i_aircraft_position == 3)
+{
+    if (3049 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3049);  // univers.oin = 0x71003FF9
+    }
+    if (ti_decal + 1012 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], ti_decal + 1012);  // univers.oin = 0x71003FF9
+    }
+    if (1010 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1010);  // univers.oin = 0x71003FF9
+    }
+}
+if (i_aircraft_position > 3)
+{
+    if (1010 - 1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1010 - 1);  // univers.oin = 0x71003FF9
+    }
+}
+f_time[0][0] = f_TimeCur;
+f_time[0][1] = 1;
+f_time[0][2] = 10;
+ti_nb_arrive = 1;
+ti_check_1st = 0;
+ti_check_2nd = 0;
+ai_pos[0] = -1;
+ai_pos[1] = -1;
+ti_loop = 0;
+while (o_liste_concurants[ti_loop])
+{
+    to_perso = o_liste_concurants[ti_loop];
+    if (to_perso)
+    {
+        tf_time1 = to_perso.des_float1;
+        if (MATH_FloatNullEpsilon(tf_time1) == 0)
+        {
+            f_time[ti_nb_arrive][0] = tf_time1;
+            f_time[ti_nb_arrive][1] = ti_nb_arrive + 1;
+            for (ti_loop2 = 0; ti_loop2 < ti_nb_arrive; ti_loop2++)
+            {
+                if (f_time[ti_loop2][0] > tf_time1)
+                {
+                    f_time[ti_nb_arrive][1] -= 1;
+                    f_time[ti_loop2][1] += 1;
+                    f_time[ti_nb_arrive][2] = ti_loop;
+                }
+            }
+            ti_nb_arrive++;
+        }
+        if (@to_perso g_int_4A4 == i_nbr_de_tour - 1)  // i_nbr_de_tour, +1188 on 0x7100BBC9
+        {
+            ti_check = @to_perso g_int_4A8;  // i_nbr_de_checkpoint, +1192 on 0x7100BBC9
+            if (ti_check > ti_check_1st)
+            {
+                ti_check_1st = ti_check;
+                ai_pos[1] = ai_pos[0];
+                ai_pos[0] = ti_loop;
+            }
+            else
+            {
+                if (ti_check > ti_check_2nd)
+                {
+                    ti_check_2nd = ti_check;
+                    ai_pos[1] = ti_loop;
+                }
+            }
+        }
+    }
+    ti_loop++;
+}
+if (ai_pos[0] == -1 || ai_pos[1] == -1)
+{
+    ti_check_1st = 0;
+    ti_check_2nd = 0;
+    ti_loop = 0;
+    while (o_liste_concurants[ti_loop])
+    {
+        to_perso = o_liste_concurants[ti_loop];
+        if (to_perso && @to_perso g_int_4A4 == i_nbr_de_tour - 2)
+        {
+            ti_check = @to_perso g_int_4A8;  // i_nbr_de_checkpoint, +1192 on 0x7100BBC9
+            if (ti_check > ti_check_1st && ai_pos[0] == -1)
+            {
+                ti_check_1st = ti_check;
+                ai_pos[1] = ai_pos[0];
+                ai_pos[0] = ti_loop;
+            }
+            else
+            {
+                if (ti_check > ti_check_2nd)
+                {
+                    ti_check_2nd = ti_check;
+                    ai_pos[1] = ti_loop;
+                }
+            }
+        }
+        ti_loop++;
+    }
+    if (ai_pos[0] == -1)
+    {
+        ai_pos[0] = 0;
+    }
+    if (ai_pos[1] == -1)
+    {
+        ai_pos[1] = 1;
+    }
+}
+for (ti_loop2 = 0; ti_loop2 < ti_nb_arrive; ti_loop2++)
+{
+    if (f_time[ti_loop2][1] == 1)
+    {
+        break;
+    }
+}
+@"univers.oin" af_coureur_time[0] = f_time[ti_loop2][0];  // univers.oin = 0x71003FF9
+@"univers.oin" ai_coureur_indice[0] = f_time[ti_loop2][2];  // univers.oin = 0x71003FF9
+ti_loop2 = f_time[ti_loop2][2];
+@"univers.oin" at_coureur_name[0] = txt_Object + ti_loop2;  // univers.oin = 0x71003FF9
+if (@"univers.oin" af_coureur_time[0] < @"univers.oin" af_record_courses[i_course_numero])  // univers.oin = 0x71003FF9
+{
+    i_new_record = 0;
+    @"univers.oin" af_record_courses[i_course_numero] = @"univers.oin" af_coureur_time[0];  // univers.oin = 0x71003FF9
+    if (4001 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 4001);  // univers.oin = 0x71003FF9
+    }
+}
+if (ti_nb_arrive > 1)
+{
+    for (ti_loop2 = 0; ti_loop2 < ti_nb_arrive; ti_loop2++)
+    {
+        if (f_time[ti_loop2][1] == 2)
+        {
+            break;
+        }
+    }
+    @"univers.oin" af_coureur_time[1] = f_time[ti_loop2][0];  // univers.oin = 0x71003FF9
+    @"univers.oin" ai_coureur_indice[1] = f_time[ti_loop2][2];  // univers.oin = 0x71003FF9
+    ti_loop2 = f_time[ti_loop2][2];
+    @"univers.oin" at_coureur_name[1] = txt_Object + ti_loop2;  // univers.oin = 0x71003FF9
+}
+else
+{
+    tf_time1 = i_nbr_id_dans_reseau - ti_check_1st;
+    @"univers.oin" af_coureur_time[1] = @"univers.oin" af_coureur_time[0] + MATH_RandFloat(0.2 * tf_time1, 0.4 * tf_time1) + 3 - i_aircraft_position;  // univers.oin = 0x71003FF9
+    @"univers.oin" at_coureur_name[1] = txt_Object + ai_pos[0];  // univers.oin = 0x71003FF9
+    @"univers.oin" ai_coureur_indice[1] = ai_pos[0];  // univers.oin = 0x71003FF9
+}
+if (ti_nb_arrive > 2)
+{
+    for (ti_loop2 = 0; ti_loop2 < ti_nb_arrive; ti_loop2++)
+    {
+        if (f_time[ti_loop2][1] == 3)
+        {
+            break;
+        }
+    }
+    @"univers.oin" af_coureur_time[2] = f_time[ti_loop2][0];  // univers.oin = 0x71003FF9
+    @"univers.oin" ai_coureur_indice[2] = f_time[ti_loop2][2];  // univers.oin = 0x71003FF9
+    ti_loop2 = f_time[ti_loop2][2];
+    @"univers.oin" at_coureur_name[2] = txt_Object + ti_loop2;  // univers.oin = 0x71003FF9
+}
+else
+{
+    tf_time1 = i_nbr_id_dans_reseau - ti_check_2nd;
+    @"univers.oin" af_coureur_time[2] = @"univers.oin" af_coureur_time[1] + MATH_RandFloat(0.2 * tf_time1, 0.4 * tf_time1) + 3 - i_aircraft_position;  // univers.oin = 0x71003FF9
+    @"univers.oin" at_coureur_name[2] = txt_Object + ai_pos[1];  // univers.oin = 0x71003FF9
+    @"univers.oin" ai_coureur_indice[2] = ai_pos[1];  // univers.oin = 0x71003FF9
+}
+f_volume_musique = 1;
+f_time_fin_course = TIME_Get();
+if (des_o_fin_course)
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    @"_PJ_Camera.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera.gao = 0x71003F56
+    during (0.5)
+    {
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    }
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    @"_PJ_Camera.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera.gao = 0x71003F56
+    OBJ_TextPivotSet(12, cvector(0.5, 0.14, 0.1));
+    f_TimeCur = @"univers.oin" af_record_courses[i_course_numero];  // univers.oin = 0x71003FF9
+    tf_sec = f_TimeCur - 0.5;
+    tt = tf_sec;
+    tf_sec = MATH_Modulo(tt, 60);
+    OBJ_TextFloatSet(19, tf_sec, 0);
+    OBJ_TextFlagSet(19, 18);
+    OBJ_TextPivotSet(19, cvector(0, 0, 0));
+    if (tf_sec < 10)
+    {
+        OBJ_TextInsert(19, 0, "0");
+    }
+    OBJ_TextInsert(19, -1, ":");
+    if (f_TimeCur >= 60)
+    {
+        OBJ_TextSet(13, ":");
+        OBJ_TextFlagSet(13, 18);
+        tf_speed = f_TimeCur / 60;
+        tf_speed = tf_speed - 0.5;
+        OBJ_TextFloatInsert(13, 0, tf_speed, 0);
+        OBJ_TextPosSet(13, 0, -1, cvector(0.475, 0.24, 0.1));
+        OBJ_TextPageSet(13, 0, -1, 2, -1);
+        OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+    }
+    OBJ_TextPageSet(19, 0, -1, 2, -1);
+    OBJ_TextSizeSet(19, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPosSet(19, 0, -1, cvector(0.52, 0.24, 0.1));
+    OBJ_TextFloatSet(14, @"univers.oin" af_record_courses[i_course_numero], 2);  // univers.oin = 0x71003FF9
+    OBJ_TextDelete(14, 0, OBJ_TextLength(14) - 2);
+    OBJ_TextFlagSet(14, 16);
+    OBJ_TextPosSet(14, 0, -1, cvector(0.52, 0.24, 0));
+    OBJ_TextPageSet(14, 0, -1, 2, -1);
+    OBJ_TextSizeSet(14, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextColorSet(19, 0, -1, 0xFF00BBFF);
+    OBJ_TextColorSet(13, 0, -1, 0xFF00BBFF);
+    OBJ_TextColorSet(14, 0, -1, 0xFF00BBFF);
+    if (i_new_record)
+    {
+        OBJ_TextSet(18, TEXT_ToString(txt_Icone + 40));
+    }
+    else
+    {
+        OBJ_TextSet(18, TEXT_ToString(txt_Icone + 41));
+    }
+    OBJ_TextFlagSet(18, 17);
+    OBJ_TextPivotSet(18, cvector(0.508, 0.18, 0.1));
+    OBJ_TextSizeSet(18, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPageSet(18, 0, -1, 1, -1);
+    ti_effect = OBJ_TextEffectAdd(12, 18, 0, -1);
+    OBJ_TextEffectSetf(ti_effect, 1150, 0.5);
+    OBJ_TextEffectSetf(ti_effect, 1151, 4);
+    AI_TrackChange(4, "GST_Course_Manager_cm_catourne");  // GST_Course_Manager_cm_catourne = 0x3D001087
+    to_obj = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+    f_memo_braquage = @to_obj g_float_24;  // f_coef_braquage, +36 on 0x7100BBC9
+    @to_obj g_float_24 = 18;
+    ti_temp = ARR_ObjNearestOfPoint(o_liste_concurants[0], 5, @"_PJ_Aircraft.gao" OBJ_PosGet());  // _PJ_Aircraft.gao = 0x7100BBDC
+    @to_obj g_int_0 = 2;  // des_i_mode, +0 on 0x7100BBC9
+    @to_obj g_network_38 = @o_liste_concurants[0] g_network_38;  // des_n_network, +56 on 0x7100BBC9
+    to_obj1 = @"_PJ_Aircraft.gao" WAY_WPNearestOfOBJ(@to_obj g_network_38, -1, 0, 0);  // _PJ_Aircraft.gao = 0x7100BBDC
+    to_obj1 = WAY_NetNextWP(@to_obj g_network_38, to_obj1, 3, 0);
+    @to_obj g_object_498 = to_obj1;  // o_next_wp, +1176 on 0x7100BBC9
+    @to_obj g_vector_260 = @to_obj1 OBJ_PosGet();  // v_dest_pos, +608 on 0x7100BBC9
+    @"GST_Global.gao" o_micro = "_PJ_Camera.gao";  // GST_Global.gao = 0x710047BC; _PJ_Camera.gao = 0x71003F56
+    @des_o_fin_course GRP_FlagInactiveSet(0);
+    AI_Execute("GST_Course_Manager_cm_affiche_temps");  // GST_Course_Manager_cm_affiche_temps = 0x9E00446A
+    meta (IO_ButtonJustPressed(0) == 0)
+    {
+        @"GST_Global.gao" o_micro = "_PJ_Camera.gao";  // GST_Global.gao = 0x710047BC; _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" i_desactive_zdm = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"GST_Global.gao" f_game_speed = 1.3;  // GST_Global.gao = 0x710047BC
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    }
+    for (ti_id_req = 0; ti_id_req <= 22; ti_id_req++)
+    {
+        OBJ_TextSet(ti_id_req, "");
+    }
+    AI_TrackStop(4);
+    to_obj = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+    @to_obj g_float_24 = f_memo_braquage;
+    @to_obj g_int_0 = 0;
+}
+@"GST_Board_panel.gao" Gen_Show = 1;  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Global.gao" o_micro = "_PJ_Camera.gao";  // GST_Global.gao = 0x710047BC; _PJ_Camera.gao = 0x71003F56
+@o_acteur_musique SND_MdFStop(0);
+OBJ_CapaSet(256, 0);
+TIME_Wait(1.0);
+@"_PJ_Aircraft.gao" AI_MainActorSet(0);  // _PJ_Aircraft.gao = 0x7100BBDC
+TIME_SpeedFactorSet(1);
+if (des_o_fin_course)
+{
+    @des_o_fin_course GRP_FlagInactiveSet(1);
+}
+OBJ_CustomBitsSet(0, -1);
+@"univers.oin" o_course_manager = 0;  // univers.oin = 0x71003FF9
+OBJ_FlagsControlSet(2097152 + 4194304, 0);

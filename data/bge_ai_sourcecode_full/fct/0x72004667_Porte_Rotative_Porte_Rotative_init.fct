@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsIdentitySet(32768, 0);
+DYN_On();
+DYN_FlagsSet(16777216, 0);
+if (des_SF_Side > 0)
+{
+    i_flag_side = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_Side);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_flag_side = 0;
+}
+if (i_flag_side)
+{
+    OBJ_RotateLocalZ(3.141593);  // gold's constant; pi rounded, not the nearest float
+}
+if (o_ES)
+{
+    meta (@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+    {
+    }
+    @o_ES OBJ_FlagInactiveSet(1);
+}
+if (o_wp_1_camera && @o_wp_1_camera AI_IsModel("<0x8D005218>"))
+{
+    @o_wp_1_camera OBJ_FlagInactiveSet(1);
+}
+if (o_wp_2_camera && @o_wp_2_camera AI_IsModel("<0x8D005218>"))
+{
+    @o_wp_2_camera OBJ_FlagInactiveSet(1);
+}
+i_snd_loop = SND_Request(0, 402653184);
+AI_TrackCurChangeNow("Porte_Rotative_Porte_Rotative_mode_wait");  // Porte_Rotative_Porte_Rotative_mode_wait = 0x7200466B

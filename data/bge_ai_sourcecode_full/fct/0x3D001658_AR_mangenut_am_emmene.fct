@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+vector tv_temp;
+float tf_temp;
+
+if (!o_emmene)
+{
+    if (des_i_SF > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF);  // univers.oin = 0x71003FF9
+    }
+    o_emmene = @"DUP_Nutrille_SansAi.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_Nutrille_SansAi.gao = 0x2600024D
+    @o_emmene OBJ_PosSet(@des_o_pose OBJ_PosGet());
+    @o_emmene OBJ_BankingGeneralSet(@des_o_pose OBJ_SightGet(), @des_o_pose OBJ_BankingGet());
+    @des_o_pose OBJ_Reinit(1);
+}
+during (0.8)
+{
+    tv_temp = v_pos_repli - OBJ_PosGet();
+    tv_temp.z = 0.0;
+    tf_temp = MATH_VecNorm(tv_temp);
+    if (tf_temp)
+    {
+        tv_temp /= tf_temp;
+        tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 7 * TIME_GetDt());
+        OBJ_BankingGeneralSet(tv_temp, cvector(0, 0, 1));
+    }
+}
+OBJ_CapaSet(1, 0);
+v_pos_repli = @des_o_repli OBJ_PosGet();
+during (4.0)
+{
+    tv_temp = v_pos_repli - OBJ_PosGet();
+    tv_temp.z = 0.0;
+    tf_temp = MATH_VecNorm(tv_temp);
+    if (tf_temp)
+    {
+        tv_temp /= tf_temp;
+        tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 7 * TIME_GetDt());
+        OBJ_BankingGeneralSet(tv_temp, cvector(0, 0, 1));
+        f_blend_amene = MATH_FloatBlend(f_blend_amene, 0.5, 0.5 * TIME_GetDt());
+        tv_temp *= f_blend_amene * TIME_GetDt();
+        OBJ_PosSet(OBJ_PosGet() + tv_temp);
+    }
+    tv_temp = @o_emmene OBJ_PosGet() - OBJ_PosGet();
+    tv_temp.x = 0;
+    tv_temp.y = 0;
+    tv_temp += OBJ_PosGet();
+    tv_temp.z += 0.004 * MATH_Sin(TIME_Get() * 10);
+    @o_emmene OBJ_PosSet(tv_temp);
+}
+@o_emmene OBJ_Destroy();
+o_emmene = 0;
+OBJ_CapaSet(2, 0);
+AI_TrackCurChangeNow("AR_mangenut_mn_attnutrille");   // AR_mangenut_mn_attnutrille = 0x3D001634

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 1 3 2
+
+object o_musique_normale;
+object o_musique_alarme;  // flags 0x0004
+private int i_change;  // flags 0x0003
+
+function track2 = "Detect_Alarm_Global_dag_init";  // Detect_Alarm_Global_dag_init = 0x9E005579

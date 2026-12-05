@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_torpille_collision;
+float des_f_mine_time = 4.0;  // flags 0x07A9
+float des_f_speed = 50.0;
+int des_i_point_de_vie = 30;
+float des_f_gravity = -300.0;
+float des_f_archimede = 200.0;
+int des_puissance = 1;
+int des_i_force_suicide = 1;

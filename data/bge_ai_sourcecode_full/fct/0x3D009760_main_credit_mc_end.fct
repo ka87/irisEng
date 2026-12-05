@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_gfx;
+
+SND_Fade(1, 1, 0, 2);
+SND_Fade(2, 1, 0, 2);
+SND_Fade(3, 1, 0, 2);
+SND_Fade(4, 1, 0, 2);
+GFX_Del(10);
+ti_gfx = GFX_AddSorted(11, 10);
+GFX_FlagSet(ti_gfx, 0, 1);
+GFX_FlagSet(ti_gfx, 2, 1);
+GFX_MaterialSet(ti_gfx, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(ti_gfx, 11100, 0);
+GFX_Seti(ti_gfx, 11101, 0xFF000000);
+GFX_Setf(ti_gfx, 11000, 0);
+GFX_Setf(ti_gfx, 11001, 0.5);
+GFX_Setf(ti_gfx, 11002, 1);
+GFX_Setf(ti_gfx, 11003, 0);
+GFX_Setf(ti_gfx, 11004, 0);
+TIME_Wait(1);
+OBJ_TextSet(0, o_first_page t+ 67);
+OBJ_TextFlagSet(0, 21);
+OBJ_TextPivotSet(0, des_v_pos_page);
+OBJ_TextSizeSet(0, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextAlign(0, 0, -1, 0);
+OBJ_TextAlign(0, 0, -1, 2);
+i_eff_app = OBJ_TextEffectAdd(4, 0, 0, -1);
+OBJ_TextEffectSeti(i_eff_app, 400, 0);
+OBJ_TextEffectSeti(i_eff_app, 401, 0xFFFFFFFF);
+OBJ_TextEffectSetf(i_eff_app, 450, 1);
+i_eff_app = OBJ_TextEffectAdd(4, 1, 0, -1);
+OBJ_TextEffectSeti(i_eff_app, 400, 0);
+OBJ_TextEffectSeti(i_eff_app, 401, 0xFFFFFFFF);
+OBJ_TextEffectSetf(i_eff_app, 450, 1);
+WOR_BackColSet(0, 0);
+@o_camera OBJ_PosSet(cvector(11000, 1500, -6000));
+f_time_end = TIME_Get();
+AI_TrackCurChangeNow("main_credit_mc_endend");  // main_credit_mc_endend = 0x3D0097A2

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+private int i_life;  // flags 0x0009
+private float f_time;  // flags 0x0009
+
+function track2 = "SFX_JaugeEnnemi_jauge_init";  // SFX_JaugeEnnemi_jauge_init = 0x720005D3

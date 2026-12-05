@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX_Setv(GFX_Halo, 21200, OBJ_PosGet());
+GFX_Seti(GFX_Halo, 21101, COLOR_Blend(des_halo_color_1, des_halo_color_2, (MATH_Sin(TIME_Get() * 10.0) + 1.0) * 0.5));
+GFX_Setf(GFX_Halo, 21000, des_halo_size);

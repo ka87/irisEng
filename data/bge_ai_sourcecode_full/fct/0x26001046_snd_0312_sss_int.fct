@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_snd_mdf1 = @o_mdf1 SND_MdFInstanceGet(1);
+i_snd_mdf2 = @o_mdf2 SND_MdFInstanceGet(1);
+AI_TrackCurChange("snd_0312_sss_go");  // snd_0312_sss_go = 0x26001047

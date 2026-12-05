@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int spark;
+
+DYN_Off();
+OBJ_DrawMaskSet(0, 8);
+halo = GFX_Add(21);
+GFX_FlagSet(halo, 4, 1);
+GFX_MaterialSet(halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(halo, 21002, 0.1);
+GFX_Seti(halo, 21103, 1);
+GFX_Seti(halo, 21101, 0xFFFFFFFF);
+GFX_Setf(halo, 21000, 0.5);
+GFX_Setv(halo, 21200, OBJ_PosGet());
+spark = GFX_Add(9);
+GFX_FlagSet(spark, 0, 1);
+GFX_FlagSet(spark, 2, 1);
+GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);
+GFX_Setf(spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+GFX_Setf(spark, 9001, 2.0);
+GFX_Setf(spark, 9002, 4.0);
+GFX_Setf(spark, 9003, 0.95);
+GFX_Setf(spark, 9004, 0.1);
+GFX_Setf(spark, 9005, 0.4);
+GFX_Setf(spark, 9006, 0.8);
+GFX_Setf(spark, 9007, 2.0);
+GFX_Setf(spark, 9008, 0.005);
+GFX_Seti(spark, 9100, 10);
+GFX_Seti(spark, 9102, 8);
+GFX_Setv(spark, 9200, OBJ_PosGet());
+GFX_Setv(spark, 9201, v_direction);
+GFX_Setv(spark, 9202, cvector(0, 0, -5.0));
+TIME_Wait(0.1);
+GFX_Del(halo);
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(1.2);
+OBJ_Destroy();

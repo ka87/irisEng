@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+private int des_i_SPFlag_associe_vrai = 2601;  // flags 0x0005
+private int des_i_look_interdit;  // flags 0x000B
+save private object des_o_actor_capa1 = "GST_COURSE_MANAGER_course01.gao";  // GST_COURSE_MANAGER_course01.gao = 0x75002700
+save private int des_i_capa_test1 = 4096;  // flags 0x0017
+save private int des_i_cbit_test1 = 1024;  // flags 0x001D
+reinit private int des_i_Flag_debut = 1;  // flags 0x0023
+reinit private object des_o_actor_zone1 = "HLP_Mili_4+_tour3.gao";  // flags 0x0029; HLP_Mili_4+_tour3.gao = 0x75004227
+reinit private object des_ai_perso_localisation[5] = ("_PJ_Camera.gao", nobody, nobody, nobody, nobody);  // flags 0x002F; _PJ_Camera.gao = 0x71003F56
+save reinit private float des_f_duree_dialogues[5] = (3.5, 0.0, 0.0, 0.0, 0.0);  // flags 0x0035
+save reinit private object des_o_actor_cbit1 = "GST_COURSE_MANAGER_course01.gao";  // flags 0x003B; GST_COURSE_MANAGER_course01.gao = 0x75002700
+saveal private object des_ao_acteur_dialog[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // flags 0x0041; _PJ_Militaire.gao = 0x7100596B
+saveal private int des_i_ripley = 2;  // flags 0x0047
+saveal private object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // flags 0x004D; _PJ_Aircraft.gao = 0x7100BBDC
+saveal private int i_Sound_Localisation_type;  // flags 0x0053
+saveal private text des_at_lignes_texte[5] = (text(3489674278, 18), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0));  // flags 0x0059
+saveal private int des_i_specialFlag_test2 = 2601;  // flags 0x005F
+int des_i_inventaire_interdit;

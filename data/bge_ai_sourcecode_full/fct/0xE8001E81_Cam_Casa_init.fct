@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_activeCamCasa)
+{
+    @"_PJ_Camera.gao" i_aircraft_course = 1;  // _PJ_Camera.gao = 0x71003F56
+    AI_TrackCurStop();
+}

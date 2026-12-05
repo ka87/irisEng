@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color col;
+float tf_m;
+int ti_i;
+int j;
+
+if (2748 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2748);  // univers.oin = 0x71003FF9
+}
+@des_o_colmap_fermee COL_ColMapActivationSet(-1, 0);
+@des_o_colmap_ouverte COL_ColMapActivationSet(0, -1);
+if (!i_cine)
+{
+    tf_m = TIME_Get() - f_time / des_f_timed;
+    tf_m = 1.0 - tf_m;
+    tf_m *= 3.141593;  // gold's constant; pi rounded, not the nearest float
+    @des_o_jauge OBJ_Reinit(0);
+    @des_o_jauge OBJ_RotateLocalZ(tf_m);
+    tf_m = MATH_FloatBlend(1.29, 1.0, TIME_Get() - f_time / des_f_timed);
+    OBJ_MorphProgSet(0, tf_m);
+    @des_o_dome OBJ_FlagInvisibleSet(0);
+    @des_o_dome OBJ_MorphProgSet(0, tf_m);
+    tf_m = MATH_FloatBlend(2.0, 1.0, TIME_Get() - f_time / des_f_timed);
+    f_transparency_coef = 2.0 - tf_m;
+}
+i_after = 0;
+AI_Execute("sfx_bouclier_phare_sbp_exec_pos");  // sfx_bouclier_phare_sbp_exec_pos = 0x3D002D64
+col = COLOR_Blend(c_col_plaques, 0, TIME_Get() - f_time / des_f_timed);
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    j = i_idhalo[ti_i];
+    GFX_Seti(j, 21101, col);
+    GFX_Setv(i_idhalo[ti_i], 21200, des_v_pos[ti_i]);
+    GFX_Setf(i_idhalo[ti_i], 21000, MATH_RandFloat(8.0, 10.0));
+    GFX_Seti(des_ai_eclaire[ti_i], 2102, col);
+    GFX_Setv(des_ai_eclaire[ti_i], 2201, des_v_pos[ti_i]);
+    GFX_Seti(i_idhalo1[ti_i], 21101, col);
+}
+if (!i_cine)
+{
+    col = COLOR_Blend(16777215, 4473924, TIME_Get() - f_time / des_f_timed);
+}
+else
+{
+    col = COLOR_Blend(16777215, 4473924, TIME_Get() - f_time / des_f_time1);
+}
+MAT_ConstantSet(col, 1124076171);
+if (!i_cine && TIME_Elapsed(f_time, des_f_timed))
+{
+    for (ti_i = 0; ti_i < 6; ti_i++)
+    {
+        GFX_Del(i_idhalo[ti_i]);
+        GFX_Del(des_ai_eclaire[ti_i]);
+    }
+    if (!i_cine)
+    {
+        local_message_10.msg_id = 30;
+        local_message_10.msg_int1 = 1;
+        local_message_10.msg_int2 = 4502;
+        local_message_10.msg_float1 = 2.0;
+        local_message_10.msg_vec1 = cvector(0, 0, 0);
+        local_message_10.msg_vec2 = cvector(0, 0, 0);
+        local_message_10.msg_sender = 0;
+        local_message_10.msg_gao = 0;
+        @des_o_texte MSG_Send(local_message_10);
+    }
+    AI_TrackCurChangeNow("sfx_bouclier_phare_sbp_firstinit");  // sfx_bouclier_phare_sbp_firstinit = 0x3D002E3D
+}

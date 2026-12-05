@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+vector des_v_sight_screen = cvector(0.5, 6.0, 0.0);  // flags 0x5F61
+float des_f_spy_up = 0.6000000238418579;  // flags 0x7571
+int des_i_mode = 1;  // flags 0x7400
+float des_f_inertie_tgt = 20.0;  // flags 0x6564
+float des_i_spycam = 1.0;  // flags 0x0080
+float des_f_trans_factor = 6.0;  // flags 0x7375
+object des_o_actor_sight = "WP_Cible_Entree_Tuyau.gao";  // flags 0x3F80; WP_Cible_Entree_Tuyau.gao = 0x1000049F
+int des_i_user_to_mario;  // flags 0x7265
+object des_o_actor_followed = "WP_Cible_Entree_Tuyau.gao";  // flags 0x6961; WP_Cible_Entree_Tuyau.gao = 0x1000049F
+float des_f_spy_down = -0.6000000238418579;

@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+// declaration order: 8 13 10 17 14 9 15 7 5 1 2 3 16 11 6 12 18 19 4
+
+int i_nbr_de_cristal = 20;
+int i_mode;  // flags 0x0002
+object o_zone_chute_materia;
+int i_fight_enable;  // flags 0x0002
+int SF_Destruction;
+object o_visuels[8];
+object des_tombe;
+float des_length;
+private float f_dist_Fight_on = 9.0;
+private float f_dist_Fight_off = 4.0;
+private int i_fight_on;  // flags 0x0003
+private int i_choc = 3;
+private float f_delta;
+private vector v_delta;
+private float f_time_tombe;
+private vector v_init_banking;
+private vector v_init_scale;
+private int GFX_Fire = -1;
+private int ii;
+
+function track2 = "Cristal_Materia_CM_init";  // Cristal_Materia_CM_init = 0x260034B5

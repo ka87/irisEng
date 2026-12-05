@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+float tf_coef;
+color tc_color;
+vector tv_pos;
+vector tv_temp;
+object to_camera;
+
+to_camera = VIEW_GetObject(0);
+for (ti_i = 0; ti_i < 10; ti_i++)
+{
+    if (f_time_GFX_Clone[ti_i])
+    {
+        if (TIME_Elapsed(f_time_GFX_Clone[ti_i], 1.0))
+        {
+            f_time_GFX_Clone[ti_i] = 0.0;
+            GFX_Del(GFX_Clone[ti_i]);
+            GFX_Clone[ti_i] = -1;
+        }
+        else
+        {
+            tf_coef = TIME_Get() - f_time_GFX_Clone[ti_i] / 1.0;
+            tc_color = COLOR_Blend(15777984, 0, tf_coef);
+            if (GFX_Clone[ti_i] == -1)
+            {
+                GFX_Clone[ti_i] = GFX_Add(21);
+                GFX_FlagSet(GFX_Clone[ti_i], 4, 1);
+                GFX_MaterialSet(GFX_Clone[ti_i], "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+                GFX_Seti(GFX_Clone[ti_i], 21104, 5);
+                GFX_Setf(GFX_Clone[ti_i], 21004, 40.0);
+                GFX_Setf(GFX_Clone[ti_i], 21002, 0.0);
+                GFX_Setf(GFX_Clone[ti_i], 21003, 0.0);
+                GFX_Seti(GFX_Clone[ti_i], 21100, 4);
+                GFX_Setf(GFX_Clone[ti_i], 21000, 2.0);
+            }
+            GFX_Setf(GFX_Clone[ti_i], 21006, 1.0 - tf_coef * 0.785398);   // gold's constant; pi/4 rounded, not the nearest float
+            GFX_Setv(GFX_Clone[ti_i], 21201, cvector(0, 0, 1));
+            GFX_Seti(GFX_Clone[ti_i], 21101, tc_color);
+            tv_pos = @o_pos_GFX_Clone[ti_i] OBJ_PosGet();
+            tv_temp = @to_camera OBJ_PosGet() - tv_pos;
+            MATH_VecSetHorzNormalize(tv_temp);
+            tv_pos += tv_temp * 0.75;
+            GFX_Setv(GFX_Clone[ti_i], 21200, tv_pos);
+        }
+    }
+}

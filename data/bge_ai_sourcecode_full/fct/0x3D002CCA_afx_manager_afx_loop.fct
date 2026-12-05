@@ -1,0 +1,102 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_temp;
+
+if (i_remanence_on)
+{
+    tf_temp = TIME_GetDt() * MATH_AbsFloat(f_remanence_fin - f_remanence_deb);
+    tf_temp /= i_remanence_delay / 1000.0;
+    if (f_remanence_fin > f_remanence_deb)
+    {
+        f_remanence_cur += tf_temp;
+        if (f_remanence_cur > f_remanence_fin)
+        {
+            f_remanence_cur = f_remanence_fin;
+        }
+    }
+    else
+    {
+        f_remanence_cur -= tf_temp;
+        if (f_remanence_cur < f_remanence_fin)
+        {
+            f_remanence_cur = f_remanence_fin;
+        }
+    }
+    GSP_Set_After_Effct(7, 1, f_remanence_cur, f_remanence_cur);
+}
+else
+{
+    GSP_Set_After_Effct(7, 0, 0, 0);
+}
+if (i_Motion_blur_on)
+{
+    tf_temp = TIME_GetDt() * MATH_AbsFloat(f_Motion_blur_fin - f_Motion_blur_deb);
+    tf_temp /= i_Motion_blur_delay / 1000.0;
+    if (f_Motion_blur_fin > f_Motion_blur_deb)
+    {
+        f_Motion_blur_cur += tf_temp;
+        if (f_Motion_blur_cur > f_Motion_blur_fin)
+        {
+            f_Motion_blur_cur = f_Motion_blur_fin;
+        }
+    }
+    else
+    {
+        f_Motion_blur_cur -= tf_temp;
+        if (f_Motion_blur_cur < f_Motion_blur_fin)
+        {
+            f_Motion_blur_cur = f_Motion_blur_fin;
+        }
+    }
+    GSP_Set_After_Effct(1, 1, f_Motion_blur_cur, f_Motion_blur_cur);
+}
+else
+{
+    GSP_Set_After_Effct(1, 0, 0, 0);
+}
+if (i_Depth_Blur_on)
+{
+    if (i_Depth_Blur_type == 0)
+    {
+        GSP_Set_After_Effct(0, 1, 0, f_Depth_Blur_cur_near);
+        GSP_Set_After_Effct(0, 1, 1, f_Depth_Blur_cur_far);
+    }
+    else
+    {
+        GSP_Set_After_Effct(14, 1, 0, f_Depth_Blur_cur_near);
+    }
+}
+else
+{
+    GSP_Set_After_Effct(0, 0, 0, 0);
+    GSP_Set_After_Effct(0, 0, 1, 0);
+    GSP_Set_After_Effct(14, 0, 0, f_Depth_Blur_cur_near);
+}
+if (i_Screen_Smooth_on)
+{
+    tf_temp = TIME_GetDt() * MATH_AbsFloat(f_Screen_Smooth_fin - f_Screen_Smooth_deb);
+    tf_temp /= i_Screen_Smooth_delay / 1000.0;
+    if (f_Screen_Smooth_fin > f_Screen_Smooth_deb)
+    {
+        f_Screen_Smooth_cur += tf_temp;
+        if (f_Screen_Smooth_cur > f_Screen_Smooth_fin)
+        {
+            f_Screen_Smooth_cur = f_Screen_Smooth_fin;
+        }
+    }
+    else
+    {
+        f_Screen_Smooth_cur -= tf_temp;
+        if (f_Screen_Smooth_cur < f_Screen_Smooth_fin)
+        {
+            f_Screen_Smooth_cur = f_Screen_Smooth_fin;
+        }
+    }
+    GSP_Set_After_Effct(2, 1, f_Screen_Smooth_cur, f_Screen_Smooth_cur);
+}
+else
+{
+    GSP_Set_After_Effct(2, 0, 0, 0);
+}

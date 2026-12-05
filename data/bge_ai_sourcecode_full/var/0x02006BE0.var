@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_halo_simple[10] = ("LD_G_Transfo_lampe2_SFX.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3FE6; LD_G_Transfo_lampe2_SFX.gao = 0x02006A13
+color c_ambiant2_on = 0x005A3B24;
+object des_o_dyn_lights[20] = ("LD_LUM_Generale.gao", "LD_RT_ERTS_FG_SAS.gao", "LD_G_Transfo_lampe2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_LUM_Generale.gao = 0x020062CB; LD_RT_ERTS_FG_SAS.gao = 0x02006A09; LD_G_Transfo_lampe2.gao = 0x02006A10
+color c_ambiant_on = 0x005A3B24;
+float des_f_transition_delay = 1.0;
+color des_RLI_ON = 0x00262D33;
+int des_stealth_mode = 1;
+color des_c_dyn_lights[20] = (0x005FC5FF, 0x0067CFF3, 0x005E8FA7, 0x00FAF6E8, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000);

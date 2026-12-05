@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_combat_fini;
+int i;
+int ti_sf;
+int ti_end;
+object to_obj;
+
+if (2199 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2199);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+to_obj = AI_MainActorGet(0);
+if (ti_sf && OBJ_SqrDist(to_obj) < 25)
+{
+    OBJ_CapaSet(1, 0);
+}
+if (@"GST_Fight_Manager.gao" i_Evil_NbActor && !i_play_on)  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    OBJ_CapaSet(256, 0);
+    i_play_on = 1;
+    @o_musique_fight SND_MdFPlay(0);
+}
+else
+{
+    if (i_play_on)
+    {
+        ti_combat_fini = 1;
+        if (ti_sf)
+        {
+            ti_end = 40;
+        }
+        else
+        {
+            ti_end = 30;
+        }
+        for (i = 0; i < ti_end; i++)
+        {
+            if (o_acteurs_qui_desactive[i] && @o_acteurs_qui_desactive[i] OBJ_FlagsStatusGet() & 1)
+            {
+                ti_combat_fini = 0;
+                break;
+            }
+        }
+        if (ti_combat_fini)
+        {
+            TIME_Wait(2);
+            OBJ_CapaSet(0, 256);
+            @o_musique_fight SND_MdFStop(0);
+            @o_musique_fight SND_MdFPlay(4);
+            OBJ_Destroy();
+        }
+    }
+}

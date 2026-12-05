@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 6 13 11 5 1 9 10 14 15 12 4 8 2 7 3
+
+object des_o_meteor;
+object des_o_paf;
+object des_o_plouf;
+object des_o_env;
+private object o_lst_meteor[20];
+private int i_nummeteor;
+private float f_time_gener;
+private int i_max_meteor;
+private float f_rand_gener;
+private int i_jai_le_saut;
+text at_domz[6];
+private int i_text_deja_dit;
+private int i_snd_loop[20];
+private vector v_speed[20];
+private float f_freq_loop;
+
+function track0 = "hyllis_meteor_hm_init";  // hyllis_meteor_hm_init = 0x3D001AF0

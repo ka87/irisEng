@@ -1,0 +1,216 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector v;
+object o_Tmp;
+object jauge;
+int i_Type;
+int i_Index;
+int i_Heart;
+int i_Level;
+int i_Color;
+float f;
+float life;
+float liferest;
+
+i_Index = pop();
+i_Type = pop();
+if (i_NoUpdateObject)
+{
+    return;
+}
+if (i_Obj3DType == i_Type && i_Obj3DIndex == i_Index)
+{
+    return;
+}
+@o_Jauge OBJ_FlagInvisibleSet(1);
+OBJ_TextSet(15, "");
+if (o_CurObject != 0)
+{
+    if (i_Obj3DType == 1)
+    {
+        AI_Execute("INV_manager_Perso_Unequip");  // INV_manager_Perso_Unequip = 0x4901A4EB
+    }
+    @o_CurObject OBJ_FlagInvisibleSet(1);
+    o_CurObject = 0;
+}
+@o_LightForObject LIGHT_ObjSet(0);
+@o_LightForObject LIGHT_FlagSet(3, 0);
+i_Obj3DType = i_Type;
+i_Obj3DIndex = i_Index;
+if (i_Obj3DIndex == -1)
+{
+    i_Obj3DType = 0;
+    return;
+}
+if (i_Obj3DType == 0)
+{
+    return;
+}
+if (i_Obj3DType == 1)
+{
+    if (i_SelPersoOld != i_SelPerso)
+    {
+        i_SelPersoOld = i_SelPerso;
+        f_Jauge_OldValue = @"univers.oin" Perso_ID_Energie_courante[i_Obj3DIndex];  // univers.oin = 0x71003FF9
+        f_Jauge_OldMax = @"univers.oin" Perso_ID_Energie_max[i_Obj3DIndex];  // univers.oin = 0x71003FF9
+    }
+    @o_Jauge OBJ_FlagInvisibleSet(0);
+    @o_Jauge OBJ_PosSet(cvector(0.028, -0.25, -0.02));
+    @o_Jauge OBJ_MorphProgSet(0, f_Jauge_OldMax / 20 - 1);
+    @o_Jauge OBJ_MorphProgSet(1, f_Jauge_OldValue / 20 + 1);
+    i_Heart = 1;
+    if (i_Obj3DIndex == 10 || i_Obj3DIndex == 9)
+    {
+        i_Heart = 0;
+    }
+    i_Color = 9490008 * (1 - i_Heart) + (5696511 * i_Heart);
+    for (i_Level = 0; i_Level < 2; i_Level++)
+    {
+        @o_Jauge MAT_MT_EnableLevel(3, i_Level, i_Level - i_Heart);
+        @o_Jauge MAT_MT_EnableLevel(4, i_Level, i_Level - i_Heart);
+        @o_Jauge MAT_MT_EnableLevel(11, i_Level, i_Level - i_Heart);
+        @o_Jauge MAT_MT_EnableLevel(12, i_Level, i_Level - i_Heart);
+    }
+    @o_Jauge MAT_ConstantSet(i_Color, 4);
+    @o_Jauge MAT_ConstantSet(i_Color, 12);
+    o_Tmp = @"univers.oin" Perso_ID_actor[i_Obj3DIndex];  // univers.oin = 0x71003FF9
+    if (o_Tmp != 0)
+    {
+        o_CurObject = o_Perso;
+        @o_LightForObject LIGHT_ObjSet(o_Perso);
+        @o_LightForObject LIGHT_FlagSet(3, 1);
+        @o_Perso ANI_CloneSet(o_Tmp, i_PersoAnim[i_Obj3DIndex]);
+        @o_Perso OBJ_FlagInvisibleSet(0);
+        @o_Perso OBJ_SightGeneralSet(cvector(0, -1, 0), cvector(0, 0, 1));
+        if (i_Obj3DIndex == 8)
+        {
+            @o_Perso ANI_ShapeSelect(10, 253);
+        }
+        @o_Perso OBJ_ZoomSet(1);
+        if (i_SelPerso == 10)
+        {
+            @o_CurObject OBJ_SightSet(cvector(0.5, -1, 0));
+            f_BVSize = 5;
+        }
+        else
+        {
+            if (i_SelPerso == 8 || i_SelPerso == 0)
+            {
+                f_BVSize = 1.05;
+            }
+            else
+            {
+                f_BVSize = @o_Tmp BV_SizeGet();
+            }
+        }
+        @o_CurObject OBJ_ZoomSet(4 / f_BVSize);
+        if (i_SelPerso == 0)
+        {
+            v_BVCenter = cvector(0, 0, 0.85);
+        }
+        else
+        {
+            if (i_SelPerso == 1)
+            {
+                v_BVCenter = cvector(0, 0, 0.6);
+            }
+            else
+            {
+                if (i_SelPerso == 10)
+                {
+                    v_BVCenter = cvector(0, 0, 0.4);
+                }
+                else
+                {
+                    if (i_SelPerso == 8)
+                    {
+                        v_BVCenter = cvector(0, 0, 0.875);
+                    }
+                    else
+                    {
+                        v_BVCenter = 0.5 * (@o_Tmp BV_MinGet() + @o_Tmp BV_MaxGet());
+                    }
+                }
+            }
+        }
+        v_BVCenter *= 4;
+        f_Zoom = 20;
+        if (i_Mode == 2)
+        {
+            v = @o_Camera OBJ_PosGet() + (f_Zoom * @o_Camera OBJ_SightGet() + cvector(0, 0, 0.5));
+        }
+        else
+        {
+            v = @o_Camera OBJ_PosGet() + (f_Zoom * @o_Camera OBJ_SightGet());
+        }
+        @o_CurObject OBJ_PosSet(v - v_BVCenter);
+    }
+    else
+    {
+        OBJ_TextSet(15, txt_Gen + (23 + i_Obj3DIndex));
+        OBJ_TextDelete(15, 1, -1);
+        OBJ_TextSetExt(15, 1441792 + 21, "", cvector(0.5, 0.45, 0));
+        v = OBJ_TextSizeGet(15, 0, -1);
+        OBJ_TextSizeSet(15, 0, -1, v * 2);
+    }
+    AI_Execute("INV_manager_Move_3DObject");  // INV_manager_Move_3DObject = 0x4900FEC6
+    return;
+}
+if (i_Obj3DType == 2)
+{
+    o_CurObject = o_Object[i_Obj3DIndex];
+    if (o_CurObject == 0)
+    {
+        return;
+    }
+    @o_LightForObject LIGHT_ObjSet(o_CurObject);
+    @o_LightForObject LIGHT_FlagSet(3, 1);
+    @o_CurObject OBJ_FlagInvisibleSet(0);
+    @o_CurObject OBJ_ZoomSet(1);
+    f_BVSize = @o_CurObject BV_SizeGet();
+    f_Zoom = 3;
+    @o_CurObject OBJ_ZoomSet(f_Zoom / f_BVSize);
+    v_ObjectPos = VIEW_2dTo3d(0, cvector(0.5, 0.36, 20));
+    @o_CurObject OBJ_PosSet(v_ObjectPos);
+    if (i_Obj3DIndex == 0 && o_CurObject)
+    {
+        if (2333 > 0)
+        {
+            i_Type = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2333);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            i_Type = 0;
+        }
+        @o_CurObject OBJ_MorphFactorSet(0, 1 - (2 * i_Type));
+    }
+    return;
+}
+if (i_Obj3DType == 3)
+{
+    o_CurObject = o_Photo;
+    if (o_CurObject == 0)
+    {
+        return;
+    }
+    @o_CurObject OBJ_FlagInvisibleSet(0);
+    f_Zoom = 1;
+    @o_CurObject OBJ_PosSet(cvector(0, -3, 0));
+    @o_CurObject OBJ_ZoomSet(f_Zoom);
+    return;
+}
+if (i_Obj3DType == 4)
+{
+    o_CurObject = o_Photo;
+    if (o_CurObject == 0)
+    {
+        return;
+    }
+    @o_CurObject OBJ_FlagInvisibleSet(0);
+    f_Zoom = 1;
+    @o_CurObject OBJ_PosSet(cvector(0, -3, 0.2));
+    @o_CurObject OBJ_ZoomSet(f_Zoom);
+    return;
+}

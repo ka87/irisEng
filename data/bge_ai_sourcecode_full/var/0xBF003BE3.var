@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 56;  // flags 0x695F
+int des_i_cine_type = 7;  // flags 0xFFE8
+int des_i_HlpTxt_Interdit = 1;  // flags 0x5F6F
+save reinit private int des_i_SndMdf_Voix;
+saveal reinit object des_o_actor_capa1 = "PNJ_gardien2.gao";  // flags 0x00E8; PNJ_gardien2.gao = 0xC10019A2
+int des_i_capa_test1 = 4;  // flags 0x7965
+int des_i_capa_etat1;  // flags 0x5DE8
+float des_f_Fadergroup = 1.0;  // flags 0x5F69
+int des_i_specialFlag_test1 = 56;  // flags 0x695F
+int des_i_specialFlag_test2 = 4098;

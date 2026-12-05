@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_cur;
+object to_nxt;
+object to_suiv;
+vector tv_AB;
+vector tv_AM;
+
+to_cur = pop();
+to_nxt = pop();
+if ((to_nxt == ao_way_wp_list[i_way_indice_wp - 1] && to_cur == ao_way_wp_list[i_way_indice_wp - 2]) || (to_nxt == ao_way_wp_list[i_way_indice_wp - 2] && to_cur == ao_way_wp_list[i_way_indice_wp - 1]))
+{
+    i_way_indice_wp--;
+    to_cur = WAY_WPNearestOfOBJ(n_way_cur_network, 0, 0, 3);
+}
+else
+{
+    if (COL_BVObjectObject(to_nxt))
+    {
+        to_cur = ao_way_wp_list[i_way_indice_wp - 1];
+        i_way_indice_wp--;
+    }
+    else
+    {
+        to_cur = 0;
+    }
+}
+to_nxt = ao_way_wp_list[i_way_indice_wp - 1];
+if (i_way_indice_wp >= 2)
+{
+    to_suiv = ao_way_wp_list[i_way_indice_wp - 2];
+    if (!to_cur && @to_suiv OBJ_CapaTest(16384) == @to_nxt OBJ_CapaTest(16384))
+    {
+        tv_AB = @to_suiv OBJ_PosGet() - @to_nxt OBJ_PosGet();
+        tv_AM = -@to_nxt OBJ_PosGet();
+        if (MATH_VecDotProduct(tv_AB, tv_AM) > 0.0)
+        {
+            to_nxt = to_suiv;
+            i_way_indice_wp--;
+        }
+    }
+}
+push(to_nxt);
+push(to_cur);

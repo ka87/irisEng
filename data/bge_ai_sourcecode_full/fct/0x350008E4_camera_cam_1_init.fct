@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+VIEW_AssignObject(0);
+f_cam_inertie = 80;
+DYN_On();
+DYN_FlagsSet(4 + 16777216, 0);
+DYN_FrictionSet(4);
+COL_CrossableSet(128 + 8 + 2 + 64 + 32, 4096 + 16);
+COL_ColSetActivationSet(0, 1);
+COL_LODSet(3, 3);
+WOR_RefreshVisibilityOfGO();
+old_camera_mode = -1;
+@"_PJ_Camera_Derriere.gao" i_sim_click = 0;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+cam_i_priority = 256;
+AI_TrackCurChangeNow("camera_cam_1_mainloop");  // camera_cam_1_mainloop = 0x71001D6D

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_halo_simple[10] = ("SFX_lgt@4fa9a04.gao", "SFX_lgt@55dd844.gao", "SFX_lgt@54cf964.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFF38; SFX_lgt@4fa9a04.gao = 0x16003315; SFX_lgt@55dd844.gao = 0x16003AD4; SFX_lgt@54cf964.gao = 0x3D00130C
+color c_ambiant2_on = 0x004A4837;  // flags 0xFF38
+object des_o_dyn_lights[20] = ("LUM_DEC_00.gao", "LUM_DEC_01.gao", "LUM_DEC_21.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFF38; LUM_DEC_00.gao = 0x16003311; LUM_DEC_01.gao = 0x16003316; LUM_DEC_21.gao = 0x16003AD5
+color c_ambiant_on = 0x004A4837;  // flags 0xFF38
+float des_f_transition_delay = 1.0;  // flags 0xFF38
+float des_f_OFF_delay = 6.0;  // flags 0xFF38
+color des_c_dyn_lights[20] = (0x005FC5FF, 0x0067CFF3, 0x005E8FA7, 0x00DFC259, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000);  // flags 0xFF38
+object des_o_capa_switch[20] = ("PNJ_Lombrix.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Lombrix.gao = 0x3D001398

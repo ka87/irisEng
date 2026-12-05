@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object o_active_a_la_fermeture0 = "LD_grue_face_oups_COL.gao";  // LD_grue_face_oups_COL.gao = 0xC100AE20
+object o_desactive_a_louverture0 = "LD_grue_face_oups_COL.gao";  // LD_grue_face_oups_COL.gao = 0xC100AE20
+object o_desactive_a_louverture1 = "EVT_grue_ON_onetime.gao";  // flags 0x3F6B; EVT_grue_ON_onetime.gao = 0xC100AE28
+int interdire_separation_equipe;  // flags 0x3F6C
+int SF_qui_me_commande = 2398;
+object Capa_qui_me_commande1 = "OBJ_Interrupteur_grue.gao";  // OBJ_Interrupteur_grue.gao = 0xC100AC8D
+int ne_touche_pas_aux_colmaps = 1;
+object o_active_a_louverture0 = "LD_grue_face_saut_COL.gao";  // LD_grue_face_saut_COL.gao = 0xC100AE1E
+object o_active_a_louverture1 = "CAM_avant_saut_caisse.gao";  // flags 0x3F72; CAM_avant_saut_caisse.gao = 0xC100ACDA
+object o_desactive_a_la_fermeture0 = "LD_grue_face_saut_COL.gao";  // flags 0x3F78; LD_grue_face_saut_COL.gao = 0xC100AE1E
+int i_initmap_uniquement = 1;  // flags 0x3F78
+object o_desactive_a_la_fermeture1 = "CAM_avant_saut_caisse.gao";  // CAM_avant_saut_caisse.gao = 0xC100ACDA

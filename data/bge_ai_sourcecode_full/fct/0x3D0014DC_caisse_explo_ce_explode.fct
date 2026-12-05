@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+vector tv_temp;
+vector tv_vct;
+int ti_num;
+int ti_snd;
+float tf_1;
+float tf_2;
+object to_obj[100];
+object to_fragment;
+object to_light;
+object to_debrit;
+message t_msg;
+int ti_return;
+int ti_1;
+int ti_rand;
+
+if (!i_track_played_fusee)
+{
+    i_track_played_fusee = 1;
+    EVT_Play(0);
+}
+if (TIME_Elapsed(f_time_pet, f_delai_pet))
+{
+    ti_ind = 5;
+    tv_vct = OBJ_PosGet() + cvector(MATH_RandFloat(-0.5, 0.5), MATH_RandFloat(-0.5, 0.5), 0.4);
+    ti_snd = SND_RequestPlayRandomFreq(2, -1, 0.7, 1.2);
+    SND_VolSet(ti_snd, SND_VolGet(ti_snd) * MATH_RandFloat(0.3, 1.0));
+    GFX_spark[ti_ind] = @"GST_Board_panel.gao" GFX_Add(9);  // GST_Board_panel.gao = 0x6C00AD97
+    GFX_FlagSet(GFX_spark[ti_ind], 0, 1);
+    GFX_FlagSet(GFX_spark[ti_ind], 2, 1);
+    GFX_MaterialSet(GFX_spark[ti_ind], "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_spark[ti_ind], 9000, 1.047198);  // gold's constant; pi/3 rounded, not the nearest float
+    GFX_Setf(GFX_spark[ti_ind], 9003, 0.98);
+    GFX_Setf(GFX_spark[ti_ind], 9004, 0.05);
+    GFX_Setf(GFX_spark[ti_ind], 9005, 0.75);
+    GFX_Setf(GFX_spark[ti_ind], 9006, 1.5);
+    GFX_Setf(GFX_spark[ti_ind], 9007, 3);
+    GFX_Setf(GFX_spark[ti_ind], 9008, 0.01);
+    GFX_Seti(GFX_spark[ti_ind], 9100, 10);
+    GFX_Seti(GFX_spark[ti_ind], 9102, 1);
+    GFX_Setv(GFX_spark[ti_ind], 9202, cvector(0, 0, -1.5));
+    GFX_Seti(GFX_spark[ti_ind], 9101, 0xFF90B0FF);
+    GFX_Setf(GFX_spark[ti_ind], 9009, 0.2);
+    GFX_Setf(GFX_spark[ti_ind], 9010, 0.5);
+    GFX_Setf(GFX_spark[ti_ind], 9001, 4);
+    GFX_Setf(GFX_spark[ti_ind], 9002, 6);
+    GFX_Halo[ti_ind] = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo[ti_ind], 4, 1);
+    GFX_MaterialSet(GFX_Halo[ti_ind], "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo[ti_ind], 21002, 0.3);
+    GFX_Seti(GFX_Halo[ti_ind], 21103, 1);
+    GFX_Setf(GFX_Halo[ti_ind], 21000, 0.6);
+    GFX_Setv(GFX_spark[5], 9200, tv_vct);
+    ti_rand = MATH_RandInt(-1, 2);
+    if (!ti_rand)
+    {
+        ti_rand = -1;
+    }
+    GFX_Setv(GFX_spark[5], 9201, MATH_VecBlend(@"_PJ_Camera.gao" OBJ_HorizonGet() * ti_rand, OBJ_BankingGet(), MATH_RandFloat(0.7, 1)));  // _PJ_Camera.gao = 0x71003F56
+    GFX_LifeTimeSet(GFX_spark[5], 1.5);
+    GFX_Seti(GFX_Halo[5], 21101, 20656);
+    GFX_Setv(GFX_Halo[5], 21200, tv_vct);
+    GFX_LifeTimeSet(GFX_Halo[5], 0.1);
+    f_time_pet = TIME_Get();
+    f_delai_pet = ((f_time_start_explode + 2) - TIME_Get()) / 7.0;
+}
+if (TIME_Elapsed(f_time_start_explode, 2.0))
+{
+    f_time_start_explode = TIME_Get();
+    OBJ_CapaSet(256, 0);
+    TIME_Wait(0.00001);
+    OBJ_CapaSet(0, 256);
+    for (ti_ind = 0; ti_ind < 6; ti_ind++)
+    {
+        to_fragment = o_caisse_enchaine[ti_ind];
+        if (to_fragment)
+        {
+            @to_fragment COL_ColMapActivationSet(0, -1);
+        }
+    }
+    AI_TrackCurChangeNow("caisse_explo_ce_expl2");  // caisse_explo_ce_expl2 = 0x3200001B
+}

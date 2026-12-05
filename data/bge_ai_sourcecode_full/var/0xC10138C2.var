@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x2074
+int des_i_SPFlag_associe_vrai = 2400;  // flags 0x7061
+int des_i_cine_type = 3;  // flags 0x6975
+int des_i_HlpTxt_Interdit = 1;  // flags 0xE974
+int des_i_SndMdf_Voix;  // flags 0x6175
+object des_o_actor_capa1 = "Manivelle_trigger@bdcdf04.gao";  // flags 0x6574; Manivelle_trigger@bdcdf04.gao = 0xC10138C8
+float des_f_Fadergroup = 1.0;  // flags 0x2061
+float des_f_aire_visibilite = 0.75;

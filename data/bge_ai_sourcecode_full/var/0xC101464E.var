@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_decors = 1;
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+color des_c_const_allum = 0x00EDB161;
+int des_i_numdest = 1;
+object des_o_const_gao = "OBJ_cable_spider1.gao";  // OBJ_cable_spider1.gao = 0xC10145CB
+float des_f_radius = 0.5;
+int des_i_forcelum = 2;
+int des_i_generator = 1;
+int des_i_canreflect = 1;
+int des_i_type = 1;
+int des_i_forceelec = 3;
+object des_ao_dest[20] = ("OBJ_cable_spider1_rec2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_cable_spider1_rec2.gao = 0xC1014653
+int des_i_spark = 3;

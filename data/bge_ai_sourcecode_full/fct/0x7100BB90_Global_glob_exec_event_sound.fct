@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_nbr;
+float tf_dt;
+
+tf_dt = TIME_GetDt();
+ti_i = 0;
+ti_nbr = i_event_sound_nbr;
+while ((ti_i < 20) && (ti_nbr > 0))
+{
+    if (f_event_sound_time[ti_i])
+    {
+        ti_nbr--;
+        f_event_sound_time[ti_i] = MATH_FloatMax(0, f_event_sound_time[ti_i] - tf_dt);
+        if (!f_event_sound_time[ti_i])
+        {
+            i_event_sound_nbr--;
+        }
+    }
+    ti_i++;
+}

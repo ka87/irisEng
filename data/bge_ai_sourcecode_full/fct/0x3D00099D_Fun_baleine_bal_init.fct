@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+vector tv_temp;
+object to_obj;
+int ti_type;
+
+if (126 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 126);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (!ti_sf)
+{
+    OBJ_Destroy();
+}
+TIME_Wait(1);
+ti_type = OBJ_InfoPhotoInfoGet();
+if (ti_type != -1)
+{
+    if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = ti_type;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+SNAKE_SetInertia(2);
+f_inertia = 2;
+f_reqinertia = 2;
+OBJ_InfoPhotoSphereOffsetSet(cvector(0, 0, 0));
+i_can_queue = 1;
+i_can_plonge = 1;
+f_alea_etat = 4;
+f_speed = 20;
+o_curwp = WAY_WPNearestOfOBJ(des_o_network, -1, 0, 0);
+i_etat = 0;
+f_time_etat = TIME_Get();
+AI_TrackChange(1, "Fun_baleine_bal_exec_snd");  // Fun_baleine_bal_exec_snd = 0x87000D31
+AI_TrackCurChangeNow("Fun_baleine_bal_move");  // Fun_baleine_bal_move = 0x3D000D2D

@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+int ti_SF;
+int ti_found;
+
+ti_loop = 0;
+ti_found = -1;
+while (ti_loop < 6)
+{
+    if (SF_musiqua[ti_loop] > 0)
+    {
+        if (SF_musiqua[ti_loop] >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_musiqua[ti_loop] - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_musiqua[ti_loop]);
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        ti_found = ti_loop;
+        break;
+    }
+    ti_loop++;
+}
+if (ti_found != -1 && musica_current != ti_found)
+{
+    musica_current = ti_found;
+    SND_MdFPlay(musica_current);
+}
+else
+{
+    if (ti_found == -1)
+    {
+        SND_MdFStop(musica_current);
+        musica_current = ti_found;
+    }
+}

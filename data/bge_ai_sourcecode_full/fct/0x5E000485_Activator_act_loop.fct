@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+object to_obj;
+
+if (COL_BV_PivotCollide(des_o_detect))
+{
+    @"GST_Global.gao" o_cur_activator = OBJ_Me();  // GST_Global.gao = 0x710047BC
+    ti_i = 0;
+    while (ti_i < 40)
+    {
+        to_obj = des_ao_virer_les_secteurs[ti_i];
+        if (!to_obj)
+        {
+            break;
+        }
+        @to_obj g_int_208++;
+        ti_i++;
+    }
+    ti_i = 0;
+    while (ti_i < 40)
+    {
+        to_obj = des_ao_montrer_les_secteurs[ti_i];
+        if (!to_obj)
+        {
+            break;
+        }
+        @to_obj g_int_20C = 1;
+        ti_i++;
+    }
+}
+else
+{
+    if (@"GST_Global.gao" o_cur_activator == OBJ_Me())
+    {
+        @"GST_Global.gao" o_cur_activator = 0;
+    }
+}

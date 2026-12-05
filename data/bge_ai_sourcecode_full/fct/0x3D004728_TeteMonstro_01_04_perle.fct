@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+during (4)
+{
+    f_prog = MATH_FloatBlend(f_prog, 9, TIME_GetDt());
+    OBJ_MorphProgSet(0, f_prog);
+}
+AI_TrackCurChangeNow("TeteMonstro_01_04_perle1");   // TeteMonstro_01_04_perle1 = 0x3D00472A

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+saveal reinit private float des_f_epaisseur_faisceau = 3.0;  // flags 0x007B
+private int des_i_decors = 1;  // flags 0x0081
+private object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x0089; SFX_light&smoke.gao = 0x62000F8F
+save private int des_i_numdest = 12;  // flags 0x0093
+save private float des_f_maxlen = 5.0;  // flags 0x0099
+save private float des_f_radius = 3.0;  // flags 0x009F
+reinit private int des_i_generator = 1;  // flags 0x00A5
+reinit private int des_i_canreflect = 1;  // flags 0x00AB
+save reinit private int des_i_alone = 1;  // flags 0x00B1
+save reinit private int des_i_type = 1;  // flags 0x00B7
+save reinit private object des_ao_dest[20] = ("Recepteur_tuyau_WP07.gao", "Recepteur_cable_coupe.gao", "Recepteur_tuyau_WP00.gao", "Recepteur_tuyau_WP01.gao", "Recepteur_tuyau_WP02.gao", "Recepteur_tuyau_WP03.gao", "Recepteur_tuyau_WP04.gao", "Recepteur_tuyau_WP05.gao", "Recepteur_tuyau_WP06.gao", "Recepteur_tuyau_WP09.gao", "Recepteur_tuyau_WP10.gao", "Recepteur_tuyau_WP11.gao", "Recepteur_tuyau_WP12.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x00BD; Recepteur_tuyau_WP07.gao = 0xC1009E76; Recepteur_cable_coupe.gao = 0xC1009EAF; Recepteur_tuyau_WP00.gao = 0xC1009E6F; Recepteur_tuyau_WP01.gao = 0xC1009E70; Recepteur_tuyau_WP02.gao = 0xC1009E71; Recepteur_tuyau_WP03.gao = 0xC1009E72; Recepteur_tuyau_WP04.gao = 0xC1009E73; Recepteur_tuyau_WP05.gao = 0xC1009E74; Recepteur_tuyau_WP06.gao = 0xC1009E75; Recepteur_tuyau_WP09.gao = 0xC1009ED3; Recepteur_tuyau_WP10.gao = 0xC1009ED9; Recepteur_tuyau_WP11.gao = 0xC1009ED6; Recepteur_tuyau_WP12.gao = 0xC1009ED0
+int des_i_spark = 3;

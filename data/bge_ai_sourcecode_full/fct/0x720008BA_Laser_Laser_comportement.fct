@@ -1,0 +1,409 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_paf;
+vector tv_last_pos_tmp;
+vector tv_new_sight;
+vector tv_col_pos;
+vector tv_col_normale;
+vector tv_dest_pos;
+vector tv_temp;
+int ti_flag_water_col;
+int ti_sally_flag;
+float tf_dot_product;
+float tf_deplacement;
+float tf_temp;
+float tf_water_Z;
+float tf_dist;
+float tf_coef;
+int halo;
+int ti_i;
+int tai_ray_insensitive[10];
+int ti_snd;
+object to_main_actor;
+int ti_backup;
+vector tv_axis;
+
+if (i_flag_1st_trame)
+{
+    i_flag_1st_trame = 0;
+    return;
+}
+to_main_actor = AI_MainActorGet(0);
+if (f_SND_play_dist)
+{
+    if (f_SND_play_dist > OBJ_SqrDist(to_main_actor))
+    {
+        if (i_snd_req == -1)
+        {
+            i_snd_req = SND_Request(1, 0x18000000);
+            SND_FreqSet(i_snd_req, SND_FreqGet(i_snd_req) * MATH_RandFloat(f_freq_min, f_freq_max));
+            SND_PlayLooped(i_snd_req);
+        }
+    }
+    else
+    {
+        if (i_snd_req != -1)
+        {
+            SND_Destroy(i_snd_req);
+            i_snd_req = -1;
+        }
+    }
+}
+if (i_flag_touche)
+{
+    if (i_gfx_ripple != -1)
+    {
+        GFX_Seti(i_gfx_ripple, 20100, -1);
+        i_gfx_ripple = -1;
+    }
+    if (i_gfx_lightning != -1)
+    {
+        GFX_Del(i_gfx_lightning);
+        i_gfx_lightning = -1;
+    }
+    if (i_gfx_idhalo != -1)
+    {
+        GFX_Del(i_gfx_idhalo);
+    }
+    if (i_snd_req != -1)
+    {
+        SND_Destroy(i_snd_req);
+        i_snd_req = -1;
+    }
+    AI_CBDel(OBJ_Me(), 2, "Laser_Laser_comportement");  // Laser_Laser_comportement = 0x720008BA
+    AI_TrackChange(2, "Laser_Laser_tempo_destroy");  // Laser_Laser_tempo_destroy = 0x26001103
+    return;
+}
+if (TIME_Elapsed(f_time_last_shoot, des_f_laser_life_time))
+{
+    if (i_snd_req != -1)
+    {
+        SND_Destroy(i_snd_req);
+    }
+    i_snd_req = -1;
+    des_c_color = COLOR_Blend(des_c_color, 0, 5 * TIME_GetDt());
+    if (COLOR_GetR(des_c_color) > 10 || COLOR_GetG(des_c_color) > 10 || COLOR_GetB(des_c_color) > 10)
+    {
+        if (i_gfx_lightning != -1)
+        {
+            GFX_Seti(i_gfx_lightning, 1100, des_c_color);
+        }
+        if (i_gfx_idhalo != -1)
+        {
+            GFX_Seti(i_gfx_idhalo, 21101, des_c_color);
+        }
+        v_last_beam_pos = OBJ_PosGet() + (OBJ_SightGet() * (des_f_laser_speed * TIME_GetDt()));
+        OBJ_PosSet(v_last_beam_pos);
+        GFX_Setv(i_gfx_lightning, 1200, v_last_beam_pos);
+        GFX_Setv(i_gfx_lightning, 1201, v_last_beam_pos + (v_beam_sight * des_f_laser_length));
+        GFX_Setv(i_gfx_idhalo, 21200, v_last_beam_pos + (v_beam_sight * (des_f_laser_length * 0.9)));
+        return;
+    }
+    if (i_gfx_lightning != -1)
+    {
+        GFX_Del(i_gfx_lightning);
+    }
+    if (i_gfx_idhalo != -1)
+    {
+        GFX_Del(i_gfx_idhalo);
+    }
+    if (i_gfx_ripple != -1)
+    {
+        GFX_Seti(i_gfx_ripple, 20100, -1);
+    }
+    if (des_dont_destroy)
+    {
+        OBJ_FlagInvisibleSet(1);
+        OBJ_FlagInactiveSet(1);
+    }
+    else
+    {
+        OBJ_Destroy();
+    }
+    return;
+}
+if (des_target)
+{
+    if (des_mode == 1)
+    {
+        tv_dest_pos = @des_target OBJ_PosGet();
+        tv_dest_pos += @des_target DYN_SpeedGetVector() * TIME_GetDt();
+        v_beam_sight = MATH_VecNormalize(tv_dest_pos - OBJ_PosGet());
+        if (MATH_VecDotProduct(OBJ_SightGet(), v_beam_sight) > 0.5)
+        {
+            OBJ_SightSet(v_beam_sight);
+        }
+    }
+    else
+    {
+        tv_dest_pos = @des_target OBJ_PosGet();
+        v_beam_sight = MATH_VecNormalize(tv_dest_pos - OBJ_PosGet());
+        if (MATH_VecDotProduct(OBJ_SightGet(), v_beam_sight) > 0.5)
+        {
+            OBJ_SightSet(v_beam_sight);
+        }
+        OBJ_FlagsControlSet(268435456, 0);
+        des_f_laser_speed += 1;
+    }
+}
+ti_flag_water_col = 0;
+v_beam_sight = OBJ_SightGet();
+tv_last_pos_tmp = v_last_beam_pos;
+tf_deplacement = des_f_laser_speed * TIME_GetDt();
+v_last_beam_pos += v_beam_sight * tf_deplacement;
+if (des_puissance != 8)
+{
+    if (i_flag_factice)
+    {
+        ti_sally_flag = @to_main_actor OBJ_FlagsControlGet() & 16777216;
+        @to_main_actor OBJ_FlagsControlSet(16777216, 0);
+    }
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        if (ao_traverse[ti_i])
+        {
+            tai_ray_insensitive[ti_i] = @ao_traverse[ti_i] OBJ_FlagsControlGet() & 16777216;
+            @ao_traverse[ti_i] OBJ_FlagsControlSet(16777216, 0);
+        }
+        else
+        {
+            break;
+        }
+    }
+    COL_SpecificCrossableSet(-1 - des_test_flag_X);
+    objet_touche = COL_RayObject_Dist(tv_last_pos_tmp, v_beam_sight, des_f_laser_length + tf_deplacement, i_type_vrai, i_type_faux, 1, 1 + 0x80000000);
+    if (objet_touche)
+    {
+        objet_touche = objet_touche;
+    }
+    DBG_RenderVector(tv_last_pos_tmp, v_beam_sight * (des_f_laser_length + tf_deplacement), 255);
+    if (i_flag_factice && !ti_sally_flag)
+    {
+        @to_main_actor OBJ_FlagsControlSet(0, 16777216);
+    }
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        if (ao_traverse[ti_i])
+        {
+            if (!tai_ray_insensitive[ti_i])
+            {
+                @ao_traverse[ti_i] OBJ_FlagsControlSet(0, 16777216);
+            }
+        }
+        else
+        {
+            break;
+        }
+    }
+}
+else
+{
+    objet_touche = 0;
+}
+if (!objet_touche)
+{
+    tv_temp = v_beam_sight * (des_f_laser_length + tf_deplacement);
+    tv_dest_pos = tv_last_pos_tmp;
+    tv_dest_pos += tv_temp;
+    if (tv_temp.z < 0 && @"GST_Global.gao" f_eau_hauteurZ + 10 > tv_dest_pos.z)  // GST_Global.gao = 0x710047BC
+    {
+        tf_water_Z = WTR_GetDif(tv_dest_pos).z;
+        if (tv_dest_pos.z < tf_water_Z)
+        {
+            objet_touche = OBJ_Me();
+            ti_flag_water_col = 1;
+            tv_col_normale = cvector(0, 0, 1);
+            tv_col_pos = tv_last_pos_tmp;
+            tv_col_pos.z = tf_water_Z;
+            tf_coef = MATH_AbsFloat(tv_temp.z);
+            tv_temp.z = 0;
+            tf_dist = MATH_VecNorm(tv_temp);
+            if (tf_dist)
+            {
+                tv_temp *= MATH_AbsFloat(tv_last_pos_tmp.z - tf_water_Z) / tf_coef;
+                tv_col_pos += tv_temp;
+            }
+        }
+    }
+}
+if (objet_touche)
+{
+    if (o_acteur_a_informer)
+    {
+        m_msg.msg_id = 77;
+        m_msg.msg_gao = objet_touche;
+        @o_acteur_a_informer MSG_Send(m_msg);
+    }
+    if (objet_touche == @"univers.oin" Perso_ID_actor[9] && !TIME_Elapsed(@objet_touche g_float_1E8, 0.5))  // univers.oin = 0x71003FF9
+    {
+        ti_flag_paf = 0;
+    }
+    else
+    {
+        ti_flag_paf = 1;
+    }
+    if (des_puissance != 8 && (!@objet_touche OBJ_CapaTest(512) && ti_flag_paf))
+    {
+        if (o_gao_axis_paf)
+        {
+            tv_axis = @o_gao_axis_paf OBJ_PosGet() - @objet_touche OBJ_PosGet();
+        }
+        else
+        {
+            tv_axis = v_beam_sight;
+        }
+        if (des_paf_chaleur)
+        {
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = des_puissance + 8 + 32;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_vec1 = tv_axis;
+            m_msg.msg_vec2 = OBJ_PosGet();
+            m_msg.msg_float1 = des_f_point_de_vie;
+            m_msg.msg_float2 = 1000;
+            @objet_touche MSG_Send(m_msg);
+        }
+        else
+        {
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = des_puissance + 8;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_vec1 = tv_axis;
+            m_msg.msg_vec2 = OBJ_PosGet();
+            m_msg.msg_float1 = des_f_point_de_vie;
+            m_msg.msg_float2 = 1000;
+            @objet_touche MSG_Send(m_msg);
+        }
+    }
+    if (!ti_flag_water_col)
+    {
+        ti_flag_water_col = @objet_touche COL_GMAT_FlagsGet(65535) & 16;
+        tv_col_pos = COL_RayObject_PosGet();
+        tv_col_normale = COL_RayObject_NormalGet();
+        if (MATH_VecNull(tv_col_pos))
+        {
+            tv_col_pos = @objet_touche OBJ_PosGet();
+        }
+        if (@objet_touche OBJ_FlagsIdentityTest(4))
+        {
+            tv_col_pos += @objet_touche DYN_SpeedGetVector() * TIME_GetDt();
+        }
+    }
+    if (ti_flag_water_col)
+    {
+        local_object_B8 = @"SFX_explosion.gao" OBJ_Duplicate(tv_col_pos);  // SFX_explosion.gao = 0x9E0031D5
+        local_message_BC.msg_id = 1;
+        local_message_BC.msg_int1 = 7;
+        local_message_BC.msg_float1 = 30;
+        local_message_BC.msg_float2 = 60;
+        local_message_BC.msg_vec1 = cvector(0.25, 0, -100000000000000.0);
+        @local_object_B8 MSG_Send(local_message_BC);
+        @local_object_B8 OBJ_SightSet(tv_col_normale);
+        @local_object_B8 g_color_54[1] = 0xFFFFFF;  // table_color in the duplicated object's model
+    }
+    else
+    {
+        spark = GFX_Add(9);
+        GFX_FlagSet(spark, 0, 1);
+        GFX_FlagSet(spark, 2, 1);
+        GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+        GFX_Setf(spark, 9001, des_f_laser_speed / 12);
+        GFX_Setf(spark, 9002, des_f_laser_speed / 8);
+        GFX_Setf(spark, 9003, 0.98);
+        GFX_Setf(spark, 9004, des_f_laser_width / 2);
+        GFX_Setf(spark, 9005, 0.2);
+        GFX_Setf(spark, 9006, 0.4);
+        GFX_Setf(spark, 9007, 2);
+        GFX_Setf(spark, 9008, 0.005);
+        GFX_Setf(spark, 9009, 0.2);
+        GFX_Setf(spark, 9010, 0.4);
+        GFX_Seti(spark, 9100, 10);
+        GFX_Seti(spark, 9101, COLOR_Blend(des_c_color, 0xFFFFFFFF, 0.5));
+        GFX_Seti(spark, 9102, 8 + 16);
+        GFX_Setv(spark, 9200, tv_col_pos);
+        GFX_Setv(spark, 9201, tv_col_normale);
+        GFX_Setv(spark, 9202, cvector(0, 0, -2));
+    }
+    halo = GFX_Add(21);
+    GFX_FlagSet(halo, 4, 1);
+    GFX_MaterialSet(halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(halo, 21002, des_f_laser_width * 2);
+    GFX_Seti(halo, 21103, 1);
+    GFX_Seti(halo, 21101, COLOR_Blend(des_c_color, 0xFFFFFFFF, 0.5));
+    GFX_Setf(halo, 21000, des_f_laser_width * 4);
+    GFX_Setv(halo, 21200, tv_col_pos);
+    GFX_Setf(halo, 21005, 0.1);
+    GFX_Seti(halo, 21100, 16);
+    GFX_LifeTimeSet(halo, 0.1);
+    f_time_spark = TIME_Get();
+    if (des_shield_rebound && objet_touche == "DUP_SFX_Sally_Shield.gao")  // DUP_SFX_Sally_Shield.gao = 0x260020F1
+    {
+        SND_RequestPlay(3, -1);
+        v_last_beam_pos = tv_col_pos;
+        tv_new_sight = tv_col_normale;
+        tf_dot_product = MATH_AbsFloat(MATH_VecDotProduct(tv_new_sight, OBJ_SightGet()));
+        if (tf_dot_product > 0.984808)  // gold's constant; cos 10 degrees rounded, not the nearest float
+        {
+            tv_new_sight = -OBJ_SightGet();
+        }
+        else
+        {
+            tv_new_sight *= 2 * tf_dot_product;
+            tv_new_sight += OBJ_SightGet();
+        }
+        OBJ_SightSet(tv_new_sight);
+        v_beam_sight = tv_new_sight;
+    }
+    else
+    {
+        if (i_rebound_nb >= des_i_rebound_nb || (!des_water_rebound && ti_flag_water_col) || @objet_touche OBJ_FlagsIdentityTest(2) || objet_touche == AI_MainActorGet(0))
+        {
+            i_flag_touche = 1;
+            if (des_residu && (!des_residu_mode || objet_touche == "DUP_SFX_Sally_Shield.gao"))  // DUP_SFX_Sally_Shield.gao = 0x260020F1
+            {
+                if (MATH_VecDotProduct(COL_NormalGet(65535), cvector(0, 0, 1)) < 0.5)
+                {
+                    @des_residu OBJ_Duplicate(tv_col_pos + cvector(0, 0, 0.2));
+                }
+            }
+            if (i_snd_req != -1)
+            {
+                SND_Destroy(i_snd_req);
+            }
+            i_snd_req = -1;
+            ti_snd = SND_RequestPlay(2, -1);
+            SND_VolSet(ti_snd, SND_VolGet(ti_snd) * MATH_RandFloat(snd_volmin, snd_volmax));
+            GFX_Setv(i_gfx_lightning, 1200, tv_col_pos - (des_f_laser_length * v_beam_sight));
+            GFX_Setv(i_gfx_lightning, 1201, tv_col_pos);
+            v_last_beam_pos = tv_col_pos;
+        }
+        else
+        {
+            SND_RequestPlay(3, -1);
+            v_last_beam_pos = tv_col_pos;
+            tv_new_sight = tv_col_normale;
+            tf_dot_product = MATH_AbsFloat(MATH_VecDotProduct(tv_new_sight, OBJ_SightGet()));
+            tv_new_sight *= 2 * tf_dot_product;
+            tv_new_sight += OBJ_SightGet();
+            OBJ_SightSet(tv_new_sight);
+            v_beam_sight = tv_new_sight;
+            GFX_Setv(i_gfx_lightning, 1200, tv_col_pos);
+            GFX_Setv(i_gfx_lightning, 1201, tv_col_pos + (des_f_laser_length * v_beam_sight));
+        }
+    }
+    i_rebound_nb++;
+}
+else
+{
+    GFX_Setv(i_gfx_lightning, 1200, v_last_beam_pos);
+    GFX_Setv(i_gfx_lightning, 1201, v_last_beam_pos + (v_beam_sight * des_f_laser_length));
+    GFX_Setv(i_gfx_idhalo, 21200, v_last_beam_pos + (v_beam_sight * (des_f_laser_length * 0.9)));
+}
+OBJ_PosSet(v_last_beam_pos);

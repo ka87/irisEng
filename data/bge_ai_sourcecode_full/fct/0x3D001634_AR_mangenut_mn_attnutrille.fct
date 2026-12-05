@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_temp;
+vector tv_temp;
+
+if (des_i_SF > 0)
+{
+    ti_temp = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_temp = 0;
+}
+if (!ti_temp)
+{
+    return;
+}
+if (!des_i_att_capa)
+{
+    ti_temp = @des_o_main g_int_34;
+    ti_temp = MATH_Modulo(ti_temp, 9);
+    tv_temp = @des_o_main OBJ_SightGet();
+    MATH_VecSetHorzNormalize(tv_temp);
+    tv_temp = MATH_VecRotate(tv_temp, cvector(0, 0, 1), 6.283185 / 9 * ti_temp);   // gold's constant; 2*pi rounded, not the nearest float
+    tv_temp *= 0.08;
+    v_pos_sort = @des_o_main MATH_VecGlobalToLocal(tv_temp);
+    ti_temp++;
+    @des_o_main g_int_34 = ti_temp;
+}
+else
+{
+    v_pos_sort = cvector(0, 0, 0);
+}
+OBJ_CapaSet(0, 1);
+OBJ_CapaSet(0, 2);
+if (!des_i_att_capa)
+{
+    TIME_Wait(0.01);
+}
+AI_TrackCurChange("AR_mangenut_mn_sort");   // AR_mangenut_mn_sort = 0x3D001641

@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sender;
+
+i_current_mode = 0;
+if (i_current_mode != i_old_mode)
+{
+    MSG_Clear();
+    i_old_mode = i_current_mode;
+    COL_ColSetActivationSet(0, 1);
+    COL_ColMapActivationSet(-1, 0);
+    ANI_ShapeSelect(1, 254);
+    f_freq_bulbanim = 3;
+    o_me.des_flags &= ~2097152;
+    f_max_morph = 0.5;
+    tag_change_type = 0;
+}
+AI_Execute("testiman_tm_exec_FM");  // testiman_tm_exec_FM = 0x260031BE
+local_int_4 = o_me.des_flags;
+local_int_4 &= ~536870912;
+local_int_4 |= 0x80000000 + 0x40000000;
+o_me.des_flags = local_int_4;
+t_msg = MSG_Get();
+if (t_msg.msg_id == 38)
+{
+    o_peyj = @"univers.oin" Perso_ID_actor[@"univers.oin" Perso_ID_Companion];  // univers.oin = 0x71003FF9
+    if (@"univers.oin" Perso_ID_Companion == 0)
+    {
+        t_msg.msg_id = 6;
+        t_msg.msg_int1 = 5;
+        t_msg.msg_int2 = 5;
+        t_msg.msg_float1 = 0;
+        t_msg.msg_float2 = 2.5;
+        t_msg.msg_vec1 = cvector(0, 0, 0);
+        t_msg.msg_vec2 = @o_peyj OBJ_SightGet() * 0.0001 + cvector(0, 0, 2);
+    }
+    else
+    {
+        t_msg.msg_id = 38;
+        t_msg.msg_int1 = 0;
+        t_msg.msg_int2 = 0;
+        t_msg.msg_float1 = 4;
+        t_msg.msg_float2 = 0;
+        t_msg.msg_vec1 = cvector(0, 0, 0);
+        t_msg.msg_vec2 = cvector(0, 0, 0);
+    }
+    t_msg.msg_sender = o_peyj;
+    t_msg.msg_gao = o_peyj;
+    @o_peyj MSG_Send(t_msg);
+}
+if (t_msg.msg_id == 37)
+{
+    if (t_msg.msg_int1 & 1073741824)
+    {
+        SND_RequestPlayRandomFreq(5, -1, 0.95, 1.05);
+        AI_TrackCurChangeNow("testiman_tm_rouge_bulbe");  // testiman_tm_rouge_bulbe = 0x260031BA
+    }
+    else
+    {
+        SND_RequestPlayRandomFreq(7, -1, 0.95, 1.05);
+        if (!(t_msg.msg_int1 & 33554432))
+        {
+            to_sender = t_msg.msg_sender;
+            if (to_sender == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+            {
+                t_msg.msg_id = 94;
+                t_msg.msg_int1 = 25;
+                t_msg.msg_vec1 = OBJ_PosGet() - @to_sender OBJ_PosGet();
+                @to_sender MSG_Send(t_msg);
+            }
+        }
+    }
+}

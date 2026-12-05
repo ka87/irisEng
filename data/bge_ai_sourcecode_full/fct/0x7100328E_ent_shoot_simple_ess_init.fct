@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object t_object;
+
+DYN_On();
+f_time = TIME_Get();
+if (o_locked_perso)
+{
+    DYN_SpeedSetVector(MATH_VecLocalToGlobal(cvector(0, -f_speed, 0)));
+    AI_TrackCurChangeNow("ent_shoot_simple_ess_tete_chercheuse");  // ent_shoot_simple_ess_tete_chercheuse = 0x04000818
+}
+else
+{
+    DYN_SpeedSetVector(MATH_VecLocalToGlobal(cvector(0, -f_speed - 100, 0)));
+    AI_TrackCurChangeNow("ent_shoot_simple_ess_go");  // ent_shoot_simple_ess_go = 0x7100328F
+}

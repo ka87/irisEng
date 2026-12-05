@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dial_sizex;
+float tf_dial_sizey;
+float tf_charsize;
+float tf_pos_dialog_x;
+vector tv_pos_dialog;
+
+if (f_duree_affichage > 0)
+{
+    f_duree_affichage -= TIME_GetDt();
+}
+else
+{
+    if (f_duree_affichage < 0)
+    {
+        i_affiche = 0;
+    }
+}
+if (i_affiche)
+{
+    if (i_index_ligne != i_index_ligne_old)
+    {
+        v_pos_text = cvector(0.5, (0.9 * v_pos_text.y) - v_taille_ligne.y, 0);
+    }
+    OBJ_TextPivotSet(0, v_pos_text);
+    if (i_IconMode)
+    {
+        tv_pos_dialog = v_pos_text;
+        tv_pos_dialog.x -= (v_taille_ligne.x / 2) + 0.01;
+        if (i_IconMode == 1)
+        {
+            tv_pos_dialog.y += v_taille_ligne.y / 2;
+        }
+        OBJ_TextPivotSet(1, tv_pos_dialog);
+    }
+    if (i_alpha < 255)
+    {
+        i_alpha += 10 * (TIME_GetDt() * 60);
+        if (i_alpha >= 255)
+        {
+            i_alpha = 255;
+        }
+    }
+    OBJ_TextColorSet(0, 0, -1, i_alpha * 0x1010101);
+    OBJ_TextColorSet(1, 0, -1, i_alpha * 0x1010101);
+}
+else
+{
+    if (i_alpha >= 0)
+    {
+        i_alpha -= 10 * (TIME_GetDt() * 60);
+        if (i_alpha < 0)
+        {
+            i_alpha = 0;
+            i_index_ligne_old = -1;
+            OBJ_TextSet(0, "");
+            OBJ_TextSet(1, "");
+            AI_TrackCurStop();
+            return;
+        }
+        OBJ_TextColorSet(0, 0, -1, i_alpha * 0x1010101);
+        OBJ_TextColorSet(1, 0, -1, i_alpha * 0x1010101);
+    }
+}
+i_index_ligne_old = i_index_ligne;

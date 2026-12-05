@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_o_BV_zone = "ZONE_combat_XB24.gao";  // flags 0xBD33; ZONE_combat_XB24.gao = 0x620014D9
+network n_net = "waylink_NET_XB24_WP00.gao";  // flags 0x3D1D; waylink_NET_XB24_WP00.gao = 0xC100CD08
+int des_resistance = 200;  // flags 0xBD3A
+object des_o_Object = "ACC_Pass_triangle_X1.gao";  // flags 0x3DA0; ACC_Pass_triangle_X1.gao = 0xC100206E
+object acteur_musique_fight = "SND_Musique_Fight_XB24_Solo.gao";  // flags 0x3D26; SND_Musique_Fight_XB24_Solo.gao = 0x26000D02
+float des_f_clignoting_delay = 1.0;  // flags 0xBB77
+object des_o_WP_fuite = "ZONE_repli_XB24_1.gao";  // flags 0xBDBA; ZONE_repli_XB24_1.gao = 0xBF001F40
+object des_o_BV_detection = "ZONE_XB_Detection.gao";  // flags 0x3D34; ZONE_XB_Detection.gao = 0x72004847
+float des_f_degat_baffe = 10.0;  // flags 0x3D20
+float des_f_fight_distance = 10.0;  // flags 0x3D21
+int des_SF_death = 2016;  // flags 0x3D21
+float des_f_degat_roulade = 10.0;

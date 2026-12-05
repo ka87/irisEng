@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int active_dans_bv;  // flags 0x4F78
+saveal reinit private object acteur_a_detecter = "PNJ_Cyclopeus.gao";  // flags 0x0065; PNJ_Cyclopeus.gao = 0xE600207F
+int ne_fait_qu_activer = 1;  // flags 0x7874
+int i_bv_pivot = 1;  // flags 0x6400
+object object_a_activer1 = "TEST2_CAM_Avant_PNJ_Cyclope.gao";  // TEST2_CAM_Avant_PNJ_Cyclope.gao = 0x10003B89

@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_hit_object;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+}
+if (COL_CollideType(64))
+{
+    to_hit_object = COL_ObjectGet(64);
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = 6 + 262144;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = @to_hit_object OBJ_PosGet() - OBJ_PosGet();
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 1000;
+    @to_hit_object MSG_Send(m_msg);
+}
+if (COL_CollideType(128))
+{
+    to_hit_object = COL_ObjectGet(128);
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = 6 + 262144;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = @to_hit_object OBJ_PosGet() - OBJ_PosGet();
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 1000;
+    @to_hit_object MSG_Send(m_msg);
+}
+AI_Execute("Bouee_Anti_Aircraft_BAA_exec_interception");  // Bouee_Anti_Aircraft_BAA_exec_interception = 0x72004B26

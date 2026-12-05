@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_after = 0;
+f_transparency_coef += 0.5 * TIME_GetDt();
+if (f_prog > 3)
+{
+    f_transparency_coef1 += 0.5 * TIME_GetDt();
+}
+if (f_prog > 9)
+{
+    f_prog += f_speed * TIME_GetDt() * 0.3;
+}
+else
+{
+    f_prog += f_speed * TIME_GetDt();
+}
+if (f_prog > 10)
+{
+    f_prog = 10;
+}
+OBJ_MorphProgSet(0, f_prog);
+f_scale_spark = MATH_FloatBlend(f_scale_spark, 5, 3 * TIME_GetDt());
+if (des_spark)
+{
+    GFX_Setf(i_Gfx, 9007, f_scale_spark);
+}
+if (f_transparency_coef > 0.95)
+{
+    OBJ_Destroy();
+}

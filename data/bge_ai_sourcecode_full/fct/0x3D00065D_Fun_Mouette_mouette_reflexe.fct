@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float time;
+
+if (des_i_always_visible)
+{
+    return;
+}
+time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (f_time_couche < time)
+{
+    if (OBJ_LodVisGet() == 0)
+    {
+        i_ishere = 0;
+    }
+}
+else
+{
+    if (f_time_leve < time)
+    {
+        if (OBJ_LodVisGet() == 0)
+        {
+            i_ishere = 1;
+        }
+    }
+}
+if (i_forcehide)
+{
+    i_ishere = 0;
+    i_forcehide = 0;
+}
+if (i_ishere)
+{
+    if (i_washere != i_ishere)
+    {
+        OBJ_FlagInvisibleSet(0);
+    }
+    if (TIME_Elapsed(f_snd_time, f_snd_delay))
+    {
+        f_snd_delay = MATH_RandFloat(2, 4);
+        f_snd_time = TIME_Get();
+        SND_RequestPlay(MATH_RandInt(0, 2), -1);
+    }
+}
+else
+{
+    OBJ_FlagInvisibleSet(1);
+    f_snd_time = TIME_Get();
+}
+i_washere = i_ishere;

@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+int ti_loop;
+vector tv_vec;
+object to_comp;
+
+if (COL_CollideType(65536 + 128))
+{
+    tv_vec = COL_NormalGet(65536 + 128);
+    DBG_RenderVector(OBJ_PosGet() + cvector(0, 0, 1.0), tv_vec, 16711680);
+    if (@"GST_Global.gao" f_joy_norm && MATH_VecDotProduct(@"GST_Global.gao" v_joy_camera_normalized, -tv_vec) > 0)  // GST_Global.gao = 0x710047BC
+    {
+        DYN_FlagsSet(8388608, 0);
+        if (!i_st_on_corner)
+        {
+            f_joy_norm = 0;
+        }
+        else
+        {
+            i_st_on_corner--;
+        }
+    }
+    else
+    {
+        i_st_on_corner = 5;
+    }
+}
+else
+{
+    i_st_on_corner = 5;
+}

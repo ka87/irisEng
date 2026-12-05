@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_method == 1)
+{
+    MAT_ConstantSet(c_sauve_color, 0);
+}
+else
+{
+    if (des_i_method == 2)
+    {
+        MAT_MT_SetLocalAlpha(des_i_No_Mat, des_i_No_Layer, c_sauve_color);
+    }
+    else
+    {
+        MAT_DiffuseSet(c_sauve_color, 0);
+    }
+}

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_scale;
+float tf_coef;
+int ti_unused;
+
+f_temps += TIME_GetDt();
+tf_coef = des_f_vitesse * f_temps;
+if (tf_coef < 0.98)
+{
+    tv_scale = MATH_VecBlend(v_bank_start, cvector(0, 0, 0), tf_coef);
+}
+else
+{
+    OBJ_Destroy();
+}
+OBJ_ScaleSet(tv_scale);

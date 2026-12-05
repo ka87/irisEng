@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_id_req;
+
+f_rebours = des_i_comptarebours;
+f_temps_rebours = des_f_delai_rebours / des_i_comptarebours;
+local_int_8 = -1;
+for (local_int_4 = 0; local_int_4 < 8; local_int_4++)
+{
+    if (!@"INV_manager.gao" ao_GameText[local_int_4])  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_8 = local_int_4;
+        break;
+    }
+    if (@"INV_manager.gao" ao_GameText[local_int_4] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_8 = local_int_4;
+        break;
+    }
+}
+if (local_int_8 != -1)
+{
+    @"INV_manager.gao" ao_GameText[local_int_8] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+}
+GFX_AddSorted(17, 90 + 1);
+GFX_FlagSet(90 + 1, 0, 1);
+GFX_FlagSet(90 + 1, 2, 1);
+OBJ_TextFlagSet(0, 16 + 5);
+OBJ_TextFloatSet(0, f_rebours, 0);
+OBJ_TextPivotSet(0, cvector(0.5, 0.5, 0));
+OBJ_TextColorSet(0, 0, -1, 0xFF00BBFF);
+OBJ_TextPageSet(0, 0, -1, 1, -1);
+OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+i_Effect = OBJ_TextEffectAdd(12, 0, 0, -1);
+OBJ_TextEffectSetf(i_Effect, 1150, f_temps_rebours / 2);
+OBJ_TextEffectSetf(i_Effect, 1151, 32);
+f_time_bip = TIME_Get();
+i_id_req = -1;
+OBJ_CapaSet(0, -1);
+OBJ_CapaSet(1 << f_rebours, 0);
+AI_TrackCurChangeNow("Chrono_rebours_chr_rebours");  // Chrono_rebours_chr_rebours = 0x35008463

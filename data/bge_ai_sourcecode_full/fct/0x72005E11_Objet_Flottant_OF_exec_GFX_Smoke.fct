@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+vector tv_wind;
+float tf_coef;
+
+if (des_i_settings != 2)
+{
+    return;
+}
+if (!des_energie || OBJ_FlagsControlGet() & 131072)
+{
+    if (GFX_Smoke != -1)
+    {
+        GFX_Seti(GFX_Smoke, 13106, 0);
+        GFX_Smoke = -1;
+    }
+    return;
+}
+if (des_energie == 6)
+{
+    return;
+}
+if (GFX_Smoke == -1)
+{
+    GFX_Smoke = GFX_Add(13);
+    GFX_Seti(GFX_Smoke, 13100, 100);
+    GFX_Seti(GFX_Smoke, 13106, 50000000000);
+    GFX_MaterialSet(GFX_Smoke, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Smoke, 13101, 7);
+    GFX_Setf(GFX_Smoke, 13003, 0.35);
+    GFX_Setf(GFX_Smoke, 13004, 0.65);
+    GFX_Setf(GFX_Smoke, 13000, 0.5);
+    GFX_Setf(GFX_Smoke, 13001, 1.0);
+    GFX_Setf(GFX_Smoke, 13002, 0.0001);
+    GFX_Setf(GFX_Smoke, 13007, 10.0);
+    GFX_Setv(GFX_Smoke, 13203, cvector(0.01, 0.01, 0.0));
+    GFX_FlagSet(GFX_Smoke, 0, 1);
+    GFX_FlagSet(GFX_Smoke, 2, 1);
+    GFX_Setf(GFX_Smoke, 13012, 0.25);
+    GFX_Setf(GFX_Smoke, 13008, 0.04);
+    GFX_Setf(GFX_Smoke, 13009, 4.0);
+    GFX_Setf(GFX_Smoke, 13010, 10.0);
+    GFX_Setf(GFX_Smoke, 13005, 1.5);
+    GFX_Setf(GFX_Smoke, 13006, 2.5);
+    GFX_Seti(GFX_Smoke, 13103, 0);
+    GFX_Seti(GFX_Smoke, 13105, 1052688);
+}
+tf_coef = des_energie;
+tf_coef /= 5.0;
+GFX_Seti(GFX_Smoke, 13104, COLOR_Blend(0x80101010, 269488144, tf_coef));
+tv_wind = cvector(0, 0, 0);
+GFX_Setv(GFX_Smoke, 13204, tv_wind);
+GFX_Setv(GFX_Smoke, 13200, OBJ_PosGet() + (3.0 * OBJ_BankingGet()));
+GFX_Setv(GFX_Smoke, 13207, OBJ_HorizonGet() * 4.0);
+GFX_Setv(GFX_Smoke, 13208, OBJ_SightGet() * 4.0);
+tv_point_A = cvector(0.0, 0.0, 10.0);
+tv_point_B = tv_point_A;
+tv_point_A -= cvector(5.0, 5.0, 5.0);
+tv_point_B += cvector(5.0, 5.0, 5.0);
+tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+GFX_Setv(GFX_Smoke, 13201, tv_vol_min);
+GFX_Setv(GFX_Smoke, 13202, tv_vol_max);

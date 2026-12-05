@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 38 model variable(s)
+
+// declaration order: 1 25 32 3 4 22 5 6 14 7 13 15 23 18 21 2 8 33 26 10 27 34 29 35 11 36 19 24 16 20 17 37 31 38 30 9 12 28
+
+int Indice_de_lobjet;  // flags 0x000A
+float f_distance_propose_action = 1.0;
+int SF_objet_deja_recupere;  // flags 0x0008
+int SF_objet_recuperable;  // flags 0x0008
+int SV_objet_recuperable_position = -1;  // flags 0x0008
+float des_f_OffsetZ = 0.0949999988079071;  // flags 0x0008
+int des_i_saute_dans_linventaire = 1;  // flags 0x000A
+float des_f_life_time;  // flags 0x0008
+int des_i_interdire_en_fight = 1;  // flags 0x000A
+int des_i_prio_action = 27;  // flags 0x0008
+int i_chute_avec_rebond;  // flags 0x000A
+int des_halo;  // flags 0x0002
+int des_halo_extrude_axe = 1;  // flags 0x0002
+int des_halo_extrude_sens = 1;  // flags 0x0002
+float des_halo_radius = 0.3499999940395355;
+float des_halo_extrude = 20.0;
+float des_halo_angle = 1.5;
+int des_halo_number = 1;
+color des_halo_couleur = 0x0000FF00;
+vector des_v_halo_offset = cvector(0.0, -0.03, 0.05);
+private int i_chute_termine;  // flags 0x0003
+private int i_reflex_prio_contextuel;  // flags 0x0009
+private int i_nbr_dobjets;  // flags 0x0009
+private float f_time_start;
+private int i_snd_pas_nutrille = -1;
+private int i_snd_play;  // flags 0x0003
+private float f_snd_vol;
+private vector v_pos_init;
+private float px;
+private float py;
+private float f_time;
+private float f_alfa;
+private int i_rebond;
+private vector v_axe;
+private int i_plus_de_place;  // flags 0x0003
+private float f_time_place;
+private int GFX_Halo = -1;
+private float f_angle_halo;
+
+function track2 = "get_object_on_ground_goog_init";  // get_object_on_ground_goog_init = 0x7100CAFA

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+float des_f_dist_propose_kick = 1.0;  // flags 0x656A
+object des_o_active = "Mouche4_placard@62b8114.gao";  // Mouche4_placard@62b8114.gao = 0x3D003AD0

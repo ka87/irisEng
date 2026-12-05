@@ -1,0 +1,2337 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_passager_aircraft;
+int ti_passager_enterprise;
+
+ti_passager_aircraft = @"univers.oin" Perso_ID_passengers_list[10];  // univers.oin = 0x71003FF9
+ti_passager_enterprise = @"univers.oin" Perso_ID_passengers_list[9];  // univers.oin = 0x71003FF9
+@"univers.oin" f_sally_fric = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_inventaire_max[8] = 18;  // univers.oin = 0x71003FF9
+if (0 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (0 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 0 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][0] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 0;
+    local_int_8 = @"univers.oin" objet_status[0] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[0] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 0;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (0 == 28 && 8 < 9 || (0 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (28 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (28 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 28 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][28] = MATH_FloatMin(2, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 28;
+    local_int_8 = @"univers.oin" objet_status[28] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[28] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 28;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (28 == 28 && 8 < 9 || (28 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (34 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (34 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 34 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][34] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 34;
+    local_int_8 = @"univers.oin" objet_status[34] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[34] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 34;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (34 == 28 && 8 < 9 || (34 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (6 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (6 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 6 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][6] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 6;
+    local_int_8 = @"univers.oin" objet_status[6] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[6] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 6;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (6 == 28 && 8 < 9 || (6 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (29 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (29 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 29 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][29] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 29;
+    local_int_8 = @"univers.oin" objet_status[29] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[29] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 29;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (29 == 28 && 8 < 9 || (29 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (22 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (22 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 22 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][22] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 22;
+    local_int_8 = @"univers.oin" objet_status[22] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[22] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 22;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (22 == 28 && 8 < 9 || (22 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (21 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (21 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 21 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][21] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 21;
+    local_int_8 = @"univers.oin" objet_status[21] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[21] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 21;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (21 == 28 && 8 < 9 || (21 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (10 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (10 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 10 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][10] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 10;
+    local_int_8 = @"univers.oin" objet_status[10] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[10] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 10;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (10 == 28 && 8 < 9 || (10 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (1103 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (1103 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 1103 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][1103] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 1103;
+    local_int_8 = @"univers.oin" objet_status[1103] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[1103] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 1103;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (1103 == 28 && 8 < 9 || (1103 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (1102 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (1102 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 1102 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][1102] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 1102;
+    local_int_8 = @"univers.oin" objet_status[1102] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[1102] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 1102;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (1102 == 28 && 8 < 9 || (1102 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (1101 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (1101 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 1101 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][1101] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 1101;
+    local_int_8 = @"univers.oin" objet_status[1101] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[1101] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 1101;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (1101 == 28 && 8 < 9 || (1101 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (1104 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (1104 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 1104 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][1104] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 1104;
+    local_int_8 = @"univers.oin" objet_status[1104] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[1104] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 1104;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (1104 == 28 && 8 < 9 || (1104 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (1111 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (1111 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 1111 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][1111] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 1111;
+    local_int_8 = @"univers.oin" objet_status[1111] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[1111] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 1111;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (1111 == 28 && 8 < 9 || (1111 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (30 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (30 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 30 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[8][30] = MATH_FloatMin(2, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 30;
+    local_int_8 = @"univers.oin" objet_status[30] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[30] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][local_int_8] = 30;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (30 == 28 && 8 < 9 || (30 == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (1 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (1 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 1 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[0][1] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 1;
+    local_int_8 = @"univers.oin" objet_status[1] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[1] & 65535 & (1 << 0))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[0][local_int_8] = 1;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 0;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (1 == 28 && 0 < 9 || (1 == 14 && 0 >= 9))
+{
+    if (0 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[0] = 2 + @"univers.oin" objet_inventaire[0][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[0] > @"univers.oin" Perso_ID_Energie_max[0])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[0] = @"univers.oin" Perso_ID_Energie_max[0];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[0] = 2 + @"univers.oin" objet_inventaire[0][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[0] > @"univers.oin" Perso_ID_Energie_max[0])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[0] = @"univers.oin" Perso_ID_Energie_max[0];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (28 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (28 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 28 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[0][28] = MATH_FloatMin(2, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 28;
+    local_int_8 = @"univers.oin" objet_status[28] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[28] & 65535 & (1 << 0))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[0][local_int_8] = 28;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 0;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (28 == 28 && 0 < 9 || (28 == 14 && 0 >= 9))
+{
+    if (0 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[0] = 2 + @"univers.oin" objet_inventaire[0][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[0] > @"univers.oin" Perso_ID_Energie_max[0])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[0] = @"univers.oin" Perso_ID_Energie_max[0];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[0] = 2 + @"univers.oin" objet_inventaire[0][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[0] > @"univers.oin" Perso_ID_Energie_max[0])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[0] = @"univers.oin" Perso_ID_Energie_max[0];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (30 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (30 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 30 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[0][30] = MATH_FloatMin(3, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 30;
+    local_int_8 = @"univers.oin" objet_status[30] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[30] & 65535 & (1 << 0))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[0][local_int_8] = 30;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 0;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (30 == 28 && 0 < 9 || (30 == 14 && 0 >= 9))
+{
+    if (0 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[0] = 2 + @"univers.oin" objet_inventaire[0][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[0] > @"univers.oin" Perso_ID_Energie_max[0])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[0] = @"univers.oin" Perso_ID_Energie_max[0];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[0] = 2 + @"univers.oin" objet_inventaire[0][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[0] > @"univers.oin" Perso_ID_Energie_max[0])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[0] = @"univers.oin" Perso_ID_Energie_max[0];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (35 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (35 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 35 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[1][35] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 35;
+    local_int_8 = @"univers.oin" objet_status[35] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[35] & 65535 & (1 << 1))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[1][local_int_8] = 35;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 1;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (35 == 28 && 1 < 9 || (35 == 14 && 1 >= 9))
+{
+    if (1 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[1] = 2 + @"univers.oin" objet_inventaire[1][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[1] > @"univers.oin" Perso_ID_Energie_max[1])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[1] = @"univers.oin" Perso_ID_Energie_max[1];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[1] = 2 + @"univers.oin" objet_inventaire[1][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[1] > @"univers.oin" Perso_ID_Energie_max[1])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[1] = @"univers.oin" Perso_ID_Energie_max[1];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (28 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (28 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 28 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[1][28] = MATH_FloatMin(2, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 28;
+    local_int_8 = @"univers.oin" objet_status[28] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[28] & 65535 & (1 << 1))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[1][local_int_8] = 28;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 1;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (28 == 28 && 1 < 9 || (28 == 14 && 1 >= 9))
+{
+    if (1 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[1] = 2 + @"univers.oin" objet_inventaire[1][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[1] > @"univers.oin" Perso_ID_Energie_max[1])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[1] = @"univers.oin" Perso_ID_Energie_max[1];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[1] = 2 + @"univers.oin" objet_inventaire[1][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[1] > @"univers.oin" Perso_ID_Energie_max[1])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[1] = @"univers.oin" Perso_ID_Energie_max[1];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (30 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (30 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 30 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[1][30] = MATH_FloatMin(3, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 30;
+    local_int_8 = @"univers.oin" objet_status[30] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[30] & 65535 & (1 << 1))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[1][local_int_8] = 30;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 1;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (30 == 28 && 1 < 9 || (30 == 14 && 1 >= 9))
+{
+    if (1 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[1] = 2 + @"univers.oin" objet_inventaire[1][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[1] > @"univers.oin" Perso_ID_Energie_max[1])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[1] = @"univers.oin" Perso_ID_Energie_max[1];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[1] = 2 + @"univers.oin" objet_inventaire[1][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[1] > @"univers.oin" Perso_ID_Energie_max[1])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[1] = @"univers.oin" Perso_ID_Energie_max[1];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (42 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (42 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 42 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[10][42] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 42;
+    local_int_8 = @"univers.oin" objet_status[42] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[42] & 65535 & (1 << 10))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[10][local_int_8] = 42;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 10;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (42 == 28 && 10 < 9 || (42 == 14 && 10 >= 9))
+{
+    if (10 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (38 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (38 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 38 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[10][38] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 38;
+    local_int_8 = @"univers.oin" objet_status[38] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[38] & 65535 & (1 << 10))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[10][local_int_8] = 38;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 10;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (38 == 28 && 10 < 9 || (38 == 14 && 10 >= 9))
+{
+    if (10 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (36 >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (36 - 1100);  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 36 - 1100;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" objet_inventaire[10][36] = MATH_FloatMin(1, 99);  // univers.oin = 0x71003FF9
+    local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_C g_int_1C0 = 36;
+    local_int_8 = @"univers.oin" objet_status[36] & 117440512;  // univers.oin = 0x71003FF9
+    local_int_8 >>= 24;
+    if (local_int_8 != 7)
+    {
+        if (@"univers.oin" objet_status[36] & 65535 & (1 << 10))  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[10][local_int_8] = 36;  // univers.oin = 0x71003FF9
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 10;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (36 == 28 && 10 < 9 || (36 == 14 && 10 >= 9))
+{
+    if (10 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (ti_passager_aircraft & (1 << 1))
+{
+    @"univers.oin" Perso_ID_status[1] = 2;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[1] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_passengers_list[10] |= 1 << 1;  // univers.oin = 0x71003FF9
+}
+else
+{
+    if (ti_passager_enterprise & (1 << 1))
+    {
+        @"univers.oin" Perso_ID_status[1] = 2;  // univers.oin = 0x71003FF9
+        @"univers.oin" Perso_ID_world_ID[1] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+        @"univers.oin" Perso_ID_passengers_list[9] |= 1 << 1;  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_status[1] = 0;  // univers.oin = 0x71003FF9
+        @"univers.oin" Perso_ID_world_ID[1] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+    }
+}
+@"univers.oin" Perso_ID_status[0] = 3;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_world_ID[0] = 180;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_status[9] = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_world_ID[9] = 31;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_pos[9] = cvector(107.5999984741211, 3.450000047683716, 12.729999542236328);  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_sight[9] = cvector(0, -1, 0);  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_passengers_list[9] = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_Energie_max[9] = 60;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_Energie_courante[9] = 60;  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_inventaire_max[9] = 24;  // univers.oin = 0x71003FF9
+if (41 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 41);  // univers.oin = 0x71003FF9
+}
+if (54 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 54);  // univers.oin = 0x71003FF9
+}
+if (80 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 80);  // univers.oin = 0x71003FF9
+}
+if (81 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 81);  // univers.oin = 0x71003FF9
+}
+if (82 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 82);  // univers.oin = 0x71003FF9
+}
+if (84 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 84);  // univers.oin = 0x71003FF9
+}
+if (88 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 88);  // univers.oin = 0x71003FF9
+}
+if (120 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 120);  // univers.oin = 0x71003FF9
+}
+if (122 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 122);  // univers.oin = 0x71003FF9
+}
+if (123 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 123);  // univers.oin = 0x71003FF9
+}
+if (124 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 124);  // univers.oin = 0x71003FF9
+}
+if (126 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 126);  // univers.oin = 0x71003FF9
+}
+if (520 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 520);  // univers.oin = 0x71003FF9
+}
+if (700 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 700);  // univers.oin = 0x71003FF9
+}
+if (701 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 701);  // univers.oin = 0x71003FF9
+}
+if (702 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 702);  // univers.oin = 0x71003FF9
+}
+if (703 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 703);  // univers.oin = 0x71003FF9
+}
+if (704 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 704);  // univers.oin = 0x71003FF9
+}
+if (706 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 706);  // univers.oin = 0x71003FF9
+}
+if (707 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 707);  // univers.oin = 0x71003FF9
+}
+if (708 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 708);  // univers.oin = 0x71003FF9
+}
+if (709 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 709);  // univers.oin = 0x71003FF9
+}
+if (721 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 721);  // univers.oin = 0x71003FF9
+}
+if (727 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 727);  // univers.oin = 0x71003FF9
+}
+if (728 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 728);  // univers.oin = 0x71003FF9
+}
+if (729 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 729);  // univers.oin = 0x71003FF9
+}
+if (823 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 823);  // univers.oin = 0x71003FF9
+}
+if (910 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 910);  // univers.oin = 0x71003FF9
+}
+if (911 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 911);  // univers.oin = 0x71003FF9
+}
+if (912 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 912);  // univers.oin = 0x71003FF9
+}
+if (913 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 913);  // univers.oin = 0x71003FF9
+}
+if (914 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 914);  // univers.oin = 0x71003FF9
+}
+if (915 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 915);  // univers.oin = 0x71003FF9
+}
+if (950 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 950);  // univers.oin = 0x71003FF9
+}
+if (952 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 952);  // univers.oin = 0x71003FF9
+}
+if (956 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 956);  // univers.oin = 0x71003FF9
+}
+if (1000 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1000);  // univers.oin = 0x71003FF9
+}
+if (1001 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1001);  // univers.oin = 0x71003FF9
+}
+if (1003 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1003);  // univers.oin = 0x71003FF9
+}
+if (1004 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1004);  // univers.oin = 0x71003FF9
+}
+if (1011 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1011);  // univers.oin = 0x71003FF9
+}
+if (1100 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1100);  // univers.oin = 0x71003FF9
+}
+if (1101 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1101);  // univers.oin = 0x71003FF9
+}
+if (1102 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1102);  // univers.oin = 0x71003FF9
+}
+if (1104 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1104);  // univers.oin = 0x71003FF9
+}
+if (1105 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1105);  // univers.oin = 0x71003FF9
+}
+if (1106 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1106);  // univers.oin = 0x71003FF9
+}
+if (1121 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1121);  // univers.oin = 0x71003FF9
+}
+if (1122 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1122);  // univers.oin = 0x71003FF9
+}
+if (1127 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1127);  // univers.oin = 0x71003FF9
+}
+if (1129 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1129);  // univers.oin = 0x71003FF9
+}
+if (1130 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1130);  // univers.oin = 0x71003FF9
+}
+if (1134 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1134);  // univers.oin = 0x71003FF9
+}
+if (1200 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1200);  // univers.oin = 0x71003FF9
+}
+if (1201 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1201);  // univers.oin = 0x71003FF9
+}
+if (1202 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1202);  // univers.oin = 0x71003FF9
+}
+if (1203 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1203);  // univers.oin = 0x71003FF9
+}
+if (1204 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1204);  // univers.oin = 0x71003FF9
+}
+if (1205 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1205);  // univers.oin = 0x71003FF9
+}
+if (1206 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1206);  // univers.oin = 0x71003FF9
+}
+if (1207 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1207);  // univers.oin = 0x71003FF9
+}
+if (1208 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1208);  // univers.oin = 0x71003FF9
+}
+if (1209 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1209);  // univers.oin = 0x71003FF9
+}
+if (1210 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1210);  // univers.oin = 0x71003FF9
+}
+if (1211 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1211);  // univers.oin = 0x71003FF9
+}
+if (1212 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1212);  // univers.oin = 0x71003FF9
+}
+if (1213 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1213);  // univers.oin = 0x71003FF9
+}
+if (1214 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1214);  // univers.oin = 0x71003FF9
+}
+if (1215 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1215);  // univers.oin = 0x71003FF9
+}
+if (1216 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1216);  // univers.oin = 0x71003FF9
+}
+if (1217 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1217);  // univers.oin = 0x71003FF9
+}
+if (1218 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1218);  // univers.oin = 0x71003FF9
+}
+if (1219 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1219);  // univers.oin = 0x71003FF9
+}
+if (1220 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1220);  // univers.oin = 0x71003FF9
+}
+if (1221 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1221);  // univers.oin = 0x71003FF9
+}
+if (1222 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1222);  // univers.oin = 0x71003FF9
+}
+if (1223 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1223);  // univers.oin = 0x71003FF9
+}
+if (1224 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1224);  // univers.oin = 0x71003FF9
+}
+if (1225 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1225);  // univers.oin = 0x71003FF9
+}
+if (1226 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1226);  // univers.oin = 0x71003FF9
+}
+if (1227 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1227);  // univers.oin = 0x71003FF9
+}
+if (1228 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1228);  // univers.oin = 0x71003FF9
+}
+if (1229 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1229);  // univers.oin = 0x71003FF9
+}
+if (1230 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1230);  // univers.oin = 0x71003FF9
+}
+if (1266 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1266);  // univers.oin = 0x71003FF9
+}
+if (1267 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1267);  // univers.oin = 0x71003FF9
+}
+if (1268 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1268);  // univers.oin = 0x71003FF9
+}
+if (1269 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1269);  // univers.oin = 0x71003FF9
+}
+if (1270 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1270);  // univers.oin = 0x71003FF9
+}
+if (1271 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1271);  // univers.oin = 0x71003FF9
+}
+if (1272 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1272);  // univers.oin = 0x71003FF9
+}
+if (1273 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1273);  // univers.oin = 0x71003FF9
+}
+if (1274 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1274);  // univers.oin = 0x71003FF9
+}
+if (1275 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1275);  // univers.oin = 0x71003FF9
+}
+if (1276 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1276);  // univers.oin = 0x71003FF9
+}
+if (1277 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1277);  // univers.oin = 0x71003FF9
+}
+if (1278 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1278);  // univers.oin = 0x71003FF9
+}
+if (1279 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1279);  // univers.oin = 0x71003FF9
+}
+if (1280 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1280);  // univers.oin = 0x71003FF9
+}
+if (1281 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1281);  // univers.oin = 0x71003FF9
+}
+if (1501 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+}
+if (1508 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1508);  // univers.oin = 0x71003FF9
+}
+if (1510 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1510);  // univers.oin = 0x71003FF9
+}
+if (1727 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1727);  // univers.oin = 0x71003FF9
+}
+if (1729 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1729);  // univers.oin = 0x71003FF9
+}
+if (2000 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2000);  // univers.oin = 0x71003FF9
+}
+if (2001 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2001);  // univers.oin = 0x71003FF9
+}
+if (2002 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2002);  // univers.oin = 0x71003FF9
+}
+if (2003 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2003);  // univers.oin = 0x71003FF9
+}
+if (2004 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2004);  // univers.oin = 0x71003FF9
+}
+if (2005 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2005);  // univers.oin = 0x71003FF9
+}
+if (2006 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2006);  // univers.oin = 0x71003FF9
+}
+if (2007 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2007);  // univers.oin = 0x71003FF9
+}
+if (2008 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2008);  // univers.oin = 0x71003FF9
+}
+if (2009 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2009);  // univers.oin = 0x71003FF9
+}
+if (2010 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2010);  // univers.oin = 0x71003FF9
+}
+if (2011 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2011);  // univers.oin = 0x71003FF9
+}
+if (2012 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2012);  // univers.oin = 0x71003FF9
+}
+if (2013 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2013);  // univers.oin = 0x71003FF9
+}
+if (2015 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2015);  // univers.oin = 0x71003FF9
+}
+if (2016 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2016);  // univers.oin = 0x71003FF9
+}
+if (2017 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2017);  // univers.oin = 0x71003FF9
+}
+if (2018 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2018);  // univers.oin = 0x71003FF9
+}
+if (2019 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2019);  // univers.oin = 0x71003FF9
+}
+if (2020 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2020);  // univers.oin = 0x71003FF9
+}
+if (2021 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2021);  // univers.oin = 0x71003FF9
+}
+if (2022 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2022);  // univers.oin = 0x71003FF9
+}
+if (2023 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2023);  // univers.oin = 0x71003FF9
+}
+if (2024 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2024);  // univers.oin = 0x71003FF9
+}
+if (2025 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2025);  // univers.oin = 0x71003FF9
+}
+if (2026 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2026);  // univers.oin = 0x71003FF9
+}
+if (2027 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2027);  // univers.oin = 0x71003FF9
+}
+if (2028 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2028);  // univers.oin = 0x71003FF9
+}
+if (2029 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2029);  // univers.oin = 0x71003FF9
+}
+if (2030 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2030);  // univers.oin = 0x71003FF9
+}
+if (2031 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2031);  // univers.oin = 0x71003FF9
+}
+if (2032 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2032);  // univers.oin = 0x71003FF9
+}
+if (2033 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2033);  // univers.oin = 0x71003FF9
+}
+if (2036 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2036);  // univers.oin = 0x71003FF9
+}
+if (2037 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2037);  // univers.oin = 0x71003FF9
+}
+if (2038 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2038);  // univers.oin = 0x71003FF9
+}
+if (2039 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2039);  // univers.oin = 0x71003FF9
+}
+if (2040 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2040);  // univers.oin = 0x71003FF9
+}
+if (2041 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2041);  // univers.oin = 0x71003FF9
+}
+if (2042 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2042);  // univers.oin = 0x71003FF9
+}
+if (2043 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2043);  // univers.oin = 0x71003FF9
+}
+if (2045 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2045);  // univers.oin = 0x71003FF9
+}
+if (2046 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2046);  // univers.oin = 0x71003FF9
+}
+if (2047 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2047);  // univers.oin = 0x71003FF9
+}
+if (2048 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2048);  // univers.oin = 0x71003FF9
+}
+if (2049 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2049);  // univers.oin = 0x71003FF9
+}
+if (2050 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2050);  // univers.oin = 0x71003FF9
+}
+if (2051 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2051);  // univers.oin = 0x71003FF9
+}
+if (2052 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2052);  // univers.oin = 0x71003FF9
+}
+if (2053 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2053);  // univers.oin = 0x71003FF9
+}
+if (2054 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2054);  // univers.oin = 0x71003FF9
+}
+if (2055 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2055);  // univers.oin = 0x71003FF9
+}
+if (2056 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2056);  // univers.oin = 0x71003FF9
+}
+if (2057 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2057);  // univers.oin = 0x71003FF9
+}
+if (2058 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2058);  // univers.oin = 0x71003FF9
+}
+if (2059 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2059);  // univers.oin = 0x71003FF9
+}
+if (2060 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2060);  // univers.oin = 0x71003FF9
+}
+if (2061 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2061);  // univers.oin = 0x71003FF9
+}
+if (2062 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2062);  // univers.oin = 0x71003FF9
+}
+if (2098 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2098);  // univers.oin = 0x71003FF9
+}
+if (2106 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2106);  // univers.oin = 0x71003FF9
+}
+if (2107 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2107);  // univers.oin = 0x71003FF9
+}
+if (2108 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2108);  // univers.oin = 0x71003FF9
+}
+if (2109 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2109);  // univers.oin = 0x71003FF9
+}
+if (2110 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2110);  // univers.oin = 0x71003FF9
+}
+if (2137 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2137);  // univers.oin = 0x71003FF9
+}
+if (2138 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2138);  // univers.oin = 0x71003FF9
+}
+if (2139 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2139);  // univers.oin = 0x71003FF9
+}
+if (2142 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2142);  // univers.oin = 0x71003FF9
+}
+if (2144 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2144);  // univers.oin = 0x71003FF9
+}
+if (2158 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2158);  // univers.oin = 0x71003FF9
+}
+if (2160 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2160);  // univers.oin = 0x71003FF9
+}
+if (2161 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2161);  // univers.oin = 0x71003FF9
+}
+if (2162 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2162);  // univers.oin = 0x71003FF9
+}
+if (2163 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2163);  // univers.oin = 0x71003FF9
+}
+if (2164 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2164);  // univers.oin = 0x71003FF9
+}
+if (2165 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2165);  // univers.oin = 0x71003FF9
+}
+if (2166 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2166);  // univers.oin = 0x71003FF9
+}
+if (2168 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2168);  // univers.oin = 0x71003FF9
+}
+if (2172 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2172);  // univers.oin = 0x71003FF9
+}
+if (2174 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2174);  // univers.oin = 0x71003FF9
+}
+if (2175 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2175);  // univers.oin = 0x71003FF9
+}
+if (2176 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2176);  // univers.oin = 0x71003FF9
+}
+if (2177 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2177);  // univers.oin = 0x71003FF9
+}
+if (2178 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2178);  // univers.oin = 0x71003FF9
+}
+if (2184 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2184);  // univers.oin = 0x71003FF9
+}
+if (2185 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2185);  // univers.oin = 0x71003FF9
+}
+if (2187 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2187);  // univers.oin = 0x71003FF9
+}
+if (2189 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2189);  // univers.oin = 0x71003FF9
+}
+if (2195 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2195);  // univers.oin = 0x71003FF9
+}
+if (2196 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2196);  // univers.oin = 0x71003FF9
+}
+if (2197 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+}
+if (2199 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2199);  // univers.oin = 0x71003FF9
+}
+if (2200 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2200);  // univers.oin = 0x71003FF9
+}
+if (2201 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2201);  // univers.oin = 0x71003FF9
+}
+if (2205 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2205);  // univers.oin = 0x71003FF9
+}
+if (2206 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2206);  // univers.oin = 0x71003FF9
+}
+if (2215 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2215);  // univers.oin = 0x71003FF9
+}
+if (2226 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2226);  // univers.oin = 0x71003FF9
+}
+if (2239 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2239);  // univers.oin = 0x71003FF9
+}
+if (2243 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2243);  // univers.oin = 0x71003FF9
+}
+if (2244 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2244);  // univers.oin = 0x71003FF9
+}
+if (2245 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2245);  // univers.oin = 0x71003FF9
+}
+if (2246 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2246);  // univers.oin = 0x71003FF9
+}
+if (2247 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2247);  // univers.oin = 0x71003FF9
+}
+if (2248 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2248);  // univers.oin = 0x71003FF9
+}
+if (2252 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2252);  // univers.oin = 0x71003FF9
+}
+if (2253 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2253);  // univers.oin = 0x71003FF9
+}
+if (2262 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2262);  // univers.oin = 0x71003FF9
+}
+if (2267 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2267);  // univers.oin = 0x71003FF9
+}
+if (2277 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2277);  // univers.oin = 0x71003FF9
+}
+if (2278 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2278);  // univers.oin = 0x71003FF9
+}
+if (2279 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2279);  // univers.oin = 0x71003FF9
+}
+if (2280 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2280);  // univers.oin = 0x71003FF9
+}
+if (2282 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2282);  // univers.oin = 0x71003FF9
+}
+if (2285 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2285);  // univers.oin = 0x71003FF9
+}
+if (2301 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2301);  // univers.oin = 0x71003FF9
+}
+if (2309 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2309);  // univers.oin = 0x71003FF9
+}
+if (2311 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2311);  // univers.oin = 0x71003FF9
+}
+if (2312 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2312);  // univers.oin = 0x71003FF9
+}
+if (2317 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2317);  // univers.oin = 0x71003FF9
+}
+if (2318 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2318);  // univers.oin = 0x71003FF9
+}
+if (2319 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2319);  // univers.oin = 0x71003FF9
+}
+if (2321 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2321);  // univers.oin = 0x71003FF9
+}
+if (2322 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2322);  // univers.oin = 0x71003FF9
+}
+if (2325 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2325);  // univers.oin = 0x71003FF9
+}
+if (2326 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2326);  // univers.oin = 0x71003FF9
+}
+if (2329 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2329);  // univers.oin = 0x71003FF9
+}
+if (2330 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2330);  // univers.oin = 0x71003FF9
+}
+if (2333 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2333);  // univers.oin = 0x71003FF9
+}
+if (2334 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2334);  // univers.oin = 0x71003FF9
+}
+if (2350 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2350);  // univers.oin = 0x71003FF9
+}
+if (2351 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2351);  // univers.oin = 0x71003FF9
+}
+if (2361 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2361);  // univers.oin = 0x71003FF9
+}
+if (2362 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2362);  // univers.oin = 0x71003FF9
+}
+if (2363 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2363);  // univers.oin = 0x71003FF9
+}
+if (2364 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2364);  // univers.oin = 0x71003FF9
+}
+if (2365 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2365);  // univers.oin = 0x71003FF9
+}
+if (2366 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2366);  // univers.oin = 0x71003FF9
+}
+if (2376 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2376);  // univers.oin = 0x71003FF9
+}
+if (2394 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2394);  // univers.oin = 0x71003FF9
+}
+if (2417 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2417);  // univers.oin = 0x71003FF9
+}
+if (2418 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2418);  // univers.oin = 0x71003FF9
+}
+if (2419 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2419);  // univers.oin = 0x71003FF9
+}
+if (2432 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2432);  // univers.oin = 0x71003FF9
+}
+if (2433 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2433);  // univers.oin = 0x71003FF9
+}
+if (2434 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2434);  // univers.oin = 0x71003FF9
+}
+if (2435 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2435);  // univers.oin = 0x71003FF9
+}
+if (2436 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2436);  // univers.oin = 0x71003FF9
+}
+if (2437 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2437);  // univers.oin = 0x71003FF9
+}
+if (2438 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2438);  // univers.oin = 0x71003FF9
+}
+if (2439 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2439);  // univers.oin = 0x71003FF9
+}
+if (2440 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2440);  // univers.oin = 0x71003FF9
+}
+if (2441 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2441);  // univers.oin = 0x71003FF9
+}
+if (2442 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2442);  // univers.oin = 0x71003FF9
+}
+if (2443 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2443);  // univers.oin = 0x71003FF9
+}
+if (2446 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2446);  // univers.oin = 0x71003FF9
+}
+if (2447 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2447);  // univers.oin = 0x71003FF9
+}
+if (2448 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2448);  // univers.oin = 0x71003FF9
+}
+if (2449 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2449);  // univers.oin = 0x71003FF9
+}
+if (2450 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2450);  // univers.oin = 0x71003FF9
+}
+if (2459 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2459);  // univers.oin = 0x71003FF9
+}
+if (2461 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2461);  // univers.oin = 0x71003FF9
+}
+if (2493 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2493);  // univers.oin = 0x71003FF9
+}
+if (2510 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2510);  // univers.oin = 0x71003FF9
+}
+if (2529 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2529);  // univers.oin = 0x71003FF9
+}
+if (2530 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2530);  // univers.oin = 0x71003FF9
+}
+if (2535 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2535);  // univers.oin = 0x71003FF9
+}
+if (2536 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2536);  // univers.oin = 0x71003FF9
+}
+if (2537 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2537);  // univers.oin = 0x71003FF9
+}
+if (2538 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2538);  // univers.oin = 0x71003FF9
+}
+if (2541 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2541);  // univers.oin = 0x71003FF9
+}
+if (2542 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2542);  // univers.oin = 0x71003FF9
+}
+if (2543 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2543);  // univers.oin = 0x71003FF9
+}
+if (2547 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2547);  // univers.oin = 0x71003FF9
+}
+if (2548 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2548);  // univers.oin = 0x71003FF9
+}
+if (2549 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2549);  // univers.oin = 0x71003FF9
+}
+if (2550 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2550);  // univers.oin = 0x71003FF9
+}
+if (2551 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2551);  // univers.oin = 0x71003FF9
+}
+if (2552 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2552);  // univers.oin = 0x71003FF9
+}
+if (2553 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2553);  // univers.oin = 0x71003FF9
+}
+if (2554 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2554);  // univers.oin = 0x71003FF9
+}
+if (2556 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2556);  // univers.oin = 0x71003FF9
+}
+if (2557 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2557);  // univers.oin = 0x71003FF9
+}
+if (2558 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2558);  // univers.oin = 0x71003FF9
+}
+if (2559 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2559);  // univers.oin = 0x71003FF9
+}
+if (2560 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2560);  // univers.oin = 0x71003FF9
+}
+if (2561 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2561);  // univers.oin = 0x71003FF9
+}
+if (2562 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2562);  // univers.oin = 0x71003FF9
+}
+if (2563 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2563);  // univers.oin = 0x71003FF9
+}
+if (2603 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2603);  // univers.oin = 0x71003FF9
+}
+if (2604 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2604);  // univers.oin = 0x71003FF9
+}
+if (2605 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2605);  // univers.oin = 0x71003FF9
+}
+if (2606 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2606);  // univers.oin = 0x71003FF9
+}
+if (2607 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2607);  // univers.oin = 0x71003FF9
+}
+if (2608 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2608);  // univers.oin = 0x71003FF9
+}
+if (2609 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2609);  // univers.oin = 0x71003FF9
+}
+if (2610 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2610);  // univers.oin = 0x71003FF9
+}
+if (2611 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2611);  // univers.oin = 0x71003FF9
+}
+if (2612 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2612);  // univers.oin = 0x71003FF9
+}
+if (2613 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2613);  // univers.oin = 0x71003FF9
+}
+if (2615 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2615);  // univers.oin = 0x71003FF9
+}
+if (2616 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2616);  // univers.oin = 0x71003FF9
+}
+if (2629 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2629);  // univers.oin = 0x71003FF9
+}
+if (2631 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2631);  // univers.oin = 0x71003FF9
+}
+if (2632 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2632);  // univers.oin = 0x71003FF9
+}
+if (2633 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2633);  // univers.oin = 0x71003FF9
+}
+if (2634 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2634);  // univers.oin = 0x71003FF9
+}
+if (2635 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2635);  // univers.oin = 0x71003FF9
+}
+if (2636 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2636);  // univers.oin = 0x71003FF9
+}
+if (2637 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2637);  // univers.oin = 0x71003FF9
+}
+if (2638 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2638);  // univers.oin = 0x71003FF9
+}
+if (2639 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2639);  // univers.oin = 0x71003FF9
+}
+if (2640 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2640);  // univers.oin = 0x71003FF9
+}
+if (2641 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2641);  // univers.oin = 0x71003FF9
+}
+if (2643 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2643);  // univers.oin = 0x71003FF9
+}
+if (2644 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2644);  // univers.oin = 0x71003FF9
+}
+if (2645 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2645);  // univers.oin = 0x71003FF9
+}
+if (2646 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2646);  // univers.oin = 0x71003FF9
+}
+if (2650 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2650);  // univers.oin = 0x71003FF9
+}
+if (2651 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2651);  // univers.oin = 0x71003FF9
+}
+if (2652 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2652);  // univers.oin = 0x71003FF9
+}
+if (2653 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2653);  // univers.oin = 0x71003FF9
+}
+if (2654 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2654);  // univers.oin = 0x71003FF9
+}
+if (2655 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2655);  // univers.oin = 0x71003FF9
+}
+if (2656 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2656);  // univers.oin = 0x71003FF9
+}
+if (2657 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2657);  // univers.oin = 0x71003FF9
+}
+if (2658 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2658);  // univers.oin = 0x71003FF9
+}
+if (2659 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2659);  // univers.oin = 0x71003FF9
+}
+if (2660 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2660);  // univers.oin = 0x71003FF9
+}
+if (2661 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2661);  // univers.oin = 0x71003FF9
+}
+if (2662 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2662);  // univers.oin = 0x71003FF9
+}
+if (2665 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2665);  // univers.oin = 0x71003FF9
+}
+if (2666 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2666);  // univers.oin = 0x71003FF9
+}
+if (2667 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2667);  // univers.oin = 0x71003FF9
+}
+if (2668 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2668);  // univers.oin = 0x71003FF9
+}
+if (2669 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2669);  // univers.oin = 0x71003FF9
+}
+if (2670 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2670);  // univers.oin = 0x71003FF9
+}
+if (2783 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2783);  // univers.oin = 0x71003FF9
+}

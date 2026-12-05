@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_time = TIME_Get() - (f_every + f_every);
+AI_TrackCurChangeNow("Detect_o_16_SF_D16sf_go");  // Detect_o_16_SF_D16sf_go = 0x9E004479

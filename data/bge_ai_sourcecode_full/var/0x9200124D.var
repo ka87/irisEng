@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+// declaration order: 2 1
+
+object decor;
+int i;
+
+function track0 = "TransparenceLuigi_init";  // TransparenceLuigi_init = 0x9200124C

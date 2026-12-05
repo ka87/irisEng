@@ -1,0 +1,169 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_pied_index;
+int ti_flag_collision;
+float tf_coef2;
+float tf_coef;
+float tf_dot_product;
+vector tv_traction;
+vector tv_temp;
+
+ti_pied_index = pop();
+if (i_current_mode == 2)
+{
+    if (!f_time_start_blend[ti_pied_index])
+    {
+        f_time_start_blend[ti_pied_index] = TIME_Get();
+        @des_pieds[ti_pied_index] COL_ColSetActivationSet(0, 1);
+    }
+    tv_traction = @ao_attaches[ti_pied_index] OBJ_PosGet();
+    tv_temp = tv_traction;
+    if (ti_pied_index == 1 || ti_pied_index == 3)
+    {
+        tv_traction += av_axes[ti_pied_index] * (f_segment_2_length * 0.3);
+        tf_coef = -f_base_Z_offset * 0.1;
+    }
+    else
+    {
+        tv_traction += av_axes[ti_pied_index] * (f_segment_2_length * 0.01);
+        tf_coef = -f_base_Z_offset * 2.0;
+    }
+    tv_traction += tf_coef * OBJ_BankingGet();
+    tf_coef = TIME_Get() - f_time_start_blend[ti_pied_index];
+    tf_coef = MATH_FloatMin(tf_coef, 1.0);
+    tf_coef = 2.0 * tf_coef - (tf_coef * tf_coef);
+    if (!i_mode_phase)
+    {
+        if (tf_coef < 1.0)
+        {
+            tv_traction -= OBJ_PosGet();
+            tv_traction = MATH_VecBlendRotate(@des_pieds[ti_pied_index] OBJ_PosGet() - OBJ_PosGet(), tv_traction, tf_coef);
+            tv_traction += OBJ_PosGet();
+        }
+    }
+    else
+    {
+        if (i_mode_phase == 1 || (i_mode_phase == 3 || (i_mode_phase == 5 || i_mode_phase == 7)))
+        {
+            tv_temp += av_axes[ti_pied_index] * (f_segment_2_length * 0.2);
+            tv_temp -= OBJ_BankingGet() * (f_base_Z_offset * 0.2);
+            if (tf_coef < 1.0)
+            {
+                tv_traction = MATH_VecBlend(tv_traction, tv_temp, tf_coef);
+            }
+            else
+            {
+                tv_traction = tv_temp;
+            }
+        }
+        else
+        {
+            if (tf_coef < 1.0)
+            {
+                tv_temp += av_axes[ti_pied_index] * (f_segment_2_length * 0.2);
+                tv_temp -= OBJ_BankingGet() * (f_base_Z_offset * 0.2);
+                tv_traction = MATH_VecBlend(tv_temp, tv_traction, tf_coef);
+            }
+        }
+    }
+    @des_pieds[ti_pied_index] OBJ_PosSet(tv_traction);
+    @des_pieds[ti_pied_index] DYN_SpeedSetVector(cvector(0, 0, 0));
+    @des_pieds[ti_pied_index] DYN_GravitySet(cvector(0, 0, 0));
+    @des_pieds[ti_pied_index] DYN_TractionSet(cvector(0, 0, 0));
+    return;
+}
+else
+{
+    if (i_current_mode == 3)
+    {
+        tv_traction = @ao_attaches[ti_pied_index] OBJ_PosGet();
+        tv_traction += av_axes[ti_pied_index] * (f_segment_2_length * 1.5);
+        tv_traction -= OBJ_BankingGet() * (f_base_Z_offset * 0.75);
+        tv_traction += v_speed;
+        tv_traction -= @des_pieds[ti_pied_index] OBJ_PosGet();
+        @des_pieds[ti_pied_index] DYN_GravitySet(cvector(0, 0, 0));
+        @des_pieds[ti_pied_index] DYN_FrictionSet(30.0);
+        tv_traction *= 30.0;
+        @des_pieds[ti_pied_index] DYN_TractionSet(tv_traction);
+    }
+    else
+    {
+        if (!i_flag_jump_done)
+        {
+            tf_dot_product = MATH_VecDotProduct(@ao_genous[ti_pied_index] OBJ_BankingGet(), @ao_attaches[ti_pied_index] OBJ_BankingGet());
+            tf_dot_product = MATH_FloatMax(tf_dot_product, 0);
+            if (tf_dot_product && @des_pieds[ti_pied_index] DYN_SpeedGetVector().z < 0.0)
+            {
+                tv_traction = @ao_attaches[ti_pied_index] OBJ_PosGet();
+                tv_traction += av_axes[ti_pied_index] * (f_segment_2_length / 2);
+                tv_traction -= f_base_Z_offset * 2 * OBJ_BankingGet();
+                tv_traction -= @des_pieds[ti_pied_index] OBJ_PosGet();
+                @des_pieds[ti_pied_index] DYN_FrictionSet(6 * tf_dot_product);
+                tv_traction *= @des_pieds[ti_pied_index] DYN_FrictionGet();
+                @des_pieds[ti_pied_index] DYN_TractionSet(tv_traction);
+            }
+            else
+            {
+                @des_pieds[ti_pied_index] DYN_FrictionSet(0.0);
+                @des_pieds[ti_pied_index] DYN_TractionSet(cvector(0, 0, 0));
+            }
+        }
+        else
+        {
+            if (i_flag_stop_grav)
+            {
+                tv_traction = @ao_attaches[ti_pied_index] OBJ_PosGet();
+                tv_traction += av_axes[ti_pied_index] * (f_segment_2_length * 0.66);
+                tv_traction -= f_base_Z_offset * 1.33 * OBJ_BankingGet();
+            }
+            else
+            {
+                tv_traction = @ao_attaches[ti_pied_index] OBJ_PosGet();
+                tv_traction += av_axes[ti_pied_index] * (f_segment_2_length * 0.3);
+                tv_traction -= f_base_Z_offset * 1.8 * OBJ_BankingGet();
+            }
+            tv_traction -= @des_pieds[ti_pied_index] OBJ_PosGet();
+            @des_pieds[ti_pied_index] DYN_GravitySet(cvector(0, 0, 0));
+            @des_pieds[ti_pied_index] DYN_FrictionSet(20.0);
+            tv_traction *= 20.0;
+            @des_pieds[ti_pied_index] DYN_TractionSet(tv_traction);
+            @des_pieds[ti_pied_index] DYN_SpeedSetVector(@des_pieds[ti_pied_index] DYN_SpeedGetVector() + v_speed);
+            if (i_current_mode == 2)
+            {
+                @des_pieds[ti_pied_index] COL_ColSetActivationSet(0, 1);
+            }
+            else
+            {
+                @des_pieds[ti_pied_index] COL_ColSetActivationSet(1, 0);
+            }
+        }
+    }
+}
+ti_flag_collision = 0;
+if (@des_pieds[ti_pied_index] COL_CollideType(64))
+{
+    ti_flag_collision = 1;
+    av_ground_normal[ti_pied_index] = @des_pieds[ti_pied_index] COL_NormalGet(64);
+    av_ground_pos[ti_pied_index] = @des_pieds[ti_pied_index] COL_CollidedPointGet(64);
+}
+else
+{
+    if (@des_pieds[ti_pied_index] COL_CollideType(128))
+    {
+        ti_flag_collision = 1;
+        av_ground_normal[ti_pied_index] = cvector(0, 0, 1);
+        av_ground_pos[ti_pied_index] = @des_pieds[ti_pied_index] OBJ_PosGet();
+    }
+}
+if (ti_flag_collision)
+{
+    f_time_reception[ti_pied_index] = TIME_Get();
+    ai_pied_status[ti_pied_index] = 1;
+    if (i_nb_pieds_au_sol)
+    {
+        @des_pieds[ti_pied_index] DYN_SpeedSetVector(cvector(0, 0, 0));
+        @des_pieds[ti_pied_index] DYN_TractionSet(cvector(0, 0, 0));
+    }
+}

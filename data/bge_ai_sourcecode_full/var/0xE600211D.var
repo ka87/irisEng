@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_auto = 1;  // flags 0x3F66
+float des_f_time_on;  // flags 0xBF64
+float des_f_agit_distmax = 10.0;  // flags 0x3F7D
+object des_o_target = "WP_BullRushAeration00.gao";  // flags 0x3FE1; WP_BullRushAeration00.gao = 0xE6002119
+float des_f_vala_angle = 30.0;  // flags 0x3D3F
+int des_i_action_type_peyj = 2;  // flags 0x7261
+float des_f_vala_offset_cible = 0.5;
+int des_i_acteur_choix = 2;
+int des_i_action_type_mili;
+float des_f_distmax_sally = 8.0;
+object o_vala_visee = "WP_BullRushAeration00.gao";  // WP_BullRushAeration00.gao = 0xE6002119

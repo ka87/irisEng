@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_spot_target = "SFX_sas_light_A_Target@691f8bc.gao";  // flags 0xFC7E; SFX_sas_light_A_Target@691f8bc.gao = 0xC100FCD2
+float des_f_balade_speed = 200.0;  // flags 0xFC7E
+object des_o_zone = "SFX_sas_ZONE@6921050.gao";  // flags 0xFC7E; SFX_sas_ZONE@6921050.gao = 0xC100FCDF
+network des_n_network = "waylink_SFX_sas_projo_A_NET_02@692074c.gao";  // waylink_SFX_sas_projo_A_NET_02@692074c.gao = 0xC100FD13

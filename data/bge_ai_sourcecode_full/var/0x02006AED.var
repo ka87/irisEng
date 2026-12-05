@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+vector des_v_sight_screen = cvector(-1.0, 0.0, 0.0);  // flags 0x3E00
+vector des_v_sight = cvector(-1.0, 0.0, 0.0);  // flags 0x3E80
+int des_i_mode = 1;  // flags 0x3EC0
+int des_i_cut_always = 1;  // flags 0x3F00
+object des_o_actor_sight = "LD_A_CAM_Transfo_tgt.gao";  // flags 0x3F20; LD_A_CAM_Transfo_tgt.gao = 0x02006AF0
+object des_o_actor_followed = "LD_A_CAM_Transfo_tgt.gao";  // flags 0x3F40; LD_A_CAM_Transfo_tgt.gao = 0x02006AF0
+int des_i_cut_enter = 1;

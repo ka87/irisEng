@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_test;
+int ti_SF;
+
+ti_test = 1;
+if (!COL_BVObjectObject(o_acteur_detect))
+{
+    ti_test = 0;
+}
+else
+{
+    if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], SF_Ennemi1, SF_Ennemi2, SF_Ennemi3, SF_Ennemi4) && ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], SF_Ennemi5, SF_Ennemi6, SF_Ennemi7, SF_Ennemi8))  // univers.oin = 0x71003FF9
+    {
+        ti_test = 0;
+    }
+}
+if (ti_test)
+{
+    if (!SND_TrackStatusGet(1020))
+    {
+        i_already_stopped = 0;
+        @"GST_Fight_Manager.gao" SF_Ennemi1 = SF_Ennemi1;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi2 = SF_Ennemi2;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi3 = SF_Ennemi3;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi4 = SF_Ennemi4;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi5 = SF_Ennemi5;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi6 = SF_Ennemi6;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi7 = SF_Ennemi7;  // GST_Fight_Manager.gao = 0x9E002FFA
+        @"GST_Fight_Manager.gao" SF_Ennemi8 = SF_Ennemi8;  // GST_Fight_Manager.gao = 0x9E002FFA
+        SND_MdFPlay(0);
+    }
+    if (i_attente_special_Sally)
+    {
+        @"_PJ_Sally.gao" g_int_40 = i_attente_special_Sally;  // offset 64; the name i_joy_external_attente_action sits on this model twice and resolves to 4252; _PJ_Sally.gao = 0x71003F5A
+    }
+    @"GST_Global.gao" i_ambiance_courante = i_attente_special_Sally;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" o_ambiance_acteur = OBJ_Me();  // GST_Global.gao = 0x710047BC
+}
+else
+{
+    if (!@"GST_Global.gao" o_ambiance_acteur)  // GST_Global.gao = 0x710047BC
+    {
+        @"GST_Global.gao" i_ambiance_courante = 0;  // GST_Global.gao = 0x710047BC
+    }
+    if (!i_already_stopped)
+    {
+        i_already_stopped = 1;
+        SND_MdFStop(0);
+        @"GST_Fight_Manager.gao" SF_Ennemi1 = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    }
+}

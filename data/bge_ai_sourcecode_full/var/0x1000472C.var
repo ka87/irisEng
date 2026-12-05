@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+save private object des_sally = "_PJ_Sally.gao";  // flags 0x0015; _PJ_Sally.gao = 0x71003F5A
+reinit object des_pos_militaire = "ES_MDisk_03_11_mil_init.gao";  // flags 0x0026; ES_MDisk_03_11_mil_init.gao = 0xD9007B3C
+save reinit int i_play_snk_recup_disk = 1;  // flags 0x003E
+saveal object des_pos_camera = "CAM_lecteur_MDISK_03_11.gao";  // flags 0x0044; CAM_lecteur_MDISK_03_11.gao = 0x1000472B
+saveal object des_militaire = "_PJ_Militaire.gao";  // flags 0x005A; _PJ_Militaire.gao = 0x7100596B
+saveal reinit int des_numero_de_l_entree = 42;
+object des_pos_sally = "ES_Mdisk_SallyPos_03_11.gao";  // flags 0x0086; ES_Mdisk_SallyPos_03_11.gao = 0x10004730
+int i_play_snk_insert_disk;  // flags 0x008C
+save object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x009E; _PJ_Aircraft.gao = 0x7100BBDC
+reinit object des_pos_aircraft = "ES_MDisk_Dock_03_11.gao";  // flags 0x00AE; ES_MDisk_Dock_03_11.gao = 0x10004739
+saveal int des_mode_mdisk = 1;  // flags 0x00C4
+object des_mode_mdisk_put_here = "ES_Mdisk_disk_03_11.gao";  // ES_Mdisk_disk_03_11.gao = 0x10004731

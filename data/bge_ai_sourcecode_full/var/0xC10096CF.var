@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_acteur_a_desactiver_si_saut = "OBJ_Interrupteur_grille.gao";  // flags 0x06AF; OBJ_Interrupteur_grille.gao = 0xC1002061
+object o_acteur_saut = "Saut_grille_dessus_WP.gao";  // Saut_grille_dessus_WP.gao = 0xC10020E1

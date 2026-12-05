@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int i_Peyj_vala = 1;
+object o_actor_a_detecter = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object o_destinationVala[5] = ("EVT_Vala_Caisse01_Peyj_target.gao", nobody, nobody, nobody, nobody);  // EVT_Vala_Caisse01_Peyj_target.gao = 0x02002F8F

@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_num;
+
+ti_num = 0;
+GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+if (des_i_Type > 3)
+{
+    GFX_Setv(i_idhalo, 21201, OBJ_SightGet());
+}
+if (des_i_TestCol == 0)
+{
+    ti_num = COL_ZDE_ZDEListGet(ao_obj[0], 1, 1, 32 + 32768, 0, 0);
+}
+else
+{
+    if (!b_aircraftpass && COL_BV_PivotCollide(des_o_aircraft))
+    {
+        ti_num = 1;
+    }
+}
+if (ti_num != 0)
+{
+    c_color = COLOR_Blend(des_c_color2, des_c_color1, des_f_speed_clignote * TIME_GetDt());
+    GFX_Seti(i_idhalo, 21101, c_color);
+    f_durreColor = TIME_Get();
+    b_aircraftpass = 1;
+    ti_num = 0;
+}
+if (b_aircraftpass && TIME_Elapsed(f_durreColor, des_f_DureeColor))
+{
+    GFX_Seti(i_idhalo, 21101, des_c_color1);
+    b_aircraftpass = 0;
+}

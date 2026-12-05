@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_caisse = "OBJ_Flottant.gao";  // flags 0x7200; OBJ_Flottant.gao = 0x3D00516D
+int des_i_sf_jesuisla = 2189;

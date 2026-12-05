@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int SF_Mort = 3359;  // flags 0x07B4
+int se_reactive_tant_que_pas_capa = 1;
+object o_actor_capaswitch = "PNJ_Sauterelle_Script4.gao";  // PNJ_Sauterelle_Script4.gao = 0x9E006963
+object o_sauterelle_suivante = "PNJ_SauterelleMilitaire.gao";  // PNJ_SauterelleMilitaire.gao = 0x9E006957
+int i_mode_auto = 1;
+int i_NMI = 2;

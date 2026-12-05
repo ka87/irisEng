@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 45 model variable(s)
+
+// declaration order: 37 20 23 3 6 9 38 43 30 10 31 19 33 24 29 14 15 39 12 35 16 4 17 1 25 21 26 27 36 11 34 44 40 28 18 7 13 22 2 8 41 5 45 42 32
+
+float des_f_largeur = 1.0;  // flags 0x0008
+float des_f_intensite_min;  // flags 0x0008
+float des_f_intensite_max = 1.5;  // flags 0x0008
+float des_f_activation_delay = 1.0;  // flags 0x0008
+int des_activation_instantannee = 1;  // flags 0x0002
+int des_i_franchissement;  // flags 0x0002
+object des_o_franchissement_gao;
+int des_i_axe_de_recalage;  // flags 0x0002
+int des_i_mort_immediate;  // flags 0x0002
+int des_i_aucun_recalage_entre_pa;  // flags 0x0002
+int des_i_recalages_actif = 1;  // flags 0x0002
+int NePas_paffer_Jade_en_SAUTGW;  // flags 0x000A
+private int des_puissance = 1;  // flags 0x0003
+int des_i_point_de_vie = 5;  // flags 0x0008
+object des_o_acteur_a_repousser[5];  // flags 0x0008
+private float f_time_repousser[5];  // flags 0x0009
+object des_o_acteur_a_flasher[5];  // flags 0x0008
+private object ao_acteur_flash[5];  // flags 0x0009
+private int ai_flag_flash[5];  // flags 0x0009
+private int ai_side[10];  // flags 0x0009
+float des_f_speedlimit_recallageAir;  // flags 0x0008
+object des_o_objet_a_tester;  // flags 0x0008
+int des_capa_a_tester = 1;  // flags 0x000A
+int des_mode_test = 1;  // flags 0x0002
+object des_o_objet_actif;  // flags 0x0008
+int des_mode_test2 = 1;  // flags 0x0002
+int des_mode_test3 = 1;  // flags 0x0002
+object des_o_perso_localisation;
+float des_f_coef_frequence;
+float des_dist_sound_off = 15.0;
+private float f_time_activation;  // flags 0x0009
+private float f_intensite_offset;  // flags 0x0009
+private float f_activation_coef;
+private int i_flag_ON = -1;
+private int i_flag_change_mode;
+private int i_nb_perso_a_flasher;
+private color c_color;
+private int i_instance = -1;
+private int i_instance_freqref;
+private float f_instance_volref;
+private vector v_rec_axis;
+private object o_aircraft;
+private object o_militaire;
+int des_i_sf_jesuisla;
+private float f_sight_side;
+
+function track2 = "Barriere_Alarme_BA_init";  // Barriere_Alarme_BA_init = 0x7200082D

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_acteur = "TEST2_CAM_Avant_PNJ_Cyclope.gao";  // flags 0x05D7; TEST2_CAM_Avant_PNJ_Cyclope.gao = 0x10003B89
+int des_i_SpFlag = 2005;

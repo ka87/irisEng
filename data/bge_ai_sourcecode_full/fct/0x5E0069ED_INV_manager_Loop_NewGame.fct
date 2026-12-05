@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fade;
+
+local_object_4 = "INV_manager.gao";  // INV_manager.gao = 0x4900FDB4
+local_int_8 = @local_object_4 GFX_AddSorted(19, 5);
+GFX_MaterialSet(local_int_8, local_object_4, 1);
+GFX_FlagSet(local_int_8, 2, 1);
+for (local_int_C = 0; local_int_C < 101; local_int_C++)
+{
+    if (@"univers.oin" i_indice_de_map[local_int_C] == -1)  // univers.oin = 0x71003FF9
+    {
+        @local_object_4 OBJ_TextSet(30, TEXT_Get(637535806, local_int_C));
+        @local_object_4 OBJ_TextToUpper(30, 0, -1);
+        @local_object_4 OBJ_TextPageSet(30, 0, -1, 1, -1);
+        @local_object_4 OBJ_TextSetExt(30, 1441813, "", cvector(0.5, 0.5, 0));
+        GFX_Seti(local_int_8, 19100, 30);
+        @local_object_4 OBJ_TextSet(30, "");
+        break;
+    }
+}
+if (-1 != -2)
+{
+    local_int_8 = @local_object_4 GFX_AddSorted(19, 6);
+    GFX_MaterialSet(local_int_8, local_object_4, 0);
+    GFX_FlagSet(local_int_8, 2, 1);
+    @local_object_4 OBJ_TextSetExt(31, 1507328 + 21, TEXT_Get(1224883814, 17), cvector(0.5, 0.800000012, 0));
+    GFX_Seti(local_int_8, 19100, 31);
+    @local_object_4 OBJ_TextSet(31, "");
+}
+GFX_Del(10);
+ti_fade = GFX_AddSorted(11, 10);
+GFX_FlagSet(ti_fade, 0, 1);
+GFX_FlagSet(ti_fade, 2, 1);
+GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(ti_fade, 11100, 0);
+GFX_Seti(ti_fade, 11101, 0xFF000000);
+GFX_Setf(ti_fade, 11000, 0.0);
+GFX_Setf(ti_fade, 11001, 0.100000001);
+GFX_Setf(ti_fade, 11002, 0.100000001);
+GFX_Setf(ti_fade, 11003, 0.0);
+GFX_Setf(ti_fade, 11004, 0.0);
+TIME_Wait(0.100000001);
+@"univers.oin" i_special_init = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" i_INV_OptionsFlags |= 0x10000;  // univers.oin = 0x71003FF9
+SAVE_NewGame();
+if (i_CurSlot == 3)
+{
+    @"univers.oin" world_ID = 1000;  // univers.oin = 0x71003FF9
+}
+else
+{
+    @"univers.oin" i_force_newgame_reinit = 1;  // univers.oin = 0x71003FF9
+    ti_fade = @"univers.oin" i_INV_OptionsFlags;  // univers.oin = 0x71003FF9
+    AI_ReinitUniv();
+    @"univers.oin" i_INV_OptionsFlags = ti_fade;  // univers.oin = 0x71003FF9
+}
+@"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9

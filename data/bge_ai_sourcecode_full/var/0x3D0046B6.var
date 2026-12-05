@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int SND_stereo_souffle;  // flags 0x7461
+int SND_FX_Feedback = 5;  // flags 0x6961
+float SND_FX_Pourcentage = 0.20000000298023224;  // flags 0x615F
+int SND_FX_Mode = 8;  // flags 0x6564
+int SND_FX_Delay = 160;

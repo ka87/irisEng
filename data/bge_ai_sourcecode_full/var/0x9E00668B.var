@@ -1,0 +1,126 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 117 model variable(s)
+
+// declaration order: 87 47 41 112 42 23 88 102 103 30 31 13 104 92 105 32 48 93 113 79 94 49 69 7 89 33 1 24 70 25 108 90 62 20 114 21 50 2 26 34 71 55 8 56 35 14 3 72 15 27 63 36 37 73 95 43 9 57 80 44 109 81 58 16 51 74 96 38 75 39 115 10 64 17 4 11 97 106 5 65 12 82 110 91 111 83 6 84 76 85 45 59 77 28 18 98 52 116 107 19 99 46 66 53 78 40 54 100 117 67 86 22 60 29 101 61 68
+
+object des_bras_droit;
+object des_bras_gauche;
+object WP_pos_combat;
+object WP_init_combat;
+object o_Monstro;
+float f_deplacement_speed_max;
+int i_depart = 1;  // flags 0x0002
+int i_position_start = 1;  // flags 0x0002
+int i_ZDM_ON_OFF;  // flags 0x0002
+int SF_ON = -1;
+int SF_OFF = -1;
+int SF_MORT = -1;  // flags 0x0008
+float f_zoom;
+float f_zoom_min = 0.800000011920929;
+float f_zoom_max = 1.2000000476837158;
+int se_reactive_tant_que_pas_capa;  // flags 0x0002
+object o_actor_capaswitch;
+object o_actor_a_reactiver_a_sa_mort;
+int i_NMI = 1;  // flags 0x0002
+float f_Compagnon_delai_attaque = 7.0;  // flags 0x0008
+float f_Compagnon_delai_touche = 20.0;  // flags 0x0008
+private float i_Compagnon_attaque;
+private int i_mode;
+private int i_paf_nb_coup;
+private int i_paf_type;
+private int Nb_Coup = 7;  // flags 0x0009
+private int i_fight_on;  // flags 0x0003
+private int i_flag_order_old;
+private int i_flag_order;
+private int i_mode_avt_paf;
+private int i_apparition_commence;  // flags 0x0003
+private int i_apparition_init;  // flags 0x0003
+private float f_z_apparition;
+float f_altitude_offset = 3.0;
+private float f_distance_actuelle;
+private float f_time_last_attak;
+private float f_time_paf_sally;
+object o_gamin_snap;
+object o_debrit;
+private object o_NMI;
+private object o_me;
+private vector v_paf_sens_coup;
+private vector v_paf_speed;
+private message t_mes;
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+int des_i_etage;
+private object o_body;
+private object o_snap;
+private vector v_last_pos;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_speed;
+private int i_snd_deplace_id = -1;
+private float f_snd_deplace_freq;
+private int halo;
+private float f_pos_dist;
+private float f_pos_dt;
+private float f_time = -1.0;
+private float f_retard;
+private float f_blend_current;
+private float f_frappe_dernier;
+int i_key_brasG = -1895805310;
+int i_key_brasD = -1895805309;
+int i_key_mask = 369115194;
+int Partie_perdue = 1;  // flags 0x0002
+private int i_brasG_on = 1;  // flags 0x0003
+private int i_brasD_on = 1;  // flags 0x0003
+private int i_color_membrane;
+private int i_apparition_etape = -1;
+private int i_sens_paf = 4;
+private int i_attaque_on;  // flags 0x0003
+private float f_time_debut_attaque;
+private float f_dt;
+float f_time_wait;
+private float f_vitre_local_alpha = 255.0;
+private float f_local_tresh_alpha = 255.0;
+int i_snap_le_gamin;  // flags 0x0002
+private float f_time_gen_XMEN;
+object des_fuite_WP;
+private float f_color_duration;
+object des_helper_libe;
+int i_replique;
+float f_speed_rot;
+float f_blend_color_membrane;
+float f_dist_max;
+int i_jattaque_le_dernier_qui_mef = 1;  // flags 0x0002
+int i_non_selectionnable;  // flags 0x000A
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int GFX_Halo = -1;
+float f_xmen_time;
+float f_xmen_delay = 0.20000000298023224;
+float f_halo_size;
+float f_halo_first_delay;
+float f_halo_time;
+int i_xmen_nbr = 10;
+int f_halo_size_up = 1;  // flags 0x0002
+private float f_time_tresh_start;
+private int i_auto_color_membrane = 1;  // flags 0x0003
+private object o_xmen_father;
+private int i_xmen_father_bone_num;
+
+function track2 = "PNJ_Spectre_sp_init";  // PNJ_Spectre_sp_init = 0x9E00668A

@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+// declaration order: 6 9 10 1 8 3 17 21 7 12 2 14 15 18 4 22 19 13 11 16 5 20
+
+float des_f_dist_centre_grav = 10.0;  // flags 0x0008
+float des_f_air_gravity = -10.0;  // flags 0x0008
+float des_f_air_friction = 0.9800000190734863;  // flags 0x0008
+object des_o_missile;
+private int i_numpaf;
+private int i_can_move;
+private float f_time_change_pos;
+private vector v_pos_togo;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_pos_decal;
+private float f_speed;
+private float f_time_shoot;
+private int i_etat_change;
+private int i_mode_attaque;
+private int i_nb_vu;
+private float f_time_vu;
+private int i_devant;
+private int i_je_me_barre;
+private float f_temps_devant;
+private float f_temps_part;
+private float f_time_last_paf;
+
+function track0 = "vaisseau_hyllis_flic_vhf_init";  // vaisseau_hyllis_flic_vhf_init = 0x3D000FF8

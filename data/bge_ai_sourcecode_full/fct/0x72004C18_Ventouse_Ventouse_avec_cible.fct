@@ -1,0 +1,71 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_target_pos;
+vector tv_me_to_target;
+vector tv_new_sight;
+vector tv_engine_force;
+vector tv_pos;
+int ti_fade;
+float tf_coef;
+float tf_traction;
+float tf_dist;
+float tf_target_speed;
+float tf_DT;
+
+tf_DT = TIME_GetDt();
+tv_target_pos = @"_PJ_Aircraft.gao" OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+tv_target_pos.z = MATH_FloatMax(@"GST_Global.gao" f_eau_hauteurZ + 2.0, tv_target_pos.z);  // GST_Global.gao = 0x710047BC
+tf_traction = des_f_traction;
+tv_me_to_target = tv_target_pos - OBJ_PosGet();
+tf_dist = MATH_VecNorm(tv_me_to_target);
+if (tf_dist)
+{
+    tv_me_to_target /= tf_dist;
+    f_largeur_X_men = MATH_FloatBlend(f_largeur_X_men, 15, 0.5 * tf_DT);
+    XMEN_SetSize(0, -1, f_largeur_X_men);
+    if (tf_dist < 20.0)
+    {
+        tf_coef = tf_dist / 20.0;
+        if (tf_traction * TIME_GetDt() > tf_dist)
+        {
+            tf_traction = tf_dist;
+        }
+        des_f_rotation_speed = MATH_FloatBlend(60.0, des_f_rotation_speed_max, tf_coef);
+        des_f_friction = MATH_FloatBlend(60.0, des_f_friction_max, tf_coef);
+    }
+    else
+    {
+        des_f_rotation_speed = MATH_FloatBlend(des_f_rotation_speed, des_f_rotation_speed_max, des_f_rot_coef_blend_speed * tf_DT);
+        des_f_friction = MATH_FloatBlend(des_f_friction, des_f_friction_max, des_f_friction_blend_speed * tf_DT);
+    }
+    tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_me_to_target, des_f_rotation_speed * tf_DT);
+    OBJ_SightSet(tv_new_sight);
+    DYN_FrictionSet(des_f_friction);
+    tv_engine_force = OBJ_SightGet() * tf_traction;
+    DYN_TractionSet(tv_engine_force * DYN_FrictionGet());
+    if (GFX_Halo != -1)
+    {
+        c_color = COLOR_Blend(0x8000FF00, 0x80008000, MATH_RandFloat(0, 1));
+        GFX_Seti(GFX_Halo, 21101, c_color);
+    }
+    if (tf_dist < 5)
+    {
+        AI_TrackCurChangeNow("Ventouse_Ventouse_explosion");  // Ventouse_Ventouse_explosion = 0x72004C16
+    }
+    if (COL_CollideType(128) && COL_ObjectGet(128) == "_PJ_Aircraft.gao")  // _PJ_Aircraft.gao = 0x7100BBDC
+    {
+        i_snd_col = 128;
+        AI_TrackCurChangeNow("Ventouse_Ventouse_explosion");  // Ventouse_Ventouse_explosion = 0x72004C16
+    }
+    if (COL_CollideType(64) && COL_ObjectGet(64) == "_PJ_Aircraft.gao")  // _PJ_Aircraft.gao = 0x7100BBDC
+    {
+        i_snd_col = 64;
+        AI_TrackCurChangeNow("Ventouse_Ventouse_explosion");  // Ventouse_Ventouse_explosion = 0x72004C16
+    }
+}
+else
+{
+    AI_TrackCurChangeNow("Ventouse_Ventouse_explosion");  // Ventouse_Ventouse_explosion = 0x72004C16
+}

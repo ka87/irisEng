@@ -1,0 +1,133 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_add;
+int i;
+int snd;
+int effect;
+float blend;
+float time;
+object cam;
+vector v;
+text texte_secundo;
+
+if (i_State == 0)
+{
+    if (o_secundo)
+    {
+        @o_secundo ACT_ActionSet(0);
+        @o_secundo OBJ_FlagInvisibleSet(0);
+        @o_secundo OBJ_FlagInactiveSet(0);
+        @o_secundo OBJ_ZoomSet(1);
+        @o_secundo OBJ_SightSet(cvector(0, -1, 0));
+        cam = VIEW_GetObject(0);
+        v = @cam OBJ_PosGet();
+        v += 0.2 * @cam OBJ_HorizonGet();
+        v += 1 * @cam OBJ_SightGet();
+        v += -1.4 * @cam OBJ_BankingGet();
+        @o_secundo OBJ_PosSet(v);
+    }
+    snd = SND_MdFInstanceGet(0);
+    time = MATH_FloatMax(2.0, SND_InstanceGetf(snd, 4116));
+    o_Text = @"INV_manager.gao" o_PhotoText;  // INV_manager.gao = 0x4900FDB4
+    @o_Text OBJ_TextReset();
+    @o_Text OBJ_FlagInvisibleSet(0);
+    texte_secundo = TEXT_Get(0xD0002E58, 27);
+    @o_Text OBJ_TextSet(0, texte_secundo);
+    @o_Text OBJ_TextFlagSet(0, 16);
+    @o_Text OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+    @o_Text OBJ_TextPivotSet(0, cvector(0.4, 0.4, 0));
+    effect = @o_Text OBJ_TextEffectAdd(8, 0, 0, -1);
+    @o_Text OBJ_TextEffectSetf(effect, 750, time);
+    @o_Text OBJ_TextEffectSetf(effect, 751, 0.01);
+    @o_Text OBJ_TextEffectSetf(effect, 752, 0.2);
+    EVT_PlayAll();
+    f_Timer = time + 0.1;
+    i_State = 1;
+}
+if (i_State == 1)
+{
+    f_Timer -= TIME_GetDt();
+    if (f_Timer < 0 || IO_ButtonJustPressed(2))
+    {
+        effect = @o_Text OBJ_TextEffectAdd(1, 0, 0, -1);
+        @o_Text OBJ_TextEffectSetf(effect, 150, 0.4);
+        @o_Text OBJ_TextEffectSetf(effect, 752, 0.1);
+        f_Timer = 0.3;
+        i_State = 2;
+    }
+    return;
+}
+if (i_State == 2)
+{
+    f_Timer -= TIME_GetDt();
+    if (f_Timer < 0)
+    {
+        i_State = 3;
+        if (o_secundo)
+        {
+            @o_secundo OBJ_FlagInvisibleSet(1);
+            @o_secundo OBJ_FlagInactiveSet(1);
+        }
+        ti_add = @"univers.oin" f_sally_fric - i_fric;  // univers.oin = 0x71003FF9
+        @"univers.oin" f_sally_fric = i_fric;  // univers.oin = 0x71003FF9
+        @"INV_manager.gao" i_SmallTransfert = 0;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Fric2Add = ti_add;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_FricWithPerso = 18;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_PogneAppearTimeInit = 0.5;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_PogneAppearTimeFixed = 0.2;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_PogneDelay = 0;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_Timer = 1;  // INV_manager.gao = 0x4900FDB4
+    }
+    return;
+}
+if (i_State == 3)
+{
+    if (@"INV_manager.gao" f_PogneAppearTime > 0)  // INV_manager.gao = 0x4900FDB4
+    {
+        return;
+    }
+    if (!f_time)
+    {
+        f_time = TIME_Get();
+    }
+    @"INV_manager.gao" f_Timer -= TIME_GetDt();  // INV_manager.gao = 0x4900FDB4
+    if (@"INV_manager.gao" i_Fric2Add)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" i_SndPognes == -1 && TIME_Elapsed(f_time, 0.8))  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" i_SndPognes = @"INV_manager.gao" SND_Request(4, 0);  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" SND_PlayLooped(@"INV_manager.gao" i_SndPognes);  // INV_manager.gao = 0x4900FDB4
+        }
+        if (@"INV_manager.gao" f_Timer <= 0)  // INV_manager.gao = 0x4900FDB4
+        {
+            i = @"INV_manager.gao" i_Fric2Add;  // INV_manager.gao = 0x4900FDB4
+        }
+        else
+        {
+            blend = TIME_GetDt() / (@"INV_manager.gao" f_Timer * 0.8);  // INV_manager.gao = 0x4900FDB4
+            i = blend * @"INV_manager.gao" i_Fric2Add;  // INV_manager.gao = 0x4900FDB4
+        }
+        @"INV_manager.gao" i_Fric2Add -= i;  // INV_manager.gao = 0x4900FDB4
+        @"univers.oin" f_sally_fric += i;  // univers.oin = 0x71003FF9
+        if (@"INV_manager.gao" i_Fric2Add == 0)  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" i_ModeEmpty_Flags = 0;  // INV_manager.gao = 0x4900FDB4
+        }
+        return;
+    }
+    if (@"INV_manager.gao" i_SndPognes != -1)  // INV_manager.gao = 0x4900FDB4
+    {
+        SND_Destroy(@"INV_manager.gao" i_SndPognes);  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_SndPognes = -1;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+meta (@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+{
+}
+@"_PJ_Camera.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera.gao = 0x71003F56
+@"INV_manager.gao" o_ModeEmpty_Obj = 0;  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" i_ModeEmpty_Flags = 0;  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" i_Locked = 0;  // INV_manager.gao = 0x4900FDB4
+OBJ_Destroy();

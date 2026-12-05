@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0xBEA5
+int des_i_mode = 1;  // flags 0x3F10
+float des_f_idealdist = 6.0;
+float des_f_trans_factor = 2.0;  // flags 0xBEA5
+object des_o_actor_sight = "WP_Interrupteur_DetectCapa2sur2.gao";  // flags 0x3F10; WP_Interrupteur_DetectCapa2sur2.gao = 0x020006A8
+int des_i_axis_sens;
+int des_i_user_to_mario;  // flags 0xBEA5
+object des_o_actor_followed = "WP_Interrupteur_DetectCapa2sur2.gao";  // flags 0x3F10; WP_Interrupteur_DetectCapa2sur2.gao = 0x020006A8
+int des_i_user_cut = 1;

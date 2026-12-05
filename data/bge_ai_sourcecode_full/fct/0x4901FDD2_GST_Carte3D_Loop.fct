@@ -1,0 +1,204 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int i_Color;
+object o_Etage;
+object o_Main;
+vector v;
+vector w;
+vector a;
+float savecoord;
+float savezoom;
+float factor;
+
+if (des_i_Close)
+{
+    AI_Execute("GST_Carte3D_Close");  // GST_Carte3D_Close = 0x4901E6E7
+    return;
+}
+if (i_EtageRequired != i_EtageCur)
+{
+    if (i_EtageRequired < 0)
+    {
+        i_EtageRequired = 0;
+    }
+    if (i_EtageRequired >= des_i_NbEtages)
+    {
+        i_EtageRequired = des_i_NbEtages - 1;
+    }
+    if (i_EtageRequired != i_EtageCur)
+    {
+        for (i = 0; i < des_i_NbEtages; i++)
+        {
+            f_EtageStateNext[i] = 0;
+        }
+        f_EtageStateNext[i_EtageRequired] = 1;
+        if (i_EtageRequired > 0)
+        {
+            f_EtageStateNext[i_EtageRequired - 1] = 0.15;
+        }
+        i_EtageCur = i_EtageRequired;
+        i_EtageTransition = 1;
+    }
+}
+if (i_EtageTransition)
+{
+    AI_Execute("GST_Carte3D_exec_UpdatePiece");  // GST_Carte3D_exec_UpdatePiece = 0x4901F0EC
+}
+if (des_o_Spot == 0)
+{
+    return;
+}
+if (@"univers.oin" Carte_i_NbSpot <= 0)  // univers.oin = 0x71003FF9
+{
+    return;
+}
+if (i_Appear == 1)
+{
+    if (f_ZoomScale < 1)
+    {
+        f_ZoomScale += TIME_GetDt() * 4;
+        if (f_ZoomScale > 1)
+        {
+            f_ZoomScale = 1;
+            i_Appear = 0;
+        }
+        OBJ_ZoomSet(des_f_Zoom * f_ZoomScale);
+    }
+    return;
+}
+i = IO_ButtonPressed(5);
+if (i_ZoomWait1)
+{
+    i = 0;
+}
+if (f_ZoomMinTime > 0)
+{
+    f_ZoomMinTime -= TIME_GetDt();
+    i = 1;
+}
+savezoom = f_ZoomScale;
+if (i && des_i_CanZoom)
+{
+    if (f_ZoomScale == 1)
+    {
+        f_ZoomMinTime = 0.1;
+    }
+    if (f_ZoomScale != 3)
+    {
+        f_ZoomScale += 10 * TIME_GetDt();
+        if (f_ZoomScale > 3)
+        {
+            f_ZoomScale = 3;
+        }
+    }
+}
+else
+{
+    if (f_ZoomScale != 1)
+    {
+        f_ZoomScale -= 10 * TIME_GetDt();
+        if (f_ZoomScale < 1)
+        {
+            f_ZoomScale = 1;
+        }
+        i_ZoomWait1 = 1;
+    }
+    else
+    {
+        i_ZoomWait1 = 0;
+    }
+}
+if (f_ZoomScale != savezoom)
+{
+    OBJ_ZoomSet(des_f_Zoom * f_ZoomScale);
+    if (i_FixedSpot)
+    {
+        v = v_Offset;
+    }
+    else
+    {
+        o_Main = @"univers.oin" Carte_ao_Object[0];  // univers.oin = 0x71003FF9
+        v = @o_Main OBJ_PosGet() - v_Offset;
+        if (i_Rotation == 1)
+        {
+            savecoord = v.x;
+            v.x = v.y;
+            v.y = -savecoord;
+        }
+        else
+        {
+            if (i_Rotation == 2)
+            {
+                savecoord = v.x;
+                v.x = -v.y;
+                v.y = savecoord;
+            }
+        }
+    }
+    v *= des_f_Zoom;
+    v.z = 0;
+    a = OBJ_HorizonGet();
+    w = a * v.x;
+    a = OBJ_SightGet();
+    w -= a * v.y;
+    OBJ_PosSet(v_SavePos - (f_ZoomScale - 1 * w));
+    if (f_ZoomScale < savezoom)
+    {
+        v = OBJ_PosGet();
+        v += v_ZoomPos - v_ZoomPosInit * (f_ZoomScale - 1 / 2);
+        OBJ_PosSet(v);
+    }
+    else
+    {
+        v_ZoomPos = OBJ_PosGet();
+        v_ZoomPosInit = v_ZoomPos;
+    }
+}
+if (des_i_CanPane && f_ZoomScale == 3)
+{
+    v = IO_JoyGetMove();
+    factor = 20 * TIME_GetDt();
+    if (v.x > 0.5)
+    {
+        v_ZoomPos.x -= v.x - 0.5 * factor;
+    }
+    else
+    {
+        if (v.x < -0.5)
+        {
+            v_ZoomPos.x += -0.5 - v.x * factor;
+        }
+    }
+    if (v.y > 0.5)
+    {
+        v_ZoomPos.z -= v.y - 0.5 * factor;
+    }
+    else
+    {
+        if (v.y < -0.5)
+        {
+            v_ZoomPos.z += -0.5 - v.y * factor;
+        }
+    }
+    if (v_ZoomPos.z < f_ZoomMinZ)
+    {
+        v_ZoomPos.z = f_ZoomMinZ;
+    }
+    if (v_ZoomPos.z > f_ZoomMaxZ)
+    {
+        v_ZoomPos.z = f_ZoomMaxZ;
+    }
+    if (v_ZoomPos.x < f_ZoomMinX)
+    {
+        v_ZoomPos.x = f_ZoomMinX;
+    }
+    if (v_ZoomPos.x > f_ZoomMaxX)
+    {
+        v_ZoomPos.x = f_ZoomMaxX;
+    }
+    OBJ_PosSet(v_ZoomPos);
+}
+AI_Execute("GST_Carte3D_exec_Spot");  // GST_Carte3D_exec_Spot = 0x4901F480

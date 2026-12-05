@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 1 2 4 5 7 8 3 6
+
+private int i_flag_paf;
+private float f_side;
+private color old_color;
+private color old_constantcolor0;
+private color old_constantcolor1;
+private float f_zoom;
+private float old_factor;
+private float f_transparency_coef;
+
+function track0 = "Pilot_Wing_Ring_PWR_init";  // Pilot_Wing_Ring_PWR_init = 0x72005FA6

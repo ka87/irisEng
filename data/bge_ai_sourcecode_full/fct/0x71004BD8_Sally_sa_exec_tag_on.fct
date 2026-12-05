@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int t_tag_type;
+
+i_echec = 0;
+@"GST_Global.gao" i_fight_action = i_fight_action;  // GST_Global.gao = 0x710047BC
+if (i_sally_est_force_accroupi)
+{
+    OBJ_Me().des_desflags = OBJ_Me().des_desflags | 1;
+}
+else
+{
+    OBJ_Me().des_desflags = OBJ_Me().des_desflags & 0xFFFFFFFE;
+}
+i_sally_est_force_accroupi_ol = i_sally_est_force_accroupi;
+i_sally_est_force_accroupi = 0;
+i_Fight_dymmy = 0;
+i_Fight_list_nbr = 0;
+i_flag_paf_abborted = 0;
+@"GST_Global.gao" OBJ_CapaSet(0, 64 + 128);  // GST_Global.gao = 0x710047BC
+if (i_fight_on && !(i_fight_flags & 4))
+{
+    @"_PJ_Camera.gao" o_perso_fight = o_fight_look_and_cam;  // _PJ_Camera.gao = 0x71003F56
+}
+else
+{
+    @"_PJ_Camera.gao" o_perso_fight = 0;  // _PJ_Camera.gao = 0x71003F56
+}
+if (!tag_flag)
+{
+    tag_vectorpos = OBJ_PosGet();
+    if (GRID_IsIn(tag_vectorpos))
+    {
+        tag_size = tag_change_size;
+        tag_mode = tag_change_mode;
+        tag_type = tag_change_type;
+        tag_value = tag_change_value;
+        GRID_ModeSet(tag_mode);
+        if (tag_etage_force != -1)
+        {
+            tag_etage = tag_etage_force;
+        }
+        else
+        {
+            tag_etage = OBJ_CapaTest(16384);
+        }
+        GRID_CurrentSet(tag_etage);
+        if (tag_type != -1)
+        {
+            if (tag_type & 0xFF000000)
+            {
+                if (tag_type & 0x80000000)
+                {
+                    tag_vectorsight = OBJ_SightGet();
+                }
+                else
+                {
+                    tag_vectorsight = OBJ_HorizonGet();
+                }
+                t_tag_type = tag_type & ~0xFF000000;
+                tag_flag = GRID_TagVec(tag_vectorpos, t_tag_type, tag_value, tag_vectorsight);
+            }
+            else
+            {
+                if (tag_type & 0xFF0000)
+                {
+                    tag_flag = GRID_TagDyn(tag_vectorpos, tag_2x2dyn_pos[0], tag_size, tag_value);
+                }
+                else
+                {
+                    if (tag_type & 0xFF00)
+                    {
+                        tag_free_pos1 = tag_change_free_pos1;
+                        tag_free_pos2 = tag_change_free_pos2;
+                        tag_flag = GRID_TagBox(tag_free_pos1, tag_free_pos2, tag_value);
+                    }
+                    else
+                    {
+                        tag_flag = GRID_Tag(tag_vectorpos, tag_type, tag_value);
+                    }
+                }
+            }
+        }
+        GRID_ModeSet(0);
+    }
+}

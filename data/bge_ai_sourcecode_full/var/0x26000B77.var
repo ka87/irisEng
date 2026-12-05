@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 4 3 1 2
+
+object o_boss;
+object o_zone_boss;
+int SF_fin_reportage;
+object o_prefetch;
+int i_indice_mdf;
+
+function track2 = "SND_Pre_Boss_0502_PB_init";  // SND_Pre_Boss_0502_PB_init = 0x26000B7A

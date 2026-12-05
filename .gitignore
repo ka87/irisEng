@@ -7,12 +7,20 @@
 /Release
 # The sideload folder, which is the user's and not the repository's --
 # except data/fonts and data/shaders, which ship with the engine and
-# are read at runtime. Written as /data/* and negations rather than
+# are read at runtime, and data/bge_ai_sourcecode_full, the AI sources
+# compile_ai_sources builds the sideloadable .ofc from. What that
+# script puts *into* data/ stays ignored, which is the point: the
+# compiled files are output. Written as /data/* and negations rather than
 # /data, because git does not look inside a directory it has already
 # excluded, so the negations would never be reached.
 /data/*
 !/data/fonts/
 !/data/shaders/
+!/data/bge_ai_sourcecode_full/
+# compile_ai_sources' own output: the compiled .ova and .ofc, and the
+# plan it works from. Only the .ofc it copies up into data/ matter, and
+# those are ignored there too.
+/build-ai
 /x64
 # Visual Studio's own output for the other two configurations, beside
 # the /Debug and /Release above: publish.ps1 does not redirect it.

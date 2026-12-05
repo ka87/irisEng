@@ -1,0 +1,219 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_atterrissage_object[10];
+
+if (@"univers.oin" Perso_ID_status[9] == 1)  // univers.oin = 0x71003FF9
+{
+    OBJ_CapaSet(256, 512 + 2048);
+    @o_me AI_MainActorSet(0);
+    i_flag_landing_effect_done = 0;
+    if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+    {
+        @"_PJ_Camera.gao" g_float_28C = -100000000000000.0;  // g_float_28C is f_time_cam_start; _PJ_Camera.gao = 0x71003F56
+        if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))
+        {
+            o_macro_object = ANI_CanalObjectGet(7);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            o_macro_object = ANI_CanalObjectGet(8);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            o_macro_object = ANI_CanalObjectGet(9);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            o_macro_object = ANI_CanalObjectGet(10);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            o_macro_object = ANI_CanalObjectGet(2);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            OBJ_CapaSet(4, 0);
+            f_volet_coef = 0;
+        }
+        else
+        {
+            o_macro_object = ANI_CanalObjectGet(7);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+            o_macro_object = ANI_CanalObjectGet(8);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+            o_macro_object = ANI_CanalObjectGet(9);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+            o_macro_object = ANI_CanalObjectGet(10);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+            o_macro_object = ANI_CanalObjectGet(2);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.8));
+            OBJ_CapaSet(0, 4);
+            f_volet_coef = 1;
+        }
+    }
+    AI_TrackChange(1, "Enterprise_Ent_mode_flying");  // Enterprise_Ent_mode_flying = 0x72001E9F
+}
+else
+{
+    if (@"univers.oin" Perso_ID_status[9] == 0)
+    {
+        if (@"univers.oin" Perso_ID_world_ID[9] == @"univers.oin" world_ID)
+        {
+            OBJ_CapaSet(0, 512 + 2048 + 256 + 1024);
+            if (@"GST_Global.gao" i_map_just_reset)
+            {
+                COL_StartMatrixSet(OBJ_PosGet());
+                OBJ_PosSet(@"univers.oin" Perso_ID_pos[9]);
+                OBJ_BankingGeneralSet(@"univers.oin" Perso_ID_sight[9], cvector(0, 0, 1));
+                if (COL_Pivot_BVListGet(to_atterrissage_object[0], 64, 0, 1))
+                {
+                    o_wp_atterrissage = to_atterrissage_object[0];
+                }
+                else
+                {
+                    if (COL_BV_PivotListGet(to_atterrissage_object[0], 64, 0, 1))
+                    {
+                        o_wp_atterrissage = to_atterrissage_object[0];
+                    }
+                }
+                if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))
+                {
+                    o_macro_object = ANI_CanalObjectGet(7);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    o_macro_object = ANI_CanalObjectGet(8);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    o_macro_object = ANI_CanalObjectGet(9);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    o_macro_object = ANI_CanalObjectGet(10);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    o_macro_object = ANI_CanalObjectGet(2);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    OBJ_CapaSet(4, 0);
+                    f_volet_coef = 0;
+                }
+                else
+                {
+                    o_macro_object = ANI_CanalObjectGet(7);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                    o_macro_object = ANI_CanalObjectGet(8);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                    o_macro_object = ANI_CanalObjectGet(9);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                    o_macro_object = ANI_CanalObjectGet(10);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                    o_macro_object = ANI_CanalObjectGet(2);
+                    @o_macro_object OBJ_RestoreInitMatrix();
+                    @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.8));
+                    OBJ_CapaSet(0, 4);
+                    f_volet_coef = 1;
+                }
+            }
+            v_macro = OBJ_SightGet();
+            MATH_VecSetHorzNormalize(v_macro);
+            v_macro = MATH_VecBlend(cvector(0, 0, 1), -v_macro, 0.82);
+            f_engine_angle = MATH_VecAngle(OBJ_BankingGet(), v_macro, OBJ_HorizonGet());
+            o_macro_object = ANI_CanalObjectGet(3);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_RotateLocalX(f_engine_angle);
+            o_macro_object = ANI_CanalObjectGet(4);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_RotateLocalX(f_engine_angle);
+            o_macro_object = ANI_CanalObjectGet(13);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() - (@o_macro_object OBJ_SightGet() * 1.05));
+            o_macro_object = ANI_CanalObjectGet(14);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() - (@o_macro_object OBJ_SightGet() * 1.05));
+            o_macro_object = ANI_CanalObjectGet(15);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_RotateLocalX(-1.047198);  // gold's constant; pi/3 rounded, not the nearest float
+            o_macro_object = ANI_CanalObjectGet(5);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_RotateLocalX(0.785398);  // gold's constant; pi/4 rounded, not the nearest float
+            o_macro_object = ANI_CanalObjectGet(6);
+            @o_macro_object OBJ_RestoreInitMatrix();
+            @o_macro_object OBJ_RotateLocalX(0.785398);  // gold's pi/4
+            OBJ_CapaSet(1 + 2 + 16 + 32, 64);
+            f_angle_trappe = -1.047198;  // gold's pi/3
+            f_angle_stab = 0.785398;  // gold's pi/4
+            f_amortisseurs_range = 1.05;
+            AI_TrackChange(1, "Enterprise_Ent_mode_on_ground");  // Enterprise_Ent_mode_on_ground = 0x72001EC5
+        }
+        else
+        {
+            @"univers.oin" Perso_ID_actor[9] = 0;
+            OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        }
+    }
+    else
+    {
+        if (@"univers.oin" Perso_ID_status[9] == 2)
+        {
+            if (@"univers.oin" Perso_ID_world_ID[9] == @"univers.oin" world_ID)
+            {
+                OBJ_CapaSet(0, 512 + 2048 + 256);
+                if (!i_flag_in_radar)
+                {
+                    i_flag_in_radar = 1;
+                    local_int_2C = @"GST_Board_panel.gao" i_Obj_On_Radar_Nb;  // GST_Board_panel.gao = 0x6C00AD97
+                    @"GST_Board_panel.gao" ao_Obj_On_Radar[local_int_2C] = o_me;  // GST_Board_panel.gao = 0x6C00AD97
+                    @"GST_Board_panel.gao" at_Obj_On_Radar_Desc[local_int_2C] = Nom_De_L_Entree_Radar;  // GST_Board_panel.gao = 0x6C00AD97
+                    @"GST_Board_panel.gao" i_Obj_On_Radar_Nb++;  // GST_Board_panel.gao = 0x6C00AD97
+                }
+                if (@"GST_Global.gao" i_map_just_reset)
+                {
+                    if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))
+                    {
+                        o_macro_object = ANI_CanalObjectGet(7);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        o_macro_object = ANI_CanalObjectGet(8);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        o_macro_object = ANI_CanalObjectGet(9);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        o_macro_object = ANI_CanalObjectGet(10);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        o_macro_object = ANI_CanalObjectGet(2);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        OBJ_CapaSet(4, 0);
+                        f_volet_coef = 0;
+                    }
+                    else
+                    {
+                        o_macro_object = ANI_CanalObjectGet(7);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                        o_macro_object = ANI_CanalObjectGet(8);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                        o_macro_object = ANI_CanalObjectGet(9);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                        o_macro_object = ANI_CanalObjectGet(10);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.7));
+                        o_macro_object = ANI_CanalObjectGet(2);
+                        @o_macro_object OBJ_RestoreInitMatrix();
+                        @o_macro_object OBJ_PosSet(@o_macro_object OBJ_PosGet() + (@o_macro_object OBJ_SightGet() * 0.8));
+                        OBJ_CapaSet(0, 4);
+                        f_volet_coef = 1;
+                    }
+                    OBJ_PosSet(@"univers.oin" Perso_ID_pos[9]);
+                    OBJ_BankingGeneralSet(@"univers.oin" Perso_ID_sight[9], cvector(0, 0, 1));
+                }
+                AI_TrackChange(1, "Enterprise_Ent_mode_wait_aircraft");  // Enterprise_Ent_mode_wait_aircraft = 0x72001EC8
+            }
+            else
+            {
+                OBJ_FlagsControlSet(2097152 + 4194304, 0);
+            }
+        }
+        else
+        {
+            if (@"univers.oin" Perso_ID_status[9] == 3)
+            {
+                OBJ_FlagsControlSet(2097152 + 4194304, 0);
+            }
+        }
+    }
+}

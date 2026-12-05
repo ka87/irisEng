@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+to_obj = AI_MainActorGet(0);
+if (OBJ_SqrDist(to_obj) < des_f_distance)
+{
+    GRID_SetPosAll(0, OBJ_PosGet());
+    if (des_i_grid1)
+    {
+        GRID_SetPosAll(1, OBJ_PosGet());
+    }
+}

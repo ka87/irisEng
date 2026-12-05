@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_capa1 = "DEC_00_01_ecran_clavier_DETECT.gao";  // DEC_00_01_ecran_clavier_DETECT.gao = 0xD90071EF
+float des_f_tempo = 0.5;
+int des_i_ripley = 1;  // flags 0x0519
+int des_i_specialFlag_test1 = 2084;

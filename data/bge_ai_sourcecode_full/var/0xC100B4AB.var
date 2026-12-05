@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_on = 1;  // flags 0x7265
+int des_i_carte_d_access = 22;  // flags 0x6F00
+int des_SF_on_off = 3050;  // flags 0x6F61
+int i_prio_action = 1;  // flags 0x735F
+object o_acteur_capa = "LD_DEC_porte_lazer_TAG.gao";  // LD_DEC_porte_lazer_TAG.gao = 0xD9007D5A

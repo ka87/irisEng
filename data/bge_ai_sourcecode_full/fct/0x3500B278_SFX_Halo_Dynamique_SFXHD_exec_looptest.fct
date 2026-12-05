@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_capa;
+
+if (OBJ_CapaTest(512))
+{
+    f_time = des_f_delai_fade_out;
+    i_flag_ON = 0;
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+}
+else
+{
+    if (!des_mode)
+    {
+        ti_capa = @des_o_actor_capa OBJ_CapaTest(des_i_capa_test);
+        if (i_flag_ON != ti_capa)
+        {
+            f_time = 0;
+            i_flag_ON = ti_capa;
+        }
+    }
+    else
+    {
+        if (des_mode == 1)
+        {
+            f_time += TIME_GetDt();
+            if (f_time >= f_delai)
+            {
+                f_time = 0;
+                if (i_flag_ON)
+                {
+                    f_delai = MATH_RandFloat(des_f_delai_OFF_min, des_f_delai_OFF_max);
+                }
+                else
+                {
+                    i_flag_ON = 1;
+                    f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+                }
+            }
+        }
+        else
+        {
+            if (@des_o_actor_capa OBJ_CapaTest(des_i_capa_test))
+            {
+                f_time += TIME_GetDt();
+                if (f_time >= f_delai)
+                {
+                    f_time = 0;
+                    if (i_flag_ON)
+                    {
+                        f_delai = MATH_RandFloat(des_f_delai_OFF_min, des_f_delai_OFF_max);
+                    }
+                    else
+                    {
+                        i_flag_ON = 1;
+                        f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+                    }
+                }
+            }
+            else
+            {
+                if (i_flag_ON)
+                {
+                    f_time = 0;
+                }
+                i_flag_ON = 0;
+            }
+        }
+    }
+}

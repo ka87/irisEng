@@ -1,0 +1,74 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 65 model variable(s)
+
+// declaration order: 35 31 20 5 47 11 50 53 1 54 57 55 12 13 58 26 56 23 44 17 21 59 32 9 27 51 28 6 2 60 61 36 3 62 29 33 37 24 63 14 42 30 45 34 46 15 64 38 39 18 40 25 41 43 65 4 7 8 22 19 52 48 16 49 10
+
+int des_visuel = 1;  // flags 0x0002
+int des_paf_chaleur = 1;  // flags 0x0002
+int des_i_halo_au_bout;  // flags 0x0002
+int des_f_halo_size = 1;
+int des_i_halo_submat;
+float des_f_laser_length = 8.0;  // flags 0x0008
+float des_f_laser_width = 2.0;  // flags 0x0008
+float des_f_laser_speed = 150.0;  // flags 0x0008
+float des_f_laser_life_time = 10.0;  // flags 0x0008
+int des_i_rebound_nb;  // flags 0x0008
+int des_shield_rebound;  // flags 0x0002
+int des_water_rebound;  // flags 0x0002
+int des_i_submat_beam = 20;  // flags 0x0008
+int des_dont_destroy;  // flags 0x0002
+object des_target;
+object des_residu;
+int des_residu_mode;  // flags 0x0002
+int des_test_flag_X;  // flags 0x0002
+int des_test_water = 1;  // flags 0x0002
+float des_f_sizemin = 10.0;  // flags 0x0008
+float des_f_sizemax = 30.0;  // flags 0x0008
+int des_i_submat_ripple = 3;  // flags 0x0008
+int des_i_max_sprites = 100;  // flags 0x0008
+float des_f_life = 0.4000000059604645;  // flags 0x0008
+color des_c_color_ripple = 0x800000FF;
+int des_puissance = 1;  // flags 0x0002
+private int des_f_point_de_vie = 20;  // flags 0x0009
+object des_o_sight;  // flags 0x0008
+color des_c_color = 0x800000FF;
+int des_mode = 1;  // flags 0x0002
+int i_type_vrai;  // flags 0x000A
+int i_type_faux;  // flags 0x000A
+private int i_flag_touche;
+private int i_rebound_nb;
+private int i_flag_1st_trame;
+private int i_take_speed_vector = 1;
+private int i_flag_factice;
+private float f_time_last_shoot;
+private int i_gfx_lightning = -1;
+private int i_gfx_ripple = -1;
+private int i_gfx_idhalo = -1;
+private vector v_last_beam_pos;  // flags 0x0009
+private vector v_beam_sight;
+private int spark = -1;
+private float f_time_spark;
+private object o_acteur_a_informer;
+private object objet_touche;
+private message m_msg;
+private int i_snd_req = -1;
+private int i_flag_play_loop = 1;
+private float f_blend_sight;
+private float f_alea_sight;
+float f_freq_min = 1.0;
+float f_freq_max = 1.0;
+float snd_volmin = 1.0;
+float snd_volmax = 1.0;
+private object ao_traverse[10];
+private int i_flag_special_init;
+private int i_start_bone = -1;
+private int i_start_sight;
+private object o_start_gao_pos;
+private vector v_start_offset;
+private object o_gao_axis_paf;
+float f_SND_play_dist;  // flags 0x0008
+float des_f_realhalo_size;
+
+function track2 = "Laser_Laser_init";  // Laser_Laser_init = 0x720008BB

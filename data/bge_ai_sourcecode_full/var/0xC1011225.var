@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float des_X = 1.0;
+float des_f_detail = 1.2999999523162842;
+vector des_v_friction;
+float des_Y = 1.0;
+int des_volume = 1;
+float f_time_phase1 = 0.44999998807907104;
+float des_f_gravity;
+float des_f_ON_speed_max = 4.0;
+float des_f_ON_size_min = 0.25;  // flags 0x0200
+float des_f_ON_size_max = 0.75;
+saveal reinit object des_o_BV = "SFX_matrix_flamme_couloir5.gao";  // flags 0x007E; SFX_matrix_flamme_couloir5.gao = 0xC1011227
+float des_f_wind;
+float des_f_wind_current_speed_coef;

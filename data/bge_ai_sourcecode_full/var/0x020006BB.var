@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int Indice_de_lobjet = 21;  // flags 0xFFFF
+int SF_objet_recuperable = 2075;  // flags 0xFFFF
+int SV_objet_recuperable_position = 1;  // flags 0xFFFF
+int des_halo = 1;  // flags 0xFFFF
+float des_f_OffsetZ = 0.029999999329447746;  // flags 0xFFFF
+int SF_objet_deja_recupere = 2077;

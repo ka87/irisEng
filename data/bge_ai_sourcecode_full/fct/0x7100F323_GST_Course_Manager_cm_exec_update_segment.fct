@@ -1,0 +1,124 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_aircraft;
+object to_perso;
+vector tv_offset;
+int ti_sqr_dist;
+vector tv_scale;
+
+tv_pos_aircraft = @"_PJ_Aircraft.gao" OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+i_id_next_dans_reseau = MATH_Modulo(i_id_dans_reseau + 1, i_nbr_id_dans_reseau);
+while (1)
+{
+    to_perso = o_wp_circuit[i_id_dans_reseau][0];
+    if (to_perso)
+    {
+        tv_offset = @to_perso OBJ_PosGet() - tv_pos_aircraft;
+        tv_offset.z = 0;
+        if (MATH_VecDotProduct(tv_offset, @to_perso OBJ_SightGet()) > 0)
+        {
+            ti_sqr_dist = 1;
+            tv_scale = @to_perso OBJ_ScaleGet();
+            if (tv_scale.x != 1 && @"_PJ_Aircraft.gao" OBJ_SqrDist(to_perso) > (tv_scale.x * tv_scale.x) * 0.04)  // _PJ_Aircraft.gao = 0x7100BBDC
+            {
+                ti_sqr_dist = 0;
+            }
+            if (ti_sqr_dist)
+            {
+                i_id_dans_reseau--;
+                if (i_id_dans_reseau < 0)
+                {
+                    i_id_dans_reseau += i_nbr_id_dans_reseau;
+                }
+                if (i_id_dans_reseau == i_nbr_id_dans_reseau - 1)
+                {
+                    i_nbr_de_tour--;
+                }
+                i_nbr_de_tour = MATH_FloatMax(-1, i_nbr_de_tour);
+                break;
+            }
+        }
+    }
+    to_perso = o_wp_circuit[i_id_dans_reseau][1];
+    if (to_perso)
+    {
+        tv_offset = @to_perso OBJ_PosGet() - tv_pos_aircraft;
+        tv_offset.z = 0;
+        if (MATH_VecDotProduct(tv_offset, @to_perso OBJ_SightGet()) > 0)
+        {
+            ti_sqr_dist = 1;
+            tv_scale = @to_perso OBJ_ScaleGet();
+            if (tv_scale.x != 1 && @"_PJ_Aircraft.gao" OBJ_SqrDist(to_perso) > (tv_scale.x * tv_scale.x) * 0.04)  // _PJ_Aircraft.gao = 0x7100BBDC
+            {
+                ti_sqr_dist = 0;
+            }
+            if (ti_sqr_dist)
+            {
+                i_id_dans_reseau--;
+                if (i_id_dans_reseau < 0)
+                {
+                    i_id_dans_reseau += i_nbr_id_dans_reseau;
+                }
+                if (i_id_dans_reseau == i_nbr_id_dans_reseau - 1)
+                {
+                    i_nbr_de_tour--;
+                }
+                i_nbr_de_tour = MATH_FloatMax(-1, i_nbr_de_tour);
+                break;
+            }
+        }
+    }
+    to_perso = o_wp_circuit[i_id_next_dans_reseau][0];
+    if (to_perso)
+    {
+        tv_offset = @to_perso OBJ_PosGet() - tv_pos_aircraft;
+        tv_offset.z = 0;
+        if (MATH_VecDotProduct(tv_offset, @to_perso OBJ_SightGet()) < 0)
+        {
+            ti_sqr_dist = 1;
+            tv_scale = @to_perso OBJ_ScaleGet();
+            if (tv_scale.x != 1 && @"_PJ_Aircraft.gao" OBJ_SqrDist(to_perso) > (tv_scale.x * tv_scale.x) * 0.04)  // _PJ_Aircraft.gao = 0x7100BBDC
+            {
+                ti_sqr_dist = 0;
+            }
+            if (ti_sqr_dist)
+            {
+                i_id_dans_reseau++;
+                i_id_dans_reseau = MATH_Modulo(i_id_dans_reseau, i_nbr_id_dans_reseau);
+                if (!i_id_dans_reseau)
+                {
+                    i_nbr_de_tour++;
+                }
+                break;
+            }
+        }
+    }
+    to_perso = o_wp_circuit[i_id_next_dans_reseau][1];
+    if (to_perso)
+    {
+        tv_offset = @to_perso OBJ_PosGet() - tv_pos_aircraft;
+        tv_offset.z = 0;
+        if (MATH_VecDotProduct(tv_offset, @to_perso OBJ_SightGet()) < 0)
+        {
+            ti_sqr_dist = 1;
+            tv_scale = @to_perso OBJ_ScaleGet();
+            if (tv_scale.x != 1 && @"_PJ_Aircraft.gao" OBJ_SqrDist(to_perso) > (tv_scale.x * tv_scale.x) * 0.04)  // _PJ_Aircraft.gao = 0x7100BBDC
+            {
+                ti_sqr_dist = 0;
+            }
+            if (ti_sqr_dist)
+            {
+                i_id_dans_reseau++;
+                i_id_dans_reseau = MATH_Modulo(i_id_dans_reseau, i_nbr_id_dans_reseau);
+                if (!i_id_dans_reseau)
+                {
+                    i_nbr_de_tour++;
+                }
+            }
+        }
+    }
+    break;
+}
+f_dist_to_next_wp = @"_PJ_Aircraft.gao" OBJ_SqrDistHorz(o_wp_circuit[i_id_dans_reseau + 1][0]);  // _PJ_Aircraft.gao = 0x7100BBDC

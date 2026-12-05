@@ -1,0 +1,71 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 61 model variable(s)
+
+// declaration order: 29 1 23 35 36 24 45 56 46 30 37 47 12 4 13 14 2 25 57 26 27 33 42 5 48 9 58 38 7 3 39 59 49 18 40 52 34 20 31 6 8 10 15 19 21 28 32 50 53 16 43 51 41 11 54 22 55 17 44 60 61
+
+private object ao_Good_Actor[12];  // flags 0x0009
+private object ao_Good_Target[12];  // flags 0x0009
+private float af_Good_NRJ_Courante[12];  // flags 0x0009
+private float af_Good_Last_Hit[12];  // flags 0x0009
+private object ao_Good_Last_Evil[12];  // flags 0x0009
+private float af_Good_Last_Dmg[12];  // flags 0x0009
+private float af_Good_Last_Paf[12];  // flags 0x0009
+private float af_Good_Cumul_Dmg[12];  // flags 0x0009
+private int ai_Good_Targeted[12];  // flags 0x0009
+private int ai_Good_NbHit[12];  // flags 0x0009
+private object ao_Evil_Actor[30];  // flags 0x0009
+private object ao_Evil_Target[30];  // flags 0x0009
+private float af_Evil_NRJShieldMax[30];
+private float af_Evil_NRJ_Courante[30];  // flags 0x0009
+private float af_Evil_Last_Hit[30];  // flags 0x0009
+private object ao_Evil_Last_Good[30];  // flags 0x0009
+private float af_Evil_Last_Dmg[30];  // flags 0x0009
+private float af_Evil_Last_Eff[30];  // flags 0x0009
+private float af_Evil_Cumul_Dmg[30];  // flags 0x0009
+private int ai_Evil_Targeted[30];  // flags 0x0009
+private int ai_Evil_Icone[30];  // flags 0x0009
+private float af_Evil_Dmin[30];  // flags 0x0009
+private float af_Evil_DMax[30];  // flags 0x0009
+private float af_Evil_Angle[30];  // flags 0x0009
+private vector ai_Evil_AngleSight[30];  // flags 0x0009
+private int i_Good_NbActor;
+private int i_Evil_NbActor;
+private int i_Evil_NbActor_old;
+private int i_Evil_NbActorAlive;
+private float f_dist_attaque_comp = 100.0;  // flags 0x0009
+private int i_fight_frappe;  // flags 0x000B
+private float f_fight_time_frappe;  // flags 0x0009
+private float Cf_frappe_duree_SF = 30.0;  // flags 0x0009
+private int i_cine_fin_fight_id;
+private int i_use_music_fight_manager = 1;  // flags 0x0003
+private object o_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0009; GST_Fight_Manager.gao = 0x9E002FFA
+private object o_musique_fight_play = "GST_Fight_Manager.gao";  // GST_Fight_Manager.gao = 0x9E002FFA
+private int i_must_wait_for_music;  // flags 0x000B
+private float f_time;  // flags 0x0009
+private int SF_Ennemi1;  // flags 0x0009
+private int SF_Ennemi2;
+private int SF_Ennemi3;
+private int SF_Ennemi4;
+private int SF_Ennemi5;  // flags 0x0009
+private int SF_Ennemi6;
+private int SF_Ennemi7;
+private int SF_Ennemi8;
+private float f_time_start_fight_A;
+private float f_time_start_fight_B;
+private int i_a_terre_old;
+private int i_fight_jusqua_mort;  // flags 0x0003
+private message am_msg[20];  // flags 0x0009
+private int i_msg_number;
+private object o_last_paf;
+private float f_last_paf_time;
+private int i_combo_avancement;
+private float f_time_change;
+private object o_last_mort;
+private int f_delai_comp_paf = 30;
+private int i_attaque_compagnon[12];
+private float f_time_play;
+
+function track0 = "Fight_Manager_fm_reflex";  // Fight_Manager_fm_reflex = 0x9E003001
+function track2 = "Fight_Manager_fm_init";  // Fight_Manager_fm_init = 0x9E003002

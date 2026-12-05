@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2578;
+int des_i_look_interdit;
+object des_o_actor_capa1 = "SPOT_Torpedo.gao";  // SPOT_Torpedo.gao = 0x100047CE
+object des_ai_perso_localisation[5] = ("_PJ_Aircraft.gao", nobody, nobody, nobody, nobody);  // _PJ_Aircraft.gao = 0x7100BBDC
+text des_at_lignes_texte[5] = (text(3489674258, 2), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_inventaire_interdit;

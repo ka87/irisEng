@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_module;
+int ti_index;
+float tf_distance_cam;
+vector tv_pos_module;
+
+if (OBJ_CapaTest(256))
+{
+    if (i_GFX_ON)
+    {
+        ti_index = 0;
+        while (ti_index <= 29)
+        {
+            if (i_GFX_halos[ti_index] != -1)
+            {
+                to_module = ANI_CanalObjectGet(ti_index);
+                if (to_module)
+                {
+                    tv_pos_module = @to_module OBJ_PosGet();
+                    tf_distance_cam = MATH_VecDistance(tv_pos_module, @"_PJ_Camera.gao" OBJ_PosGet()) * 0.75;  // _PJ_Camera.gao = 0x71003F56
+                    GFX_Setf(i_GFX_halos[ti_index], 21002, tf_distance_cam);
+                    GFX_Setv(i_GFX_halos[ti_index], 21200, tv_pos_module);
+                }
+            }
+            ti_index++;
+        }
+    }
+}

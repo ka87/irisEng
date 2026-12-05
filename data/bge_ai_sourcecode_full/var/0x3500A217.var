@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.4000000059604645;  // flags 0x6761
+int des_i_submat_halo = 1;  // flags 0x6172
+int des_i_detect_anim;  // flags 0x5F69
+int des_i_decors = 1;  // flags 0x636F
+object des_o_gaomat = "SFX_Generateur_Lobo_haut.gao";  // SFX_Generateur_Lobo_haut.gao = 0x3500A215
+float des_i_samples = 5.0;  // flags 0x6664
+int des_i_submat;
+int des_i_forcechaleur;  // flags 0x5F69
+saveal reinit private int des_i_numdest = 1;  // flags 0x0079
+float des_f_radius = 0.20000000298023224;
+int des_i_detect_meca;  // flags 0x6772
+int des_i_forcelum;
+int des_i_forceinerte;  // flags 0x5F66
+int des_i_generator = 1;  // flags 0x6C69
+int des_i_canreflect = 1;
+int des_i_alone = 2;  // flags 0x6169
+save reinit private int des_i_type = 1;
+int des_i_forceelec;  // flags 0x5F69
+object des_ao_dest[20] = ("SFX_Generateur_Lobo02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x695F; SFX_Generateur_Lobo02.gao = 0x3500A21F
+int des_i_spark = 1;

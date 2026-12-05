@@ -1,0 +1,458 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_ray;
+vector tv_dest_pos;
+vector tv_target_speed;
+vector tv_my_pos;
+vector tv_target_pos;
+float tf_dot_result1;
+float tf_dot_result2;
+float tf_me_to_dest_dist;
+float tf_sqr_horz_dist;
+float tf_speed_limit;
+object to_collide_object;
+int ti_replique_num;
+
+f_min_rotation_factor = 0;
+DYN_SpeedLimitSet(100000000000000.0);
+tv_my_pos = OBJ_PosGet();
+tv_target_pos = @des_o_aircraft OBJ_PosGet();
+tf_sqr_horz_dist = OBJ_SqrDistHorz(des_o_aircraft);
+if (COL_BVObjectObject(o_next_wp))
+{
+    o_next_wp = WAY_NetNextWP(des_n_network, o_next_wp, 3, 0);
+    v_dest_pos = @o_next_wp OBJ_PosGet();
+}
+tv_ray = tv_target_pos - tv_my_pos;
+if (TIME_Elapsed(f_time_ray, 0.1))
+{
+    f_time_ray = TIME_Get();
+    MATH_VecSetNormalize(tv_ray);
+    o_seen_object = COL_RayObject_Dist(tv_my_pos, tv_ray, des_f_dist_vision, -1, 0, 0, 1);
+    if (o_seen_object == des_o_aircraft)
+    {
+        f_time_target_seen = f_time_ray;
+    }
+}
+if (TIME_Elapsed(f_time_target_seen, 5))
+{
+    OBJ_CapaSet(0, 256);
+    f_time_speak = TIME_Get();
+    f_time_speak_delay = 3;
+    if (des_i_nb_repliques_abandonne && (!i_flag_abandon && TIME_Elapsed(f_time_target_seen, 6)))
+    {
+        ti_replique_num = MATH_RandInt(des_i_replique_abandonne, des_i_replique_abandonne + des_i_nb_repliques_abandonne) + 100;
+        local_message_58.msg_id = 30;
+        local_message_58.msg_int1 = ti_replique_num;
+        local_message_58.msg_int2 = 4502;
+        local_message_58.msg_float1 = 3;
+        local_message_58.msg_vec1 = cvector(0, 0, 0);
+        local_message_58.msg_vec2 = cvector(0, 0, 0);
+        local_message_58.msg_sender = 0;
+        local_message_58.msg_gao = OBJ_Me();
+        @des_o_cinetexte MSG_Send(local_message_58);
+        i_flag_abandon = 1;
+    }
+    if (TIME_Elapsed(f_time_slow_speed, 1))
+    {
+        if (MATH_VecNull(v_poursuite_degagement_pos))
+        {
+            v_poursuite_degagement_pos = -OBJ_SightGet();
+        }
+        pri_v_joy_dir = v_poursuite_degagement_pos;
+        pri_f_joy_norm = 1;
+        if (TIME_Elapsed(f_time_slow_speed, 3))
+        {
+            f_time_slow_speed = TIME_Get();
+            o_next_wp = WAY_WPNearestOfOBJ(des_n_network, 128, 0, 0);
+            v_dest_pos = @o_next_wp OBJ_PosGet();
+            i_poursuite_mode = -1;
+        }
+        return;
+    }
+    else
+    {
+        if (DYN_SpeedGet() > 20)
+        {
+            f_time_slow_speed = TIME_Get();
+        }
+    }
+    v_poursuite_degagement_pos = cvector(0, 0, 0);
+    if (i_poursuite_mode != -1)
+    {
+        if (!o_paf_flash_effect)
+        {
+            o_paf_flash_effect = @"SFX_Flash_texture.gao" OBJ_Duplicate(@"_PJ_Camera.gao" OBJ_PosGet() + cvector(0, 0, 0));  // SFX_Flash_texture.gao = 0x3500941A; _PJ_Camera.gao = 0x71003F56
+            OBJ_RegisterKill(o_paf_flash_effect, o_paf_flash_effect);
+        }
+        @o_paf_flash_effect g_int_1C = 1;
+        @o_paf_flash_effect g_object_18 = OBJ_Me();
+        @o_paf_flash_effect g_int_0 = 0;
+        @o_paf_flash_effect g_color_4 = 0x800000FF;
+        if (0.5 > 1)
+        {
+            @o_paf_flash_effect g_float_10 = 0.5 / 255;
+        }
+        else
+        {
+            @o_paf_flash_effect g_float_10 = 0.5;
+        }
+        @o_paf_flash_effect g_float_8 = -1;
+        @o_paf_flash_effect g_float_C = 0.5;
+        @o_paf_flash_effect g_int_14 = 0;
+        o_next_wp = WAY_WPNearestOfOBJ(des_n_network, 128, 0, 0);
+        v_dest_pos = @o_next_wp OBJ_PosGet();
+        i_poursuite_mode = -1;
+    }
+    if (i_flag_in_water)
+    {
+        pri_f_joy_norm = 0.75;
+    }
+    else
+    {
+        pri_f_joy_norm = 1;
+    }
+    pri_v_joy_dir = MATH_VecNormalize(v_dest_pos - tv_my_pos);
+}
+else
+{
+    if (i_poursuite_mode == -1)
+    {
+        i_poursuite_mode = 0;
+    }
+    OBJ_CapaSet(256, 0);
+    i_flag_abandon = 0;
+    if (des_i_nb_repliques_nargue && TIME_Elapsed(f_time_speak, f_time_speak_delay))
+    {
+        f_time_speak_delay = MATH_RandFloat(10, 20);
+        f_time_speak = TIME_Get();
+        ti_replique_num = MATH_RandInt(des_i_replique_nargue, des_i_replique_nargue + des_i_nb_repliques_nargue) + 100;
+        local_message_58.msg_id = 30;
+        local_message_58.msg_int1 = ti_replique_num;
+        local_message_58.msg_int2 = 4502;
+        local_message_58.msg_float1 = 3;
+        local_message_58.msg_vec1 = cvector(0, 0, 0);
+        local_message_58.msg_vec2 = cvector(0, 0, 0);
+        local_message_58.msg_sender = 0;
+        local_message_58.msg_gao = OBJ_Me();
+        @des_o_cinetexte MSG_Send(local_message_58);
+    }
+    if (tf_sqr_horz_dist < 900 && DYN_SpeedGet() < 20)
+    {
+        if (!o_paf_flash_effect)
+        {
+            o_paf_flash_effect = @"SFX_Flash_texture.gao" OBJ_Duplicate(@"_PJ_Camera.gao" OBJ_PosGet() + cvector(0, 0, 0));  // SFX_Flash_texture.gao = 0x3500941A; _PJ_Camera.gao = 0x71003F56
+            OBJ_RegisterKill(o_paf_flash_effect, o_paf_flash_effect);
+        }
+        @o_paf_flash_effect g_int_1C = 1;
+        @o_paf_flash_effect g_object_18 = OBJ_Me();
+        @o_paf_flash_effect g_int_0 = 0;
+        @o_paf_flash_effect g_color_4 = 0x800000FF;
+        if (0.5 > 1)
+        {
+            @o_paf_flash_effect g_float_10 = 0.5 / 255;
+        }
+        else
+        {
+            @o_paf_flash_effect g_float_10 = 0.5;
+        }
+        @o_paf_flash_effect g_float_8 = 0.5;
+        @o_paf_flash_effect g_float_C = 0;
+        @o_paf_flash_effect g_int_14 = 1;
+    }
+    else
+    {
+        f_time_aircraft_proche = TIME_Get();
+        if (!o_paf_flash_effect)
+        {
+            o_paf_flash_effect = @"SFX_Flash_texture.gao" OBJ_Duplicate(@"_PJ_Camera.gao" OBJ_PosGet() + cvector(0, 0, 0));  // SFX_Flash_texture.gao = 0x3500941A; _PJ_Camera.gao = 0x71003F56
+            OBJ_RegisterKill(o_paf_flash_effect, o_paf_flash_effect);
+        }
+        @o_paf_flash_effect g_int_1C = 1;
+        @o_paf_flash_effect g_object_18 = OBJ_Me();
+        @o_paf_flash_effect g_int_0 = 0;
+        @o_paf_flash_effect g_color_4 = 0x800000FF;
+        if (0.5 > 1)
+        {
+            @o_paf_flash_effect g_float_10 = 0.5 / 255;
+        }
+        else
+        {
+            @o_paf_flash_effect g_float_10 = 0.5;
+        }
+        @o_paf_flash_effect g_float_8 = -1;
+        @o_paf_flash_effect g_float_C = 0.5;
+        @o_paf_flash_effect g_int_14 = 0;
+    }
+    if (TIME_Elapsed(f_time_aircraft_proche, 0.5))
+    {
+        if (TIME_Elapsed(f_time_send_paf, 0.1) && COL_CollideType(128))
+        {
+            to_collide_object = COL_ObjectGet(128);
+            if (to_collide_object == des_o_aircraft)
+            {
+                f_time_send_paf = TIME_Get();
+                m_mes.msg_id = 37;
+                m_mes.msg_sender = OBJ_Me();
+                m_mes.msg_gao = 0;
+                m_mes.msg_int1 = 5 + 96;
+                m_mes.msg_int2 = 0;
+                m_mes.msg_vec1 = @des_o_aircraft OBJ_PosGet() - OBJ_PosGet();
+                m_mes.msg_vec2 = OBJ_PosGet();
+                m_mes.msg_float1 = 10;
+                m_mes.msg_float2 = 1000;
+                @des_o_aircraft MSG_Send(m_mes);
+            }
+        }
+        if (TIME_Elapsed(f_time_send_paf, 0.1) && COL_CollideType(64))
+        {
+            to_collide_object = COL_ObjectGet(64);
+            if (to_collide_object == des_o_aircraft)
+            {
+                f_time_send_paf = TIME_Get();
+                m_mes.msg_id = 37;
+                m_mes.msg_sender = OBJ_Me();
+                m_mes.msg_gao = 0;
+                m_mes.msg_int1 = 5 + 96;
+                m_mes.msg_int2 = 0;
+                m_mes.msg_vec1 = @des_o_aircraft OBJ_PosGet() - OBJ_PosGet();
+                m_mes.msg_vec2 = OBJ_PosGet();
+                m_mes.msg_float1 = 10;
+                m_mes.msg_float2 = 1000;
+                @des_o_aircraft MSG_Send(m_mes);
+            }
+        }
+    }
+    tv_target_speed = @des_o_aircraft DYN_SpeedGetVector();
+    if (@des_o_aircraft DYN_SpeedGet())
+    {
+        tv_target_speed /= @des_o_aircraft DYN_SpeedGet();
+    }
+    else
+    {
+        tv_target_speed = @des_o_aircraft OBJ_SightGet();
+    }
+    v_dest_pos = tv_target_pos;
+    MATH_VecSetHorzNormalize(tv_ray);
+    tf_dot_result1 = MATH_VecDotProduct(OBJ_SightGet(), tv_ray);
+    tf_dot_result2 = MATH_VecDotProduct(v_normalized_speed, tv_target_speed);
+    if (@des_o_aircraft DYN_SpeedGet() < des_f_depassement_speed)
+    {
+        to_collide_object = 0;
+        if (o_trappe)
+        {
+            @o_trappe OBJ_BankingGeneralSet(MATH_VecBlendRotate(@o_trappe OBJ_SightGet(), tv_ray, 4 * TIME_GetDt()), @o_trappe OBJ_BankingGet());
+        }
+        if (tf_sqr_horz_dist < 225)
+        {
+            f_time_target_seen = TIME_Get();
+        }
+        tv_dest_pos = tv_target_pos - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+        tv_dest_pos.z = 0;
+        if (MATH_VecNull(tv_dest_pos))
+        {
+            tv_dest_pos = @des_o_aircraft OBJ_SightGet();
+        }
+        else
+        {
+            MATH_VecSetNormalize(tv_dest_pos);
+        }
+        tv_dest_pos *= 40;
+        tv_dest_pos += tv_target_pos;
+        tv_dest_pos -= tv_my_pos;
+        tf_me_to_dest_dist = MATH_VecNorm(tv_dest_pos);
+        MATH_VecSetHorzNormalize(tv_dest_pos);
+        if (o_seen_object != des_o_aircraft || (!@"_PJ_Camera.gao" OBJ_InVisCone(OBJ_PosGet(), 0.707107, 100000000000000.0, 1) || tf_sqr_horz_dist < 900))  // gold's constant; sqrt(1/2) rounded, not the nearest float; _PJ_Camera.gao = 0x71003F56
+        {
+            f_time_culled = TIME_Get();
+            if (!i_poursuite_mode)
+            {
+                f_time_shoot = f_time_culled;
+                i_poursuite_mode = 1;
+            }
+        }
+        else
+        {
+            if (TIME_Elapsed(f_time_culled, 1))
+            {
+                i_poursuite_mode = 0;
+            }
+        }
+        if (i_poursuite_mode == 1)
+        {
+            if (DYN_SpeedGet() > 10)
+            {
+                f_time_slow_speed = TIME_Get();
+            }
+            if (TIME_Elapsed(f_time_slow_speed, 1) && COL_CollideType(128))
+            {
+                v_poursuite_degagement_pos = COL_NormalGet(128) * 30;
+                v_poursuite_degagement_pos += tv_my_pos;
+                f_time_shoot = TIME_Get();
+                i_poursuite_mode = 4;
+                return;
+            }
+            else
+            {
+                if (TIME_Elapsed(f_time_slow_speed, 1.5))
+                {
+                    v_poursuite_degagement_pos = -OBJ_SightGet() * 30;
+                    v_poursuite_degagement_pos += tv_my_pos;
+                    f_time_shoot = TIME_Get();
+                    i_poursuite_mode = 4;
+                    return;
+                }
+            }
+            if (tf_sqr_horz_dist > 400 && tf_me_to_dest_dist < 40)
+            {
+                i_poursuite_mode++;
+            }
+            pri_f_joy_norm = MATH_FloatMin(tf_me_to_dest_dist / 50, 1);
+            pri_v_joy_dir = tv_dest_pos;
+        }
+        else
+        {
+            if (i_poursuite_mode == 2)
+            {
+                tv_dest_pos = tv_target_pos - tv_my_pos;
+                MATH_VecSetHorzNormalize(tv_dest_pos);
+                f_min_rotation_factor = 0.1;
+                if (MATH_VecDotProduct(tv_ray, OBJ_SightGet()) > 0.996195)  // gold's constant; cos 5 degrees rounded, not the nearest float
+                {
+                    f_time_shoot = TIME_Get();
+                    i_poursuite_mode++;
+                    f_min_rotation_factor = 0;
+                }
+                else
+                {
+                    pri_f_joy_norm = 0;
+                    pri_v_joy_dir = tv_dest_pos;
+                }
+            }
+            else
+            {
+                if (i_poursuite_mode == 3)
+                {
+                    tv_dest_pos = tv_target_pos - tv_my_pos;
+                    MATH_VecSetHorzNormalize(tv_dest_pos);
+                    pri_f_joy_norm = 2;
+                    pri_v_joy_dir = tv_dest_pos;
+                    if (COL_CollideType(128))
+                    {
+                        to_collide_object = COL_ObjectGet(128);
+                    }
+                    else
+                    {
+                        if (COL_CollideType(64))
+                        {
+                            to_collide_object = COL_ObjectGet(64);
+                        }
+                    }
+                    if (to_collide_object == des_o_aircraft || TIME_Elapsed(f_time_shoot, 2.5))
+                    {
+                        f_time_shoot = TIME_Get();
+                        i_poursuite_mode = 1;
+                    }
+                }
+                else
+                {
+                    if (i_poursuite_mode == 4)
+                    {
+                        tv_dest_pos = v_poursuite_degagement_pos;
+                        tv_dest_pos -= tv_my_pos;
+                        tf_me_to_dest_dist = MATH_VecNorm(tv_dest_pos);
+                        MATH_VecSetNormalize(tv_dest_pos);
+                        if (TIME_Elapsed(f_time_shoot, 3) || tf_me_to_dest_dist < 10)
+                        {
+                            i_poursuite_mode = 2;
+                        }
+                        pri_f_joy_norm = 1;
+                        pri_v_joy_dir = tv_dest_pos;
+                    }
+                    else
+                    {
+                        if (tf_sqr_horz_dist < 3600)
+                        {
+                            if (TIME_Elapsed(f_time_shoot, f_next_shoot_delay) && TIME_Elapsed(f_time_culled, 1))
+                            {
+                                f_next_shoot_delay = MATH_RandFloat(0.3, 0.5);
+                                m_shoot_msg.msg_int1 = 2;
+                                m_shoot_msg.msg_int2 = 16777215;
+                                m_shoot_msg.msg_vec1 = cvector(2, 0, 0);
+                                i_flag_shoot = 1;
+                                f_time_shoot = TIME_Get();
+                            }
+                            pri_f_joy_norm = 0;
+                            pri_v_joy_dir = tv_dest_pos;
+                        }
+                        else
+                        {
+                            pri_f_joy_norm = 0.25;
+                            pri_v_joy_dir = tv_dest_pos;
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+    tv_dest_pos = tv_target_pos;
+    tv_dest_pos += @des_o_aircraft OBJ_SightGet() * MATH_FloatMax(20, @des_o_aircraft DYN_SpeedGet());
+    tv_dest_pos -= tv_my_pos;
+    MATH_VecSetHorzNormalize(tv_dest_pos);
+    if (des_visuel == 0 && o_trappe)
+    {
+        @o_trappe OBJ_BankingGeneralSet(MATH_VecBlend(@o_trappe OBJ_SightGet(), tv_ray, 4 * TIME_GetDt()), @o_trappe OBJ_BankingGet());
+    }
+    if (des_f_shoot_delay_min)
+    {
+        if (TIME_Elapsed(f_time_shoot, f_shoot_delay))
+        {
+            if (!des_f_shoot_angle || MATH_VecDotProduct(OBJ_SightGet(), tv_ray) > des_f_shoot_angle)
+            {
+                if (!des_f_shoot_speed || @des_o_aircraft DYN_SpeedGet() < des_f_shoot_speed)
+                {
+                    if (tf_sqr_horz_dist > des_f_shoot_min_dist && (!des_f_shoot_max_dist || tf_sqr_horz_dist < des_f_shoot_max_dist))
+                    {
+                        m_shoot_msg.msg_int1 = 2;
+                        m_shoot_msg.msg_int2 = 16777215;
+                        m_shoot_msg.msg_vec1 = cvector(0, 0, 0);
+                        i_flag_shoot = 1;
+                        f_time_shoot = TIME_Get();
+                        i_shoot_nb++;
+                        if (i_shoot_nb == des_i_shoot_nb)
+                        {
+                            f_shoot_delay = MATH_RandFloat(des_f_shoot_delay_min, des_f_shoot_delay_max);
+                            i_shoot_nb = 0;
+                        }
+                        else
+                        {
+                            f_shoot_delay = des_f_shoot_freq;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (tf_sqr_horz_dist < 10000)
+    {
+        if (tf_dot_result1 < 0.707107 && tf_dot_result2 > 0.866025)  // gold's sqrt(1/2) and sqrt(3)/2, both rounded
+        {
+            pri_f_joy_norm = 0;
+            pri_v_joy_dir = MATH_VecBlend(pri_v_joy_dir, tv_target_speed, 6 * TIME_GetDt());
+            return;
+        }
+        tf_me_to_dest_dist = MATH_VecNorm(tv_target_pos - tv_my_pos);
+        tf_speed_limit = @des_o_aircraft DYN_SpeedGet();
+        tf_speed_limit += tf_me_to_dest_dist - des_f_same_speed_dist;
+        f_limit_speed = MATH_FloatBlend(f_limit_speed, tf_speed_limit, TIME_GetDt());
+        DYN_SpeedLimitSet(f_limit_speed);
+        pri_f_joy_norm = 1;
+        pri_v_joy_dir = MATH_VecBlend(pri_v_joy_dir, tv_dest_pos, 6 * TIME_GetDt());
+        return;
+    }
+    pri_f_joy_norm = 1;
+    pri_v_joy_dir = tv_dest_pos;
+}

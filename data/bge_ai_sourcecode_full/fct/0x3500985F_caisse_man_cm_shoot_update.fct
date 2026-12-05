@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_lenght;
+float tf_prog;
+vector tv_sight;
+
+if (!i_shoot)
+{
+    AI_Execute("caisse_man_cm_shoot_begin");   // caisse_man_cm_shoot_begin = 0x35000008
+}
+if (MATH_VecNull(v_shoot_dir))
+{
+    v_shoot_dir = OBJ_SightGet();
+}
+if (MATH_VecNull(v_shoot_start))
+{
+    v_shoot_start = OBJ_PosGet();
+}
+@des_o_faisceau OBJ_PosSet(v_shoot_start);
+tv_sight = v_shoot_end - v_shoot_start;
+@des_o_faisceau OBJ_SightGeneralSet(tv_sight, cvector(0, 0, 1));
+tf_lenght = MATH_VecNorm(tv_sight);
+@des_o_faisceau OBJ_MorphFactorSet(0, tf_lenght / 18.6);
+tf_prog = @des_o_faisceau OBJ_MorphProgGet(0);
+if (tf_prog != 2)
+{
+    tf_prog = MATH_FloatMin(tf_prog + (6 * TIME_GetDt()), 2);
+    @des_o_faisceau OBJ_MorphProgSet(0, tf_prog);
+    return;
+}
+GFX_Setv(i_gfx_spark, 9200, v_shoot_end);
+GFX_Setv(i_gfx_spark, 9201, v_shoot_dir);
+GFX_Setv(i_gfx_flare, 4200, v_shoot_end);
+GFX_Setf(i_gfx_flare, 4000, 10 * MATH_RandFloat(0.8, 1.2));
+@o_extremite_laser OBJ_PosSet(v_shoot_end);

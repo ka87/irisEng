@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_actor_zone1 = "LD_CD_EVT_Caisse_active.gao";  // LD_CD_EVT_Caisse_active.gao = 0x020068DA
+int des_i_ripley = 1;
+object des_o_actor_detec1 = "LD_CD_OBJ_caisse_debout.gao";  // LD_CD_OBJ_caisse_debout.gao = 0x020067E8

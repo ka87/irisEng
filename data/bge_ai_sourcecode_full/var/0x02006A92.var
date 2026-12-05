@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_start_waypoint = "LD_C_NET_Caisse00.gao";  // flags 0x075A; LD_C_NET_Caisse00.gao = 0x02006A9B
+object des_o_generateur = "LD_C_OBJ_Caisse_générateur.gao";  // LD_C_OBJ_Caisse_générateur.gao = 0x02006A95

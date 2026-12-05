@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int fricvalue;
+float blend;
+
+if (f_PogneAppearTime > 0.0)
+{
+    f_PogneAppearTime -= TIME_GetDt();
+    if (!i_SndPognePanelPlayed && f_PogneAppearTime - f_PogneAppearTimeFixed < 0.2)
+    {
+        i_SndPognePanelPlayed = 1;
+    }
+    if (f_PogneAppearTime > f_PogneAppearTimeInit)
+    {
+        blend = 1.0;
+    }
+    else
+    {
+        if (f_PogneAppearTime > f_PogneAppearTimeFixed)
+        {
+            blend = (f_PogneAppearTime - f_PogneAppearTimeFixed) / (f_PogneAppearTimeInit - f_PogneAppearTimeFixed);
+        }
+        else
+        {
+            if (f_PogneAppearTime < 0.0)
+            {
+                @o_PhotoText OBJ_TextEffectSeti(1, -1, 24);
+                @o_PhotoText OBJ_TextEffectSeti(1, -1, 25);
+                @o_PhotoText OBJ_TextEffectSeti(1, -1, 26);
+                @o_PhotoText OBJ_TextEffectSeti(1, -1, 27);
+                f_PogneAppearTime = 0.0;
+                f_PogneAppearTimeFixed = 0.0;
+            }
+            blend = 0.0;
+        }
+    }
+    @o_CadrePognes OBJ_MorphProgSet(0, blend);
+}
+fricvalue = i_Fric2Add;
+if (i_Fric2AddInit < 0)
+{
+    fricvalue -= i_Fric2AddInit;
+}
+@o_PhotoText OBJ_TextDelete(25, 0, -1);
+@o_PhotoText OBJ_TextFloatInsert(25, 0, fricvalue, 0);
+@o_PhotoText OBJ_TextPageSet(25, 0, -1, 1, -1);
+@o_PhotoText OBJ_TextSizeSet(25, 0, -1, cvector(-1.0, 0, 0));
+@o_PhotoText OBJ_TextDelete(27, 0, -1);
+@o_PhotoText OBJ_TextFloatInsert(27, 0, @"univers.oin" f_sally_fric, 0);  // univers.oin = 0x71003FF9
+@o_PhotoText OBJ_TextPageSet(27, 0, -1, 1, -1);
+@o_PhotoText OBJ_TextSizeSet(27, 0, -1, cvector(-1.0, 0, 0));

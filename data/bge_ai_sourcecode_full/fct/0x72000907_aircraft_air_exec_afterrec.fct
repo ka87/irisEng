@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_pos;
+object to_obj;
+
+if (i_flag_en_deplacement)
+{
+    @"_PJ_Sally.gao" OBJ_PosSet(OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+    @"univers.oin" Perso_ID_CarteEtage[8] = @"univers.oin" Perso_ID_CarteEtage[10];  // univers.oin = 0x71003FF9
+    AI_Execute("aircraft_air_exec_camera");  // aircraft_air_exec_camera = 0x7100BBEE
+}
+AI_Execute("aircraft_air_exec_super_shield");  // aircraft_air_exec_super_shield = 0x72001C82
+AI_Execute("aircraft_air_exec_GFX_global");  // aircraft_air_exec_GFX_global = 0x72003C76
+AI_Execute("aircraft_air_exec_GFX_Morph");  // aircraft_air_exec_GFX_Morph = 0x72003C68
+AI_Execute("aircraft_air_exec_GFX_Modules");  // aircraft_air_exec_GFX_Modules = 0x72003C6C
+AI_Execute("aircraft_air_exec_GFX_Particules");  // aircraft_air_exec_GFX_Particules = 0x72004379
+AI_Execute("aircraft_air_exec_GFX_Poussiere");  // aircraft_air_exec_GFX_Poussiere = 0x72005035
+AI_Execute("aircraft_air_exec_GFX_Flash");  // aircraft_air_exec_GFX_Flash = 0x72004A27
+AI_Execute("aircraft_air_exec_GFX_Pumping");  // aircraft_air_exec_GFX_Pumping = 0x72004A0A
+AI_Execute("aircraft_air_exec_GFX_Helices");  // aircraft_air_exec_GFX_Helices = 0x720008FE
+AI_Execute("aircraft_air_exec_GFX_Halos");  // aircraft_air_exec_GFX_Halos = 0x72003C6A
+AI_Execute("aircraft_air_exec_GFX_tirs");  // aircraft_air_exec_GFX_tirs = 0x720007EA
+AI_Execute("aircraft_air_exec_GFX_trace");  // aircraft_air_exec_GFX_trace = 0x72000670
+AI_Execute("aircraft_air_exec_GFX_Etincelles");  // aircraft_air_exec_GFX_Etincelles = 0x72003C6E
+AI_Execute("aircraft_air_exec_GFX_Flammes");  // aircraft_air_exec_GFX_Flammes = 0x72003C70
+AI_Execute("aircraft_air_exec_GFX_Boost");  // aircraft_air_exec_GFX_Boost = 0x72005574
+AI_Execute("aircraft_air_exec_zone_set");  // aircraft_air_exec_zone_set = 0x720019DB
+if (i_gen_pod && TIME_Elapsed(f_time_drop_drone, 0.5))
+{
+    i_gen_pod--;
+    to_obj = @"DUP_PodRepare.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_PodRepare.gao = 0x72002AC6
+    @to_obj OBJ_FlagInvisibleSet(1);
+    if (AI_MainActorGet(0) == o_enterprise)
+    {
+        @to_obj OBJ_CapaSet(1, 0);
+    }
+    if (AI_MainActorGet(0) == o_enterprise)
+    {
+        @"univers.oin" Perso_ID_Energie_courante[9] = MATH_FloatMin(@"univers.oin" Perso_ID_Energie_courante[9] + f_pod_energie_a_reparer, @"univers.oin" Perso_ID_Energie_max[9]);
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_courante[10] = MATH_FloatMin(@"univers.oin" Perso_ID_Energie_courante[10] + f_pod_energie_a_reparer, @"univers.oin" Perso_ID_Energie_max[10]);
+    }
+    if (o_materia)
+    {
+        f_time_drop_pod = TIME_Get();
+        @to_obj g_object_5C = o_materia;  // the pod's o_materia
+        @to_obj g_int_20 = i_pod_type;  // the pod's i_pod_type
+        o_materia = 0;
+    }
+    else
+    {
+        f_time_drop_drone = TIME_Get();
+    }
+}
+if (i_flag_largue_mine)
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos -= OBJ_SightGet() * 6;
+    tv_pos.z = f_last_valid_water_Z;
+    to_obj = @des_o_torpille OBJ_Duplicate(tv_pos);
+}

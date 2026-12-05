@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 26 model variable(s)
+
+// declaration order: 21 1 24 25 11 16 18 17 19 12 15 7 9 5 20 22 10 13 23 8 26 3 2 4 6 14
+
+object des_start_actor;
+int des_start_bone_num = -1;
+vector des_start_bone_offset;
+object des_dest_actor;
+int des_dest_bone_num = -1;
+vector des_dest_bone_offset;
+vector des_dest_bone_dir = cvector(0.0, 1.0, 0.0);
+float des_f_move_delay = 3.0;
+float des_f_death_delay = 0.5;
+float des_XMEN_width = 0.30000001192092896;
+int des_accelere = 1;  // flags 0x0002
+float des_delay_min = 0.5;
+float des_delay_max = 1.0;
+int des_rand_BV_start_pos = 1;  // flags 0x0002
+float des_digitalisation_delay;
+private float f_time_gen;
+private float f_delay_gen;
+private float f_Z_coef;
+private int i_flag_move_done;
+private int GFX_Halo = -1;
+private float f_time_start;
+private float f_time_death;
+private object o_afterblend_gao;
+private object o_afterrec_gao;
+private object o_bone;
+int des_sfx_halo = 1;  // flags 0x0002
+
+function track0 = "SFX_XMEN_SFX_XMEN_init";  // SFX_XMEN_SFX_XMEN_init = 0x72005557

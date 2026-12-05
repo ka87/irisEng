@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.20000000298023224;  // flags 0x000C
+saveal private int des_i_detect_anim;  // flags 0x00D7
+float des_f_step = 0.10000000149011612;  // flags 0x0244
+object des_o_linked = "LD_OBJ_miroir01_pilier.gao";  // flags 0x0253; LD_OBJ_miroir01_pilier.gao = 0xD90074CD
+int des_i_transfert_auto;  // flags 0x02E7
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x02ED; SFX_light&smoke.gao = 0x62000F8F
+float f_first_wait;  // flags 0x04C3
+float des_i_samples = 1.0;  // flags 0x053D
+int des_i_detect_all = 1;  // flags 0x0594
+int des_i_move = 2;  // flags 0x059A
+int des_i_numdest = 2;  // flags 0x05DD
+float des_f_radius;  // flags 0x05E3
+int des_i_detect_meca;  // flags 0x05F2
+int des_i_forceinerte;  // flags 0x05F8
+int des_i_detect_ai;  // flags 0x0602
+float des_f_angletoler = -1.0;  // flags 0x0608
+int des_i_canreflect = 1;  // flags 0x0765
+float des_af_angletoler[20] = (0.0010000000474974513, 0.0010000000474974513, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x0829
+object des_ao_dest[20] = ("LD_OBJ_prism02.gao", "LD_OBJ_miroir03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_OBJ_prism02.gao = 0xD9007710; LD_OBJ_miroir03.gao = 0xD90074E5

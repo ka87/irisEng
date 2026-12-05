@@ -1,0 +1,134 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_appPhoto;
+int ti_SF;
+object to_photo;
+object to_comp;
+object to_gaoinst;
+object to_gaomod;
+object to_bp;
+object to_obj;
+vector tv_pos_center;
+vector tv_pos;
+
+i_current_mode = 2;
+if (i_init_look)
+{
+    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    if (@"univers.oin" Perso_ID_Companion == 0)  // univers.oin = 0x71003FF9
+    {
+        to_comp = @"univers.oin" Perso_ID_actor[0];  // univers.oin = 0x71003FF9
+        @to_comp OBJ_CustomBitsSet(4096, 0);
+    }
+    @"_PJ_Sally.gao" f_time_lance_un_frisbee = TIME_Get() - 10.0;  // _PJ_Sally.gao = 0x71003F5A
+    if (@"_PJ_Sally.gao" o_objet_en_main_AP)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        local_object_38 = @"_PJ_Sally.gao" o_objet_en_main_AP;  // _PJ_Sally.gao = 0x71003F5A
+        @local_object_38 OBJ_Destroy();
+        @"_PJ_Sally.gao" o_objet_en_main_AP = 0;  // _PJ_Sally.gao = 0x71003F5A
+    }
+    if (@"univers.oin" objet_inventaire[8][0])  // univers.oin = 0x71003FF9
+    {
+        i_look_info_on = 1;
+    }
+    AI_Execute("board_panel_bp_exec_look_init");  // board_panel_bp_exec_look_init = 0x9E001C37
+    TIME_Wait(0.001);
+    if (3054 > 0)
+    {
+        if (3054 >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3054 - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3054);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF && i_look_info_on)
+    {
+        local_message_38.msg_id = 30;
+        local_message_38.msg_int1 = 75;
+        local_message_38.msg_int2 = 4900;
+        local_message_38.msg_float1 = 10000.0;
+        local_message_38.msg_vec1 = cvector(0, 0, 0);
+        local_message_38.msg_vec2 = cvector(0, 0, 0);
+        local_message_38.msg_sender = 0;
+        local_message_38.msg_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        @"TXT_Sally.gao" MSG_Send(local_message_38);  // TXT_Sally.gao = 0x7200064E
+        i_affiche_encart_photo = 1;
+    }
+    else
+    {
+        i_affiche_encart_photo = 0;
+    }
+}
+if (3054 > 0)
+{
+    if (3054 >= 10000)
+    {
+        ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3054 - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3054);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF && i_affiche_encart_photo)
+{
+    local_message_38.msg_id = 30;
+    local_message_38.msg_int1 = -1;
+    local_message_38.msg_int2 = 4901;
+    local_message_38.msg_float1 = 0;
+    local_message_38.msg_vec1 = cvector(0, 0, 0);
+    local_message_38.msg_vec2 = cvector(0, 0, 0);
+    local_message_38.msg_sender = 0;
+    local_message_38.msg_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    @"TXT_Sally.gao" MSG_Send(local_message_38);  // TXT_Sally.gao = 0x7200064E
+    i_affiche_encart_photo = 0;
+}
+if (o_acteur_pointe_target)
+{
+    i_ind_pointeur = 0;
+    if (i_current_nb_of_object < 2)
+    {
+        i_action_selected = 0;
+    }
+    AI_Execute("board_panel_bp_exec_affiche_contextuel");  // board_panel_bp_exec_affiche_contextuel = 0x9E000AF8
+}
+else
+{
+    if (i_ind_pointeur != -1)
+    {
+        i_ind_pointeur = -1;
+        o_contextuel_object = 0;
+        i_contextuel_prio = -1;
+    }
+}
+ti_appPhoto = @"univers.oin" objet_inventaire[8][0];  // univers.oin = 0x71003FF9
+if (ti_appPhoto)
+{
+    AI_Execute("board_panel_bp_exec_look_photo");  // board_panel_bp_exec_look_photo = 0x9E001C34
+}
+else
+{
+    AI_Execute("board_panel_bp_exec_look_simple");  // board_panel_bp_exec_look_simple = 0x9E001C3E
+}
+AI_Execute("board_panel_bp_exec_look_jeter");  // board_panel_bp_exec_look_jeter = 0x9E001C35
+to_photo = @"INV_manager.gao" o_Photo;  // INV_manager.gao = 0x4900FDB4
+if (ti_appPhoto)
+{
+    o_sally_contextuel = OBJ_Me();
+    i_sally_action = 1;
+}
+AI_Execute("board_panel_bp_exec_sprite_boutons_on");  // board_panel_bp_exec_sprite_boutons_on = 0x9E000016
+AI_Execute("Global_Library_photo_cheat");  // Global_Library_photo_cheat = 0x4901E2ED

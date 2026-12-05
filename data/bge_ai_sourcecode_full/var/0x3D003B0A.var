@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+color des_c_2nd_color = 0x7D060911;
+vector des_v_friction = cvector(0.01, 0.01, 0.01);
+float des_f_gravity;
+float des_f_ON_speed_min = 20.0;
+object des_mat_gao = "SFX_explosion.gao";  // SFX_explosion.gao = 0x9E0031D5
+float des_f_time_phase_1 = 1.0;
+float des_f_ON_speed_max = 40.0;
+float des_f_time_phase_2 = 2.0;  // flags 0x0616
+float des_f_growing_speed_min = 1.0;
+float des_f_growing_speed_max = 6.0;
+float des_f_gen_rate_ON = 0.029999999329447746;
+float des_f_ON_size_min = 4.0;
+float des_f_time_random = 0.75;
+float des_f_ON_size_max = 8.0;
+object des_o_BV = "SFX_Smoke_BV_02@5cb7ffc.gao";  // SFX_Smoke_BV_02@5cb7ffc.gao = 0x3D003B0D
+int des_particules_buffer = 100;
+float des_f_wind = 2.0;  // flags 0x0616
+color des_c_1st_color = 0x00484896;

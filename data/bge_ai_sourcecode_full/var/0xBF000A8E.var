@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object o_players_cine[15] = ("CINE_03_07_3PROJO_01_EVT_INACTIVE.gao", "CINE_03_07_3PROJO_02_EVT_INACTIVE.gao", "CINE_03_07_3PROJO_03_EVT_INACTIVE.gao", "CINE_03_07_3PROJO_03BIS_EVT_INACTIVE.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // CINE_03_07_3PROJO_01_EVT_INACTIVE.gao = 0xBF000A7E; CINE_03_07_3PROJO_02_EVT_INACTIVE.gao = 0xBF000A92; CINE_03_07_3PROJO_03_EVT_INACTIVE.gao = 0xBF000A97; CINE_03_07_3PROJO_03BIS_EVT_INACTIVE.gao = 0xBF000A9B

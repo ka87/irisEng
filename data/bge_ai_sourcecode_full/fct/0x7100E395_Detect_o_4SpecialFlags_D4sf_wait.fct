@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], SF_1, SF_2, SF_3, SF_4))  // univers.oin = 0x71003FF9
+{
+    if (SF_result_a_1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_1);  // univers.oin = 0x71003FF9
+    }
+    if (SF_result_a_0 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_0);  // univers.oin = 0x71003FF9
+    }
+    OBJ_CapaSet(256, 0);
+}
+OBJ_FlagsControlSet(2097152 + 4194304, 0);

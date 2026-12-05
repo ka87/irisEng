@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_dupl;
+message tm_send;
+
+to_dupl = @o_jeter_koi OBJ_Duplicate(@"_PJ_Camera_Speciale.gao" OBJ_PosGet());  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+tm_send.msg_id = 9;
+tm_send.msg_gao = o_jeter_surki;
+tm_send.msg_sender = OBJ_Me();
+if (o_jeter_surki)
+{
+    tm_send.msg_vec1 = @o_jeter_surki OBJ_PosGet() + v_jeter_offset;
+}
+else
+{
+    tm_send.msg_vec1 = v_jeter_offset;
+}
+@to_dupl MSG_Send(tm_send);
+if (@"univers.oin" objet_inventaire[8][i_jeter_id] > 0 && !(@"univers.oin" objet_status[i_jeter_id] & 4194304))  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" objet_inventaire[8][i_jeter_id]--;  // univers.oin = 0x71003FF9
+    if (!@"univers.oin" objet_inventaire[8][i_jeter_id])  // univers.oin = 0x71003FF9
+    {
+        if (@"univers.oin" objet_status[i_jeter_id] & 117440512 == 0)  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_equipement[8][0] = -1;  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (i_jeter_id == 28 && 8 < 9 || (i_jeter_id == 14 && 8 >= 9))
+{
+    if (8 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_max[8] < @"univers.oin" Perso_ID_Energie_courante[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_max[8] < @"univers.oin" Perso_ID_Energie_courante[8])  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+        }
+    }
+}

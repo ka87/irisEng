@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float f_init_speed = 3.75;  // flags 0xFC40
+float f_rotation_friction = 1.0;  // flags 0xFCDC
+float f_rotation_speed = 2.5;  // flags 0xFCDC
+int des_i_SpFlag = 2248;  // flags 0xFCDC
+object o_colmap_destroyed = "WP_Generateur_Destroy.gao";  // flags 0xFCDC; WP_Generateur_Destroy.gao = 0x02003136
+float des_f_temps;

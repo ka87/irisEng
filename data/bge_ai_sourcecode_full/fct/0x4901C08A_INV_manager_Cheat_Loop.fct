@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_btn;
+// pool 24, and the code reads only ti_btn; the other 20 bytes are
+// declared and never used. An int[4] is ruled out, it costs 3 nodes.
+int ti_unused1;
+int ti_unused2;
+int ti_unused3;
+int ti_unused4;
+int ti_unused5;
+
+if (i_Exit)
+{
+    @o_PhotoText OBJ_TextReset();
+    AI_Execute("INV_manager_Cheat_Exit");  // INV_manager_Cheat_Exit = 0x4901C08B
+    return;
+}
+if (i_SpiralState == 2)
+{
+    AI_Execute("INV_manager_Cheat_Exit");  // INV_manager_Cheat_Exit = 0x4901C08B
+}
+if (i_Cheat_Page == 101)
+{
+    if (i_Fric2AddInit)
+    {
+        AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+    }
+    else
+    {
+        if (i_Fric2Add)
+        {
+            AI_Execute("INV_manager_Pognes_Init");  // INV_manager_Pognes_Init = 0x4901C2DF
+        }
+    }
+    if (!(i_ModeEmpty_Flags & 1))
+    {
+        OBJ_TextFlagSet(13, 20);
+        OBJ_TextPivotSet(13, cvector(0.05, 0.840000033, 0));
+        ti_btn = IO_ButtonJustPressed(3);
+        if (ti_btn)
+        {
+            SND_Request(7, 2176);
+            i_AskExit = 1;
+        }
+    }
+    return;
+}

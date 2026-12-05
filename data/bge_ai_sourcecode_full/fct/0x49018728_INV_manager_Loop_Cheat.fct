@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_joy;
+int ti_b5;
+int ti_b7;
+
+if (i_Mode == 0)
+{
+    if (i_MenuHistNb == 1)
+    {
+        if (ai_MenuHist[0] == 10006)
+        {
+        ti_b5 = IO_ButtonPressed(5);
+        if (ti_b5 != 0)
+        {
+            ti_b7 = IO_ButtonPressed(7);
+            if (ti_b7)
+            {
+            tv_joy = IO_JoyGetMove();
+            if (tv_joy.y > 0.5)
+                {
+                    i_Cheat = 7;
+                }
+            tv_joy = IO_JoyGetMove();
+            if (tv_joy.y < -0.5)
+                {
+                    i_Cheat = 7227;
+                }
+                if (IO_ButtonJustPressed(0))
+                {
+                    i_Cheat = i_Cheat * 10 + 1;
+                }
+                if (IO_ButtonJustPressed(1))
+                {
+                    i_Cheat = i_Cheat * 10 + 2;
+                }
+                if (IO_ButtonJustPressed(2))
+                {
+                    i_Cheat = i_Cheat * 10 + 3;
+                }
+                if (IO_ButtonJustPressed(3))
+                {
+                    i_Cheat = i_Cheat * 10 + 5;
+                }
+                return;
+            }
+        }
+            if (i_Cheat == 72238965)
+            {
+                @"univers.oin" i_INV_CheatFlags |= 128;  // univers.oin = 0x71003FF9
+                i_ForceRefresh = 1;
+            }
+            i_Cheat = 0;
+        }
+    }
+}

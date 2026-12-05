@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_zone1 = "EVT_Vala_Caisse01_Peyj_target.gao";  // EVT_Vala_Caisse01_Peyj_target.gao = 0x02002F8F
+object des_o_actor_detec1 = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75

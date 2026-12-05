@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    o_paf_actor = 0;
+    if (i_ideclaire != -1)
+    {
+        if (i_snd_shoot != -1)
+        {
+            SND_Destroy(i_snd_shoot);
+            i_snd_shoot = -1;
+        }
+        GFX_Del(i_ideclaire);
+        i_ideclaire = -1;
+    }
+    if (halo_canon != -1)
+    {
+        GFX_Del(halo_canon);
+        halo_canon = -1;
+    }
+    if (halo_impact != -1)
+    {
+        GFX_Del(halo_impact);
+        halo_impact = -1;
+    }
+}
+AI_Execute("cyclope_cyc_exec_deplacement");   // cyclope_cyc_exec_deplacement = 0x72002602
+AI_Execute("cyclope_cyc_exec_s_b");   // cyclope_cyc_exec_s_b = 0x720025FE
+if (o_bastonperso)
+{
+    AI_TrackCurChangeNow("cyclope_cyc_mode_attaque");   // cyclope_cyc_mode_attaque = 0x720025FD
+}

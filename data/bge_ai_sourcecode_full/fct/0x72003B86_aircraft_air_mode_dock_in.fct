@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb;
+float tf_energie_courante;
+float tf_energie_max;
+object to_obj;
+
+AI_Execute("aircraft_air_exec_cheatmode");  // aircraft_air_exec_cheatmode = 0x7100F314
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))  // univers.oin = 0x71003FF9
+{
+    ti_nb = @"univers.oin" objet_inventaire[10][14];
+    @"univers.oin" objet_inventaire[9][14] += ti_nb;
+    @"univers.oin" objet_inventaire[10][14] -= ti_nb;
+    ti_nb = @"univers.oin" objet_inventaire[10][16];
+    @"univers.oin" objet_inventaire[9][16] += ti_nb;
+    @"univers.oin" objet_inventaire[10][16] -= ti_nb;
+    ti_nb = @"univers.oin" objet_inventaire[10][15];
+    @"univers.oin" objet_inventaire[9][15] += ti_nb;
+    @"univers.oin" objet_inventaire[10][15] -= ti_nb;
+    tf_energie_courante = @"univers.oin" Perso_ID_Energie_courante[10];
+    tf_energie_max = @"univers.oin" Perso_ID_Energie_max[10];
+    @"univers.oin" Perso_ID_Energie_courante[9] = tf_energie_courante;
+    @"univers.oin" Perso_ID_Energie_max[9] = tf_energie_max;
+    if (9 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[9] = 2 + @"univers.oin" objet_inventaire[9][28] * (@"univers.oin" objet_valeur1[28] - 1000);
+        if (@"univers.oin" Perso_ID_Energie_courante[9] > @"univers.oin" Perso_ID_Energie_max[9])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[9] = @"univers.oin" Perso_ID_Energie_max[9];
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[9] = 2 + @"univers.oin" objet_inventaire[9][14] * (@"univers.oin" objet_valeur1[14] - 1000);
+        if (@"univers.oin" Perso_ID_Energie_courante[9] > @"univers.oin" Perso_ID_Energie_max[9])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[9] = @"univers.oin" Perso_ID_Energie_max[9];
+        }
+    }
+    AI_TrackChange(2, "aircraft_air_mode_docked_init");  // aircraft_air_mode_docked_init = 0x72004566
+}
+else
+{
+    f_freq_engine = MATH_FloatBlend(f_freq_engine, 12000, 0.5 * TIME_GetDt());
+    SND_FreqSet(i_snd_engine, f_freq_engine);
+    f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 12.0 * TIME_GetDt());
+    @o_visual OBJ_BankingGeneralSet(MATH_VecBlendRotate(@o_visual OBJ_SightGet(), OBJ_SightGet(), 4 * TIME_GetDt()), MATH_VecBlendRotate(@o_visual OBJ_BankingGet(), OBJ_BankingGet(), 4 * TIME_GetDt()));
+    @o_visual OBJ_PosSet(MATH_VecBlend(@o_visual OBJ_PosGet(), OBJ_PosGet(), 4 * TIME_GetDt()));
+    AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907
+}

@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_explode_point;
+vector tv_point_pos;
+vector tv_hit_direction;
+int ti_i;
+int ti_object_nb;
+float tf_taille;
+object to_fragment;
+object to_hit_objet[10];
+object to_nrj;
+object to_dupl;
+message tm_msg;
+
+if (GFX != -1)
+{
+    GFX_Del(GFX);
+    GFX = -1;
+}
+for (ti_i = 0; ti_i < des_i_nb_fragments; ti_i++)
+{
+    tv_point_pos = MATH_VecRotate(OBJ_SightGet(), cvector(0, 0, 1), ti_i * (6.28318501 / des_i_nb_fragments));  // gold's constant; 2*pi rounded, not the nearest float
+    tv_point_pos = OBJ_PosGet() + (tv_point_pos * (des_f_rayon * MATH_RandFloat(0.8, 1.2)));
+    to_fragment = OBJ_Duplicate(OBJ_PosGet());
+    tm_msg.msg_id = 4;
+    tm_msg.msg_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    tm_msg.msg_float1 = 5;
+    tm_msg.msg_float2 = 0;
+    tm_msg.msg_int1 = -1;
+    tm_msg.msg_int2 = 20;
+    tm_msg.msg_vec1 = cvector(0.5, 0.2, 0.5);
+    tm_msg.msg_vec2 = cvector(0, 0, des_f_coef_hauteur * MATH_RandFloat(0.8, 1.2));
+    @to_fragment MSG_Send(tm_msg);
+    tm_msg.msg_id = 3;
+    tm_msg.msg_vec1 = tv_point_pos;
+    tm_msg.msg_vec2 = des_v_gravity;
+    @to_fragment MSG_Send(tm_msg);
+    @to_fragment MSG_Send(tm_msg);
+}
+tv_explode_point = OBJ_PosGet();
+tf_taille = des_f_explosion_size * MATH_RandFloat(1 - des_f_explosion_size_rand, 1 + des_f_explosion_size_rand);
+local_object_9C = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+local_message_A0.msg_id = 1;
+local_message_A0.msg_int1 = des_i_num_explosion;
+local_message_A0.msg_float1 = tf_taille;
+local_message_A0.msg_float2 = 1;
+local_message_A0.msg_vec1 = cvector(1, 0, 1);
+@local_object_9C MSG_Send(local_message_A0);
+ti_object_nb = COL_ZDE_ZDEListGet(to_hit_objet[0], 6, 1, 32 + 32768, 0, 0);
+for (ti_i = 0; ti_i < MATH_FloatMin(ti_object_nb, 10); ti_i++)
+{
+    tv_hit_direction = @to_hit_objet[ti_i] OBJ_PosGet() - OBJ_PosGet();
+    MATH_VecSetHorzNormalize(tv_hit_direction);
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = des_puissance + 1;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = tv_hit_direction;
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = des_i_point_de_vie;
+    m_msg.msg_float2 = 1000;
+    @to_hit_objet[ti_i] MSG_Send(m_msg);
+}
+if (i_drop_nrj)
+{
+    to_nrj = @"univers.oin" objet_liste_gao[3];  // univers.oin = 0x71003FF9
+    to_dupl = @to_nrj OBJ_Duplicate(OBJ_PosGet());
+    tm_msg.msg_id = 1;
+    tm_msg.msg_int1 = i_drop_nrj;
+    tm_msg.msg_float1 = f_drop_nrj;
+    tm_msg.msg_vec1 = cvector(0, 0, 0);
+    @to_dupl MSG_Send(tm_msg);
+}
+OBJ_Destroy();

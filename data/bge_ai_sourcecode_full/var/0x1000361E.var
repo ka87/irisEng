@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int Je_Suis_1_Entree_Radar = 1;  // flags 0x0A49
+int des_i_fade_displayname = 1;  // flags 0x6E75
+int des_je_fais_entree_de_map;  // flags 0x756F
+float des_rayon_planete = 1500.0;  // flags 0x410A
+text Nom_De_L_Entree_Radar = text(3489673253, 16);  // flags 0x2065
+object des_planete_associe = "env_moon.gao";  // flags 0x726F; env_moon.gao = 0x62000B39
+int des_numero_de_l_entree = 2;  // flags 0x2049
+int des_vers_entree_numero = 2;  // flags 0x6170
+int des_vers_map_numero = 92;

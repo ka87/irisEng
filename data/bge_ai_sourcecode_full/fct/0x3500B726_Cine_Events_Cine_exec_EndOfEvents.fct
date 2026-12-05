@@ -1,0 +1,120 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_Mdf_instance;
+int ti_pistes_sons;
+int ti_fade;
+
+OBJ_CustomBitsSet(0, 16384);
+if (des_i_SPFlag_associe_vrai > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_associe_vrai);  // univers.oin = 0x71003FF9
+}
+if (des_i_SPFlag_associe_faux > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_associe_faux);  // univers.oin = 0x71003FF9
+}
+if (OBJ_CustomBitsTest(256))
+{
+    if (des_i_SPFlag_GoPhase3)
+    {
+        if (des_i_SPFlag_GoPhase2 > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_GoPhase2);  // univers.oin = 0x71003FF9
+        }
+    }
+    if (des_i_SPFlag_GoPhase3 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_GoPhase3);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    if (!OBJ_CustomBitsTest(512))
+    {
+        if (des_i_SPFlag_GoPhase2 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_GoPhase2);  // univers.oin = 0x71003FF9
+        }
+    }
+}
+EVT_ReinitAll();
+local_object_C = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+if (des_i_cine_type & 1 || des_i_cine_type & 8)
+{
+    IO_JoyFreeze(0);
+}
+if (des_i_cine_type & 4)
+{
+    @"GST_Board_panel.gao" Gen_Show = 1;  // GST_Board_panel.gao = 0x6C00AD97
+}
+OBJ_CustomBitsSet(0, 16384);
+OBJ_CapaSet(0, 65535);
+i_playing = 0;
+f_temps_ecoule = 0;
+if (des_f_Fadergroup < 1)
+{
+    f_temps_Fadergroup = 0;
+    SND_EnableMute(11, 0);
+    SND_FaderGroupSet(11, 1);
+}
+if (des_i_ripley == 1)
+{
+    i_ready = 0;
+    AI_TrackStop(1);
+}
+if (SND_MdFGetStatus(des_i_SndMdf_Musique) & 4 || SND_MdFGetStatus(des_i_SndMdf_Ambiance) & 4 || SND_MdFGetStatus(des_i_SndMdf_Voix) & 4)
+{
+    AI_TrackCurChangeNow("Cine_Events_cine_test_fin_sons");  // Cine_Events_cine_test_fin_sons = 0x3500B021
+}
+else
+{
+    ti_pistes_sons = 0;
+    if (des_i_SndMdf_Musique >= 0)
+    {
+        ti_pistes_sons++;
+        ti_Mdf_instance = SND_MdFInstanceGet(des_i_SndMdf_Musique);
+        if (ti_Mdf_instance != -1)
+        {
+            SND_InstanceFlush(ti_Mdf_instance);
+        }
+    }
+    if (des_i_SndMdf_Ambiance >= 0)
+    {
+        ti_pistes_sons++;
+        ti_Mdf_instance = SND_MdFInstanceGet(des_i_SndMdf_Ambiance);
+        if (ti_Mdf_instance != -1)
+        {
+            SND_InstanceFlush(ti_Mdf_instance);
+        }
+    }
+    if (des_i_SndMdf_Voix >= 0)
+    {
+        ti_pistes_sons++;
+        ti_Mdf_instance = SND_MdFInstanceGet(des_i_SndMdf_Voix);
+        if (ti_Mdf_instance != -1)
+        {
+            SND_InstanceFlush(ti_Mdf_instance);
+        }
+    }
+    if (ti_pistes_sons)
+    {
+        f_temps_fondu_1010 = 1;
+        f_temps_fondu_1020 = 1;
+        f_temps_fondu_1040 = 1;
+        SND_TrackSeti(1010, 2, 0);
+        SND_TrackSeti(1020, 2, 0);
+        SND_TrackSeti(1040, 2, 0);
+    }
+    if (des_i_ripley == 1)
+    {
+        AI_TrackChange(2, f_track_init);
+    }
+    else
+    {
+        OBJ_Destroy();
+    }
+}
+AI_TrackStop(1);
+returntrack;

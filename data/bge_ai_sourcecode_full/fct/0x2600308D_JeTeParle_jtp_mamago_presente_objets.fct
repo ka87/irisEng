@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"GST_Board_panel.gao" OBJ_CustomBitsTest(0x800))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    ACT_ActionSet(7);
+}
+else
+{
+    ACT_ActionSet(6);
+}
+OBJ_EyeFollowParamSet(1.04719806, -1.04719806, 1000, 1000, 1000, 1000, 1000);  // gold's constants; +/- pi/3 rounded, not the nearest float

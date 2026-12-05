@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int i_invisible_actor_on_init = 1;  // flags 0x4F78
+object o_chain_script = "FIGHT_Spectre_Script2.gao";  // flags 0x6961; FIGHT_Spectre_Script2.gao = 0x9E006931
+int i_script_indice = 9;  // flags 0x7874
+int i_active_actor_on_init = 1;  // flags 0x7478
+object Actors[30] = ("FIGHT_Spectre_1.gao", "FIGHT_Spectre_2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // FIGHT_Spectre_1.gao = 0x9E00690E; FIGHT_Spectre_2.gao = 0x9E00691B

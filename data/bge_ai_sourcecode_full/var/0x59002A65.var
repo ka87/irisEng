@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_colmap = "COL_Ascenceur_Auto.gao";  // COL_Ascenceur_Auto.gao = 0x10008160
+object des_o_actor_1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

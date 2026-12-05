@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+vector tv_wind;
+
+AI_Execute("Jade_Sister_JS_Exec_TirLaser");   // Jade_Sister_JS_Exec_TirLaser; Jade_Sister_JS_Exec_TirLaser = 0x260037FE
+AI_Execute("Jade_Sister_JS_Exec_TirVert");   // Jade_Sister_JS_Exec_TirVert; Jade_Sister_JS_Exec_TirVert = 0x7200603F
+AI_Execute("Jade_Sister_JS_exec_GFX_Disappear");   // Jade_Sister_JS_exec_GFX_Disappear; Jade_Sister_JS_exec_GFX_Disappear = 0x7200604D
+AI_Execute("Jade_Sister_JS_exec_GFX_Appear");   // Jade_Sister_JS_exec_GFX_Appear; Jade_Sister_JS_exec_GFX_Appear = 0x7200605B
+AI_Execute("Jade_Sister_JS_exec_GFX_Avatar_Paf");   // Jade_Sister_JS_exec_GFX_Avatar_Paf; Jade_Sister_JS_exec_GFX_Avatar_Paf = 0x7200605D
+AI_Execute("Jade_Sister_JS_exec_GFX_Clone");   // Jade_Sister_JS_exec_GFX_Clone; Jade_Sister_JS_exec_GFX_Clone = 0x72006062
+AI_Execute("Jade_Sister_JS_exec_GFX_Splash");   // Jade_Sister_JS_exec_GFX_Splash; Jade_Sister_JS_exec_GFX_Splash = 0x72006085
+AI_Execute("Jade_Sister_JS_exec_GFX_Joli");   // Jade_Sister_JS_exec_GFX_Joli; Jade_Sister_JS_exec_GFX_Joli = 0x72006087
+if ((i_current_mode == 13 && i_mode_phase < 2) || (@des_avatar OBJ_FlagsControlGet() & (2097152 + 131072)))
+{
+    if (GFX_Fire != -1)
+    {
+        GFX_Seti(GFX_Fire, 13106, 0);
+        GFX_Fire = -1;
+    }
+    return;
+}
+if (GFX_Fire == -1)
+{
+    GFX_Fire = GFX_Add(13);
+    GFX_Seti(GFX_Fire, 13100, 50);
+    GFX_Seti(GFX_Fire, 13106, 50000000000);   // gold's 0xA43B7400 is the low word of this decimal
+    GFX_MaterialSet(GFX_Fire, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Fire, 13101, 8);
+    GFX_Seti(GFX_Fire, 13110, 9);
+    GFX_Seti(GFX_Fire, 13111, 10);
+    GFX_Seti(GFX_Fire, 13112, 10);
+    GFX_Setf(GFX_Fire, 13003, 0.15);
+    GFX_Setf(GFX_Fire, 13004, 0.65);
+    GFX_Seti(GFX_Fire, 13105, 0);
+    GFX_Setf(GFX_Fire, 13000, -0.2);
+    GFX_Setf(GFX_Fire, 13001, -0.8);
+    GFX_Setf(GFX_Fire, 13002, 0.01);
+    GFX_Setf(GFX_Fire, 13007, 2.0);
+    GFX_Setv(GFX_Fire, 13203, cvector(0.01, 0.01, 0.0));
+    GFX_FlagSet(GFX_Fire, 0, 1);
+    GFX_FlagSet(GFX_Fire, 2, 1);
+    GFX_Setf(GFX_Fire, 13012, 0.25);
+    GFX_Setf(GFX_Fire, 13008, 0.04);
+    GFX_Setf(GFX_Fire, 13009, 1.0);
+    GFX_Setf(GFX_Fire, 13010, 4.0);
+    GFX_Setf(GFX_Fire, 13005, 0.5);
+    GFX_Setf(GFX_Fire, 13006, 0.75);
+    GFX_Seti(GFX_Fire, 13103, 0xFF000000);
+    GFX_Seti(GFX_Fire, 13104, 0x80D05000);
+}
+tv_wind = cvector(0, 0, 0);
+GFX_Setv(GFX_Fire, 13204, tv_wind);
+GFX_Setv(GFX_Fire, 13200, @des_avatar OBJ_PosGet());
+GFX_Setv(GFX_Fire, 13207, @des_avatar OBJ_HorizonGet() * 0.75);
+GFX_Setv(GFX_Fire, 13208, @des_avatar OBJ_SightGet() * 0.75);
+tv_point_A = OBJ_BankingGet() * 6.0;
+tv_point_B = tv_point_A;
+tv_point_A -= cvector(1.0, 1.0, 1.0);
+tv_point_B += cvector(1.0, 1.0, 1.0);
+tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+GFX_Setv(GFX_Fire, 13201, tv_vol_min);
+GFX_Setv(GFX_Fire, 13202, tv_vol_max);

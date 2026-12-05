@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_delai_fade_out;  // flags 0xBF94
+int des_i_decoupage = 15;  // flags 0x3FB8
+float des_f_rayon = 0.20000000298023224;
+float des_f_delai_OFF_min;  // flags 0xBF94
+float des_f_delai_OFF_max;  // flags 0x3FB8
+color des_c_color_ON_1 = 0x6CFFE3FF;
+float des_f_epaisseur = 0.10000000149011612;  // flags 0xBF94
+color des_c_color_ON_2 = 0x00C89696;  // flags 0x3FB8
+object des_o_wp_dest = "Cine_SFX_Eclair03.gao";  // Cine_SFX_Eclair03.gao = 0xBF0002A4

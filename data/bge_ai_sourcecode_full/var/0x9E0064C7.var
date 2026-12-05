@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 5 7 13 10 1 12 4 3 6 2 8 9 11
+
+int i_SF_Fini = -1;
+int des_i_compagnon = 1;  // flags 0x000A
+object o_wp_vala_init;
+int i_flammes_nb;
+float f_flammes_delai_on = 4.0;
+object ao_wp_vala_flammes[4];
+object ao_flammes[4];
+object ao_flammes_fuite[4];
+object ao_inters[4];
+private float af_flammes_time[4];
+private int i_vala_send;
+private int i_fuite_send;
+private object ao_flamming[5];
+
+function track2 = "Zone_Flammes_Alternees_zfa_init";  // Zone_Flammes_Alternees_zfa_init = 0x9E0064C6

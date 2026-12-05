@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_bone_a_suivre = 10;  // flags 0x3F69
+float des_f_delai_fade_out = 9.999999974752427e-07;  // flags 0x3F30
+object des_perso_a_suivre = "_PJ_Sally.gao";  // flags 0x3E77; _PJ_Sally.gao = 0x71003F5A
+float des_f_delai_fade_in = 9.999999974752427e-07;  // flags 0x3F74
+float des_f_delai_OFF_min = 9.999999747378752e-05;  // flags 0x3F69
+float des_f_delai_OFF_max = 9.999999747378752e-05;  // flags 0x3F3F
+float des_f_size = 0.699999988079071;  // flags 0x3F29
+int des_halo_mode = 1;  // flags 0x3F29
+float des_f_extraction = 0.05000000074505806;  // flags 0x3F0A
+float des_f_delai_ON_min = 9.999999747378752e-05;  // flags 0xBF79
+float des_f_freq = 50.0;  // flags 0xBF79
+float des_f_delai_ON_max = 9.999999747378752e-05;  // flags 0x3F74
+color des_c_color_ON_1 = 0x000831F1;  // flags 0xBF79
+color des_c_color_ON_2;

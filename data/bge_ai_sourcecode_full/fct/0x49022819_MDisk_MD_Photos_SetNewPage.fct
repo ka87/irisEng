@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+int ti_flags;
+int ti_textflags;
+int ti_effect;
+float tf_morph;
+
+f_cur_h = 0;
+f_cur_v = 0;
+f_focal_cur = 1.2;
+if (i_instance_blabla != -1)
+{
+    SND_Destroy(i_instance_blabla);
+}
+i_instance_blabla = SND_Request(i_cur_photo, 0);
+if (i_instance_blabla != -1)
+{
+    SND_Play(i_instance_blabla);
+}
+OBJ_TextEffectSeti(1, -1, 10);
+OBJ_TextEffectSeti(1, -2, 5);
+OBJ_TextEffectSeti(2, -2, 5);
+if (TEXT_IsEmpty(des_ao_text[i_cur_photo]))
+{
+    OBJ_TextFlagSet(10, 1024);
+}
+else
+{
+    if (des_i_single_pos)
+    {
+        tv_pos = des_v_position_text;
+    }
+    else
+    {
+        tv_pos = des_av_pos[i_cur_photo];
+    }
+    ti_flags = tv_pos.z;
+    tv_pos.z = 0;
+    ti_textflags = (ti_flags & 15) | 16;
+    if (ti_flags & 64)
+    {
+        ti_textflags = ti_textflags | 288;
+        OBJ_TextFrameSet(10, 9, 32);
+        OBJ_TextFrameBorderSet(10, 0.04);
+        OBJ_TextFrameColorSet(10, 0xCFFFFFFF);
+    }
+    OBJ_TextSetExt(10, ti_textflags + 1507328, des_ao_text[i_cur_photo], tv_pos);
+    if (ti_flags & 32)
+    {
+        OBJ_TextAlign(10, 0, -1, 0);
+    }
+    if ((ti_flags & 16) == 0)
+    {
+        ti_effect = OBJ_TextEffectAdd(8, 10, 0, -1);
+        OBJ_TextEffectSetf(ti_effect, 750, 1);
+        OBJ_TextEffectSetf(ti_effect, 751, 0.1);
+    }
+}
+if (des_i_max_photos < 2)
+{
+    tf_morph = 1;
+}
+else
+{
+    tf_morph = des_i_max_photos;
+    tf_morph = i_cur_photo * (1 / (tf_morph - 1));
+}
+@des_o_Board OBJ_MorphProgSet(0, tf_morph);
+if (!des_o_phototexture || des_ai_photovalue[i_cur_photo] == i_curphotovalue || des_ai_photovalue[i_cur_photo] == 0)
+{
+    i_curphotovalue = des_ai_photovalue[i_cur_photo];
+    return;
+}
+if (!des_i_move_smooth || !i_can_smooth)
+{
+    i_curphotovalue = des_ai_photovalue[i_cur_photo];
+    @des_o_phototexture g_int_C = 1;
+    @des_o_phototexture g_int_0 = i_curphotovalue;
+}

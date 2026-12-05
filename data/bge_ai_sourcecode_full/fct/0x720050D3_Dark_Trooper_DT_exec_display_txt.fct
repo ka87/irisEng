@@ -1,0 +1,128 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_k;
+int ti_flag_ok;
+object to_garde_alarme;
+object to_garde_recherche;
+
+if (!o_jetpack)
+{
+    return;
+}
+to_garde_alarme = @"GST_Global.gao" o_dernier_garde_en_alarme;  // GST_Global.gao = 0x710047BC
+to_garde_recherche = @"GST_Global.gao" o_dernier_garde_en_recherche;
+ti_flag_ok = 0;
+if (to_garde_alarme == o_me)
+{
+    ti_flag_ok = 1;
+}
+else
+{
+    if (!to_garde_alarme)
+    {
+        if (to_garde_recherche == o_me)
+        {
+            ti_flag_ok = 1;
+        }
+        else
+        {
+            if (!to_garde_recherche)
+            {
+                ti_flag_ok = 1;
+            }
+        }
+    }
+}
+if (!ti_flag_ok)
+{
+    while (i_nb_txt)
+    {
+        i_nb_txt--;
+        ai_txt_index[i_nb_txt] = -1;
+        af_time_txt[i_nb_txt] = 0.0;
+        af_lifetime_txt[i_nb_txt] = 0.0;
+    }
+    return;
+}
+for (ti_i = 0; ti_i < i_nb_txt; ti_i++)
+{
+    if (TIME_Elapsed(af_time_txt[ti_i], af_lifetime_txt[ti_i]))
+    {
+        for (ti_k = ti_i; ti_k < i_nb_txt - 1; ti_k++)
+        {
+            ai_txt_index[ti_k] = ai_txt_index[ti_k + 1];
+            af_time_txt[ti_k] = af_time_txt[ti_k + 1];
+            af_lifetime_txt[ti_k] = af_lifetime_txt[ti_k + 1];
+        }
+        i_nb_txt--;
+        ai_txt_index[i_nb_txt] = 0;
+        af_time_txt[i_nb_txt] = 0.0;
+        af_lifetime_txt[i_nb_txt] = 0.0;
+    }
+}
+ti_flag_ok = 1;
+if (!i_nb_txt)
+{
+    ti_flag_ok = 0;
+}
+else
+{
+    if (ai_txt_index[0] == 10)
+    {
+        ti_flag_ok = 1;
+    }
+    else
+    {
+        if (ai_txt_index[0] == 10 + 1)
+        {
+            ti_flag_ok = 1;
+        }
+        else
+        {
+            if (ai_txt_index[0] == 33)
+            {
+                ti_flag_ok = 1;
+            }
+            else
+            {
+                if (ai_txt_index[0] == 18)
+                {
+                    ti_flag_ok = 1;
+                }
+                else
+                {
+                    if (SND_TrackStatusGet(1040))
+                    {
+                        ti_flag_ok = 0;
+                    }
+                    else
+                    {
+                        if (!TIME_Elapsed(f_time_display_txt, f_delay_display_txt))
+                        {
+                            ti_flag_ok = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+if (ti_flag_ok)
+{
+    f_time_display_txt = TIME_Get();
+    f_delay_display_txt = af_displaytime_txt[0] + 0.25;
+    i_last_txt_index = ai_txt_index[0];
+    local_message_14.msg_id = 30;
+    local_message_14.msg_int1 = ai_txt_index[0] + 100;
+    local_message_14.msg_int2 = 50000;
+    local_message_14.msg_float1 = af_displaytime_txt[0];
+    local_message_14.msg_vec1 = cvector(0, 0, 0);
+    local_message_14.msg_vec2 = cvector(0, 0, 0);
+    local_message_14.msg_sender = 0;
+    local_message_14.msg_gao = o_me;
+    @des_o_cinetexte MSG_Send(local_message_14);
+    af_lifetime_txt[0] = 0.0;
+}

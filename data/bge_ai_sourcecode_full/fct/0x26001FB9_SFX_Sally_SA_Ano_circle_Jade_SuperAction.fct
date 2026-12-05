@@ -1,0 +1,113 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object tao_overlap_actor[50];
+int ti_nbr_of_paf;
+int ti_loop;
+message tm_msg;
+object to_gao;
+object to_PAF;
+int ti_test_paf;
+vector tv_axis;
+vector tv_start;
+vector tv_end;
+vector tv_size;
+vector tv_axe;
+float tf_size;
+
+i_after = 0;
+f_transparency_coef += TIME_GetDt() * f_transparancy_speed;
+if (f_transparency_coef >= 1.0)
+{
+    OBJ_Destroy();
+}
+OBJ_RotateLocalZ(TIME_GetDt() * 3);
+tv_axis = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+tv_axis.z = OBJ_PosGet().z;
+OBJ_PosSet(tv_axis);
+f_size_current = MATH_FloatBlend(f_size_current, f_size_target, 5 * TIME_GetDt());
+OBJ_MorphFactorSet(0, f_size_current);
+f_force_du_coup = 2.0 + (5.0 * (1.0 - f_transparency_coef));
+if (f_transparency_coef < f_transparancy_no_more_col)
+{
+    COL_ZonePosSet(6, cvector(0, 0, 0.5));
+    COL_ZoneSizeSet(6, cvector(f_size_current / f_size_coef, 0, 0));
+    ti_nbr_of_paf = COL_ZDE_ZDEListGet(tao_overlap_actor[0], 6, 1, 2, 0, 1);
+    if (ti_nbr_of_paf)
+    {
+        for (ti_loop = 0; ti_loop < ti_nbr_of_paf; ti_loop++)
+        {
+            to_gao = tao_overlap_actor[ti_loop];
+            ti_test_paf = 1;
+            if (@to_gao AI_IsModel("<0x72000A1C>"))
+            {
+                if (TIME_Elapsed(f_time_paf, 0.3))
+                {
+                    f_time_paf = TIME_Get();
+                }
+                else
+                {
+                    ti_test_paf = 0;
+                }
+            }
+            else
+            {
+                if (@to_gao OBJ_FlagsIdentityTest(64) && to_gao.des_flags & 2)
+                {
+                    ti_test_paf = 0;
+                }
+                else
+                {
+                    if (to_gao == @"univers.oin" Perso_ID_actor[0] || to_gao == @"univers.oin" Perso_ID_actor[1])  // univers.oin = 0x71003FF9
+                    {
+                        ti_test_paf = 0;
+                    }
+                }
+            }
+            if (ti_test_paf && ARR_ObjSearch(a_qui_est_deja_paffed[0], i_nbr_of_paffed, to_gao) == -1)
+            {
+                tv_start = OBJ_PosGet() + cvector(0, 0, 0.5);
+                tv_end = @to_gao COL_ZonePosGet(1);
+                tf_size = @to_gao COL_ZoneSizeGet(1);
+                tv_axe = tv_end - tv_start;
+                MATH_VecSetNorm(tv_axe, tf_size);
+                tv_end -= tv_axe;
+                COL_SpecificCrossableSet(1 + 2 + 8 + 1073741824 + 16 + 512 + 2048 + 4096 + 16384 + 128);
+                to_PAF = COL_RayObject_Vector(tv_start, tv_end - tv_start, -1, 131072, 0, 1 + 0x80000000);
+                if (!to_PAF || to_PAF == to_gao)
+                {
+                    a_qui_est_deja_paffed[i_nbr_of_paffed] = to_gao;
+                    i_nbr_of_paffed++;
+                    tm_msg.msg_id = 37;
+                    tm_msg.msg_sender = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+                    tm_msg.msg_gao = to_gao;
+                    tv_axis = @to_gao OBJ_PosGet() - OBJ_PosGet();
+                    if (i_paf_flag)
+                    {
+                        tv_axis += cvector(0.0, 0.001, 0.0);
+                        MATH_VecSetHorzNormalize(tv_axis);
+                        tv_axis = MATH_VecBlendRotate(tv_axis, cvector(0, 0, 1), 0.9);
+                        tm_msg.msg_int1 = 6;
+                    }
+                    else
+                    {
+                        tm_msg.msg_int1 = f_force_du_coup;
+                    }
+                    tm_msg.msg_int1 |= 33554432;
+                    tm_msg.msg_vec1 = tv_axis;
+                    tm_msg.msg_int2 = 0;
+                    tm_msg.msg_vec2 = OBJ_PosGet();
+                    tm_msg.msg_float1 = f_force_du_coup * 10;
+                    tm_msg.msg_float2 = 1000;
+                    @to_gao MSG_Send(tm_msg);
+                }
+            }
+        }
+    }
+}
+else
+{
+    COL_ColSetActivationSet(0, -1);
+}
+i_paf_flag = 0;

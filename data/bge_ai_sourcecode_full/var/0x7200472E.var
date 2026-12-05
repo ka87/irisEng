@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 4 7 5 1 8 9 2 3 6
+
+private int i_nb_aircraft;
+private float f_water_Z = -1000000000.0;
+private object ao_aircraft[30];
+private object o_monstros;
+private int i_last_txt_comp;
+private int i_last_txt_sally;
+private int i_last_paf_txt_comp;
+private int i_last_paf_txt_sally;
+private int i_last_sos_txt;
+
+function track0 = "Bison_Fute_Bison_Fute_init";  // Bison_Fute_Bison_Fute_init = 0x7200472C

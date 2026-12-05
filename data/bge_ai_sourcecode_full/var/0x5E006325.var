@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 35 model variable(s)
+
+// declaration order: 17 1 3 20 23 4 25 5 10 26 28 6 15 31 21 34 35 7 11 24 9 8 18 29 16 30 19 33 12 13 22 32 14 2 27
+
+float f_Chrono;
+int i_ModePause;
+int i_PauseState;
+float f_time;
+object sound;
+object texte;
+object o_Logo2Langue;
+object o_Langue2Start;
+object o_End2Start;
+object o_Logo2Start;
+object o_CurEvent;
+object o_EventCamera;
+object o_LangueTitle;
+object o_LangueSel;
+object o_MenuSel;
+vector v_LangueTitle_Pos;
+vector v_LangueTitle_Offset;
+vector v_LanguePos[6];
+int i_fade;
+float f_focal = 1.2000000476837158;
+int des_i_lang;  // flags 0x0002
+text txt_lang;
+int i_langcur;
+int i_langnb;
+int i_langval[10];
+int i_NoPad;
+int i_CurrentState;
+int i_CurrentLine;
+int i_WaitZeroJoy;
+int i_StateQuit;
+text txt_MemCard;
+private int MC_slot;
+private int MC_button[8];
+private int MC_result;
+private int MC_action;
+
+function track0 = "main_logo_ml_init";  // main_logo_ml_init = 0x5E006324
+function track1 = "main_logo_ml_trailer";  // main_logo_ml_trailer = 0x490294BF

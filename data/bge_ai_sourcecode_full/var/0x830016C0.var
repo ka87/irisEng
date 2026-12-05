@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_mdf_son1 = "SND_Amb_int_maison.gao";  // flags 0x3F3E; SND_Amb_int_maison.gao = 0x87000F4F
+object des_sally = "_PJ_Sally.gao";  // flags 0x3F34; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "WP_Milli_A.gao";  // flags 0x3EC0; WP_Milli_A.gao = 0x83001670
+object des_targetdeplacement_entree_ = "WP_Target_ES_Entr.gao";  // flags 0x3F15; WP_Target_ES_Entr.gao = 0x830016C3
+object des_targetdeplacement_sortie_ = "WP_Target_ES_Sort.gao";  // flags 0x3EAB; WP_Target_ES_Sort.gao = 0x830016C4
+object des_pos_camera = "CAM_ES.gao";  // flags 0x3E90; CAM_ES.gao = 0x830016C5
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x3EBF; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 7;  // flags 0x3F32
+object des_pos_sally = "ES_sally_principal.gao";  // flags 0x3F07; ES_sally_principal.gao = 0x830016C2
+int des_vers_entree_numero = 7;
+int des_vers_map_numero = 151;

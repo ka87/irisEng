@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 38 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 4 20 15 23 32 12 19 34 13 8 25 14 21 26 30 3 24 27 16 7 28 22 5 1 36 29 31 17 33 9 35 37 18 10 11 38 2 6
+
+object des_o_test_actor = 1;
+object des_o_target;
+object des_o_start_wp;
+float des_delai_activation;
+float des_delai_deplacement;
+float des_f_speed = 100.0;
+float des_f_size = 200.0;
+float des_f_epaisseur = 5.0;
+float des_f_part_size = 5.0;
+color des_c_halo = 0xC000F000;
+int des_SF_done;
+int des_i_DontTouchBV;
+int des_particules = 1;  // flags 0x0002
+color des_c_part_1 = 0x10408010;
+color des_c_part_2 = 0x40408000;
+float des_f_part_grav = -30.0;
+float des_f_part_speed_min = 10.0;
+float des_f_part_speed_max = 50.0;
+int des_halo;  // flags 0x0002
+float des_halo_life_time = 0.10000000149011612;
+float des_halo_size = 10.0;
+float des_halo_extraction = 5.0;
+color des_halo_color = 0xFFFFFFFF;
+int des_etincelles;  // flags 0x0002
+float des_etincelles_epaisseur = 0.15000000596046448;
+float des_etincelles_speed_min = 5.0;
+float des_etincelles_speed_max = 25.0;
+color des_etincelles_color = 0x40408000;
+private int GFX_Line = -1;
+private int GFX_Halo = -1;
+private int GFX_Particules = -1;
+private int i_flag_initialisation;
+private int i_instance;
+private float f_delay;
+private float f_time_impact;
+private float f_init_size;
+private float f_time_start_move;
+private vector v_init_pos;
+
+function track0 = "Arac_missile_Arac_Missile_init";  // Arac_missile_Arac_Missile_init = 0x72003978

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 1 8 9 3 6 4 7 2 5
+
+object des_o_tete;
+object des_o_epauleD;
+object des_o_epauleG;
+object des_o_cuisseD;
+object des_o_cuisseG;
+object des_o_jambeD;
+object des_o_jambeG;
+object des_o_piedD;
+object des_o_piedG;
+
+function track2 = "RobotBoss_PosInit_Pos_init";  // RobotBoss_PosInit_Pos_init = 0x3500A8C3

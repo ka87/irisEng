@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.800000011920929;  // flags 0xFC4A
+int des_i_decors = 1;  // flags 0xFC38
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0xFC2A; SFX_light&smoke.gao = 0x62000F8F
+float des_i_samples = 1.0;  // flags 0xFCFC
+int des_i_submat = 4;  // flags 0xFCFC
+int des_i_forcechaleur = 2;  // flags 0xFCFC
+int des_i_numdest = 1;  // flags 0xFCFC
+float des_f_radius = 0.5;  // flags 0xFCFC
+int des_i_forcelum = 2;  // flags 0xFC40
+int des_i_forceinerte = 2;  // flags 0xFC40
+int des_i_generator = 1;  // flags 0xFC40
+int des_i_specialflag = 2021;  // flags 0xFC40
+vector des_v_offset_rayon = cvector(0.0, 0.0, -0.5);  // flags 0xFC40
+int des_i_canreflect = 1;  // flags 0xFCAC
+int des_i_alone = 2;  // flags 0xFCDC
+int des_i_type = 1;  // flags 0xFC6E
+int des_i_forceelec = 2;  // flags 0xFCDC
+object des_ao_dest[20] = ("OBJ_Generateur_Sortie_Gauche_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFCDC; OBJ_Generateur_Sortie_Gauche_WP.gao = 0x100007B1
+int des_i_spark = 3;

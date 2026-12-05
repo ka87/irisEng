@@ -1,0 +1,136 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_debris_friction;
+int ti_num;
+object tao_obj[50];
+message m_msg;
+
+OBJ_FlagInvisibleSet(1);
+COL_ColMapActivationSet(0, -1);
+tv_pos = OBJ_PosGet() + cvector(0, 0, 0.5);
+tv_debris_friction = cvector(1, 1, 1);
+local_object_11C = @"SFX_explosion.gao" OBJ_Duplicate(tv_pos);  // SFX_explosion.gao = 0x9E0031D5
+local_message_120.msg_id = 1;
+local_message_120.msg_int1 = 20;
+local_message_120.msg_float1 = 2;
+local_message_120.msg_float2 = 1;
+local_message_120.msg_vec1 = cvector(1, 0, 1);
+@local_object_11C MSG_Send(local_message_120);
+local_message_11C.msg_id = 10;
+local_message_11C.msg_int1 = 5;
+local_message_11C.msg_int2 = 2;
+local_message_11C.msg_float1 = 0.7;
+local_message_11C.msg_float2 = 160;
+local_message_11C.msg_vec1 = cvector(0, 0, 1);
+local_message_150.msg_id = 11;
+local_message_150.msg_float1 = 8;
+local_message_150.msg_float2 = 14;
+local_message_150.msg_vec1 = tv_debris_friction;
+local_message_150.msg_vec2 = cvector(0, 0, -20);
+for (local_int_184 = 0; local_int_184 < 4; local_int_184++)
+{
+    local_object_188 = @o_fragment_ecrou OBJ_Duplicate(tv_pos);
+    @local_object_188 MSG_Send(local_message_11C);
+    @local_object_188 MSG_Send(local_message_150);
+}
+local_message_11C.msg_id = 10;
+local_message_11C.msg_int1 = 4;
+local_message_11C.msg_int2 = 0;
+local_message_11C.msg_float1 = 0.7;
+local_message_11C.msg_float2 = 120;
+local_message_11C.msg_vec1 = cvector(0, 0, 1);
+local_message_150.msg_id = 11;
+local_message_150.msg_float1 = 5;
+local_message_150.msg_float2 = 8;
+local_message_150.msg_vec1 = tv_debris_friction;
+local_message_150.msg_vec2 = cvector(0, 0, -20);
+for (local_int_184 = 0; local_int_184 < 1; local_int_184++)
+{
+    local_object_188 = @o_fragment_cable OBJ_Duplicate(tv_pos);
+    @local_object_188 MSG_Send(local_message_11C);
+    @local_object_188 MSG_Send(local_message_150);
+}
+local_message_11C.msg_id = 10;
+local_message_11C.msg_int1 = 5;
+local_message_11C.msg_int2 = 2;
+local_message_11C.msg_float1 = 0.9;
+local_message_11C.msg_float2 = 160;
+local_message_11C.msg_vec1 = cvector(0, 0, 1);
+local_message_150.msg_id = 11;
+local_message_150.msg_float1 = 7;
+local_message_150.msg_float2 = 13;
+local_message_150.msg_vec1 = tv_debris_friction;
+local_message_150.msg_vec2 = cvector(0, 0, -20);
+for (local_int_184 = 0; local_int_184 < 2; local_int_184++)
+{
+    local_object_188 = @o_fragment_ressort OBJ_Duplicate(tv_pos);
+    @local_object_188 MSG_Send(local_message_11C);
+    @local_object_188 MSG_Send(local_message_150);
+}
+local_message_11C.msg_id = 10;
+local_message_11C.msg_int1 = 4;
+local_message_11C.msg_int2 = 1;
+local_message_11C.msg_float1 = 0.5;
+local_message_11C.msg_float2 = 90;
+local_message_11C.msg_vec1 = cvector(0, 0, 1);
+local_message_150.msg_id = 11;
+local_message_150.msg_float1 = 6;
+local_message_150.msg_float2 = 12;
+local_message_150.msg_vec1 = tv_debris_friction;
+local_message_150.msg_vec2 = cvector(0, 0, -20);
+for (local_int_184 = 0; local_int_184 < 1; local_int_184++)
+{
+    local_object_188 = @o_fragment_carlingue OBJ_Duplicate(tv_pos);
+    @local_object_188 MSG_Send(local_message_11C);
+    @local_object_188 MSG_Send(local_message_150);
+}
+local_message_11C.msg_id = 10;
+local_message_11C.msg_int1 = 5;
+local_message_11C.msg_int2 = 1;
+local_message_11C.msg_float1 = 0.5;
+local_message_11C.msg_float2 = 120;
+local_message_11C.msg_vec1 = cvector(0, 0, 1);
+local_message_150.msg_id = 11;
+local_message_150.msg_float1 = 8;
+local_message_150.msg_float2 = 12;
+local_message_150.msg_vec1 = tv_debris_friction;
+local_message_150.msg_vec2 = cvector(0, 0, -20);
+for (local_int_184 = 0; local_int_184 < 1; local_int_184++)
+{
+    local_object_188 = @o_fragment_boitier OBJ_Duplicate(tv_pos);
+    @local_object_188 MSG_Send(local_message_11C);
+    @local_object_188 MSG_Send(local_message_150);
+}
+COL_ZoneSizeSet(1, cvector(2, 0, 0));
+ti_num = COL_ZDE_ZDEListGet(tao_obj[0], 1, 1, 32 + 32768, 0, 0);
+while (ti_num)
+{
+    ti_num--;
+    if (@tao_obj[ti_num] OBJ_FlagsIdentityTest(32768))
+    {
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = 0;
+        m_msg.msg_int1 = 5;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_vec1 = @tao_obj[ti_num] OBJ_PosGet() - OBJ_PosGet();
+        m_msg.msg_vec2 = OBJ_PosGet();
+        m_msg.msg_float1 = 20;
+        m_msg.msg_float2 = 1000;
+        @tao_obj[ti_num] MSG_Send(m_msg);
+    }
+}
+COL_ZoneSizeSet(1, cvector(0.9, 0, 0));
+COL_ColSetActivationSet(0, -1);
+TIME_Wait(1);
+if (1500 + des_i_friend > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 1500 + des_i_friend);  // univers.oin = 0x71003FF9
+}
+old_companion_status = @"univers.oin" Perso_ID_status[des_i_friend];  // univers.oin = 0x71003FF9
+@"univers.oin" Perso_ID_status[des_i_friend] = 2;  // univers.oin = 0x71003FF9
+AI_TrackChange(2, "companion_co_init_select_mode");  // companion_co_init_select_mode = 0x6C00AB4C
+returntrack;

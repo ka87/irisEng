@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_force;
+float tf_puissance;
+vector tv_force_recul;
+vector tv_pos;
+int ti_ind;
+int ti_nb;
+
+if (i_mode != 1)
+{
+    OBJ_Me().des_vec1 = cvector(0, 0, 0);
+    @o_body OBJ_PosSet(OBJ_PosGet());
+    f_morph_progression = 0;
+    i_mode_avt_paf = i_mode;
+    i_mode = 1;
+    return;
+}
+if (MATH_FloatNullToler(DYN_SpeedGet(), 0.1))
+{
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(7.5, 7.5, 1));
+    i_mode = i_mode_avt_paf;
+    AI_TrackCurChange("PNJ_sauterelle_sr_mode_fight");  // PNJ_sauterelle_sr_mode_fight = 0x9E006365
+}
+OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), v_paf_sens_coup, 6 * TIME_GetDt()), cvector(0, 0, 1));

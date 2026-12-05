@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_spy_left = -2.0;  // flags 0x0008
+saveal private float des_f_spy_right = 2.0;  // flags 0x0047
+saveal reinit private vector des_v_sight = cvector(0.0, 0.0, 1.0);  // flags 0x00E1
+saveal reinit private optim int des_i_mode = 1;  // flags 0x016B
+saveal reinit private optim float des_i_spycam = 1.0;
+saveal reinit private optim int des_i_user_to_mario;  // flags 0x0177
+int des_i_user_cut = 1;

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_special_flag = 868;
+float des_f_size = 0.15659399330615997;
+int des_i_SF_jesuisla = 2178;

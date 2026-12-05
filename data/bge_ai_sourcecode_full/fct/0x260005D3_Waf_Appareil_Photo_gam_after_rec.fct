@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+vector tv_temp;
+
+if (SF_app_photo > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_app_photo);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (!ti_sf && o_app_photo)
+{
+    if (2668 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2668);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (!ti_sf)
+    {
+        @o_app_photo OBJ_FlagInvisibleSet(1);
+    }
+    else
+    {
+        if (3799 > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3799);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (!ti_sf)
+        {
+            tv_temp = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+            if (tv_temp.z < 60 || tv_temp.z > 65)
+            {
+                if (3799 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3799);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+        if (3799 > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3799);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (ti_sf)
+        {
+            @o_app_photo OBJ_FlagInvisibleSet(0);
+            @o_app_photo OBJ_ZoomSet(1.4);
+            tv_temp = @o_bones_app_photo OBJ_PosGet();
+            tv_temp += @o_bones_app_photo OBJ_SightGet() * 0.1;
+            tv_temp -= @o_bones_app_photo OBJ_HorizonGet() * 0.1;
+            @o_app_photo OBJ_PosSet(tv_temp);
+            tv_temp = @o_bones_app_photo OBJ_SightGet();
+            tv_temp += @o_bones_app_photo OBJ_HorizonGet() * 0.6;
+            tv_temp += @o_bones_app_photo OBJ_BankingGet() * 0.8;
+            @o_app_photo OBJ_SightGeneralSet(-tv_temp, @o_bones_app_photo OBJ_BankingGet());
+        }
+        else
+        {
+            @o_app_photo OBJ_FlagInvisibleSet(1);
+        }
+    }
+}

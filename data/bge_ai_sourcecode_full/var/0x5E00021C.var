@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+// declaration order: 2 1
+
+int des_i_numplanete;
+object des_o_env;
+
+function track0 = "planete_rotation_pr_init";  // planete_rotation_pr_init = 0x5E00021D

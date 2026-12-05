@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x7320
+float des_f_entering_angle = 3.1415929794311523;  // flags 0x5020
+int des_i_axis_sens = 1;  // flags 0x7520
+int des_i_proj_gen = 1;  // flags 0x6E73
+int des_i_user_ctrl = 1;  // flags 0x6C75
+int des_i_user_cut = 1;

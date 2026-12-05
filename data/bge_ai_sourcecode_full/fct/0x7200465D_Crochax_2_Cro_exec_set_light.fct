@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_dir;
+
+tv_dir = MATH_VecNormalize(@ao_obj[10] OBJ_PosGet() - OBJ_PosGet());
+v_sfx_disp_revelateur_pos = OBJ_PosGet();
+v_sfx_disp_revelateur_pos -= tv_dir * f_light_dist;
+v_sfx_disp_revelateur_pos += cvector(0, 0, 0.3);

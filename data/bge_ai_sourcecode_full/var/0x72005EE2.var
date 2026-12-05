@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int i_invisible_actor_on_init = 1;
+optim int SF_END = 3057;
+int i_script_indice = 11;
+object Actors[30] = ("FIGHT_Spectre_Clone1.gao", "FIGHT_Spectre_Clone2.gao", "FIGHT_Spectre_Clone3.gao", "FIGHT_Spectre_Clone4.gao", "FIGHT_Spectre_Clone5.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // FIGHT_Spectre_Clone1.gao = 0x9E006C84; FIGHT_Spectre_Clone2.gao = 0x9E006CC6; FIGHT_Spectre_Clone3.gao = 0x9E006C91; FIGHT_Spectre_Clone4.gao = 0x9E006CBA; FIGHT_Spectre_Clone5.gao = 0x9E006CBF

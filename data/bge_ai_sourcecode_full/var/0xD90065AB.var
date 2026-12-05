@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_cine_independante = 1;
+optim object des_o_actor_zone1 = "EVT_pass_medusa_tag_charriot_5_1.gao";  // EVT_pass_medusa_tag_charriot_5_1.gao = 0xD90065AA
+int des_i_ripley = 1;
+object des_o_actor_detec1 = "LD_obj_charriot_poussable_5_1.gao";  // LD_obj_charriot_poussable_5_1.gao = 0xD90064AA

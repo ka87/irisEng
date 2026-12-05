@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_paf_sensitive;  // flags 0xFC7C
+float des_f_transition_delay = 1.399999976158142;  // flags 0xFCF0
+float des_f_light_ON_vib = 0.20000000298023224;  // flags 0xFCF0
+float des_f_light_trans_vib = 1.0;  // flags 0xFC50
+int des_global_RLI;  // flags 0xFC50
+float des_f_OFF_delay;

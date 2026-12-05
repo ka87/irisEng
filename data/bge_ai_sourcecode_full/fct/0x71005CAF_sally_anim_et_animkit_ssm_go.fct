@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DBG_TraceString("");
+DBG_TraceString("Vous avez une AI en trop dans votre level.Le GAO c'est: ");
+DBG_TraceObject(OBJ_Me());
+DBG_TraceString("");
+OBJ_Destroy();
+if (des_perso_swich_off_si_vrai)
+{
+    if (@des_perso_swich_off_si_vrai OBJ_CapaTest(256))
+    {
+        returntrack;
+    }
+}
+if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"_PJ_Sally.gao" i_joy_external_action_kit = des_sally_joy_kit;  // _PJ_Sally.gao = 0x71003F5A
+    if (des_sally_attente_anim_id)
+    {
+        @"_PJ_Sally.gao" g_int_40 = des_sally_attente_anim_id;  // _PJ_Sally.gao = 0x71003F5A
+    }
+    if (des_i_use_my_action_kit)
+    {
+        if (!@"_PJ_Sally.gao" o_action_kit_owner)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (!des_perso_kit)
+            {
+                @"_PJ_Sally.gao" o_action_kit_owner = OBJ_Me();  // _PJ_Sally.gao = 0x71003F5A
+            }
+            else
+            {
+                @"_PJ_Sally.gao" o_action_kit_owner = des_perso_kit;  // _PJ_Sally.gao = 0x71003F5A
+            }
+        }
+    }
+}

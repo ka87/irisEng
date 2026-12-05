@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (IO_ButtonJustPressed(13))
+{
+    i_swap_button_sens = 0;
+    XBOX_O_time_init = -1.0;
+    if (MATH_FloatNullToler(f_INTF_alfa, 0.2))
+    {
+        f_INTF_time_08 = TIME_Get();
+    }
+    else
+    {
+        AI_Execute("board_panel_bp_exec_button_valide_nextfastitem");  // board_panel_bp_exec_button_valide_nextfastitem = 0x9E000844
+    }
+}
+else
+{
+    if (IO_ButtonJustPressed(15))
+    {
+        i_swap_button_sens = 1;
+        XBOX_O_time_init = -1.0;
+        if (MATH_FloatNullToler(f_INTF_alfa, 0.2))
+        {
+            f_INTF_time_08 = TIME_Get();
+        }
+        else
+        {
+            AI_Execute("board_panel_bp_exec_button_valide_nextfastitem");  // board_panel_bp_exec_button_valide_nextfastitem = 0x9E000844
+        }
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(12))
+        {
+            i_swap_button_sens = 1;
+            AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+        }
+        else
+        {
+            if (IO_ButtonJustPressed(14))
+            {
+                i_swap_button_sens = -1;
+                AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+            }
+        }
+    }
+}

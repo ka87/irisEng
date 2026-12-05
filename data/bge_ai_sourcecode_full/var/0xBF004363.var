@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 2 1 3 5 4
+
+float des_start_zoom = 1.0;
+float des_dest_zoom = 2.0;
+float des_zoom_duree = 1.0;
+private int i_flag_activation;
+private float f_time_change_mode;
+
+function track0 = "SFX_Zoom_SFX_Zoom_comportement";  // SFX_Zoom_SFX_Zoom_comportement = 0xBF004362

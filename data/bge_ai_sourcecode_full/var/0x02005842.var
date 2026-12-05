@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_sound_event_portee = 4.0;  // flags 0x0B2E
+int type_de_fonctionnement = 1;
+object Capa_qui_me_commande1 = "LD_C_Detect_Porte.gao";  // LD_C_Detect_Porte.gao = 0x02005850
+int des_sound_event = 1;

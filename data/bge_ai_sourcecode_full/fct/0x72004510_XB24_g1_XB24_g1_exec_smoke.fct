@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+
+if (GFX_Particules == -1)
+{
+    GFX_Particules = GFX_Add(13);
+    GFX_Seti(GFX_Particules, 13100, 100);
+    GFX_Seti(GFX_Particules, 13106, 100000);
+    GFX_MaterialSet(GFX_Particules, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Particules, 13101, 7);
+    GFX_Seti(GFX_Particules, 13103, 276856960);
+    GFX_Seti(GFX_Particules, 13104, 1086374080);
+    GFX_Setf(GFX_Particules, 13005, 0.15);
+    GFX_Setf(GFX_Particules, 13006, 0.3);
+    GFX_Seti(GFX_Particules, 13105, 0);
+    GFX_Seti(GFX_Particules, 13107, 0);
+    GFX_Setf(GFX_Particules, 13000, 0.05);
+    GFX_Setf(GFX_Particules, 13001, 0.1);
+    GFX_Setf(GFX_Particules, 13002, 0.001);
+    GFX_Setf(GFX_Particules, 13003, 0.5);
+    GFX_Setf(GFX_Particules, 13004, 0.5);
+    GFX_Setf(GFX_Particules, 13007, 1);
+    GFX_Setf(GFX_Particules, 13008, 0.01);
+    GFX_Setf(GFX_Particules, 13009, 0.1);
+    GFX_Setf(GFX_Particules, 13010, 3);
+    GFX_Setv(GFX_Particules, 13203, cvector(0.01, 0.01, 0.01));
+    GFX_Setv(GFX_Particules, 13204, DYN_SpeedGetVector() * 0.5);
+    GFX_Setv(GFX_Particules, 13205, cvector(0, 0, 0));
+    GFX_Setv(GFX_Particules, 13206, cvector(0.001, 0.001, 0.001));
+    GFX_FlagSet(GFX_Particules, 0, 1);
+    GFX_FlagSet(GFX_Particules, 2, 1);
+    GFX_Setf(GFX_Particules, 13012, 0.75);
+}
+if (GFX_Particules != -1)
+{
+    tv_pos = @o_head OBJ_PosGet();
+    tv_pos += @o_head OBJ_SightGet() * 0.3;
+    GFX_Setv(GFX_Particules, 13200, tv_pos);
+    tv_point_A = @o_head OBJ_SightGet() * 3;
+    tv_point_B = tv_point_A;
+    tv_point_A += cvector(-1, -1, -1);
+    tv_point_B += cvector(1, 1, 1);
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_Particules, 13201, tv_vol_min);
+    GFX_Setv(GFX_Particules, 13202, tv_vol_max);
+}

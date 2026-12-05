@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+int des_i_NoMat;
+float f_Interval = 1.0;
+object des_o_source_mat = "Cine_LUM_Soleil.gao";  // Cine_LUM_Soleil.gao = 0x3500E933
+float BLMin = 5.0;
+float BLMax = 37.763465881347656;
+float SLMax = 3.0;
+float f_Time = 1.0;
+color c_Color = 0xFF151F2D;
+int i_Hide = 1;
+float Distance = 20.0;
+float BWMin = 6.115910053253174;
+float SWMin = 0.5;
+float BWMax = 9.189948081970215;
+float SWMax = 1.0;
+int i_Number = 24;
+float LRatio = 2.0;

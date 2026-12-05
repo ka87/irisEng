@@ -1,0 +1,173 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_axe;
+vector tv_pos;
+vector tv_size;
+int ti_paf_type;
+int ti_ID;
+int ti_nbr_of_pafmax;
+int ti_nbr_of_paf;
+message tm_msg;
+float tf_paf_energie;
+object to_perso;
+int ti_compteur_paf;
+
+ti_nbr_of_pafmax = pop();
+tv_size = pop();
+tv_pos = pop();
+tf_paf_energie = pop();
+ti_paf_type = pop();
+i_fight_paffed = 0;
+COL_ColSetActivationSet(64, 0);
+COL_ZonePosSet(6, tv_pos);
+COL_ZoneSizeSet(6, tv_size);
+if (o_fight_perso_kicke)
+{
+    ao_overlap_actor[0] = o_fight_perso_kicke;
+    o_fight_perso_kicke = 0;
+    ti_nbr_of_paf = 1;
+}
+else
+{
+    ti_nbr_of_paf = COL_ZDE_ZDEListGet(ao_overlap_actor[0], 6, 1, 2, 0, 1);
+}
+if (ti_nbr_of_paf)
+{
+    ti_compteur_paf = 0;
+    while (ti_compteur_paf < ti_nbr_of_pafmax && ti_compteur_paf < ti_nbr_of_paf)
+    {
+        if (ti_nbr_of_pafmax == 1)
+        {
+            if (ti_nbr_of_paf == 1)
+            {
+                ti_ID = 0;
+            }
+            else
+            {
+                ti_ID = ARR_ObjNearestOfPoint(ao_overlap_actor[0], ti_nbr_of_paf, COL_ZonePosGet(6));
+            }
+            to_perso = ao_overlap_actor[ti_ID];
+            if (ti_nbr_of_paf > 1 && (to_perso == @"univers.oin" Perso_ID_actor[0] || to_perso == @"univers.oin" Perso_ID_actor[1]))  // univers.oin = 0x71003FF9
+            {
+                for (ti_ID = 0; ti_ID < ti_nbr_of_paf; ti_ID++)
+                {
+                    to_perso = ao_overlap_actor[ti_ID];
+                    if (to_perso != @"univers.oin" Perso_ID_actor[0] && to_perso != @"univers.oin" Perso_ID_actor[1])  // univers.oin = 0x71003FF9
+                    {
+                        break;
+                    }
+                }
+                if (ti_ID == ti_nbr_of_paf)
+                {
+                    to_perso = ao_overlap_actor[0];
+                }
+            }
+        }
+        else
+        {
+            to_perso = ao_overlap_actor[ti_compteur_paf];
+            if (to_perso == @"univers.oin" Perso_ID_actor[0] || to_perso == @"univers.oin" Perso_ID_actor[1])  // univers.oin = 0x71003FF9
+            {
+                to_perso = 0;
+            }
+        }
+        if (to_perso)
+        {
+            if (!i_fight_paffed && ti_paf_type & 7 >= 3)
+            {
+                tv_pos = @to_perso OBJ_PosGet() + OBJ_PosGet() / 2;
+                tv_pos += cvector(0, 0, 1.5);
+                local_object_74 = @"Light_PAF.gao" OBJ_Duplicate(tv_pos);  // Light_PAF.gao = 0x9E005BDD
+                @local_object_74 OBJ_CapaSet(256, 0);
+                @local_object_74 g_float_4 = 3;
+                @local_object_74 g_float_0 = 2;
+                @local_object_74 g_color_8 = 0xFF424000;
+                @local_object_74 g_float_C = 8;
+                @local_object_74 g_float_10 = 0;
+                @local_object_74 g_int_20 = 0;
+            }
+            if (!MATH_VecNull(v_fight_pafkick_axis_force))
+            {
+                tv_axe = v_fight_pafkick_axis_force;
+                v_fight_pafkick_axis_force = cvector(0, 0, 0);
+            }
+            else
+            {
+                if (i_fight_axe_paf == 1)
+                {
+                    tv_axe = @to_perso OBJ_PosGet() - OBJ_PosGet();
+                }
+                else
+                {
+                    if (i_fight_axe_paf == 2)
+                    {
+                        tv_axe = -OBJ_SightGet();
+                        if (!@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC
+                        {
+                            v_axe_sightjoy = -v_axe_sightjoy;
+                        }
+                        tv_axe = MATH_VecInCone(v_axe_sightjoy, tv_axe, 0.017453 * 30, 0);  // gold's constant; 0.017453 is degrees-to-radians rounded, not the nearest float to pi/180
+                    }
+                    else
+                    {
+                        if (i_fight_axe_paf == 3)
+                        {
+                            tv_axe = MATH_VecBlendRotate(OBJ_SightGet(), cvector(0, 0, 1), 0.9);
+                        }
+                        else
+                        {
+                            if (i_fight_axe_paf == 4)
+                            {
+                                tv_axe = -OBJ_HorizonGet();
+                            }
+                            else
+                            {
+                                if (i_fight_axe_paf == 5)
+                                {
+                                    tv_axe = OBJ_HorizonGet();
+                                }
+                                else
+                                {
+                                    tv_axe = OBJ_SightGet();
+                                    tv_axe = MATH_VecInCone(v_axe_sightjoy, tv_axe, 0.017453 * 30, 0);  // gold's degrees-to-radians constant
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (to_perso == @"univers.oin" Perso_ID_actor[0] || to_perso == @"univers.oin" Perso_ID_actor[1])  // univers.oin = 0x71003FF9
+            {
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = ti_paf_type;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = tv_axe;
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = 0;
+                tm_msg.msg_float2 = 1000;
+                @to_perso MSG_Send(tm_msg);
+            }
+            else
+            {
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = ti_paf_type;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = tv_axe;
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = tf_paf_energie;
+                tm_msg.msg_float2 = 1000;
+                @to_perso MSG_Send(tm_msg);
+            }
+            i_fight_paffed = 1;
+            i_already_hit = 1;
+        }
+        ti_compteur_paf++;
+    }
+}
+COL_ColSetActivationSet(0, 64);

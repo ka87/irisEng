@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_f_halo_radius = 4.0;  // flags 0x7077
+private float des_f_angle = 130.0;
+vector des_v_gravity = cvector(0.0, 0.0, -5.0);  // flags 0x6E61
+private int des_i_nb = 20;
+private float des_f_life_time_min = 0.5;
+int des_halo = 1;  // flags 0x7465
+private vector des_v_pos_alea_min = cvector(-0.4, 0.4, 0.0);
+object des_o_actor_capa = "SFX_etincelle_spider1.gao";  // flags 0x5F66; SFX_etincelle_spider1.gao = 0xC101465C
+private float des_f_friction = 0.949999988079071;
+private float des_f_speed_min = 5.0;
+color des_c_color_1 = 0x00D7D5B7;  // flags 0x776F
+private float des_f_speed_max = 15.0;
+color des_c_color_2 = 0x00B64F30;  // flags 0x5F69
+private int des_axe = 2;
+float des_f_epaisseur = 0.10000000149011612;

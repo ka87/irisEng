@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_fx;
+int ti_sf;
+int ti_col;
+
+i_after = 0;
+OBJ_MorphProgSet(0, f_prog);
+f_prog -= 0.2 * TIME_GetDt();
+f_transparency_coef = MATH_FloatMin(f_transparency_coef + (0.3 * TIME_GetDt()), 1.0);
+f_transparency_coef_trou += 0.3 * TIME_GetDt();
+@o_soleil OBJ_CapaSet(0, 2);
+if (c_col_soleil)
+{
+    ti_col = COLOR_Blend(c_col_soleil, 0, f_prog / 4.0);
+    @o_soleil LIGHT_ColorSet(ti_col);
+    @o_soleil LIGHT_FlagSet(3, 1);
+}
+if (c_col_lune)
+{
+    ti_col = COLOR_Blend(c_col_lune, 0, f_prog / 4.0);
+    @o_lune LIGHT_ColorSet(ti_col);
+    @o_lune LIGHT_FlagSet(3, 1);
+}
+ti_col = COLOR_Blend(0, c_col_spiral, f_prog / 4.0);
+@o_lum_moi LIGHT_ColorSet(ti_col);
+if (ti_col == 0)
+{
+    @o_lum_moi LIGHT_FlagSet(3, 0);
+}
+if (GFX_Halo != -1)
+{
+    tv_pos_fx = OBJ_PosGet() + (f_x * OBJ_HorizonGet()) + (f_y * OBJ_SightGet()) + (f_z * OBJ_BankingGet());
+    GFX_Setv(GFX_Halo, 21200, tv_pos_fx);
+    f_rad = MATH_FloatBlend(f_rad, 0, 0.3 * TIME_GetDt());
+    f_dist = MATH_FloatBlend(f_dist, 0, 0.3 * TIME_GetDt());
+    GFX_Setf(GFX_Halo, 21000, f_rad);
+    GFX_Setf(GFX_Halo, 21002, f_dist);
+    GFX_Setf(GFX_Halo, 21003, f_dist);
+    i_color = COLOR_Blend(i_color, 0, 0.3 * TIME_GetDt());
+    GFX_Seti(GFX_Halo, 21101, i_color);
+}
+if (i_SFX_baton_Halo1 != -1)
+{
+    i_color2 = COLOR_Blend(i_color, 0, 0.3 * TIME_GetDt());
+    GFX_Setv(i_SFX_baton_Halo1, 21200, tv_pos_fx);
+    GFX_Seti(i_SFX_baton_Halo1, 21101, i_color2);
+}
+if (f_prog < 1.0)
+{
+    @o_lum_moi LIGHT_FlagSet(3, 0);
+    OBJ_FlagInvisibleSet(1);
+    GFX_Del(GFX_Halo);
+    GFX_Halo = -1;
+    GFX_Del(i_SFX_baton_Halo1);
+    i_SFX_baton_Halo1 = -1;
+    AI_TrackCurChangeNow("Spirale_Domz_spd_wait");  // Spirale_Domz_spd_wait = 0x320001A3
+}

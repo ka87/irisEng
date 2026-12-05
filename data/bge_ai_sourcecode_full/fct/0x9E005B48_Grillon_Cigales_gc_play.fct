@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb;
+
+if (!TIME_Elapsed(f_time_crt, f_time_total) && i_SND != -1)
+{
+    SND_PlayLooped(i_SND);
+    TIME_Wait(f_time_boucle_1);
+    SND_Stop(i_SND);
+    TIME_Wait(f_time_pause_1);
+    SND_PlayLooped(i_SND);
+    TIME_Wait(f_time_boucle_2);
+    SND_Stop(i_SND);
+    SND_Destroy(i_SND);
+    i_SND = -1;
+    TIME_Wait(f_time_pause_2);
+}
+else
+{
+    i_ind_snd = -1;
+    for (ti_nb = 0; ti_nb < 4; ti_nb++)
+    {
+        if (af_heure_deb[ti_nb] <= @"univers.oin" Planetes_CurHour && af_heure_fin[ti_nb] > @"univers.oin" Planetes_CurHour)  // univers.oin = 0x71003FF9
+        {
+            i_ind_snd = ti_nb;
+            break;
+        }
+    }
+    if (i_ind_snd != -1)
+    {
+        ti_nb = MATH_RandInt(ai_nb_min[i_ind_snd], ai_nb_max[i_ind_snd] + 1);
+        f_time_boucle_1 = af_duree[i_ind_snd] * ti_nb;
+        f_time_pause_1 = MATH_RandFloat(af_pause_min[i_ind_snd], af_pause_max[i_ind_snd]);
+        ti_nb = MATH_RandInt(ai_nb_bis_min[i_ind_snd], ai_nb_bis_max[i_ind_snd] + 1);
+        f_time_boucle_2 = af_duree[i_ind_snd] * ti_nb;
+        f_time_pause_2 = MATH_RandFloat(af_pause_bis_min[i_ind_snd], af_pause_bis_max[i_ind_snd]);
+        f_time_total = f_time_boucle_1 + f_time_pause_1 + f_time_boucle_2 + f_time_pause_2;
+        f_time_crt = TIME_Get();
+        i_SND = SND_Request(i_ind_snd, 402653184);
+    }
+}

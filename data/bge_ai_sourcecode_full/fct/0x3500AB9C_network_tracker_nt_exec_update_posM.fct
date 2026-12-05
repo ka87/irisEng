@@ -1,0 +1,132 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_HaM;
+vector tv_HbM;
+float tf_AM;
+float tf_BM;
+int ti_OldProjType;
+int ti_Dir;
+
+f_norm_OM = MATH_VecDistance(v_O, v_mypos);
+i_OldIndiceO = i_indice_O;
+if (i_ProjType == 1)
+{
+    tf_AM = MATH_VecDistance(v_A, v_mypos);
+    if (f_norm_OM > tf_AM)
+    {
+        if (i_indice_A > 0 || des_i_loopnet)
+        {
+            i_indice_O = i_indice_A;
+        }
+    }
+}
+else
+{
+    if (i_ProjType == 2)
+    {
+        tf_BM = MATH_VecDistance(v_B, v_mypos);
+        if (f_norm_OM > tf_BM)
+        {
+            if (i_indice_B < i_nbWP - 1 || des_i_loopnet)
+            {
+                i_indice_O = i_indice_B;
+            }
+        }
+    }
+}
+if (@ao_WP[i_indice_A] OBJ_PosGet() != v_A || @ao_WP[i_indice_O] OBJ_PosGet() != v_O || @ao_WP[i_indice_B] OBJ_PosGet() != v_B)
+{
+    AI_Execute("network_tracker_nt_exec_update_objO");  // network_tracker_nt_exec_update_objO = 0x3500AB9A
+}
+v_mypos = OBJ_PosGet();
+tv_HaM = MATH_VecNormalize(v_mypos - v_Ha);
+tv_HbM = MATH_VecNormalize(v_mypos - v_Hb);
+ti_OldProjType = i_ProjType;
+i_ProjType = 0;
+if (MATH_VecDotProduct(tv_HaM, v_u) > 0)
+{
+    i_ProjType += 1;
+}
+if (MATH_VecDotProduct(tv_HbM, v_v) > 0)
+{
+    i_ProjType += 2;
+}
+if (i_OldIndiceO == i_indice_O)
+{
+    if (i_ProjType == 3)
+    {
+        i_ProjType = ti_OldProjType;
+    }
+    if (i_ProjType == 1)
+    {
+        DYN_ConstraintToSegment(v_A, v_O);
+    }
+    else
+    {
+        if (i_ProjType == 2)
+        {
+            DYN_ConstraintToSegment(v_O, v_B);
+        }
+        else
+        {
+            DYN_ConstraintToParabol(v_A, v_B, v_O, f_rO);
+        }
+    }
+}
+else
+{
+    ti_Dir = i_indice_O - i_OldIndiceO;
+    if (des_i_loopnet)
+    {
+        if (ti_Dir > 0)
+        {
+            if (i_indice_O == i_nbWP - 1 && !i_OldIndiceO)
+            {
+                i_ProjType = 2;
+            }
+            else
+            {
+                i_ProjType = 1;
+            }
+        }
+        else
+        {
+            if (!i_indice_O && i_OldIndiceO == i_nbWP - 1)
+            {
+                i_ProjType = 1;
+            }
+            else
+            {
+                i_ProjType = 2;
+            }
+        }
+    }
+    else
+    {
+        if (ti_Dir > 0)
+        {
+            i_ProjType = 1;
+        }
+        else
+        {
+            i_ProjType = 2;
+        }
+    }
+    if (i_ProjType == 1)
+    {
+        DYN_ConstraintToSegment(v_A, v_O);
+    }
+    else
+    {
+        if (i_ProjType == 2)
+        {
+            DYN_ConstraintToSegment(v_O, v_B);
+        }
+        else
+        {
+            DYN_ConstraintToParabol(v_A, v_B, v_O, f_rO);
+        }
+    }
+}

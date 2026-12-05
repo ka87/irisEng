@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit float f_temps_pause_Max = 18.0;  // flags 0x0072
+float f_heure_fin = 17.0;  // flags 0x6961
+int i_nb_track = 4;  // flags 0x5F69
+float f_heure_deb = 8.0;  // flags 0x6574
+float f_temps_pause_min = 13.0;

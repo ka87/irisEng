@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 40 model variable(s)
+
+// declaration order: 39 18 5 25 28 40 34 19 23 20 35 11 31 15 38 12 16 26 1 6 8 2 9 7 10 13 24 32 14 3 17 36 27 4 21 22 33 37 29 30
+
+private int des_test;
+int des_propose_close = 1;  // flags 0x0002
+float des_f_dist_open = 1.5;
+float des_f_porte_largeur = 0.6000000238418579;
+float des_f_cone = 120.0;
+int des_axe;  // flags 0x0002
+int des_angle_sign = 1;  // flags 0x0002
+float des_f_angle_min = -0.20000000298023224;
+float des_f_angle_max = 1.5707963705062866;
+float des_f_angle_acceleration = 3.1415927410125732;
+float des_f_open_speed = -6.2831854820251465;
+float des_f_close_speed = -0.39269909262657166;
+float des_f_rebound_speed = 1.5707963705062866;
+float des_f_rebound_min_friction = 0.30000001192092896;
+float des_f_rebound_max_friction = 0.75;
+int des_SF_porte_ouverte;
+object des_o_battant;
+object des_o_contenu;
+object des_o_contenu1;
+object des_o_contenu2;
+object des_o_contenu3;
+float des_f_time_active_contenu;
+int i_desactive_qd_ferme_contenu = 1;  // flags 0x0002
+int i_desactive_qd_ferme_contenu1 = 1;  // flags 0x0002
+int i_desactive_qd_ferme_contenu2 = 1;  // flags 0x0002
+int i_desactive_qd_ferme_contenu3 = 1;  // flags 0x0002
+object o_regarde_la;
+int des_sound_event;  // flags 0x0002
+float des_sound_event_portee = 10.0;
+float des_sound_event_duree = 0.20000000298023224;
+object des_sound_event_open_pos;
+object des_sound_event_close_pos;
+private float f_angle;
+private float f_angle_speed;
+private float f_time_open;
+private int i_current_mode = -1;
+private int i_flag_porte_ouverte;
+private int i_flag_2nd_trame;
+private int i_open_once;
+private message m_msg;
+
+function track0 = "Porte_Armoire_Porte_Armoire_init";  // Porte_Armoire_Porte_Armoire_init = 0x72004000

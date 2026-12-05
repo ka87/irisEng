@@ -1,0 +1,85 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_size;
+int ti_GFX_Boom;
+
+for (local_int_10 = 0; local_int_10 < @"INV_manager.gao" i_Animals_Nb; local_int_10++)  // INV_manager.gao = 0x4900FDB4
+{
+    if (@"INV_manager.gao" ao_Animals[local_int_10] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" i_Animals_Nb--;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ao_Animals[local_int_10] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[local_int_10] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+        break;
+    }
+}
+if (des_i_explose)
+{
+    tv_size = cvector(0, 0, 1);
+    local_object_10 = @"univers.oin" objet_liste_gao[3];  // univers.oin = 0x71003FF9
+    local_object_14 = @local_object_10 OBJ_Duplicate(OBJ_PosGet());
+    local_message_18.msg_id = 1;
+    local_message_18.msg_int1 = 1;
+    local_message_18.msg_int2 = 1;
+    local_message_18.msg_float1 = 5;
+    local_message_18.msg_float2 = 1.5;
+    local_message_18.msg_vec1 = tv_size;
+    @local_object_14 MSG_Send(local_message_18);
+    @local_object_14 COL_ColSetActivationSet(0, 1);
+    ti_GFX_Boom = GFX_Add(13);
+    GFX_Seti(ti_GFX_Boom, 13100, 50);
+    GFX_Seti(ti_GFX_Boom, 13106, 50);
+    GFX_MaterialSet(ti_GFX_Boom, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(ti_GFX_Boom, 13101, 7);
+    GFX_Seti(ti_GFX_Boom, 13103, des_c_colexplose + 536870912);
+    GFX_Seti(ti_GFX_Boom, 13104, des_c_colexplose + 805306368);
+    GFX_Seti(ti_GFX_Boom, 13105, des_c_colexplose);
+    GFX_Setf(ti_GFX_Boom, 13005, 0.1);
+    GFX_Setf(ti_GFX_Boom, 13006, 0.3);
+    GFX_Seti(ti_GFX_Boom, 13107, 0);
+    GFX_Setf(ti_GFX_Boom, 13000, 0.5);
+    GFX_Setf(ti_GFX_Boom, 13001, 1.0);
+    GFX_Setf(ti_GFX_Boom, 13002, 0.001);
+    GFX_Setf(ti_GFX_Boom, 13003, 0.5);
+    GFX_Setf(ti_GFX_Boom, 13004, 1.5);
+    GFX_Setf(ti_GFX_Boom, 13007, 1.0);
+    GFX_Setf(ti_GFX_Boom, 13009, 1.5);
+    GFX_Setf(ti_GFX_Boom, 13010, 3.0);
+    GFX_FlagSet(ti_GFX_Boom, 0, 1);
+    GFX_FlagSet(ti_GFX_Boom, 2, 1);
+    GFX_Setf(ti_GFX_Boom, 13012, 0.75);
+    GFX_Setv(ti_GFX_Boom, 13201, cvector(-1.0, -1.0, -0.5));
+    GFX_Setv(ti_GFX_Boom, 13202, cvector(1.0, 1.0, 1.0));
+    GFX_Setv(ti_GFX_Boom, 13203, cvector(0.03, 0.03, 0.03));
+    GFX_Setv(ti_GFX_Boom, 13205, cvector(0, 0, 0));
+    GFX_Setv(ti_GFX_Boom, 13206, cvector(0, 0, 0));
+    GFX_Setv(ti_GFX_Boom, 13200, OBJ_PosGet());
+    GFX_Setv(ti_GFX_Boom, 13204, cvector(0, 0, 0));
+    GFX_Setf(ti_GFX_Boom, 13008, 0.001);
+    OBJ_FlagInvisibleSet(1);
+    TIME_Wait(1);
+    OBJ_Destroy();
+}
+if (ACT_ActionFinished())
+{
+    OBJ_FlagInvisibleSet(1);
+    AI_CBDel(OBJ_Me(), 3, "Rat_Rat_Tete");  // Rat_Rat_Tete = 0x3D00065F
+    AI_TrackStop(4);
+    OBJ_ZoomSet(1);
+    TIME_Wait(f_delay_reinit);
+    i_pafencours = 0;
+    OBJ_FlagInvisibleSet(0);
+    if (o_WP_safe_de_reinit)
+    {
+        OBJ_PosSet(@o_WP_safe_de_reinit OBJ_PosGet());
+        OBJ_SightSet(@o_WP_safe_de_reinit OBJ_SightGet());
+    }
+    else
+    {
+        OBJ_Destroy();
+    }
+    MSG_Clear();
+    AI_TrackCurChange("Rat_Rat_init");  // Rat_Rat_init = 0x5E0003BB
+}

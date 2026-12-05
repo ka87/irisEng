@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dot_product;
+vector tv_traction;
+vector tv_virtual_horizon;
+vector tv_aircraft_pos;
+
+if (i_current_mode != 2)
+{
+    i_current_mode = 2;
+    if (!i_flag_shoot)
+    {
+        i_flag_shoot = 1;
+        f_time_shoot = TIME_Get();
+    }
+    ACT_ActionSet(0);
+    DYN_TractionSet(cvector(0, 0, 0));
+}
+OBJ_RotateLocalZ(TIME_GetDt());
+if (MATH_VecDotProduct(@des_o_aircraft DYN_SpeedGetVector(), v_aircraft_axe) > 5)
+{
+    AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_here");  // Aracnoblast_Ara_mode_stop_here = 0x720011DF
+}
+o_next_wp = ao_wp_tab[i_my_pos_wp_index + 1];
+if (@o_next_wp OBJ_CapaTest(256))
+{
+    AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_here");  // Aracnoblast_Ara_mode_stop_here = 0x720011DF
+}
+tv_aircraft_pos = @des_o_aircraft OBJ_PosGet();
+tv_virtual_horizon = MATH_VecCrossProduct(v_my_axe, cvector(0, 0, 1));
+f_largeur_dist = MATH_VecDotProduct(tv_aircraft_pos - @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet(), tv_virtual_horizon);
+v_shoot_pos = @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet();
+v_shoot_pos += MATH_VecDotProduct(tv_aircraft_pos - v_shoot_pos, v_my_axe) * v_my_axe;
+v_shoot_pos += MATH_FloatMin(MATH_AbsFloat(f_largeur_dist), des_f_largeur_max) * MATH_FloatSign(f_largeur_dist) * tv_virtual_horizon;
+if (i_flag_shoot)
+{
+    f_time_ray_ON = TIME_Get();
+    tf_dot_product = MATH_VecDotProduct(v_me_to_aircraft, v_my_axe);
+    if (tf_dot_product < 0)
+    {
+        i_flag_shoot = 0;
+    }
+    tv_traction = v_shoot_pos;
+    tv_traction.z += 120;
+    tv_traction -= OBJ_PosGet();
+    MATH_VecSetNormalize(tv_traction);
+    DYN_TractionSet(tv_traction * (des_f_interception_traction * des_f_interception_friction));
+}
+else
+{
+    DYN_TractionSet(cvector(0, 0, 0));
+}
+if (TIME_Elapsed(f_time_ray_ON, 0.75) || !TIME_Elapsed(f_time_paf, 0.5))
+{
+    if (i_my_pos_wp_index < 2)
+    {
+        AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_wp");  // Aracnoblast_Ara_mode_stop_wp = 0x720011DE
+    }
+    else
+    {
+        AI_TrackCurChangeNow("Aracnoblast_Ara_mode_reach");  // Aracnoblast_Ara_mode_reach = 0x72000F58
+    }
+}

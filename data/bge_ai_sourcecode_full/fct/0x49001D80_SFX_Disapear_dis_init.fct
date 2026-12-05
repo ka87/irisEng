@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_i_emetteur_fixe = 0;
+LIGHT_NearFarSet(f_Light_Near, f_Light_Far);
+LIGHT_FlagSet(3, 1);
+LIGHT_ObjSet(des_o_target);
+@des_o_target OBJ_MaterialAdd(OBJ_Me(), des_i_mat_id);
+i_on_mat_flags = 0;
+i_off_mat_flags = 4096;
+OBJ_PagSetf(1, des_f_emetteur_diametre);
+OBJ_PagSetf(16, des_f_particle_lifetimeMin);
+OBJ_PagSetf(17, des_f_particle_lifetimeMax);
+OBJ_PagSetf(0, -f_Light_Far);
+OBJ_PagGeneratorFreqSet(1, 0);
+f_LightStart = f_Light_Near + (f_Light_Far - f_Light_Near / 2) - 1;
+f_LightEnd = f_Light_Far + des_f_hauteur - (f_Light_Far - f_Light_Near / 2);
+f_GenStart = des_f_hauteur * 0.8;
+f_GenEnd = -des_f_hauteur * 0.4;
+f_time1 = 0;
+i_phase = 0;
+AI_CBAdd(des_o_target, 0, "SFX_Disapear_dis_before_display");  // SFX_Disapear_dis_before_display = 0x7100BB9E
+AI_CBAdd(des_o_target, 1, "SFX_Disapear_dis_after_display");  // SFX_Disapear_dis_after_display = 0x7100BB9F
+AI_TrackCurChangeNow("SFX_Disapear_dis_phases");  // SFX_Disapear_dis_phases = 0x49001D82

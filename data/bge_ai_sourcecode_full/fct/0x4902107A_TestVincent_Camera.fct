@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector v;
+float f;
+
+if (Cam_Move == 0)
+{
+    return;
+}
+if (Cam_Move == 1)
+{
+    @o_Camera OBJ_PosSet(Cam_Dest[0] + v_Offset);
+    @o_Camera OBJ_SightGeneralSet(Cam_Sight[0], cvector(0, 0, 1));
+    Cam_Move = 0;
+    return;
+}
+if (Cam_Move == 2)
+{
+    Cam_OldPos = @o_Camera OBJ_PosGet();
+    Cam_OldSight = @o_Camera OBJ_SightGet();
+    Cam_Timer = 0;
+    Cam_Move = 3;
+}
+if (Cam_Move == 3)
+{
+    Cam_Timer += TIME_GetDt() * 2;
+    if (Cam_Timer > 1)
+    {
+        @o_Camera OBJ_PosSet(Cam_Dest[0] + v_Offset);
+        @o_Camera OBJ_SightGeneralSet(Cam_Sight[0], cvector(0, 0, 1));
+        Cam_OldPos = @o_Camera OBJ_PosGet();
+        Cam_OldSight = @o_Camera OBJ_SightGet();
+        Cam_Timer = 0;
+        if (Cam_NbDest <= 1)
+        {
+            Cam_Move = 0;
+        }
+        else
+        {
+            for (i = 1; i < Cam_NbDest; i++)
+            {
+                Cam_Dest[i - 1] = Cam_Dest[i];
+                Cam_Sight[i - 1] = Cam_Sight[i];
+            }
+            Cam_NbDest--;
+        }
+    }
+    else
+    {
+        v = (Cam_Dest[0] + v_Offset) - Cam_OldPos;
+        f = (1 - Cam_Timer) - 0.5;
+        f = 0.5 * (1 - MATH_Sin(3.141593 * f));  // gold's constant; pi rounded, not the nearest float
+        @o_Camera OBJ_PosSet(Cam_OldPos + (f * v));
+        v = MATH_VecBlendRotate(Cam_OldSight, Cam_Sight[0], f);
+        @o_Camera OBJ_SightGeneralSet(v, cvector(0, 0, 1));
+    }
+    return;
+}

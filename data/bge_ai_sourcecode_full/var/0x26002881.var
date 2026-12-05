@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 82 model variable(s)
+
+// declaration order: 53 16 35 66 6 67 7 24 45 71 58 8 17 49 42 25 36 31 81 1 50 37 54 2 76 3 18 82 64 38 19 26 72 77 73 32 39 68 59 20 46 9 11 74 27 47 12 28 55 40 51 60 78 41 52 69 4 13 21 75 48 56 79 33 22 61 29 10 62 30 70 5 34 63 57 43 14 15 65 23 80 44
+
+int SF_debut;
+int i = 20;
+object o_tentacule;
+private object o_low[20];
+private int i_low_indice;
+private int i_low_indice_max;
+private int i_phase;
+private float f_prog;
+private int i_start;
+object o_objet_network;
+object o_objet_network_bas;
+private network n_list_of_pos;
+private network n_list_of_pos_bas;
+private object o_tentacules[10];
+private float f_time_generate;
+private int i_nbr_de_tentacule_simultane = 1;
+private int i_nbr_de_tentacule_killed;
+private int i_nbr_de_tentacule_generated;
+private int i_tentacule_paffed;
+private int i_generate;  // flags 0x0003
+private int i_compteur;
+private float f_time_sally;
+object o_gros_pere;
+object o_gamin[15];
+object o_perle;
+object o_perle_dist;
+private int i_vulnerable;
+private float f_energie;
+private float f_offset_z;
+private color c_saverli;
+private float f_savefactor;
+private float f_factor;
+private int i_FM;
+private int i_FM_enemy_index;
+private int i_FM_je_suis_deja_dans_le_FM;
+private int i_FM_flag_dangereux;
+private int i_FM_flag_invulnerable;
+private int i_FM_flag_non_selectionnable;
+private object o_FM_mon_ennemi;
+private int i_FM_des_flags;
+private int i_nbr_opposant_max = 2;
+private int i_attaque_aussi_compagnon_iso;
+object o_qui_je_detecte;
+object o_zone_de_combat_limite;
+float f_fight_distance = 10.0;
+float f_distance_react = 5.0;
+private float f_Energie_courante = 5.0;
+private float f_Energie_max = 5.0;
+private float f_Shield_max = 5.0;
+private int i_SallyFight_ActionDisable;
+private float f_delay_generate = 4.0;
+int SF_je_suis_mort;
+object o_cine_2blob;
+object o_gamin_target;
+object o_gamin_target2;
+object o_gamin_wait;
+object o_socle_bas;
+private int i_peyj_pris;
+object des_o_arrivee_peyj;
+private int i_nb_sequence;
+object o_musique_phase_1;
+object o_script_test;
+int i_plan_cut;
+private int i_last_fm;
+object o_txt_cine;
+int i_cpt_peyjpeyj;
+object o_last_mort;
+private int i_FX_mode = 666;
+private float i_FX_vol;
+private int i_FX_delay;
+private int i_FX_feed;
+private float f_SFX_Vol;
+private float f_SFX_Vol_Ref;
+private int i_sf;
+private int i_old_fight_nbr;
+private int i_nb_spectre = 1;
+int i_step;
+int i_counter;
+float f_memo_contrast;
+float f_memo_bright;
+float f_cur_contrast;
+float f_cur_bright;
+
+function track2 = "Monstroplante_mon_init";  // Monstroplante_mon_init = 0x2600287E

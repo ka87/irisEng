@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+ANI_PelvisOffsetSet(f_offset_pivot);
+if (@"GST_Board_panel.gao" OBJ_CustomBitsTest(2048))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    ACT_ActionSet(0);
+    f_time_revol = TIME_Get();
+    return;
+}
+if (TIME_Elapsed(f_time_revol, f_rand_revol))
+{
+    f_rand_revol = MATH_RandFloat(2, 4);
+    f_time_revol = TIME_Get();
+    if (ACT_ActionGet() == 0)
+    {
+        if (i_act_revol == 0)
+        {
+            i_act_revol = 1;
+            ACT_ActionSet(1);
+        }
+        else
+        {
+            i_act_revol = 0;
+            ACT_ActionSet(2);
+        }
+    }
+    else
+    {
+        ACT_ActionSet(0);
+    }
+}

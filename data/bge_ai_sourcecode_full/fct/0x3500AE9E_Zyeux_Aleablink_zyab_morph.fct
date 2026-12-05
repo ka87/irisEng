@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (f_m_prog <= 1)
+{
+    f_m_prog += TIME_GetDt() * 30;
+    OBJ_MorphProgSet(0, f_m_prog);
+}
+else
+{
+    f_m_prog = 1;
+    if (f_m_factor >= 0)
+    {
+        f_m_factor -= TIME_GetDt() * 15;
+        OBJ_MorphFactorSet(0, f_m_factor);
+    }
+    else
+    {
+        f_m_prog = 0;
+        f_m_factor = 1;
+        OBJ_MorphProgSet(0, f_m_prog);
+        OBJ_MorphFactorSet(0, f_m_factor);
+        f_temps = TIME_Get();
+        AI_TrackCurChangeNow("Zyeux_Aleablink_zyab_wait");  // Zyeux_Aleablink_zyab_wait = 0x3500AE9D
+    }
+}

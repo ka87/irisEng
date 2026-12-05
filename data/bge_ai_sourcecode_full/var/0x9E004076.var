@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float f_particules_Z;  // flags 0xBF2A
+float Detail = 0.20000000298023224;  // flags 0xBED1
+int des_bone_a_suivre = 11;  // flags 0xBED1
+vector des_v_offset = cvector(0.0, -0.25, 0.0);  // flags 0xBF2A
+float f_size_coef = 10.0;  // flags 0x3F2A
+function table_fonction[50] = ("SFX_explosion_sfx_combo7", nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc);  // flags 0x3ED1; SFX_explosion_sfx_combo7 = 0x3500A889
+float f_speed_coef = 0.30000001192092896;  // flags 0x3ED1
+color table_color[5] = (0x00604B46, 0x00000000, 0x00000000, 0x00000000, 0x00000000);

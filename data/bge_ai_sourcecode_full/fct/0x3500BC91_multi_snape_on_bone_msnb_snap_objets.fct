@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+object to_canal;
+object to_source;
+
+for (ti_i = 0; ti_i <= des_i_max; ti_i++)
+{
+    if (des_ai_canaux_dest[ti_i] != -1)
+    {
+        to_canal = @des_ao_objet_dest ANI_CanalObjectGet(des_ai_canaux_dest[ti_i]);
+        if (to_canal)
+        {
+            to_source = des_ao_objets_source[ti_i];
+            if (to_source)
+            {
+                @to_source OBJ_PosSet(@to_canal OBJ_PosGet());
+                @to_source OBJ_SightGeneralSet(@to_canal OBJ_SightGet(), @to_canal OBJ_BankingGet());
+            }
+        }
+    }
+}

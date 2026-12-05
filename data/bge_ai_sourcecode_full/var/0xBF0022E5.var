@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2786;  // flags 0x05FF
+object des_o_actor_capa1 = "Cine_0501_TestBTN_Decollage_Peyj.gao";  // Cine_0501_TestBTN_Decollage_Peyj.gao = 0xBF0022E0
+int des_i_SndMdf_Ambiance;

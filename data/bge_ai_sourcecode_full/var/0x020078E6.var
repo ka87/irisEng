@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+saveal reinit object o_mdf_son1 = "SND_Ambiance_CoteProjo.gao";  // flags 0x0072; SND_Ambiance_CoteProjo.gao = 0x26000E12
+object des_sally = "_PJ_Sally.gao";  // flags 0x7571; _PJ_Sally.gao = 0x71003F5A
+object des_targetdeplacement_entree_ = "ES_1_in.gao";  // flags 0x5F6F; ES_1_in.gao = 0x02000681
+object des_targetdeplacement_sortie_ = "ES_1_out.gao";  // flags 0x6563; ES_1_out.gao = 0x0200069F
+saveal reinit private vector des_offset_militaire = cvector(0.5, 0.5, 0.0);  // flags 0x00FF
+int des_Carte_Etage = 1;  // flags 0x7465
+int des_je_fais_aussi_sortie_de_m;  // flags 0x736F
+int i_auto_reactivate_checkpoint_ = 1;  // flags 0x5F66
+int des_mode_checkpoint = 1;  // flags 0x656D
+saveal reinit private object des_pos_camera = "CAM_ES_1.gao";  // flags 0x006F; CAM_ES_1.gao = 0x0200068B
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x6475; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 1;  // flags 0xFF00
+int des_vers_entree_numero = 1;  // flags 0x5F69
+float des_distance_je_change_de_map = 3.0;  // flags 0x615F
+int des_vers_map_numero = 124;

@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+float norm;
+float dist;
+vector v;
+
+if (i_GameState >= 2000)
+{
+    return;
+}
+for (i = 0; i < i_PaletNb; i++)
+{
+    av_Pos[i] = @ao_Palet[i] OBJ_PosGet();
+    av_Pos[i].z = v_Offset.z;
+    @ao_Palet[i] OBJ_PosSet(av_Pos[i]);
+    @ao_Palet[i] DYN_FlagsSet(8388608, 0);
+}
+for (i = 0; i < i_PlayerNb; i++)
+{
+    if (i_PlayerState[i] == 0)
+    {
+    }
+    else
+    {
+        if (i_PlayerState[i] == 1)
+        {
+            if (f_Delay[i] < 0.4)
+            {
+                if (i_PaletSel[i] != -1)
+                {
+                    v_ChooseEndPos[i] = av_Pos[i_PaletSel[i]];
+                }
+                v = v_ChooseEndPos[i] - v_ChoosePos[i];
+                norm = MATH_VecNorm(v);
+                dist = f_ChooseSpeed[i] * TIME_GetDt();
+                if (norm < dist)
+                {
+                    v_ChoosePos[i] = v_ChooseEndPos[i];
+                    f_Delay[i] = -1;
+                }
+                else
+                {
+                    v_ChoosePos[i] += v * (dist / norm);
+                    f_Delay[i] = 0.39;
+                }
+            }
+            else
+            {
+                if (f_Delay[i] < 1)
+                {
+                    v_ChooseStartPos[i] = v_ChoosePos[i];
+                    f_Delay[i] = 0.4;
+                }
+                else
+                {
+                    v_ChoosePos[i] = av_Pos[i_PaletOldSel[i]];
+                }
+            }
+        }
+        else
+        {
+            if (i_PlayerState[i] == 2)
+            {
+                v_ChoosePos[i] = av_Pos[i_PaletSel[i]];
+            }
+        }
+    }
+}
+AI_Execute("TestVincent_Display_Orient");  // TestVincent_Display_Orient = 0x4902104E
+AI_Execute("TestVincent_Display_Choose");  // TestVincent_Display_Choose = 0x4902104F

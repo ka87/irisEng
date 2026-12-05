@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_photo;
+int ti_i;
+
+ti_photo = pop();
+SAVE_PhotoDel(ti_photo + 1000);
+SAVE_PhotoDecal(1000 + 85, 5);
+for (ti_i = ti_photo + 1; ti_i < 85 + 5; ti_i++)
+{
+    @"univers.oin" ai_Photos[ti_i - 1] = @"univers.oin" ai_Photos[ti_i];  // univers.oin = 0x71003FF9
+}
+@"univers.oin" ai_Photos[ti_i - 1] = 0;

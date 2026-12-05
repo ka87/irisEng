@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+float tf_coef;
+float tf_delay_move;
+vector tv_pos;
+vector tv_dir;
+vector tv_temp;
+
+tf_delay_move = MATH_FloatBlend(0.5, 0.15, f_coef_accumulation);
+for (ti_i = 0; ti_i < 10; ti_i++)
+{
+    if (af_time_accumulation[ti_i] == -1.0 && f_coef_accumulation != 1.0)
+    {
+        if (ao_accumulation[ti_i] == 0)
+        {
+            tv_pos = OBJ_PosGet();
+            tv_pos -= OBJ_BankingGet() * 50.0;
+            tv_dir = MATH_VecRotate(-OBJ_BankingGet(), OBJ_SightGet(), 0.392699);  // gold's constant; pi/8 rounded, not the nearest float
+            tv_temp = MATH_VecRotate(tv_dir, OBJ_BankingGet(), ti_i * (6.283185 / 10));  // gold's constant; 2*pi rounded, not the nearest float, divided by the ten slots
+            ao_accumulation[ti_i] = @des_SFX_accumulation OBJ_Duplicate(tv_pos);
+            @ao_accumulation[ti_i] OBJ_BankingGeneralSet(-OBJ_BankingGet(), tv_temp);
+            @ao_accumulation[ti_i] OBJ_ScaleSet(cvector(1.0, 1.0, 2.0));
+            @ao_accumulation[ti_i] OBJ_HierarchySet(OBJ_Me());
+            @ao_accumulation[ti_i] OBJ_FlagInvisibleSet(1);
+            @ao_accumulation[ti_i] BV_MinSet(cvector(-1000.0, -1000.0, -1000.0));
+            @ao_accumulation[ti_i] BV_MaxSet(cvector(1000.0, 1000.0, 1000.0));
+        }
+        @ao_accumulation[ti_i] OBJ_MorphProgSet(0, 0.0);
+        af_time_accumulation[ti_i] = TIME_Get();
+        af_time_accumulation_wait[ti_i] = MATH_RandFloat(0.1, 0.1 + tf_delay_move);
+    }
+    if (af_time_accumulation[ti_i] >= 0.0)
+    {
+        tf_coef = TIME_Get() - (af_time_accumulation[ti_i] + af_time_accumulation_wait[ti_i]) / af_time_accumulation_delai[ti_i];
+        tf_coef = MATH_FloatLimit(tf_coef, 0.0, 1.0);
+        if (tf_coef == 1.0)
+        {
+            af_time_accumulation[ti_i] = -1.0;
+            @ao_accumulation[ti_i] OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            if (tf_coef)
+            {
+                @ao_accumulation[ti_i] OBJ_FlagInvisibleSet(0);
+                @ao_accumulation[ti_i] OBJ_MorphProgSet(0, tf_coef * 2.0);
+            }
+            else
+            {
+                af_time_accumulation_delai[ti_i] = tf_delay_move;
+            }
+        }
+    }
+}

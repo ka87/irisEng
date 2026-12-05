@@ -1,0 +1,565 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_boost;
+vector tv_joy_camera_a;
+vector tv_joy_camera_b;
+vector tv_joy_camera_c;
+float tf_sign;
+float tf_val;
+float tf_blend_val;
+float tf_coef_vrille_cible;
+float tf_coef;
+float tf_coef_lateral_strafe_cible;
+float tf_coef_vertical_strafe_cible;
+float tf_coef_lacet_cible;
+float tf_coef_tangage_cible;
+float tf_engine_traction_cible;
+float tf_cam_coef_lacet_cible;
+float tf_cam_coef_tangage_cible;
+object to_joy_actor;
+
+to_joy_actor = @"GST_Global.gao" o_joy_acteur;  // GST_Global.gao = 0x710047BC
+if (to_joy_actor)
+{
+    i_flag_reoriente = 1;
+    v_reoriente_dir = @to_joy_actor OBJ_PosGet() - OBJ_PosGet();
+    MATH_VecSetNormalize(v_reoriente_dir);
+    v_joy = cvector(0, 0, 0);
+}
+else
+{
+    if (i_flag_valid_hyperdrive)
+    {
+        v_joy = cvector(0.0, 0.0, -1.0);
+        v_joy = MATH_VecGlobalToLocal(v_joy);
+        v_joy.y = 0.0;
+        if (!MATH_VecNullToler(v_joy, 0.1))
+        {
+            MATH_VecSetNormalize(v_joy);
+        }
+    }
+    else
+    {
+        v_joy = IO_JoyGetMove();
+        if (@"univers.oin" i_INV_OptionsFlags & (1 << 1))  // univers.oin = 0x71003FF9
+        {
+            v_joy.z = v_joy.y;
+        }
+        else
+        {
+            v_joy.z = -v_joy.y;
+        }
+        v_joy.y = 0.0;
+    }
+}
+if (i_flag_force_strafe)
+{
+    i_flag_strafe_on = 1;
+    if (v_vert_banking.z < 0.0)
+    {
+        f_time_retournement = TIME_Get();
+        f_cam_banking_blend_speed = 0.0;
+    }
+}
+else
+{
+    i_flag_strafe_on = 0;
+}
+if (i_flag_strafe_on)
+{
+    f_lateral_strafe_traction = MATH_FloatBlend(f_lateral_strafe_traction, f_speed_max, 8.0 * TIME_GetDt());
+    f_vertical_strafe_traction = MATH_FloatBlend(f_vertical_strafe_traction, f_speed_max * 0.66, 8.0 * TIME_GetDt());
+}
+else
+{
+    f_lateral_strafe_traction = MATH_FloatBlend(f_lateral_strafe_traction, 0.0, 8.0 * TIME_GetDt());
+    f_vertical_strafe_traction = MATH_FloatBlend(f_vertical_strafe_traction, 0.0, 8.0 * TIME_GetDt());
+}
+if (!i_flag_force_strafe && (f_time_retournement == 0 && i_flag_in_space))
+{
+    i_flag_vrille_on = IO_ButtonPressed(4) + IO_ButtonPressed(6);
+}
+else
+{
+    i_flag_vrille_on = 0;
+}
+if (i_flag_vrille_on)
+{
+    if (!f_time_L_pressed)
+    {
+        f_time_L_pressed = TIME_Get();
+    }
+}
+else
+{
+    if (IO_ButtonJustReleased(4) || IO_ButtonJustReleased(6))
+    {
+        if (!TIME_Elapsed(f_time_L_pressed, 0.25) && v_vert_banking.z < 0.0)
+        {
+            f_time_retournement = TIME_Get();
+            f_cam_banking_blend_speed = 0.0;
+        }
+        f_time_L_pressed = 0.0;
+    }
+}
+if (i_flag_in_space)
+{
+    if (i_flag_vrille_on && v_joy.x != 0)
+    {
+        tf_coef_vrille_cible = -MATH_FloatLimit(v_joy.x, -1, 1);
+        tf_coef_vrille_cible = MATH_AbsFloat(tf_coef_vrille_cible) - 0 / 0.75 * MATH_FloatSign(tf_coef_vrille_cible);
+        tf_coef_vrille_cible = MATH_FloatLimit(tf_coef_vrille_cible, -1, 1);
+        f_coef_roulis = MATH_FloatBlend(f_coef_roulis, tf_coef_vrille_cible * 3.141593, 2 * TIME_GetDt());  // gold's constant; pi rounded, not the nearest float
+    }
+    else
+    {
+        f_coef_roulis = MATH_FloatBlend(f_coef_roulis, 0, 3 * TIME_GetDt());
+    }
+}
+if (!i_flag_vrille_on && !f_time_retournement)
+{
+    f_roulis_blend_speed = 0.0;
+}
+ti_flag_boost = 0;
+if (i_flag_force_strafe)
+{
+    ti_flag_boost = 2;
+}
+else
+{
+    if (i_flag_valid_hyperdrive)
+    {
+        ti_flag_boost = 2;
+    }
+    else
+    {
+        if (to_joy_actor)
+        {
+            if (OBJ_SqrDist(to_joy_actor) > 360000.0)
+            {
+                ti_flag_boost = 2;
+            }
+        }
+        else
+        {
+            if (IO_ButtonPressed(7))
+            {
+                ti_flag_boost = 1;
+            }
+        }
+    }
+}
+if (ti_flag_boost)
+{
+    if (i_flag_analog_throttle && ti_flag_boost < 2)
+    {
+        tf_engine_traction_cible = IO_ButtonPressed(7);
+        tf_engine_traction_cible /= 255;
+        tf_engine_traction_cible *= f_speed_max;
+    }
+    else
+    {
+        tf_engine_traction_cible = f_speed_max;
+    }
+    if (f_external_speed_max)
+    {
+        if (i_flag_inverse_boost)
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, f_external_speed_min, 4 * TIME_GetDt());
+        }
+        else
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, f_external_speed_max, 4 * TIME_GetDt());
+        }
+    }
+    else
+    {
+        if (i_flag_inverse_boost)
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, -tf_engine_traction_cible * 0.5, 4 * TIME_GetDt());
+        }
+        else
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, tf_engine_traction_cible, 4 * TIME_GetDt());
+        }
+    }
+    if (!@"GST_Global.gao" i_map_just_reset && TIME_Elapsed(f_time_snd_boost, 0.1))  // GST_Global.gao = 0x710047BC
+    {
+        SND_RequestPlay(7, -1.0);
+    }
+    f_time_snd_boost = TIME_Get();
+    if (!f_time_snd_start_boost)
+    {
+        f_time_snd_start_boost = TIME_Get();
+    }
+    if (i_flag_valid_hyperdrive)
+    {
+        f_snd_reactor_vol = MATH_FloatBlend(f_snd_reactor_vol, f_snd_reactor_volref * 2.0, 2.0 * TIME_GetDt());
+        f_snd_reactor_freq = MATH_FloatBlend(f_snd_reactor_freq, f_snd_reactor_freqref * 2.5, 2.0 * TIME_GetDt());
+        f_snd_motor_freq = MATH_FloatBlend(f_snd_motor_freq, f_snd_motor_freqref, 2.0 * TIME_GetDt());
+        SND_VolSet(i_snd_motor_loop, MATH_FloatBlend(SND_VolGet(i_snd_motor_loop), 1.0, 2.0 * TIME_GetDt()));
+    }
+    else
+    {
+        f_snd_reactor_vol = MATH_FloatBlend(f_snd_reactor_vol, f_snd_reactor_volref * 1.5, 2.0 * TIME_GetDt());
+        f_snd_reactor_freq = MATH_FloatBlend(f_snd_reactor_freq, f_snd_reactor_freqref * 2.0, 2.0 * TIME_GetDt());
+        f_snd_motor_freq = MATH_FloatBlend(f_snd_motor_freq, f_snd_motor_freqref * 2.0, 2.0 * TIME_GetDt());
+    }
+    SND_PlayLooped(i_snd_reactor_loop);
+    if (i_flag_valid_hyperdrive)
+    {
+        tf_coef = 2.0;
+    }
+    else
+    {
+        if (@"univers.oin" objet_inventaire[9][43] == 0)  // univers.oin = 0x71003FF9
+        {
+            tf_coef = -MATH_VecDotProduct(OBJ_SightGet(), cvector(0, 0, 1)) * 0.75;
+        }
+        else
+        {
+            tf_coef = 0.0;
+        }
+        tf_coef -= MATH_FloatMin(MATH_AbsFloat(f_angle_roulis), 1.0) * 0.25;
+    }
+    SND_VolSet(i_snd_reactor_loop, f_snd_reactor_vol);
+    SND_FreqSet(i_snd_reactor_loop, f_snd_reactor_freq + (0.5 * (tf_coef * f_snd_reactor_freqref)));
+    SND_FreqSet(i_snd_motor_loop, f_snd_motor_freq + (0.5 * (tf_coef * f_snd_motor_freqref)));
+    f_lacet_speed = MATH_FloatBlend(f_lacet_speed, 0.017453 * 20.0, 4.0 * TIME_GetDt());  // gold's constant; pi/180 rounded, not the nearest float
+    f_tangage_speed = MATH_FloatBlend(f_tangage_speed, 0.017453 * 20.0, 4.0 * TIME_GetDt());  // gold's pi/180
+    f_friction = MATH_FloatBlend(f_friction, 12.0, 4 * TIME_GetDt());
+}
+else
+{
+    f_time_snd_start_boost = 0.0;
+    tf_coef = MATH_FloatMin(MATH_AbsFloat(f_angle_roulis), 1.0);
+    if (f_snd_reactor_vol)
+    {
+        f_snd_reactor_vol = MATH_FloatBlend(f_snd_reactor_vol, 0.0, 2.0 * TIME_GetDt());
+        f_snd_reactor_freq = MATH_FloatBlend(f_snd_reactor_freq, f_snd_reactor_freqref, 2.0 * TIME_GetDt());
+        SND_FreqSet(i_snd_reactor_loop, f_snd_reactor_freq + (0.5 * (tf_coef * f_snd_reactor_freqref)));
+        SND_VolSet(i_snd_reactor_loop, f_snd_reactor_vol);
+        if (f_snd_reactor_vol < 0.01)
+        {
+            f_snd_reactor_vol = 0.0;
+            SND_Stop(i_snd_reactor_loop);
+        }
+    }
+    f_snd_motor_freq = MATH_FloatBlend(f_snd_motor_freq, f_snd_motor_freqref, 2.0 * TIME_GetDt());
+    SND_FreqSet(i_snd_motor_loop, f_snd_motor_freq + (0.5 * (tf_coef * f_snd_motor_freqref)));
+    tf_engine_traction_cible = 20;
+    if (f_external_speed_min)
+    {
+        if (i_flag_inverse_boost)
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, f_external_speed_min, 4 * TIME_GetDt());
+        }
+        else
+        {
+            tf_engine_traction_cible = f_external_speed_max - f_external_speed_min / 2;
+            tf_engine_traction_cible += f_external_speed_min;
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, tf_engine_traction_cible, 4 * TIME_GetDt());
+        }
+    }
+    else
+    {
+        if (i_flag_inverse_boost)
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, -tf_engine_traction_cible * 0.5, 4 * TIME_GetDt());
+        }
+        else
+        {
+            f_engine_traction = MATH_FloatBlend(f_engine_traction, tf_engine_traction_cible, 4 * TIME_GetDt());
+        }
+    }
+    f_lacet_speed = MATH_FloatBlend(f_lacet_speed, 0.017453 * 25, 4 * TIME_GetDt());  // gold's pi/180
+    f_tangage_speed = MATH_FloatBlend(f_tangage_speed, 0.017453 * 25, 4 * TIME_GetDt());  // gold's pi/180
+    f_friction = MATH_FloatBlend(f_friction, 6.0, 4 * TIME_GetDt());
+}
+if (f_time_retournement)
+{
+    v_joy = cvector(0, 0, 0);
+    f_coef_lacet = 0.0;
+    f_coef_tangage = 0.0;
+}
+if (i_flag_vrille_on)
+{
+    @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, 0, 2 * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+    i_flag_cam_X_raz = 1;
+    f_coef_lacet = MATH_FloatBlend(f_coef_lacet, 0, 6 * TIME_GetDt());
+    f_coef_lateral_strafe = MATH_FloatBlend(f_coef_lateral_strafe, 0, 6 * TIME_GetDt());
+    f_coef_vertical_strafe = MATH_FloatBlend(f_coef_vertical_strafe, 0, 6 * TIME_GetDt());
+    if (v_joy.x != 0)
+    {
+        tf_coef_vrille_cible = -MATH_FloatLimit(v_joy.x, -1, 1);
+        tf_coef_vrille_cible = MATH_AbsFloat(tf_coef_vrille_cible) - 0 / 0.75 * MATH_FloatSign(tf_coef_vrille_cible);
+        tf_coef_vrille_cible = MATH_FloatLimit(tf_coef_vrille_cible, -1, 1);
+        f_coef_roulis = MATH_FloatBlend(f_coef_roulis, tf_coef_vrille_cible * 3.141593, 2.0 * TIME_GetDt());  // gold's pi
+    }
+    else
+    {
+        f_X_blend_coef = 0;
+        f_coef_roulis = MATH_FloatBlend(f_coef_roulis, 0, 3 * TIME_GetDt());
+    }
+    if (v_joy.z != 0)
+    {
+        tf_coef_tangage_cible = MATH_FloatLimit(v_joy.z, -1, 1);
+        tf_coef_tangage_cible = MATH_AbsFloat(tf_coef_tangage_cible) - 0 * MATH_FloatSign(tf_coef_tangage_cible);
+        tf_coef_tangage_cible = MATH_FloatLimit(tf_coef_tangage_cible, -1, 1);
+        f_coef_tangage = MATH_FloatBlend(f_coef_tangage, tf_coef_tangage_cible * (f_tangage_speed * 1.5), 2 * TIME_GetDt());
+        if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+        {
+            if (i_flag_dyn_Y_cam)
+            {
+                tf_cam_coef_tangage_cible = -tf_coef_tangage_cible * 0.4;
+                if (MATH_FloatSign(@"_PJ_Camera.gao" f_cam_coef_tangage) != MATH_FloatSign(f_sign_cam_Y_rot * tf_cam_coef_tangage_cible))  // _PJ_Camera.gao = 0x71003F56
+                {
+                    if (!i_flag_cam_Y_raz)
+                    {
+                        f_Y_blend_coef = 0.0;
+                        i_flag_cam_Y_raz = 1;
+                    }
+                    f_Y_blend_coef += MATH_FloatMin(0.5 - f_Y_blend_coef, TIME_GetDt());
+                    @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                }
+                else
+                {
+                    if (MATH_AbsFloat(@"_PJ_Camera.gao" f_cam_coef_tangage) < MATH_AbsFloat(f_sign_cam_Y_rot * tf_cam_coef_tangage_cible))  // _PJ_Camera.gao = 0x71003F56
+                    {
+                        i_flag_cam_Y_raz = 0;
+                        f_Y_blend_coef += MATH_FloatMin(0.5 - f_Y_blend_coef, 8.0 * TIME_GetDt());
+                        @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                    }
+                }
+            }
+            else
+            {
+                @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, 0.35, 2 * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+            }
+        }
+    }
+    else
+    {
+        f_Y_blend_coef = 0;
+        f_coef_tangage = MATH_FloatBlend(f_coef_tangage, 0, 3 * TIME_GetDt());
+        if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+        {
+            @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, 0.35, TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+        }
+    }
+}
+else
+{
+    if (i_flag_strafe_on)
+    {
+        f_coef_lacet = MATH_FloatBlend(f_coef_lacet, 0, 6 * TIME_GetDt());
+        f_coef_tangage = MATH_FloatBlend(f_coef_tangage, 0, 6 * TIME_GetDt());
+        if (!i_flag_in_space)
+        {
+            f_coef_roulis = 0;
+        }
+        if (v_joy.x != 0)
+        {
+            tf_coef_lateral_strafe_cible = -MATH_FloatLimit(v_joy.x, -1, 1);
+            tf_coef_lateral_strafe_cible = MATH_AbsFloat(tf_coef_lateral_strafe_cible) - 0 / 0.75 * MATH_FloatSign(tf_coef_lateral_strafe_cible);
+            tf_coef_lateral_strafe_cible = MATH_FloatLimit(tf_coef_lateral_strafe_cible, -1, 1);
+            f_coef_lateral_strafe = MATH_FloatBlend(f_coef_lateral_strafe, tf_coef_lateral_strafe_cible * 0.5, 8.0 * TIME_GetDt());
+            if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+            {
+                if (i_flag_dyn_X_cam)
+                {
+                    tf_cam_coef_lacet_cible = -tf_coef_lateral_strafe_cible * 0.3;
+                    if (MATH_FloatSign(@"_PJ_Camera.gao" f_cam_coef_lacet) != MATH_FloatSign(f_sign_cam_X_rot * tf_cam_coef_lacet_cible))  // _PJ_Camera.gao = 0x71003F56
+                    {
+                        if (!i_flag_cam_X_raz)
+                        {
+                            f_X_blend_coef = 0.0;
+                            i_flag_cam_X_raz = 1;
+                        }
+                        f_X_blend_coef += MATH_FloatMin(1 - f_X_blend_coef, TIME_GetDt());
+                        @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, f_sign_cam_X_rot * tf_cam_coef_lacet_cible, f_X_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                    }
+                    else
+                    {
+                        if (MATH_AbsFloat(@"_PJ_Camera.gao" f_cam_coef_lacet) < MATH_AbsFloat(f_sign_cam_X_rot * tf_cam_coef_lacet_cible))  // _PJ_Camera.gao = 0x71003F56
+                        {
+                            i_flag_cam_X_raz = 0;
+                            f_X_blend_coef += MATH_FloatMin(1 - f_X_blend_coef, 8.0 * TIME_GetDt());
+                            @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, f_sign_cam_X_rot * tf_cam_coef_lacet_cible, f_X_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                        }
+                    }
+                }
+                else
+                {
+                    @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, 0.0, TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                }
+            }
+        }
+        else
+        {
+            f_X_blend_coef = 0.0;
+            f_coef_lateral_strafe = MATH_FloatBlend(f_coef_lateral_strafe, 0.0, 6.0 * TIME_GetDt());
+            if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+            {
+                if (MATH_AbsFloat(@"_PJ_Camera.gao" f_cam_coef_lacet) > 0.392699)  // gold's constant; pi/8 rounded, not the nearest float; _PJ_Camera.gao = 0x71003F56
+                {
+                    @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, 0.0, 2 * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                }
+                else
+                {
+                    if (!i_flag_dyn_X_cam)
+                    {
+                        @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, 0.0, TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                    }
+                }
+            }
+        }
+        if (@"univers.oin" i_INV_OptionsFlags & 4)  // univers.oin = 0x71003FF9
+        {
+            v_joy.z = -v_joy.z;
+        }
+        if (v_joy.z != 0)
+        {
+            tf_coef_vertical_strafe_cible = -MATH_FloatLimit(v_joy.z, -1, 1);
+            tf_coef_vertical_strafe_cible = MATH_AbsFloat(tf_coef_vertical_strafe_cible) - 0 / 0.75 * MATH_FloatSign(tf_coef_vertical_strafe_cible);
+            tf_coef_vertical_strafe_cible = MATH_FloatLimit(tf_coef_vertical_strafe_cible, -1, 1);
+            f_coef_vertical_strafe = MATH_FloatBlend(f_coef_vertical_strafe, tf_coef_vertical_strafe_cible * 0.5, 8.0 * TIME_GetDt());
+            if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+            {
+                if (i_flag_dyn_Y_cam)
+                {
+                    tf_cam_coef_tangage_cible = f_coef_vertical_strafe * 0.2;
+                    if (MATH_FloatSign(@"_PJ_Camera.gao" f_cam_coef_tangage) != MATH_FloatSign(f_sign_cam_Y_rot * tf_cam_coef_tangage_cible))  // _PJ_Camera.gao = 0x71003F56
+                    {
+                        if (!i_flag_cam_Y_raz)
+                        {
+                            f_Y_blend_coef = 0.0;
+                            i_flag_cam_Y_raz = 1;
+                        }
+                        f_Y_blend_coef += MATH_FloatMin(3 - f_Y_blend_coef, TIME_GetDt());
+                        @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                    }
+                    else
+                    {
+                        if (MATH_AbsFloat(@"_PJ_Camera.gao" f_cam_coef_tangage) < MATH_AbsFloat(f_sign_cam_Y_rot * tf_cam_coef_tangage_cible))  // _PJ_Camera.gao = 0x71003F56
+                        {
+                            i_flag_cam_Y_raz = 0;
+                            f_Y_blend_coef += MATH_FloatMin(3 - f_Y_blend_coef, 8.0 * TIME_GetDt());
+                            @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                        }
+                    }
+                }
+                else
+                {
+                    @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, 0.35, TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                }
+            }
+        }
+        else
+        {
+            f_Y_blend_coef = 0.0;
+            f_coef_vertical_strafe = MATH_FloatBlend(f_coef_vertical_strafe, 0.0, 6.0 * TIME_GetDt());
+            if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+            {
+                if (i_flag_dyn_Y_cam)
+                {
+                    tf_cam_coef_tangage_cible = MATH_FloatMax(MATH_AbsFloat(f_coef_vertical_strafe * 0.2), 0.25) * MATH_FloatSign(f_coef_vertical_strafe);
+                    if (MATH_FloatSign(@"_PJ_Camera.gao" f_cam_coef_tangage) != MATH_FloatSign(f_sign_cam_Y_rot * tf_cam_coef_tangage_cible))  // _PJ_Camera.gao = 0x71003F56
+                    {
+                        if (!i_flag_cam_Y_raz)
+                        {
+                            f_Y_blend_coef = 0.0;
+                            i_flag_cam_Y_raz = 1;
+                        }
+                        f_Y_blend_coef += MATH_FloatMin(3.0 - f_Y_blend_coef, TIME_GetDt());
+                        @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                    }
+                    else
+                    {
+                        if (MATH_AbsFloat(@"_PJ_Camera.gao" f_cam_coef_tangage) < MATH_AbsFloat(f_sign_cam_Y_rot * tf_cam_coef_tangage_cible))  // _PJ_Camera.gao = 0x71003F56
+                        {
+                            i_flag_cam_Y_raz = 0;
+                            f_Y_blend_coef += MATH_FloatMin(3.0 - f_Y_blend_coef, 8.0 * TIME_GetDt());
+                            @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                        }
+                    }
+                }
+                else
+                {
+                    @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, 0.35, 2 * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+                }
+            }
+        }
+    }
+    else
+    {
+        f_coef_lateral_strafe = MATH_FloatBlend(f_coef_lateral_strafe, 0, 6 * TIME_GetDt());
+        f_coef_vertical_strafe = MATH_FloatBlend(f_coef_vertical_strafe, 0, 6 * TIME_GetDt());
+        if (!i_flag_in_space)
+        {
+            f_coef_roulis = 0;
+        }
+        if (v_joy.x != 0)
+        {
+            tf_coef_lacet_cible = -MATH_FloatLimit(v_joy.x, -1, 1);
+            tf_coef_lacet_cible = MATH_AbsFloat(tf_coef_lacet_cible) - 0 / 0.75 * MATH_FloatSign(tf_coef_lacet_cible);
+            tf_coef_lacet_cible = MATH_FloatLimit(tf_coef_lacet_cible, -1.0, 1.0);
+            f_coef_lacet = MATH_FloatBlend(f_coef_lacet, tf_coef_lacet_cible * f_lacet_speed, 3.0 * TIME_GetDt());
+            f_X_blend_coef = MATH_FloatMin(4.0 - f_X_blend_coef, 20.0 * TIME_GetDt());
+        }
+        else
+        {
+            f_X_blend_coef = MATH_FloatBlend(f_X_blend_coef, 1.0, 12.0 * TIME_GetDt());
+            f_coef_lacet = MATH_FloatBlend(f_coef_lacet, 0.0, 3.0 * TIME_GetDt());
+        }
+        if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+        {
+            if (i_flag_dyn_X_cam)
+            {
+                tf_cam_coef_lacet_cible = -MATH_FloatLimit(f_coef_lacet / f_lacet_speed, -1.0, 1.0) * 0.392699;  // gold's pi/8
+                @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, f_sign_cam_X_rot * tf_cam_coef_lacet_cible, f_X_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+            }
+            else
+            {
+                @"_PJ_Camera.gao" f_cam_coef_lacet = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_lacet, 0.0, 2.0 * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+            }
+        }
+        if (v_joy.z != 0)
+        {
+            tf_coef_tangage_cible = MATH_FloatLimit(v_joy.z, -1.0, 1.0);
+            tf_coef_tangage_cible = MATH_AbsFloat(tf_coef_tangage_cible) - 0 * MATH_FloatSign(tf_coef_tangage_cible);
+            tf_coef_tangage_cible = MATH_FloatLimit(tf_coef_tangage_cible, -1.0, 1.0);
+            f_coef_tangage = MATH_FloatBlend(f_coef_tangage, tf_coef_tangage_cible * f_tangage_speed, 3.0 * TIME_GetDt());
+            f_Y_blend_coef = MATH_FloatMin(4.0 - f_Y_blend_coef, 20.0 * TIME_GetDt());
+        }
+        else
+        {
+            f_Y_blend_coef = MATH_FloatBlend(f_Y_blend_coef, 1.0, 12.0 * TIME_GetDt());
+            f_coef_tangage = MATH_FloatBlend(f_coef_tangage, 0.0, 4.0 * TIME_GetDt());
+        }
+        if (!@"_PJ_Camera.gao" i_flag_joy_cam)  // _PJ_Camera.gao = 0x71003F56
+        {
+            if (i_flag_dyn_Y_cam)
+            {
+                tf_cam_coef_tangage_cible = -MATH_FloatLimit(f_coef_tangage / f_tangage_speed, -1.0, 1.0);
+                if (tf_cam_coef_tangage_cible > 0.0)
+                {
+                    tf_cam_coef_tangage_cible *= 0.4 - 0.35;
+                }
+                else
+                {
+                    tf_cam_coef_tangage_cible *= 0.4 + 0.35;
+                }
+                tf_cam_coef_tangage_cible += 0.35;
+                tf_cam_coef_tangage_cible = MATH_FloatLimit(tf_cam_coef_tangage_cible, -0.4, 0.4);
+                @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, f_sign_cam_Y_rot * tf_cam_coef_tangage_cible, f_Y_blend_coef * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+            }
+            else
+            {
+                @"_PJ_Camera.gao" f_cam_coef_tangage = MATH_FloatBlend(@"_PJ_Camera.gao" f_cam_coef_tangage, 0.35, 2.0 * TIME_GetDt());  // _PJ_Camera.gao = 0x71003F56
+            }
+        }
+    }
+}

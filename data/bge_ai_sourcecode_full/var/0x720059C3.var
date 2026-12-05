@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float f_snd_loopmort_dist = 2000.0;  // flags 0x3EFF
+object star_academie = "SND_Musique_Fight_Vaisseaux.gao";  // flags 0x3F32; SND_Musique_Fight_Vaisseaux.gao = 0x870011DF
+float f_snd_loop_dist = 600.0;  // flags 0x3F00
+object des_checkpoint = "ES_6_Checkpoint_Starwars.gao";  // flags 0x3E9A; ES_6_Checkpoint_Starwars.gao = 0x72006279
+int des_SF_activation = 3681;  // flags 0x3F32
+int des_num_modules = 12;  // flags 0x3E9A
+object des_acteur_texte = "TXT_Contextuel.gao";  // flags 0x3EFF; TXT_Contextuel.gao = 0x72006134
+object o_center = "Arene_Combat_Vaisseau_Center.gao";  // Arene_Combat_Vaisseau_Center.gao = 0x26004CA4
+object des_o_laser = "DUP_Ent_laser_Nahz.gao";  // DUP_Ent_laser_Nahz.gao = 0x26004CC0

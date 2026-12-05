@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_cacher_groupe_de = "SCT_Kahf02.gao";  // SCT_Kahf02.gao = 0x63003F64
+object des_ao_virer_les_secteurs[40] = ("SCT_grostoyo.gao", "SCT_Kahf05.gao", "SCT_Kahf06.gao", "SCT_Kahf07.gao", "SCT_Kahf08.gao", "SCT_Kahf09.gao", "SCT_Kahf10.gao", "SCT_Kahf11.gao", "SCT_Kahf12.gao", "SCT_Kahf13.gao", "SCT_Kahf14.gao", "SCT_Kahf15.gao", "SCT_Kahf16.gao", "SCT_Kahf17.gao", "SCT_Kahf18.gao", "SCT_Kahf19.gao", "SCT_Kahf20.gao", "SCT_Kahf21.gao", "SCT_Tunnel03.gao", "SCT_Tunnel04.gao", "SCT_Tunnel05.gao", "SCT_KahfZ.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_grostoyo.gao = 0x63003FDE; SCT_Kahf05.gao = 0x63003F73; SCT_Kahf06.gao = 0x63003F78; SCT_Kahf07.gao = 0x63003F7D; SCT_Kahf08.gao = 0x63003F84; SCT_Kahf09.gao = 0x63003F9D; SCT_Kahf10.gao = 0x63003FA4; SCT_Kahf11.gao = 0x63003FB2; SCT_Kahf12.gao = 0x63003FB5; SCT_Kahf13.gao = 0x63003FBC; SCT_Kahf14.gao = 0x63003FC5; SCT_Kahf15.gao = 0x63003FC8; SCT_Kahf16.gao = 0x63003FD1; SCT_Kahf17.gao = 0x63003FD6; SCT_Kahf18.gao = 0x63003FD9; SCT_Kahf19.gao = 0x63003FE5; SCT_Kahf20.gao = 0x63004005; SCT_Kahf21.gao = 0x63004010; SCT_Tunnel03.gao = 0x63003FEE; SCT_Tunnel04.gao = 0x63003FF5; SCT_Tunnel05.gao = 0x63004000; SCT_KahfZ.gao = 0xA0000091

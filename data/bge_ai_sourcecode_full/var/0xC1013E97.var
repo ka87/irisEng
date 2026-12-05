@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_triche_xb26_status = 2;  // flags 0xFF5D
+int des_SF_a_mettre_a_1[10] = (3723, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFF5D
+int i_PLAN_liste_des_SF[31] = (1371, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFF5D
+float SND_FX_Pourcentage = 0.4000000059604645;  // flags 0xFF5D
+int SND_FX_Mode = 3;  // flags 0xFF5D
+color i_Ambiant = 0xFF314A5C;  // flags 0xFF5D
+color i_Ambiant2 = 0xFF41627A;  // flags 0xFF5D
+int des_triche_xb27_status = 2;  // flags 0xFF5D
+object o_PLAN_liste_des_zones[31] = ("DEC_06_13_map.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFF5D; DEC_06_13_map.gao = 0xC1013E7A
+int des_numero_de_l_entree = 11;  // flags 0xFF5D
+int des_triche_peyj_status = 2;  // flags 0xFF5D
+int des_triche_domz_status = 2;  // flags 0xFF5D
+int des_triche_xb25_status = 2;  // flags 0xFF5D

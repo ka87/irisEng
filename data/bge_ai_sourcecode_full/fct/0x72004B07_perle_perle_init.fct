@@ -1,0 +1,85 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_size;
+vector tv_temp;
+vector tv_pos;
+object to_obj;
+object to_gao;
+int ti_SF;
+int ti_SFID_Crochax;
+int ti_i;
+
+to_obj = ANI_CanalObjectGet(0);
+if (to_obj)
+{
+    @to_obj OBJ_MorphProgSet(0, 5.0);
+    @to_obj OBJ_MorphFactorSet(0, 1.0);
+}
+if (des_i_dummyspoon)
+{
+    AI_TrackCurChangeNow("perle_perle_dummy");  // perle_perle_dummy = 0x3D0042D9
+}
+if (des_mode)
+{
+    OBJ_ZoomSet(des_f_size);
+}
+else
+{
+    OBJ_ZoomSet(des_f_zoom_normal);
+}
+tf_size = des_f_size * 15.0;
+tv_temp = cvector(tf_size, tf_size, tf_size);
+BV_MinSet(-tv_temp);
+BV_MaxSet(tv_temp);
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_CapaSet(0, 1 + 256);
+des_i_special_flag = 2900 + des_Perle_ID;
+if (des_i_special_flag > 0)
+{
+    if (des_i_special_flag >= 10000)
+    {
+        ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_special_flag - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_special_flag);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_SF = 0;
+}
+if (!ti_SF && des_o_crochax)
+{
+    ti_SFID_Crochax = @des_o_crochax g_int_24;
+    if (ti_SFID_Crochax > 0)
+    {
+        if (ti_SFID_Crochax >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_SFID_Crochax - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_SFID_Crochax);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        ti_i = ARR_ObjNearestOfPoint(@des_o_crochax g_object_78[0], 10, OBJ_PosGet());
+        to_gao = @des_o_crochax g_object_78[ti_i];
+        tv_pos = @to_gao OBJ_PosGet();
+        tv_pos.z += 0.7;
+        OBJ_PosSet(tv_pos);
+        des_f_mode_z = tv_pos.z;
+    }
+}
+f_dist_sound *= f_dist_sound;
+o_afterrec_gao = OBJ_Me();
+AI_CBAdd(o_afterrec_gao, 2, "perle_perle_afterrec");  // perle_perle_afterrec = 0x3D001913
+AI_TrackCurChangeNow("perle_perle_loop");  // perle_perle_loop = 0x3D00190F

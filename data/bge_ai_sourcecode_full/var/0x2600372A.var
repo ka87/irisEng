@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 26 model variable(s)
+
+// declaration order: 1 2 20 7 3 6 8 15 21 17 22 10 14 18 9 4 23 12 26 25 5 24 11 16 13 19
+
+int SF_Detruite;
+int Nbr_de_Materia = 10;
+int des_sound_event;  // flags 0x0002
+float des_sound_event_portee = 10.0;
+float des_sound_event_duree = 0.20000000298023224;
+object des_sound_event_pos;
+private int i_play_loop = -1;
+private float f_sqr_dist;  // flags 0x0009
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+
+function track2 = "Caisse_Sol_Materia_CS_init";  // Caisse_Sol_Materia_CS_init = 0x2600372B

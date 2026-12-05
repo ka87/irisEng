@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+current_pm_mode = 22;
+current_pm_priority = 40;
+if (i_fight_on && i_animchange_anim == 25)
+{
+    i_fight_action = 0;
+    i_fight_kick_enchainement_id = 0;
+    IO_PafSet(127, 5);
+}
+ACT_ActionSet(i_animchange_anim);
+meta (!ACT_ActionFinished())
+{
+    if (!MATH_VecNull(v_animchange_orientation))
+    {
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_animchange_orientation, 10.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10 * TIME_GetDt()));
+    }
+}
+AI_TrackCurChangeNow(f_cur_root_function);
+return;

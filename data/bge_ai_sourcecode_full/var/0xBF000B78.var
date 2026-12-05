@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_targetdeplacement_sortie_ = "ES_13_cine.gao";  // ES_13_cine.gao = 0xBF000B77
+int des_je_fais_entree_de_map;  // flags 0xFFFF
+int des_entree_cine_auto;  // flags 0xFFFF
+int des_numero_de_l_entree = 13;  // flags 0xFFFF
+int des_vers_entree_numero = 3;  // flags 0xFFFF
+int des_vers_map_numero = 130;  // flags 0xFFFF
+int des_sortie_cine_auto;

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+private object des_sally = "_PJ_Sally.gao";  // flags 0x0005; _PJ_Sally.gao = 0x71003F5A
+private object des_pos_militaire = "OBJ_inter_ascenseur_WP00.gao";  // flags 0x000B; OBJ_inter_ascenseur_WP00.gao = 0xC101391B
+save private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x0015; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+save private object des_targetdeplacement_sortie_ = "ES_2_entr_exit.gao";  // flags 0x001B; ES_2_entr_exit.gao = 0xD900740E
+reinit private vector des_offset_militaire;
+reinit private int des_Carte_Etage = 2;  // flags 0x0027
+reinit private int des_entree_cine_auto;  // flags 0x002D
+saveal reinit private object des_pos_camera = "CAM_ES2_ascenseur.gao";  // flags 0x0061; CAM_ES2_ascenseur.gao = 0xC101390D
+saveal reinit object des_militaire = "_PJ_Militaire.gao";  // flags 0x006E; _PJ_Militaire.gao = 0x7100596B
+saveal reinit vector des_offset_peyj;  // flags 0x0074
+saveal reinit private float des_distance_je_rend_le_contr = 10.0;  // flags 0x007D
+save private int des_numero_de_l_entree = 2;  // flags 0x0095
+reinit private object des_pos_sally = "OBJ_inter_ascenseur_WP01.gao";  // flags 0x00A1; OBJ_inter_ascenseur_WP01.gao = 0xC101391C
+reinit private int des_vers_entree_numero = 2;  // flags 0x00A7
+reinit private object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x00AF; _PJ_Sally.gao = 0x71003F5A
+save reinit float des_distance_je_change_de_map = 20.0;  // flags 0x00BC
+int des_vers_map_numero = 170;

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_E_05-02.gao";  // flags 0x6E75; SND_Ambiance_E_05-02.gao = 0xB3000569
+saveal reinit object des_sally = "_PJ_Sally.gao";  // flags 0x006E; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (2536, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x656E
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x7265; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_Carte_Etage = 1;
+int des_je_fais_aussi_sortie_de_m;  // flags 0x6974
+int des_mode_checkpoint = 1;  // flags 0x6574
+object des_pos_camera = "ES_Checkpoint_Anemones_POSCAM.gao";  // flags 0x6867; ES_Checkpoint_Anemones_POSCAM.gao = 0x02007573
+int des_numero_de_l_entree = 12;  // flags 0x735F
+object des_pos_peyj = "ES_Checkpoint_Anemones_POS.gao";  // ES_Checkpoint_Anemones_POS.gao = 0x02007572

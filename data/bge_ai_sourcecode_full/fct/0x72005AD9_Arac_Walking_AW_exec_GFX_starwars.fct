@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_index;
+object to_obj;
+vector tv_pos;
+vector tv_sight;
+
+return;
+if (!i_nb_modules || i_flag_lockable)
+{
+    return;
+}
+if (!f_time_capture || !TIME_Elapsed(f_time_capture, 3.0))
+{
+    return;
+}
+if (!TIME_Elapsed(f_time_shoot, 0.05))
+{
+    return;
+}
+f_time_shoot = TIME_Get();
+while (ao_target[i_shoot_index] == 0)
+{
+    i_shoot_index = MATH_Modulo(i_shoot_index + 1, 30);
+}
+tv_pos = @ao_target[i_shoot_index] OBJ_PosGet();
+tv_pos += DYN_SpeedGetVector() * TIME_GetDt();
+to_obj = @des_laser OBJ_Duplicate(tv_pos);
+tv_sight = @o_main_actor OBJ_PosGet();
+tv_sight += OBJ_BankingGet() * f_speed;
+tv_sight -= tv_pos;
+@to_obj OBJ_SightSet(tv_sight);
+@to_obj g_float_20 = 1.5;      // the laser's model is designer-set, so by offset
+@to_obj g_float_14 = 10.0;
+@to_obj g_float_1C = 300.0;
+@to_obj g_color_70 = 0xFFEF40C0;
+@to_obj g_int_64 = 8;
+@to_obj g_object_158 = ao_target[i_shoot_index];
+@to_obj g_int_8 = 1;
+@to_obj g_int_C = 10.0;        // float into an int field: gold converts with the add-magic inline
+i_shoot_index = MATH_Modulo(i_shoot_index + MATH_RandInt(1, 4), 30);

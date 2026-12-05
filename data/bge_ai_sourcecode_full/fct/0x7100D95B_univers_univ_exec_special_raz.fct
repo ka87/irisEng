@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+
+ti_int = 0;
+while (ti_int < 12)
+{
+    Perso_ID_actor[ti_int] = 0;
+    ti_int++;
+}
+Carte3D_o_Object = 0;
+Carte_i_NbSpot = 0;

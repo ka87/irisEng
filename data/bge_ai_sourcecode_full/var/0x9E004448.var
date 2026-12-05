@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_auto = 1;  // flags 0x0080
+int i_trigger_on = 2;  // flags 0x0BD0
+float des_f_vala_distmax = 7.0;  // flags 0x0080
+float des_f_agit_distmax;  // flags 0x0BD0
+int des_i_action_type_peyj = 2;  // flags 0x0080
+object o_vala_visee = "OBJ_5_1_VALA_degage_grille.gao";  // OBJ_5_1_VALA_degage_grille.gao = 0x9E004412

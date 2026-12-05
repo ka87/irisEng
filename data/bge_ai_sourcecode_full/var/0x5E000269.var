@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 85 model variable(s)
+
+// declaration order: 11 59 35 78 45 39 12 29 46 13 30 31 68 79 32 80 1 53 47 60 40 23 24 81 16 54 19 25 33 4 41 5 6 65 7 8 26 70 82 27 48 72 61 69 20 9 55 42 14 62 73 63 15 83 36 37 2 66 71 74 84 3 49 56 21 17 34 50 22 51 28 10 38 85 75 57 43 52 18 58 67 76 44 77 64
+
+int des_i_detectcompanion;  // flags 0x000A
+int SF_je_suis_mort;  // flags 0x0008
+int des_shield;  // flags 0x000A
+float des_f_distdetect = 15.0;  // flags 0x0008
+float des_f_distfight = 3.0;  // flags 0x0008
+float des_f_lenray = 15.0;  // flags 0x0008
+float des_f_speedrotation = 1.5;  // flags 0x0008
+float des_f_speedtrans = 3.0;  // flags 0x0008
+float des_f_maxspeed = 100.0;  // flags 0x0008
+float des_f_speedapp = 1.0;  // flags 0x0008
+float des_f_timeattend = 2.0;  // flags 0x0008
+private float des_f_timerougit = 1.0;  // flags 0x0009
+float des_f_timeshoot = 0.5;  // flags 0x0008
+float f_duree_fenetre_sans_shield = 1.899999976158142;  // flags 0x0008
+object des_o_objapparition;  // flags 0x0008
+object des_o_objlimit;  // flags 0x0008
+object des_o_BV_tolerance;  // flags 0x0008
+object des_o_objectposinit;  // flags 0x0008
+float des_f_uppercut_delay = 5.0;
+float des_f_cone_toler = 30.0;
+object ao_up_target[10];
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+int i_cine_fin_fight_id;  // flags 0x0002
+private object o_bastonperso;
+private object o_paf_actor;
+private object o_me;
+private float f_oscillation_verticale_angle;
+private float f_delay;
+private float f_current_length;
+private float f_current_width;
+private float f_max_length;
+private float f_time_start_mode;
+private float f_time_apparition;
+private float f_time_upercut;
+private int i_rougit;
+private int i_attend;
+private int i_apparition;
+private int i_flag_in_FM;
+private int i_tir;
+private int i_diminue;  // flags 0x0003
+private int i_ideclaire = -1;
+private int halo_canon = -1;
+private int halo_impact = -1;
+private vector v_laser_end_pos;
+private object o_tete;
+private object o_tourelle;
+private object o_gun;
+private object o_canon;
+private object o_rotor;
+private object o_flash_object;
+private object o_perso_flash;
+private float f_force_du_coup;
+private float f_Energie_courante = 10.0;
+private float f_Shield_courant = 30.0;
+private float f_time_tremble;
+private float f_delai_tremble;
+private vector v_boom_pos;
+private object o_flash_effect;
+private int i_snd_looped_1 = -1;
+private int i_snd_looped_2 = -1;
+private int i_snd_looped_3 = -1;
+private int i_snd_looped_4 = -1;
+private int i_snd_id = -1;
+private int i_snd_helice = -1;
+private vector v_paf;
+private float f_time_paf;
+private int i_current_mode = -1;
+private message m_msg;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_time_change_banking;
+private int GFX_spark = -1;
+private int i_nb_target;  // flags 0x0009
+private vector v_dest_sight;
+private int GFX_Particules = -1;
+private int f_time_shield;
+private int i_color1;
+private int i_color2;
+private object o_shield;
+object o_shield_gao;
+int i_jauge_shield_on;  // flags 0x0002
+int i_jauge_shield_on_visuel;  // flags 0x0002
+private int spark = -1;
+private object o_light;
+private int i_snd_shoot = -1;
+
+function track0 = "cyclope_cyc_init";  // cyclope_cyc_init = 0x5E000267

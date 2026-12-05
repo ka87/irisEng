@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+saveal reinit private float des_f_halo_radius = 4.0;  // flags 0x00F3
+saveal reinit private float des_f_angle = 130.0;  // flags 0x00F3
+saveal reinit private vector des_v_gravity = cvector(0.0, 0.0, -5.0);  // flags 0x00F3
+saveal reinit private int des_i_nb = 20;  // flags 0x00F3
+saveal reinit private float des_f_life_time_min = 0.5;  // flags 0x00F3
+saveal reinit private int des_halo = 1;  // flags 0x00F3
+saveal reinit private float des_f_life_time_max = 0.6000000238418579;  // flags 0x00F3
+saveal reinit private vector des_v_pos_alea_min = cvector(-0.4, 0.4, 0.0);  // flags 0x00F3
+saveal reinit private object des_o_actor_capa = "LD_SFX_etincelle.gao";  // flags 0x00F3; LD_SFX_etincelle.gao = 0xC100C853
+saveal reinit private float des_f_friction = 0.949999988079071;  // flags 0x00F3
+saveal reinit private float des_f_length_multiplifier = 3.0;  // flags 0x00F3
+saveal reinit private float des_f_speed_min = 30.0;  // flags 0x00F3
+saveal reinit private color des_c_color_1 = 0x00D6D3B7;  // flags 0x00F3
+saveal reinit private float des_f_speed_max = 40.0;  // flags 0x00F3
+saveal reinit private color des_c_color_2 = 0x00B84E30;  // flags 0x00F3
+saveal reinit private int des_axe = 2;  // flags 0x00F3
+float des_f_epaisseur = 0.30000001192092896;

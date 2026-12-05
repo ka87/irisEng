@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+private object o_mdf_son1 = "SND_Ambiance_C_01_01.gao";  // SND_Ambiance_C_01_01.gao = 0xB3000296
+private object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+private object des_pos_militaire = "ES_2_out.gao";  // ES_2_out.gao = 0x20000039
+private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+private object des_targetdeplacement_entree_ = "ES_2_in.gao";  // ES_2_in.gao = 0x20000045
+private object des_targetdeplacement_sortie_ = "ES_2_out.gao";  // ES_2_out.gao = 0x20000039
+private int des_Carte_Etage = 2;
+private int des_i_SF_a_Changer[20] = (12630, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+private object des_pos_camera = "CAM_ES_2.gao";  // CAM_ES_2.gao = 0x20000003
+private object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+private int des_numero_de_l_entree = 2;
+private object des_pos_peyj = "ES_2_out.gao";  // ES_2_out.gao = 0x20000039
+private int des_vers_entree_numero = 2;
+private float des_distance_je_change_de_map = 1.0;
+int des_vers_map_numero = 51;

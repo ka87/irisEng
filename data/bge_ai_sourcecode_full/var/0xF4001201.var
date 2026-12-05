@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+float des_taille_plaque_sortie = 30.0;  // flags 0xFFDC
+int Je_Suis_1_Entree_Radar = 1;  // flags 0xFFA7
+int des_ES_HH_malade = 1;  // flags 0xFF47
+object des_targetdeplacement_entree_ = "ES_90_15_In_Bis.gao";  // flags 0xFF10; ES_90_15_In_Bis.gao = 0xF4001204
+object des_targetdeplacement_sortie_ = "ES_90_15_out_Bis.gao";  // flags 0xFF02; ES_90_15_out_Bis.gao = 0xF4001205
+int des_je_fais_entree_de_map;
+text Nom_De_L_Entree_Radar = text(3489673253, 1);
+object des_pos_camera = "CAM_ES_90_15_Bis.gao";  // CAM_ES_90_15_Bis.gao = 0xF4001209
+object des_militaire = 1;
+float des_distance_je_rend_le_contr = 20.0;
+int des_numero_de_l_entree = 15;
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 15;
+object des_pos_aircraft = "ES_90_15.gao";  // ES_90_15.gao = 0x10004569
+float des_distance_je_change_de_map = 40.0;
+int des_vers_map_numero = 90;

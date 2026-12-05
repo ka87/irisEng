@@ -1,0 +1,84 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 75 model variable(s)
+
+// declaration order: 44 17 36 13 37 20 60 1 45 57 38 14 70 64 65 51 26 52 27 66 31 46 2 67 53 47 54 28 39 48 18 5 61 32 73 68 6 62 29 43 33 49 58 7 50 34 21 15 40 63 41 71 3 22 35 8 16 69 19 59 9 30 55 23 4 72 10 11 12 24 74 42 75 56 25
+
+object o_mon_NMI;
+object o_spectre_a_activer_a_ma_mort;
+float f_delai_attaque = 5.0;
+object o_SFX_onde;
+object o_Oeil;
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // GST_Fight_Manager.gao = 0x9E002FFA
+private int i_attaquer;  // flags 0x0003
+private int i_fight_on;  // flags 0x0003
+private object o_me;
+private float f_time_debut_baffe;
+private float f_time_attaque;
+private float f_time_paf;
+private float f_time_gen;
+private float f_time_eject;
+private float f_scale;
+private float f_dist_attaque;
+private int i_current_mode;
+private int i_disable_matrix;  // flags 0x0003
+private int i_flag_projection;  // flags 0x0003
+private int i_flag_on_ground;  // flags 0x0003
+private int i_paf_sally;  // flags 0x0003
+private int i_init_CoupCul;  // flags 0x0003
+private vector v_paf_bullet;
+private vector v_jump_start_pos;  // flags 0x0009
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;
+vector v_axe_aide_au_tir;
+object ao_wp_aide_au_tir[10];
+float f_angle_plug_aide_au_tir = 0.9063078165054321;
+int i_flag_aide_au_tir = 3;  // flags 0x0002
+float f_aide_au_tir_decalage_latera;
+int i_flag_calcul_horizontal_aide;  // flags 0x0002
+int i_flag_calcul_horizontal_aide = 1;  // flags 0x0002
+private int GFX_smoke = -1;
+private float f_Hauteur_Upp;
+private int GFX_Halo = -1;
+private float f_halo_size;
+private int spark;
+private int GFX_Fire = -1;
+private float f_time_phrase;
+private float f_time_phase_delai;
+
+function track2 = "PNJ_EVIL_Peyj_ep_init";  // PNJ_EVIL_Peyj_ep_init = 0x9E006AFA

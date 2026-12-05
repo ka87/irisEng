@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_hit_direction;
+int ti_cpt;
+int ti_object_nb;
+
+object tao_object_tab[10];
+if (i_current_mode == 14 || i_current_mode == 15)
+{
+    if (f_rotation_speed > 6.283185 * 2)   // gold's constant; 2*pi rounded, not the nearest float -- folded with the * 2
+    {
+        ti_cpt = 0;
+        ti_object_nb = COL_ZDE_ZDEListGet(tao_object_tab[0], 6, 1, 1, 0, 1);
+        while (ti_cpt < MATH_FloatMin(ti_object_nb, 10))
+        {
+            if (!@tao_object_tab[ti_cpt] OBJ_FlagsIdentityTest(2) || !@tao_object_tab[ti_cpt] ACT_DesignFlagTest(16384))
+            {
+                f_time = -100000000000000.0;
+                tv_hit_direction = MATH_VecNormalize(@tao_object_tab[ti_cpt] OBJ_PosGet() - OBJ_PosGet());
+                m_msg.msg_id = 37;
+                m_msg.msg_sender = OBJ_Me();
+                m_msg.msg_gao = 0;
+                m_msg.msg_int1 = 5;
+                m_msg.msg_int2 = 0;
+                m_msg.msg_vec1 = tv_hit_direction;
+                m_msg.msg_vec2 = OBJ_PosGet();
+                m_msg.msg_float1 = 20;
+                m_msg.msg_float2 = 1000;
+                @tao_object_tab[ti_cpt] MSG_Send(m_msg);
+            }
+            ti_cpt++;
+        }
+    }
+}
+else
+{
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = 4;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = MATH_VecNormalize(@o_collision OBJ_PosGet() - OBJ_PosGet());
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = 20;
+    m_msg.msg_float2 = 1000;
+    @o_collision MSG_Send(m_msg);
+}

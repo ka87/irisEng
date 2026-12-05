@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private int des_i_auto = 1;
+int des_i_vala_allowed = 1;  // flags 0x0008
+float des_f_vala_distmax = 3.0;  // flags 0x0008
+float des_f_time_on = 0.10000000149011612;
+float des_f_agit_distmax = 0.6000000238418579;  // flags 0x0008
+float des_f_vala_angle = 90.0;
+object des_o_actor_who_allow_it = "OBJ_Interrupteur_AscExt_Detect.gao";  // OBJ_Interrupteur_AscExt_Detect.gao = 0x200075A3
+object des_o_ascenseur = "OBJ_Asc_PlateForme.gao";  // OBJ_Asc_PlateForme.gao = 0xA90021C5
+object o_vala_visee = "OBJ_Interrupteur_AscInt.gao";  // OBJ_Interrupteur_AscInt.gao = 0x20000063

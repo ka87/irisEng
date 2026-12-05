@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object des_o_halo_simple[10] = ("LD_CD_DEC_lampe_bis@b2b13dc.gao", "LD_RT_ERTS_CD_MAP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F74; LD_CD_DEC_lampe_bis@b2b13dc.gao = 0x0200759A; LD_RT_ERTS_CD_MAP.gao = 0x650007E6
+saveal reinit private color c_ambiant2_on = 0x005A3B24;  // flags 0x0065
+object des_o_dyn_lights[20] = ("LD_LUM_Generale.gao", "LD_RT_CD_MAP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F76; LD_LUM_Generale.gao = 0x020062CB; LD_RT_CD_MAP.gao = 0x02006896
+color c_ambiant_on = 0x005A3B24;  // flags 0x6964
+save float des_f_transition_delay = 1.0;  // flags 0x0094
+color des_RLI_ON = 0x00262D33;  // flags 0x7400
+int des_stealth_mode = 1;
+float des_f_OFF_delay = 5.0;  // flags 0x5F69
+color des_c_dyn_lights[20] = (0x005FC5FF, 0x0067CFF3, 0x005E8FA7, 0x00FAF6E8, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000);  // flags 0x695F
+object des_o_capa_switch[20] = ("LD_CD_Transfo_fusible_SFXeme.gao", "LD_CD_Transfo_fusible_SFXrec.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_CD_Transfo_fusible_SFXeme.gao = 0x020068EE; LD_CD_Transfo_fusible_SFXrec.gao = 0x020068EA

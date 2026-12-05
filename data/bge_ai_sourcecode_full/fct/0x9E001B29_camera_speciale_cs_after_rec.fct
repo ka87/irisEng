@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_tete;
+vector tv_joy_camera;
+vector vec1;
+vector vec2;
+object o_perso;
+float tf_coef;
+vector tv_joy1;
+
+if (OBJ_CapaGet() & 256)
+{
+    if (des_o_followed_actor == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (!i_can_smooth)
+        {
+            OBJ_PosSet(@"_PJ_Sally.gao" OBJ_PosGet() + (v_offset_vertical + v_offset_horizontal));  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+    else
+    {
+        if (des_o_followed_actor == @"univers.oin" Perso_ID_actor[10])  // univers.oin = 0x71003FF9
+        {
+            to_tete = @des_o_followed_actor ANI_CanalObjectGet(0);
+            OBJ_PosSet(@to_tete OBJ_PosGet() + (cvector(0, 0, 5.0) + (OBJ_SightGet() * 0.2)));
+        }
+        else
+        {
+            if (des_o_followed_actor == @"univers.oin" Perso_ID_actor[9])
+            {
+                to_tete = @des_o_followed_actor ANI_CanalObjectGet(0);
+                OBJ_PosSet(@to_tete OBJ_PosGet() + (cvector(0, 0, 5.0) + (OBJ_SightGet() * 0.2)));
+            }
+        }
+    }
+}

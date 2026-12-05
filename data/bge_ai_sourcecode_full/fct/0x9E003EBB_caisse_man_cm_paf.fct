@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@des_o_sphere MSG_Clear();
+if (!TIME_Elapsed(f_recul_time, 0.84))
+{
+    if (!TIME_Elapsed(f_recul_time, 0.6))
+    {
+        @des_o_sphere MSG_Clear();
+        if (i_sallyderriere)
+        {
+            OBJ_RotateLocalX(f_paf_recul * TIME_GetDt());
+        }
+        else
+        {
+            OBJ_RotateLocalX(-f_paf_recul * TIME_GetDt());
+        }
+        f_paf_recul *= 0.8;
+    }
+    if (TIME_Elapsed(f_recul_time, 0.1) && !TIME_Elapsed(f_recul_time, 0.43))
+    {
+        OBJ_RotateLocalY(MATH_FloatBlend(f_blend_incline, f_blend, 4 * TIME_GetDt()));
+        f_blend += f_blend_incline;
+        f_blend_incline *= 0.2;
+    }
+}
+else
+{
+    f_dot = 0;
+    f_blend_sight_paf = 1;
+    if (i_cpt_sphere >= 6)
+    {
+        @des_o_PUM_sphere MSG_Send(m_paf_sphere);
+        f_delaypara = TIME_Get();
+        f_delay = TIME_Get();
+        i_must_die = 1;
+    }
+    AI_TrackCurChange("caisse_man_cm_chute");   // caisse_man_cm_chute = 0x5E000335
+}

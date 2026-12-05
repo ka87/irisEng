@@ -1,0 +1,268 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_text_index;
+int ti_action;
+int ti_flag_ok;
+int ti_i;
+int ti_txt_index;
+int ti_freq;
+float tf_dot_product;
+float tf_dist;
+float tf_coef;
+vector tv_temp;
+object to_obj;
+
+if (i_current_mode != 5)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 5;
+    i_flag_forbid_target_change = 0;
+    i_flag_init_blend = 1;
+    i_flag_grenade_allowed = 0;
+    f_torche_length = 0.0;
+    f_torche_angle = 0.0;
+    OBJ_CapaSet(2048, 16 + 32 + 64 + 128);
+    f_time_start_mode = TIME_Get();
+    i_flag_update_pos_report = 0;
+    i_mode_phase = 0;
+    f_time_phase = f_time_start_mode;
+}
+ti_flag_ok = 1;
+if (!ao_projectiles_vu[i_projectile_index])
+{
+    ti_flag_ok = 0;
+}
+else
+{
+    if (i_last_event != 2 && i_last_event != 7)
+    {
+        ti_flag_ok = 0;
+    }
+}
+if (ti_flag_ok)
+{
+    v_direction_regard = @ao_projectiles_vu[i_projectile_index] OBJ_PosGet();
+}
+else
+{
+    v_direction_regard = v_event_pos + cvector(0, 0, f_ma_taille);
+}
+if (i_last_event == 11)
+{
+    AI_TrackCurChangeNow("Dark_Trooper_DT_mode_fight");  // Dark_Trooper_DT_mode_fight = 0x7200265C
+}
+ti_flag_ok = 0;
+if (i_last_event == 0)
+{
+    ti_flag_ok = 1;
+}
+else
+{
+    if (i_last_event == 4)
+    {
+        ti_flag_ok = 1;
+    }
+    else
+    {
+        if (i_last_event == 5)
+        {
+            ti_flag_ok = 1;
+        }
+        else
+        {
+            if (i_last_event == 6)
+            {
+                ti_flag_ok = 1;
+            }
+            else
+            {
+                if (i_last_event == 7)
+                {
+                    ti_flag_ok = 1;
+                }
+                else
+                {
+                    if (i_last_event == 8)
+                    {
+                        ti_flag_ok = 1;
+                    }
+                }
+            }
+        }
+    }
+}
+if (ti_flag_ok)
+{
+    f_delay_va_vers_son = TIME_Get();
+    AI_TrackCurChangeNow("Dark_Trooper_DT_mode_doute_renforce");  // Dark_Trooper_DT_mode_doute_renforce = 0x720050C6
+}
+ti_action = ACT_ActionGet();
+ti_flag_ok = 1;
+if (!ACT_ActionFinished())
+{
+    if (ti_action == 55)
+    {
+        v_dest_sight = cvector(0, 0, 0);
+        ti_flag_ok = 0;
+    }
+    else
+    {
+        if (ti_action == 8)
+        {
+            tf_coef = 1.0 - MATH_FloatMin(f_event_dist / 10.0, 1.0);
+            ti_freq = MATH_FloatMax(tf_coef * 255, 80);
+            ANI_FrequencySet(0, ti_freq);
+            v_dest_sight = cvector(0, 0, 0);
+            ti_flag_ok = 0;
+        }
+        else
+        {
+            if (ti_action == 3)
+            {
+                v_dest_sight = cvector(0, 0, 0);
+                ti_flag_ok = 0;
+            }
+            else
+            {
+                if (ti_action == 9)
+                {
+                    v_dest_sight = cvector(0, 0, 0);
+                    ti_flag_ok = 0;
+                }
+                else
+                {
+                    if (ti_action == 53)
+                    {
+                        ti_flag_ok = 0;
+                        v_dest_sight = cvector(0, 0, 0);
+                    }
+                    else
+                    {
+                        if (ti_action == 54)
+                        {
+                            ti_flag_ok = 0;
+                            v_dest_sight = cvector(0, 0, 0);
+                        }
+                        else
+                        {
+                            if (ti_action == 8)
+                            {
+                                ti_flag_ok = 0;
+                                v_dest_sight = cvector(0, 0, 0);
+                            }
+                            else
+                            {
+                                if (ti_action == 8 + 100)
+                                {
+                                    ti_flag_ok = 0;
+                                    v_dest_sight = cvector(0, 0, 0);
+                                }
+                                else
+                                {
+                                    if (i_flag_init_blend && i_mode_phase)
+                                    {
+                                        if (ti_action == 60)
+                                        {
+                                            ti_flag_ok = 0;
+                                            v_dest_sight = cvector(0, 0, 0);
+                                        }
+                                        else
+                                        {
+                                            if (ti_action == 61)
+                                            {
+                                                ti_flag_ok = 0;
+                                                v_dest_sight = cvector(0, 0, 0);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+if (ANI_IsInBlend() || ACT_ActionIsTransition())
+{
+    ti_flag_ok = 0;
+    if (!i_flag_init_blend && ACT_ActionGet() == 0 + i_marteau_degaine)
+    {
+        GRID_CurrentSet(i_mon_etage);
+        tv_temp = GRID_PosGet(OBJ_PosGet());
+        tv_temp.z = OBJ_PosGet().z;
+        OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), tv_temp, 6.0 * TIME_GetDt()));
+    }
+}
+if (!ti_flag_ok)
+{
+    returntrack;
+}
+if (i_flag_init_blend)
+{
+    f_time_start_mode = TIME_Get();
+    if (i_last_mode == 11)
+    {
+        if (!i_mode_phase)
+        {
+            i_marteau_degaine = 0;
+            ACT_ActionSet(61);
+            i_mode_phase++;
+        }
+        else
+        {
+            if (i_mode_phase == 1)
+            {
+                ACT_ActionSet(60);
+                i_mode_phase++;
+            }
+            else
+            {
+                if (i_mode_phase == 2)
+                {
+                    i_flag_init_blend = 0;
+                }
+            }
+        }
+    }
+    else
+    {
+        if (i_marteau_degaine)
+        {
+            i_flag_init_blend = 0;
+        }
+        tf_dist = MATH_VecDotProduct(OBJ_SightGet(), v_event_pos - OBJ_PosGet());
+        tf_dot_product = MATH_VecDotProduct(OBJ_SightGet(), v_event_hor_dir);
+        if (tf_dot_product < -0.34202 || tf_dist < -0.5)  // gold's constant; cos 70 degrees rounded, not the nearest float
+        {
+            ACT_ActionSet(8 + i_marteau_degaine);
+        }
+        else
+        {
+            i_marteau_degaine = 100;
+            ACT_ActionSet(0 + i_marteau_degaine);
+        }
+    }
+    returntrack;
+}
+if (!o_garde_va_vers_event && TIME_Elapsed(f_time_last_event, 5.0))
+{
+    AI_TrackCurChangeNow("Dark_Trooper_DT_mode_retour_poste");  // Dark_Trooper_DT_mode_retour_poste = 0x7200266A
+}
+tf_dot_product = MATH_VecDotProduct(OBJ_SightGet(), v_event_hor_dir);
+if (tf_dot_product < 0.707107)  // gold's constant; sqrt(1/2) rounded, not the nearest float
+{
+    if (MATH_VecDotProduct(v_event_hor_dir, OBJ_HorizonGet()) > 0.0)
+    {
+        ACT_ActionSet(54);
+    }
+    else
+    {
+        ACT_ActionSet(53);
+    }
+    returntrack;
+}
+ACT_ActionSet(0 + i_marteau_degaine);

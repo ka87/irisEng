@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 131072 + 1073741824, 0);
+DYN_GravitySet(cvector(0, 0, -20));
+DYN_FrictionVectorSet(cvector(0, 0, 0));
+DYN_SlideHorizCosAngleSet(0.707107);  // gold's constant; sqrt(1/2) rounded, not the nearest float
+i_echec = 0;
+COL_ColSetActivationSet(1 + 2, 16 + 64);

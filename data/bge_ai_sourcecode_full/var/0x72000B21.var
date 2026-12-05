@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 38 model variable(s)
+
+// declaration order: 25 1 30 23 26 21 2 3 33 10 18 19 28 6 37 14 4 7 11 8 20 34 15 38 9 12 22 24 5 13 16 36 31 17 27 29 32 35
+
+object des_o_target;  // flags 0x0008
+float des_f_life_time = 5.0;  // flags 0x0008
+int des_puissance;  // flags 0x0002
+int des_i_point_de_vie = 20;  // flags 0x0008
+int des_drop = 1;  // flags 0x000A
+float des_f_drop_nrj = 4.0;  // flags 0x0008
+float des_f_traction = 60.0;  // flags 0x0008
+float des_f_init_speed;  // flags 0x0008
+float des_f_rotation_speed = 4.0;  // flags 0x0008
+vector des_v_gravity;  // flags 0x0008
+vector des_v_friction;  // flags 0x0008
+int des_i_num_explosion = 20;  // flags 0x0008
+float des_f_explosion_size = 1.0;  // flags 0x0008
+float des_f_explosion_size_rand = 0.10000000149011612;  // flags 0x0008
+float des_f_explosion_detail = 1.0;  // flags 0x0008
+private int GFX_Halo = -1;
+private int GFX_Lightning_1 = -1;
+private int GFX_Lightning_2 = -1;
+private int GFX_Lightning_3 = -1;
+private int i_plantage_missile;  // flags 0x0003
+private int i_flag_preset;
+private int i_mode_suivi = 1;  // flags 0x0003
+private color c_color;
+private float f_time_start;
+private float f_amplitude_min = 2.0;
+private float f_amplitude_max = 5.0;
+private vector v_dest_pos;
+private message m_msg;
+private object o_mon_papa;  // flags 0x0009
+private int i_sound;
+private int i_flag_play_generation_snd;
+private float f_time_disp;
+private float f_size;
+private float f_size_halo;
+private object o_target;
+private int i_mode_test_PAF;
+int i_beluga;  // flags 0x0002
+object o_paf;
+
+function track1 = "Caisse_Man_Missile_CMM_init";  // Caisse_Man_Missile_CMM_init = 0x72000B1C

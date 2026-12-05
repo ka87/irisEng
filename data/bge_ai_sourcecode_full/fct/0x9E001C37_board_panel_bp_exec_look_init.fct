@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sally;
+int ti_id_req;
+int ti_SF;
+int i;
+
+i_acteur_pointe_new = 1;
+f_time_en_mode_look = TIME_Get();
+i_look_photo_text_affiche = -1;
+to_sally = AI_MainActorGet(0);
+i_init_look = 0;
+i_load_init = 1;
+i_look_tir_freesby = 0;
+o_look_object_old = 0;
+if (i_look_info_on)
+{
+    @"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(4, 0, 1);  // INTF_Cadre_Photo.gao = 0xD9008C81
+    @"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(4, 1, 1);  // INTF_Cadre_Photo.gao = 0xD9008C81
+    ti_id_req = SND_Request(0, 128);
+    @"_PJ_Sally.gao" SND_Play(ti_id_req);  // _PJ_Sally.gao = 0x71003F5A
+    if (2333 > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2333);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(1024, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    }
+    if (ti_SF)
+    {
+        @"INTF_Cadre_Photo.gao" OBJ_MorphProgSet(2, 5.0);  // INTF_Cadre_Photo.gao = 0xD9008C81
+    }
+    else
+    {
+        @"INTF_Cadre_Photo.gao" OBJ_MorphProgSet(2, 2.65);  // INTF_Cadre_Photo.gao = 0xD9008C81
+    }
+}
+@"INTF_lock_viseur.gao" OBJ_FlagInvisibleSet(1);  // INTF_lock_viseur.gao = 0xD9008D60
+for (i = 0; i < 5; i++)
+{
+    @ao_INTF_lock_target[i] OBJ_FlagInvisibleSet(1);
+}
+i_objet_inventaire_old = i_objet_inventaire;
+i_objet_inventaire_prec_old = i_objet_inventaire_prec;
+i_objet_inventaire_suiv_old = i_objet_inventaire_suiv_old;
+AI_Execute("board_panel_bp_exec_button_valide_nextfastitem");  // board_panel_bp_exec_button_valide_nextfastitem = 0x9E000844
+if (i_look_info_on)
+{
+    AI_Execute("board_panel_bp_exec_look_photoborder_on");  // board_panel_bp_exec_look_photoborder_on = 0x9E000008
+}

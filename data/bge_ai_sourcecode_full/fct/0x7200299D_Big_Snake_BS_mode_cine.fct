@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_queue_pos;
+int ti_i;
+
+if (i_current_mode != 5)
+{
+    i_current_mode = 5;
+    i_flag_instant_orient = 1;
+    i_flag_rotation = 0;
+    i_mode_phase = 0;
+}
+tv_queue_pos = @o_queue OBJ_PosGet();
+v_queue_speed = (tv_queue_pos - v_queue_last_pos) / TIME_GetDt();
+v_queue_last_pos = tv_queue_pos;
+if (OBJ_CapaTest(1))
+{
+    i_flag_instant_orient = 0;
+    i_mode_phase = 4;
+    DYN_On();
+    DYN_FlagsSet(4 + 4096 + 16777216 + 32768, 0);
+    DYN_GravitySet(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(5, 5, 5));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    DYN_TractionSet(cvector(0, 0, 0));
+    if (OBJ_CapaTest(2) || OBJ_PosGet().z < -23)
+    {
+        i_flag_instant_orient = 1;
+        for (ti_i = 0; ti_i < 20; ti_i++)
+        {
+            if (des_wp_tab[ti_i])
+            {
+                @des_wp_tab[ti_i] OBJ_FlagInactiveSet(0);
+                @des_wp_tab[ti_i] OBJ_PagGeneratorFreqSet(1, 2);
+                i_nb_wp = ti_i + 1;
+                v_centre_arene_pos += @des_wp_tab[ti_i] OBJ_PosGet();
+            }
+            else
+            {
+                break;
+            }
+        }
+        v_centre_arene_pos /= ti_i;
+        ti_i = ARR_ObjNearestOfPoint(des_wp_tab[0], i_nb_wp, v_centre_arene_pos);
+        o_center_wp = des_wp_tab[ti_i];
+        v_centre_arene_pos = @o_center_wp OBJ_PosGet();
+        o_me.des_int3 = 30 + (4 << 24);
+        des_o_oeil_gauche.des_int3 = 0;
+        des_o_oeil_gauche.des_flags = 0;
+        des_o_oeil_droit.des_int3 = 0;
+        des_o_oeil_droit.des_flags = 0;
+        AI_TrackChange(1, "Big_Snake_BS_reflex");  // Big_Snake_BS_reflex = 0x72000995
+        if (des_DBG_direct_ride)
+        {
+            if (des_o_nerf)
+            {
+                @des_o_nerf OBJ_FlagInactiveSet(0);
+            }
+            i_flag_compute_start_wp = 1;
+            i_flag_compute_dest_wp = 1;
+            AI_Execute("Big_Snake_BS_exec_get_new_wp");  // Big_Snake_BS_exec_get_new_wp = 0x720009DF
+            AI_TrackCurChangeNow("Big_Snake_BS_mode_ride");  // Big_Snake_BS_mode_ride = 0x7200394C
+        }
+        else
+        {
+            AI_TrackCurChangeNow("Big_Snake_BS_mode_hit_my_tail");  // Big_Snake_BS_mode_hit_my_tail = 0x720009DD
+        }
+    }
+}
+AI_Execute("Big_Snake_BS_exec_S_B");  // Big_Snake_BS_exec_S_B = 0x720009A5

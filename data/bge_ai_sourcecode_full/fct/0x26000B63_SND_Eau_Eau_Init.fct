@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_snd_pas_nutrille = SND_Request(0, 0x18000000);
+AI_TrackCurChangeNow("SND_Eau_Eau_go");  // SND_Eau_Eau_go = 0x26000B64

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 6 3 2 5 4 1 7
+
+int des_i_force_indice;  // flags 0x0008
+int des_SF_tab[100];  // flags 0x0008
+int des_f_time[100];  // flags 0x0008
+int des_SF_Help;  // flags 0x0008
+private float f_time;
+private int i_indice;
+private int i_flag_set_not_done = 1;
+
+function track2 = "Detect_o_SF_Avancement_DSFA_init";  // Detect_o_SF_Avancement_DSFA_init = 0x72000AC2

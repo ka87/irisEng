@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!OBJ_FlagsIdentityTest(0x20000))
+{
+    AI_Execute("SFX_Secundo_SFX_Secundo_Manager");  // SFX_Secundo_SFX_Secundo_Manager = 0x720054F5
+    returntrack;
+}
+if (OBJ_CapaTest(2))
+{
+    AI_Execute("SFX_Secundo_SFX_Secundo_Apparition");  // SFX_Secundo_SFX_Secundo_Apparition = 0x7200568E
+}
+else
+{
+    AI_Execute("SFX_Secundo_SFX_Secundo_Disparition");  // SFX_Secundo_SFX_Secundo_Disparition = 0x7200568D
+}

@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_action_num;
+vector tv_pied_to_pivot;
+vector tv_pied_pos;
+vector tv_pos;
+vector tv_my_pos;
+float tf_sight_offset;
+float tf_horizon_offset;
+float tf_banking_offset;
+
+if (MATH_VecNull(v_dest_sight))
+{
+    f_way_blendrotate = 0.0;
+    return;
+}
+tv_my_pos = OBJ_PosGet();
+ti_action_num = ACT_ActionGet();
+if (ti_action_num == 2 || ti_action_num == 2 + 100)
+{
+    f_way_blendrotate = MATH_FloatBlend(f_way_blendrotate, 0.25, 6.0 * TIME_GetDt());
+}
+else
+{
+    if (i_current_mode == 2 || ti_action_num == 31)
+    {
+        f_way_blendrotate = MATH_FloatBlend(f_way_blendrotate, 0.25, 8.0 * TIME_GetDt());
+    }
+    else
+    {
+        f_way_blendrotate = MATH_FloatBlend(f_way_blendrotate, 0.22, 4.0 * TIME_GetDt());
+    }
+}
+if (OBJ_CapaTest(2))
+{
+    if (o_pied_appuie != o_pied_droit)
+    {
+        o_pied_appuie = o_pied_droit;
+        f_way_blendrotate = 0.0;
+        return;
+    }
+}
+else
+{
+    if (OBJ_CapaTest(1))
+    {
+        if (o_pied_appuie != o_pied_gauche)
+        {
+            o_pied_appuie = o_pied_gauche;
+            f_way_blendrotate = 0.0;
+            return;
+        }
+    }
+    else
+    {
+        f_way_blendrotate = 0.0;
+        return;
+    }
+}
+tv_pied_pos = @o_pied_appuie OBJ_PosGet();
+tv_pied_pos += @o_pied_appuie OBJ_BankingGet() * 0.25;
+tv_pied_to_pivot = tv_my_pos - tv_pied_pos;
+tf_horizon_offset = MATH_VecDotProduct(tv_pied_to_pivot, OBJ_HorizonGet());
+tf_sight_offset = MATH_VecDotProduct(tv_pied_to_pivot, OBJ_SightGet());
+tf_banking_offset = MATH_VecDotProduct(tv_pied_to_pivot, OBJ_BankingGet());
+OBJ_BankingGeneralSet(v_dest_sight, cvector(0, 0, 1));
+if (OBJ_CapaTest(64))
+{
+    tv_pos = tv_pied_pos;
+    tv_pos += tf_horizon_offset * OBJ_HorizonGet();
+    tv_pos += tf_sight_offset * OBJ_SightGet();
+    tv_pos += tf_banking_offset * OBJ_BankingGet();
+    OBJ_PosSet(tv_pos);
+}

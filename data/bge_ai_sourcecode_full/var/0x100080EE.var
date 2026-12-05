@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x6974
+object des_o_actor_zone1 = "COL_Active_OK.gao";  // COL_Active_OK.gao = 0x100080EB
+object des_o_actor_zone2 = "COL_Active_OK.gao";  // flags 0x745F; COL_Active_OK.gao = 0x100080EB
+object des_o_actor_detec1 = "OBJ_Caisse_légère01_D1S3.gao";  // OBJ_Caisse_légère01_D1S3.gao = 0x54000243
+object des_o_actor_detec2 = "OBJ_Caisse_légère02_D1S3.gao";  // OBJ_Caisse_légère02_D1S3.gao = 0x54000244

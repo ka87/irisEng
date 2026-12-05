@@ -1,0 +1,109 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_desflags;
+object to_sally;
+
+i_reflex_action_courante_old = i_reflex_action_courante;
+i_reflex_actionitem_courante_ = i_reflex_actionitem_courante;
+i_reflex_action_desflags_old = i_reflex_action_desflags_cour;
+i_reflex_action_courante = ACT_ActionGet();
+i_reflex_actionitem_courante = ACT_ActionItemGet();
+i_reflex_action_desflags_cour = ACT_DesignFlagGet();
+f_reflex_speed_courant = DYN_SpeedGet();
+if (@"GST_Global.gao" OBJ_CustomBitsTest(16384) || @"GST_Global.gao" OBJ_CustomBitsTest(32768))  // GST_Global.gao = 0x710047BC
+{
+    i_freeze = 1;
+}
+else
+{
+    i_freeze = 0;
+}
+if (!(i_reflex_action_desflags_cour & 16))
+{
+    f_time_before_anim_attente = TIME_Get();
+    f_time_before_anim_attente_ch = f_time_before_anim_attente;
+    f_time_before_regard_aleatoir = f_time_before_anim_attente;
+    g_int_44 = 0;  // i_joy_internal_attente_action at +68; the log gives two variables that name
+    g_int_1124 = -1;  // i_joy_internal_attente_action at +4388
+    f_attente_delai = 5;
+}
+if (TIME_Elapsed(f_fight_esquive_time, 0.2))
+{
+    OBJ_FlagsControlSet(0, 16777216);
+}
+else
+{
+    OBJ_FlagsControlSet(16777216, 0);
+}
+if (current_pm_mode != 1)
+{
+    f_fight_freqmanager_speedcoef = 1.0;
+}
+if (current_pm_mode != 16)
+{
+    DYN_TractionSet(cvector(0, 0, 0));
+    COL_CrossableSet(0, 1 + 512);
+}
+if (i_reflex_action_courante != 167 && i_reflex_action_courante != 173)
+{
+    if (i_snd_cri_SA != -1)
+    {
+        SND_Destroy(i_snd_cri_SA);
+        i_snd_cri_SA = -1;
+    }
+}
+if (o_last_paffed && !OBJ_CapaTest(512))
+{
+    o_last_paffed = 0;
+    i_paf_en_cours = 0;
+}
+if (OBJ_CapaTest(1))
+{
+    if (44 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 44);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    if (44 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 44);  // univers.oin = 0x71003FF9
+    }
+}
+v_reflex_sight = OBJ_SightGet();
+if (@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC
+{
+    v_axe_sightjoy = @"GST_Global.gao" v_joy_camera_normalized;  // GST_Global.gao = 0x710047BC
+}
+else
+{
+    v_axe_sightjoy = OBJ_SightGet();
+}
+if (current_pm_mode == 1)
+{
+    if (OBJ_CapaTest(2048))
+    {
+        OBJ_CapaSet(0, 2048);
+        COL_PrioritySet(-1);
+        DYN_FlagsSet(8388608, 0);
+        f_time_repoussing = TIME_Get();
+    }
+    if (!TIME_Elapsed(f_time_repoussing, 0.35))
+    {
+        local_object_8 = OBJ_Me().des_object2;
+        local_vector_C = MATH_VecNormalize(@local_object_8 OBJ_PosGet() - OBJ_PosGet());
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), local_vector_C, 2 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10 * TIME_GetDt()));
+        DYN_FlagsSet(8388608, 0);
+    }
+    else
+    {
+        COL_PrioritySet(0);
+    }
+}
+else
+{
+    OBJ_CapaSet(0, 2048);
+}

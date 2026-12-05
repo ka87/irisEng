@@ -1,0 +1,93 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+des_f_cone /= 2;
+des_f_cone *= 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+des_f_cone = MATH_Cos(des_f_cone);
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsTypeSet(2, 0);
+des_f_dist_open *= des_f_dist_open;
+if (!des_sound_event_open_pos)
+{
+    des_sound_event_open_pos = OBJ_Me();
+}
+if (!des_sound_event_close_pos)
+{
+    des_sound_event_close_pos = OBJ_Me();
+}
+if (des_SF_porte_ouverte > 0)
+{
+    i_flag_porte_ouverte = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_porte_ouverte);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_flag_porte_ouverte = 0;
+}
+if (i_flag_porte_ouverte || des_test == 2)
+{
+    f_angle = des_f_angle_max;
+    if (des_o_contenu)
+    {
+        @des_o_contenu OBJ_FlagInactiveSet(0);
+    }
+    if (des_o_contenu1)
+    {
+        @des_o_contenu1 OBJ_FlagInactiveSet(0);
+    }
+    if (des_o_contenu2)
+    {
+        @des_o_contenu2 OBJ_FlagInactiveSet(0);
+    }
+    if (des_o_contenu3)
+    {
+        @des_o_contenu3 OBJ_FlagInactiveSet(0);
+    }
+    if (!des_axe)
+    {
+        OBJ_RotateLocalX(f_angle * des_angle_sign);
+    }
+    else
+    {
+        if (des_axe == 1)
+        {
+            OBJ_RotateLocalY(f_angle * des_angle_sign);
+        }
+        else
+        {
+            OBJ_RotateLocalZ(f_angle * des_angle_sign);
+        }
+    }
+    OBJ_CapaSet(256, 0);
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+}
+if (des_test)
+{
+    TIME_Wait(2);
+}
+if (des_test == 1)
+{
+    f_angle_speed = des_f_open_speed;
+    AI_TrackCurChangeNow("Porte_Armoire_Porte_Armoire_mode_open");  // Porte_Armoire_Porte_Armoire_mode_open = 0x72004002
+}
+else
+{
+    if (des_test == 2)
+    {
+        f_angle_speed = des_f_close_speed;
+        AI_TrackCurChangeNow("Porte_Armoire_Porte_Armoire_mode_close");  // Porte_Armoire_Porte_Armoire_mode_close = 0x72004021
+    }
+    else
+    {
+        AI_TrackCurChangeNow("Porte_Armoire_Porte_Armoire_mode_wait");  // Porte_Armoire_Porte_Armoire_mode_wait = 0x72004001
+    }
+}

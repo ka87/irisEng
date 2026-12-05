@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 256);
+if (COL_BVObjectObject(AI_MainActorGet(0)))
+{
+    local_int_8 = 0;
+    local_int_0 = @"GST_Global.gao" i_event_sound_nbr;  // GST_Global.gao = 0x710047BC
+    local_object_1C = 0;
+    local_int_4 = 0;
+    while (local_int_4 < 20 && local_int_0 > 0)
+    {
+        if (@"GST_Global.gao" f_event_sound_time[local_int_4])
+        {
+            local_int_0--;
+            if (MATH_VecDistance(@"GST_Global.gao" v_event_sound_pos[local_int_4], OBJ_PosGet()) < @"GST_Global.gao" f_event_sound_size[local_int_4])
+            {
+                local_int_8 = 1;
+                local_int_C = local_int_4;
+                local_vector_10 = @"GST_Global.gao" v_event_sound_pos[local_int_4];
+                local_object_1C = @"GST_Global.gao" o_event_sound_actor[local_int_4];
+                break;
+            }
+        }
+        local_int_4++;
+    }
+    if (local_int_8)
+    {
+        if (SF_a_mettre_a_vrai > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_a_mettre_a_vrai);  // univers.oin = 0x71003FF9
+        }
+        OBJ_CapaSet(256, 0);
+    }
+}

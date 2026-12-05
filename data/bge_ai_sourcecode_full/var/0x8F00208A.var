@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_ao_portes[20] = ("SCT_Porte_2_5.gao", "SCY_Porte_4_5.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFCFC; SCT_Porte_2_5.gao = 0x8F002094; SCY_Porte_4_5.gao = 0x8F002093
+object des_o_cacher_groupe_de = "SCT_5.gao";  // flags 0xFCFC; SCT_5.gao = 0x8F002083
+int des_i_culldoor;  // flags 0xFCFC
+object des_ao_montrer_les_secteurs[40] = ("SCT_6.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFCFC; SCT_6.gao = 0x8F0020A3
+object des_ao_visible_portes[20] = ("SCT_Porte_1_2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFC7E; SCT_Porte_1_2.gao = 0x8F002090
+object des_ao_virer_les_secteurs[40] = ("SCT_3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_3.gao = 0x8F002081

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_objet_a_tester = "PNJ_Garde_E1.gao";  // PNJ_Garde_E1.gao = 0x830002C2
+int des_capa_a_tester = 256;
+object des_o_perso_localisation = "OBJ_Barriere_Alarme_Z01-01.gao";  // OBJ_Barriere_Alarme_Z01-01.gao = 0x830002C6
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x3FC0
+int des_puissance = 3;
+float des_f_largeur = 1.9500000476837158;

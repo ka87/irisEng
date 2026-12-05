@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_BV = "SND_Musique_Apres_retrouvailles.gao";  // flags 0xFCFC; SND_Musique_Apres_retrouvailles.gao = 0x8700133B
+float f_delay = 0.10000000149011612;  // flags 0xFCFC
+float f_delay_add_min = 0.4000000059604645;  // flags 0xFCFC
+float f_delay_add_max = 0.5;  // flags 0xFCFC
+int i_SF_Stop = 3683;  // flags 0xFCFC
+float f_delay_min = 240.0;  // flags 0xFCFC
+float f_delay_max = 260.0;  // flags 0xFCFC
+int i_SF = 3307;  // flags 0xFCFC
+int i_rand_play;  // flags 0xFCFC
+float f_delay_init_min = 0.20000000298023224;  // flags 0xFCFC
+float f_delay_init_max = 0.30000001192092896;

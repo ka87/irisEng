@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_etage = 1;
+int SF_je_meurt = 2536;  // flags 0x3FC0
+int i_etat_initial = 2;  // flags 0x41F0
+float f_scale_ratio = 0.4000000059604645;
+object o_detection_BVPivot = "ZON_Sparazites.gao";  // ZON_Sparazites.gao = 0x020013F6
+int SF_je_suis_mort = 2541;
+object o_zone_de_combat_limite = "ZON_Cine_Sparazites.gao";  // ZON_Cine_Sparazites.gao = 0x02002FD3
+object o_je_saute_la = "PNJ_Cine_Sparazite_01_sauteici.gao";  // PNJ_Cine_Sparazite_01_sauteici.gao = 0x26002867

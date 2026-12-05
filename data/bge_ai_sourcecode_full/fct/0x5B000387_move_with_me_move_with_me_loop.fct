@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_delta;
+
+tv_delta = @des_o_followed OBJ_PosGet() - v_lastpos;
+tv_delta.z = 0;
+OBJ_PosSet(OBJ_PosGet() + tv_delta);
+if (des_o_sky)
+{
+    tv_delta = @des_o_followed OBJ_PosGet() - v_lastpos;
+    tv_delta.x = 0;
+    tv_delta.y = 0;
+    tv_delta.z *= 0.5;
+    @des_o_sky OBJ_PosSet(@des_o_sky OBJ_PosGet() + tv_delta);
+}
+v_lastpos = @des_o_followed OBJ_PosGet();

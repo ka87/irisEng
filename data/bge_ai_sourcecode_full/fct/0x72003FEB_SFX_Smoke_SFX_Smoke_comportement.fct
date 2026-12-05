@@ -1,0 +1,90 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+int ti_num;
+message tm_msg;
+object tao_obj[10];
+int ti_ind;
+
+table_color[0] = 0x800037B2;
+table_color[1] = 0x80003151;
+table_color[2] = 0x2006F6F0;
+table_color[3] = 0x80012865;
+if (GFX == -1)
+{
+    GFX = GFX_Add(13);
+    GFX_Seti(GFX, 13100, des_particules_buffer);
+    GFX_Seti(GFX, 13106, 50000000000);
+    GFX_MaterialSet(GFX, des_mat_gao, -1);
+    GFX_Seti(GFX, 13101, des_mat_1);
+    if (des_mat_2 != -1)
+    {
+        GFX_Seti(GFX, 13110, des_mat_2);
+    }
+    if (des_mat_3 != -1)
+    {
+        GFX_Seti(GFX, 13111, des_mat_2);
+    }
+    if (des_mat_4 != -1)
+    {
+        GFX_Seti(GFX, 13112, des_mat_4);
+    }
+    GFX_Setf(GFX, 13003, des_f_time_phase_1);
+    GFX_Setf(GFX, 13004, des_f_time_phase_2);
+    GFX_Seti(GFX, 13103, des_c_1st_color);
+    GFX_Seti(GFX, 13104, des_c_2nd_color);
+    GFX_Seti(GFX, 13105, des_c_3rd_color);
+    GFX_Seti(GFX, 13107, 0);
+    GFX_Setf(GFX, 13000, des_f_growing_speed_min);
+    GFX_Setf(GFX, 13001, des_f_growing_speed_max);
+    GFX_Setf(GFX, 13002, des_f_growing_speed_friction);
+    GFX_Setf(GFX, 13007, des_f_gravity);
+    GFX_Setv(GFX, 13203, des_v_friction);
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    GFX_Setf(GFX, 13012, des_f_time_random);
+    tv_pos = BV_MaxGet() - BV_MinGet();
+    tv_pos *= 0.5;
+    GFX_Setv(GFX, 13200, OBJ_PosGet());
+    GFX_Setv(GFX, 13207, OBJ_HorizonGet() * MATH_VecDotProduct(tv_pos, OBJ_HorizonGet()));
+    GFX_Setv(GFX, 13208, OBJ_SightGet() * MATH_VecDotProduct(tv_pos, OBJ_SightGet()));
+    GFX_Setv(GFX, 13209, OBJ_BankingGet() * MATH_VecDotProduct(tv_pos, OBJ_BankingGet()));
+    f_time_start = TIME_Get();
+}
+if (OBJ_CapaTest(256))
+{
+    GFX_Setf(GFX, 13008, des_f_gen_rate_ON);
+    GFX_Setf(GFX, 13009, des_f_ON_speed_min);
+    GFX_Setf(GFX, 13010, des_f_ON_speed_max);
+    GFX_Setf(GFX, 13005, des_f_ON_size_min);
+    GFX_Setf(GFX, 13006, des_f_ON_size_max);
+}
+else
+{
+    GFX_Setf(GFX, 13008, des_f_gen_rate_OFF);
+    GFX_Setf(GFX, 13009, des_f_OFF_speed_min);
+    GFX_Setf(GFX, 13010, des_f_OFF_speed_max);
+    GFX_Setf(GFX, 13005, des_f_OFF_size_min);
+    GFX_Setf(GFX, 13006, des_f_OFF_size_max);
+}
+GFX_Setv(GFX, 13204, @des_o_BV OBJ_SightGet() * des_f_wind);
+if (des_o_BV)
+{
+    tv_vol_min = @des_o_BV OBJ_PosGet();
+    tv_vol_min += @des_o_BV BV_MinGet();
+    tv_vol_min -= OBJ_PosGet();
+    tv_vol_max = @des_o_BV OBJ_PosGet();
+    tv_vol_max += @des_o_BV BV_MaxGet();
+    tv_vol_max -= OBJ_PosGet();
+    GFX_Setv(GFX, 13201, tv_vol_min);
+    GFX_Setv(GFX, 13202, tv_vol_max);
+}
+else
+{
+    GFX_Setv(GFX, 13201, BV_MinGet());
+    GFX_Setv(GFX, 13202, BV_MaxGet());
+}

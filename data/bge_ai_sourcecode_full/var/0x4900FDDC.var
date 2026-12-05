@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 2 3 1
+
+color c_OldColor;
+color c_Color;
+int i_SubMaterial;

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 13 2 7 1 11 8 12 10 3 4 6 5 9
+
+int des_SF_mort;
+int des_lockable;  // flags 0x0002
+float des_f_point_de_vie = 20.0;
+int des_paf_type;  // flags 0x0002
+object des_paf_transfert;
+int des_halo;  // flags 0x0002
+float des_halo_size = 30.0;
+float des_halo_extraction = 15.0;
+color des_halo_color_1 = 0xFFFFFFFF;
+color des_halo_color_2 = 0xFF0000FF;
+private int i_current_mode = -1;
+private int GFX_Halo = -1;
+private message m_msg;
+
+function track0 = "Ent_cible_Ent_cible_init";  // Ent_cible_Ent_cible_init = 0x72002C05

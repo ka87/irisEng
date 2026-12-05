@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_time = 3.0;  // flags 0x435C
+object des_o_wp = "PNJ_Garde_Detroit_WP.gao";  // flags 0xBE2D; PNJ_Garde_Detroit_WP.gao = 0x02004391
+int des_SF_inactif = 2677;  // flags 0xC120
+object des_wp_repoussing[10] = ("PNJ_Garde_Detroit_WP_00.gao", "PNJ_Garde_Detroit_WP_01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x4363; PNJ_Garde_Detroit_WP_00.gao = 0xC100D3B3; PNJ_Garde_Detroit_WP_01.gao = 0xC100D3B6
+object des_wp_cone_1 = "PNJ_Garde_Detroit_Borne_A.gao";  // flags 0x3E80; PNJ_Garde_Detroit_Borne_A.gao = 0x7200508B
+float des_f_dist_min = 500.0;  // flags 0x3BA3
+object des_wp_cone_2 = "PNJ_Garde_Detroit_Borne_B.gao";  // PNJ_Garde_Detroit_Borne_B.gao = 0x7200508C
+float des_f_dist_max = 550.0;
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72004D08

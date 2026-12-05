@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 6 16 10 20 17 11 21 22 1 7 13 2 9 3 14 18 4 23 19 5 8 12 15
+
+private object o_activateur = "_PJ_Sally.gao";  // flags 0x0009; _PJ_Sally.gao = 0x71003F5A
+float des_i_distance_action;  // flags 0x0008
+object des_o_transfert_PafUniv;  // flags 0x0008
+int des_transfer_all_paf;  // flags 0x0002
+int i_insensible_a_la_SA = 1;  // flags 0x0002
+int des_i_interdire_en_fight = 1;  // flags 0x0002
+int des_i_action = 3;  // flags 0x0002
+int des_i_evt_cycle;  // flags 0x000A
+int des_i_unbreakable;  // flags 0x000A
+private int i_nb_kick;
+int des_i_nb_kick_for_break = 1;  // flags 0x0008
+int des_SF_je_suis_active;  // flags 0x0008
+int des_SF_dois_je_m_activer;  // flags 0x0008
+int des_i_priority_jump = 20;  // flags 0x0008
+int des_i_type_of_botton;  // flags 0x000A
+text des_t_action;  // flags 0x0008
+int des_f_offsetZ_regard_sally = 1;  // flags 0x0008
+float des_f_haut_regard;
+int des_mode_info;  // flags 0x000A
+int des_i_sally_text_index = -1;  // flags 0x0008
+float des_f_duree_du_text = 2.0;  // flags 0x0008
+float des_f_coef_volume;
+message m_msg;  // flags 0x0008
+
+function track1 = "action_reaction_ar_check";  // action_reaction_ar_check = 0x9E000652
+function track2 = "action_reaction_ar_init";  // action_reaction_ar_init = 0x9E000651

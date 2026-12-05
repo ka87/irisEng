@@ -1,0 +1,138 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_last_mode == 0)
+{
+    AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_a_quai");  // aircraft_air_mode_a_quai = 0x72003B82
+}
+else
+{
+    if (i_last_mode == 1)
+    {
+        AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_accostage");  // aircraft_air_mode_accostage = 0x72003B83
+    }
+    else
+    {
+        if (i_last_mode == 2)
+        {
+            AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_debarquement");  // aircraft_air_mode_debarquement = 0x72003B85
+        }
+        else
+        {
+            if (i_last_mode == 3)
+            {
+                AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_deplacement");  // aircraft_air_mode_deplacement = 0x72003B81
+            }
+            else
+            {
+                if (i_last_mode == 7)
+                {
+                    AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_dock_in");  // aircraft_air_mode_dock_in = 0x72003B86
+                }
+                else
+                {
+                    if (i_last_mode == 8)
+                    {
+                        AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_dock_out");  // aircraft_air_mode_dock_out = 0x72003B87
+                    }
+                    else
+                    {
+                        if (i_last_mode == 4)
+                        {
+                            AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_embarquement");  // aircraft_air_mode_embarquement = 0x72003B88
+                        }
+                        else
+                        {
+                            if (i_last_mode == 5)
+                            {
+                                AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_mort");  // aircraft_air_mode_mort = 0x72003B89
+                            }
+                            else
+                            {
+                                if (i_last_mode == 6)
+                                {
+                                    AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_off");  // aircraft_air_mode_off = 0x72003B84
+                                }
+                                else
+                                {
+                                    if (i_last_mode == 9)
+                                    {
+                                        AI_CBDel(OBJ_Me(), 2, "aircraft_air_mode_docked");  // aircraft_air_mode_docked = 0x7200437D
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+if (i_current_mode == 0)
+{
+    AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_a_quai");  // aircraft_air_mode_a_quai = 0x72003B82
+}
+else
+{
+    if (i_current_mode == 1)
+    {
+        AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_accostage");  // aircraft_air_mode_accostage = 0x72003B83
+    }
+    else
+    {
+        if (i_current_mode == 2)
+        {
+            AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_debarquement");  // aircraft_air_mode_debarquement = 0x72003B85
+        }
+        else
+        {
+            if (i_current_mode == 3)
+            {
+                AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_deplacement");  // aircraft_air_mode_deplacement = 0x72003B81
+            }
+            else
+            {
+                if (i_current_mode == 7)
+                {
+                    AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_dock_in");  // aircraft_air_mode_dock_in = 0x72003B86
+                }
+                else
+                {
+                    if (i_current_mode == 8)
+                    {
+                        AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_dock_out");  // aircraft_air_mode_dock_out = 0x72003B87
+                    }
+                    else
+                    {
+                        if (i_current_mode == 4)
+                        {
+                            AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_embarquement");  // aircraft_air_mode_embarquement = 0x72003B88
+                        }
+                        else
+                        {
+                            if (i_current_mode == 5)
+                            {
+                                AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_mort");  // aircraft_air_mode_mort = 0x72003B89
+                            }
+                            else
+                            {
+                                if (i_current_mode == 6)
+                                {
+                                    AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_off");  // aircraft_air_mode_off = 0x72003B84
+                                }
+                                else
+                                {
+                                    if (i_current_mode == 9)
+                                    {
+                                        AI_CBAdd(OBJ_Me(), 2, "aircraft_air_mode_docked");  // aircraft_air_mode_docked = 0x7200437D
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bit;
+int ti_temp;
+
+TIME_Wait(0.15);
+if (switch_SF_reste_ouverte > 0)
+{
+    ti_bit = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], switch_SF_reste_ouverte);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_bit = 0;
+}
+if (switch_etat_init || ti_bit)
+{
+    if (o_activer_si_ouvert)
+    {
+        @o_activer_si_ouvert OBJ_FlagInactiveSet(0);
+    }
+    EVT_Play(0);
+    EVT_Play(1);
+    EVT_Play(2);
+    EVT_Play(3);
+    EVT_SetEnd(0);
+    EVT_SetEnd(1);
+    EVT_SetEnd(2);
+    EVT_SetEnd(3);
+    switch_etat_init = 1;
+}
+else
+{
+    EVT_Play(4);
+    EVT_Play(5);
+    EVT_Play(6);
+    EVT_Play(7);
+    EVT_SetEnd(4);
+    EVT_SetEnd(5);
+    EVT_SetEnd(6);
+    EVT_SetEnd(7);
+    switch_etat_init = 0;
+    if (a_activer_a_louverture1)
+    {
+        @a_activer_a_louverture1 OBJ_FlagInactiveSet(1);
+    }
+    if (a_activer_a_louverture2)
+    {
+        @a_activer_a_louverture2 OBJ_FlagInactiveSet(1);
+    }
+    if (a_activer_a_louverture3)
+    {
+        @a_activer_a_louverture3 OBJ_FlagInactiveSet(1);
+    }
+}
+OBJ_FlagsExtraSet(8, 0);
+OBJ_AILodSet(400);
+AI_TrackCurChangeNow("armoire_arm_go");  // armoire_arm_go = 0x7100BD49

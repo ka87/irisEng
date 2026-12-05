@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int i_orientation_du_take = 1;  // flags 0xFFFF
+int des_SF_active_on_destroy = 2733;  // flags 0xFFFF
+int des_i_object = 30;  // flags 0xFFFF
+float des_f_dist_action = 1.2000000476837158;  // flags 0xFFFF
+int des_SF_destroy_on_load = 2733;  // flags 0xFFFF
+int des_i_choix = 1;  // flags 0xFFFF
+int des_generer_un_magnet;  // flags 0xFFFF
+float f_offset_z_max = 1.0;

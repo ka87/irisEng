@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0xC0E0
+int des_i_SPFlag_associe_vrai = 2641;  // flags 0x3DCC
+object des_o_actor_capa1 = "DEC_5_01_boitelec1.gao";  // DEC_5_01_boitelec1.gao = 0x160032F4
+object des_o_actor_zone1 = "DEC_cav_sortie_atelier_5_01.gao";  // DEC_cav_sortie_atelier_5_01.gao = 0x160032E9
+int des_i_capa_etat1;
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int des_i_inventaire_interdit;

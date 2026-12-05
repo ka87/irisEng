@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    i_fight_fin = 1;
+}
+if (@"GST_Fight_Manager.gao" ao_Good_Actor[des_i_friend])  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    OBJ_Me().des_object1 = 0;
+}
+ACT_ActionSet(5);
+i_interdit_action = 1 + 4;

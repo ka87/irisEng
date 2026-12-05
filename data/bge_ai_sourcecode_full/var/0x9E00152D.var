@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 6 3 1 2 5 4
+
+object des_o_actor_to_activate;  // flags 0x0008
+object des_o_actor_who_activate;  // flags 0x0008
+int des_i_CBits_Test = 256;  // flags 0x0002
+int des_i_active_desactive = 1;  // flags 0x000A
+int des_i_visibilite = 1;  // flags 0x000A
+int des_i_change_hors_BV;  // flags 0x000A
+
+function track2 = "activateur_act_ini";  // activateur_act_ini = 0x9E00152E

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object Camera_pos_et_orientation = "CAM_course2.gao";  // CAM_course2.gao = 0xC100DE30
+object Sally_pos_et_orientation = "ZONE_B.gao";  // ZONE_B.gao = 0xC100DF61

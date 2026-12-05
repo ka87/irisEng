@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_mode = 1;  // flags 0x695F
+saveal reinit private int des_ai_special_flags_off[5] = (2002, 1003, 0, 0, 0);  // flags 0x0065
+float des_f_trans_factor = 1.5;  // flags 0x5F69
+object des_o_actor_sight = "CAM_Enigme_Ventilo_TGT.gao";  // flags 0x5F67; CAM_Enigme_Ventilo_TGT.gao = 0x10008133
+object des_o_actor_followed = "CAM_Enigme_Ventilo_TGT.gao";  // CAM_Enigme_Ventilo_TGT.gao = 0x10008133

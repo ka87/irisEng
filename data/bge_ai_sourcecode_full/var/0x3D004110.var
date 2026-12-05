@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+int des_i_auto = 1;  // flags 0x3F80
+int des_i_vala_allowed = 1;  // flags 0x3F80
+int des_i_carte_d_access = 24;  // flags 0x3F80
+float des_f_vala_distmax = 6.0;  // flags 0x3F80
+int des_i_sally_text_index = 22;  // flags 0x3F80
+int des_sound_mode = 1;  // flags 0x3F00
+int des_i_interdire_en_fight = 1;  // flags 0x3F00
+float des_delay_sans_son = 1.0;  // flags 0x3F00
+int des_SF_on_off = 3065;  // flags 0x3F80
+float des_f_agit_distmax = 0.6000000238418579;  // flags 0x3E16
+int des_i_SF_allow_special_text = 3042;  // flags 0x3E16
+int des_i_SF_mecanisme_en_fonctio = 13042;  // flags 0x3E9B
+float des_f_vala_angle = 80.0;  // flags 0x3E9B
+int des_i_action_type_peyj = 13;  // flags 0x3E16
+int i_prio_action = 1;  // flags 0x3E16
+int des_i_action_type_mili = 13;  // flags 0x3E9B
+int i_valide_courant_aussi = 1;
+object o_vala_visee = "Mini_OBJ_inter_alpha1.gao";  // Mini_OBJ_inter_alpha1.gao = 0x3D004112

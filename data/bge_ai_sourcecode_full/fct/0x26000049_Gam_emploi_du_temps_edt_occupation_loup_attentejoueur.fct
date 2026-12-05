@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_perso;
+int ti_attente;
+
+ti_attente = 0;
+if (@o_manager g_int_60)
+{
+    AI_Execute("Gam_emploi_du_temps_edt_exec_get_free_player");  // Gam_emploi_du_temps_edt_exec_get_free_player = 0x26000058
+    if (o_perso_a_attraper)
+    {
+        f_time_changetarget = TIME_Get();
+        f_time_loup_init = f_time_changetarget;
+        AI_TrackCurChangeNow("Gam_emploi_du_temps_edt_occupation_loup_poursuite");  // Gam_emploi_du_temps_edt_occupation_loup_poursuite = 0x2600004A
+    }
+    else
+    {
+        ti_attente = 1;
+    }
+}
+else
+{
+    ti_attente = 1;
+}
+if (ti_attente)
+{
+    to_perso = o_attente_list[ARR_ObjNearestOfPoint(o_attente_list[0], i_attente_nbr, OBJ_PosGet())];
+    if (OBJ_SqrDist(to_perso) < 1)
+    {
+        ACT_ActionSet(20);
+    }
+    else
+    {
+        ACT_ActionSet(29);
+        ANI_FrequencySet(0, i_fuite_frequency);
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @to_perso OBJ_PosGet() - OBJ_PosGet(), 7 * TIME_GetDt()), cvector(0, 0, 1));
+    }
+}

@@ -1,0 +1,143 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_SF;
+int i;
+
+if (ai_dialog_consequences[0] != 0)
+{
+    if (@"_PJ_Sally.gao" i_fight_on || @"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128) || (i_init_inventaire || i_current_mode == 4))  // _PJ_Sally.gao = 0x71003F5A; _PJ_Camera_Speciale.gao = 0x9E0007E2
+    {
+        AI_Execute("board_panel_bp_exec_button_valide_exit_dialogue");  // board_panel_bp_exec_button_valide_exit_dialogue = 0x9E00084D
+        return;
+    }
+    if (!i_dialog_phase)
+    {
+        OBJ_CustomBitsSet(2048, 1024);
+        i_acteur_pointe_new = 1;
+        OBJ_TextColorSet(24, 0, -1, 0);
+        OBJ_TextColorSet(25, 0, -1, 0);
+        OBJ_TextAlphaSet(0, 0, 1, 0);
+        OBJ_TextAlphaSet(3, 0, -1, 0);
+        OBJ_TextColorSet(0, 1, 2, 0);
+        OBJ_TextColorSet(3, 0, 2, 0);
+        OBJ_TextSet(26, TEXT_ToString(at_actions[18]));
+        OBJ_TextPivotSet(26, cvector(0.195, 0.295, 5) + cvector(0, -0.02, 0.05));
+        OBJ_TextFlagSet(26, 5);
+        OBJ_TextSizeSet(26, 0, -1, cvector(-1, 0, 0));
+        ai_ind_dialog_phr[0] = 16;
+        ai_ind_dialog_phr[1] = 17;
+        ai_ind_dialog_phr[2] = 18;
+        ai_ind_dialog_phr[3] = 19;
+        ai_ind_dialog_phr[4] = 20;
+        @"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+        i_dialog_phase = 1;
+        i_dialog_act_pos = 0;
+        while (i_dialog_act_pos < 5)
+        {
+            if (ai_dialog_grisage[i_dialog_act_pos] > 0)
+            {
+                ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ai_dialog_grisage[i_dialog_act_pos]);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_SF = 0;
+            }
+            if (!ti_SF)
+            {
+                break;
+            }
+            i_dialog_act_pos++;
+        }
+        if (i_dialog_act_pos == 5)
+        {
+            i_dialog_act_pos = 4;
+        }
+        i_dialog_ind_questions_max = 0;
+        ti_ind = 0;
+        while (ti_ind < 5)
+        {
+            if (ai_dialog_consequences[ti_ind])
+            {
+                i_dialog_ind_questions_max++;
+            }
+            ti_ind++;
+        }
+        i_dialog_ind_questions_max--;
+        if (i_dialog_ind_questions_max == 1 && OBJ_CapaTest(128))
+        {
+            i_dialog_1_question = 1;
+            if (i_dialog_act_pos == 1)
+            {
+                i_dialog_act_pos = 0;
+            }
+        }
+        else
+        {
+            i_dialog_1_question = 0;
+        }
+        AI_TrackChange(2, "board_panel_bp_mode_dialogue");  // board_panel_bp_mode_dialogue = 0x9E0006C3
+        local_message_C.msg_id = 30;
+        local_message_C.msg_int1 = -2;
+        local_message_C.msg_int2 = 4900;
+        local_message_C.msg_float1 = 1;
+        local_message_C.msg_vec1 = cvector(0, 0, 0);
+        local_message_C.msg_vec2 = cvector(0, 0, 0);
+        local_message_C.msg_sender = 0;
+        local_message_C.msg_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        @"TXT_Sally.gao" MSG_Send(local_message_C);  // TXT_Sally.gao = 0x7200064E
+    }
+}
+else
+{
+    if (i_dialog_phase)
+    {
+        OBJ_CustomBitsSet(0, 2048 + 1024);
+        OBJ_TextSet(ai_ind_dialog_phr[0], "");
+        OBJ_TextSet(ai_ind_dialog_phr[1], "");
+        OBJ_TextSet(ai_ind_dialog_phr[2], "");
+        OBJ_TextSet(ai_ind_dialog_phr[3], "");
+        OBJ_TextSet(ai_ind_dialog_phr[4], "");
+        OBJ_TextSet(22, "");
+        i_dialog_phase = 0;
+        i_dialog_init_choix = 1;
+        i_dialog_act_pos = 0;
+        i = i_objet_inventaire;
+        Boutonces_CurInv = i;
+        if (i == -1)
+        {
+            i = 0;
+        }
+        else
+        {
+            if (i >= Boutonces_NbInv)
+            {
+                i = Boutonces_Inv2Char[0];
+            }
+            else
+            {
+                i = Boutonces_Inv2Char[i];
+            }
+        }
+        OBJ_TextCharSet(0, 0, i);
+        OBJ_TextSizeSet(0, 0, 1, cvector(-1, 0, 0));
+        OBJ_TextAlphaSet(0, 0, 1, i_button_swap_fadeO);
+        if (Boutonces_UseCurAction != -1)
+        {
+            OBJ_TextSet(26, TEXT_ToString(at_actions[Boutonces_UseCurAction]));
+            OBJ_TextPivotSet(26, cvector(0.195, 0.295, 5));
+            OBJ_TextFlagSet(26, 5);
+            OBJ_TextSizeSet(26, 0, -1, cvector(-1, 0, 0));
+            OBJ_TextColorSet(24, 0, -1, COLOR_SetRGBA(i_button_swap_fadeT, i_button_swap_fadeT, i_button_swap_fadeT, i_button_swap_fadeT));
+            OBJ_TextColorSet(25, 0, -1, COLOR_SetRGBA(i_button_swap_fadeX, i_button_swap_fadeX, i_button_swap_fadeX, i_button_swap_fadeX));
+        }
+        else
+        {
+            OBJ_TextSet(26, "");
+        }
+        Interface_Time_fade_OFF_O = TIME_Get();
+        AI_TrackChange(2, "board_panel_bp_mode_normal");  // board_panel_bp_mode_normal = 0x6C00AD9C
+    }
+}

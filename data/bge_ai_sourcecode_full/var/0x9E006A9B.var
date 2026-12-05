@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 7 9 11 2 3 1 6 5 8 4 10
+
+int i_morph_min = 1;
+int i_morph_max = 1;
+object des_light;
+color des_color_1 = 0x00B6FCC4;
+color des_color_2 = 0x00FCE8B5;
+private int i_morph_change;
+private int i_flag_fade_off;
+private float c_color_coef;
+private color c_constant_backup;
+private color c_local_constant;
+private int i_snd = -1;
+
+function track0 = "Morph_random_mr_init";  // Morph_random_mr_init = 0x72005DF0

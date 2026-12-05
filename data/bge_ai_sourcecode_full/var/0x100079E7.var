@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_actor_activate = "H_WP_Detect_Actor.gao";  // flags 0x074C; H_WP_Detect_Actor.gao = 0x10006FA3
+int i_pivot = 1;
+object des_o_actor_1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

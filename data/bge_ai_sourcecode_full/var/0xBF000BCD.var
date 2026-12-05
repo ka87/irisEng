@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_tracked_object = "Cine_WP_Taxi.gao";  // Cine_WP_Taxi.gao = 0xBF000B8D
+optim float des_f_distance_actor;
+object des_o_startingwp = "Cine_WP_NET_SC_00.gao";  // Cine_WP_NET_SC_00.gao = 0xBF000BB0
+float des_f_speed_multiplier = 750.0;

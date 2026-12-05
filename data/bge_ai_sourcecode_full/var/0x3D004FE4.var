@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_mode_test;  // flags 0x536B
+float des_f_activation_delay = 0.10000000149011612;  // flags 0x4C4E
+int des_capa_a_tester = 256;  // flags 0x9268
+int des_mode_test3;  // flags 0x0600
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x0E0F
+int des_puissance = 3;
+optim float des_f_largeur = 6.0;
+int des_i_sf_jesuisla = 3042;

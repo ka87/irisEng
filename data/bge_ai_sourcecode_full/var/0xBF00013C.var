@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_objet_lance[5] = ("Cine_Ecrou_01.gao", "Cine_Goupille_01.gao", "Cine_Ecrou_02.gao", "Cine_Goupille_01.gao", "Cine_Ecrou_01.gao");  // Cine_Ecrou_01.gao = 0xBF000141; Cine_Goupille_01.gao = 0xBF000149; Cine_Ecrou_02.gao = 0xBF000145
+float des_f_frequence_min = 1.0;
+float des_f_frequence_max = 1.5;

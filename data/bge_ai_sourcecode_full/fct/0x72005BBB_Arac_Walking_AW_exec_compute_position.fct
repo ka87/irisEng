@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_point_C;
+vector tv_point_D;
+
+if (!i_flag_on_network)
+{
+    return;
+}
+f_link_coef += f_speed * TIME_GetDt();
+label_9:
+tf_coef = f_link_coef / f_link_length;
+if (tf_coef >= 1.0)
+{
+    if (@o_current_wp OBJ_FlagsIdentityTest(131072))
+    {
+        @o_current_wp OBJ_Destroy();
+        o_current_wp_bis = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet() - (OBJ_BankingGet() * f_plan_dist));  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+        @o_current_wp_bis OBJ_SightSet(OBJ_BankingGet());
+        f_link_length_bis = MATH_VecNorm(@o_next_wp OBJ_PosGet() - @o_current_wp OBJ_PosGet());
+        o_next_wp_bis = o_next_wp;
+    }
+    f_link_coef -= f_link_length;
+    o_current_wp = o_next_wp;
+    o_next_wp = WAY_NetNextWP(n_flying_net, o_current_wp, 0, 0);
+    f_link_length = MATH_VecNorm(@o_next_wp OBJ_PosGet() - @o_current_wp OBJ_PosGet());
+    goto label_9;
+}
+tv_point_A = @o_current_wp OBJ_PosGet();
+tv_point_B = tv_point_A;
+tv_point_B += @o_current_wp OBJ_SightGet() * (f_link_length * 0.33);
+tv_point_D = @o_next_wp OBJ_PosGet();
+tv_point_C = tv_point_D;
+tv_point_C -= @o_next_wp OBJ_SightGet() * (f_link_length * 0.33);
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+tv_point_B += tv_point_C - tv_point_B * tf_coef;
+tv_point_C += tv_point_D - tv_point_C * tf_coef;
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+tv_point_B += tv_point_C - tv_point_B * tf_coef;
+v_dest_sight = tv_point_B - tv_point_A;
+tv_point_A += v_dest_sight * tf_coef;
+OBJ_PosSet(tv_point_A);
+if (!o_current_wp_bis)
+{
+    MATH_VecSetNormalize(v_dest_sight);
+    OBJ_BankingSet(v_dest_sight);
+    return;
+}
+f_link_coef_bis += f_plan_speed * TIME_GetDt();
+label_171:
+tf_coef = f_link_coef_bis / f_link_length_bis;
+if (tf_coef >= 1.0)
+{
+    if (@o_current_wp_bis OBJ_FlagsIdentityTest(131072))
+    {
+        @o_current_wp_bis OBJ_Destroy();
+    }
+    o_current_wp_bis = o_next_wp_bis;
+    o_next_wp_bis = WAY_NetNextWP(n_flying_net, o_current_wp_bis, 0, 0);
+    f_link_coef_bis -= f_link_length_bis;
+    f_link_length_bis = MATH_VecNorm(@o_next_wp_bis OBJ_PosGet() - @o_current_wp_bis OBJ_PosGet());
+    goto label_171;
+}
+tv_point_A = @o_current_wp_bis OBJ_PosGet();
+tv_point_B = tv_point_A;
+tv_point_B += @o_current_wp_bis OBJ_SightGet() * (f_link_length_bis * 0.33);
+tv_point_D = @o_next_wp_bis OBJ_PosGet();
+tv_point_C = tv_point_D;
+tv_point_C -= @o_next_wp_bis OBJ_SightGet() * (f_link_length_bis * 0.33);
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+tv_point_B += tv_point_C - tv_point_B * tf_coef;
+tv_point_C += tv_point_D - tv_point_C * tf_coef;
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+tv_point_B += tv_point_C - tv_point_B * tf_coef;
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+v_dest_sight = MATH_VecNormalize(OBJ_PosGet() - tv_point_A);
+DBG_RenderCircle(tv_point_A, 150.0 - 30.0, v_dest_sight, 65280);
+OBJ_BankingSet(v_dest_sight);

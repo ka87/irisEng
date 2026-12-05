@@ -1,0 +1,244 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int i_MDisk;
+int index;
+int current;
+int sf;
+int i_Have;
+int nbaffiche;
+int diffaffiche;
+color col;
+vector v;
+
+i_MDisk = @"univers.oin" mdisk_possessionflags | 1;  // univers.oin = 0x71003FF9
+if (@"univers.oin" i_INV_CheatFlags & 32)  // univers.oin = 0x71003FF9
+{
+    i_MDisk = @"univers.oin" mdisk_possessionflags & ~1;  // univers.oin = 0x71003FF9
+}
+if (i_Obj_Cur == -1)
+{
+    current = @"univers.oin" objet_valeur1[27];  // univers.oin = 0x71003FF9
+    if (current < 0)
+    {
+        current = 0;
+    }
+    else
+    {
+        for (i = 0; i < i_MDisk_Number; i++)
+        {
+            if (ai_MDisk_Order[i] == current)
+            {
+                current = i;
+                break;
+            }
+        }
+        if (i == i_MDisk_Number)
+        {
+            current = 0;
+        }
+    }
+    i_Obj_Cur = current;
+}
+else
+{
+    current = i_Obj_Cur;
+}
+if (i_SubMode == 10)
+{
+    nbaffiche = 4;
+    diffaffiche = 1;
+}
+else
+{
+    nbaffiche = 8;
+    diffaffiche = 3;
+}
+if (i_Obj_First == -1)
+{
+    i_Obj_First = current - diffaffiche;
+}
+if (i_Obj_First + (nbaffiche - 1) >= i_MDisk_Number)
+{
+    i_Obj_First = i_MDisk_Number - nbaffiche;
+}
+if (i_Obj_First > current)
+{
+    i_Obj_First = current;
+}
+if (i_Obj_First + nbaffiche <= current)
+{
+    i_Obj_First = current - (nbaffiche - 1);
+}
+if (i_Obj_First < 0)
+{
+    i_Obj_First = 0;
+}
+if (i_Obj_Cur > 0)
+{
+    i_Obj_Prev = 1;
+}
+else
+{
+    i_Obj_Prev = 0;
+}
+if (i_Obj_Cur < i_MDisk_Number - 1)
+{
+    i_Obj_Next = 1;
+}
+else
+{
+    i_Obj_Next = 0;
+}
+if (i_SubMode != 10)
+{
+    if (o_CadreObject)
+    {
+        @o_CadreObject OBJ_MorphProgSet(0, 1);
+    }
+    @o_PhotoText OBJ_TextSetExt(1, 1441792 + 524288 + 17, "", cvector(0.5, 0.75, 0));
+    @o_PhotoText OBJ_TextSet(6, "");
+    @o_PhotoText OBJ_TextFlagSet(6, 16 + 256);
+    for (i = 0; i < nbaffiche; i++)
+    {
+        index = ai_MDisk_Order[i_Obj_First + i];
+        i_Have = 0;
+        if (i_MDisk & (1 << index))
+        {
+            i_Have = 1;
+        }
+        @o_PhotoText OBJ_TextInsert(6, -1, "\\p12\\) ");
+        if (!i_Have)
+        {
+            col = 2135904079;
+        }
+        else
+        {
+            if (index == 0)
+            {
+                col = 0xFF00FF00;
+            }
+            else
+            {
+                col = 0xFFFFFFFF;
+            }
+        }
+        @o_PhotoText OBJ_TextColorSet(6, i * 2, 1, col);
+        if (i_Obj_First + i == current)
+        {
+            j = i;
+            i_ObjectVisible = i_Have;
+            if (i_ObjectVisible)
+            {
+                i_Obj_Valide = index;
+                @o_PhotoText OBJ_TextSet(0, txt_ObjectInfo + (100 + index));
+                @o_PhotoText OBJ_TextDelete(0, 0, 2);
+                @o_PhotoText OBJ_TextPosSet(0, 0, 1, cvector(0, 0, 0));
+                @o_PhotoText OBJ_TextPageSet(0, 0, -1, 2, -1);
+            }
+            else
+            {
+                @o_PhotoText OBJ_TextSet(0, txt_ObjectInfo + (100 + 19));
+            }
+            @o_PhotoText OBJ_TextInsert(0, 0, " - ");
+            @o_PhotoText OBJ_TextFloatInsert(0, 0, current + 1, 0);
+            @o_PhotoText OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+            @o_PhotoText OBJ_TextColorSet(0, 0, -1, 0xFFB0A060);
+        }
+    }
+    if (!i_Obj_Prev)
+    {
+        @o_PhotoText OBJ_TextInsert(6, -1, "\\P16\\L\\b12\\AM");
+    }
+    else
+    {
+        if (!i_Obj_Next)
+        {
+            @o_PhotoText OBJ_TextInsert(6, -1, "\\P16\\L\\b14\\AM");
+        }
+        else
+        {
+            @o_PhotoText OBJ_TextInsert(6, -1, "\\P16\\L\\b1214\\AM");
+        }
+    }
+    @o_PhotoText OBJ_TextSizeSet(6, 0, -1, cvector(-1, 0, 0));
+    @o_PhotoText OBJ_TextPivotSet(6, cvector(0.244, 0.63, 0));
+    @o_PhotoText OBJ_TextFrameSet(6, 9, 32);
+    @o_PhotoText OBJ_TextFrameBorderSet(6, 0.01);
+    @o_PhotoText OBJ_TextFrameColorSet(6, 0xFFFFFFFF);
+    @o_PhotoText OBJ_TextFramePosSet(6, @o_PhotoText OBJ_TextPosGetMin(6, j * 2, 1), @o_PhotoText OBJ_TextPosGetMax(6, j * 2, 1));
+    return;
+}
+@o_PhotoText OBJ_TextSetExt(4, 1507328 + 22, txt_Gen + 170, cvector(0.97, 0.84, 0.1));
+@o_PhotoText OBJ_TextSetExt(5, 1507328 + 20, txt_Gen + 173, cvector(0.03, 0.84, 0.1));
+OBJ_TextFlagSet(13, 1044);
+for (i = 0; i < 4; i++)
+{
+    @o_PhotoText OBJ_TextSet(10 + i, "");
+    @o_PhotoText OBJ_TextEffectSeti(1, -1, 10 + i);
+}
+for (i = 0; i < nbaffiche; i++)
+{
+    if (i >= i_MDisk_Number)
+    {
+        break;
+    }
+    index = ai_MDisk_Order[i_Obj_First + i];
+    @o_PhotoText OBJ_TextSetExt(10 + i, 2031616 + 16 + 16777216, txt_ObjectInfo + (100 + index), cvector(0.1, 0.22 + (i * 0.07), 0));
+    if (index == 0)
+    {
+        @o_PhotoText OBJ_TextColorSet(10 + i, 0, 1, 0xFF00FF00);
+    }
+    if (ai_MDisk_SpecialFlag[index])
+    {
+        if (ai_MDisk_SpecialFlag[index] > 0)
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ai_MDisk_SpecialFlag[index]);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            sf = 0;
+        }
+        if (!sf)
+        {
+            sf = @o_PhotoText OBJ_TextEffectAdd(2, 10 + i, 0, 1);
+            @o_PhotoText OBJ_TextEffectSeti(sf, 0, 1);
+            @o_PhotoText OBJ_TextEffectSeti(sf, 200, 0xFF7F7F7F);
+            @o_PhotoText OBJ_TextEffectSeti(sf, 201, 0xFFCFCFCF);
+            @o_PhotoText OBJ_TextEffectSetf(sf, 250, 0.4);
+        }
+    }
+    if (i_Obj_First + i == current)
+    {
+        i_Obj_Valide = index;
+        @o_PhotoText OBJ_TextSet(1, txt_ObjectInfo + (120 + index));
+        @o_PhotoText OBJ_TextSizeSet(1, 0, -1, cvector(-1, 0, 0));
+        @o_CadreObject OBJ_MorphProgSet(3, i + 1);
+    }
+}
+if (current >= i_MDisk_Number - 1)
+{
+    if (i_Obj_Prev)
+    {
+        i = 3;
+    }
+    else
+    {
+        i = 0;
+    }
+}
+else
+{
+    if (i_Obj_Prev)
+    {
+        i = 2;
+    }
+    else
+    {
+        i = 1;
+    }
+}
+@o_CadreObject OBJ_MorphProgSet(2, i);

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_decoupage = 12;  // flags 0x7961
+int des_lightning_mode = 1;  // flags 0x3F80
+object des_o_actor_capa = "OBJ_02_WP_arc_elec01.gao";  // flags 0x5F69; OBJ_02_WP_arc_elec01.gao = 0xD0003113
+saveal reinit color des_c_color_ON_2 = 0x00FFFF74;  // flags 0x006E
+object des_o_wp_dest = "OBJ_02_WP_arc_elec02.gao";  // OBJ_02_WP_arc_elec02.gao = 0xD0003114

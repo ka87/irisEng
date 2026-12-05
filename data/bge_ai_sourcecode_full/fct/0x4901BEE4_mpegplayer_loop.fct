@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int pro;
+int end;
+int snd;
+
+if (i_Play && des_i_SND_modifier)
+{
+    snd = SND_MdFGetStatus(0);
+    if (!(snd & 4))
+    {
+        OBJ_FlagInvisibleSet(1);
+        i_Play = 0;
+        pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+        MAT_ProSeti(pro, 10, 1);
+        OBJ_CapaSet(0, 256);
+        if (des_i_sf_on_off)
+        {
+            if (des_i_sf_on_off > 0)
+            {
+                ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_on_off);  // univers.oin = 0x71003FF9
+            }
+        }
+        return;
+    }
+}
+if (i_Play && OBJ_CapaTest(8192))
+{
+    i_Play = 0;
+    pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+    MAT_ProSeti(pro, 10, 1);
+}
+if (!i_Play && OBJ_CapaTest(256))
+{
+    i_Play = 1;
+    pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+    MAT_ProSeti(pro, 10, 2);
+}
+OBJ_CapaSet(0, 256);
+OBJ_CapaSet(0, 8192);
+if (@des_o_Interrupteur OBJ_CapaTest(256) || OBJ_CapaTest(2))
+{
+    OBJ_CapaSet(0, 2);
+    if (i_Play)
+    {
+        OBJ_FlagInvisibleSet(1);
+        i_Play = 0;
+        pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+        MAT_ProSeti(pro, 10, 1);
+        SND_MdFStop(0);
+        if (des_i_sf_on_off)
+        {
+            if (des_i_sf_on_off > 0)
+            {
+                ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_on_off);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    else
+    {
+        OBJ_FlagInvisibleSet(0);
+        if (des_o_stopsound)
+        {
+            @des_o_stopsound SND_MdFStop(-1);
+            @des_o_stopsound OBJ_FlagInactiveSet(1);
+        }
+        SND_MdFPlay(0);
+        i_Play = 1;
+        pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+        MAT_ProSeti(pro, 10, 2);
+        if (des_i_sf_on_off)
+        {
+            if (des_i_sf_on_off > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_on_off);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+// declaration order: 13 5 21 23 26 16 4 22 24 17 25 27 18 6 11 1 19 7 15 2 10 20 12 8 9 3 28 14 29
+
+int des_i_water_expulse_mat = 2;
+network n_net;
+color des_c_color_1 = 0x00000600;
+color des_c_color_2 = 0x0000065E;
+object des_aircraft[10];
+object des_course_manager;
+int des_camera = 1;  // flags 0x0002
+private int i_flag_impulsion_done[11];
+private int i_flag_dans_la_gadoue[11];
+private int i_nb_wp;
+private int i_min_index[11];
+private int i_aircraft_index;
+private int i_nb_aircraft;
+private int i_flag_course;
+private int i_flag_freeze_joy;
+private float f_profondeur_max[11];
+private float f_time_reception;
+private vector v_plouf_pos[11];
+private vector v_impulsion_speed[11];
+private object o_aircraft;
+private object ao_wp[60];
+private object o_dest_wp[11];
+private float f_rotation_speed[11];
+private float f_rotation_angle[11];
+private float f_rotation_dec_angle[11];
+private float f_rotation_dec_delay[11];
+private float f_rotation_dec_time[11];
+private float f_rotation_dec_speed[11];
+private float f_rotation_dec_angle_compl[11];
+
+function track0 = "Boue_Eruptive_Boue_Eruptive_init";  // Boue_Eruptive_Boue_Eruptive_init = 0x720048BF

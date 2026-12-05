@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+int ti_SF;
+
+if (i_SF_detruite)
+{
+    if (i_SF_detruite > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_detruite);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        OBJ_Destroy();
+    }
+}
+OBJ_FlagsTypeSet(2, 0);
+OBJ_FlagsIdentitySet(32768, 0);
+tv_pos = GRID_PosGet(OBJ_PosGet());
+tv_pos.z = OBJ_PosGet().z;
+OBJ_PosSet(tv_pos);
+if (tag_etage_force == -1)
+{
+    tag_etage_force = 0;
+}
+tag_change_type = 1;
+AI_Execute("Mine_Terrestre_MT_exec_TagOn");  // Mine_Terrestre_MT_exec_TagOn = 0x26003699
+AI_TrackCurChangeNow("Mine_Terrestre_MT_wait");  // Mine_Terrestre_MT_wait = 0x26003692

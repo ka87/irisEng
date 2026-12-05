@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+OBJ_CustomBitsSet(0, 65280);
+tm_msg = MSG_Get();
+o_perso = tm_msg.msg_sender;
+i_bones_id = tm_msg.msg_int1;
+f_duree_blend = tm_msg.msg_float1;
+f_vitesse_blend = tm_msg.msg_float2;
+if (i_bones_id != -1)
+{
+    o_snap_on = @o_perso ANI_CanalObjectGet(i_bones_id);
+}
+if (@o_perso OBJ_FlagsIdentityTest(2))
+{
+    i_ok_cb = 1;
+}
+else
+{
+    i_ok_cb = 0;
+}
+if (i_ok_cb)
+{
+    AI_CBAdd(o_perso, 0, "Foule_caisses_fc_AfterBlend");  // Foule_caisses_fc_AfterBlend = 0x26001494
+}
+AI_TrackCurChangeNow("Foule_caisses_fc_go");  // Foule_caisses_fc_go = 0x260011E9

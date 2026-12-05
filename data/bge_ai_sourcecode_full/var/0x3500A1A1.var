@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+text txt_Bt4 = text(1224801733, 4);
+optim object des_o_snd_mdf = "MDisk_Board.gao";  // MDisk_Board.gao = 0x49018E96
+float des_f_maxdist_droite = 1.5;
+object des_o_camera_PHOTO = "MDisk_01_08_camera.gao";  // MDisk_01_08_camera.gao = 0x3500A1DA
+int SF_Mdisk_lu = 2654;  // flags 0x40AA
+object des_o_camera_AVI = "MDisk_01_08_camera.gao";  // flags 0x4145; MDisk_01_08_camera.gao = 0x3500A1DA
+float des_f_duree_avi = 22.0;
+float des_f_maxdist_haut = 2.200000047683716;  // flags 0xC10A
+float des_f_maxdist_bas = -1.5;  // flags 0xBFD6
+float des_f_focal_min = 0.30000001192092896;
+object des_o_micro = "Cine_Dialogues.gao";  // Cine_Dialogues.gao = 0x3500A1B6
+text txt_Bt0 = text(1224801733, 2);
+text txt_Bt1 = text(1224801733, 1);
+int des_i_interface_bottom;
+text txt_Bt2 = text(1224801733, 0);
+float des_f_maxdist_gauche = -5.0;
+text txt_Bt3 = text(1224801733, 3);

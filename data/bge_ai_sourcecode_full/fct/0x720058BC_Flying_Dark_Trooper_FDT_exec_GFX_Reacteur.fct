@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+if (OBJ_CapaTest(2))
+{
+    if (GFX_Reacteur != -1)
+    {
+        GFX_Seti(GFX_Reacteur, 13106, 0);
+        GFX_Reacteur = -1;
+    }
+    return;
+}
+if (GFX_Reacteur == -1)
+{
+    GFX_Reacteur = GFX_Add(13);
+    GFX_Seti(GFX_Reacteur, 13106, 999999999999);
+    GFX_Seti(GFX_Reacteur, 13100, 200);
+    GFX_MaterialSet(GFX_Reacteur, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Reacteur, 13101, 8);
+    GFX_Seti(GFX_Reacteur, 13110, 9);
+    GFX_Seti(GFX_Reacteur, 13111, 10);
+    GFX_Seti(GFX_Reacteur, 13112, 8);
+    GFX_Seti(GFX_Reacteur, 13103, 0xFF000000);
+    GFX_Seti(GFX_Reacteur, 13104, 0x80302010);
+    GFX_Seti(GFX_Reacteur, 13105, 0);
+    GFX_Setf(GFX_Reacteur, 13000, 0.4);
+    GFX_Setf(GFX_Reacteur, 13001, 0.8);
+    GFX_Setf(GFX_Reacteur, 13002, 0.001);
+    GFX_Setf(GFX_Reacteur, 13003, 0.5);
+    GFX_Setf(GFX_Reacteur, 13004, 0.5);
+    GFX_Setf(GFX_Reacteur, 13005, 0.05 * f_zoom);
+    GFX_Setf(GFX_Reacteur, 13006, 0.1 * f_zoom);
+    GFX_Setf(GFX_Reacteur, 13007, 0.0);
+    GFX_Setf(GFX_Reacteur, 13008, 0.005);
+    GFX_Setf(GFX_Reacteur, 13009, 1.0 * f_zoom);
+    GFX_Setf(GFX_Reacteur, 13010, 5.0 * f_zoom);
+    GFX_Setf(GFX_Reacteur, 13012, 0.75);
+    GFX_Seti(GFX_Reacteur, 13107, 0);
+    GFX_Setv(GFX_Reacteur, 13203, cvector(0.02, 0.02, 0.02));
+    GFX_Setv(GFX_Reacteur, 13205, cvector(0, 0, 0));
+    GFX_Setv(GFX_Reacteur, 13206, cvector(0, 0, 0));
+    GFX_FlagSet(GFX_Reacteur, 0, 1);
+    GFX_FlagSet(GFX_Reacteur, 2, 1);
+}
+tv_point_A = -OBJ_BankingGet() * (6.0 * f_zoom);
+tv_point_B = tv_point_A;
+tv_point_A -= cvector(f_zoom, f_zoom, f_zoom);
+tv_point_B += cvector(f_zoom, f_zoom, f_zoom);
+tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+GFX_Setv(GFX_Reacteur, 13201, tv_vol_min);
+GFX_Setv(GFX_Reacteur, 13202, tv_vol_max);
+tv_point_B = v_traction * f_speed;
+tv_point_B *= MATH_FloatMin(f_speed / 10.0, 1.0);
+GFX_Setv(GFX_Reacteur, 13204, tv_point_B);
+tv_point_A = OBJ_PosGet();
+tv_point_A -= OBJ_SightGet() * (0.55 * f_zoom);
+tv_point_A -= OBJ_BankingGet() * (0.15 * f_zoom);
+tv_point_A -= tv_point_B * TIME_GetDt();
+GFX_Setv(GFX_Reacteur, 13200, tv_point_A);

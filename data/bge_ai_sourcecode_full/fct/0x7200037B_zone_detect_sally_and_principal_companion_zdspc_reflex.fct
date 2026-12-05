@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_principal_actor = AI_MainActorGet(0);
+o_principal_companion = AI_MainActorGet(1);
+
+if (o_principal_companion == 0)
+{
+    if (COL_BVObjectObject(o_principal_actor))
+    {
+        OBJ_CapaSet(256, 0);
+    }
+    else
+    {
+        OBJ_CapaSet(0, 256);
+    }
+}
+else
+{
+    if (COL_BVObjectObject(o_principal_actor) || COL_BVObjectObject(o_principal_companion))
+    {
+        OBJ_CapaSet(256, 0);
+    }
+    else
+    {
+        OBJ_CapaSet(0, 256);
+    }
+}

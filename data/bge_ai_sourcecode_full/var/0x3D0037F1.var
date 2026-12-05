@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_distrib = "Distributeur_Pince_visuel.gao";  // flags 0xFFFF; Distributeur_Pince_visuel.gao = 0x3D0037EF
+int des_ai_prix[6] = (100, 0, 100, 100, 0, 0);  // flags 0xFFFF
+text des_at_explication[6] = (text(1912604245, 119), text(1912604245, 120), text(1912604245, 119), text(1912604245, 119), text(0, 0), text(0, 0));  // flags 0xFFFF
+object des_ao_contenu[6] = ("Distributeur_pince_obj_stark.gao", nobody, "Distributeur_pince_obj_stark02.gao", "Distributeur_pince_obj_stark01.gao", nobody, nobody);  // flags 0xFFFF; Distributeur_pince_obj_stark.gao = 0x3D0037F5; Distributeur_pince_obj_stark02.gao = 0x3D0037FD; Distributeur_pince_obj_stark01.gao = 0x3D003800
+int des_ai_son[6] = (0, 1, 0, 0, 0, 0);  // flags 0xFFFF
+text des_at_prix[6] = (text(3489672350, 43), text(3489672350, 45), text(3489672350, 43), text(3489672350, 43), text(0, 0), text(0, 0));  // flags 0xFFFF
+float des_f_offset_Z[6] = (0.0, -0.019999999552965164, 0.0, 0.0, 0.0, 0.0);  // flags 0xFFFF
+text des_at_noms[6] = (text(3489672350, 50), text(3489672350, 49), text(3489672350, 50), text(3489672350, 50), text(0, 0), text(0, 0));

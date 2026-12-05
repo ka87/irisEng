@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_f_halo_size = 2;  // flags 0x206E
+int des_i_halo_au_bout = 1;  // flags 0x6F70
+int i_type_faux = 1;  // flags 0x7964
+int des_i_halo_submat = 28;

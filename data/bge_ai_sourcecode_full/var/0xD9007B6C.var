@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_SF_Piller_en_Haut = 2501;
+object o_event = "EVT_miroir00_put.gao";  // flags 0x07DF; EVT_miroir00_put.gao = 0xD90074D6
+float f_vitesse_rotation = 0.5;
+object o_mirror = "LD_OBJ_miroir00.gao";  // flags 0x07DF; LD_OBJ_miroir00.gao = 0xD9007374
+int SV_objet_orientation_ID = 38;
+float f_offsetZ_regard_sally = 1.5;

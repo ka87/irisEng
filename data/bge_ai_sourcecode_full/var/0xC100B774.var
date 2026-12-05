@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_agit_distmax;
+int des_i_action_type_peyj = 2;
+int SF_Init_Capa_Swich_Vrai = 2177;
+object o_vala_visee = "ZONE_vala_inter1.gao";  // ZONE_vala_inter1.gao = 0xC100B776

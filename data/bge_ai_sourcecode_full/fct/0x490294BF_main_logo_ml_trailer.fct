@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+text tt_text;
+int ti_i;
+
+if (i_ModePause == 0)
+{
+    return;
+}
+if (i_PauseState == 0)
+{
+    @sound SND_MdFStop(0);
+    GFX_Del(10);
+    ti_i = GFX_AddSorted(11, 10);
+    GFX_FlagSet(ti_i, 0, 1);
+    GFX_FlagSet(ti_i, 2, 1);
+    GFX_MaterialSet(ti_i, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_i, 11100, 0);
+    GFX_Seti(ti_i, 11101, 0xFF000000);
+    GFX_Setf(ti_i, 11000, 0);
+    GFX_Setf(ti_i, 11001, 0.5);
+    GFX_Setf(ti_i, 11002, 3.5);
+    GFX_Setf(ti_i, 11003, 0.5);
+    GFX_Setf(ti_i, 11004, 0);
+    TIME_Wait(0.800000012);
+    i_PauseState = 1;
+}
+if (i_PauseState == 1)
+{
+    tt_text = TEXT_Get(0x4900FDC5, 0);
+    @texte OBJ_TextReset();
+    if (i_ModePause == 5)
+    {
+        GFX_FS_VideoStart(0x490294C0);
+    }
+    else
+    {
+        GFX_FS_VideoStart(0x610127BE);
+    }
+    i_PauseState = 2;
+}
+if (i_PauseState == 2)
+{
+    if (IO_ButtonJustPressed(0) || IO_ButtonJustPressed(9) || GFX_FS_VideoFinish())
+    {
+        // Both arms stop the video; the binary really does test and then
+        // call the same function either way (0x0062AE39, 0x0062AE40).
+        if (GFX_FS_VideoFinish())
+        {
+            GFX_FS_VideoStop();
+        }
+        else
+        {
+            GFX_FS_VideoStop();
+        }
+        @sound SND_MdFPlay(0);
+        f_Chrono = TIME_Get();
+        i_CurrentState = 0;
+        if (i_ModePause == 4 || i_ModePause == 5)
+        {
+            i_CurrentState = 402;
+        }
+        i_PauseState = 0;
+        i_ModePause = 0;
+    }
+}

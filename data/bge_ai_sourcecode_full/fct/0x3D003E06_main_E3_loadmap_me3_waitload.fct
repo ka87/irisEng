@@ -1,0 +1,168 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int temp_int;
+
+if (3250 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3250);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (!ti_sf)
+{
+    return;
+}
+if (i_map == 0)
+{
+    if (@o_capa OBJ_CapaTest(256))
+    {
+        time += TIME_GetDt();
+    }
+    if (time >= 29)
+    {
+        SND_Fade(1, 1, 0, 2);
+        SND_Fade(2, 1, 0, 2);
+        SND_Fade(3, 1, 0, 2);
+        SND_Fade(4, 1, 0, 2);
+        GFX_Del(10);
+        temp_int = GFX_AddSorted(11, 10);
+        GFX_FlagSet(temp_int, 0, 1);
+        GFX_FlagSet(temp_int, 2, 1);
+        GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+        GFX_Seti(temp_int, 11100, 0);
+        GFX_Seti(temp_int, 11101, 0xFF000000);
+        GFX_Setf(temp_int, 11000, 0);
+        GFX_Setf(temp_int, 11001, 2);
+        GFX_Setf(temp_int, 11002, 4);
+        GFX_Setf(temp_int, 11003, 0);
+        GFX_Setf(temp_int, 11004, 0);
+        TIME_Wait(3);
+        @"univers.oin" world_ID = 1004;
+        @"univers.oin" load_world = 1;
+        return;
+    }
+}
+if (i_map == 1)
+{
+    if (3251 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3251);
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        return;
+    }
+    time += TIME_GetDt();
+    if (time > 10)
+    {
+        SND_Fade(1, 1, 0, 2);
+        SND_Fade(2, 1, 0, 2);
+        SND_Fade(3, 1, 0, 2);
+        SND_Fade(4, 1, 0, 2);
+        GFX_Del(10);
+        temp_int = GFX_AddSorted(11, 10);
+        GFX_FlagSet(temp_int, 0, 1);
+        GFX_FlagSet(temp_int, 2, 1);
+        GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);
+        GFX_Seti(temp_int, 11100, 0);
+        GFX_Seti(temp_int, 11101, 0xFF000000);
+        GFX_Setf(temp_int, 11000, 0);
+        GFX_Setf(temp_int, 11001, 2);
+        GFX_Setf(temp_int, 11002, 4);
+        GFX_Setf(temp_int, 11003, 0);
+        GFX_Setf(temp_int, 11004, 0);
+        TIME_Wait(3);
+        @"univers.oin" world_ID = 1004;
+        @"univers.oin" load_world = 1;
+        return;
+    }
+}
+if (i_map == 2)
+{
+    if (3251 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3251);
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        return;
+    }
+    if (2901 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2901);
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        time += TIME_GetDt();
+    }
+    if (time > 4)
+    {
+        SND_Fade(1, 1, 0, 2);
+        SND_Fade(2, 1, 0, 2);
+        SND_Fade(3, 1, 0, 2);
+        SND_Fade(4, 1, 0, 2);
+        GFX_Del(10);
+        temp_int = GFX_AddSorted(11, 10);
+        GFX_FlagSet(temp_int, 0, 1);
+        GFX_FlagSet(temp_int, 2, 1);
+        GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);
+        GFX_Seti(temp_int, 11100, 0);
+        GFX_Seti(temp_int, 11101, 0xFF000000);
+        GFX_Setf(temp_int, 11000, 0);
+        GFX_Setf(temp_int, 11001, 2);
+        GFX_Setf(temp_int, 11002, 4);
+        GFX_Setf(temp_int, 11003, 0);
+        GFX_Setf(temp_int, 11004, 0);
+        TIME_Wait(3);
+        @"univers.oin" world_ID = 1004;
+        @"univers.oin" load_world = 1;
+        return;
+    }
+}
+if (i_map == 4)
+{
+    if (@o_capa OBJ_CapaTest(256))
+    {
+        time += TIME_GetDt();
+    }
+    if (time >= 40)
+    {
+        SND_Fade(1, 1, 0, 2);
+        SND_Fade(2, 1, 0, 2);
+        SND_Fade(3, 1, 0, 2);
+        SND_Fade(4, 1, 0, 2);
+        GFX_Del(10);
+        temp_int = GFX_AddSorted(11, 10);
+        GFX_FlagSet(temp_int, 0, 1);
+        GFX_FlagSet(temp_int, 2, 1);
+        GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);
+        GFX_Seti(temp_int, 11100, 0);
+        GFX_Seti(temp_int, 11101, 0xFF000000);
+        GFX_Setf(temp_int, 11000, 0);
+        GFX_Setf(temp_int, 11001, 2);
+        GFX_Setf(temp_int, 11002, 4);
+        GFX_Setf(temp_int, 11003, 0);
+        GFX_Setf(temp_int, 11004, 0);
+        TIME_Wait(3);
+        @"univers.oin" world_ID = 1004;
+        @"univers.oin" load_world = 1;
+        return;
+    }
+}

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 1 5 6 2 8 3 4 9 7
+
+object des_o_objet_scale;
+private vector v_cur_scale = cvector(1.0, 1.0, 1.0);
+private vector v_next_scale;
+private vector v_old_scale;
+private vector v_delta_scale;
+private float f_delai = 1.0;
+private float f_squash;
+private float f_cur_coeff = 1.0;
+private message m_msg;
+
+function track2 = "Object_Scalator_osc_init";  // Object_Scalator_osc_init = 0x3500BE0C

@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color c_color;
+vector v_speed;
+float noiseprop;
+float f_alpha;
+
+if (!des_i_nb_segments || !DYN_SpeedGet())
+{
+    return;
+}
+f_alpha = 0.5;
+if (GFX == -1)
+{
+    GFX = GFX_Add(12);
+    GFX_MaterialSet(GFX, "SFX_light&smoke.gao", 1);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX, 12100, 2);
+    GFX_Seti(GFX, 12101, 1);
+    GFX_Seti(GFX, 12102, des_i_nb_segments);
+    GFX_Seti(GFX, 12103, 1);
+    GFX_Seti(GFX, 12111, 8);
+    GFX_Setf(GFX, 12000, des_v_gravity.z);
+    GFX_Setf(GFX, 12004, 0.1);
+    GFX_Setv(GFX, 12202, cvector(0.2, 0.2, 0.2));
+    GFX_Seti(GFX, 12105, 0);
+    GFX_Seti(GFX, 12106, 0);
+    GFX_Seti(GFX, 12107, 1);
+    GFX_Setf(GFX, 12001, 0.0);
+    GFX_Setf(GFX, 12002, 1.0);
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    f_alpha = 1;
+}
+c_color = COLOR_Blend(0xFFFFFFFF, 0, f_alpha);
+v_speed = cvector(0, -DYN_SpeedGet(), 0);
+noiseprop = 0.25;
+GFX_Seti(GFX, 12104, 0);
+GFX_Seti(GFX, 12109, c_color);
+GFX_Setv(GFX, 12200, cvector(0.15, 0, 0));
+GFX_Setv(GFX, 12201, 1.0 - noiseprop * v_speed);
+GFX_Setv(GFX, 12208, noiseprop * v_speed);
+GFX_Setf(GFX, 12003, -100000000000000.0);
+GFX_Seti(GFX, 12104, 1);
+GFX_Seti(GFX, 12109, c_color);
+GFX_Setv(GFX, 12200, cvector(-0.15, 0, 0));
+GFX_Setv(GFX, 12201, 1.0 - noiseprop * v_speed);
+GFX_Setv(GFX, 12208, noiseprop * v_speed);
+GFX_Setf(GFX, 12003, -100000000000000.0);
+GFX_Setv(GFX, 12203, OBJ_HorizonGet());
+GFX_Setv(GFX, 12204, OBJ_SightGet());
+GFX_Setv(GFX, 12205, OBJ_BankingGet());
+GFX_Setv(GFX, 12206, OBJ_PosGet());
+GFX_Seti(GFX, 12103, 1);

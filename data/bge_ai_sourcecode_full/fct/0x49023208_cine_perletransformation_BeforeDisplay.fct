@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!o_Perle)
+{
+    return;
+}
+@o_Perle OBJ_DrawMaskSet(0, 0x2000000);
+@o_Halo OBJ_DrawMaskSet(0, 0x2000000);
+LIGHT_RLIDestColorSet(0xFFFF0000);
+LIGHT_RLIFactorSet(f_RLIDestFactor);

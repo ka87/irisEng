@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+vector des_v_air_friction = cvector(0.5, 0.5, 0.5);  // flags 0x0B90
+int des_seb_mode = 1;
+int des_torpille_collision;
+float des_f_target_lock_dist = 40.0;
+int des_visuel = 1;
+object des_o_target_lock[50] = ("OBJ_Mines_Big_Chenal.gao", "OBJ_Mines_Big_Chenal_Indice_00.gao", "OBJ_Mines_Big_Chenal_Indice_01.gao", "OBJ_Mines_Big_Chenal_Indice_02.gao", "OBJ_Caisse_00.gao", "OBJ_Caisse_01.gao", "OBJ_Caisse_03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_Mines_Big_Chenal.gao = 0x10003C7D; OBJ_Mines_Big_Chenal_Indice_00.gao = 0x100044FF; OBJ_Mines_Big_Chenal_Indice_01.gao = 0x100048BC; OBJ_Mines_Big_Chenal_Indice_02.gao = 0x100048C1; OBJ_Caisse_00.gao = 0x72005E2F; OBJ_Caisse_01.gao = 0x72005E34; OBJ_Caisse_03.gao = 0x72005E3E
+object des_o_target = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+float des_angle_lock = 50.0;
+int des_puissance = 2;  // flags 0x41F0
+int des_lock_target_mode = 1;
+int des_mode = 1;

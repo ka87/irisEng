@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object a_activer_a_louverture1 = "OBJ_GenerateurGant.gao";  // OBJ_GenerateurGant.gao = 0x100003F1
+optim int switch_SF_reste_ouverte = 2006;
+object a_activer_a_louverture2 = "CAM_Salle_Finale_Generale.gao";  // CAM_Salle_Finale_Generale.gao = 0xE600213E
+object switch_condition_ouverture = "WP_Lecteur_Code.gao";  // WP_Lecteur_Code.gao = 0x1000370A

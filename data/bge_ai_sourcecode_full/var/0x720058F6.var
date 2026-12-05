@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_target = "OBJ_Barriere_Gen_1_D.gao";  // OBJ_Barriere_Gen_1_D.gao = 0x63003B82

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_snd_motor_loop == -1)
+{
+    i_snd_motor_loop = SND_Request(5, 402653184);
+    SND_PlayLooped(i_snd_motor_loop);
+    f_snd_motor_freqref = SND_FreqGet(i_snd_motor_loop);
+    f_snd_motor_volref = SND_VolGet(i_snd_motor_loop);
+}
+if (i_snd_reactor_loop == -1)
+{
+    i_snd_reactor_loop = SND_Request(6, 402653184);
+    SND_Play(i_snd_reactor_loop);
+    f_snd_reactor_freqref = SND_FreqGet(i_snd_reactor_loop);
+    f_snd_reactor_volref = SND_VolGet(i_snd_reactor_loop);
+    SND_Stop(i_snd_reactor_loop);
+}
+if (i_snd_frottement == -1)
+{
+    i_snd_frottement = SND_Request(2, 402653184);
+    f_snd_frottement_freqref = SND_FreqGet(i_snd_frottement);
+}

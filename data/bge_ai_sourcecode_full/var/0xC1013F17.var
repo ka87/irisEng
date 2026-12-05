@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0xFCE0; _PJ_Sally.gao = 0x71003F5A
+object des_targetdeplacement_entree_ = "ES_lune_espace_entree_target.gao";  // flags 0xFCE0; ES_lune_espace_entree_target.gao = 0xC1013F41
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0xFCE0; _PJ_Enterprise.gao = 0x71003F3E
+int des_je_fais_aussi_sortie_de_m;  // flags 0xFCE0
+object des_pos_enterprise = "ES_lune_espace_entree.gao";  // flags 0xFCE0; ES_lune_espace_entree.gao = 0xC1013F16
+float des_distance_je_rend_le_contr = 2000.0;  // flags 0xFCE0
+int des_numero_de_l_entree = 2;  // flags 0xFCE0
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0xFCE0; _PJ_Aircraft.gao = 0x7100BBDC
+int des_sortie_cine_auto;

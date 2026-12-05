@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_cine_actor = "CINE_PEYJ_REPARLECTEUR_EVENTS.gao";  // CINE_PEYJ_REPARLECTEUR_EVENTS.gao = 0xBF000128
+object o_watch_actor = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x06F0; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_snd_nb_smd = 3;

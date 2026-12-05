@@ -1,0 +1,416 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_center;
+int ti_bit_test;
+int ti_Effect;
+int ti_val;
+int ti_lengh;
+float tf_testx;
+float tf_testy;
+int ti_defaut;
+int ti_id_req;
+int ti_SF;
+int ti_texte;
+object to_String;
+object to_obj;
+text txt_Photo;
+
+i_sally_action = -1;
+i_acteur_pointe_visible = 1;
+if (i_current_mode != 64 && i_current_mode != 32)
+{
+    o_acteur_pointe = OBJ_Me();
+}
+o_sally_contextuel = 0;
+if (i_look_info_on)
+{
+    AI_Execute("board_panel_bp_exec_look_photo_select_info");  // board_panel_bp_exec_look_photo_select_info = 0x9E000010
+    if (o_look_object != o_look_object_old)
+    {
+        f_look_time_change_target = TIME_Get();
+        f_look_time_info = TIME_Get();
+        i_look_loading = 0;
+        f_alpha_bad_photo = 0;
+        i_look_photo_target = 0;
+        i_TXT_info_ON = 0;
+    }
+    o_look_object_old = o_look_object;
+    if (o_look_object)
+    {
+        if (902 > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 902);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF)
+        {
+            tv_pos_center = @o_look_object OBJ_InfoPhotoPivotGet();
+            v_look_pos_center = tv_pos_center;
+            @o_look_object OBJ_PhotoValue(-1, ti_defaut);
+            txt_Photo = TEXT_Get(1224836942, 0);
+            i_look_loading = 0;
+            if (ti_defaut)
+            {
+                f_look_time_info = TIME_Get();
+                if (i_look_photo_text_affiche == 3)
+                {
+                    ti_id_req = SND_Request(2, 128);
+                    @"_PJ_Sally.gao" SND_Play(ti_id_req);  // _PJ_Sally.gao = 0x71003F5A
+                }
+            }
+            if (ti_defaut & 1)
+            {
+                if (i_look_photo_text_affiche != 1)
+                {
+                    i_look_photo_text_affiche = 1;
+                    if (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+                    {
+                        OBJ_TextSet(13, txt_Photo + 13);
+                        OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                        OBJ_TextFlagSet(13, 17);
+                        OBJ_TextPivotSet(13, cvector(0.5, 0.74, 0));
+                        OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                        OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                    }
+                }
+                else
+                {
+                    if (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+                    {
+                        f_alpha_bad_photo = MATH_FloatMin(1, f_alpha_bad_photo + (TIME_GetDt() * 3));
+                        OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                    }
+                    else
+                    {
+                        f_alpha_bad_photo = 0;
+                        OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                    }
+                }
+                return;
+            }
+            else
+            {
+                if (ti_defaut & 2)
+                {
+                    if (i_look_photo_text_affiche != 2)
+                    {
+                        i_look_photo_text_affiche = 2;
+                        if (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+                        {
+                            OBJ_TextSet(13, txt_Photo + 12);
+                            OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                            OBJ_TextFlagSet(13, 17);
+                            OBJ_TextPivotSet(13, cvector(0.5, 0.74, 0));
+                            OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                            OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                        }
+                    }
+                    else
+                    {
+                        if (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+                        {
+                            f_alpha_bad_photo = MATH_FloatMin(1, f_alpha_bad_photo + (TIME_GetDt() * 3));
+                            OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                        }
+                        else
+                        {
+                            f_alpha_bad_photo = 0;
+                            OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                        }
+                    }
+                    return;
+                }
+                else
+                {
+                    if (ti_defaut & 8)
+                    {
+                        if (i_look_photo_text_affiche != 4)
+                        {
+                            i_look_photo_text_affiche = 4;
+                            if (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+                            {
+                                OBJ_TextSet(13, txt_Photo + 19);
+                                OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                                OBJ_TextFlagSet(13, 17);
+                                OBJ_TextPivotSet(13, cvector(0.5, 0.74, 0));
+                                OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                                OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                            }
+                        }
+                        else
+                        {
+                            if (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+                            {
+                                f_alpha_bad_photo = MATH_FloatMin(1, f_alpha_bad_photo + (TIME_GetDt() * 3));
+                                OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                            }
+                            else
+                            {
+                                f_alpha_bad_photo = 0;
+                                OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                            }
+                        }
+                        return;
+                    }
+                }
+            }
+            if (TIME_Elapsed(f_look_time_info, 0.5) && !TIME_Elapsed(f_look_time_info, 5.5))
+            {
+                ti_bit_test = 0;
+                if (o_look_object.des_int1)
+                {
+                    if (o_look_object.des_int1 > 0)
+                    {
+                        ti_bit_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], o_look_object.des_int1);  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        ti_bit_test = 0;
+                    }
+                }
+                if (i_look_photo_text_affiche != 3)
+                {
+                    f_look_time_info = TIME_Get() - 0.6;
+                    i_TXT_info_ON = 0;
+                    i_load_init = 1;
+                }
+                i_look_photo_text_affiche = 3;
+                if (i_load_init)
+                {
+                    i_load_init = 0;
+                    f_alpha_bad_photo = 0;
+                    i_look_loading = 0;
+                    i_look_start_fade_on = 0;
+                    ti_id_req = SND_Request(1, 128);
+                    @"_PJ_Sally.gao" SND_Play(ti_id_req);  // _PJ_Sally.gao = 0x71003F5A
+                }
+                if (!ti_bit_test && (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty))  // GST_AffichageTexte.gao = 0x7100E7AC
+                {
+                    if (o_look_object.des_int3 & 0xFF000000 >> 24 == 4 || @o_look_object OBJ_InfoPhotoMissionGet() == 4)
+                    {
+                        ti_val = @o_look_object OBJ_InfoPhotoInfoGet();
+                        if (ti_val == -1)
+                        {
+                            ti_val = o_look_object.des_int3 & 255;
+                        }
+                        if (800 + ti_val > 0)
+                        {
+                            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 800 + ti_val);  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            ti_SF = 0;
+                        }
+                        if (ti_SF)
+                        {
+                            if (!i_TXT_info_ON)
+                            {
+                                i_TXT_info_ON = 1;
+                                ti_texte = @o_look_object OBJ_InfoPhotoInfoGet();
+                                if (ti_texte == -1)
+                                {
+                                    ti_texte = o_look_object.des_int3 & 255;
+                                }
+                                OBJ_TextSet(13, txt_ReportAnimals + ti_texte);
+                                txt_Photo = TEXT_Get(3489671350, 5);
+                                OBJ_TextInsert(13, -1, " \\n");
+                                OBJ_TextInsert(13, -1, txt_Photo);
+                                OBJ_TextFlagSet(13, 16);
+                                OBJ_TextPivotSet(13, cvector(0.21, 0.74, 0));
+                                OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                                OBJ_TextEffectSeti(1, -1, 13);
+                                ti_Effect = OBJ_TextEffectAdd(12, 13, 0, -1);
+                                OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+                                OBJ_TextEffectSetf(ti_Effect, 1151, 2);
+                            }
+                        }
+                        else
+                        {
+                            f_look_time_info = TIME_Get() - 1.0;
+                            if (!i_TXT_info_ON)
+                            {
+                                i_TXT_info_ON = 1;
+                                txt_Photo = TEXT_Get(3489671350, 0);
+                                OBJ_TextSet(13, txt_Photo + 232);
+                                OBJ_TextFlagSet(13, 16);
+                                OBJ_TextPivotSet(13, cvector(0.21, 0.74, 0));
+                                OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                                OBJ_TextEffectSeti(1, -1, 13);
+                                ti_Effect = OBJ_TextEffectAdd(2, 13, 0, -1);
+                                OBJ_TextEffectSeti(ti_Effect, 0, 1);
+                                OBJ_TextEffectSeti(ti_Effect, 200, 0);
+                                OBJ_TextEffectSeti(ti_Effect, 201, 0xFFFFFFFF);
+                                OBJ_TextEffectSetf(ti_Effect, 250, 0.5);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (!TEXT_IsEmpty(o_look_object.des_text1))
+                        {
+                            txt_Photo = TEXT_Get(1224836942, 0);
+                            if (!i_TXT_info_ON)
+                            {
+                                i_TXT_info_ON = 1;
+                                if (o_look_object.des_int3 & 0xFF000000 >> 24 == 1 || @o_look_object OBJ_InfoPhotoMissionGet() == 1)
+                                {
+                                    ti_texte = @o_look_object OBJ_InfoPhotoInfoGet();
+                                    if (ti_texte == -1)
+                                    {
+                                        ti_texte = o_look_object.des_int3 & 255;
+                                    }
+                                    if (ti_texte < 30 && @"univers.oin" ai_Photos[69 + ti_texte])  // univers.oin = 0x71003FF9
+                                    {
+                                        OBJ_TextSet(13, o_look_object.des_text1);
+                                    }
+                                    else
+                                    {
+                                        OBJ_TextSet(13, txt_Photo + 39);
+                                    }
+                                }
+                                else
+                                {
+                                    OBJ_TextSet(13, o_look_object.des_text1);
+                                }
+                                OBJ_TextFlagSet(13, 16);
+                                OBJ_TextPivotSet(13, cvector(0.21, 0.74, 0));
+                                OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                                OBJ_TextEffectSeti(1, -1, 13);
+                                ti_Effect = OBJ_TextEffectAdd(12, 13, 0, -1);
+                                OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+                                OBJ_TextEffectSetf(ti_Effect, 1151, 2);
+                            }
+                        }
+                        else
+                        {
+                            OBJ_TextSet(13, "");
+                            i_TXT_info_ON = 0;
+                        }
+                    }
+                }
+                else
+                {
+                    if (!TEXT_IsEmpty(o_look_object.des_text2) && (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty))  // GST_AffichageTexte.gao = 0x7100E7AC
+                    {
+                        if (!i_TXT_info_ON)
+                        {
+                            i_TXT_info_ON = 1;
+                            OBJ_TextSet(13, o_look_object.des_text2);
+                            OBJ_TextFlagSet(13, 16);
+                            OBJ_TextPivotSet(13, cvector(0.21, 0.74, 0));
+                            OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+                        }
+                    }
+                    else
+                    {
+                        OBJ_TextSet(13, "");
+                        i_TXT_info_ON = 0;
+                    }
+                }
+                if (OBJ_TextLength(13) && (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty))  // GST_AffichageTexte.gao = 0x7100E7AC
+                {
+                    OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) & ~1024);
+                }
+                else
+                {
+                    OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                }
+                i_look_photo_affiche_info = 1;
+                return;
+            }
+            else
+            {
+                if (!TIME_Elapsed(f_look_time_info, 5.5))
+                {
+                    if (!i_look_loading)
+                    {
+                        f_alpha_bad_photo = 0;
+                        i_look_loading = 1;
+                        i_look_start_fade_on = 1;
+                        i_load_init = 1;
+                        if (!(OBJ_TextFlagGet(12) & 1024))
+                        {
+                            if (!MATH_FloatNullEpsilon(f_alpha_bad_photo))
+                            {
+                                f_alpha_bad_photo = MATH_FloatMax(0, f_alpha_bad_photo - (TIME_GetDt() * 3));
+                                OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                            }
+                            else
+                            {
+                                OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                                i_look_photo_affiche_info = 0;
+                                OBJ_TextSet(13, "");
+                                i_look_photo_text_affiche = 0;
+                            }
+                        }
+                        i_TXT_info_ON = 0;
+                        OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                    }
+                    return;
+                }
+                else
+                {
+                    if (!i_load_init)
+                    {
+                        i_load_init = 1;
+                        ti_id_req = SND_Request(2, 128);
+                        @"_PJ_Sally.gao" SND_Play(ti_id_req);  // _PJ_Sally.gao = 0x71003F5A
+                        f_alpha_bad_photo = 1;
+                    }
+                    if (OBJ_TextFlagGet(12) & 1024)
+                    {
+                        i_look_loading = 0;
+                    }
+                    if (i_TXT_info_ON)
+                    {
+                        OBJ_TextEffectDel(13);
+                    }
+                    OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+                    f_alpha_bad_photo = MATH_FloatMax(0, f_alpha_bad_photo - (TIME_GetDt() * 3));
+                    OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+                    return;
+                }
+            }
+        }
+        else
+        {
+            tv_pos_center = @o_look_object OBJ_InfoPhotoPivotGet();
+            v_look_pos_center = tv_pos_center;
+            i_look_loading = 0;
+            i_look_start_fade_on = 1;
+            OBJ_TextSet(13, "");
+            i_TXT_info_ON = 0;
+            OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) & ~1024);
+            i_look_photo_text_affiche = 0;
+            return;
+        }
+    }
+    else
+    {
+        i_look_loading = 0;
+    }
+}
+if (!MATH_FloatNullEpsilon(f_alpha_bad_photo))
+{
+    f_alpha_bad_photo = MATH_FloatMax(0, f_alpha_bad_photo - (TIME_GetDt() * 3));
+    OBJ_TextColorSet(13, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, f_alpha_bad_photo));
+}
+else
+{
+    OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+    i_look_photo_affiche_info = 0;
+    OBJ_TextSet(13, "");
+    i_look_photo_text_affiche = 0;
+}
+OBJ_TextFlagSet(12, OBJ_TextFlagGet(12) | 1024);
+o_look_object = 0;
+if (i_look_photo_text_affiche == 3)
+{
+    ti_id_req = SND_Request(2, 128);
+    @"_PJ_Sally.gao" SND_Play(ti_id_req);  // _PJ_Sally.gao = 0x71003F5A
+}

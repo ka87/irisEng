@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+float tf_norm;
+float tf_vit;
+float tf_fact;
+
+if (!canmove)
+{
+    return;
+}
+tv_temp = (@des_ao_allpoints[i_cur_wp] OBJ_PosGet() + v_rand_pos) - OBJ_PosGet();
+tf_norm = MATH_VecNorm(tv_temp);
+MATH_VecSetNormalize(tv_temp);
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 4 * TIME_GetDt());
+OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));
+MATH_VecSetNorm(tv_temp, tf_norm);
+tf_vit = TIME_GetDt();
+if (tf_norm <= 0.4)
+{
+    time_att = MATH_RandFloat(1, 3);
+    delay = TIME_Get();
+    AI_TrackCurChangeNow("AR_luciole_luciole_loop");  // AR_luciole_luciole_loop = 0x3D000629
+}
+MATH_VecSetNorm(tv_temp, tf_vit);
+tf_fact = tf_norm / 20;
+if (TIME_Elapsed(delay, 0.5))
+{
+    add_vitesse1 = add_vitesse;
+    delay = TIME_Get();
+    add_vitesse.x = MATH_RandFloat(-tf_fact, tf_fact) * (4 * TIME_GetDt());
+    add_vitesse.y = MATH_RandFloat(-tf_fact, tf_fact) * (4 * TIME_GetDt());
+}
+add_vitesse1 = MATH_VecBlendRotate(add_vitesse1, add_vitesse, TIME_GetDt() * 2);
+OBJ_Move(tv_temp + add_vitesse1);
+GFX_Setv(i_idhalo, 21200, OBJ_PosGet());

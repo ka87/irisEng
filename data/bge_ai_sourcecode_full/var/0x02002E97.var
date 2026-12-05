@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_torpille_collision;
+int des_mine_mode;
+float des_f_mine_time = 4.0;
+int des_ground_collision;
+float des_f_speed = 50.0;
+int des_i_point_de_vie = 30;
+float des_f_gravity = -300.0;
+float des_f_archimede = 200.0;
+vector des_v_water_friction = cvector(2.0, 1.5, 20.0);
+int des_wall_collision;
+int des_puissance = 1;

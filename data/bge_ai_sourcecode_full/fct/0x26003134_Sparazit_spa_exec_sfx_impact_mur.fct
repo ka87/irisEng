@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int spark;
+
+spark = GFX_Add(9);
+GFX_FlagSet(spark, 0, 1);
+GFX_FlagSet(spark, 2, 1);
+GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+GFX_Setf(spark, 9001, 2);
+GFX_Setf(spark, 9002, 6);
+GFX_Setf(spark, 9003, 0.95);
+GFX_Setf(spark, 9004, 0.5);
+GFX_Setf(spark, 9005, 0.4);
+GFX_Setf(spark, 9006, 0.8);
+GFX_Setf(spark, 9007, 3);
+GFX_Setf(spark, 9008, 0.0);
+GFX_Seti(spark, 9101, 0xC0CFFEF5);
+GFX_Seti(spark, 9100, 40);
+GFX_Seti(spark, 9102, 8);
+GFX_Setv(spark, 9200, OBJ_PosGet() + cvector(0, 0, 1));
+GFX_Setv(spark, 9201, v_axe_plante_dans_mur);
+GFX_Setv(spark, 9202, cvector(0, 0, -1));

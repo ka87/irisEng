@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("INV_manager_Buttons_Select");  // INV_manager_Buttons_Select = 0x4900FE1A
+if (!i_CanSel)
+{
+    return;
+}
+if (i_CurCase == 3)
+{
+    i_Bt[0] = 13;
+    i_Bt[1] = 12;
+}
+else
+{
+    if (i_CurCase == 15)
+    {
+        i_Bt[0] = 12;
+    }
+    else
+    {
+        if (i_CurCase == 14)
+        {
+            i_Bt[0] = 13;
+        }
+    }
+}

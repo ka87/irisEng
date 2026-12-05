@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+float des_taille_plaque_sortie;  // flags 0x0080
+int Je_Suis_1_Entree_Radar = 1;  // flags 0x0BD4
+int des_ES_HH_malade = 1;  // flags 0x0080
+int i_SF_a_Changer[20] = (4115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0BD4
+object des_targetdeplacement_entree_ = "ES_151_3_In.gao";  // flags 0x0080; ES_151_3_In.gao = 0x100025BD
+object des_targetdeplacement_sortie_ = "ES_151_3_Out.gao";  // flags 0x0BD4; ES_151_3_Out.gao = 0x100025BC
+int des_i_SF_a_Changer[20] = (2530, 14115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0080
+vector v_Aircraft_pos = cvector(-55.57, 34.82, 1.83);  // flags 0x0BD4
+text Nom_De_L_Entree_Radar = text(3489673253, 10);  // flags 0x0080
+int i_Aircraft_status;  // flags 0x0BD4
+object des_pos_camera = "CAM_ES_151_3.gao";  // flags 0x0080; CAM_ES_151_3.gao = 0x10002620
+float des_distance_je_rend_le_contr = 25.0;  // flags 0x0BD4
+int des_numero_de_l_entree = 3;  // flags 0x0080
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0BD4; _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 3;  // flags 0x0080
+int i_force_change_status = 1;  // flags 0x0BD4
+float des_distance_je_change_de_map = 30.0;  // flags 0x0080
+int des_vers_map_numero = 151;

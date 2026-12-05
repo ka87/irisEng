@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_tete = "bs1_head.gao";  // flags 0x40AF; bs1_head.gao = 0x62000D9E
+object des_o_piedD = "bs1_piedD.gao";  // flags 0xBC13; bs1_piedD.gao = 0x62000D68
+object des_o_cuisseD = "bs1_cuisseD.gao";  // bs1_cuisseD.gao = 0x62000D65
+object des_o_jambeD = "bs1_jambeD.gao";  // flags 0x40A0; bs1_jambeD.gao = 0x62000D66
+object des_o_piedG = "bs1_piedG.gao";  // flags 0x3E4C; bs1_piedG.gao = 0x62000D61
+object des_o_cuisseG = "bs1_cuisseG.gao";  // flags 0x3C23; bs1_cuisseG.gao = 0x62000D5F
+object des_o_jambeG = "bs1_jambeG.gao";  // bs1_jambeG.gao = 0x62000D60
+object des_o_epauleD = "bs1_epauleD.gao";  // bs1_epauleD.gao = 0x62000D64
+object des_o_epauleG = "bs1_epauleG.gao";  // bs1_epauleG.gao = 0x62000D5E

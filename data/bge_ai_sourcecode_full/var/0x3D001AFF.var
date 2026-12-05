@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_numzones = 4;
+object des_ao_allzones[50] = ("GP_1.gao", "GP_2.gao", "GP_3.gao", "GP_4.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0B56; GP_1.gao = 0x3D001AFD; GP_2.gao = 0x3D001B0A; GP_3.gao = 0x3D001B0B; GP_4.gao = 0x3D001B0C
+object des_ao_allgp[50] = ("PNJ_Domz_Sansue.gao", "GST_Meteor_Manager.gao", "PNJ_Domz_Sansue.gao", "PNJ_Domz_Sansue.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Domz_Sansue.gao = 0x72005262; GST_Meteor_Manager.gao = 0x3D001B01
+int des_i_numgp = 2;

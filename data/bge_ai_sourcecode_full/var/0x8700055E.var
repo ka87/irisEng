@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float f_temps_pause_Max = 6.0;  // flags 0x5F72
+float f_heure_fin = 17.0;
+int i_nb_track = 4;  // flags 0x7461
+float f_heure_deb = 8.0;  // flags 0x7478
+float f_temps_pause_min = 4.0;

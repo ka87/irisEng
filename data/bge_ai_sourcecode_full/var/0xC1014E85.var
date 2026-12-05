@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+saveal object des_sally = "_PJ_Sally.gao";  // flags 0x00CC; _PJ_Sally.gao = 0x71003F5A
+saveal object des_pos_militaire = "ES_Mdisk_pos_HH.gao";  // flags 0x00D2; ES_Mdisk_pos_HH.gao = 0xC10143FE
+saveal object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x00D8; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+saveal reinit object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x00F2; _PJ_Enterprise.gao = 0x71003F3E
+saveal reinit optim object des_pos_target = "_PJ_Sally.gao";  // flags 0x016C; _PJ_Sally.gao = 0x71003F5A
+save private optim int des_entree_cine_auto;  // flags 0x019B
+saveal private optim int des_je_fais_aussi_sortie_de_m;  // flags 0x01C3
+int des_mode_checkpoint = 1;  // flags 0x02B7
+object des_pos_camera = "CAM_accostage_araignee.gao";  // flags 0x02F9; CAM_accostage_araignee.gao = 0xC1013C52
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x0336; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 7;  // flags 0x0346
+object des_pos_sally = "ES_checkpoint_accostage_spider.gao";  // flags 0x0358; ES_checkpoint_accostage_spider.gao = 0xC1014E84
+object des_pos_peyj = "ES_Mdisk_pos_P.gao";  // flags 0x041C; ES_Mdisk_pos_P.gao = 0xC10143FF
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0437; _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x0463; _PJ_Sally.gao = 0x71003F5A
+object des_pos_aircraft = "WP_ZON_DOCK.gao";  // flags 0x046B; WP_ZON_DOCK.gao = 0x72005A08
+int i_Collision_Pivot = 1;  // flags 0x04BA
+int des_sortie_cine_auto;

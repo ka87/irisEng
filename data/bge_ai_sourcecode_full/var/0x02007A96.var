@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_perso_capa = "_PJ_Sally.gao";  // flags 0x3DCC; _PJ_Sally.gao = 0x71003F5A
+int i_capa = 1;  // flags 0x4040
+int des_capa_a_faux = 1;

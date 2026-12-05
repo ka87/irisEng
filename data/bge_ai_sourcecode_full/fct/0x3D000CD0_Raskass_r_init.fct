@@ -1,0 +1,107 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+float tf_bv;
+int ti_val;
+
+if (des_i_animal == -1)
+{
+    ti_val = 31 + des_i_mode;
+}
+else
+{
+    ti_val = des_i_animal;
+}
+local_int_10 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_C = 0; local_int_C < @"INV_manager.gao" i_Animals_Nb; local_int_C++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_C] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_C == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = des_i_etage << 8 + ti_val;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+if (i_sound_nage != -1)
+{
+    SND_Destroy(i_sound_nage);
+    i_sound_nage = -1;
+}
+if (2718 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_FlagInvisibleSet(1);
+    returntrack;
+}
+OBJ_FreezeModifier(20, 0);
+OBJ_FlagInvisibleSet(0);
+OBJ_Me().des_flags = 1 << 6;
+to_obj = des_o_followed;
+if (!to_obj)
+{
+    to_obj = AI_MainActorGet(0);
+}
+TIME_Wait(0.5);
+if (OBJ_CapaTest(256))
+{
+    for (local_int_C = 0; local_int_C < @"INV_manager.gao" i_Animals_Nb; local_int_C++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_C] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" i_Animals_Nb--;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ao_Animals[local_int_C] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ai_AnimalsData[local_int_C] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+            break;
+        }
+    }
+    OBJ_Destroy();
+}
+if (des_i_mode != 1)
+{
+    to_obj = ANI_CanalObjectGet(0);
+    @to_obj OBJ_FlagsIdentitySet(64, 0);
+    to_obj.des_int3 = 4 << 24 + 31;
+    to_obj.des_flags |= 1 << 6;
+    to_obj.des_float1 = 0;
+    to_obj.des_float2 = 1;
+    MAT_MT_EnableLevel(369113225, 0, 1);
+    MAT_MT_EnableLevel(369113225, 1, 0);
+    OBJ_ZoomSet(0.8);
+}
+else
+{
+    MAT_MT_EnableLevel(369113225, 0, 0);
+    MAT_MT_EnableLevel(369113225, 1, 1);
+}
+if (des_i_mode != 1)
+{
+    tf_bv = des_f_hauteur * 3;
+    BV_MinSet(cvector(-tf_bv, -tf_bv, -tf_bv));
+    BV_MaxSet(cvector(tf_bv, tf_bv, tf_bv));
+}
+OBJ_FlagInvisibleSet(1);
+i_etat = 0;
+i_can_jump = 1;
+f_time_alea_etat = MATH_RandFloat(1, 3);
+f_time_alea_init = MATH_RandFloat(0, 100);
+if (des_i_mode != 1)
+{
+    TIME_Wait(5);
+}
+AI_TrackCurChangeNow("Raskass_r_attend_zone");  // Raskass_r_attend_zone = 0x3D000CD6

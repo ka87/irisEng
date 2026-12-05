@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+text des_t_take = text(2650800130, 2);  // flags 0x5F74
+save reinit private int i_orientation_du_take = 1;
+int des_SF_active_on_destroy = 2031;  // flags 0x6163
+saveal reinit float des_f_angle_action = 0.800000011920929;  // flags 0x0072
+private int des_i_object = 29;  // flags 0x0009
+float des_f_dist_action = 1.2999999523162842;  // flags 0x5F64
+save reinit int des_SF_destroy_on_load = 2031;  // flags 0x0032
+int des_i_choix = 1;  // flags 0x5F66
+saveal reinit int des_generer_un_magnet;  // flags 0x006E
+int i_prio_add = 2;

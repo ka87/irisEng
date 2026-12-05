@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+network n_net = "waylink_NET_Pompier_WP_00.gao";  // waylink_NET_Pompier_WP_00.gao = 0x72005351

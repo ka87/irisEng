@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int i_rotate_axis = 1;  // flags 0xFC6A
+int des_i_oriente_a_linit;  // flags 0xFC56
+vector v_direction = cvector(10.0, 10.0, 20.0);  // flags 0xFC44
+float f_speed_min = 10.0;  // flags 0xFC1A
+float f_speed_max = 10.0;  // flags 0xFCF8
+float f_init_rot_speed_max = 15.0;  // flags 0xFCF8
+vector v_gravity = cvector(0.0, 0.0, -20.0);

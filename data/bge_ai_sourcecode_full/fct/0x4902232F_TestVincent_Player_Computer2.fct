@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float angle;
+vector v;
+float blend;
+int i_Level;
+int paletnb;
+int reussite;
+
+if (i_Mode == 2)
+{
+    i_Level = 3 + (i_CompLevel[i_Player] * 5);
+    if (i_CompLevel[i_Player] == 3)
+    {
+        i_Level = 100;
+    }
+}
+else
+{
+    i_Level = i_CompLevel[i_Player];
+}
+if (f_CompWait[i_Player] <= 0)
+{
+    paletnb = i_PaletNb0;
+    if (i_Player == 1)
+    {
+        paletnb = 8 - paletnb;
+    }
+    reussite = i_Level * 5 + (paletnb - 4 * 5) + (i_CompParam[i_Player] * 3);
+    if (reussite < 60)
+    {
+        i_CompParam[i_Player]++;
+        f_CompError[i_Player] = MATH_RandFloat(0.15, 0.25);
+        if (v_ChoosePos[i_Player].x - v_Offset.x > 0)
+        {
+            f_CompError[i_Player] = -f_CompError[i_Player];
+        }
+    }
+    else
+    {
+        i_CompParam[i_Player]--;
+        f_CompError[i_Player] = 0;
+    }
+    if (i_Level == 100)
+    {
+        AI_Execute("TestVincent_Compute_GoodOrient1");  // TestVincent_Compute_GoodOrient1 = 0x4902106D
+        f_CompWait[i_Player] = 0.01;
+    }
+    else
+    {
+        angle = MATH_RandFloat(0, 6.28318501);  // gold's constant; 2*pi rounded, not the nearest float
+        v_Orient[i_Player] = cvector(MATH_Cos(angle), MATH_Sin(angle), 0);
+        f_CompWait[i_Player] = MATH_RandFloat(0.3, 0.5);
+        f_CompWait[i_Player] += 0.01 * (16 - i_Level);
+    }
+}
+else
+{
+    f_CompWait[i_Player] -= TIME_GetDt();
+    if (f_CompWait[i_Player] < 0)
+    {
+        if (i_PaletSel[i_Player] >= 0 && i_PaletSel[i_Player] < 8)
+        {
+            @ao_Palet[i_PaletSel[i_Player]] DYN_SpeedSetVector(v_Orient[i_Player] * 3);
+            local_int_20 = SND_Request(0, 128 + 402653184);
+            @ao_Palet[i_PaletSel[i_Player]] SND_Play(local_int_20);
+        }
+        f_Str[i_Player] = 0;
+        i_PaletOldSel[i_Player] = i_PaletSel[i_Player];
+        i_PaletSel[i_Player] = -1;
+        i_PlayerState[i_Player] = 0;
+        f_Delay[i_Player] = 1.5;
+    }
+    else
+    {
+        v = v_Orient[i_Player];
+        v_ChoosePos[i_Player].x += f_CompError[i_Player];
+        AI_Execute("TestVincent_Compute_GoodOrient1");  // TestVincent_Compute_GoodOrient1 = 0x4902106D
+        v_ChoosePos[i_Player].x -= f_CompError[i_Player];
+        v_CompOrient[i_Player] = v_Orient[i_Player];
+        blend = 0.3 + (0.04 * i_Level);
+        v_Orient[i_Player] = MATH_VecBlendRotate(v, v_CompOrient[i_Player], blend);
+    }
+}

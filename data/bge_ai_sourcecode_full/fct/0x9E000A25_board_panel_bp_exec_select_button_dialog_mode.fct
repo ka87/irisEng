@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (@"GST_Global.gao" o_acteur_cine_actif || @"GST_Global.gao" o_acteur_blabla_actif)  // GST_Global.gao = 0x710047BC
+{
+    OBJ_CustomBitsTest(1024);
+    DBG_TraceString("Ciné qui fait sortir");
+}
+if (929 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 929);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (IO_ButtonJustPressed(0))
+{
+    if (OBJ_TextEffectGeti(-1, ai_ind_dialog_phr[0]) == -1)
+    {
+        AI_Execute("board_panel_bp_exec_button_valide_suite_dialogue");  // board_panel_bp_exec_button_valide_suite_dialogue = 0x9E000847
+    }
+    else
+    {
+        OBJ_TextEffectSeti(1, -1, ai_ind_dialog_phr[0]);
+    }
+    returntrack;
+}
+else
+{
+    if (((IO_ButtonJustPressed(1) || IO_ButtonJustPressed(2)) && !ti_SF) || OBJ_CustomBitsTest(1024))
+    {
+        OBJ_CustomBitsSet(0, 1024);
+        AI_Execute("board_panel_bp_exec_button_valide_exit_dialogue");  // board_panel_bp_exec_button_valide_exit_dialogue = 0x9E00084D
+        returntrack;
+    }
+}

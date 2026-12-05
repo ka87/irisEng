@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 8 5 12 7 11 6 1 10 4 3 9 2
+
+int des_SF_alim;
+object des_qui_mactive;
+float des_f_rotation_speed;  // flags 0x0008
+float des_f_inertie = 1.0;  // flags 0x0008
+float des_f_forceducoup = 80.0;  // flags 0x0008
+float f_vitesse_rotation = 0.029999999329447746;  // flags 0x0008
+float des_duree_capa_vrai;  // flags 0x0008
+int SV_objet_orientation_ID = -1;  // flags 0x0008
+float f_rayon_activation_paf;  // flags 0x0008
+private float f_time_paf;
+private float f_angle;
+private int i_instance_son = -1;
+
+function track2 = "ventilateur_ve_init";  // ventilateur_ve_init = 0x7100BEB2

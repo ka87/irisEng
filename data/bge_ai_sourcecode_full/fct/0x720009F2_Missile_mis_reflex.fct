@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_paf_inerte;
+vector tv_reaction;
+
+if (des_f_life_time > 0 && TIME_Elapsed(f_time_start, des_f_life_time))
+{
+    AI_TrackChange(2, "Missile_mis_explosion");  // Missile_mis_explosion = 0x720009F4
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_paf_inerte = m_msg.msg_int1 & 7;
+        if (ti_paf_inerte > 1)
+        {
+            if (i_current_mode == 2)
+            {
+                tv_reaction = m_msg.msg_vec1;
+                MATH_VecSetHorzNormalize(tv_reaction);
+                DYN_SpeedSetVector(DYN_SpeedGetVector() + (tv_reaction * 10));
+            }
+        }
+        if (ti_paf_inerte > 4)
+        {
+            AI_TrackChange(2, "Missile_mis_explosion");
+        }
+    }
+    else
+    {
+        if (m_msg.msg_id == 10)
+        {
+            m_msg.msg_id = 21;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 0;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_float1 = 0;
+            m_msg.msg_float2 = 0;
+            m_msg.msg_vec1 = cvector(0, 0, 0);
+            m_msg.msg_vec2 = cvector(0, 0, 0);
+            @"_PJ_Sally.gao" MSG_Send(m_msg);  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+    m_msg = MSG_Get();
+}

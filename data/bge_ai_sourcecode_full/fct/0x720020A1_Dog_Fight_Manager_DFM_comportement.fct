@@ -1,0 +1,129 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_val;
+int ti_indice_ami;
+int ti_indice_ennemi;
+object to_sender;
+object to_last_main_actor;
+
+if (des_gameplay_manager)
+{
+    if (2789 > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (!ti_val)
+    {
+        OBJ_Reinit(1);
+    }
+}
+if (des_gameplay_manager == 0 && ao_ami[0] != AI_MainActorGet(0))
+{
+    to_last_main_actor = ao_ami[0];
+    ao_ami[0] = AI_MainActorGet(0);
+    for (ti_i = 0; ti_i < i_ennemi_nb; ti_i++)
+    {
+        if (ao_ennemi_cible[ti_i] == to_last_main_actor)
+        {
+            m_msg.msg_id = 16;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = ao_ami[0];
+            @g_object_1BC[ti_i] MSG_Send(m_msg);
+            ao_ennemi_cible[ti_i] = ao_ami[0];
+        }
+    }
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    to_sender = m_msg.msg_sender;
+    ti_indice_ami = ARR_ObjSearch(ao_ami[0], i_ami_nb, to_sender);
+    ti_indice_ennemi = ARR_ObjSearch(ao_ennemi[0], i_ennemi_nb, to_sender);
+    if (m_msg.msg_id == 43)
+    {
+        if (ti_indice_ami != -1 && ti_indice_ami)
+        {
+            if (des_gameplay_manager == 0)
+            {
+                i_ami_nb--;
+                ao_ami[ti_indice_ami] = ao_ami[i_ami_nb];
+                ao_ami_cible[ti_indice_ami] = ao_ami_cible[i_ami_nb];
+                ao_ami[i_ami_nb] = 0;
+                ao_ami_cible[i_ami_nb] = 0;
+            }
+            for (ti_i = 0; ti_i < i_ennemi_nb; ti_i++)
+            {
+                if (ao_ennemi_cible[ti_i] == to_sender)
+                {
+                    m_msg.msg_id = 16;
+                    m_msg.msg_sender = OBJ_Me();
+                    m_msg.msg_gao = ao_ami[0];
+                    @g_object_1BC[ti_i] MSG_Send(m_msg);
+                    ao_ennemi_cible[ti_i] = ao_ami[0];
+                }
+            }
+        }
+        else
+        {
+            if (ti_indice_ennemi != -1)
+            {
+                if (des_gameplay_manager == 0)
+                {
+                    i_ennemi_nb--;
+                    ao_ennemi[ti_indice_ennemi] = ao_ennemi[i_ennemi_nb];
+                    ao_ennemi_cible[ti_indice_ennemi] = ao_ennemi_cible[i_ennemi_nb];
+                    ao_ennemi[i_ennemi_nb] = 0;
+                    ao_ennemi_cible[i_ennemi_nb] = 0;
+                }
+                for (ti_i = 0; ti_i < i_ami_nb; ti_i++)
+                {
+                    if (i_ennemi_nb && ao_ami_cible[ti_i] == to_sender)
+                    {
+                        m_msg.msg_id = 16;
+                        m_msg.msg_sender = OBJ_Me();
+                        m_msg.msg_gao = ao_ennemi[i_ennemi_nb - 1];
+                        @g_object_BC[ti_i] MSG_Send(m_msg);
+                        ao_ami_cible[ti_i] = ao_ennemi[i_ennemi_nb - 1];
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (m_msg.msg_id == 16)
+        {
+            if (ti_indice_ami != -1)
+            {
+                m_msg.msg_sender = OBJ_Me();
+                m_msg.msg_gao = ao_ennemi[i_next_enemy_index];
+                m_msg.msg_int1 = 16639;
+                m_msg.msg_int2 = 0;
+                @to_sender MSG_Send(m_msg);
+                ao_ami_cible[ti_indice_ami] = ao_ennemi[i_next_enemy_index];
+                i_next_enemy_index = MATH_Modulo(i_next_enemy_index + 1, i_ennemi_nb);
+            }
+            else
+            {
+                if (ti_indice_ennemi != -1)
+                {
+                    m_msg.msg_sender = OBJ_Me();
+                    m_msg.msg_gao = ao_ami[i_next_friend_index];
+                    m_msg.msg_int1 = 65280;
+                    m_msg.msg_int2 = 1;
+                    @to_sender MSG_Send(m_msg);
+                    ao_ennemi_cible[ti_indice_ennemi] = ao_ami[i_next_friend_index];
+                    i_next_friend_index = MATH_Modulo(i_next_friend_index + 1, i_ami_nb);
+                }
+            }
+        }
+    }
+    m_msg = MSG_Get();
+}

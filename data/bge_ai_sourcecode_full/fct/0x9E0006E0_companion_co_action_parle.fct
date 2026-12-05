@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind_text;
+int ti_ind;
+int ti_action;
+message tmes_rec;
+
+co_current_mode = 14;
+if (@"univers.oin" Perso_ID_status[des_i_friend] == 1)  // univers.oin = 0x71003FF9
+{
+    i_interdit_action = 1 + 2 + 8;
+}
+else
+{
+    i_interdit_action = 2;
+}
+f_time_regardeVide = 0;
+f_time_regardeSally = 0;
+ti_action = ACT_ActionGet();
+if (DYN_SpeedGet() >= 0.01)
+{
+    ACT_ActionSet(9);
+}
+else
+{
+    if (ti_action == 0 || (ti_action == 29 || (ti_action == 30 || (ti_action == 33 || (ti_action == 31 || ti_action == 32)))))
+    {
+        ACT_ActionSet(9);
+    }
+}
+if (@"GST_Global.gao" i_mise_a_jour_des_SF)  // GST_Global.gao = 0x710047BC
+{
+    if (TIME_Elapsed(f_dialog_time_start, 0.5))
+    {
+        i_crypt_action = 0;
+        i_interdit_action = 0;
+        tmes_rec.msg_id = 0;
+        tmes_rec.msg_float2 = 0;
+        am_recieved[0] = tmes_rec;
+        co_current_mode = co_old_mode;
+        f_time = TIME_Get();
+        AI_TrackChange(2, f_speak_back);
+    }
+    return;
+}
+if (ACT_ActionIsTransition() && ACT_ActionGetTransition() == 9 || (ti_action == 9 || ti_action == 5))
+{
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet(), 0.2), cvector(0, 0, 1));  // _PJ_Sally.gao = 0x71003F5A
+}
+if (!@"GST_Board_panel.gao" ai_dialog_consequences[0])  // GST_Board_panel.gao = 0x6C00AD97
+{
+    ti_ind_text = 0;
+    ti_ind = 0;
+    while (ti_ind_text < 5)
+    {
+        @"GST_Board_panel.gao" ai_dialog_consequences[ti_ind_text] = 0;  // GST_Board_panel.gao = 0x6C00AD97
+        if (ai_current_positions[ti_ind_text] > -1)
+        {
+            @"GST_Board_panel.gao" at_dialog_questions[ti_ind] = at_questions[ai_current_positions[ti_ind_text]];  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" at_dialog_reponses[ti_ind] = at_answers[ai_current_positions[ti_ind_text]];  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" ai_dialog_consequences[ti_ind] = ai_consequences[ai_current_positions[ti_ind_text]];  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" ai_dialog_grisage[ti_ind] = ai_grisage[ai_current_positions[ti_ind_text]];  // GST_Board_panel.gao = 0x6C00AD97
+            ti_ind++;
+        }
+        ti_ind_text++;
+    }
+    @"GST_Board_panel.gao" OBJ_CapaSet(128, 0);  // GST_Board_panel.gao = 0x6C00AD97
+}

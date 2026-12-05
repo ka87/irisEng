@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x0BB6
+float des_f_min_mgs = -5.0;  // flags 0x0BE6
+float des_f_max_mgs = 5.0;
+float des_f_dist_mgs = 0.800000011920929;
+int des_i_mode = 5;
+int des_i_axis_sens = 1;

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+save private int des_i_SPFlag_associe_vrai = 2052;  // flags 0x001D
+save reinit private int des_i_cine_type = 6;  // flags 0x0035
+private int des_i_look_interdit;  // flags 0x008B
+saveal private object des_o_actor_capa1 = "_PJ_Camera_Speciale.gao";  // flags 0x00C7; _PJ_Camera_Speciale.gao = 0x9E0007E2
+saveal int des_i_capa_test1 = 128;  // flags 0x00D6
+saveal object des_o_actor_zone1 = "CINE_ARRIVEE_BIGBOSS_EVENTS.gao";  // flags 0x00DC; CINE_ARRIVEE_BIGBOSS_EVENTS.gao = 0x3500A28D
+saveal reinit int des_i_SndMdf_Ambiance;  // flags 0x00F2
+saveal private optim float des_f_tempo = 0.5;  // flags 0x014F
+saveal reinit optim float des_f_aire_visibilite = 0.20000000298023224;  // flags 0x017A
+saveal optim object des_o_actor_visible1 = "Cine_Garde_Decor.gao";  // flags 0x01CC; Cine_Garde_Decor.gao = 0x10000F50
+int des_i_specialFlag_test2 = 2033;

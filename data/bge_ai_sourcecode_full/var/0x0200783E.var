@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_capa_actor = "LD_C_detect_alarme_switch.gao";  // flags 0x3EC8; LD_C_detect_alarme_switch.gao = 0x020063C0
+int des_snap_sally_Z;  // flags 0x3EFE
+object des_o_borne_Z_min = "LD_C_Turret_WPdown.gao";  // flags 0x3EFE; LD_C_Turret_WPdown.gao = 0x02007842
+object des_o_borne_Z_max = "LD_C_Turret_WPup.gao";  // flags 0x3EFE; LD_C_Turret_WPup.gao = 0x02007841
+object des_o_laser = "DUP_Gardien_Laser.gao";  // flags 0x3EFE; DUP_Gardien_Laser.gao = 0x02006270
+float des_zoom = 0.11999999731779099;
+float des_oscillation_speed = 0.5;

@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_temp;
+
+AI_Execute("sfx_bouclier_phare_sbp_exec_pos");  // sfx_bouclier_phare_sbp_exec_pos = 0x3D002D64
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    tv_temp = OBJ_PosGet() + cvector(0, 0, 34.0);
+    GFX_Setv(des_ai_eclaire[ti_i], 2200, tv_temp);
+    GFX_Setv(des_ai_eclaire[ti_i], 2201, des_v_pos[ti_i]);
+    GFX_Setv(i_idhalo1[ti_i], 21200, tv_temp);
+    GFX_Setf(i_idhalo1[ti_i], 21000, MATH_RandFloat(5.0, 10.0));
+    GFX_Setv(i_idhalo[ti_i], 21200, des_v_pos[ti_i]);
+    GFX_Setf(i_idhalo[ti_i], 21000, MATH_RandFloat(12.0, 15.0));
+}
+if (i_cine)
+{
+    des_f_time2 = 100000.0;
+}
+if ((i_cine && !OBJ_CapaTest(2)) || (!i_cine && !TIME_Elapsed(f_time, des_f_time2)))
+{
+    return;
+}
+f_time = TIME_Get();
+AI_TrackCurChangeNow("sfx_bouclier_phare_abp_apparition2");  // sfx_bouclier_phare_abp_apparition2 = 0x3D002D73

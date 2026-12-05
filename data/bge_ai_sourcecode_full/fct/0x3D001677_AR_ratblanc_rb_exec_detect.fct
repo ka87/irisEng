@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_act;
+int ti_detect;
+vector tv_temp;
+
+i_detect = 0;
+ti_act = @"_PJ_Sally.gao" ACT_ActionGet();  // _PJ_Sally.gao = 0x71003F5A
+ti_detect = 1;
+if (!ti_act)
+{
+    ti_detect = 0;
+}
+if (ti_act >= 6 && ti_act <= 14)
+{
+    ti_detect = 0;
+}
+if (ti_act == 9)
+{
+    ti_detect = 0;
+}
+if (ti_act == 23)
+{
+    ti_detect = 0;
+}
+if (ti_act >= 175 && ti_act <= 177)
+{
+    ti_detect = 0;
+}
+if (ti_act >= 164)
+{
+    ti_detect = 0;
+}
+if (ti_detect)
+{
+    if (@des_o_bv_joue COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        tv_temp = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+        if (f_dist_entend > MATH_VecNorm(tv_temp))
+        {
+            i_detect = 1;
+        }
+    }
+}

@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_CoteXB.gao";  // flags 0x5F68; SND_Ambiance_CoteXB.gao = 0x26000E16
+object des_sally = "_PJ_Sally.gao";  // flags 0x7571; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_CheckPoint_XB_POS_HH.gao";  // flags 0x5F66; ES_CheckPoint_XB_POS_HH.gao = 0x02006BCF
+int des_Carte_Etage = 1;  // flags 0x6563
+saveal int des_entree_cine_auto;  // flags 0x0048
+int des_je_fais_aussi_sortie_de_m;  // flags 0x5F72
+int i_auto_reactivate_checkpoint_ = 1;  // flags 0x736F
+int des_mode_checkpoint = 1;  // flags 0x5F69
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x656D; _PJ_Militaire.gao = 0x7100596B
+saveal reinit private float des_distance_je_rend_le_contr = 1.0;  // flags 0x006F
+int des_numero_de_l_entree = 20;  // flags 0x6F69
+int des_vers_entree_numero = 4;  // flags 0xFC00
+float des_distance_je_change_de_map = 1.0;  // flags 0x696C
+int des_vers_map_numero = 116;  // flags 0x615F
+int des_sortie_cine_auto;

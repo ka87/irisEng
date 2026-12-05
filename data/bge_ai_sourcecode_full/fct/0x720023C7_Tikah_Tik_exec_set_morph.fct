@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@o_body OBJ_MorphFactorSet(0, f_morph_factor);
+@o_body OBJ_MorphProgSet(0, f_morph_progression);
+if (f_xmen_width && i_current_mode != 2)
+{
+    f_xmen_width -= 3.0 * TIME_GetDt();
+    if (f_xmen_width < 0)
+    {
+        f_xmen_width = 0;
+        XMEN_OnOff(0, 0);
+        BV_MinSet(cvector(-1, -1, -1));
+        BV_MaxSet(cvector(1, 1, 1));
+        if (GFX_Halo != -1)
+        {
+            GFX_Del(GFX_Halo);
+            GFX_Halo = -1;
+        }
+        if (o_light)
+        {
+            @o_light OBJ_Destroy();
+            o_light = 0;
+        }
+    }
+    else
+    {
+        XMEN_SetSize(0, -1, f_xmen_width);
+        GFX_Setf(GFX_Halo, 21000, f_xmen_width * 1.5);
+        GFX_Seti(GFX_Halo, 21101, COLOR_Blend(0, 0xFF804080, f_xmen_width));
+        if (o_light)
+        {
+            @o_light LIGHT_NearFarSet(0, f_xmen_width * 4.0);
+        }
+    }
+}
+f_last_speed = DYN_SpeedGet();
+v_last_speed = DYN_SpeedGetVector();

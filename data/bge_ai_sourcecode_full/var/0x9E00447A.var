@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 1 3 2 5 4
+
+int SF[16];  // flags 0x0008
+int SF_result_a_1;
+int SF_result_a_0;
+float f_every = 2.0;  // flags 0x0008
+private float f_time;
+
+function track2 = "Detect_o_16_SF_D16sf_init";  // Detect_o_16_SF_D16sf_init = 0x9E004478

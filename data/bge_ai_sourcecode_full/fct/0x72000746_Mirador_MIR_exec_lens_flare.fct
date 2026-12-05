@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_gfx_lightning == -1)
+{
+    i_gfx_lightning = GFX_Add(5);
+    GFX_FlagSet(i_gfx_lightning, 0, 1);
+    GFX_FlagSet(i_gfx_lightning, 2, 1);
+    GFX_MaterialSet(i_gfx_lightning, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setv(i_gfx_lightning, 4200, OBJ_PosGet());
+    GFX_Setf(i_gfx_lightning, 4000, 0.1);
+    GFX_Setf(i_gfx_lightning, 4001, 0.5);
+    GFX_Setf(i_gfx_lightning, 4002, 0.25);
+    GFX_Setf(i_gfx_lightning, 4003, 0);
+    GFX_Setf(i_gfx_lightning, 4004, 0);
+    GFX_Setf(i_gfx_lightning, 4005, 0);
+    GFX_Setf(i_gfx_lightning, 4006, 0);
+    GFX_Setf(i_gfx_lightning, 4007, 0);
+    GFX_Setf(i_gfx_lightning, 4008, 0);
+    GFX_Setf(i_gfx_lightning, 4009, 0);
+    GFX_Setf(i_gfx_lightning, 4010, 0);
+    GFX_Setf(i_gfx_lightning, 4011, 0.25);
+    GFX_Setf(i_gfx_lightning, 4012, 0);
+    GFX_Setf(i_gfx_lightning, 4013, 0);
+    GFX_Setf(i_gfx_lightning, 4014, 0);
+    GFX_Setf(i_gfx_lightning, 4015, 0);
+    GFX_Setf(i_gfx_lightning, 4016, 0);
+    GFX_Setf(i_gfx_lightning, 4017, 0);
+    GFX_Setf(i_gfx_lightning, 4018, 0);
+    GFX_Setf(i_gfx_lightning, 4019, 0);
+    GFX_Seti(i_gfx_lightning, 4100, 3);
+    GFX_Seti(i_gfx_lightning, 4101, 7);
+    GFX_Seti(i_gfx_lightning, 4102, 0);
+    GFX_Seti(i_gfx_lightning, 4103, 0);
+    GFX_Seti(i_gfx_lightning, 4104, 0);
+    GFX_Seti(i_gfx_lightning, 4105, 0);
+    GFX_Seti(i_gfx_lightning, 4106, 0);
+    GFX_Seti(i_gfx_lightning, 4107, 0);
+    GFX_Seti(i_gfx_lightning, 4108, 0);
+    GFX_Seti(i_gfx_lightning, 4109, 0);
+    GFX_Seti(i_gfx_lightning, 4101, 16777215);
+    GFX_Seti(i_gfx_lightning, 4102, 0);
+    GFX_Seti(i_gfx_lightning, 4103, 0);
+    GFX_Seti(i_gfx_lightning, 4104, 0);
+    GFX_Seti(i_gfx_lightning, 4105, 0);
+    GFX_Seti(i_gfx_lightning, 4106, 0);
+    GFX_Seti(i_gfx_lightning, 4107, 0);
+    GFX_Seti(i_gfx_lightning, 4108, 0);
+    GFX_Seti(i_gfx_lightning, 4109, 0);
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_suivant = "OBJ_Barriere_Rouge_2_WP.gao";  // flags 0x3C23; OBJ_Barriere_Rouge_2_WP.gao = 0x720060F2
+float des_line_width = 0.5;  // flags 0x41A0
+int des_comportement = 1;  // flags 0x4220
+int des_permanent = 1;  // flags 0x40C0
+float des_f_Z_max = 1.0;  // flags 0x3F40
+float des_bouee_rayon;  // flags 0x06E5
+float des_f_halo_extrude;

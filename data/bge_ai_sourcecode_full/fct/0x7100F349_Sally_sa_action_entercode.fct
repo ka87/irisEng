@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+vector tv_offset;
+
+current_pm_mode = 8;
+current_pm_priority = 40;
+old_pm_mode = current_pm_mode;
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+tv_offset = @o_action_collide OBJ_PosGet() - OBJ_PosGet();
+if (MATH_VecDotProduct(OBJ_SightGet(), MATH_VecNormalize(tv_offset)) < -0.258819)  // gold's constant; -sin 15 degrees rounded, not the nearest float
+{
+    ACT_ActionSet(116);
+    meta (!ACT_ActionFinished())
+    {
+    }
+}
+ACT_ActionSet(18);
+meta (!ACT_ActionFinished())
+{
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), MATH_VecNormalize(@o_action_collide OBJ_PosGet() - OBJ_PosGet()), 9.0 * TIME_GetDt()), cvector(0, 0, 1.0));
+}
+tm_msg.msg_id = 57;
+@o_action_collide MSG_Send(tm_msg);
+ACT_ActionSet(156);
+meta (!ACT_ActionFinished())
+{
+}
+AI_TrackCurChangeNow(f_cur_root_function);
+return;

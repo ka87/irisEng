@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_banking;
+float tf_coef_ailes;
+float tf_cos_ailes;
+
+if (i_current_mode == 2 || i_current_mode == 3)
+{
+    f_angle_ailes_speed = MATH_FloatBlend(f_angle_ailes_speed, 6.283185 * 2.5, 4 * TIME_GetDt());  // gold's constant; 2*pi rounded, not the nearest float
+}
+else
+{
+    f_angle_ailes_speed = MATH_FloatBlend(f_angle_ailes_speed, 4.712389, 4 * TIME_GetDt());  // gold's constant; 3*pi/2 rounded
+}
+f_angle_ailes += f_angle_ailes_speed * TIME_GetDt();
+if (f_angle_ailes >= 6.283185)  // gold's 2*pi
+{
+    f_angle_ailes -= 6.283185;  // gold's 2*pi
+}
+f_sin_angle_ailes = MATH_Sin(f_angle_ailes);
+tf_cos_ailes = MATH_Cos(f_angle_ailes);
+if (tf_cos_ailes > 0)
+{
+    tf_coef_ailes = TIME_Get() - f_time_ailes_bzzz;
+    tf_coef_ailes = f_sin_angle_ailes + MATH_Sin(tf_coef_ailes * (8 * 6.283185)) * 0.25;  // gold's 2*pi
+}
+else
+{
+    f_time_ailes_bzzz = TIME_Get();
+    tf_coef_ailes = f_sin_angle_ailes * 0.5;
+}
+if (i_current_mode == 2 || i_current_mode == 3)
+{
+    tf_coef_ailes += 0.25;
+}
+tv_new_banking = MATH_VecBlend(@ao_obj[2] OBJ_HorizonGet(), @ao_obj[2] OBJ_BankingGet() * MATH_FloatSign(tf_coef_ailes), MATH_AbsFloat(tf_coef_ailes));
+@o_aile_av_g OBJ_BankingGeneralSet(-@ao_obj[2] OBJ_HorizonGet() * MATH_FloatSign(tf_coef_ailes), tv_new_banking);
+tv_new_banking = MATH_VecBlend(-@ao_obj[2] OBJ_HorizonGet(), @ao_obj[2] OBJ_BankingGet() * MATH_FloatSign(tf_coef_ailes), MATH_AbsFloat(tf_coef_ailes));
+@o_aile_av_d OBJ_BankingGeneralSet(@ao_obj[2] OBJ_HorizonGet() * MATH_FloatSign(tf_coef_ailes), tv_new_banking);
+tv_new_banking = MATH_VecBlend(@ao_obj[3] OBJ_HorizonGet(), @ao_obj[3] OBJ_BankingGet() * MATH_FloatSign(tf_coef_ailes), MATH_AbsFloat(tf_coef_ailes));
+@o_aile_ar_g OBJ_BankingGeneralSet(-@ao_obj[3] OBJ_HorizonGet() * MATH_FloatSign(tf_coef_ailes), tv_new_banking);
+tv_new_banking = MATH_VecBlend(-@ao_obj[3] OBJ_HorizonGet(), @ao_obj[3] OBJ_BankingGet() * MATH_FloatSign(tf_coef_ailes), MATH_AbsFloat(tf_coef_ailes));
+@o_aile_ar_d OBJ_BankingGeneralSet(@ao_obj[3] OBJ_HorizonGet() * MATH_FloatSign(tf_coef_ailes), tv_new_banking);

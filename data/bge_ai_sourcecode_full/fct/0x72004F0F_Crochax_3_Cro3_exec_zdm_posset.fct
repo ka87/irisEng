@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_best_index;
+float tf_speed;
+float tf_dist;
+float tf_best_dist;
+float tf_Z;
+float tf_Z_min;
+vector tv_speed_dir;
+vector tv_pos;
+vector tv_gravity;
+vector tv_temp;
+object to_collide_object;
+
+if (i_current_mode == 3)
+{
+    i_bone_index = 0;
+    v_zdm_pos = cvector(0, 0, 0);
+    return;
+}
+if (i_current_mode == 4)
+{
+    i_bone_index = 0;
+    v_zdm_pos = cvector(0, 0, 0);
+    return;
+}
+if (i_current_mode == 7)
+{
+    i_bone_index = 0;
+    v_zdm_pos = cvector(0, 0, 0);
+    return;
+}
+if (i_current_mode == 6)
+{
+    i_bone_index = 0;
+    v_zdm_pos = cvector(0, 0, 0);
+    return;
+}
+if (i_current_mode == 0)
+{
+    i_bone_index = 0;
+    v_zdm_pos = cvector(0, 0, 0);
+    return;
+}
+v_zdm_pos = cvector(0, 0, 0);
+COL_ZonePosSet(0, v_zdm_pos);

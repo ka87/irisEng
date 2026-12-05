@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2888;
+object des_o_snd_micro = "_PJ_Camera.gao";  // flags 0x41F0; _PJ_Camera.gao = 0x71003F56
+int des_i_specialFlag_test1 = 2718;

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float f_time_delai_avant_debut = 1.2000000476837158;  // flags 0x3E19
+int i_invisible_actor_on_init = 1;
+int SF_END = 2703;  // flags 0x06E4
+int i_script_indice = 9;
+int i_active_actor_on_init = 1;
+object Actors[30] = ("FIGHT_Spectre_3.gao", "FIGHT_Spectre_4.gao", "FIGHT_Spectre_5.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // FIGHT_Spectre_3.gao = 0x9E006A53; FIGHT_Spectre_4.gao = 0x9E006A5E; FIGHT_Spectre_5.gao = 0x9E006A59

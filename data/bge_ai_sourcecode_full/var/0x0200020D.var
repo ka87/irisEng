@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_auto = 1;
+float des_f_vala_distmax = 6.0;
+int des_i_action_type = 4;
+object des_o_transfert_PafUniv = "EVT_PUM_Grille.gao";  // EVT_PUM_Grille.gao = 0x020003BC
+float des_f_agit_distmax = 0.4000000059604645;
+float des_f_vala_angle = 90.0;  // flags 0x06C4
+int des_i_action_type_peyj = 4;
+int des_i_acteur_choix = 1;
+int SF_Init_Capa_Swich_Vrai = 2000;
+object o_vala_visee = "OBJ_BNK_Z1_GrilleMorph_VALA.gao";  // OBJ_BNK_Z1_GrilleMorph_VALA.gao = 0x0200020B

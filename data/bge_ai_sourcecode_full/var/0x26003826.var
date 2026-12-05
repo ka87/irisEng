@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_key = 2;
+object o_main_actor = "_PJ_Enterprise.gao";  // flags 0x07F5; _PJ_Enterprise.gao = 0x71003F3E
+text TXT_encart = text(1912604245, 178);
+int i_text_ID_X = 29;
+int i_test_touche = 1;  // flags 0x07F6
+float f_delai_attente_autre_txt;

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float f_time_reinit = 30.0;  // flags 0x5F61
+int i_PLAN_liste_des_SF[31] = (1362, 1363, 1364, 1365, 1366, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x7865
+float SND_FX_Pourcentage = 0.20000000298023224;  // flags 0x6E00
+int SND_FX_Mode = 3;  // flags 0x6564
+color i_Ambiant = 0xFF4B4E33;
+color i_Ambiant2 = 0xFF7E7F66;
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // flags 0x9999; GST_MAP_MANAGER.gao = 0xC1009BEA
+object o_PLAN_liste_des_zones[31] = ("DEC_06_02_bar.gao", "WP_CarteChangeEtage_1-2.gao", "WP_CartePiece_4.gao", "WP_CartePiece_5.gao", "Magnet_de_base_porte3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x7265; DEC_06_02_bar.gao = 0x1F000934; WP_CarteChangeEtage_1-2.gao = 0x49026C83; WP_CartePiece_4.gao = 0x49028237; WP_CartePiece_5.gao = 0x49028236; Magnet_de_base_porte3.gao = 0xC101053E
+int des_numero_de_l_entree = 1;  // flags 0x736E
+int des_triche_peyj_status = 2;

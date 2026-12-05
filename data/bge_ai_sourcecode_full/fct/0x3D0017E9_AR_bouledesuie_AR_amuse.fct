@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+
+GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+if (TIME_Elapsed(f_time_pag, 1.0))
+{
+    if (des_o_pag)
+    {
+        @des_o_pag OBJ_PagGeneratorFreqSet(1, 0);
+    }
+    if (des_o_pag1)
+    {
+        @des_o_pag1 OBJ_PagGeneratorFreqSet(1, 0);
+    }
+    if (des_o_pag2)
+    {
+        @des_o_pag2 OBJ_PagGeneratorFreqSet(1, 0);
+    }
+    if (des_o_pag3)
+    {
+        @des_o_pag3 OBJ_PagGeneratorFreqSet(1, 0);
+    }
+}
+v_speed -= cvector(0, 0, 0.25 * (TIME_GetDt() * 30));
+OBJ_PosSet(OBJ_PosGet() + (v_speed * TIME_GetDt()));
+OBJ_RotateLocalX(1 * TIME_GetDt());
+OBJ_RotateLocalY(2 * TIME_GetDt());
+OBJ_RotateLocalZ(3 * TIME_GetDt());
+tv_temp = OBJ_PosGet();
+tv_temp1 = OBJ_PosInitGet();
+if (tv_temp.z < tv_temp1.z)
+{
+    OBJ_RestoreInitMatrix();
+    TIME_Wait(1);
+    @des_o_inter OBJ_CapaSet(0, 256);
+    AI_TrackCurChangeNow("AR_bouledesuie_AR_attappui");  // AR_bouledesuie_AR_attappui = 0x3D0017E3
+}

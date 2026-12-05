@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_i_interface)
+{
+    return;
+}
+MATM_MT_EnableLevel("<0x62000F8C>", 0, 14, des_i_sfx_level0);
+MATM_MT_EnableLevel("<0x62000F8C>", 1, 14, des_i_sfx_level1);
+MATM_MT_EnableLevel("<0x62000F8C>", 2, 14, des_i_sfx_level2);
+if (des_i_sfx_scanlines)
+{
+    sfx_mdisk = GFX_AddSorted(11, 80);
+    GFX_FlagSet(sfx_mdisk, 0, 1);
+    GFX_FlagSet(sfx_mdisk, 2, 1);
+    GFX_MaterialSet(sfx_mdisk, "SFX_light&smoke.gao", 14);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(sfx_mdisk, 11100, 0x3F00FF00);
+    GFX_Seti(sfx_mdisk, 11101, 0x3F00FF00);
+    GFX_Setf(sfx_mdisk, 11000, 0);
+    GFX_Setf(sfx_mdisk, 11001, 0);
+    GFX_Setf(sfx_mdisk, 11002, 10000000.0);
+    GFX_Setf(sfx_mdisk, 11003, 10000000.0);
+    GFX_Setf(sfx_mdisk, 11004, 10000000.0);
+    GFX_Setf(sfx_mdisk, 11005, 0.2);
+}

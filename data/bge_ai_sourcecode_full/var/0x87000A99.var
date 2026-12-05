@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_track = 1020;  // flags 0x3F00
+object o_mdf_son1_V = "SND_Radio_phare.gao";  // SND_Radio_phare.gao = 0x870005BF

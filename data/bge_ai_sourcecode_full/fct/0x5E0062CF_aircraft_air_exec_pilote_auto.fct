@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_num;
+
+if (COL_BVObjectObject(o_next_wp))
+{
+    to_obj = 0;
+    if (o_next_wp)
+    {
+        to_obj = WAY_NetNextWP(des_n_network, o_next_wp, 6, 1);
+        if (to_obj || !o_prev_wp)
+        {
+            to_obj = WAY_NetNextWP(des_n_network, o_next_wp, 1, 0);
+            if (to_obj == o_prev_wp)
+            {
+                to_obj = WAY_NetNextWP(des_n_network, o_next_wp, 3, 0);
+            }
+        }
+    }
+    if (!to_obj)
+    {
+        to_obj = o_next_wp;
+        while (to_obj == o_next_wp)
+        {
+            ti_num = MATH_RandInt(0, i_num_entree);
+            to_obj = ao_kit_entree[ti_num];
+        }
+        o_next_wp = to_obj;
+        o_prev_wp = 0;
+        OBJ_PosSet(@o_next_wp OBJ_PosGet());
+        COL_StartMatrixSet(@o_next_wp OBJ_PosGet());
+        OBJ_BankingGeneralSet(@o_next_wp OBJ_SightGet(), cvector(0, 0, 1));
+        return;
+    }
+    o_prev_wp = o_next_wp;
+    o_next_wp = to_obj;
+    v_dest_pos = @o_next_wp OBJ_PosGet();
+}
+pri_f_joy_norm = 1;
+pri_v_joy_dir = v_dest_pos - OBJ_PosGet();

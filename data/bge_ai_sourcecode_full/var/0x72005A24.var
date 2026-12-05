@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit int des_SF_mort = 3314;  // flags 0x0074
+int des_death_mode = 1;  // flags 0xFFFF
+object des_o_wp_bv_garde = "WP_ZONE_Gardes.gao";  // flags 0x5F69; WP_ZONE_Gardes.gao = 0x72005A23
+saveal reinit private object des_o_laser = "DUP_Ent_laser.gao";  // flags 0x0065; DUP_Ent_laser.gao = 0x72001ED3
+object des_o_cinetexte = "TXT_Garde.gao";  // TXT_Garde.gao = 0x72004CD2

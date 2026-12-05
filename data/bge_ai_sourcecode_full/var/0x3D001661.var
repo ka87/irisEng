@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_retraite = "WP_retraite.gao";  // flags 0x05D4; WP_retraite.gao = 0x3D001672
+object des_o_bv_joue = "WP_AnimalJoue.gao";  // WP_AnimalJoue.gao = 0x3D001674

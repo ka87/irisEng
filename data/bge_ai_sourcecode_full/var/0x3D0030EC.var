@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 10 12 5 7 3 13 11 8 6 9 1 4 2
+
+private float f_morph;
+private float f_dist = 6.0;
+object o_fuite;
+private vector v_dest_pos;
+private int i_fuite;
+private float f_arrivee;
+private int i_cpt_bouge;
+private float f_rand_bouge;
+private float f_max_debat = 1.5;
+private float f_speed = 4.0;
+private int ti_GFX_Boom = -1;
+private int i_MapEtage;
+private int i_snd_marche = -1;
+
+function track0 = "AR_tickpoil_art_firstinit";  // AR_tickpoil_art_firstinit = 0x3D003D98
+function track1 = "AR_tickpoil_art_reflex";  // AR_tickpoil_art_reflex = 0x3D003D96

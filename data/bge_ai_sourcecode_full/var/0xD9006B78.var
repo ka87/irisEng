@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+private int i_SF_a_Changer[20] = (12084, 12044, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+private object des_pos_militaire = "ZON_OT_ponton_HH_WP01.gao";  // ZON_OT_ponton_HH_WP01.gao = 0xD9005891
+private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+private object des_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+private int des_entree_cine_auto;
+private int des_je_fais_aussi_sortie_de_m;
+private int des_mode_checkpoint = 1;
+private object des_pos_camera = "CAM_AC_quai_bas_0_1.gao";  // CAM_AC_quai_bas_0_1.gao = 0xD9005E10
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+object des_pos_enterprise = "ES-31_init_enterprise_dock.gao";  // ES-31_init_enterprise_dock.gao = 0xD9005880
+private int des_numero_de_l_entree = 5;
+private object des_pos_peyj = "ZON_OT_ponton_HH_WP04.gao";  // ZON_OT_ponton_HH_WP04.gao = 0xD9005DEF
+private object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+private object des_pos_aircraft = "ES-31_init_aircraft_dock.gao";  // ES-31_init_aircraft_dock.gao = 0xD9005822
+int des_sortie_cine_auto;

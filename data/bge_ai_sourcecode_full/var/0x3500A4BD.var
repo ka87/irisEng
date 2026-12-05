@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_ao_objets_source[16] = ("bs1_head.gao", "bs1_epauleG.gao", "bs1_cuisseG.gao", "bs1_jambeG.gao", "bs1_piedG.gao", "bs1_epauleD.gao", "bs1_cuisseD.gao", "bs1_jambeD.gao", "bs1_piedD.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // bs1_head.gao = 0x62000D9E; bs1_epauleG.gao = 0x62000D5E; bs1_cuisseG.gao = 0x62000D5F; bs1_jambeG.gao = 0x62000D60; bs1_piedG.gao = 0x62000D61; bs1_epauleD.gao = 0x62000D64; bs1_cuisseD.gao = 0x62000D65; bs1_jambeD.gao = 0x62000D66; bs1_piedD.gao = 0x62000D68
+optim object des_ao_objet_dest = "Cine_GroRobo.gao";  // Cine_GroRobo.gao = 0x3500A3B2
+int des_i_max = 8;
+int des_ai_canaux_dest[16] = (0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 0, 0, 0, 0, 0, 0);

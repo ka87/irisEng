@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private object des_o_actor_CapaSwitch = "TEST_capa_enterprise@bb82f5c.gao";  // flags 0x0073; TEST_capa_enterprise@bb82f5c.gao = 0xC1015A7C
+object des_o_actor_activate[5] = ("ZONE_validation_atterrissage.gao", "CAM_atterrissage_2.gao", nobody, nobody, nobody);  // flags 0x7320; ZONE_validation_atterrissage.gao = 0xC10150A5; CAM_atterrissage_2.gao = 0xC1015A75
+int des_i_mode = 1;  // flags 0x5F6F
+int des_i_cut_enter = 1;  // flags 0x6570
+int des_i_cut_leave = 1;

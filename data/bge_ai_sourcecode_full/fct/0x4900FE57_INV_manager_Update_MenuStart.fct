@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0
+if (!i_Allocated)
+{
+    return;
+}
+i_ContextCase = -1;
+if (f_EffectValue == 0)
+{
+    i_EffectStep++;
+    f_EffectValue = 1;
+}
+if (i_EffectStep == 0)
+{
+    AI_Execute("INV_manager_Effect_MenuDisapear");  // INV_manager_Effect_MenuDisapear = 0x4900FE54
+    AI_Execute("INV_manager_Update_MenuEnd");  // INV_manager_Update_MenuEnd = 0x4900FE56
+    AI_Execute("INV_manager_Effect_MenuAppear");  // INV_manager_Effect_MenuAppear = 0x4900FE55
+    f_EffectValue = 0;
+    return;
+}
+if (i_EffectStep == 1)
+{
+    if (f_EffectValue == 1)
+    {
+        AI_Execute("INV_manager_Update_MenuEnd");  // INV_manager_Update_MenuEnd = 0x4900FE56
+    }
+    AI_Execute("INV_manager_Effect_MenuAppear");  // INV_manager_Effect_MenuAppear = 0x4900FE55
+    return;
+}
+if (i_EffectStep == 2)
+{
+    AI_Execute("INV_manager_Update_MenuEnd");  // INV_manager_Update_MenuEnd = 0x4900FE56
+    AI_Execute("INV_manager_Effect_MenuAppear2");  // INV_manager_Effect_MenuAppear2 = 0x4900FE59
+    f_EffectValue = 0;
+    return;
+}
+if (i_EffectStep == 3)
+{
+    AI_Execute("INV_manager_Effect_MenuAppear2");  // INV_manager_Effect_MenuAppear2 = 0x4900FE59
+    return;
+}
+i_EffectStep = -1;
+AI_TrackCurChange("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0

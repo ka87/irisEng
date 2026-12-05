@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object a_activer_a_louverture1 = "OBJ_AP.gao";  // flags 0x3F80; OBJ_AP.gao = 0x3D00167E
+int switch_SF_reste_ouverte = 2065;
+object a_activer_a_louverture2 = "CAM_Armoire.gao";  // flags 0x060B; CAM_Armoire.gao = 0x020005F1
+object a_activer_a_louverture3 = "OBJ_Nitro00.gao";  // OBJ_Nitro00.gao = 0x3D001BF7
+object switch_condition_ouverture = "OBJ_armoire_Switch.gao";  // OBJ_armoire_Switch.gao = 0x020005EB

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+int des_triche_aircraft_status = 2;  // flags 0x3EB7
+float SND_FX_Doppler = 0.30000001192092896;  // flags 0x3F49
+int SND_stereo_souffle;  // flags 0x3EE2
+int des_triche_xb26_status = 2;  // flags 0x3F53
+int i_PLAN_liste_des_SF[31] = (1385, 1386, 1387, 1388, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBF2D
+float SND_FX_Pourcentage = 0.699999988079071;  // flags 0xBE97
+int SND_FX_Mode = 7;  // flags 0xBF0C
+color i_Ambiant = 0xFF3E3F11;  // flags 0xBE21
+color i_Ambiant2 = 0xFF5D5F19;  // flags 0x3DA8
+int des_triche_xb27_status = 2;  // flags 0x3DC2
+object des_perso_qui_centre_la_grill = "_PJ_Sally.gao";  // flags 0x3D45; _PJ_Sally.gao = 0x71003F5A
+int SND_FX_Delay = 400;  // flags 0x3DBA
+object o_PLAN_liste_des_zones[31] = ("WP_CartePiece_11.gao", "DEC_9_00_structure_alpha_plexy.gao", "WP_CarteChangeEtage_13.gao", "WP_CartePiece_14.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3E1D; WP_CartePiece_11.gao = 0x49027F01; DEC_9_00_structure_alpha_plexy.gao = 0x1600425B; WP_CarteChangeEtage_13.gao = 0x49027F02; WP_CartePiece_14.gao = 0x49027F05
+int des_numero_de_l_entree = 5;  // flags 0x3E41
+int des_triche_peyj_status = 2;  // flags 0xBE1B
+int des_triche_domz_status = 2;  // flags 0xBD5E
+int des_triche_xb25_status = 2;

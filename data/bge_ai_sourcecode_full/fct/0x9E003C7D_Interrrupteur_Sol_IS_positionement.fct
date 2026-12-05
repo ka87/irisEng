@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_banking_up)
+{
+    OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlendRotate(OBJ_BankingGet(), v_banking_lim, 0.5));
+}
+else
+{
+    f_lambda = MATH_FloatMin(f_lambda + TIME_GetDt() * f_DT, 1);
+    OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlendRotate(cvector(0, 0, 1), v_banking_lim, f_lambda));
+}

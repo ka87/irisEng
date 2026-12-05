@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 65535);
+if (!OBJ_FlagsIdentityTest(32768))
+{
+    DBG_Error("(Detecteur_PAF_LanceMoi) Allouer MSG dans les IdentityFlags !");
+}
+OBJ_FlagsTypeSet(2, 0);
+AI_TrackChange(1, "Detecteur_PAF_LanceMoi_pafl_exec_lance_set_action");  // Detecteur_PAF_LanceMoi_pafl_exec_lance_set_action = 0x9E001C55
+AI_TrackCurChangeNow("Detecteur_PAF_LanceMoi_pafl_detecte");  // Detecteur_PAF_LanceMoi_pafl_detecte = 0x35009466

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_fight = 1;  // flags 0xBD6E
+float des_f_idealzangle = 0.15000000596046448;  // flags 0x3E2F
+int des_i_control_axis = 1;  // flags 0x3D8D
+float des_f_entering_angle = 3.1415929794311523;  // flags 0x3E2B
+int des_i_zoom_morfle_allowed;  // flags 0xBD83
+vector des_v_sight = cvector(0.0, 3.2999995, 2.5);  // flags 0x3DB6
+float des_f_idealdist = 4.0;  // flags 0xBCAE
+float des_f_inertie_tgt = 15.0;  // flags 0xBE1C
+float des_f_distfight = 9.0;  // flags 0xBE27
+object des_o_actor_sight = "CAM_Monstroplante_Deb.gao";  // flags 0xBD8A; CAM_Monstroplante_Deb.gao = 0x260028CA
+float des_f_factor_dist_sight = 0.5;  // flags 0x3CB7
+int des_i_user_to_mario;  // flags 0x3E03
+int des_i_test_ground;

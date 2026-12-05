@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 35 model variable(s)
+
+// declaration order: 16 23 5 1 11 32 13 27 9 12 28 2 3 29 4 18 26 33 7 34 19 24 14 17 15 6 8 10 31 35 30 20 22 21 25
+
+float des_f_dist_vision = 100.0;  // flags 0x0008
+object des_o_target[10];
+object des_repos_wp;
+private float des_AB_delai = 2.0;
+private float des_BA_delai = 0.30000001192092896;
+int des_mode;  // flags 0x0002
+int des_i_shot_nb = 3;  // flags 0x0008
+float des_f_shoot_delay = 0.20000000298023224;  // flags 0x0008
+float des_f_rafale_delay_min = 3.0;  // flags 0x0008
+float des_f_rafale_delay_max = 4.0;  // flags 0x0008
+float f_blend_orientation = 8.0;  // flags 0x0008
+float f_blend_orientation_z = 8.0;  // flags 0x0008
+object des_o_projectile;  // flags 0x0008
+private object o_viseur;
+private object o_bras;
+private object o_canon;
+private object o_target;
+private object o_seen_object;
+private int i_shot_done_nb;
+private int halo_canon = -1;
+private int i_target_nb;
+private int i_flag_shoot;
+private int i_flag_move_AB;
+private float f_time_ray;
+private float f_time_last_shoot;
+private float f_time_last_rafale;
+private float f_rafale_delay;
+private float f_laser_speed;
+private float f_scale;
+private float f_time_move;
+private vector v_last_target_pos;
+private object o_last_target;
+private message m_msg;
+private float f_dist_tir;
+private int i_flag_activation;
+
+function track2 = "Tourelle_laser_TL_init";  // Tourelle_laser_TL_init = 0x720006CD

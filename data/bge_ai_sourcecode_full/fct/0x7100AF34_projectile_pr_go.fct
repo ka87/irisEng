@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object tao_obj[20];
+message tm_msg;
+int ti_coll;
+
+if (TIME_Elapsed(f_time, 8.0))
+{
+    OBJ_Destroy();
+}
+ti_coll = 0;
+if (COL_CollideType(128))
+{
+    ti_coll = 1;
+    tao_obj[0] = COL_ObjectGet(128);
+}
+else
+{
+    if (COL_ZDE_ZDEListGet(tao_obj[0], 3, 1, i_type_projectile, 0, 1))
+    {
+        ti_coll = 1;
+    }
+}
+if (ti_coll)
+{
+    tm_msg.msg_id = 37;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = 0;
+    tm_msg.msg_int1 = 3;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_vec1 = DYN_SpeedGetVector();
+    tm_msg.msg_vec2 = OBJ_PosGet();
+    tm_msg.msg_float1 = 10.0;
+    tm_msg.msg_float2 = 1000.0;
+    @tao_obj[0] MSG_Send(tm_msg);
+    OBJ_Destroy();
+    stop;
+}

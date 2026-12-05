@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "GST_Fight_Manager.gao";  // flags 0x4020; GST_Fight_Manager.gao = 0x9E002FFA
+object object_a_activer[5] = ("COL_Garde.gao", nobody, nobody, nobody, nobody);  // COL_Garde.gao = 0x10007A2D
+int fait_l_inverse_aussi = 1;

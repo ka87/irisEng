@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+GFX = GFX_Add(13);
+GFX_Seti(GFX, 13100, 10);
+GFX_Seti(GFX, 13106, 10);
+GFX_MaterialSet(GFX, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Seti(GFX, 13101, 6);
+GFX_Setv(GFX, 13200, OBJ_PosGet() + (@o_visual OBJ_BankingGet() * 0.25));
+GFX_Seti(GFX, 13103, 541098016);
+GFX_Seti(GFX, 13104, 1077968928);
+GFX_Seti(GFX, 13105, 0);
+GFX_Seti(GFX, 13107, 0);
+GFX_Setf(GFX, 13000, 0.01);
+GFX_Setf(GFX, 13001, 0.1);
+GFX_Setf(GFX, 13002, 0.5);
+GFX_Setf(GFX, 13003, 1);
+GFX_Setf(GFX, 13004, 1);
+GFX_Setf(GFX, 13005, 0.05);
+GFX_Setf(GFX, 13006, 0.15);
+GFX_Setf(GFX, 13007, 1);
+GFX_Setf(GFX, 13008, 0.02);
+GFX_Setf(GFX, 13009, 4);
+GFX_Setf(GFX, 13010, 8);
+GFX_Setv(GFX, 13201, cvector(-0.5, -0.5, -1.5));
+GFX_Setv(GFX, 13202, cvector(0.5, 0.5, -1.5));
+GFX_Setv(GFX, 13203, cvector(0.02, 0.02, 0.05));
+GFX_Setv(GFX, 13204, cvector(0, 0, 0));
+GFX_Setv(GFX, 13205, cvector(0, 0, 0));
+GFX_Setv(GFX, 13206, cvector(0.001, 0.001, 0.001));
+GFX_FlagSet(GFX, 0, 1);
+GFX_FlagSet(GFX, 2, 1);
+GFX_Setf(GFX, 13012, 0.5);

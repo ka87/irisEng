@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 31 model variable(s)
+
+// declaration order: 2 5 6 24 8 25 29 18 12 19 22 26 13 20 23 1 9 3 10 14 28 15 16 30 11 17 27 21 7 4 31
+
+int i_life_time = 10;  // flags 0x0008
+int des_paf_sensitive;  // flags 0x0002
+int des_i_oriente_a_linit = 1;  // flags 0x0002
+float f_delai_init;
+vector v_friction;
+vector v_gravity;
+int direction_mode;  // flags 0x0002
+vector v_direction;  // flags 0x0008
+float f_angle;  // flags 0x0008
+float f_speed_min;  // flags 0x0008
+float f_speed_max;  // flags 0x0008
+int i_nb_max_rebonds;
+float f_rebound;
+float f_init_rot_speed_min = 15.0;
+float f_init_rot_speed_max = 25.0;
+int i_rotate_axis = 2;  // flags 0x0002
+int des_detect_water;  // flags 0x0002
+int des_water_smoke;  // flags 0x0002
+float des_f_smoke_size = 50.0;
+float des_f_smoke_speed = 60.0;
+float des_f_smoke_detail = 1.0;
+private int i_nb_rebonds;
+private int i_flag_play_collision;
+private float f_time_start;
+private float f_rotation_speed;
+private float f_init_rotation_speed;
+private float f_time_play_collision;
+object o_MDF;
+private float f_zoom_init;
+private float f_speed_zoom;
+private vector v_axe;
+
+function track0 = "SFX_Fragments_SFX_frag_init";  // SFX_Fragments_SFX_frag_init = 0x72000AF4

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x3838
+object des_sound_event_open_pos = "OBJ_porte_haut_ascenc_Et0_WP1.gao";  // flags 0x6077; OBJ_porte_haut_ascenc_Et0_WP1.gao = 0x26003A1D
+int type_de_fonctionnement = 1;  // flags 0x6F66
+int paf_pendant_fermeture = 1;  // flags 0x598A
+object TAG_WP_extremite_1 = "OBJ_porte_haut_ascenc_Et0_WP1.gao";  // flags 0x2F09; OBJ_porte_haut_ascenc_Et0_WP1.gao = 0x26003A1D
+object TAG_WP_extremite_2 = "OBJ_porte_haut_ascenc_Et0_WP2.gao";  // flags 0xDB8A; OBJ_porte_haut_ascenc_Et0_WP2.gao = 0x26003A1E
+object Capa_qui_me_commande1 = "OBJ_Elevateur_WP_Et0.gao";  // flags 0xFCFC; OBJ_Elevateur_WP_Et0.gao = 0xE600201D
+object des_sound_event_close_pos = "OBJ_porte_haut_ascenc_Et0_WP2.gao";  // flags 0xFFF1; OBJ_porte_haut_ascenc_Et0_WP2.gao = 0x26003A1E
+int snd_le_son_douverture_boucle = 1;

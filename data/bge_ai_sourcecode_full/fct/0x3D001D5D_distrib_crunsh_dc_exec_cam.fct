@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float sign;
+
+tv_temp = OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+tv_temp = MATH_VecCrossProduct(OBJ_SightGet(), tv_temp);
+sign = MATH_FloatSign(tv_temp.z);
+@"_PJ_Camera.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera_Derriere.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Target.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera_Target.gao = 0x35006499
+@"_PJ_Camera.gao" VIEW_AssignObject(0);  // _PJ_Camera.gao = 0x71003F56
+if (MATH_VecNull(v_pos_cam))
+{
+    tv_temp = OBJ_PosGet() + cvector(0, 0, 2.0);
+    tv_temp += OBJ_SightGet() * 1.5;
+    tv_temp += OBJ_HorizonGet() * sign;
+    @"_PJ_Camera.gao" OBJ_PosSet(tv_temp);  // _PJ_Camera.gao = 0x71003F56
+    v_pos_cam = tv_temp;
+}
+tv_temp = OBJ_PosGet() + cvector(0, 0, 1.2);
+tv_temp += OBJ_SightGet() * 0.3;
+tv_temp -= @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));  // _PJ_Camera.gao = 0x71003F56

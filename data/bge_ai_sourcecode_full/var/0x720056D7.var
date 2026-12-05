@@ -1,0 +1,128 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 119 model variable(s)
+
+// declaration order: 89 45 18 37 29 38 6 111 1 96 83 30 31 64 78 7 14 90 32 112 39 97 19 20 46 84 15 40 2 104 47 59 60 113 8 79 61 114 65 41 91 115 98 66 67 92 116 3 33 48 85 34 68 35 69 16 105 117 4 9 17 21 36 54 99 42 22 100 10 101 86 23 55 24 62 80 87 102 81 25 5 106 49 26 118 74 63 75 27 93 107 50 51 94 52 70 56 43 28 88 119 76 11 71 72 108 82 12 77 57 13 44 95 103 109 73 110 53 58
+
+float des_poursuite_speed = 1.100000023841858;
+float des_combat_final_speed = 1.0;
+int des_SF_cine_done;
+int des_mode_loin = 1;  // flags 0x0002
+int des_SF_desactivation = 1045;
+int des_SF_revisite_done;
+object des_1st_wp;
+object des_zone_detection;
+object des_etincelles[5];
+object des_perle;
+object des_ES_sortie;
+object des_ES_sortie_target;
+object des_ES_reinit;
+object des_Porte_reinit;
+object des_Musique_GAO;
+object des_caisses[40];
+object des_final_fight_zone;
+int DBG_compute_network;  // flags 0x0002
+int DBG_go_to_final;  // flags 0x0002
+object des_o_acteur_texte;
+int des_peyj_replique_index;
+int des_peyj_replique_nb;
+int des_mili_replique_index;
+int des_mili_replique_nb;
+private int i_current_mode = -1;
+private int i_porte_index;
+private int i_porte_nb;
+private int i_flag_porte_passee[50];
+private int i_flag_porte_event_play[50];
+private int i_mode_phase;
+private int i_nb_shots;
+private int i_flag_already_dead;
+private int i_nb_caisses;
+private int i_flag_zone_finale;
+private float f_time_start_mode;
+private float f_speed;
+private float f_rot_speed;
+private float f_link_length;
+private float f_time_phase;
+private float f_cam_blend_speed;
+private float f_cam_sight_blend_speed;
+private float f_energie;
+private float f_time_stop_musique;
+private vector v_last_wp_pos;
+private vector v_etincelle_last_pos[5];
+private vector v_traction_dir;
+private vector v_cam_pos;
+private vector v_cam_speed;
+private object o_last_wp;
+private object o_next_wp;
+private object o_frontiere[50];
+private network n_net;
+private message m_msg;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_last_pos;
+private int GFX_Halo_1 = -1;
+private int GFX_Halo_2 = -1;
+private int GFX_Halo_3 = -1;
+private int GFX_Halo_4 = -1;
+private int GFX_Halo_5 = -1;
+private int GFX_Halo_6 = -1;
+private int GFX_Halo_7 = -1;
+private int GFX_Flash = -1;
+private int ai_GFX_flamme[5];
+private int ai_GFX_fumee[5];
+private vector v_GFX_pos[5];
+private vector v_GFX_last_pos[5];
+private float f_time_change_halo;
+private float f_delai_change_halo;
+private float f_angle_halo;
+private float af_time_smoke[5];
+private float f_time_change_dir[5];
+private float f_delai_change_dir[5];
+private float af_time_water_smoke[5];
+private int i_flag_init_visual_rot;
+private float f_paf_rot_side;
+private float f_paf_rot_speed;
+private float f_paf_rot_angle;
+private float f_paf_rot_dec_angle;
+private float f_paf_rot_dec_delay;
+private float f_paf_rot_dec_time;
+private float f_paf_rot_dec_speed;
+private float f_paf_rot_dec_angle_compl;
+float des_f_base_gravity = -40.0;  // flags 0x0008
+vector des_v_water_friction = cvector(1.0, 1.0, 4.0);  // flags 0x0008
+vector des_v_ground_friction = cvector(6.0, 6.0, 0.0);  // flags 0x0008
+float des_f_archimede = 40.0;  // flags 0x0008
+float des_f_dist_centre_grav = 20.0;  // flags 0x0008
+float des_f_water_gravity = -20.0;  // flags 0x0008
+float des_f_water_friction = 0.949999988079071;  // flags 0x0008
+float des_f_air_gravity = -15.0;  // flags 0x0008
+float des_f_air_friction = 0.9800000190734863;  // flags 0x0008
+private int i_flag_real_water;
+private int i_flag_in_water;
+private float f_time_air;
+private float f_rotation_speed;
+private float f_last_speed;
+private float f_time_paf;
+private float f_water_Z = -100000000376832.0;
+private float f_air_friction;
+private float f_time_ground_col;
+private vector v_water_force;
+private vector v_normale_sol;
+private vector v_last_collide_pos;
+private float f_link_coef;
+private int i_flag_zape_cine;
+private int i_snd_motor = -1;
+private float f_snd_motor_freq;
+private float f_snd_motor_freqref;
+private float f_snd_motor_vol;
+private float f_snd_motor_volref;
+private int i_flag_vroom;
+private float f_time_vroom;
+private float f_delay_vroom;
+private int i_snd_pimpon = -1;
+private float f_snd_pimpon_freq;
+private float f_snd_pimpon_freqref;
+private float f_time_activation_perle;
+
+function track0 = "Pirates_Pirates_init";  // Pirates_Pirates_init = 0x720056D9

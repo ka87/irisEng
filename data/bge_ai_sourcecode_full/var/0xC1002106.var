@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_companion_ID = -1;  // flags 0x4040
+object des_OT_a_activer_en_attente = "ZONE_occupation3_militaire.gao";  // ZONE_occupation3_militaire.gao = 0xC1002137

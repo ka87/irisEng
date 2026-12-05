@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_norm;
+
+i_move_en_cours = 1;
+tv_temp = v_pos_move_smooth - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+tf_norm = MATH_VecNorm(tv_temp);
+if (tf_norm < 0.1 || !i_en_echec_vis)
+{
+    i_move_en_cours = 0;
+    @"_PJ_Camera.gao" COL_ColSetActivationSet(1, 0);  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" o_gencam_mario = 0;  // _PJ_Camera.gao = 0x71003F56
+    AI_TrackCurStop();
+}
+if (tf_norm > 10.0)
+{
+    tf_norm = 5.0;
+}
+f_speed_move = MATH_FloatBlend(f_speed_move, (tf_norm * 15.0) + 30.0, TIME_GetDt());
+@"_PJ_Camera.gao" f_inertie = 20.0;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" i_desactive_zdm = 1;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" o_gencam_mario = OBJ_Me();  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" f_translation_speed = f_speed_move;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" v_force_pos = v_pos_move_smooth;  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" DYN_MaxPosSet(@"_PJ_Camera.gao" OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56

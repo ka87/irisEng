@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int temp_int;
+
+GFX_Del(10);
+temp_int = GFX_AddSorted(11, 10);
+GFX_FlagSet(temp_int, 0, 1);
+GFX_FlagSet(temp_int, 2, 1);
+GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(temp_int, 11100, 0xFF000000);
+GFX_Seti(temp_int, 11101, 0);
+GFX_Setf(temp_int, 11000, 0);
+GFX_Setf(temp_int, 11001, 1);
+GFX_Setf(temp_int, 11002, 2);
+GFX_Setf(temp_int, 11003, 0);
+GFX_Setf(temp_int, 11004, 0);
+OBJ_Destroy();

@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+// declaration order: 19 14 20 9 10 2 8 3 1 15 4 6 12 16 17 5 7 13 18 21 11
+
+int i_GFX = -1;
+int i_Compute = 1;
+int i_Number = 32;
+color c_Color = 0xFFFFFFFF;
+int i_Hide;
+float f_Interval = 10.0;
+float f_Time = 0.10000000149011612;
+object des_o_source_mat;  // flags 0x0008
+int des_i_NoMat = 11;
+float Balpha = 0.20000000298023224;
+float BLMin = 10.0;
+float BLMax = 15.0;
+float BWMin = 1.0;
+float BWMax = 2.0;
+float Salpha = 0.20000000298023224;
+float SLMin = 2.0;
+float SLMax = 4.0;
+float SWMin = 2.0;
+float SWMax = 4.0;
+float LRatio = 3.0;
+float Distance = 10.0;
+
+function track0 = "SFX_Sun_loop";  // SFX_Sun_loop = 0x490198B4

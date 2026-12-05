@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 41 model variable(s)
+
+// declaration order: 24 34 7 10 35 4 31 17 19 32 29 12 1 15 36 8 20 30 6 37 27 2 21 16 5 3 33 38 26 39 25 40 18 9 11 13 14 28 41 22 23
+
+float des_delai_activation = 2.0;
+float des_zoom = 0.05000000074505806;
+int des_snap_sally_Z = 1;  // flags 0x0002
+float des_oscillation = 1.0;
+float des_oscillation_speed = 1.0;
+object des_o_capa_actor;
+object des_o_laser;
+object des_o_borne_Z_min;
+object des_o_borne_Z_max;
+int des_i_FX_ON = 1;  // flags 0x0002
+private int GFX_Line = -1;
+private int GFX_Halo = -1;
+private int i_flag_kill;
+private float f_time_last_shoot;
+private float f_time_start;
+private float f_dest_Z;
+private float f_angle;
+private float f_line_length;
+private float f_time_alarme;
+private vector v_start_pos;
+private object o_viseur;
+private object o_bras;
+private object o_canon;
+private object o_helice;
+private object o_sally_head;
+private int i_snd_loop = -1;
+private int i_snd_loop2 = -1;
+private int i_flag_camera;
+private int i_flag_add_cam;
+private int i_ok_bouge;
+private int i_ok_depart;
+private float f_blend_can = 3.0;
+private float f_blend_can1 = 0.5;
+private int GFX_Halo_G = -1;
+private int GFX_Halo_H = -1;
+private int GFX_Halo_I = -1;
+private color des_c_halo = 0x00E3CF59;
+private float f_ratio;
+private object o_paf_flash_effect;
+vector v_MemoJade;
+int spark;
+
+function track0 = "Tourelle_Anti_Personnel_TAP_init";  // Tourelle_Anti_Personnel_TAP_init = 0x7200507F

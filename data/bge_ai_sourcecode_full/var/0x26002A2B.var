@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+// declaration order: 15 10 9 13 11 3 4 19 18 12 1 2 7 16 14 6 5 17 8
+
+object o_target;
+object o_FM;
+int haloG = -1;
+float haloG_size;
+vector v_normal;
+object o_perso;
+int GFX_spark = -1;
+float f_time_colset;
+vector v_rot_vector;
+float f_rot_speed;
+float f_rot_speedREF;
+int i_rot_sens;
+int i_rot_sensREF;
+float f_rayon_length;
+float f_rayon_length_max;
+float f_angle_cercle;
+vector v_rot_vectorRef;
+int i_stop_orientation;  // flags 0x0002
+int i_init;
+
+function track2 = "Sally_TeteChercheuses_stc_init";  // Sally_TeteChercheuses_stc_init = 0x26002A29

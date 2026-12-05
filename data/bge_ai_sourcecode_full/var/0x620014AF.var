@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_gaomat = "Unnamed30@4673d10.gao";  // flags 0x0618; Unnamed30@4673d10.gao = 0x620014B4
+float des_f_Radius = 20000.0;

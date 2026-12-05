@@ -1,0 +1,134 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_nb_position_ok;
+int ti_position_oqp[5];
+int ti_position;
+int ti_ind_acteur_en_place[5];
+int ti_free;
+int ti_allowed;
+int ti_SF;
+message tm;
+object to_bp;
+
+ti_position_oqp[0] = 0;
+ti_position_oqp[1] = 0;
+ti_position_oqp[2] = 0;
+ti_position_oqp[3] = 0;
+ti_position_oqp[4] = 0;
+ti_ind_acteur_en_place[0] = 0;
+ti_ind_acteur_en_place[1] = 0;
+ti_ind_acteur_en_place[2] = 0;
+ti_ind_acteur_en_place[3] = 0;
+ti_ind_acteur_en_place[4] = 0;
+ti_nb_position_ok = 0;
+for (ti_position = 0; ti_position < i_nb_position; ti_position++)
+{
+    ti_ind = 0;
+    ti_position_oqp[ti_position] = 0;
+    while (ti_ind < 5 && !ti_position_oqp[ti_position])
+    {
+        if (o_actors[ti_ind] && @o_cases_interrupteurs[ti_position] COL_BV_PivotCollide(o_actors[ti_ind]))
+        {
+            ti_ind_acteur_en_place[ti_ind] = 1;
+            ti_nb_position_ok++;
+            ti_position_oqp[ti_position] = 1;
+        }
+        ti_ind++;
+    }
+}
+ti_SF = 1;
+if (SF_Fonctionne)
+{
+    if (SF_Fonctionne > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Fonctionne);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+}
+OBJ_CapaSet(0, 256 + 1);
+if (ti_nb_position_ok == i_nb_position)
+{
+    OBJ_CapaSet(256, 0);
+}
+else
+{
+    if (MSG_GetCount())
+    {
+        if (ti_SF)
+        {
+            MSG_Get();
+            ti_free = 0;
+            for (ti_ind = 2; ti_ind < 5; ti_ind++)
+            {
+                if (o_actors[ti_ind] && !ti_ind_acteur_en_place[ti_ind] && @o_actors[ti_ind] OBJ_FlagsStatusGet() & 1)
+                {
+                    while (ti_free < i_nb_position && ti_position_oqp[ti_free])
+                    {
+                        ti_free++;
+                    }
+                    if (ti_free == i_nb_position)
+                    {
+                        return;
+                    }
+                    if (!i_mode_de_deplacement)
+                    {
+                        tm.msg_id = 6;
+                        tm.msg_int1 = 1;
+                        tm.msg_int2 = 1;
+                        tm.msg_float1 = f_time_attente;
+                        tm.msg_float2 = 100;
+                        tm.msg_vec1 = cvector(0, 0, 0);
+                        tm.msg_vec2 = cvector(0, 0, 0);
+                        tm.msg_sender = o_cases_interrupteurs[ti_free];
+                        tm.msg_gao = o_cases_interrupteurs[ti_free];
+                        @o_actors[ti_ind] MSG_Send(tm);
+                    }
+                    else
+                    {
+                        tm.msg_id = 6;
+                        tm.msg_int1 = 6;
+                        tm.msg_int2 = 1;
+                        tm.msg_float1 = f_time_attente;
+                        tm.msg_float2 = 110;
+                        tm.msg_vec1 = cvector(0, 0, 0);
+                        tm.msg_vec2 = cvector(0, 0, 0);
+                        tm.msg_sender = o_cases_interrupteurs[ti_free];
+                        tm.msg_gao = o_cases_interrupteurs[ti_free];
+                        @o_actors[ti_ind] MSG_Send(tm);
+                    }
+                    ti_free++;
+                }
+            }
+        }
+        else
+        {
+            OBJ_CapaSet(1, 0);
+        }
+    }
+    else
+    {
+        if (ti_ind_acteur_en_place[0] && @"univers.oin" Perso_ID_Companion != -1)  // univers.oin = 0x71003FF9
+        {
+            to_bp = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+            @to_bp g_float_130[@to_bp g_int_1A8] = 0;         // af_targetsoffsets, i_current_nb_of_target
+            @to_bp g_object_DC[@to_bp g_int_1A8] = "_PJ_Sally.gao";   // ao_targets; _PJ_Sally.gao = 0x71003F5A
+            @to_bp g_int_1A8++;
+            if (1)
+            {
+                @to_bp g_object_0[@to_bp g_int_1A4] = OBJ_Me();   // ao_listofobjects, i_current_nb_of_object
+                @to_bp g_int_58[@to_bp g_int_1A4] = 3;            // ai_listofpriority
+                @to_bp g_int_84[@to_bp g_int_1A4] = 3;            // ai_action
+                @to_bp g_int_2C[@to_bp g_int_1A4] = 0;            // ai_listofbutton
+                @to_bp g_object_B0[@to_bp g_int_1A4] = "_PJ_Sally.gao";   // ao_listoftargets; _PJ_Sally.gao = 0x71003F5A
+                @to_bp g_int_1A4++;
+                @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+            }
+        }
+    }
+}

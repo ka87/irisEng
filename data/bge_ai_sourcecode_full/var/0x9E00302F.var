@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 1 3 2 4
+
+int des_i_companion;  // flags 0x0002
+private int des_i_niveau = 1;
+int ai_conditions[5][4];
+text at_questionsReponses[5][2];  // flags 0x0008
+int ai_grisage[5];
+
+function track2 = "Indice_Jeu_Local_ijl_init";  // Indice_Jeu_Local_ijl_init = 0x9E00302C

@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_result1;
+int ti_result2;
+int ti_result3;
+
+ti_result2 = 0;
+ti_result3 = 0;
+if (SF_Et_1[0])
+{
+    ti_result1 = ARR_BitOr(@"univers.oin" Flag_speciaux_sauve[0], SF_Et_1[0], Et_1_etatSF[0], 5, 0);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_result1 = 1;
+}
+if (ti_result1)
+{
+    if (SF_Et_2[0])
+    {
+        ti_result2 = ARR_BitOr(@"univers.oin" Flag_speciaux_sauve[0], SF_Et_2[0], Et_2_etatSF[0], 5, 0);
+    }
+    else
+    {
+        ti_result2 = 1;
+    }
+    if (ti_result2)
+    {
+        if (SF_Et_3[0])
+        {
+            ti_result3 = ARR_BitOr(@"univers.oin" Flag_speciaux_sauve[0], SF_Et_3[0], Et_3_etatSF[0], 5, 0);
+        }
+        else
+        {
+            ti_result3 = 1;
+        }
+    }
+}
+if (ti_result1 && ti_result2 && ti_result3)
+{
+    if (SF_result_a_1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_1);
+    }
+    if (SF_result_a_0 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_0);
+    }
+    OBJ_CapaSet(256, 0);
+}
+OBJ_FlagsControlSet(2097152 + 4194304, 0);

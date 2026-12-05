@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+save color des_c_2nd_color = 0x7D060911;
+reinit vector des_v_friction = cvector(0.01, 0.01, 0.0);
+reinit float des_f_gravity = -5.0;  // flags 0x0026
+reinit float des_f_ON_speed_min = 20.0;  // flags 0x002C
+save reinit object des_mat_gao = "SFX_explosion.gao";  // flags 0x0032; SFX_explosion.gao = 0x9E0031D5
+saveal private float des_f_time_phase_1 = 1.0;  // flags 0x00C7
+saveal private float des_f_ON_speed_max = 40.0;  // flags 0x00D5
+saveal private float des_f_time_phase_2 = 2.0;  // flags 0x00DB
+saveal reinit private float des_f_growing_speed_min = 3.0;  // flags 0x00E1
+saveal reinit private float des_f_growing_speed_max = 6.0;  // flags 0x00E7
+saveal reinit private float des_f_gen_rate_ON = 0.12999999523162842;  // flags 0x00ED
+saveal reinit private float des_f_ON_size_min = 4.0;  // flags 0x00F3
+saveal reinit private float des_f_time_random = 0.75;  // flags 0x00F9
+saveal reinit private float des_f_ON_size_max = 8.0;  // flags 0x00FF
+private optim int des_i_sf_jesuisla = 2033;  // flags 0x0105
+save reinit optim object des_o_BV = "SFX_Smoke_BV_04.gao";  // flags 0x0138; SFX_Smoke_BV_04.gao = 0x3D005015
+save optim int des_particules_buffer = 40;  // flags 0x0194
+save optim float des_f_wind = 2.0;  // flags 0x019A
+color des_c_1st_color = 0xFF2B4051;

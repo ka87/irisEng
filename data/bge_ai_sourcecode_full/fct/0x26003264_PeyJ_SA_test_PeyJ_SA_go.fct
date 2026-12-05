@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+message t_msg;
+object to_obj;
+
+if (SF_activation)
+{
+    if (SF_activation > 0)
+    {
+        if (SF_activation >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_activation - 10000);  // univers.oin; univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_activation);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        return;
+    }
+}
+if (SF_destruction)
+{
+    if (SF_destruction > 0)
+    {
+        if (SF_destruction >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_destruction - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_destruction);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        OBJ_Destroy();
+    }
+}
+o_peyj = @"univers.oin" Perso_ID_actor[0];  // univers.oin = 0x71003FF9
+if (o_peyj)
+{
+    if (COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao; _PJ_Sally.gao = 0x71003F5A
+    {
+        to_obj = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        @"GST_Board_panel.gao" af_targetsoffsets[@"GST_Board_panel.gao" i_current_nb_of_target] = 0;  // GST_Board_panel.gao; GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" ao_targets[@"GST_Board_panel.gao" i_current_nb_of_target] = to_obj;  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" i_current_nb_of_target++;  // GST_Board_panel.gao = 0x6C00AD97
+        if (1)
+        {
+            @"GST_Board_panel.gao" ao_listofobjects[@"GST_Board_panel.gao" i_current_nb_of_object] = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" ai_listofpriority[@"GST_Board_panel.gao" i_current_nb_of_object] = -1000;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" ai_action[@"GST_Board_panel.gao" i_current_nb_of_object] = 10;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" ai_listofbutton[@"GST_Board_panel.gao" i_current_nb_of_object] = 0;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" ao_listoftargets[@"GST_Board_panel.gao" i_current_nb_of_object] = to_obj;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_current_nb_of_object++;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+        }
+    }
+}
+t_msg = MSG_Get();
+if (t_msg.msg_id == 38)
+{
+    t_msg.msg_id = 6;
+    t_msg.msg_int1 = 5;
+    t_msg.msg_int2 = 5;
+    t_msg.msg_float2 = 2.5;
+    t_msg.msg_vec1 = cvector(0, 0, 0);
+    t_msg.msg_vec2 = (@o_peyj OBJ_SightGet() * 0.0001) + cvector(0, 0, 2);
+    t_msg.msg_sender = o_peyj;
+    t_msg.msg_gao = o_peyj;
+    @o_peyj MSG_Send(t_msg);
+}

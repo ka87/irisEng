@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_activation;  // flags 0x6C69
+float des_f_delai_morph = 0.10000000149011612;  // flags 0x3C23
+float des_f_morph_final_prog = 2.0;  // flags 0x5F66
+float des_f_morph_init_prog = 1.0;  // flags 0x40C0
+int des_mode;

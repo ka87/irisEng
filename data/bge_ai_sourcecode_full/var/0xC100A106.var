@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_epaisseur_faisceau = 2.0;  // flags 0x055D
+int des_i_decors = 1;  // flags 0x055D
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x055D; SFX_light&smoke.gao = 0x62000F8F
+int des_i_numdest = 4;  // flags 0x055D
+float des_f_radius = 2.0;  // flags 0x055D
+int des_i_canreflect = 1;  // flags 0x055D
+int des_i_type = 1;  // flags 0x055D
+object des_ao_dest[20] = ("Recepteur1_WP.gao", "Recepteur2_WP.gao", "Recepteur3_WP.gao", "Recepteur4_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x055D; Recepteur1_WP.gao = 0xC1009E3D; Recepteur2_WP.gao = 0xC1009E47; Recepteur3_WP.gao = 0xC1009E48; Recepteur4_WP.gao = 0xC1009E49
+int des_i_spark = 3;

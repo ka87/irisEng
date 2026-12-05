@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_open_max = "LD_B_Porte_Indy_WPhaut.gao";  // LD_B_Porte_Indy_WPhaut.gao = 0x020067F5
+object o_close_max = "LD_B_Porte_Indy_WPbas.gao";  // LD_B_Porte_Indy_WPbas.gao = 0x020067F4
+int interdire_separation_equipe;
+int i_sound_BR = 1;
+int type_de_fonctionnement = 2;
+int paf_pendant_fermeture = 1;
+object TAG_WP_extremite_1 = "OBJ_B_Porte_Indy_WP0.gao";  // OBJ_B_Porte_Indy_WP0.gao = 0x020075C2
+object TAG_WP_extremite_2 = "OBJ_B_Porte_Indy_WP1.gao";  // OBJ_B_Porte_Indy_WP1.gao = 0x020075C3
+object Capa_qui_me_commande1 = "LD_B_OBJ_Inter_Barriere.gao";  // LD_B_OBJ_Inter_Barriere.gao = 0x02006302
+float f_gravity_close_max = 0.5;
+int ne_touche_pas_aux_colmaps = 1;
+int i_nbr_track_ouverture = 2;
+int snd_le_son_douverture_boucle = 1;
+float f_coef_volume = 2.0;

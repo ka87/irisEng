@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 36 model variable(s)
+
+// declaration order: 9 15 22 5 24 6 34 28 23 25 27 12 16 13 18 35 1 17 36 2 14 11 3 19 20 29 7 30 26 31 32 21 10 33 4 8
+
+int SF_Materia_prise;
+private int des_type = 1;  // flags 0x0003
+private float des_f_quantite_energie = 5.0;  // flags 0x0009
+private float f_temps;  // flags 0x0009
+private object o_sally_sac;
+private float f_time_au_sol;
+private float f_time_disp;
+private float f_size;
+private float f_dist_recupere;
+private int i_mode;  // flags 0x0009
+private float f_time_init_tourne;
+private float f_rayon_tourne = 1.2000000476837158;
+private float f_rayon_tourne_init = 1.2000000476837158;
+private int i_face_de_mort;  // flags 0x0003
+private float f_rot_speed;
+private vector v_rot_vector;
+private int i_rot_sens;
+private int i_tourne;  // flags 0x0003
+private float f_blend_tourne;
+private int i_nb_materia;
+private color c_color;
+private int GFX;
+private float f_duree_add;
+private float f_extern_duree_add;
+private vector v_dest_pos;
+private vector v_pos_sol;
+private float f_rotosol_speed;
+private float f_oscosol_speed;
+private float f_oscosol_angle;
+private float f_time_activation;
+private float f_delay_before_activation;
+private color c_base_constant_1;
+private object o_afterrec_gao;
+private float f_rayon_reduction_speed;
+private int i_sound_init = 1;  // flags 0x0003
+private int i_flag_dist_test_ok;
+
+function track2 = "nrj_pure_np_init";  // nrj_pure_np_init = 0x9E00079A

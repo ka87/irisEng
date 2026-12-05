@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 4 3 2 1
+
+object o_photo;
+private int i_play;
+int i_mode_precis;  // flags 0x0002
+int i_precis_type_photo = 1;  // flags 0x0002
+int i_precis_value;
+
+function track2 = "SND_Zic_Photo_zf_go";  // SND_Zic_Photo_zf_go = 0x87000AEB

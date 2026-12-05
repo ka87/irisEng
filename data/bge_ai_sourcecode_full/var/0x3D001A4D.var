@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+save reinit private optim int des_type_speed = 1;  // flags 0x013D
+float des_f_Y_min_offset = -5.0;  // flags 0x0374
+float des_f_Z_water_offset = -2.0;  // flags 0x0385
+int des_rand_bv_pos = 1;  // flags 0x039A
+float des_f_Y_max_offset = 17.0;  // flags 0x03AD
+network n_fuite = "waylink_NET_Fuite_Home_WP_00.gao";  // flags 0x03D0; waylink_NET_Fuite_Home_WP_00.gao = 0x72004B62
+int des_type = 3;  // flags 0x03FB
+float des_f_speed = 10.0;  // flags 0x0437
+vector des_v_friction = cvector(2.0, 2.0, 10.0);  // flags 0x0459
+float des_f_rot_speed = 0.25;  // flags 0x0477
+object des_o_bison_fute = "GST_BizonFute_Home.gao";  // flags 0x0484; GST_BizonFute_Home.gao = 0x3D001A40
+int des_i_temps_echec = 15;  // flags 0x04AA
+object des_police = "PNJ_Police_Home.gao";  // flags 0x04C5; PNJ_Police_Home.gao = 0x72005405
+float des_f_break_dist_factor = 15.0;  // flags 0x04D8
+object des_vaisseau_police = "Vaisseau_Flic.gao";  // flags 0x04FF; Vaisseau_Flic.gao = 0x3D001148
+object des_o_wp_of_net = "NET_Vehicules_Home_WP05.gao";  // flags 0x0525; NET_Vehicules_Home_WP05.gao = 0x3D001A3B
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72004D08

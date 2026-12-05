@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_blend_speed_coef;
+vector tv_new_banking;
+vector tv_hor_normalized_speed;
+float tf_vert_speed;
+
+if (i_flag_on_ground)
+{
+    tf_blend_speed_coef = 12;
+    @o_visual OBJ_BankingSet(MATH_VecBlendRotate(@o_visual OBJ_BankingGet(), v_normale_sol, tf_blend_speed_coef * TIME_GetDt()));
+    return;
+}
+tv_hor_normalized_speed = DYN_SpeedGetVector();
+tf_vert_speed = tv_hor_normalized_speed.z;
+tv_hor_normalized_speed.z = 0;
+if (MATH_VecNull(tv_hor_normalized_speed))
+{
+    tv_new_banking = cvector(0, 0, 1);
+}
+else
+{
+    MATH_VecSetNormalize(tv_hor_normalized_speed);
+    tv_new_banking = MATH_VecBlendRotate(cvector(0, 0, 1), MATH_FloatSign(tf_vert_speed) * tv_hor_normalized_speed, MATH_FloatLimit(MATH_AbsFloat(tf_vert_speed) / 10, 0, 0.5));
+}
+@o_visual OBJ_BankingSet(MATH_VecBlendRotate(@o_visual OBJ_BankingGet(), tv_new_banking, 6 * TIME_GetDt()));

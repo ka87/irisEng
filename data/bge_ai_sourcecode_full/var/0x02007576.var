@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+save reinit private object des_pos_militaire = "ES_CheckPoint_POS_HH.gao";  // flags 0x003D; ES_CheckPoint_POS_HH.gao = 0x02007575
+saveal int i_play_snk_recup_disk = 1;  // flags 0x0042
+int des_entree_cine_auto;
+saveal int des_je_fais_aussi_sortie_de_m;  // flags 0x0048
+int des_mode_checkpoint = 1;
+saveal object des_pos_camera = "ES_CheckPoint_POSCAM.gao";  // flags 0x0048; ES_CheckPoint_POSCAM.gao = 0x02007579
+saveal private object des_militaire = "_PJ_Militaire.gao";  // flags 0x004B; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 30;
+saveal private object des_pos_sally = "ES_CheckPoint.gao";  // flags 0x0041; ES_CheckPoint.gao = 0x02007578
+int i_play_snk_insert_disk;
+saveal private object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0043; _PJ_Aircraft.gao = 0x7100BBDC
+object des_pos_aircraft = "ES_MDisk_Dock_03_11.gao";  // ES_MDisk_Dock_03_11.gao = 0x10004739

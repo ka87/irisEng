@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_speed;
+vector tv_rayon;
+float tf_dot_product;
+float tf_cos;
+float tf_dist;
+float tf_norm;
+vector tv_temp;
+
+tv_pos = @"_PJ_Sally.gao" OBJ_PosGet() - @des_plateforme OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+tf_dot_product = MATH_VecDotProduct(tv_pos, @des_plateforme OBJ_BankingGet());
+if (tf_dot_product < 0.5 && !@"_PJ_Sally.gao" COL_CollideType(64))  // _PJ_Sally.gao = 0x71003F5A
+{
+    tf_cos = MATH_VecDotProduct(@des_plateforme OBJ_BankingGet(), cvector(0, 0, 1));
+    tv_pos = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    tv_pos.z += 0.5 - tf_dot_product / tf_cos;
+    if (i_flag_recalage_allowed)
+    {
+        @"_PJ_Sally.gao" OBJ_PosSet(tv_pos);  // _PJ_Sally.gao = 0x71003F5A
+        tv_speed = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+        tv_speed.z = 0;
+        @"_PJ_Sally.gao" DYN_SpeedSetVector(tv_speed);  // _PJ_Sally.gao = 0x71003F5A
+    }
+    tv_pos.z += 0.2;
+    @"_PJ_Sally.gao" v_SA_start_pos = tv_pos;  // _PJ_Sally.gao = 0x71003F5A
+}
+else
+{
+    tv_pos = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+}
+if (@"GST_Global.gao" i_mort_en_cours == 8)  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+if (i_flag_recalage_allowed)
+{
+    tv_rayon = tv_pos - @des_plateforme OBJ_PosGet();
+    tv_rayon -= MATH_VecDotProduct(tv_rayon, @des_plateforme OBJ_BankingGet()) * @des_plateforme OBJ_BankingGet();
+    tf_dist = MATH_VecNorm(tv_rayon);
+    f_plateforme_rayon = MATH_FloatMax(f_plateforme_rayon - (2.0 * TIME_GetDt()), 3.3);
+    if (tf_dist > f_plateforme_rayon)
+    {
+        tv_rayon /= tf_dist;
+        tv_pos -= tv_rayon * (tf_dist - f_plateforme_rayon);
+        @"_PJ_Sally.gao" OBJ_PosSet(tv_pos);  // _PJ_Sally.gao = 0x71003F5A
+    }
+}
+else
+{
+    f_plateforme_rayon = 5.0;
+}
+return;

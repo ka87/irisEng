@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float f_Interval;
+float BLMin = 4.304671764373779;
+float BLMax = 29.66976547241211;
+float SLMax = 10.374968528747559;  // flags 0x4000
+float f_Time = 0.20000000298023224;  // flags 0x3F80
+color c_Color = 0xFFE6F1FF;  // flags 0xFF06
+int i_Hide = 1;
+float Distance = 15.359999656677246;
+float SWMin = 1.1809799671173096;
+float Balpha = 0.30000001192092896;
+float BWMax = 5.318583965301514;
+float SWMax = 7.794867992401123;  // flags 0xFFFF
+int i_Number = 64;  // flags 0xFFFF
+float LRatio = 7.900000095367432;

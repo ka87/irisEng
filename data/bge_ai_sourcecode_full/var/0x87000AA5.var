@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+// declaration order: 1 4 6 8 9 2 3 5 7 10
+
+int i_track = 1010;  // flags 0x0002
+object o_mdf_son1_V;
+object o_mdf_son2_V;
+object o_mdf_son3_V;
+int i_famille_V;  // flags 0x0004
+object o_mdf_son1;
+object o_mdf_son2;
+object o_mdf_son3;
+int i_famille;
+private int i_state;  // flags 0x0005
+
+function track2 = "SND_mdf_Frontiere_ok_BVF_init";  // SND_mdf_Frontiere_ok_BVF_init = 0x87000AA3

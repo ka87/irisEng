@@ -1,0 +1,646 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_SF;
+int ti_capa;
+object to_obj;
+object to_gaoinst;
+object to_gaomod;
+message t_mes;
+
+tag_change_type = 65536;
+tag_change_size = 0.4;
+des_f_RT_vitesse_de_rotation = 0.15;
+if (des_i_friend == 0)
+{
+    ANI_ShapeSelect(40, 253);
+}
+if (930 + des_i_friend > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 930 + des_i_friend);  // univers.oin = 0x71003FF9
+}
+COL_ColMapActivationSet(1, 2);
+OBJ_FlagsControlSet(0, 134217728 + 268435456);
+if (o_cle)
+{
+    @o_cle OBJ_Destroy();
+    o_cle = 0;
+    i_cle_must_desapear = 0;
+    f_scale_cle = 0;
+    f_scale_lim = 0;
+}
+if (@"univers.oin" Perso_ID_status[des_i_friend] == 10)  // univers.oin = 0x71003FF9
+{
+    DBG_Error("Mode compagnon INTERDIT");
+}
+else
+{
+    if (@"univers.oin" Perso_ID_status[des_i_friend] == 1)  // univers.oin = 0x71003FF9
+    {
+        if (@"univers.oin" Perso_ID_world_ID[des_i_friend] == @"univers.oin" world_ID)  // univers.oin = 0x71003FF9
+        {
+            OBJ_PosSet(@"univers.oin" Perso_ID_pos[des_i_friend]);  // univers.oin = 0x71003FF9
+            COL_StartMatrixSet(OBJ_PosGet());
+            OBJ_BankingGeneralSet(@"univers.oin" Perso_ID_sight[des_i_friend], cvector(0, 0, 1));  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            if (@"univers.oin" Perso_ID_Companion == des_i_friend)  // univers.oin = 0x71003FF9
+            {
+                ti_ind = @"univers.oin" Perso_ID_Companion + 1;  // univers.oin = 0x71003FF9
+                if (ti_ind == 5)
+                {
+                    ti_ind = 0;
+                }
+                while (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                {
+                    if (@"univers.oin" Perso_ID_actor[ti_ind] && ti_ind != @"univers.oin" Perso_ID_Companion && (@"univers.oin" Perso_ID_world_ID[ti_ind] == @"univers.oin" world_ID && (@"univers.oin" Perso_ID_status[ti_ind] == 4 || @"univers.oin" Perso_ID_status[ti_ind] == 3) || @"univers.oin" Perso_ID_status[ti_ind] == 5 || @"univers.oin" Perso_ID_status[ti_ind] == 0))  // univers.oin = 0x71003FF9
+                    {
+                        if (ti_ind == 1)
+                        {
+                            if (1501 > 0)
+                            {
+                                ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+                            }
+                            else
+                            {
+                                ti_SF = 0;
+                            }
+                        }
+                        else
+                        {
+                            if (ti_ind == 0)
+                            {
+                                if (1500 > 0)
+                                {
+                                    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500);  // univers.oin = 0x71003FF9
+                                }
+                                else
+                                {
+                                    ti_SF = 0;
+                                }
+                            }
+                            else
+                            {
+                                ti_SF = 1;
+                            }
+                        }
+                        if (ti_SF)
+                        {
+                            break;
+                        }
+                    }
+                    ti_ind++;
+                    if (ti_ind == 5)
+                    {
+                        ti_ind = 0;
+                    }
+                }
+                if (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                {
+                    @"univers.oin" Perso_ID_Companion = ti_ind;  // univers.oin = 0x71003FF9
+                    to_obj = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+                    @to_obj AI_MainActorSet(1);
+                }
+                else
+                {
+                    @"univers.oin" Perso_ID_Companion = -1;  // univers.oin = 0x71003FF9
+                    AI_MainActorReset(1);
+                }
+            }
+            for (local_int_4C = 0; local_int_4C < @"univers.oin" Carte_i_NbSpot; local_int_4C++)  // univers.oin = 0x71003FF9
+            {
+                if (@"univers.oin" Carte_ao_Object[local_int_4C] == OBJ_Me())  // univers.oin = 0x71003FF9
+                {
+                    @"univers.oin" Carte_i_NbSpot--;  // univers.oin = 0x71003FF9
+                    if (local_int_4C < @"univers.oin" Carte_i_NbSpot)  // univers.oin = 0x71003FF9
+                    {
+                        @"univers.oin" Carte_ao_Object[local_int_4C] = @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                        @"univers.oin" Carte_ai_Flags[local_int_4C] = @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                    }
+                }
+            }
+            OBJ_FlagsControlSet(2097152 + 4194304, 0);
+            stop;
+        }
+        COL_ColSetActivationSet(1 + 2, 8 + 4);
+        COL_ColMapActivationSet(2, 1);
+        OBJ_CustomBitsSet(0, 512);
+        old_companion_status = 1;
+        if (@"univers.oin" Carte_i_NbSpot < 20)  // univers.oin = 0x71003FF9
+        {
+            if (@"univers.oin" Carte_i_NbSpot == 0)  // univers.oin = 0x71003FF9
+            {
+                @"univers.oin" Carte_i_NbSpot = 1;  // univers.oin = 0x71003FF9
+            }
+            @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot] = OBJ_Me();  // univers.oin = 0x71003FF9
+            @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot] = 1;  // univers.oin = 0x71003FF9
+            @"univers.oin" Carte_i_NbSpot++;  // univers.oin = 0x71003FF9
+        }
+        if (930 + des_i_friend > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 930 + des_i_friend);  // univers.oin = 0x71003FF9
+        }
+        f_time = 0;
+        OBJ_CustomBitsSet(0, 4096);
+        AI_TrackCurChangeNow("companion_co_action_blesse");  // companion_co_action_blesse = 0x9E000AE3
+    }
+    else
+    {
+        if (@"univers.oin" Perso_ID_status[des_i_friend] == 2)  // univers.oin = 0x71003FF9
+        {
+            OBJ_CustomBitsSet(0, 512);
+            t_mes.msg_id = 0;
+            t_mes.msg_sender = 0;
+            t_mes.msg_gao = 0;
+            t_mes.msg_int1 = 0;
+            t_mes.msg_int2 = 0;
+            t_mes.msg_float1 = 0;
+            t_mes.msg_float2 = 0;
+            am_recieved[0] = t_mes;
+            am_recieved[1] = t_mes;
+            am_recieved[2] = t_mes;
+            am_recieved[3] = t_mes;
+            old_companion_status = 2;
+            @"univers.oin" Perso_ID_world_ID[des_i_friend] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+            if (@"univers.oin" Perso_ID_Companion == des_i_friend)  // univers.oin = 0x71003FF9
+            {
+                ti_ind = @"univers.oin" Perso_ID_Companion + 1;  // univers.oin = 0x71003FF9
+                if (ti_ind == 5)
+                {
+                    ti_ind = 0;
+                }
+                while (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                {
+                    if (@"univers.oin" Perso_ID_actor[ti_ind] && ti_ind != @"univers.oin" Perso_ID_Companion && (@"univers.oin" Perso_ID_world_ID[ti_ind] == @"univers.oin" world_ID && (@"univers.oin" Perso_ID_status[ti_ind] == 4 || @"univers.oin" Perso_ID_status[ti_ind] == 3) || @"univers.oin" Perso_ID_status[ti_ind] == 5 || @"univers.oin" Perso_ID_status[ti_ind] == 0))  // univers.oin = 0x71003FF9
+                    {
+                        if (ti_ind == 1)
+                        {
+                            if (1501 > 0)
+                            {
+                                ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+                            }
+                            else
+                            {
+                                ti_SF = 0;
+                            }
+                        }
+                        else
+                        {
+                            if (ti_ind == 0)
+                            {
+                                if (1500 > 0)
+                                {
+                                    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500);  // univers.oin = 0x71003FF9
+                                }
+                                else
+                                {
+                                    ti_SF = 0;
+                                }
+                            }
+                            else
+                            {
+                                ti_SF = 1;
+                            }
+                        }
+                        if (ti_SF)
+                        {
+                            break;
+                        }
+                    }
+                    ti_ind++;
+                    if (ti_ind == 5)
+                    {
+                        ti_ind = 0;
+                    }
+                }
+                if (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                {
+                    @"univers.oin" Perso_ID_Companion = ti_ind;  // univers.oin = 0x71003FF9
+                    to_obj = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+                    @to_obj AI_MainActorSet(1);
+                }
+                else
+                {
+                    @"univers.oin" Perso_ID_Companion = -1;  // univers.oin = 0x71003FF9
+                    AI_MainActorReset(1);
+                }
+            }
+            for (local_int_4C = 0; local_int_4C < @"univers.oin" Carte_i_NbSpot; local_int_4C++)  // univers.oin = 0x71003FF9
+            {
+                if (@"univers.oin" Carte_ao_Object[local_int_4C] == OBJ_Me())  // univers.oin = 0x71003FF9
+                {
+                    @"univers.oin" Carte_i_NbSpot--;  // univers.oin = 0x71003FF9
+                    if (local_int_4C < @"univers.oin" Carte_i_NbSpot)  // univers.oin = 0x71003FF9
+                    {
+                        @"univers.oin" Carte_ao_Object[local_int_4C] = @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                        @"univers.oin" Carte_ai_Flags[local_int_4C] = @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                    }
+                }
+            }
+            OBJ_FlagsControlSet(2097152 + 4194304, 0);
+            stop;
+        }
+        else
+        {
+            if (@"univers.oin" Perso_ID_status[des_i_friend] == 3)  // univers.oin = 0x71003FF9
+            {
+                if (@"univers.oin" Perso_ID_world_ID[des_i_friend] == @"univers.oin" world_ID)  // univers.oin = 0x71003FF9
+                {
+                    OBJ_PosSet(@"univers.oin" Perso_ID_pos[des_i_friend]);  // univers.oin = 0x71003FF9
+                    COL_StartMatrixSet(OBJ_PosGet());
+                    OBJ_BankingGeneralSet(@"univers.oin" Perso_ID_sight[des_i_friend], cvector(0, 0, 1));  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    if (@"univers.oin" Perso_ID_Companion == des_i_friend)  // univers.oin = 0x71003FF9
+                    {
+                        ti_ind = @"univers.oin" Perso_ID_Companion + 1;  // univers.oin = 0x71003FF9
+                        if (ti_ind == 5)
+                        {
+                            ti_ind = 0;
+                        }
+                        while (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                        {
+                            if (@"univers.oin" Perso_ID_actor[ti_ind] && ti_ind != @"univers.oin" Perso_ID_Companion && (@"univers.oin" Perso_ID_world_ID[ti_ind] == @"univers.oin" world_ID && (@"univers.oin" Perso_ID_status[ti_ind] == 4 || @"univers.oin" Perso_ID_status[ti_ind] == 3) || @"univers.oin" Perso_ID_status[ti_ind] == 5 || @"univers.oin" Perso_ID_status[ti_ind] == 0))  // univers.oin = 0x71003FF9
+                            {
+                                if (ti_ind == 1)
+                                {
+                                    if (1501 > 0)
+                                    {
+                                        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+                                    }
+                                    else
+                                    {
+                                        ti_SF = 0;
+                                    }
+                                }
+                                else
+                                {
+                                    if (ti_ind == 0)
+                                    {
+                                        if (1500 > 0)
+                                        {
+                                            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500);  // univers.oin = 0x71003FF9
+                                        }
+                                        else
+                                        {
+                                            ti_SF = 0;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        ti_SF = 1;
+                                    }
+                                }
+                                if (ti_SF)
+                                {
+                                    break;
+                                }
+                            }
+                            ti_ind++;
+                            if (ti_ind == 5)
+                            {
+                                ti_ind = 0;
+                            }
+                        }
+                        if (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Perso_ID_Companion = ti_ind;  // univers.oin = 0x71003FF9
+                            to_obj = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+                            @to_obj AI_MainActorSet(1);
+                        }
+                        else
+                        {
+                            @"univers.oin" Perso_ID_Companion = -1;  // univers.oin = 0x71003FF9
+                            AI_MainActorReset(1);
+                        }
+                    }
+                    for (local_int_4C = 0; local_int_4C < @"univers.oin" Carte_i_NbSpot; local_int_4C++)  // univers.oin = 0x71003FF9
+                    {
+                        if (@"univers.oin" Carte_ao_Object[local_int_4C] == OBJ_Me())  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Carte_i_NbSpot--;  // univers.oin = 0x71003FF9
+                            if (local_int_4C < @"univers.oin" Carte_i_NbSpot)  // univers.oin = 0x71003FF9
+                            {
+                                @"univers.oin" Carte_ao_Object[local_int_4C] = @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                                @"univers.oin" Carte_ai_Flags[local_int_4C] = @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                            }
+                        }
+                    }
+                    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+                    stop;
+                }
+                old_companion_status = 3;
+                OBJ_CustomBitsSet(0, 65280);
+                if (OBJ_FlagsIdentityTest(4))
+                {
+                    if (DYN_FlagsGet() & 4)
+                    {
+                        DYN_TractionSet(cvector(0, 0, 0));
+                        DYN_SpeedSetVector(cvector(0, 0, 0));
+                    }
+                    DYN_Off();
+                }
+                local_int_4C = OBJ_Me().des_flags;
+                local_int_4C &= ~(268435456 + 536870912);
+                local_int_4C |= 0;
+                OBJ_Me().des_flags = local_int_4C;
+                if (des_i_friend == 1)
+                {
+                    if (1501 > 0)
+                    {
+                        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        ti_SF = 0;
+                    }
+                }
+                else
+                {
+                    if (des_i_friend == 0)
+                    {
+                        if (1500 > 0)
+                        {
+                            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500);  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            ti_SF = 0;
+                        }
+                    }
+                    else
+                    {
+                        ti_SF = 1;
+                    }
+                }
+                if (@"univers.oin" Perso_ID_Companion == des_i_friend)  // univers.oin = 0x71003FF9
+                {
+                    if (!ti_SF)
+                    {
+                        ti_ind = @"univers.oin" Perso_ID_Companion + 1;  // univers.oin = 0x71003FF9
+                        if (ti_ind == 5)
+                        {
+                            ti_ind = 0;
+                        }
+                        while (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                        {
+                            if (@"univers.oin" Perso_ID_actor[ti_ind] && ti_ind != @"univers.oin" Perso_ID_Companion && (@"univers.oin" Perso_ID_world_ID[ti_ind] == @"univers.oin" world_ID && (@"univers.oin" Perso_ID_status[ti_ind] == 4 || @"univers.oin" Perso_ID_status[ti_ind] == 3) || @"univers.oin" Perso_ID_status[ti_ind] == 5 || @"univers.oin" Perso_ID_status[ti_ind] == 0))  // univers.oin = 0x71003FF9
+                            {
+                                if (ti_ind == 1)
+                                {
+                                    if (1501 > 0)
+                                    {
+                                        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+                                    }
+                                    else
+                                    {
+                                        ti_SF = 0;
+                                    }
+                                }
+                                else
+                                {
+                                    if (ti_ind == 0)
+                                    {
+                                        if (1500 > 0)
+                                        {
+                                            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500);  // univers.oin = 0x71003FF9
+                                        }
+                                        else
+                                        {
+                                            ti_SF = 0;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        ti_SF = 1;
+                                    }
+                                }
+                                if (ti_SF)
+                                {
+                                    break;
+                                }
+                            }
+                            ti_ind++;
+                            if (ti_ind == 5)
+                            {
+                                ti_ind = 0;
+                            }
+                        }
+                        if (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Perso_ID_Companion = ti_ind;  // univers.oin = 0x71003FF9
+                            to_obj = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+                            @to_obj AI_MainActorSet(1);
+                        }
+                        else
+                        {
+                            @"univers.oin" Perso_ID_Companion = -1;  // univers.oin = 0x71003FF9
+                            AI_MainActorReset(1);
+                        }
+                    }
+                }
+                i_slave_order = 0;
+                o_fight_enemy = 0;
+                OBJ_Me().des_object1 = 0;
+                des_o_acteur_suividesyeux = 0;
+                f_cine_vitesse_rotation_tete = 0.15;
+                f_time_regardeVide = 0;
+                f_time_regardeSally = 0;
+                f_expr_flag[4] = 2;
+                if (ti_SF)
+                {
+                    if (@"univers.oin" Carte_i_NbSpot < 20)  // univers.oin = 0x71003FF9
+                    {
+                        if (@"univers.oin" Carte_i_NbSpot == 0)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Carte_i_NbSpot = 1;  // univers.oin = 0x71003FF9
+                        }
+                        @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot] = OBJ_Me();  // univers.oin = 0x71003FF9
+                        @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot] = 1;  // univers.oin = 0x71003FF9
+                        @"univers.oin" Carte_i_NbSpot++;  // univers.oin = 0x71003FF9
+                    }
+                }
+                OBJ_CustomBitsSet(4096, 0);
+                AI_TrackCurChangeNow("companion_co_action_cine");  // companion_co_action_cine = 0x9E001ECD
+            }
+            else
+            {
+                if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)  // univers.oin = 0x71003FF9
+                {
+                    OBJ_CustomBitsSet(0, 65280);
+                    OBJ_CapaSet(0, 128);
+                    if (!TIME_Elapsed(@"GST_Global.gao" f_reinit_time, 0.5) || @"univers.oin" Perso_ID_world_ID[des_i_friend] != @"univers.oin" world_ID)  // GST_Global.gao = 0x710047BC, univers.oin = 0x71003FF9
+                    {
+                        if (@"univers.oin" Perso_ID_world_ID[des_i_friend] == @"univers.oin" world_ID)  // univers.oin = 0x71003FF9
+                        {
+                            OBJ_PosSet(@"univers.oin" Perso_ID_pos[des_i_friend]);  // univers.oin = 0x71003FF9
+                            COL_StartMatrixSet(OBJ_PosGet());
+                            OBJ_BankingGeneralSet(@"univers.oin" Perso_ID_sight[des_i_friend], cvector(0, 0, 1));  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            if (@"univers.oin" Perso_ID_Companion == des_i_friend)  // univers.oin = 0x71003FF9
+                            {
+                                ti_ind = @"univers.oin" Perso_ID_Companion + 1;  // univers.oin = 0x71003FF9
+                                if (ti_ind == 5)
+                                {
+                                    ti_ind = 0;
+                                }
+                                while (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                                {
+                                    if (@"univers.oin" Perso_ID_actor[ti_ind] && ti_ind != @"univers.oin" Perso_ID_Companion && (@"univers.oin" Perso_ID_world_ID[ti_ind] == @"univers.oin" world_ID && (@"univers.oin" Perso_ID_status[ti_ind] == 4 || @"univers.oin" Perso_ID_status[ti_ind] == 3) || @"univers.oin" Perso_ID_status[ti_ind] == 5 || @"univers.oin" Perso_ID_status[ti_ind] == 0))  // univers.oin = 0x71003FF9
+                                    {
+                                        if (ti_ind == 1)
+                                        {
+                                            if (1501 > 0)
+                                            {
+                                                ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+                                            }
+                                            else
+                                            {
+                                                ti_SF = 0;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if (ti_ind == 0)
+                                            {
+                                                if (1500 > 0)
+                                                {
+                                                    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500);  // univers.oin = 0x71003FF9
+                                                }
+                                                else
+                                                {
+                                                    ti_SF = 0;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                ti_SF = 1;
+                                            }
+                                        }
+                                        if (ti_SF)
+                                        {
+                                            break;
+                                        }
+                                    }
+                                    ti_ind++;
+                                    if (ti_ind == 5)
+                                    {
+                                        ti_ind = 0;
+                                    }
+                                }
+                                if (ti_ind != @"univers.oin" Perso_ID_Companion)  // univers.oin = 0x71003FF9
+                                {
+                                    @"univers.oin" Perso_ID_Companion = ti_ind;  // univers.oin = 0x71003FF9
+                                    to_obj = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+                                    @to_obj AI_MainActorSet(1);
+                                }
+                                else
+                                {
+                                    @"univers.oin" Perso_ID_Companion = -1;  // univers.oin = 0x71003FF9
+                                    AI_MainActorReset(1);
+                                }
+                            }
+                            for (local_int_4C = 0; local_int_4C < @"univers.oin" Carte_i_NbSpot; local_int_4C++)  // univers.oin = 0x71003FF9
+                            {
+                                if (@"univers.oin" Carte_ao_Object[local_int_4C] == OBJ_Me())  // univers.oin = 0x71003FF9
+                                {
+                                    @"univers.oin" Carte_i_NbSpot--;  // univers.oin = 0x71003FF9
+                                    if (local_int_4C < @"univers.oin" Carte_i_NbSpot)  // univers.oin = 0x71003FF9
+                                    {
+                                        @"univers.oin" Carte_ao_Object[local_int_4C] = @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                                        @"univers.oin" Carte_ai_Flags[local_int_4C] = @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot];  // univers.oin = 0x71003FF9
+                                    }
+                                }
+                            }
+                            OBJ_FlagsControlSet(2097152 + 4194304, 0);
+                            stop;
+                        }
+                    }
+                    if (@"univers.oin" Perso_ID_action[des_i_friend] != -1)  // univers.oin = 0x71003FF9
+                    {
+                        i_attente_action = @"univers.oin" Perso_ID_action[des_i_friend];  // univers.oin = 0x71003FF9
+                        ACT_ActionSet(i_attente_action);
+                    }
+                    old_companion_status = 4;
+                    COL_ColSetActivationSet(1 + 2, 8 + 4);
+                    DYN_On();
+                    DYN_FlagsSet(4 + 4096 + 131072, 0);
+                    DYN_GravitySet(cvector(0, 0, -20));
+                    DYN_SlideHorizCosAngleSet(0.707107);  // gold's constant; sqrt(1/2) rounded, not the nearest float
+                    DYN_FrictionVectorSet(cvector(0, 0, 0));
+                    @"univers.oin" Perso_ID_Companion = des_i_friend;  // univers.oin = 0x71003FF9
+                    to_obj = OBJ_Me();
+                    @to_obj AI_MainActorSet(1);
+                    if (@"univers.oin" Carte_i_NbSpot < 20)  // univers.oin = 0x71003FF9
+                    {
+                        if (@"univers.oin" Carte_i_NbSpot == 0)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Carte_i_NbSpot = 1;  // univers.oin = 0x71003FF9
+                        }
+                        @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot] = OBJ_Me();  // univers.oin = 0x71003FF9
+                        @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot] = 1;  // univers.oin = 0x71003FF9
+                        @"univers.oin" Carte_i_NbSpot++;  // univers.oin = 0x71003FF9
+                    }
+                    OBJ_CustomBitsSet(0, 4096);
+                    AI_TrackCurChange("companion_co_action_attente");  // companion_co_action_attente = 0x9E00240A
+                }
+                else
+                {
+                    if (@"univers.oin" Perso_ID_status[des_i_friend] == 5)  // univers.oin = 0x71003FF9
+                    {
+                        DBG_Error("Mode compagnon INTERDIT");
+                    }
+                    else
+                    {
+                        BV_MaxSet(cvector(0.55, 0.55, 2.5));
+                        BV_MinSet(cvector(-0.55, -0.55, -0.5));
+                        old_companion_status = 0;
+                        COL_ColSetActivationSet(1 + 2, 8 + 4);
+                        DYN_On();
+                        DYN_FlagsSet(4 + 4096 + 131072, 0);
+                        DYN_GravitySet(cvector(0, 0, -20));
+                        DYN_SlideHorizCosAngleSet(0.707107);  // gold's constant; sqrt(1/2) rounded, not the nearest float
+                        DYN_FrictionVectorSet(cvector(0, 0, 0));
+                        to_obj = OBJ_Me();
+                        if (@"univers.oin" Perso_ID_Companion == -1 || @"univers.oin" Perso_ID_Companion == des_i_friend)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Perso_ID_Companion = des_i_friend;  // univers.oin = 0x71003FF9
+                            @to_obj AI_MainActorSet(1);
+                        }
+                        @"univers.oin" Perso_ID_world_ID[des_i_friend] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+                        if (@"univers.oin" Carte_i_NbSpot < 20)  // univers.oin = 0x71003FF9
+                        {
+                            if (@"univers.oin" Carte_i_NbSpot == 0)  // univers.oin = 0x71003FF9
+                            {
+                                @"univers.oin" Carte_i_NbSpot = 1;  // univers.oin = 0x71003FF9
+                            }
+                            @"univers.oin" Carte_ao_Object[@"univers.oin" Carte_i_NbSpot] = OBJ_Me();  // univers.oin = 0x71003FF9
+                            @"univers.oin" Carte_ai_Flags[@"univers.oin" Carte_i_NbSpot] = 1;  // univers.oin = 0x71003FF9
+                            @"univers.oin" Carte_i_NbSpot++;  // univers.oin = 0x71003FF9
+                        }
+                        MSG_Clear();
+                        am_recieved[0].msg_id = 0;
+                        OBJ_CustomBitsSet(0, 65280);
+                        to_obj = ANI_CanalObjectGet(4);
+                        if (to_obj)
+                        {
+                            @to_obj OBJ_RestoreInitMatrix();
+                        }
+                        to_obj = ANI_CanalObjectGet(5);
+                        if (to_obj)
+                        {
+                            @to_obj OBJ_RestoreInitMatrix();
+                        }
+                        AI_TrackCurChange("companion_co_action_normal");  // companion_co_action_normal = 0x35001FF6
+                    }
+                }
+            }
+        }
+    }
+}

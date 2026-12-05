@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+network des_o_net = "waylink_NET_Lombrix01.gao";  // flags 0x07C8; waylink_NET_Lombrix01.gao = 0x3D001391
+object des_o_firstwp = "NET_Lombrix01.gao";  // NET_Lombrix01.gao = 0x3D00138F

@@ -1,0 +1,199 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int type;
+int sf;
+int animals[65];
+int sf2;
+int sf3;
+int pearl;
+object cam;
+vector v;
+float dist;
+float distanimals[65];
+
+if (des_i_NbEtages == 0)
+{
+    return;
+}
+i_EtageCur = @"univers.oin" Carte3D_i_CurEtage;  // univers.oin = 0x71003FF9
+i_EtageRequired = i_EtageCur;
+for (i = 0; i < des_i_NbEtages; i++)
+{
+    f_EtageState[i] = 0;
+}
+f_EtageState[i_EtageCur] = 1;
+if (i_EtageCur > 0)
+{
+    f_EtageState[i_EtageCur - 1] = 0.15;
+}
+des_i_Close = 0;
+OBJ_FlagInvisibleSet(0);
+@des_o_Spot OBJ_FlagInvisibleSet(0);
+AI_Execute("GST_Carte3D_exec_UpdatePiece");  // GST_Carte3D_exec_UpdatePiece = 0x4901F0EC
+@"univers.oin" Carte_ao_Object[0] = AI_MainActorGet(0);  // univers.oin = 0x71003FF9
+if (des_i_CarteNum == 4)
+{
+    @"univers.oin" Perso_ID_CarteEtage[10] = 1;  // univers.oin = 0x71003FF9
+}
+des_i_CanZoom = 1;
+OBJ_ZoomSet(des_f_Zoom);
+cam = VIEW_GetObject(0);
+v_SavePos = @cam OBJ_PosGet() + des_v_Pos;
+v_ZoomPos = v_SavePos;
+OBJ_PosSet(v_SavePos);
+v = cvector(MATH_Sin(des_f_Alpha), -MATH_Cos(des_f_Alpha), 0);
+OBJ_SightGeneralSet(v, cvector(0, 0, 1));
+OBJ_RotateGlobalX(des_f_Beta);
+f_ZoomScale = 0.01;
+i_Appear = 1;
+f_ZoomMinTime = 0;
+if (des_i_PearlNbGroup)
+{
+    for (i = 0; i < des_i_PearlNbGroup; i++)
+    {
+        des_i_PearlGroupNb[i] = 0;
+        for (j = des_i_PearlGroupFirst[i]; j < des_i_PearlGroupFirst[i + 1]; j++)
+        {
+            pearl = MATH_Modulo(des_ai_Pearl[j], 100);
+            if (2900 + pearl > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2900 + pearl);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                sf = 0;
+            }
+            if (sf == 0)
+            {
+                sf2 = 1;
+                sf3 = 1;
+                if (des_ai_PearlSF[j])
+                {
+                    if (des_ai_PearlSF[j] > 0)
+                    {
+                        if (des_ai_PearlSF[j] >= 10000)
+                        {
+                            sf2 = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_ai_PearlSF[j] - 10000);  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            sf2 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_ai_PearlSF[j]);  // univers.oin = 0x71003FF9
+                        }
+                    }
+                    else
+                    {
+                        sf2 = 0;
+                    }
+                }
+                if (des_ai_PearlSF2[j])
+                {
+                    if (des_ai_PearlSF2[j] > 0)
+                    {
+                        if (des_ai_PearlSF2[j] >= 10000)
+                        {
+                            sf3 = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_ai_PearlSF2[j] - 10000);  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            sf3 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_ai_PearlSF2[j]);  // univers.oin = 0x71003FF9
+                        }
+                    }
+                    else
+                    {
+                        sf3 = 0;
+                    }
+                }
+                if (sf2 && sf3)
+                {
+                    pearl = des_ai_Pearl[j] - MATH_Modulo(des_ai_Pearl[j], 100);
+                    pearl /= 100;
+                    des_i_PearlGroupNb[i] += pearl + 1;
+                }
+            }
+        }
+    }
+}
+for (i = 0; i < 65; i++)
+{
+    animals[i] = -1;
+}
+i = 0;
+for (i = 0; i < @"INV_manager.gao" i_Animals_Nb; i++)  // INV_manager.gao = 0x4900FDB4
+{
+    cam = @"INV_manager.gao" ao_Animals[i];  // INV_manager.gao = 0x4900FDB4
+    type = @"INV_manager.gao" ai_AnimalsData[i] & 255;  // INV_manager.gao = 0x4900FDB4
+    if (800 + type > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 800 + type);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf == 0)
+    {
+        dist = @cam OBJ_SqrDist(@"univers.oin" Carte_ao_Object[0]);  // univers.oin = 0x71003FF9
+        if (animals[type] == -1 || distanimals[type] > dist)
+        {
+            animals[type] = i;
+            distanimals[type] = dist;
+        }
+    }
+}
+i_AnimalDynNb = 0;
+for (i = 1; i < 65; i++)
+{
+    if (animals[i] != -1)
+    {
+        cam = @"INV_manager.gao" ao_Animals[animals[i]];  // INV_manager.gao = 0x4900FDB4
+        av_AnimalDynPos[i_AnimalDynNb] = @cam OBJ_PosGet();
+        ai_AnimalDynData[i_AnimalDynNb] = @"INV_manager.gao" ai_AnimalsData[animals[i]];  // INV_manager.gao = 0x4900FDB4
+        if (ai_AnimalDynData[i_AnimalDynNb] >> 8 == 100)
+        {
+            dist = av_AnimalDynPos[i_AnimalDynNb].z;
+            for (j = 0; j < des_i_NbEtages - 1; j++)
+            {
+                if (des_af_EtageZ[j] > dist)
+                {
+                    break;
+                }
+            }
+            ai_AnimalDynData[i_AnimalDynNb] = ai_AnimalDynData[i_AnimalDynNb] & 255 + (j << 8);
+        }
+        i_AnimalDynNb++;
+    }
+}
+for (i = 0; i < des_i_NbAnimals; i++)
+{
+    des_ai_AnimalState[i] &= ~4;
+    if (des_ai_AnimalState[i] & 2)
+    {
+        if (des_ai_AnimalMap[i] == i_CurMap && animals[des_ai_Animal[i]] != -1)
+        {
+            des_ai_AnimalState[i] |= 1;
+        }
+        else
+        {
+            des_ai_AnimalState[i] &= ~1;
+        }
+    }
+    else
+    {
+        if (animals[des_ai_Animal[i]] != -1)
+        {
+            des_ai_AnimalState[i] |= 4;
+        }
+    }
+}
+if (!i_FixedSpot)
+{
+    @"INV_manager.gao" OBJ_TextSetExt(19, 1507328 + 21, "\\P14\\c", cvector(-5, -5, 0));  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSeti(1, -1, 19);  // INV_manager.gao = 0x4900FDB4
+    i_EffectRot = @"INV_manager.gao" OBJ_TextEffectAdd(15, 19, 0, -1);  // INV_manager.gao = 0x4900FDB4
+}
+OBJ_ZoomSet(des_f_Zoom * f_ZoomScale);
+AI_TrackCurChangeNow("GST_Carte3D_Loop");  // GST_Carte3D_Loop = 0x4901FDD2

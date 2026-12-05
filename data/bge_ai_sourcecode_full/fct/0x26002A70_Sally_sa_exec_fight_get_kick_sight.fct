@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist_deplacement_nominale;
+float tf_dist;
+float tf_dist_perso;
+vector tv_axe_perso;
+int ti_ID;
+vector tv_axe;
+object to_perso;
+float tf_angle;
+
+tf_dist = pop();
+tf_dist_deplacement_nominale = pop();
+to_perso = 0;
+if (!MATH_VecNull(v_fight_kick_axis_force))
+{
+    tv_axe = v_fight_kick_axis_force;
+    v_fight_kick_axis_force = cvector(0, 0, 0);
+}
+else
+{
+    if (@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC
+    {
+        tv_axe = @"GST_Global.gao" v_joy_camera_normalized;  // GST_Global.gao = 0x710047BC
+    }
+    else
+    {
+        tv_axe = OBJ_SightGet();
+    }
+}
+i_fight_coup_long_interdit = 1;
+if (!tf_dist_deplacement_nominale)
+{
+    f_fight_ratio_distance = 1;
+}
+else
+{
+    f_fight_ratio_distance = 1;
+}
+f_fight_kick_dist = 0;
+ti_ID = ARR_ObjBestSight(ao_Fight_list_of_actors[0], i_Fight_list_nbr, OBJ_PosGet(), tv_axe, 5);
+if (ti_ID != -1)
+{
+    o_fight_last_sighted_perso = ao_Fight_list_of_actors[ti_ID];
+    tv_axe_perso = @o_fight_last_sighted_perso OBJ_PosGet() - OBJ_PosGet();
+    if (@o_fight_last_sighted_perso OBJ_FlagsIdentityTest(4))
+    {
+        tv_axe_perso += @o_fight_last_sighted_perso DYN_SpeedGetVector() * 0.3;
+    }
+    tv_axe_perso.z = 0;
+    if (MATH_VecNull(tv_axe_perso))
+    {
+        v_fight_kick_axis = tv_axe;
+        o_fight_last_sighted_perso = 0;
+    }
+    else
+    {
+        tf_dist_perso = MATH_VecNorm(tv_axe_perso);
+        tv_axe_perso /= tf_dist_perso;
+        if (tf_dist_perso <= tf_dist)
+        {
+            tf_angle = MATH_AbsFloat(@"_PJ_Camera.gao" OBJ_BankingGet().z) / 3.0;  // _PJ_Camera.gao = 0x71003F56
+            if (MATH_VecDotProduct(tv_axe, tv_axe_perso) > tf_angle)
+            {
+                to_perso = o_fight_last_sighted_perso;
+                if (!(to_perso.des_flags & 131072))
+                {
+                    i_fight_coup_long_interdit = 0;
+                }
+                v_fight_kick_axis = tv_axe_perso;
+                f_fight_kick_dist = tf_dist_perso;
+                if (tf_dist_deplacement_nominale)
+                {
+                    f_fight_ratio_distance = MATH_FloatLimit(tf_dist_perso / tf_dist_deplacement_nominale, 0.5, 1);
+                }
+                o_fight_look_and_cam = ao_Fight_list_of_actors[ti_ID];
+                f_fight_look_time = TIME_Get();
+            }
+            else
+            {
+                v_fight_kick_axis = tv_axe;
+                o_fight_last_sighted_perso = 0;
+            }
+        }
+        else
+        {
+            v_fight_kick_axis = tv_axe;
+            o_fight_last_sighted_perso = 0;
+        }
+    }
+}
+else
+{
+    v_fight_kick_axis = tv_axe;
+}
+v_fight_kick_axis_non_tourne = v_fight_kick_axis;

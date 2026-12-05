@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_State = 0;
+@"INV_manager.gao" o_ModeEmpty_Obj = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" i_ModeEmpty_Flags = 1;  // INV_manager.gao = 0x4900FDB4
+AI_TrackCurChange("INV_SecundoEtLaFacture_init");  // INV_SecundoEtLaFacture_init = 0x4901FC14
+OBJ_FlagInactiveSet(1);

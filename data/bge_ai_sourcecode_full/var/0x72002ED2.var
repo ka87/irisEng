@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+object des_o_BV_zone = "ZON_Faucheur.gao";  // flags 0x7265; ZON_Faucheur.gao = 0x72002ED4
+object des_o_wp_mort = "Wp_Faucheur_Death_00.gao";  // Wp_Faucheur_Death_00.gao = 0x0200315D
+object o_sfx_explode = "SFX_explosion.gao";  // flags 0x5F69; SFX_explosion.gao = 0x9E0031D5
+int des_saute_si_collision_mur;
+float des_f_degat_saut = 20.0;
+saveal reinit private int des_SF_je_suis_mort = 2449;  // flags 0x0065
+object des_sally_pos = "PNJ_Faucheur_Sally_pos.gao";  // PNJ_Faucheur_Sally_pos.gao = 0xBF003CC3
+object des_o_big_mollard = "DUP_PNJ_Faucheur_Big_Mollard.gao";  // flags 0x5F72; DUP_PNJ_Faucheur_Big_Mollard.gao = 0x02003608
+object des_o_wp[20] = ("Wp_Faucheur_01.gao", "WP_Faucheur_02.gao", "WP_Faucheur_03.gao", "WP_Faucheur_04.gao", "WP_Faucheur_05.gao", "WP_Faucheur_06.gao", "WP_Faucheur_07.gao", "WP_Faucheur_08.gao", "WP_Faucheur_09.gao", "WP_Faucheur_10.gao", "WP_Faucheur_11.gao", "WP_Faucheur_12.gao", "WP_Faucheur_13.gao", "WP_Faucheur_14.gao", "WP_Faucheur_15.gao", "WP_Faucheur_16.gao", "WP_Faucheur_17.gao", "WP_Faucheur_18.gao", "WP_Faucheur_19.gao", "WP_Faucheur_20.gao");  // Wp_Faucheur_01.gao = 0x72002ED5; WP_Faucheur_02.gao = 0x72002ED6; WP_Faucheur_03.gao = 0x72002ED7; WP_Faucheur_04.gao = 0x02002FF1; WP_Faucheur_05.gao = 0x02002FF6; WP_Faucheur_06.gao = 0x02002FF5; WP_Faucheur_07.gao = 0x02002FF4; WP_Faucheur_08.gao = 0x02002FF3; WP_Faucheur_09.gao = 0x02002FF2; WP_Faucheur_10.gao = 0x02003114; WP_Faucheur_11.gao = 0x02003115; WP_Faucheur_12.gao = 0x02003116; WP_Faucheur_13.gao = 0x02003117; WP_Faucheur_14.gao = 0x02003118; WP_Faucheur_15.gao = 0x02003119; WP_Faucheur_16.gao = 0x0200311A; WP_Faucheur_17.gao = 0x0200311B; WP_Faucheur_18.gao = 0x0200311C; WP_Faucheur_19.gao = 0x0200311D; WP_Faucheur_20.gao = 0x0200311E
+int des_autorise_cut_camera;
+float des_f_degat_baffe = 10.0;  // flags 0x7565
+object des_o_wp_water = "WP_Faucheur_Dead.gao";  // WP_Faucheur_Dead.gao = 0x0200290B
+object des_cam_pos = "PNJ_Faucheur_Cam_pos.gao";  // flags 0x5F6E; PNJ_Faucheur_Cam_pos.gao = 0xBF003CC1
+object des_o_mollard = "DUP_PNJ_Faucheur_Mollard.gao";  // DUP_PNJ_Faucheur_Mollard.gao = 0x72002ED8
+object des_o_wp_2[20] = ("WP_Faucheur_Up_1.gao", "WP_Faucheur_Up_2.gao", "WP_Faucheur_Up_3.gao", "WP_Faucheur_Up_4.gao", "WP_Faucheur_Up_5.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_Faucheur_Up_1.gao = 0x72003BD3; WP_Faucheur_Up_2.gao = 0x72003BD4; WP_Faucheur_Up_3.gao = 0x72003BD5; WP_Faucheur_Up_4.gao = 0x72003BD6; WP_Faucheur_Up_5.gao = 0x72005D5B
+object des_perle = "PNJ_Faucheur_Perle.gao";  // flags 0x7565; PNJ_Faucheur_Perle.gao = 0x72005D44
+saveal reinit int des_cut_once = 1;  // flags 0x0074

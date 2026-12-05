@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object des_o_DescBackground = "MDiskAnimaux_DescBackgound.gao";  // flags 0x3EFF; MDiskAnimaux_DescBackgound.gao = 0x4901F726
+int des_ai_AnimalsOrder[64] = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64);  // flags 0x3F00
+object des_o_Pelloch = "MDiskAnimaux_Pelloch.gao";  // flags 0x3EED; MDiskAnimaux_Pelloch.gao = 0x4901F70B
+vector v_DescOffset = cvector(-18.0, 0.0, 0.0);  // flags 0x3E38
+vector v_PhotoOffset = cvector(2.5, 0.0, 0.0);  // flags 0x3EB1
+object des_o_Photo = "INV_Photo.gao";  // flags 0x3E2F; INV_Photo.gao = 0x4900FF29
+vector v_IconeOffset = cvector(-18.0, 0.0, 0.0);  // flags 0x3EE5
+object des_o_Camera = "INV_bck_3_cam.gao";  // flags 0x3E0B; INV_bck_3_cam.gao = 0x62002260
+object des_o_Icones = "MDiskAnimaux_Icones.gao";  // flags 0x3EFF; MDiskAnimaux_Icones.gao = 0x4901F710
+object des_o_Texte = "INV_PhotoText.gao";  // INV_PhotoText.gao = 0x49018748

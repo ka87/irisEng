@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_Ext.gao";  // flags 0x6972; SND_Ambiance_Ext.gao = 0x26000DB4
+object des_sally = "_PJ_Sally.gao";  // flags 0x7561; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (3778, 13761, 13762, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x6964
+object o_mdf_son2 = "SND_musique_exploration.gao";  // flags 0x6E6F; SND_musique_exploration.gao = 0x87000A77
+object des_targetdeplacement_entree_ = "ES_114_1_Target_in.gao";  // ES_114_1_Target_in.gao = 0x10001493
+object des_targetdeplacement_sortie_ = "ES_114_1_Target_Out.gao";  // flags 0x6F73; ES_114_1_Target_Out.gao = 0x10001492
+object des_pos_camera = "CAM_ES_114_1.gao";  // flags 0x6F69; CAM_ES_114_1.gao = 0x10001076
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x6961; _PJ_Militaire.gao = 0x7100596B
+float des_distance_je_rend_le_contr = 35.0;  // flags 0x6569
+int des_numero_de_l_entree = 1;
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x7261; _PJ_Aircraft.gao = 0x7100BBDC
+private int des_vers_entree_numero = 1;  // flags 0x0009
+object des_pos_aircraft = "ES_114_1.gao";  // flags 0x7461; ES_114_1.gao = 0x10001031
+float des_distance_je_change_de_map = 35.0;  // flags 0x7478
+int des_vers_map_numero = 114;

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x3E00
+int des_i_SPFlag_associe_vrai = 2300;  // flags 0x3E80
+int des_i_look_interdit;  // flags 0x3EC0
+object des_o_actor_capa1 = "GST_Board_panel.gao";  // flags 0x3F00; GST_Board_panel.gao = 0x6C00AD97
+int des_i_specialFlag_test1 = 2055;  // flags 0x3F20
+int des_i_specialFlag_test2 = 2300;  // flags 0x3F40
+int des_i_inventaire_interdit;

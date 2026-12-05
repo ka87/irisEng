@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_auto = 1;
+int des_i_vala_allowed = 1;
+int des_i_sally_text_index = 24;
+float des_f_time_on = 0.10000000149011612;
+float des_f_agit_distmax = 0.6000000238418579;
+int des_i_SF_allow_special_text = 2033;
+float des_f_vala_angle = 80.0;
+int des_i_militaire_text_index = 24;
+object o_vala_visee = "OBJ_Interrupteur_AscExt_SF2033.gao";  // OBJ_Interrupteur_AscExt_SF2033.gao = 0x02000DDD

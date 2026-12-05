@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("DEC_aracnoblast_SalleInt_bis.gao", "OBJ_Mines_Big_1.gao", "OBJ_Mines_Big_2.gao", nobody, nobody);  // DEC_aracnoblast_SalleInt_bis.gao = 0xC1014E53; OBJ_Mines_Big_1.gao = 0xC1014E5E; OBJ_Mines_Big_2.gao = 0xC1014E59
+int rend_invisible_aussi = 1;
+int SF_activation = 3740;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsIdentitySet(32768, 0);
+@o_Courreur_Gros ACT_ActionSet(0);
+@o_Courreur_Neutre ACT_ActionSet(0);
+des_f_angle_talk = MATH_Cos(des_f_angle_talk * 0.017453);  // gold's constant; pi/180 rounded, not the nearest float
+AI_TrackChange(1, "PNJ_Master_Courreur_pnj_mc_reflex");  // PNJ_Master_Courreur_pnj_mc_reflex = 0x9E003B59
+AI_TrackCurChange("PNJ_Master_Courreur_pnj_mc_watch");  // PNJ_Master_Courreur_pnj_mc_watch = 0x9E003B57

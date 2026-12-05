@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+float des_f_distance_talk = 1.399999976158142;
+float f_scale_coef = 1.350000023841858;
+int des_i_etage = 100;
+int I_Speak = 1;
+float f_distance_trop_loin = 4.0;
+text at_questionsReponses[20][2] = (text(3489672734, 37), text(3489672734, 38), text(3489672734, 79), text(3489672734, 80), text(3489672734, 85), text(3489672734, 86), text(3489672734, 39), text(3489672734, 40), text(3489672734, 41), text(3489672734, 42), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int i_occupation_type[30] = (3, 3, 3, 3, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 46;
+int i_action_trot = 1;
+int SF_plage_reserve = 2340;
+int ai_conditions[20][4] = (10120, 0, 0, 0, 120, 12668, 0, 0, 2668, 12138, 0, 0, 2138, 12033, 0, 0, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (425, 1513, 1519, 427, 429, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_snap_action;
+float f_speed_coef = 70.0;
+network n_occupation_network = "waylink_Unnamed31.gao";  // waylink_Unnamed31.gao = 0x10002C23
+vector v_gogol = cvector(-0.1, 0.0, 0.0);
+float f_distance_trop_proche = 2.0;
+object o_occupation_pos[30] = ("NET_Occ_Att_Radio_01.gao", "NET_Occ_Dodo_RadioPablo.gao", "NET_Occ_Att_JeuEnHaut.gao", "NET_Occ_Att_Yoa1.gao", "NET_Occ_MangerOFrigo.gao", "NET_Occ_Att_Radio_01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // NET_Occ_Att_Radio_01.gao = 0x10002F3B; NET_Occ_Dodo_RadioPablo.gao = 0x260032A2; NET_Occ_Att_JeuEnHaut.gao = 0x260032A6; NET_Occ_Att_Yoa1.gao = 0x26003270; NET_Occ_MangerOFrigo.gao = 0x10002F37
+object o_snap_on_wp = "WP_AttAppareilPhoto.gao";  // WP_AttAppareilPhoto.gao = 0x3D003BC0
+float f_occupation_hour[30] = (2.0, 9.0, 15.0, 20.0, 23.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+text at_question_reponse_OK[2] = (text(3489672734, 12), text(1224836942, 27));
+int i_SF_snap_on_wp = 2590;

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_flag_reinit_done = 1;
+v_grav_pos = OBJ_PosGet() - (OBJ_BankingGet() * 2);
+AI_TrackCurChangeNow("Mobile_Mobile_comportement");  // Mobile_Mobile_comportement = 0x72004BD3

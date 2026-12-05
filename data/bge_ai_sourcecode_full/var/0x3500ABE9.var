@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float des_f_angle = 120.0;
+vector des_v_gravity = cvector(0.0, 0.0, -10.0);  // flags 0x4000
+float des_f_generation_period = 0.019999999552965164;  // flags 0x4248
+int des_i_nb = 50;
+float des_f_life_time_min = 0.20000000298023224;
+float des_f_life_time_max = 0.4000000059604645;
+float des_f_friction = 0.9200000166893005;
+float des_f_length_multiplifier = 1.5;
+float des_f_speed_min = 12.0;
+color des_c_color_1 = 0x00E0FFB0;
+float des_f_speed_max = 16.0;
+color des_c_color_2 = 0x00B7833A;
+float des_f_epaisseur = 0.10000000149011612;

@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_traction;
+
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    if (des_SF_jump > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_jump);  // univers.oin = 0x71003FF9
+    }
+    i_flag_shoot = 0;
+    i_jump_phase = 0;
+    o_jump_wp = ao_wp_tab[i_jump_pos_wp_index];
+    v_jump_wp_pos = @o_jump_wp OBJ_PosGet();
+    v_jump_wp_pos.z += 120;
+    DYN_TractionSet(cvector(0, 0, 0));
+    ACT_ActionSet(3);
+}
+if (!i_jump_phase)
+{
+    DYN_GravitySet(cvector(0, 0, -800));
+    DYN_Impulsion(v_jump_wp_pos, MATH_VecNorm(v_jump_wp_pos - OBJ_PosGet()) / 2);
+    i_jump_phase++;
+}
+else
+{
+    if (i_jump_phase == 1)
+    {
+        if (MATH_VecDistance(OBJ_PosGet(), v_jump_wp_pos) < 100)
+        {
+            DYN_GravitySet(cvector(0, 0, 0));
+            DYN_FrictionSet(30);
+            i_jump_phase++;
+        }
+    }
+    else
+    {
+        if (i_jump_phase == 2)
+        {
+            tv_traction = v_jump_wp_pos;
+            tv_traction -= OBJ_PosGet();
+            DYN_TractionSet(tv_traction * 30);
+            if (MATH_VecDistance(OBJ_PosGet(), v_jump_wp_pos) < 10)
+            {
+                AI_TrackCurChangeNow("Aracnoblast_Ara_mode_reach");  // Aracnoblast_Ara_mode_reach = 0x72000F58
+            }
+        }
+    }
+}

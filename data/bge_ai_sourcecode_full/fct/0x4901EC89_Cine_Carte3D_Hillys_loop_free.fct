@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector v;
+
+v = IO_JoyGetMove();
+if (v.x > 0.5)
+{
+    v_Offset.x -= (v.x - 0.5) * 0.2;
+}
+else
+{
+    if (v.x < -0.5)
+    {
+        v_Offset.x -= (v.x + 0.5) * 0.2;
+    }
+}
+if (v.y > 0.5)
+{
+    v_Offset.y -= (v.y - 0.5) * 0.2;
+}
+else
+{
+    if (v.y < -0.5)
+    {
+        v_Offset.y -= (v.y + 0.5) * 0.2;
+    }
+}
+if (IO_ButtonPressed(7))
+{
+    v_Offset -= des_v_Center;
+    v_Offset /= f_Zoom;
+    f_Zoom *= 1.05;
+    if (f_Zoom > 10)
+    {
+        f_Zoom = 10;
+    }
+    v_Offset *= f_Zoom;
+    v_Offset += des_v_Center;
+}
+if (IO_ButtonPressed(5))
+{
+    v_Offset -= des_v_Center;
+    v_Offset /= f_Zoom;
+    f_Zoom *= 0.95;
+    if (f_Zoom < 0.2)
+    {
+        f_Zoom = 0.2;
+    }
+    v_Offset *= f_Zoom;
+    v_Offset += des_v_Center;
+}
+if (v_Offset.x < f_Zoom * -4)
+{
+    v_Offset.x = f_Zoom * -4;
+}
+else
+{
+    if (v_Offset.x > f_Zoom * 4)
+    {
+        v_Offset.x = f_Zoom * 4;
+    }
+}
+if (v_Offset.y < f_Zoom * -3)
+{
+    v_Offset.y = f_Zoom * -3;
+}
+else
+{
+    if (v_Offset.y > f_Zoom * 3)
+    {
+        v_Offset.y = f_Zoom * 3;
+    }
+}
+OBJ_PosSet(OBJ_PosInitGet() + v_Offset);
+OBJ_ZoomSet(f_ZoomInit * f_Zoom);

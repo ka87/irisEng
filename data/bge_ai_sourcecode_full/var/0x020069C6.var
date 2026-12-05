@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_start_wp = "LD_F_NET_VAisseau_00.gao";  // flags 0x9E00; LD_F_NET_VAisseau_00.gao = 0x020069B9
+float des_f_wait_delay = 15.0;

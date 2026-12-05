@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int des_i_cine_independante = 1;  // flags 0x3EC8
+object des_o_actor_zone1 = "EVT_interdit_mode_look.gao";  // flags 0x3EFE; EVT_interdit_mode_look.gao = 0xC10092B8
+object des_o_actor_zone_exit1 = "EVT_interdit_mode_look.gao";  // flags 0x3EFE; EVT_interdit_mode_look.gao = 0xC10092B8
+int des_i_collision_type_exit1;  // flags 0x3EFE
+object des_o_actor_detec_exit1 = 1;  // flags 0x3EFE
+int des_i_ripley = 1;
+int des_i_inventaire_interdit;

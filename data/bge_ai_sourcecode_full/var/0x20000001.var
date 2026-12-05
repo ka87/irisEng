@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x0A49
+float des_f_focale = 1.399999976158142;  // flags 0x6E75
+vector des_v_sight = cvector(4.0, 0.0, 0.0);  // flags 0x756F
+int des_i_mode = 1;  // flags 0x410A
+float des_f_idealdist = 5.0;  // flags 0x2065
+object des_o_actor_sight = "ES_2.gao";  // flags 0x726F; ES_2.gao = 0x20000038
+int des_i_axis_sens = 1;  // flags 0x2049
+int des_i_user_to_mario;  // flags 0x6170
+int des_i_can_look;

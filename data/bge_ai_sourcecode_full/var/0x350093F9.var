@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 3 5 2 1 4
+
+int des_i_type_PAF = 111;  // flags 0x0002
+int des_i_type_switch;  // flags 0x0006
+int des_i_SF;
+int des_i_ForceIfSF;  // flags 0x0002
+object des_o_acteur_teste;
+
+function track2 = "Detecteur_PAF_paf_init";  // Detecteur_PAF_paf_init = 0x350093F4

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+save private float des_f_idealzangle = 0.4000000059604645;  // flags 0x001D
+reinit private int des_i_control_axis = 1;  // flags 0x0023
+reinit private float des_f_spy_left = -0.30000001192092896;  // flags 0x0029
+reinit private float des_f_spy_right = 0.800000011920929;  // flags 0x002F
+save reinit private float des_f_spy_up = 0.10000000149011612;  // flags 0x0035
+save reinit private int des_i_mode = 1;  // flags 0x003B
+saveal private int des_i_cut_always = 1;  // flags 0x0041
+saveal int des_i_control_Z = 1;  // flags 0x005E
+saveal reinit float des_f_idealdist = 8.0;  // flags 0x0064
+float des_i_spycam = 1.0;  // flags 0x008A
+save object des_o_actor_sight = "LD_C_CAM_Chute_WP.gao";  // flags 0x0090; LD_C_CAM_Chute_WP.gao = 0x020063C1
+save private int des_i_axis_sens;  // flags 0x009B
+reinit int des_i_user_to_mario;  // flags 0x00A8
+reinit object des_o_actor_followed = "LD_C_CAM_Chute_WP.gao";  // flags 0x00AE; LD_C_CAM_Chute_WP.gao = 0x020063C1
+save reinit int des_i_cut_enter = 1;  // flags 0x00B8
+save reinit int des_i_cut_leave = 1;  // flags 0x00BE
+saveal int des_i_proj_gen = 1;  // flags 0x00C4
+saveal float des_f_spy_down = -0.6000000238418579;  // flags 0x00CA
+int des_i_user_cut = 1;

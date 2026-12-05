@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_rebound = 0.6000000238418579;
+float des_f_traction = 90.0;  // flags 0x4100
+float des_f_gravity = -80.0;  // flags 0x3F00
+object des_o_actor_capa = "Recepteur_cable_coupe.gao";  // Recepteur_cable_coupe.gao = 0xC1009EAF
+float des_f_friction = 2.0;

@@ -1,0 +1,74 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 65 model variable(s)
+
+// declaration order: 13 19 43 48 63 4 38 23 53 29 54 1 61 64 20 55 30 31 56 24 44 39 45 21 32 40 14 5 49 25 65 57 6 50 22 35 26 41 46 7 42 27 16 11 33 51 34 62 2 17 28 8 12 58 15 47 36 52 59 9 18 60 37 10 3
+
+int SF_joue;  // flags 0x0008
+int SF_attrape;  // flags 0x0008
+int SF_app_photo;  // flags 0x0008
+int SF_substitution = 1100;  // flags 0x0008
+object o_point_attente;  // flags 0x0008
+float f_dist_propose_attrape = 1.5;  // flags 0x0008
+float f_distance_fight = 7.0;  // flags 0x0008
+float f_mon_rayon_daction = 7.0;  // flags 0x0008
+object o_app_photo;  // flags 0x0008
+object o_app_photo_debut;  // flags 0x0008
+object o_center;  // flags 0x0008
+object o_perso_a_activer_si_jai_lapp;  // flags 0x0008
+private vector v_fuite_axe1;
+private vector v_fuite_axe2;
+private object o_le_loup;
+private vector v_way_sight_force;
+private float f_time_longe_mur;
+private float f_longe_mur;
+private object o_bones_app_photo;
+private int i_joujou;  // flags 0x000B
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;
+private message m_msg;
+private float f_touching_countor;
+private float f_time_attrape;
+private int i_flag;
+private int i_flag_sally_vers_moi;
+private int i_r2_pressed;  // flags 0x0003
+private int i_r2_out = 1;  // flags 0x0003
+private float f_time_message_r2;
+private int i_snd_dodo = -1;
+
+function track2 = "Waf_Appareil_Photo_gam_init";  // Waf_Appareil_Photo_gam_init = 0x26000155

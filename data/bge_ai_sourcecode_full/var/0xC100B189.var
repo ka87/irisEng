@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int i_compagnon_status_objectif = 4;
+optim int i_Mili_change_status = 1;
+object OT_a_activer_en_attente[5] = ("ZONE_OT_plaque_militaire.gao", "ZONE_OT_plaque_peyj.gao", nobody, nobody, nobody);  // ZONE_OT_plaque_militaire.gao = 0xC100B18B; ZONE_OT_plaque_peyj.gao = 0xC101396D
+int i_Peyj_change_status = 1;

@@ -1,0 +1,178 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_SF;
+int ti_comp;
+object to_mm;
+float tf_life_main_max;
+
+TIME_Unlock();
+i_unpause = 1;
+@"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+@"INV_reference_WP.gao" GRP_FlagInactiveSet(1);  // INV_reference_WP.gao = 0x620013B8
+i_objet_inventaire = @"univers.oin" Perso_ID_equipement[i_MainActor_ID][0];  // univers.oin = 0x71003FF9
+if (Gen_Show)
+{
+    @"INTF_jade.gao" OBJ_FlagInvisibleSet(0);  // INTF_jade.gao = 0xD9008A70
+    @"INTF_compagnon.gao" OBJ_FlagInvisibleSet(0);  // INTF_compagnon.gao = 0xD9008A68
+    @"INTF_jade_life.gao" OBJ_FlagInvisibleSet(0);  // INTF_jade_life.gao = 0xD9008A6F
+    @"INTF_compagnon_life.gao" OBJ_FlagInvisibleSet(0);  // INTF_compagnon_life.gao = 0xD9008A71
+}
+@"INTF_Perles.gao" OBJ_FlagInvisibleSet(1);  // INTF_Perles.gao = 0x9E0067BF
+@"INTF_Pognes.gao" OBJ_FlagInvisibleSet(1);  // INTF_Pognes.gao = 0x9E0067BE
+@"INTF_PerleHalo.gao" OBJ_FlagInvisibleSet(1);  // INTF_PerleHalo.gao = 0x9E0067C0
+if ((i_look_aircraft && !i_look_aircraft_photo) || (i_look_enterprise && !i_look_enterprise_photo))
+{
+    if (!@"univers.oin" i_course_ON)  // univers.oin = 0x71003FF9
+    {
+        @"INTF_boussole.gao" OBJ_FlagInvisibleSet(0);  // INTF_boussole.gao = 0xD9008B46
+    }
+}
+else
+{
+    @"INTF_boussole.gao" OBJ_FlagInvisibleSet(1);  // INTF_boussole.gao = 0xD9008B46
+}
+@"_PJ_Camera.gao" VIEW_AssignObject(0);  // _PJ_Camera.gao = 0x71003F56
+VIEW_FocaleSet(0, 1.2);
+@"_PJ_Sally.gao" OBJ_CustomBitsSet(0, 32768);  // _PJ_Sally.gao = 0x71003F5A
+OBJ_CapaSet(0, 256);
+OBJ_CapaSet(512, 0);
+WOR_RefreshVisibility(0);
+i_init_look = 1;
+Gen_OldShow = Gen_Show;
+Gen_Show = Gen_SaveShow;
+if (o_look_object)
+{
+    @o_look_object OBJ_FlagsControlSet(2097152, 0);
+    o_look_object = 0;
+}
+i_photo_blok_sorti_look = 0;
+SND_EnableMute(3, 0);
+SND_Seti(7, 0);
+SND_Seti(8, 0);
+to_mm = o_map_manager;
+if (to_mm)
+{
+    GSP_Set_After_Effct(8, 1, @to_mm g_float_2B8, @to_mm g_float_2B8);
+    GSP_Set_After_Effct(9, 1, @to_mm g_float_2BC, @to_mm g_float_2BC);
+    if (@to_mm g_int_2C0)
+    {
+        GSP_Set_After_Effct(0, 1, 0, @to_mm g_int_2C4);
+        GSP_Set_After_Effct(0, 1, 1, @to_mm g_int_2C8);
+        GSP_Set_After_Effct(0, 1, 2, @to_mm g_float_2CC);
+    }
+    else
+    {
+        GSP_Set_After_Effct(0, 0, 0, 0);
+        GSP_Set_After_Effct(0, 0, 1, 0);
+        GSP_Set_After_Effct(0, 0, 2, 0);
+    }
+    if (@to_mm g_int_2DC)
+    {
+        GSP_Set_After_Effct(7, 1, @to_mm g_float_2E0, @to_mm g_float_2E0);
+    }
+    else
+    {
+        GSP_Set_After_Effct(7, 0, @to_mm g_float_2E0, 0);
+    }
+    if (@to_mm g_int_2D0)
+    {
+        GSP_Set_After_Effct(12, 1, 0, @to_mm g_float_2D4);
+        GSP_Set_After_Effct(12, 1, 1, @to_mm g_float_2D8);
+    }
+    else
+    {
+        GSP_Set_After_Effct(12, 0, 0, 0);
+        GSP_Set_After_Effct(12, 0, 1, 0);
+    }
+    if (@to_mm g_int_2F4)
+    {
+        GSP_Set_After_Effct(16, 1, 0, @to_mm g_float_2F8);
+        GSP_Set_After_Effct(16, 1, 1, @to_mm g_float_2FC);
+    }
+    else
+    {
+        GSP_Set_After_Effct(16, 0, 0, 0);
+        GSP_Set_After_Effct(16, 0, 1, 0);
+    }
+    GSP_Set_After_Effct(13, 1, 0, @to_mm g_float_2EC);
+    GSP_Set_After_Effct(13, 1, 1, @to_mm g_float_2F0);
+}
+WOR_AmbiantColSet(0, i_ambiant);
+WOR_Ambiant2ColSet(0, i_ambiant2);
+GSP_Set_After_Effct(1, 1, sfx_MBlur, sfx_MBlur);
+GSP_Set_After_Effct(17, 1, sfx_punch, sfx_punch);
+GSP_Set_After_Effct(5, 1, sfx_ZSmooth, sfx_ZSmooth);
+GSP_Set_After_Effct(7, 1, sfx_REM_Intensity, sfx_REM_Intensity);
+f_life_main_delai_vis = TIME_Get() + 1.0;
+f_life_comp_delai_vis = TIME_Get() + 1.0;
+f_INTF_time_08 = TIME_Get();
+if (MATH_FloatNullEpsilon(f_life_main_max - (@"univers.oin" Perso_ID_Energie_max[i_MainActor_ID] / 20.0)))  // univers.oin = 0x71003FF9
+{
+    i_MainActor_ID_old = -1;
+}
+else
+{
+    f_time_INTF_on_sort_de_linven = TIME_Get();
+}
+ti_comp = @"univers.oin" Perso_ID_Companion;  // univers.oin = 0x71003FF9
+if (ti_comp != -1 && MATH_FloatNullEpsilon(f_life_comp_max - (@"univers.oin" Perso_ID_Energie_max[ti_comp] / 20.0)))  // univers.oin = 0x71003FF9
+{
+    i_CompActor_ID = -1;
+}
+else
+{
+    f_time_INTF_on_sort_de_linven = TIME_Get();
+}
+f_time_on_sort_de_linventaire = TIME_Get();
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (!ti_SF)
+{
+    if (3800 > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3800);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+}
+if (ti_SF)
+{
+    SND_EnableMute(2, 0);
+    @"univers.oin" f_volume_infodesign[2] = 0;  // univers.oin = 0x71003FF9
+}
+if ((i_old_mode != 2 || IO_ButtonPressed(5)) && !i_look_aircraft_photo && !i_look_enterprise_photo)
+{
+    AI_TrackChange(2, f_old_mode);
+}
+else
+{
+    i_look_aircraft_photo = 0;
+    i_look_enterprise_photo = 0;
+    i_look_tir_freesby = 0;
+    i_exit_look = 0;
+    OBJ_CapaSet(0, 1024);
+    if (!OBJ_CapaTest(2048))
+    {
+        @"_PJ_Camera_Derriere.gao" g_int_28 = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+    }
+    else
+    {
+        OBJ_CapaSet(0, 2048);
+    }
+    @"_PJ_Camera_Speciale.gao" g_int_50 = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    f_time_hors_mode_look = TIME_Get();
+    i_current_mode = 2;
+    AI_Execute("board_panel_bp_exec_button_valide_look");  // board_panel_bp_exec_button_valide_look = 0x9E000857
+    AI_TrackChange(2, "board_panel_bp_mode_normal");  // board_panel_bp_mode_normal = 0x6C00AD9C
+}

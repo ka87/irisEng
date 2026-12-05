@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int i_key = 8;  // flags 0x000A
+int SF_encart_valide = 1079;  // flags 0x0002
+int SF_destruction = 2098;  // flags 0x0002
+text TXT_encart = text(1224883814, 47);  // flags 0x000A
+private int i_pivotBV = 1;
+int i_test_touche = 1;  // flags 0x0002
+private object o_zone = "Encart_Objectif.gao";  // Encart_Objectif.gao = 0x26003D67
+int SF_activation = 2165;

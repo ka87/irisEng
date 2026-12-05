@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_dist_activation *= des_dist_activation;
+f_time_ref_paf = TIME_Get() - 10;
+o_me = OBJ_Me();
+if (des_o_snap_actor)
+{
+    AI_PrioritySet(@des_o_snap_actor AI_PriorityGet() + 1);
+    @des_o_BV OBJ_HierarchySet(o_me);
+    v_offset = OBJ_PosGet() - @des_o_snap_actor OBJ_PosGet();
+    v_offset = @des_o_snap_actor MATH_VecGlobalToLocal(v_offset);
+}
+AI_CBAdd(o_me, 2, "SFX_Flammes_SFX_Flammes_comportement");  // SFX_Flammes_SFX_Flammes_comportement = 0x72003A0D
+AI_TrackCurStop();

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0xBE64; SFX_light&smoke.gao = 0x62000F8F
+float des_i_samples = 10.0;  // flags 0xBE44
+int des_i_forcechaleur;  // flags 0x3E70
+int f_freq_additionnelle_pour_dep = -2000;  // flags 0x3E6A
+int des_i_numdest = 1;  // flags 0xBC72
+float des_f_radius = 1.0;  // flags 0xBE59
+int des_i_forcelum;  // flags 0x3E26
+int des_i_forceinerte = 2;  // flags 0x3E1E
+int des_i_generator = 1;  // flags 0xBE54
+int des_i_specialflag = 2033;  // flags 0xBC90
+object des_o_Wall_GAO = "COL_Mur_barriere_Electrique.gao";  // flags 0x3E8B; COL_Mur_barriere_Electrique.gao = 0x10007A63
+int des_i_canreflect = 1;  // flags 0xBC34
+int des_i_alone = 2;  // flags 0xBE94
+int des_i_type = 1;  // flags 0xBE9D
+int des_i_forceelec = 2;  // flags 0xBC6C
+object des_ao_dest[20] = ("OBJ_BNK_Generateur_ES6_Droite_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3E80; OBJ_BNK_Generateur_ES6_Droite_WP.gao = 0x10000F33
+int des_i_spark = 3;

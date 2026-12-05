@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int id;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    if (des_SF_mort > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+    }
+    OBJ_CapaSet(256, 0);
+    if (des_lockable)
+    {
+        local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, OBJ_Me());  // GST_Global.gao = 0x710047BC
+        if (local_int_4 != -1)
+        {
+            @"GST_Global.gao" o_targets[local_int_4] = @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[local_int_4] = @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" i_targets_nb--;  // GST_Global.gao = 0x710047BC
+        }
+        local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_selected_target[0], 10, OBJ_Me());  // GST_Global.gao = 0x710047BC
+        if (local_int_4 != -1)
+        {
+            @"GST_Global.gao" o_selected_target[local_int_4] = @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_selected_target_offset[local_int_4] = @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" i_selected_target_nb--;  // GST_Global.gao = 0x710047BC
+        }
+    }
+    AI_CBDel(OBJ_Me(), 2, "Ent_cible_Ent_cible_exec_after_rec");   // Ent_cible_Ent_cible_exec_after_rec; Ent_cible_Ent_cible_exec_after_rec = 0x72005AF9
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+    OBJ_FlagInvisibleSet(1);
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+    if (des_paf_transfert)
+    {
+        TIME_Wait(1.0);
+        OBJ_Destroy();
+    }
+    else
+    {
+        OBJ_Reinit(1);
+    }
+}

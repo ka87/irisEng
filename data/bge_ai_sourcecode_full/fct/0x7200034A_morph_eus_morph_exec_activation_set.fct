@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+ti_i = 0;
+while (ti_i < 5)
+{
+    if (des_perso_colmap[ti_i] != 0)
+    {
+        @des_perso_colmap[ti_i] COL_ColMapActivationSet(0, -1);
+    }
+    ti_i++;
+}
+if (des_perso_colmap[i_step_id] != 0)
+{
+    @des_perso_colmap[i_step_id] COL_ColMapActivationSet(-1, 0);
+}

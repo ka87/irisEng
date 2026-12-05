@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector pos;
+vector tv_point_A;
+
+if (des_i_sf_jesuisla)
+{
+    if (des_i_sf_jesuisla > 0)
+    {
+        if (des_i_sf_jesuisla >= 10000)
+        {
+            i = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        i = 0;
+    }
+    if (!i)
+    {
+        OBJ_Destroy();
+    }
+}
+des_f_dist_hide *= des_f_dist_hide;
+hide = 1;
+for (i = 0; i < des_i_num; i++)
+{
+    ao_all_caisses[i] = @des_o_caisse OBJ_Duplicate(OBJ_PosGet());
+    OBJ_RegisterKill(ao_all_caisses[i], ao_all_caisses[i]);
+    pos = BV_RandomPosGet(0);
+    tv_point_A = WTR_GetDif(pos);
+    pos.z = tv_point_A.z;
+    @ao_all_caisses[i] OBJ_PosSet(pos);
+    @ao_all_caisses[i] COL_StartMatrixSet(pos);
+    @ao_all_caisses[i] OBJ_RotateGlobalZ(MATH_RandFloat(-3.141593, 3.141593));  // gold's constants; pi rounded, not the nearest float
+    @ao_all_caisses[i] OBJ_FlagInactiveSet(1);
+    @ao_all_caisses[i] OBJ_FlagInvisibleSet(1);
+}
+AI_TrackCurChangeNow("caisse_gene_loop");  // caisse_gene_loop = 0x3D005175

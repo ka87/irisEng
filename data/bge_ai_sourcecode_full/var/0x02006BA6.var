@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+text des_t_take = text(4294967295, 0);  // flags 0x0B90
+int des_SF_active_on_destroy = 3364;  // flags 0x0B90
+int des_i_object = 2;  // flags 0x0B90
+float des_f_dist_action = 0.800000011920929;  // flags 0x0B90
+int des_SF_destroy_on_load = 3364;
+int des_i_choix = 2;
+text des_t_put = text(4294967295, 0);
+int des_SF_inverse_status = 1;

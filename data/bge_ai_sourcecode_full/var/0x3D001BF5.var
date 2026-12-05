@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_halo_extrude = 8.0;  // flags 0xFFFF
+int des_SF_active_on_destroy = 768;  // flags 0xFFFF
+int des_i_object = 14;  // flags 0xFFFF
+int des_SF_destroy_on_load = 768;  // flags 0xFFFF
+int des_halo = 1;  // flags 0xFFFF
+int des_i_choix = 1;  // flags 0xFFFF
+float des_halo_radius = 0.20000000298023224;  // flags 0xFFFF
+int des_autorise_optimisation_AI;

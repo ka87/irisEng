@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 2 1 7 4 3 6 5
+
+float des_f_temps_ON = 1.5;  // flags 0x0008
+float des_f_temps_OFF = 1.0;  // flags 0x0008
+color des_c_constante_ON = 0x00FFFFFF;  // flags 0x0008
+private color c_constante_Cur = 0x00FFFFFF;  // flags 0x0009
+private color c_constante_OFF;  // flags 0x0009
+private float f_coeff;
+private float f_coeff_temps = 1.5707963705062866;

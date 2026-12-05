@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+// declaration order: 5 4 3 6 1 7 11 9 12 10 13 8 14 2
+
+int des_spark = 1;  // flags 0x0002
+private float f_prog = 1.0;
+private int old_factor;
+private int old_color;
+private int i_after;
+private float f_transparency_coef;
+private float f_transparency_coef1;
+private color col;
+private int i_rand;
+private float f_speed;
+private int i_Gfx;
+private float f_scale_spark;
+private color c_col = 0xFFFFFFFF;
+int ii;
+
+function track0 = "sfx_plouf_sp_init";  // sfx_plouf_sp_init = 0x3D002E30

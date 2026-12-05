@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+
+msg.msg_id = 20;
+msg.msg_float1 = i_dialog_act_pos;
+msg.msg_float2 = 254;
+@o_dialogue_actor MSG_Send(msg);
+ai_dialog_consequences[0] = 0;

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int peut_prendre = 1;  // flags 0x3E18
+float des_f_mode_z = 6.71999979019165;  // flags 0x3F80
+int des_i_special_flag = 2932;  // flags 0x3F35
+float des_f_dist_attrape = 1.0;  // flags 0x3F80
+object peut_prendre_si_capa = "EVT_ouverture_rayon.gao";  // flags 0x3F80; EVT_ouverture_rayon.gao = 0xC100B92A
+int des_Perle_ID = 32;  // flags 0x3F09
+float des_f_dist_prendre = 2.0;  // flags 0x3F35
+int des_i_prix_vente = 3999;
+int des_i_SF_jesuisla = 126;

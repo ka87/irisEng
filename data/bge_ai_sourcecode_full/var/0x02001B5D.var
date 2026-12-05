@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_mode = 1;
+optim object des_o_actor_sight = "CAM_Saut01_target.gao";  // CAM_Saut01_target.gao = 0x02001B5F
+object des_o_actor_followed = "CAM_Saut01_target.gao";  // CAM_Saut01_target.gao = 0x02001B5F
+int des_i_cut_enter = 1;

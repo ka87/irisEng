@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_Time;
+float tf_Blend;
+float f_V;
+int alpha;
+
+tf_Time = @"INV_manager.gao" f_Timer;  // INV_manager.gao = 0x4900FDB4; INV_manager.gao = 0x4900FDB4
+if (tf_Time < 1.8)
+{
+    return;
+}
+if (tf_Time > 4.3)
+{
+    MAT_MT_EnableLevel(1, 0, 0);
+    return;
+}
+if (tf_Time < 2.6)
+{
+    tf_Blend = (tf_Time - 1.8) / (2.6 - 1.8);
+    f_V = 15.0 + (tf_Blend * (12.0 - 15.0));
+    alpha = tf_Blend * 200.0;
+}
+else
+{
+    alpha = 200;
+    if (tf_Time < 2.5)
+    {
+        f_V = 12.0;
+    }
+    else
+    {
+        if (tf_Time < 3.3)
+        {
+            tf_Blend = (tf_Time - 2.5) / (3.3 - 2.5);
+            f_V = 12.0 + (tf_Blend * (9.2 - 12.0));
+        }
+        else
+        {
+            f_V = 9.2;
+        }
+    }
+}
+MAT_MT_EnableLevel(1, 1, 1);
+MAT_MT_SetLocalAlpha(1, 1, alpha);
+MAT_MT_SetUV(1, 1, 1, f_V);

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i++;
+if (i < 255)
+{
+    @decor MAT_MT_SetLocalAlpha(0x4A0011A4, 0, i);
+}
+else
+{
+    AI_TrackCurChangeNow("TransparenceLuigi_vide");  // TransparenceLuigi_vide = 0x92001256
+}

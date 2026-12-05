@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+// declaration order: 2 6 5 1 3 13 11 7 14 9 16 15 4 18 17 12 8 10
+
+object des_o_gaomat;  // flags 0x0008
+float des_f_Radius = 20.0;
+float des_f_Offset = 0.20000000298023224;
+color des_c_color = 0xFFFFFFFF;
+int des_i_canmove;  // flags 0x0002
+int des_i_Type;  // flags 0x0002
+float des_f_Extrude = 1.0;
+float des_f_Angle;
+int des_i_Number = 1;
+int des_i_clignote;  // flags 0x0002
+float des_f_time_init;
+float des_f_freq;
+float des_f_speed_clignote = 8.0;
+private float f_time_cur;
+private int i_idhalo = -1;
+private int i_mode;
+private int c_color;
+private int i_flag_play_snd;
+
+function track0 = "SFX_HaloSimple_init";  // SFX_HaloSimple_init = 0x62001247

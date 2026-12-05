@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int i_Sally_MainActor = 1;  // flags 0x6500
+int i_capa_activ = 128;  // flags 0x3146
+int i_key = 8;  // flags 0x4653
+int SF_encart_valide;  // flags 0x6564
+saveal reinit int i_capa_active_vrai;  // flags 0x006E
+saveal reinit int SF_destruction = 1051;
+text TXT_encart = text(1912604245, 159);  // flags 0x5B6E
+object o_capa_activ = "_PJ_Camera_Speciale.gao";  // flags 0x5F69; _PJ_Camera_Speciale.gao = 0x9E0007E2
+float f_duree_affichage_texte = 100000000.0;  // flags 0x6563
+int SF_activation = 1050;

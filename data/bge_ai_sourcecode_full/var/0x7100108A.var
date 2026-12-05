@@ -1,0 +1,189 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 179 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 97 28 71 7 8 165 133 40 142 1 79 143 41 42 98 16 29 166 17 90 134 9 167 18 43 168 114 19 144 127 80 115 10 152 11 128 135 30 116 51 153 136 81 137 52 20 12 2 154 82 169 170 117 99 31 155 171 53 145 83 146 129 118 147 100 156 21 119 91 32 33 44 157 101 102 22 103 104 158 72 130 120 62 63 23 105 13 92 45 138 34 172 84 64 65 121 73 74 148 75 14 159 66 106 173 46 122 54 93 139 131 160 107 55 140 85 67 108 47 35 76 86 24 174 68 149 69 161 132 94 36 175 77 3 150 123 162 70 4 176 87 177 15 56 109 124 110 37 88 151 125 89 57 111 58 38 5 78 25 59 26 95 96 112 141 163 60 164 178 61 48 49 6 126 50 39 27 179 113
+
+float des_f_distance = 4.0;  // flags 0x0008
+float des_f_angle = 0.4000000059604645;  // flags 0x0008
+float f_dist_enterprise = 70.0;  // flags 0x0008
+float f_dist_enterprise_max = 70.0;  // flags 0x0008
+object des_o_followed_actor;  // flags 0x0008
+float f_coef_translation_speed = 1.0;  // flags 0x0008
+float f_cam_inertie = 20.0;  // flags 0x0008
+private float cam_i_priority;  // flags 0x0009
+private float cam_i_old_priority;  // flags 0x0009
+private float f_focal_curr = 1.2000000476837158;  // flags 0x0009
+private float f_focal_gc = 1.2000000476837158;  // flags 0x0009
+private float f_focal_old = 1.2000000476837158;  // flags 0x0009
+private float f_focal_diff;  // flags 0x0009
+object o_gencam_mario_courant;
+private object o_gencam_mario;
+private vector v_sfx_vec1;
+private vector v_sfx_vec2;
+private int i_sfx_type;
+private float f_sfx_flo1;
+private int current_camera_mode;  // flags 0x0009
+private int old_camera_mode;  // flags 0x0009
+private int End_mode;  // flags 0x000B
+private float f_distance_cam;  // flags 0x0009
+private float coef_inclinaison_blend;  // flags 0x0009
+private vector v_ideal_axis;  // flags 0x0009
+private float f_ideal_Z;  // flags 0x0009
+private float f_AngleZ;  // flags 0x0009
+private float f_ideal_dist;  // flags 0x0009
+private int i_proj_togen;  // flags 0x0009
+private float f_speed_trans = 1.5;  // flags 0x0009
+private int i_must_cut;  // flags 0x0009
+private object o_followed_actor = 1;  // flags 0x0009
+private int i_test_vis = 1;  // flags 0x0009
+private float f_inertie;
+private float f_translation_speed;
+private vector v_pos_normale;  // flags 0x0009
+private object o_perso_fight;  // flags 0x0009
+private object o_cine_objet_dest;  // flags 0x0009
+private object o_cine_objet_cible;  // flags 0x0009
+private vector v_cine_pos_dest;  // flags 0x0009
+private vector v_cine_offset_cible;  // flags 0x0009
+private vector v_speed_old;  // flags 0x0009
+private int i_cine_mode;  // flags 0x0009
+private float f_focal_cine = 1.2000000476837158;  // flags 0x0009
+private float f_cine_delai_trans;
+private float f_cine_delai_focal;
+private float f_temps;
+private float f_coeff1;
+private int i_canuserctrl;
+private int i_canusercut;
+private int i_usertomario;
+private object o_lockedgen;
+private int i_lockedtotal;
+private int i_lockedaxis;
+private int i_cutextern;
+private float f_dist_cut;
+private object o_speed_obj;
+private float f_factor_sight = 10.0;
+private float f_coeff;
+private int i_notest_dodge;
+private float f_time_vis;
+private int i_echec_vis;
+private object o_last_mur_devant;
+private vector v_last_move;
+private float f_time_turn;
+private vector v_last_normal_sol;
+private vector v_last_pos;
+private vector v_cur_dir;
+float des_i_spycam;  // flags 0x0002
+float des_f_spy_left = -4.0;
+float des_f_spy_right = 4.0;
+float des_f_spy_up = 1.0;
+float des_f_spy_down = -1.0;
+int des_i_spy_autocut = 1;  // flags 0x0002
+private float f_time_spy;
+private vector v_last_joy;
+private int i_can_cut_spy;
+private int i_has_cut_extern;
+private float f_add_z;
+private int i_from_look;
+private vector v_pad1;
+private int i_corner;
+private int i_test_ground = 1;  // flags 0x0003
+private int forcelock;  // flags 0x0003
+int des_i_dynplan;  // flags 0x0002
+float des_f_timedynplan;
+vector des_v_offsetviseedynplan;
+float des_f_focaldynplan;
+int des_i_contrechampdynplan = 1;  // flags 0x0002
+object des_o_viseedynplan;
+float des_f_zdynplan = 2.0;
+float des_f_distdynplan = 3.0;
+vector des_v_sightdynplan;
+int des_i_dynplanclickafter;
+int des_i_dynplanclickaftersight;
+vector des_v_dynplanvisee;
+int des_i_dynplanviseedyn = 1;
+int des_i_can_dynplan = 1;
+vector des_v_dynplanclickafter;
+private int i_lastdynplan;  // flags 0x0003
+private float f_timedynplan;
+private vector v_posdynplan;
+private int i_zoom_morfle_allowed = 1;  // flags 0x0003
+private int i_zoom_talk_allowed = 1;  // flags 0x0003
+private int i_flag_joy_cam_X_released;
+private int i_flag_joy_cam_Y_released;
+private int i_flag_joy_cam;
+private int i_flag_cam_initialized;
+private int i_flag_virtual_Stick2_click;
+private int i_flag_forbid_free_cam;
+private int i_flag_ignore_gencam;
+private float f_cam_coef_lacet;
+private float f_cam_coef_tangage;
+private float f_cam_blend_speed;
+private float f_cam_target_dist;
+private float f_cam_dist;
+private float f_cam_joy_lacet;
+private float f_cam_joy_tangage;
+private float f_last_cam_coef_lacet;
+private float f_last_cam_coef_tangage;
+private float f_enterprise_speed_min;
+private float f_enterprise_speed_max;
+private float f_enterprise_dist_max = 40.0;
+private float f_time_ent_cam;
+private float f_time_joy_cam;
+private float f_time_joy_cam_released;
+private float f_time_ground;
+private float f_time_cam_start;
+private vector v_cam_banking = cvector(0.0, 0.0, 1.0);
+private vector v_cam_ideal_axe;
+private vector v_cam_init_pos;
+private vector v_target_init_pos;
+private vector v_last_pos_sally;
+private vector v_pos_target_talk;
+private int i_desactive_zdm;
+private int i_jai_pris_la_main;
+private float f_mode_min_dist;
+private vector v_joy_1;
+private vector v_last;
+private float f_time_blend;
+private vector v_force_pos;
+private int i_peut_prendre_la_vue = 1;
+private int i_must_leave_dyn_plan;
+private float f_shift_angle;
+private int i_turn_around_tgt;
+private vector v_last_axis;
+private int i_mode_mgs;
+private float f_blend_eviting;
+private float f_blend_mgs;
+private float f_blend_z;
+private float f_blend_tz;
+private float f_blend_dist;
+private float f_z_mgs;
+private int i_mgs_ks_bas;
+private float f_addz_air;
+private int i_ctrl_cam;
+private int i_aircraft_course;
+private int i_last_sens;
+private int i_interdire_sens;
+private float f_dist_rot_air;
+private vector v_axis_air;
+private float f_time_air;
+private float f_min_mgs;
+private float f_max_mgs;
+private float f_last_dz;
+private float f_last_dtz;
+private float f_dist_mgsmgs;
+private float f_last_add_z_air;
+private int i_mgs_chien;
+private float f_pc_blend_cut_timer;
+private float f_pc_last_distance;
+private int i_pc_mario_to_mgs;
+private int i_pc_mgs_to_mario;
+private vector v_pc_last_tgt_pos;
+private int i_stealth_accroupi;
+private int i_set_control_submode = 1;
+private int i_pc_entering_level = 1;
+private int i_pc_special_aircraft_map;
+private int i_pc_gencam_hack;
+
+function track1 = "camera_cam_1_init";  // camera_cam_1_init = 0x350008E4

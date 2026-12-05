@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 3 2 1 4
+
+object o_musique_fight;
+object o_acteurs_qui_desactive[40];
+int SF_Mort[4];
+private int i_play_on;  // flags 0x0003
+
+function track2 = "SND_Musique_FightContinu_smf_wait";  // SND_Musique_FightContinu_smf_wait = 0x9E005678

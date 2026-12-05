@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_ZoomSet(0.1);
+i_flag_paf = 1;
+AI_CBAdd(OBJ_Me(), 0, "Pilot_Wing_Ring_PWR_exec_before_display");  // Pilot_Wing_Ring_PWR_exec_before_display = 0x72005FAE
+AI_CBAdd(OBJ_Me(), 1, "Pilot_Wing_Ring_PWR_exec_after_display");  // Pilot_Wing_Ring_PWR_exec_after_display = 0x72005FAF
+AI_TrackCurChangeNow("Pilot_Wing_Ring_PWR_comportement");  // Pilot_Wing_Ring_PWR_comportement = 0x72005FA7

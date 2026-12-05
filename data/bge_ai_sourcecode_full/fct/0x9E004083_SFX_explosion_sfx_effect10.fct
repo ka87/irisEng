@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX = GFX_Add(13);
+GFX_Seti(GFX, 13100, Npa * 10.0);
+GFX_Seti(GFX, 13106, Npa * 10.0);
+GFX_MaterialSet(GFX, o_sfx_explode, -1);
+GFX_Seti(GFX, 13101, 0);
+GFX_Setv(GFX, 13200, FFR + cvector(0, 0, FX4_Ht * f_size_coef));
+GFX_Setf(GFX, 13003, 2.0 * f_speed_coef);
+GFX_Setf(GFX, 13004, 0.005 * f_speed_coef);
+GFX_Seti(GFX, 13103, table_color[3]);
+GFX_Seti(GFX, 13104, table_color[2]);
+GFX_Seti(GFX, 13105, 0);
+GFX_Seti(GFX, 13107, 1);
+GFX_Setf(GFX, 13005, 0.2 * f_size_coef * FX4_Rd);
+GFX_Setf(GFX, 13006, 0.3 * f_size_coef * FX4_Rd);
+GFX_Setf(GFX, 13000, 0.2 * f_size_coef);
+GFX_Setf(GFX, 13001, 0.2 * f_size_coef);
+GFX_Setf(GFX, 13002, 0.1);
+GFX_Setf(GFX, 13009, 15.0 * f_size_coef * OoSpeedcoef * FX4_Rd);
+GFX_Setf(GFX, 13010, 20.0 * f_size_coef * OoSpeedcoef * FX4_Rd);
+GFX_Setv(GFX, 13201, cvector(-0.2, -0.2, 0.1));
+GFX_Setv(GFX, 13202, cvector(0.2, 0.2, 0.1));
+GFX_Setv(GFX, 13203, cvector(0.1, 0.1, 0.5));
+GFX_Setv(GFX, 13204, OoSpeedcoef * cvector(0, 0, 0.1 * f_size_coef));
+GFX_FlagSet(GFX, 0, 1);
+GFX_FlagSet(GFX, 2, 1);
+GFX_Setf(GFX, 13012, 1.0);

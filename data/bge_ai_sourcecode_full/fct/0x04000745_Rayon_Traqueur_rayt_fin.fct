@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float f_coef_taille;
+
+f_coef_taille = OBJ_ScaleGet().x;
+if (f_coef_taille > 0)
+{
+    f_coef_taille -= f_vitesse_rayon * (TIME_GetDt() * 60);
+}
+else
+{
+    OBJ_Destroy();
+    return;
+}
+OBJ_ScaleSet(cvector(1, f_dist, 1) * f_coef_taille);

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private int des_i_SPFlag_associe_vrai = 2267;  // flags 0x0069
+int des_i_look_interdit;  // flags 0x6172
+object des_o_actor_zone1 = "HLP_Jade_porte_koudkulée.gao";  // flags 0x5F69; HLP_Jade_porte_koudkulée.gao = 0xD0003072
+object des_ai_perso_localisation[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // flags 0x7400; _PJ_Sally.gao = 0x71003F5A
+saveal reinit float des_f_duree_dialogues[5] = (2.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x00FC
+saveal reinit private object des_ao_acteur_dialog[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // flags 0x0073; _PJ_Sally.gao = 0x71003F5A
+int des_ai_son_associe[5] = (2, 0, 0, 0, 0);  // flags 0xFCFC
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x5F6F; _PJ_Sally.gao = 0x71003F5A
+text des_at_lignes_texte[5] = (text(3489672787, 1), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x7069
+int des_i_inventaire_interdit;

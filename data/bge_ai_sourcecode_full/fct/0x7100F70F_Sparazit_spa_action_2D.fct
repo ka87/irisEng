@@ -1,0 +1,108 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bestwall;
+object to_perso;
+int ti_must_sight;
+vector tv_axe_vers_ennemi;
+vector tv_axe_vers_camera;
+float tf_dist_ennemi;
+
+i_fct_current_comport = 1;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    i_FM_flag_invulnerable = 0;
+    i_FM_flag_dangereux = 0;
+    f_time_saut_sur_place = TIME_Get();
+    f_time_saut_sur_place_delai = MATH_RandFloat(1, 2);
+    DYN_FrictionVectorSet(cvector(0, 0, 0));
+    DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+    COL_ZoneSizeSet(1, cvector(1.4, 1.4, 1.4));
+    COL_ColSetActivationSet(2 + 1, 64 + 16);
+}
+if (!o_FM_mon_ennemi)
+{
+    AI_TrackCurChangeNow("Sparazit_spa_action_retour_init_pos");  // Sparazit_spa_action_retour_init_pos = 0x26000030
+}
+tv_axe_vers_ennemi = @o_FM_mon_ennemi OBJ_PosGet() - OBJ_PosGet();
+tv_axe_vers_ennemi.z = 0;
+tf_dist_ennemi = MATH_VecNorm(tv_axe_vers_ennemi);
+tv_axe_vers_ennemi /= tf_dist_ennemi;
+tv_axe_vers_camera = @"_PJ_Camera.gao" OBJ_SightGet();  // _PJ_Camera.gao = 0x71003F56
+tv_axe_vers_camera.z = 0;
+ti_must_sight = 0;
+to_perso = COL_BestAngleWallGaoGet(OBJ_SightGet(), 0.707107, ti_bestwall);  // gold's constant; sqrt(1/2) rounded, not the nearest float
+if (@o_FM_mon_ennemi OBJ_CapaTest(512))
+{
+    ti_must_sight = 1;
+    ACT_ActionSet(0);
+}
+else
+{
+    if (o_FM_mon_ennemi != "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (i_paf_compagnon)
+        {
+            if (to_perso != o_FM_mon_ennemi)
+            {
+                ti_must_sight = 1;
+                ACT_ActionSet(1);
+            }
+            else
+            {
+                i_FM_flag_invulnerable = 1;
+                AI_TrackCurChangeNow("Sparazit_spa_action_attaque");  // Sparazit_spa_action_attaque = 0x260030EA
+            }
+        }
+        else
+        {
+            ti_must_sight = 1;
+            ACT_ActionSet(0);
+        }
+    }
+    else
+    {
+        if (to_perso && to_perso == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+        {
+            AI_TrackCurChangeNow("Sparazit_spa_action_attaque");  // Sparazit_spa_action_attaque = 0x260030EA
+        }
+        else
+        {
+            ti_must_sight = 1;
+            ACT_ActionSet(1);
+        }
+    }
+}
+if (ti_must_sight)
+{
+    if (ACT_ActionGet() == 1)
+    {
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_axe_vers_ennemi, TIME_GetDt() * 5.0), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10 * TIME_GetDt()));
+    }
+    else
+    {
+        if (MATH_VecDotProduct(OBJ_SightGet(), tv_axe_vers_ennemi) < 0.866025)  // gold's constant; cos 30 degrees rounded, not the nearest float
+        {
+            ACT_ActionSet(12);
+            meta (!ACT_ActionFinished())
+            {
+                if (o_FM_mon_ennemi)
+                {
+                    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_FM_mon_ennemi OBJ_PosGet() - OBJ_PosGet(), TIME_GetDt() * 8.0), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10 * TIME_GetDt()));
+                }
+            }
+            to_perso = 0;
+        }
+    }
+}
+if (to_perso && (to_perso != AI_MainActorGet(0) && (to_perso != AI_MainActorGet(1) || @"GST_Fight_Manager.gao" i_Evil_NbActor == 1)) && TIME_Elapsed(f_time_saut_sur_place, f_time_saut_sur_place_delai))  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    ACT_ActionSet(13);
+    meta (!ACT_ActionFinished())
+    {
+    }
+    f_time_saut_sur_place = TIME_Get();
+    f_time_saut_sur_place_delai = MATH_RandFloat(2, 3);
+}

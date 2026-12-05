@@ -1,0 +1,158 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_morphprog;
+float tf_coef;
+float tf_rotation;
+vector tv_new_banking;
+vector tv_last_grav_pos;
+vector tv_pos;
+vector tv_O_pos;
+vector tv_OG;
+vector tv_IO;
+vector tv_HI;
+vector tv_IO_non_normalize;
+vector tv_grav_force;
+int ti_sound_instance;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    if (!f_rotation_speed)
+    {
+        f_rotation_speed = 4;
+        f_rotation_speed *= MATH_FloatSign(MATH_RandFloat(-1, 1));
+    }
+    if (!f_rotation_friction)
+    {
+        f_rotation_friction = MATH_RandFloat(2, 3) * MATH_FloatSign(f_rotation_speed);
+    }
+    v_init_pos = OBJ_PosGet();
+    v_grav_pos = v_init_pos + (OBJ_BankingGet() * 0.3);
+    if (f_init_speed)
+    {
+        v_grav_speed = OBJ_SightGet() * f_init_speed;
+    }
+    else
+    {
+        v_grav_speed = OBJ_SightGet() * (MATH_FloatSign(MATH_RandFloat(-1, 1)) * MATH_RandFloat(2.5, 3.5));
+    }
+    tv_O_pos = v_init_pos + (OBJ_SightGet() * 0.5);
+    f_norm_OG = MATH_VecNorm(v_grav_pos - tv_O_pos);
+    tv_OG = MATH_VecNormalize(v_grav_pos - tv_O_pos);
+    tv_HI = MATH_VecCrossProduct(tv_OG, OBJ_HorizonGet());
+    f_norm_OH = MATH_VecDotProduct(v_init_pos - tv_O_pos, tv_OG);
+    f_norm_HI = MATH_VecDotProduct(v_init_pos - tv_O_pos, tv_HI);
+    tv_pos = tv_O_pos;
+    tv_pos += f_norm_OH * tv_OG;
+    if (TIME_Elapsed(f_time_bing, 0.2))
+    {
+        f_time_bing = TIME_Get();
+        ti_sound_instance = SND_RequestPlay(0, 0.4);
+        SND_FreqSet(ti_sound_instance, SND_FreqGet(ti_sound_instance) * 0.5);
+    }
+}
+tf_rotation = f_rotation_speed * TIME_GetDt();
+OBJ_RotateGlobalZ(tf_rotation);
+f_rotation_speed -= TIME_GetDt() * f_rotation_friction;
+f_rotation_speed = MATH_FloatMax(f_rotation_speed * MATH_FloatSign(f_rotation_friction), 0);
+if (!i_flag_stop_dyn)
+{
+    tv_grav_force = cvector(0, 0, -10) * TIME_GetDt();
+    v_grav_speed += tv_grav_force;
+    v_grav_speed -= cvector(v_grav_speed.x * 0.1, v_grav_speed.y * 0.1, v_grav_speed.z * 0.05) * TIME_GetDt();
+    tv_last_grav_pos = v_grav_pos;
+    v_grav_pos = v_grav_pos + (v_grav_speed * TIME_GetDt());
+    tv_IO = v_grav_pos - v_init_pos;
+    tv_IO.z = 0;
+    tv_IO_non_normalize = tv_IO;
+    if (!MATH_VecNull(tv_IO))
+    {
+        MATH_VecSetNormalize(tv_IO);
+        tv_O_pos = v_init_pos + (tv_IO * 0.5);
+        if (MATH_VecDotProduct(tv_IO, v_grav_pos - tv_O_pos) > 0)
+        {
+            v_grav_pos = tv_O_pos + (cvector(0, 0, 1) * f_norm_OG);
+            v_grav_pos -= tv_IO * 0.01;
+        }
+        if (MATH_VecDotProduct(v_IO, tv_IO) < 0)
+        {
+            if (TIME_Elapsed(f_time_bing, 0.2))
+            {
+                f_time_bing = TIME_Get();
+                tf_coef = MATH_FloatMax(-v_grav_speed.z / 2, 0);
+                tf_coef *= 0.25;
+                ti_sound_instance = SND_RequestPlay(0, tf_coef);
+                SND_FreqSet(ti_sound_instance, SND_FreqGet(ti_sound_instance) * 0.5);
+            }
+            v_grav_speed -= 2 * MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) * cvector(0, 0, 1);
+            v_grav_speed *= 0.9;
+            v_grav_pos = v_init_pos + (cvector(0, 0, 1) * 0.3);
+            tv_pos = v_init_pos;
+            if (MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) < tv_grav_force.z)
+            {
+                i_flag_stop_dyn = 1;
+            }
+        }
+        else
+        {
+            tv_OG = MATH_VecNormalize(v_grav_pos - tv_O_pos);
+            v_grav_pos = tv_O_pos + (tv_OG * f_norm_OG);
+            tv_HI = MATH_VecCrossProduct(tv_IO, cvector(0, 0, 1));
+            tv_HI = MATH_VecCrossProduct(tv_HI, tv_OG);
+            tv_pos = tv_O_pos;
+            tv_pos += f_norm_OH * tv_OG;
+            tv_pos += f_norm_HI * tv_HI;
+            if (v_init_pos.z > tv_pos.z)
+            {
+                if (TIME_Elapsed(f_time_bing, 0.2))
+                {
+                    f_time_bing = TIME_Get();
+                    tf_coef = MATH_FloatMax(-v_grav_speed.z / 2, 0);
+                    tf_coef *= 0.25;
+                    ti_sound_instance = SND_RequestPlay(0, tf_coef);
+                    SND_FreqSet(ti_sound_instance, SND_FreqGet(ti_sound_instance) * 0.5);
+                }
+                v_grav_speed -= 2 * MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) * cvector(0, 0, 1);
+                v_grav_speed *= 0.9;
+                v_grav_pos = v_init_pos + (cvector(0, 0, 1) * 0.3);
+                tv_pos = v_init_pos;
+                if (MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) < tv_grav_force.z)
+                {
+                    i_flag_stop_dyn = 1;
+                }
+            }
+            v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+        }
+        v_IO = tv_IO;
+    }
+    else
+    {
+        tv_pos = v_init_pos;
+        v_grav_pos = v_init_pos + (cvector(0, 0, 1) * 0.3);
+        v_grav_speed = 2 * MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) * cvector(0, 0, 1);
+        v_grav_speed *= 0.9;
+        if (MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) < tv_grav_force.z)
+        {
+            i_flag_stop_dyn = 1;
+        }
+    }
+    tv_new_banking = MATH_VecNormalize(v_grav_pos - tv_pos);
+    OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+    OBJ_PosSet(tv_pos);
+}
+else
+{
+    OBJ_PosSet(v_init_pos);
+    OBJ_BankingSet(cvector(0, 0, 1));
+}
+des_f_temps += TIME_GetDt();
+tf_morphprog = des_f_temps * f_coeffmorph;
+tf_morphprog = MATH_FloatMin(tf_morphprog, 1);
+OBJ_MorphFactorSet(0, tf_morphprog);
+if (tf_morphprog == 1 && (!f_rotation_speed && i_flag_stop_dyn))
+{
+    OBJ_FlagInactiveSet(1);
+    stop;
+}

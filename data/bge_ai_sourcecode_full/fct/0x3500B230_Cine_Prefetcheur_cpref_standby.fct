@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(f_temps, des_f_periode_tests))
+{
+    f_temps = TIME_Get();
+    if (ARR_GlobalIntFlagTest(des_i_Sflag_VRAI) && !ARR_GlobalIntFlagTest(des_i_Sflag_FAUX))
+    {
+        @des_o_player_cine SND_MdFPrefetch(des_i_num_SNDmodifier);
+        OBJ_Destroy();
+    }
+}

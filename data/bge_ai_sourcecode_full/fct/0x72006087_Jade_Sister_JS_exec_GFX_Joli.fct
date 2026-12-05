@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_GFX_on;
+vector tv_pos;
+
+ti_flag_GFX_on = 0;
+if (i_current_mode == 5)
+{
+    ti_flag_GFX_on = 1;
+}
+else
+{
+    if (i_current_mode == 7)
+    {
+        ti_flag_GFX_on = 1;
+    }
+    else
+    {
+        if (i_current_mode == 9)
+        {
+            ti_flag_GFX_on = 1;
+        }
+    }
+}
+if (ti_flag_GFX_on)
+{
+    if (GFX_Joli == -1)
+    {
+        GFX_Joli = GFX_Add(13);
+        GFX_Seti(GFX_Joli, 13100, 100);
+        GFX_Seti(GFX_Joli, 13106, 99999999999);   // gold's 0x4876E7FF is the low word of this decimal
+        GFX_MaterialSet(GFX_Joli, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Joli, 13101, 0);
+        GFX_Setf(GFX_Joli, 13003, 0.15);
+        GFX_Setf(GFX_Joli, 13004, 0.45);
+        GFX_Setf(GFX_Joli, 13000, 2.0);
+        GFX_Setf(GFX_Joli, 13001, 3.0);
+        GFX_Setf(GFX_Joli, 13002, 0.000001);
+        GFX_Setf(GFX_Joli, 13007, 0.0);
+        GFX_Setv(GFX_Joli, 13203, cvector(0.02, 0.02, 0.02));
+        GFX_FlagSet(GFX_Joli, 0, 1);
+        GFX_FlagSet(GFX_Joli, 2, 1);
+        GFX_Setf(GFX_Joli, 13012, 0.75);
+        GFX_Setf(GFX_Joli, 13008, 0.005);
+        GFX_Setf(GFX_Joli, 13009, 20.0);
+        GFX_Setf(GFX_Joli, 13010, 40.0);
+        GFX_Setf(GFX_Joli, 13005, 0.3);
+        GFX_Setf(GFX_Joli, 13006, 0.6);
+        GFX_Seti(GFX_Joli, 13103, 0x80808080);
+        GFX_Seti(GFX_Joli, 13104, 1080049696);
+        GFX_Seti(GFX_Joli, 13105, 0);
+        GFX_Setv(GFX_Joli, 13204, cvector(0, 0, 0));
+        GFX_Setv(GFX_Joli, 13201, cvector(-1.0, -1.0, -1.0));
+        GFX_Setv(GFX_Joli, 13202, cvector(1.0, 1.0, 1.0));
+        GFX_Setv(GFX_Joli, 13207, OBJ_HorizonGet() * 15.0);
+        GFX_Setv(GFX_Joli, 13208, OBJ_SightGet() * 40.0);
+        GFX_Setv(GFX_Joli, 13209, cvector(0.0, 0.0, 15.0));
+    }
+    tv_pos = @o_main_av_G OBJ_PosGet();
+    tv_pos += @o_main_av_D OBJ_PosGet() - tv_pos * 0.5;
+    tv_pos.z = MATH_FloatMax(tv_pos.z, WTR_Water_Height + 2.0);
+    GFX_Setv(GFX_Joli, 13200, tv_pos);
+}
+else
+{
+    if (GFX_Joli != -1)
+    {
+        GFX_Seti(GFX_Joli, 13106, 0);
+        GFX_Joli = -1;
+    }
+}

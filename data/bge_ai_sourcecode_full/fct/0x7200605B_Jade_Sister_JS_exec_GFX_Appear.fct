@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_invisible;
+float tf_coef;
+color tc_color;
+
+ti_flag_invisible = @des_avatar OBJ_FlagsControlGet() & 2097152;
+if (!ti_flag_invisible || GFX_Appear != -1)
+{
+    if (TIME_Elapsed(f_time_hide, 0.3))
+    {
+        if (GFX_Appear != -1)
+        {
+            GFX_Del(GFX_Appear);
+            GFX_Appear = -1;
+            GFX_Del(GFX_Appear2);
+            GFX_Appear2 = -1;
+        }
+    }
+    else
+    {
+        tf_coef = TIME_Get() - f_time_hide / 0.3;
+        tc_color = COLOR_Blend(15777984, 0, tf_coef);
+        if (GFX_Appear == -1)
+        {
+            GFX_Appear = GFX_Add(21);
+            GFX_FlagSet(GFX_Appear, 4, 1);
+            GFX_MaterialSet(GFX_Appear, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Appear, 21104, 5);
+            GFX_Setf(GFX_Appear, 21004, 20.0);
+            GFX_Setf(GFX_Appear, 21002, 0.0);
+            GFX_Setf(GFX_Appear, 21003, 0.0);
+            GFX_Seti(GFX_Appear, 21100, 4);
+            GFX_Setf(GFX_Appear, 21000, 1.5);
+        }
+        GFX_Setf(GFX_Appear, 21006, 1.0 - tf_coef * 0.785398);   // gold's constant; pi/4 rounded, not the nearest float
+        GFX_Setv(GFX_Appear, 21200, @des_avatar OBJ_PosGet());
+        GFX_Setv(GFX_Appear, 21201, cvector(0, 0, 1));
+        GFX_Seti(GFX_Appear, 21101, tc_color);
+        if (GFX_Appear2 == -1)
+        {
+            GFX_Appear2 = GFX_Add(21);
+            GFX_FlagSet(GFX_Appear2, 4, 1);
+            GFX_MaterialSet(GFX_Appear2, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Appear2, 21104, 5);
+            GFX_Setf(GFX_Appear2, 21004, 10.0);
+            GFX_Setf(GFX_Appear2, 21002, 0.0);
+            GFX_Setf(GFX_Appear2, 21003, 0.0);
+            GFX_Seti(GFX_Appear2, 21100, 4);
+            GFX_Setf(GFX_Appear2, 21000, 1.5);
+        }
+        GFX_Setf(GFX_Appear2, 21006, 1.0 - tf_coef * 0.785398);   // gold's pi/4
+        GFX_Setv(GFX_Appear2, 21200, @des_avatar OBJ_PosGet());
+        GFX_Setv(GFX_Appear2, 21201, -cvector(0, 0, 1));
+        GFX_Seti(GFX_Appear2, 21101, tc_color);
+    }
+}
+else
+{
+    f_time_hide = TIME_Get();
+}

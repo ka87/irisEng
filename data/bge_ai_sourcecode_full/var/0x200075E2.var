@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_auto = 1;  // flags 0x0008
+float des_f_vala_distmax = 6.0;  // flags 0x0008
+private int des_i_action_type = 3;  // flags 0x0009
+private float des_f_agit_distmax = 1.2999999523162842;  // flags 0x0009
+private object des_o_target = "WP_Vala_AscMoteur.gao";  // flags 0x0009; WP_Vala_AscMoteur.gao = 0x200075E1
+private float des_f_vala_angle = 60.0;
+int des_i_action_type_peyj = 3;  // flags 0x0008
+private int des_i_acteur_choix = 1;  // flags 0x0009
+object o_vala_visee = "WP_Vala_AscMoteur.gao";  // WP_Vala_AscMoteur.gao = 0x200075E1

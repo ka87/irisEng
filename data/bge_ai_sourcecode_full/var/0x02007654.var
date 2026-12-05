@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int TAG_etage = 1;
+int paf_pendant_fermeture = 1;
+object TAG_WP_extremite_1 = "LD_OBJ_porte_fond_5_1_TAG1.gao";  // flags 0x3F80; LD_OBJ_porte_fond_5_1_TAG1.gao = 0x02004857
+object TAG_WP_extremite_2 = "LD_OBJ_porte_fond_5_1_TAG2.gao";  // LD_OBJ_porte_fond_5_1_TAG2.gao = 0x02004858
+int SF_qui_me_commande = 2195;
+object Capa_qui_me_commande1 = "LD_OBJ_inter_porte_cassee_5_1.gao";  // LD_OBJ_inter_porte_cassee_5_1.gao = 0xD90063A9
+object o_BV_test_separation = "WP_separation_porte_2.gao";  // WP_separation_porte_2.gao = 0xC100DADB
+float attente_sup_apres_mvt = 2.0;

@@ -1,0 +1,398 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sender;
+vector tv_speed_paf;
+vector tv_speed;
+int ti_index;
+int ti_i;
+float tf_coef;
+int ti_paf_inerte;
+int ti_paf_elec;
+int ti_paf_chaleur;
+int ti_paf_technologique;
+
+if (i_flag_accostage_done || i_flag_ES)
+{
+    return;
+}
+if (@"GST_Global.gao" OBJ_CapaTest(256))  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+if (des_i_mode == 4)
+{
+    return;
+}
+if (i_flag_paf_this_trame)
+{
+    return;
+}
+if (OBJ_CapaTest(512))
+{
+    return;
+}
+i_flag_paf_this_trame = 1;
+to_sender = m_mes.msg_sender;
+f_time_paf = TIME_Get();
+i_flag_paf = 1;
+ti_paf_inerte = m_mes.msg_int1 & 7;
+ti_paf_chaleur = m_mes.msg_int1 & 96;
+ti_paf_elec = m_mes.msg_int1 & 24;
+ti_paf_technologique = m_mes.msg_int1 & 393216;
+tv_speed_paf = m_mes.msg_vec1;
+tv_speed_paf.z = 0;
+if (MATH_VecNull(tv_speed_paf))
+{
+    tv_speed_paf = OBJ_SightGet();
+}
+else
+{
+    MATH_VecSetNormalize(tv_speed_paf);
+}
+if (m_mes.msg_float1 == 200.0)
+{
+    m_mes.msg_float1 = 0;
+    m_mes.msg_float1 = 0;
+    ti_paf_chaleur = 0;
+    v_orientation_dir = MATH_VecNormalize(tv_speed_paf);
+    DYN_SpeedSetVector(tv_speed_paf * 500.0);
+}
+if (f_time_dash)
+{
+    f_time_dash = 0.0;
+}
+if (!des_i_mode)
+{
+    if (TIME_Elapsed(f_time_derniere_perte_denergi, 0.75))
+    {
+        @"univers.oin" Perso_ID_Energie_courante[10] -= m_mes.msg_float1;  // univers.oin = 0x71003FF9
+        f_time_derniere_perte_denergi = TIME_Get();
+    }
+}
+if (!ti_paf_technologique && @to_sender AI_IsModel("<0x7100BBCC>"))
+{
+    i_flag_paf_aircraft = 1;
+    tf_coef = 0;
+        if (ti_paf_inerte == 7)
+        {
+            tf_coef = 16;
+            if (!des_i_mode)
+            {
+                IO_PifSet(4);
+                IO_PafSet(255, 15);
+            }
+        }
+        else
+        {
+                if (ti_paf_inerte == 6)
+                {
+                    tf_coef = 16;
+                    if (!des_i_mode)
+                    {
+                        IO_PifSet(4);
+                        IO_PafSet(235, 15);
+                    }
+                }
+                else
+                {
+                        if (ti_paf_inerte == 5)
+                        {
+                            tf_coef = 16;
+                            if (!des_i_mode)
+                            {
+                                IO_PifSet(4);
+                                IO_PafSet(215, 15);
+                            }
+                        }
+                        else
+                        {
+                                if (ti_paf_inerte == 4)
+                                {
+                                    tf_coef = 16;
+                                    if (!des_i_mode)
+                                    {
+                                        IO_PifSet(4);
+                                        IO_PafSet(195, 15);
+                                    }
+                                }
+                                else
+                                {
+                                        if (ti_paf_inerte == 3)
+                                        {
+                                            tf_coef = 4;
+                                            if (!des_i_mode)
+                                            {
+                                                IO_PifSet(4);
+                                                IO_PafSet(175, 15);
+                                            }
+                                        }
+                                        else
+                                        {
+                                                if (ti_paf_inerte == 2)
+                                                {
+                                                    tf_coef = 2;
+                                                    if (!des_i_mode)
+                                                    {
+                                                        IO_PifSet(4);
+                                                        IO_PafSet(155, 15);
+                                                    }
+                                                }
+                                        }
+                                }
+                        }
+                }
+        }
+    if (MATH_VecDotProduct(OBJ_HorizonGet(), v_speed) > 0)
+    {
+        f_paf_rotspeed += tf_coef;
+    }
+    else
+    {
+        f_paf_rotspeed += -tf_coef;
+    }
+}
+else
+{
+    if (ti_paf_inerte)
+    {
+        tf_coef = ti_paf_inerte;
+        tf_coef /= 12.0;
+        SND_RequestPlay(4, tf_coef);
+    }
+    i_flag_paf_aircraft = 0;
+        if (ti_paf_inerte == 7)
+        {
+            tv_speed_paf *= 96.0;
+            if (ti_paf_chaleur)
+            {
+                tv_speed_paf.z += 96.0;
+                if (!des_i_mode)
+                {
+                    IO_PifSet(4);
+                }
+            }
+            tf_coef = 64;
+            if (!des_i_mode)
+            {
+                IO_PafSet(255, 15);
+            }
+        }
+        else
+        {
+                if (ti_paf_inerte == 6)
+                {
+                    tv_speed_paf *= 48.0;
+                    if (ti_paf_chaleur)
+                    {
+                        tv_speed_paf.z += 48.0;
+                        if (!des_i_mode)
+                        {
+                            IO_PifSet(4);
+                        }
+                    }
+                    tf_coef = 32;
+                    if (!des_i_mode)
+                    {
+                        IO_PafSet(235, 15);
+                    }
+                }
+                else
+                {
+                        if (ti_paf_inerte == 5)
+                        {
+                            tv_speed_paf *= 32.0;
+                            if (ti_paf_chaleur)
+                            {
+                                tv_speed_paf.z += 32.0;
+                                if (!des_i_mode)
+                                {
+                                    IO_PifSet(4);
+                                }
+                            }
+                            tf_coef = 16;
+                            if (!des_i_mode)
+                            {
+                                IO_PafSet(215, 15);
+                            }
+                        }
+                        else
+                        {
+                                if (ti_paf_inerte == 4)
+                                {
+                                    tv_speed_paf *= 16.0;
+                                    if (ti_paf_chaleur)
+                                    {
+                                        tv_speed_paf.z += 16.0;
+                                        if (!des_i_mode)
+                                        {
+                                            IO_PifSet(4);
+                                        }
+                                    }
+                                    tf_coef = 8;
+                                    if (!des_i_mode)
+                                    {
+                                        IO_PafSet(195, 15);
+                                    }
+                                }
+                                else
+                                {
+                                        if (ti_paf_inerte == 3)
+                                        {
+                                            tv_speed_paf *= 8.0;
+                                            if (ti_paf_chaleur)
+                                            {
+                                                tv_speed_paf.z += 8.0;
+                                                if (!des_i_mode)
+                                                {
+                                                    IO_PifSet(4);
+                                                }
+                                            }
+                                            tf_coef = 4;
+                                            if (!des_i_mode)
+                                            {
+                                                IO_PafSet(175, 15);
+                                            }
+                                        }
+                                        else
+                                        {
+                                                if (ti_paf_inerte == 2)
+                                                {
+                                                    tv_speed_paf *= 2.0;
+                                                    if (ti_paf_chaleur)
+                                                    {
+                                                        tv_speed_paf.z += 2.0;
+                                                        if (!des_i_mode)
+                                                        {
+                                                            IO_PifSet(4);
+                                                        }
+                                                    }
+                                                    tf_coef = 2;
+                                                    if (!des_i_mode)
+                                                    {
+                                                        IO_PafSet(155, 15);
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                        if (ti_paf_inerte == 1)
+                                                        {
+                                                            if (ti_paf_chaleur)
+                                                            {
+                                                                tv_speed_paf += cvector(0, 0, 1);
+                                                            }
+                                                            tf_coef = 0;
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                }
+        }
+    if (ti_paf_chaleur && (des_i_mode || f_time_derniere_perte_denergi == TIME_Get()))
+    {
+        if (des_i_mode)
+        {
+            f_time_aircraft_col = TIME_Get();
+            i_flag_init_visual_rot = 1;
+            if (!f_paf_rot_speed)
+            {
+                f_paf_rot_side = MATH_FloatSign(MATH_RandFloat(-1.0, 1.0));
+            }
+            f_paf_rot_speed += MATH_RandFloat(1.0, 3.0);
+            f_paf_rot_speed = MATH_FloatMin(f_paf_rot_speed, 6.0);
+        }
+        ti_index = 0;
+        while (ti_index < 5 && ai_GFX_fumee[ti_index] != -1)
+        {
+            ti_index++;
+        }
+        if (ti_index != 5)
+        {
+            SND_PlayLooped(i_snd_flamme);
+            af_time_smoke[ti_index] = TIME_Get();
+            af_time_water_smoke[ti_index] = 0;
+            ai_GFX_flamme[ti_index] = -2;
+            ai_GFX_fumee[ti_index] = -2;
+            if (m_mes.msg_int2)
+            {
+                v_GFX_pos[ti_index] = @o_visual MATH_VecGlobalToLocal(m_mes.msg_vec2 - @o_visual OBJ_PosGet());
+                v_GFX_pos[ti_index].z = 1.0;
+            }
+            else
+            {
+                if (!ti_index)
+                {
+                    v_GFX_pos[ti_index] = cvector(-1.5, -1.0, 1.0);
+                }
+                else
+                {
+                    if (ti_index == 1)
+                    {
+                        v_GFX_pos[ti_index] = cvector(1.5, -1.0, 1.0);
+                    }
+                    else
+                    {
+                            if (ti_index == 2)
+                            {
+                                v_GFX_pos[ti_index] = cvector(-1.0, 0.0, 1.5);
+                            }
+                            else
+                            {
+                                    if (ti_index == 3)
+                                    {
+                                        v_GFX_pos[ti_index] = cvector(1.0, 0.0, 1.5);
+                                    }
+                                    else
+                                    {
+                                            if (ti_index == 4)
+                                            {
+                                                v_GFX_pos[ti_index] = cvector(0.0, 1.0, 1.0);
+                                            }
+                                    }
+                            }
+                    }
+                }
+            }
+        }
+    }
+    if (@to_sender AI_IsModel("<0x72000682>"))
+    {
+        tv_speed = tv_speed_paf;
+    }
+    else
+    {
+        tv_speed = tv_speed_paf + v_last_speed;
+    }
+    if (m_mes.msg_int2 && !(@to_sender OBJ_FlagsTypeGet() & 1))
+    {
+        tv_speed = m_mes.msg_vec1;
+        if (MATH_VecDotProduct(OBJ_SightGet(), m_mes.msg_vec2 - OBJ_PosGet()) > 0.0)
+        {
+            f_paf_rotspeed = MATH_VecNorm(tv_speed) / 15.0 * -MATH_FloatSign(MATH_VecDotProduct(OBJ_HorizonGet(), m_mes.msg_vec2 - OBJ_PosGet()));
+        }
+        else
+        {
+            f_paf_rotspeed = MATH_VecNorm(tv_speed) / 15.0 * MATH_FloatSign(MATH_VecDotProduct(OBJ_HorizonGet(), m_mes.msg_vec2 - OBJ_PosGet()));
+        }
+        if (MATH_BitTest(m_mes.msg_int2, 1))
+        {
+            f_paf_rotspeed *= 0.3;
+        }
+    }
+    DYN_SpeedSetVector(tv_speed);
+    f_speed = DYN_SpeedGet();
+    if (ti_paf_technologique)
+    {
+        if (MATH_RandInt(0, 2))
+        {
+            f_paf_rotspeed = tf_coef;
+        }
+        else
+        {
+            f_paf_rotspeed = -tf_coef;
+        }
+        f_paf_rotspeed = MATH_FloatLimit(f_paf_rotspeed, -2, 2);
+    }
+}

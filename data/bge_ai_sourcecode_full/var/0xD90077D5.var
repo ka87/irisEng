@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0xC0E0
+int des_i_look_EJECT = 1;  // flags 0x3DCC
+object des_o_actor_capa1 = "LD_OBJ_grille_fond_5_1_VALA.gao";  // LD_OBJ_grille_fond_5_1_VALA.gao = 0xD9006444
+int des_i_capa_test1 = 8;
+int des_i_blocage_joy = 1;
+int des_i_specialFlag_test1 = 2199;
+int des_i_specialFlag_test2 = 2376;

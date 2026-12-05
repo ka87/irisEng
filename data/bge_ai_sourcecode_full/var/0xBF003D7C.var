@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3306;
+int des_i_cine_type = 7;
+int des_i_HlpTxt_Interdit = 1;
+object des_o_actor_capa1 = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+int des_i_capa_test1 = 16;
+int des_i_SndMdf_Ambiance;
+float des_f_Fadergroup = 0.2800000011920929;

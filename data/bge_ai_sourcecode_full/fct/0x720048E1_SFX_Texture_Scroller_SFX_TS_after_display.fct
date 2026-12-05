@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@des_o_obj_get_mat MAT_MT_SetUV(des_i_num_mat, des_i_num_couche, 0, f_MAT_MT_U);
+@des_o_obj_get_mat MAT_MT_SetUV(des_i_num_mat, des_i_num_couche, 1, f_MAT_MT_V);
+@des_o_obj_get_mat MAT_MT_SetUV(des_i_num_mat, des_i_num_couche, 2, f_MAT_MT_Scale_U);
+@des_o_obj_get_mat MAT_MT_SetUV(des_i_num_mat, des_i_num_couche, 3, f_MAT_MT_Scale_V);
+@des_o_obj_get_mat MAT_MT_SetLocalAlpha(des_i_num_mat, des_i_num_couche, i_alpha);

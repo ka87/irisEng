@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+MAT_MT_EnableLevel(i_key_brasG, 0, 1);
+MAT_MT_EnableLevel(i_key_brasD, 0, 1);
+MAT_ConstantSet(0x668748C0, i_key_mask);
+if (o_body)
+{
+    @o_body MAT_MT_SetLocalAlpha(2, 0, 255);
+    @o_body MAT_MT_SetAlphaTresh(0, 0, 255);
+    @o_body MAT_MT_SetAlphaTresh(4, 0, 255);
+    @o_body MAT_MT_SetAlphaTresh(5, 0, 255);
+}

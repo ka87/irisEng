@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    f_time_change_mode = TIME_Get();
+}
+if (OBJ_CapaTest(256))
+{
+    if (TIME_Elapsed(f_time_laser_shoot, f_delay_laser_shoot))
+    {
+        if (OBJ_InVisCone(@o_target OBJ_PosGet(), des_f_angle_vision, des_f_dist_vision, 1))
+        {
+            i_flag_shoot = 1;
+        }
+    }
+}

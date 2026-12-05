@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_perso;
+int ti_loop;
+int ti_tour;
+int ti_check;
+
+i_aircraft_position = 1;
+ti_loop = 0;
+while (o_liste_concurants[ti_loop])
+{
+    to_perso = o_liste_concurants[ti_loop];
+    @to_perso OBJ_CapaSet(0, 1);
+    ti_tour = @to_perso g_int_4A4;
+    if (ti_tour == i_nbr_de_tour)
+    {
+        ti_check = @to_perso g_int_4A8;
+        if (ti_check == i_id_dans_reseau)
+        {
+            if (@to_perso g_float_4B0 < f_dist_to_next_wp)
+            {
+                i_aircraft_position++;
+                @to_perso OBJ_CapaSet(1, 0);
+            }
+        }
+        else
+        {
+            if (ti_check > i_id_dans_reseau)
+            {
+                i_aircraft_position++;
+                @to_perso OBJ_CapaSet(1, 0);
+            }
+        }
+    }
+    else
+    {
+        if (ti_tour > i_nbr_de_tour)
+        {
+            i_aircraft_position++;
+            @to_perso OBJ_CapaSet(1, 0);
+        }
+    }
+    ti_loop++;
+}

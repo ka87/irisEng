@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit float speed = 1.0;  // flags 0x0074
+object liste_ordonne_des_etages[5] = ("WP_Asc_WP0.gao", "WP_Asc_WP1.gao", "WP_Asc_WP2.gao", nobody, nobody);  // flags 0x6961; WP_Asc_WP0.gao = 0x8300090E; WP_Asc_WP1.gao = 0x8300090F; WP_Asc_WP2.gao = 0x83000DB4
+int ascenseur_avec_porte;  // flags 0x5F69
+object perso_interupteur_next_floor1 = "ZON_Activation_Ascens.gao";  // flags 0x6564; ZON_Activation_Ascens.gao = 0x83000A72
+object perso_interupteur_next_floor2 = "ZON_Activation_Ascens1.gao";  // ZON_Activation_Ascens1.gao = 0x83000DB7

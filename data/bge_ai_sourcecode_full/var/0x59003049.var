@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_contenu = "OBJ_Caisse Mana_Materia2.gao";  // flags 0x41A0; OBJ_Caisse Mana_Materia2.gao = 0x5900304F
+object des_start_waypoint = "Net_wpCaisse02bis_A.gao";  // flags 0x4120; Net_wpCaisse02bis_A.gao = 0x59002AD4
+object des_o_generateur = "OBJ_Caisse Mana_générateur2.gao";  // OBJ_Caisse Mana_générateur2.gao = 0x5900304C

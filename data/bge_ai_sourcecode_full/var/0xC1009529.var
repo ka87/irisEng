@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x726F
+object des_o_actor_capa1 = "OBJ_Interrupteur_grille.gao";  // flags 0x6961; OBJ_Interrupteur_grille.gao = 0xC1002061
+int des_i_blocage_joy = 1;  // flags 0x5F69
+object des_o_actor_zone1 = "EVT_cut_ouverture_grille.gao";  // flags 0x655F; EVT_cut_ouverture_grille.gao = 0xC1009528
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

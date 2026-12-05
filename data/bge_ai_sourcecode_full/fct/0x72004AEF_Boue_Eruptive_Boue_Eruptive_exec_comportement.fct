@@ -1,0 +1,305 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_water_pos;
+vector tv_axe;
+vector tv_traction;
+vector tv_stream;
+vector tv_speed;
+vector tv_gravity;
+vector tv_friction;
+float tf_dot_product;
+float tf_coef;
+int ti_indice_gmat;
+int ti_resistance_mat_ID;
+int ti_nearest_wp_index;
+int ti_sound_instance;
+object to_collide_object;
+object to_aircraft_nearest_wp;
+message tm_msg;
+
+if (i_flag_impulsion_done[i_aircraft_index])
+{
+    @o_aircraft OBJ_CapaSet(512, 0);
+    if (@o_aircraft DYN_SpeedGetVector().z < 0.0)
+    {
+        tv_pos = @o_aircraft OBJ_PosGet();
+        tv_pos += @o_aircraft DYN_SpeedGetVector() * (TIME_GetDt() * 2);
+        if (tv_pos.z <= @o_dest_wp[i_aircraft_index] OBJ_PosGet().z + 5.0)
+        {
+            @o_aircraft COL_ColSetActivationSet(1, 0);
+            @o_aircraft COL_ColMapActivationSet(-1, 0);
+        }
+    }
+    to_collide_object = 0;
+    if (@o_aircraft COL_CollideType(64))
+    {
+        to_collide_object = @o_aircraft COL_ObjectGet(64);
+    }
+    else
+    {
+        if (@o_aircraft COL_CollideType(128))
+        {
+            to_collide_object = @o_aircraft COL_ObjectGet(128);
+        }
+        else
+        {
+            ti_indice_gmat = @o_aircraft COL_GMatReportGet(16);
+            if (ti_indice_gmat != -1)
+            {
+                tv_water_pos = @o_aircraft COL_CollidedPointGet(0x80000000 + ti_indice_gmat);
+                to_collide_object = @o_aircraft COL_ObjectGet(0x80000000 + ti_indice_gmat);
+                ti_resistance_mat_ID = @o_aircraft COL_GMAT_SoundGet(0x80000000 + ti_indice_gmat);
+                if (to_collide_object == OBJ_Me() && ti_resistance_mat_ID == des_i_water_expulse_mat)
+                {
+                    to_collide_object = 0;
+                }
+            }
+        }
+    }
+    if (to_collide_object)
+    {
+        i_flag_impulsion_done[i_aircraft_index] = 0;
+        @o_aircraft OBJ_CapaSet(0, 512);
+        if (!i_aircraft_index)
+        {
+            i_flag_freeze_joy = 0;
+        }
+    }
+    else
+    {
+        @o_aircraft DYN_GravitySet(cvector(0, 0, -40));
+        @o_aircraft DYN_TractionSet(cvector(0, 0, 0));
+        @o_aircraft DYN_StreamSet(cvector(0, 0, 0));
+        @o_aircraft DYN_FrictionVectorSet(cvector(0, 0, 0));
+        if (i_flag_course)
+        {
+            @o_aircraft OBJ_BankingGeneralSet(@o_dest_wp[i_aircraft_index] OBJ_SightGet(), cvector(0, 0, 1));
+        }
+        else
+        {
+            @o_aircraft OBJ_BankingGeneralSet(-@o_dest_wp[i_aircraft_index] OBJ_SightGet(), cvector(0, 0, 1));
+        }
+        AI_Execute("Boue_Eruptive_Boue_Eruptive_exec_s_b");  // Boue_Eruptive_Boue_Eruptive_exec_s_b = 0x72004ACD
+    }
+    if (!i_aircraft_index)
+    {
+        if (i_flag_impulsion_done[i_aircraft_index])
+        {
+            if (des_camera)
+            {
+                @"_PJ_Camera.gao" o_gencam_mario = OBJ_Me();  // _PJ_Camera.gao = 0x71003F56
+            }
+        }
+        else
+        {
+            @o_aircraft DYN_SpeedSetVector(@o_aircraft DYN_SpeedGetVector() / 2);
+            f_time_reception = TIME_Get();
+            if (des_camera)
+            {
+                @"_PJ_Camera.gao" COL_ColSetActivationSet(1, 0);  // _PJ_Camera.gao = 0x71003F56
+            }
+        }
+    }
+    return;
+}
+if (i_flag_dans_la_gadoue[i_aircraft_index])
+{
+    tf_coef = 0.0;
+    if (!i_aircraft_index && des_camera)
+    {
+        @"_PJ_Camera.gao" o_gencam_mario = OBJ_Me();  // _PJ_Camera.gao = 0x71003F56
+    }
+    AI_Execute("Boue_Eruptive_Boue_Eruptive_exec_GFX_bubulles");  // Boue_Eruptive_Boue_Eruptive_exec_GFX_bubulles = 0x72004AE1
+    tv_traction = @o_aircraft DYN_TractionVectorGet();
+    @o_aircraft DYN_TractionSet(tv_traction);
+    if (@o_aircraft DYN_SpeedGetVector().z > 0.0)
+    {
+        if (f_profondeur_max[i_aircraft_index])
+        {
+            tf_coef = v_plouf_pos[i_aircraft_index].z - @o_aircraft OBJ_PosGet().z;
+            tf_coef = MATH_FloatMax(tf_coef / f_profondeur_max[i_aircraft_index], 0.0);
+            tv_speed = MATH_VecBlend(v_impulsion_speed[i_aircraft_index], cvector(0.0, 0.0, 20.0), tf_coef);
+            @o_aircraft DYN_SpeedSetVector(tv_speed);
+        }
+        else
+        {
+            tf_coef = 0.0;
+            f_profondeur_max[i_aircraft_index] = 0.0;
+        }
+    }
+    else
+    {
+        tf_coef = 1.0;
+        f_profondeur_max[i_aircraft_index] = v_plouf_pos[i_aircraft_index].z - @o_aircraft OBJ_PosGet().z;
+    }
+    if (!tf_coef)
+    {
+        i_flag_impulsion_done[i_aircraft_index] = 1;
+        i_flag_dans_la_gadoue[i_aircraft_index] = 0;
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 96;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = cvector(0, 0, 1);
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = 20;
+        tm_msg.msg_float2 = 1000;
+        @o_aircraft MSG_Send(tm_msg);
+        f_rotation_dec_time[i_aircraft_index] = TIME_Get();
+        ti_sound_instance = SND_Request(0, 402653184 + 128);
+        @o_aircraft SND_Play(ti_sound_instance);
+        @o_aircraft OBJ_PosSet(v_plouf_pos[i_aircraft_index]);
+        @o_aircraft DYN_SpeedSetVector(v_impulsion_speed[i_aircraft_index]);
+        @o_aircraft DYN_GravitySet(cvector(0, 0, -40));
+        @o_aircraft DYN_StreamSet(cvector(0, 0, 0));
+        @o_aircraft DYN_TractionSet(cvector(0, 0, 0));
+        @o_aircraft DYN_FrictionVectorSet(cvector(0, 0, 0));
+        @o_aircraft COL_ColSetActivationSet(0, 1);
+        @o_aircraft COL_ColMapActivationSet(0, -1);
+    }
+    return;
+}
+if (@o_aircraft COL_CollideType(64))
+{
+    tv_pos = @o_aircraft OBJ_PosGet();
+    if (i_flag_course && !i_aircraft_index)
+    {
+        ti_nearest_wp_index = @des_course_manager g_int_39C;
+        o_dest_wp[i_aircraft_index] = @des_course_manager g_object_64[ti_nearest_wp_index][0];
+    }
+    if (i_min_index[i_aircraft_index])
+    {
+        tv_axe = @ao_wp[i_min_index[i_aircraft_index]] OBJ_PosGet() - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet();
+        tf_dot_product = MATH_VecDotProduct(tv_pos - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet(), tv_axe);
+        while (tf_dot_product < 0 && i_min_index[i_aircraft_index] > 1)
+        {
+            i_min_index[i_aircraft_index]--;
+            if (i_min_index[i_aircraft_index] && @ao_wp[i_min_index[i_aircraft_index]] OBJ_CapaTest(1024))
+            {
+                i_min_index[i_aircraft_index]--;
+            }
+            tv_axe = @ao_wp[i_min_index[i_aircraft_index]] OBJ_PosGet() - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet();
+            tf_dot_product = MATH_VecDotProduct(tv_pos - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet(), tv_axe);
+        }
+    }
+}
+ti_indice_gmat = @o_aircraft COL_GMatReportGet(16);
+if (ti_indice_gmat != -1)
+{
+    tv_water_pos = @o_aircraft COL_CollidedPointGet(0x80000000 + ti_indice_gmat);
+    to_collide_object = @o_aircraft COL_ObjectGet(0x80000000 + ti_indice_gmat);
+    ti_resistance_mat_ID = @o_aircraft COL_GMAT_SoundGet(0x80000000 + ti_indice_gmat);
+    if (ti_resistance_mat_ID != des_i_water_expulse_mat)
+    {
+        tv_pos = @o_aircraft OBJ_PosGet();
+        if (i_flag_course && !i_aircraft_index)
+        {
+            ti_nearest_wp_index = @des_course_manager g_int_39C;
+            o_dest_wp[i_aircraft_index] = @des_course_manager g_object_64[ti_nearest_wp_index][0];
+        }
+        if (i_min_index[i_aircraft_index])
+        {
+            tv_axe = @ao_wp[i_min_index[i_aircraft_index]] OBJ_PosGet() - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet();
+            tf_dot_product = MATH_VecDotProduct(tv_pos - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet(), tv_axe);
+            while (tf_dot_product < 0 && i_min_index[i_aircraft_index] > 1)
+            {
+                i_min_index[i_aircraft_index]--;
+                if (i_min_index[i_aircraft_index] && @ao_wp[i_min_index[i_aircraft_index]] OBJ_CapaTest(1024))
+                {
+                    i_min_index[i_aircraft_index]--;
+                }
+                tv_axe = @ao_wp[i_min_index[i_aircraft_index]] OBJ_PosGet() - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet();
+                tf_dot_product = MATH_VecDotProduct(tv_pos - @ao_wp[i_min_index[i_aircraft_index] - 1] OBJ_PosGet(), tv_axe);
+            }
+        }
+    }
+    else
+    {
+        if (to_collide_object == OBJ_Me())
+        {
+            if (!i_aircraft_index)
+            {
+                i_flag_freeze_joy = 1;
+            }
+            i_flag_dans_la_gadoue[i_aircraft_index] = 1;
+            v_plouf_pos[i_aircraft_index] = @o_aircraft OBJ_PosGet();
+            tv_gravity = @o_aircraft DYN_GravityVectorGet();
+            tv_speed = @o_aircraft DYN_SpeedGetVector();
+            tv_traction = @o_aircraft DYN_TractionVectorGet();
+            tv_stream = @o_aircraft DYN_StreamVectorGet();
+            tv_friction = @o_aircraft DYN_FrictionVectorGet();
+            @o_aircraft DYN_GravitySet(cvector(0, 0, -40));
+            @o_aircraft DYN_StreamSet(cvector(0, 0, 0));
+            @o_aircraft DYN_TractionSet(cvector(0, 0, 0));
+            if (i_flag_course)
+            {
+                if (i_aircraft_index)
+                {
+                    o_dest_wp[i_aircraft_index] = @o_aircraft g_object_494;
+                }
+            }
+            else
+            {
+                ti_nearest_wp_index = MATH_FloatMax(i_min_index[i_aircraft_index], ARR_ObjNearestOfPoint(ao_wp[0], i_nb_wp, @o_aircraft OBJ_PosGet()));
+                o_dest_wp[i_aircraft_index] = ao_wp[ti_nearest_wp_index];
+            }
+            tv_axe = @o_dest_wp[i_aircraft_index] OBJ_PosGet();
+            tv_pos = v_plouf_pos[i_aircraft_index];
+            tv_pos.z = tv_axe.z + 15;
+            tv_axe -= tv_pos;
+            tv_axe.z = 0;
+            to_collide_object = COL_RayObject_Vector(tv_pos, tv_axe, -1, 0, 1, 1);
+            if (to_collide_object)
+            {
+                @o_aircraft DYN_Impulsion(@o_dest_wp[i_aircraft_index] OBJ_PosGet(), 80);
+                f_rotation_speed[i_aircraft_index] = MATH_RandFloat(2 * 6.283185, 3 * 6.283185);   // gold's constant; 2*pi rounded, not the nearest float
+            }
+            else
+            {
+                if (MATH_AbsFloat(@o_aircraft OBJ_PosGet().z - @o_dest_wp[i_aircraft_index] OBJ_PosGet().z) > 5 && @o_aircraft OBJ_SqrDistHorz(o_dest_wp[i_aircraft_index]) < 10000)
+                {
+                    @o_aircraft DYN_Impulsion(@o_dest_wp[i_aircraft_index] OBJ_PosGet(), 50);
+                    f_rotation_speed[i_aircraft_index] = MATH_RandFloat(1.8 * 6.283185, 2.5 * 6.283185);   // gold's 2*pi
+                }
+                else
+                {
+                    @o_aircraft DYN_Impulsion(@o_dest_wp[i_aircraft_index] OBJ_PosGet(), 20);
+                    f_rotation_speed[i_aircraft_index] = MATH_RandFloat(1.5 * 6.283185, 2 * 6.283185);   // gold's 2*pi
+                }
+            }
+            v_impulsion_speed[i_aircraft_index] = @o_aircraft DYN_SpeedGetVector();
+            @o_aircraft DYN_GravitySet(tv_gravity);
+            @o_aircraft DYN_StreamSet(tv_stream);
+            @o_aircraft DYN_TractionSet(tv_traction);
+            @o_aircraft DYN_SpeedSetVector(tv_speed);
+            @o_aircraft DYN_FrictionVectorSet(tv_friction);
+            if (i_flag_course)
+            {
+                f_rotation_angle[i_aircraft_index] = MATH_VecAngle(@o_dest_wp[i_aircraft_index] OBJ_SightGet(), @o_aircraft OBJ_SightGet(), cvector(0, 0, 1));
+            }
+            else
+            {
+                f_rotation_angle[i_aircraft_index] = MATH_VecAngle(-@o_dest_wp[i_aircraft_index] OBJ_SightGet(), @o_aircraft OBJ_SightGet(), cvector(0, 0, 1));
+            }
+            if (f_rotation_angle[i_aircraft_index] < 0)
+            {
+                f_rotation_angle[i_aircraft_index] += 6.283185;   // gold's 2*pi
+            }
+            f_rotation_dec_speed[i_aircraft_index] = f_rotation_speed[i_aircraft_index];
+            f_rotation_dec_angle[i_aircraft_index] = f_rotation_angle[i_aircraft_index];
+            f_rotation_dec_delay[i_aircraft_index] = f_rotation_dec_speed[i_aircraft_index] / 6.283185;   // gold's 2*pi
+            f_rotation_dec_angle_compl[i_aircraft_index] = f_rotation_dec_speed[i_aircraft_index] * f_rotation_dec_delay[i_aircraft_index];
+            f_rotation_dec_angle_compl[i_aircraft_index] -= 0.5 * 6.283185 * (f_rotation_dec_delay[i_aircraft_index] * f_rotation_dec_delay[i_aircraft_index]);   // gold's 2*pi
+            f_rotation_dec_angle_compl[i_aircraft_index] += f_rotation_dec_angle[i_aircraft_index];
+            while (f_rotation_dec_angle_compl[i_aircraft_index] > 6.283185)   // gold's 2*pi
+            {
+                f_rotation_dec_angle_compl[i_aircraft_index] -= 6.283185;   // gold's 2*pi
+            }
+            f_rotation_dec_angle_compl[i_aircraft_index] = 6.283185 - f_rotation_dec_angle_compl[i_aircraft_index];   // gold's 2*pi
+        }
+    }
+}

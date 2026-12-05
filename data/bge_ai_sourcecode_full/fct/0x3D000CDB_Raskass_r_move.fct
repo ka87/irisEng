@@ -1,0 +1,283 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_temp;
+vector tv_sight;
+vector tv_pos;
+vector tv_temp;
+vector tv_new;
+vector tv_temp1;
+float tf_vitesse;
+float tf_factor;
+float tf_temp;
+float tf_norm1;
+float tf_speed_air;
+float tf_new;
+float bestnorm;
+float tf_dist;
+int ti_force_saut;
+
+i_nage_init = 0;
+if (des_i_mode != 1)
+{
+    tv_temp = OBJ_PosGet();
+    if (tv_temp.z < -5)
+    {
+        OBJ_FlagInvisibleSet(1);
+    }
+    else
+    {
+        OBJ_FlagInvisibleSet(0);
+    }
+}
+if (2718 > 0)
+{
+    ti_force_saut = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_force_saut = 0;
+}
+if (des_i_mode != 1)
+{
+    OBJ_InfoPhotoFlagsSet(1, 0);
+}
+to_obj = des_o_followed;
+if (!to_obj)
+{
+    to_obj = AI_MainActorGet(0);
+}
+if (ti_force_saut || (o_cur_zone && !@to_obj COL_BVObjectObject(o_cur_zone)))
+{
+    AI_TrackCurChangeNow("Raskass_r_sortie_zone");  // Raskass_r_sortie_zone = 0x3D000CEF
+}
+tv_pos = @to_obj OBJ_PosGet();
+tv_sight = @to_obj OBJ_SightGet();
+tf_speed_air = @to_obj DYN_SpeedGet();
+ti_force_saut = 0;
+if (ti_force_saut || (i_can_jump && (i_etat <= 3 && f_vitesse > 15)))
+{
+    tv_temp = OBJ_PosGet();
+    tv_temp1 = OBJ_SightGet();
+    if (ti_force_saut || (tv_temp1.z > 0.4 && -des_f_hauteur_peut_saut < tv_temp.z))
+    {
+        AI_Execute("Raskass_r_plouf");  // Raskass_r_plouf = 0x3D000CE8
+        f_max_z = 0;
+        v_speed_saut = OBJ_SightGet();
+        if (ti_force_saut)
+        {
+            v_speed_saut.z = MATH_RandFloat(0, 0.02);
+        }
+        else
+        {
+            v_speed_saut.z += MATH_RandFloat(0, 0.2);
+        }
+        i_can_jump_cote = MATH_RandInt(0, 2);
+        if (f_lime_va_vite < tf_speed_air)
+        {
+            SNAKE_SetInertia(10);
+            tf_new = MATH_RandFloat(90, 100);
+            if (f_vitesse > tf_new)
+            {
+                f_vitesse = tf_new;
+            }
+            i_can_jump_cote = 0;
+        }
+        v_speed_saut *= f_vitesse;
+        f_time_change_etat = TIME_Get();
+        i_etat = 20;
+        SND_RequestPlayRandomFreq(MATH_RandInt(0, 3), -1, 0.95, 1.05);
+        SND_RequestPlayRandomFreq(3, -1, 0.95, 1.05);
+        AI_TrackCurChangeNow("Raskass_r_saute");  // Raskass_r_saute = 0x3D000CE6
+    }
+}
+if (TIME_Elapsed(f_time_jump, f_time_alea_etat * 1.5))
+{
+    i_can_jump = 1;
+}
+if (f_vitesse < des_f_hauteur * 2 || TIME_Elapsed(f_time_change_etat, f_time_alea_etat))
+{
+    i_can_jump = 1;
+    if (des_i_mode != 1)
+    {
+        f_time_alea_etat = MATH_RandFloat(2, 4);
+    }
+    else
+    {
+        if (des_i_constraint)
+        {
+            f_time_alea_etat = MATH_RandFloat(0.5, 1.0);
+        }
+        else
+        {
+            f_time_alea_etat = MATH_RandFloat(1, 2);
+        }
+    }
+    i_etat = i_etat + 1;
+    if (i_etat > 1)
+    {
+        i_etat = 0;
+    }
+    f_time_change_etat = TIME_Get();
+    f_time_inside_etat = TIME_Get();
+    if (i_etat <= 1)
+    {
+        if (des_i_mode != 1)
+        {
+            to_obj = VIEW_GetObject(0);
+        }
+        tv_temp = @to_obj OBJ_HorizonGet();
+        if (des_i_mode != 1)
+        {
+            if (f_lime_va_vite < tf_speed_air)
+            {
+                v_offset_pos = tv_temp * MATH_RandFloat(0, 15);
+            }
+            else
+            {
+                v_offset_pos = tv_temp * MATH_RandFloat(5, 10);
+            }
+            v_offset_pos = cvector(0, 0, 0);
+            if (i_etat == 1)
+            {
+                v_offset_pos = -v_offset_pos;
+            }
+            tv_temp = @to_obj OBJ_SightGet();
+            if (f_lime_va_vite < tf_speed_air)
+            {
+                v_offset_pos += tv_temp * MATH_RandFloat(80, 85);
+            }
+            else
+            {
+                v_offset_pos += tv_temp * MATH_RandFloat(50, 60);
+            }
+            v_offset_pos.z = -3;
+        }
+        else
+        {
+            v_offset_pos = @to_obj BV_RandomPosGet(0) - @to_obj OBJ_PosGet();
+            v_offset_pos.z = f_water_Z - des_f_hauteur;
+            v_last_offset_pos = v_offset_pos;
+        }
+        v_offset_pos = @to_obj MATH_VecGlobalToLocal(v_offset_pos);
+    }
+}
+if (i_etat <= 3)
+{
+    tf_factor = f_vitesse * 0.5;
+    if (!tf_factor)
+    {
+        tf_factor = 1;
+    }
+    if (i_etat <= 1 && TIME_Elapsed(f_time_inside_etat, 0.5))
+    {
+        if (v_offset_pos.z < -des_f_hauteur)
+        {
+            v_offset_pos.z = MATH_RandFloat(-des_f_hauteur, f_water_Z);
+        }
+        else
+        {
+            v_offset_pos.z = MATH_RandFloat(-(des_f_hauteur * 3), f_water_Z);
+        }
+        f_time_inside_etat = TIME_Get();
+    }
+    v_last_offset_pos = MATH_VecBlendRotate(v_last_offset_pos, v_offset_pos, tf_factor * TIME_GetDt());
+    tv_new = v_last_offset_pos;
+    v_pos_to_go = @to_obj OBJ_PosGet() + @to_obj MATH_VecLocalToGlobal(tv_new);
+    tv_temp = v_pos_to_go - OBJ_PosGet();
+    tv_temp.z = 0;
+    if (MATH_VecNorm(tv_temp) < 4)
+    {
+        tf_dist = MATH_VecNorm(v_last_offset_pos);
+        if (tf_dist)
+        {
+            v_last_offset_pos /= tf_dist;
+        }
+        v_last_offset_pos *= des_f_hauteur + tf_dist;
+    }
+    if (des_i_mode != 1)
+    {
+        tf_vitesse = MATH_VecNorm(v_pos_to_go - OBJ_PosGet()) * 0.5;
+        tf_vitesse += @to_obj DYN_SpeedGet();
+        if (v_pos_to_go.z < -3)
+        {
+            tf_vitesse *= 3;
+        }
+        f_inertie_rot = tf_vitesse / 40;
+    }
+    else
+    {
+        tf_vitesse = MATH_VecNorm(v_pos_to_go - OBJ_PosGet()) * 0.2;
+        f_inertie_rot = tf_vitesse;
+        if (des_i_constraint)
+        {
+            tf_vitesse = 3;
+            f_inertie_rot = 3;
+        }
+    }
+    if (f_inertie_rot <= 1)
+    {
+        SNAKE_SetInertia(10);
+        f_factor_sinus = 0.1;
+        f_inertie_sinus = 5;
+        f_friction = 0.98;
+        f_gravity = MATH_RandFloat(6, 8);
+    }
+    else
+    {
+        if (f_inertie_rot <= 2)
+        {
+            SNAKE_SetInertia(5);
+            f_factor_sinus = 0.1;
+            f_inertie_sinus = 5;
+            f_friction = 0.95;
+            f_gravity = MATH_RandFloat(6, 8);
+        }
+        else
+        {
+            SNAKE_SetInertia(1);
+            f_factor_sinus = 0;
+            f_inertie_sinus = 5;
+            f_friction = 0.9;
+            f_gravity = MATH_RandFloat(9, 10);
+        }
+    }
+}
+tv_temp = OBJ_PosGet();
+tv_temp1 = OBJ_SightGet();
+if (tv_temp1.z > 0.4 && i_can_jump)
+{
+    tf_vitesse += des_f_hauteur * 10;
+}
+if (i_etat == 3)
+{
+    f_inertie_rot = 10;
+    tf_vitesse += des_f_hauteur * 2;
+}
+f_vitesse = MATH_FloatBlend(f_vitesse, tf_vitesse, 4 * TIME_GetDt());
+if (f_vitesse < des_f_min_speed)
+{
+    f_vitesse = des_f_min_speed;
+}
+if (f_vitesse > des_f_max_speed)
+{
+    f_vitesse = des_f_max_speed;
+}
+if (i_sound_nage == -1)
+{
+    i_sound_nage = SND_Request(5, 402653184);
+    SND_PlayLooped(i_sound_nage);
+    SND_FreqSet(i_sound_nage, SND_FreqGet(i_sound_nage) * MATH_RandFloat(0.8, 1.1));
+}
+else
+{
+    tv_temp = OBJ_PosGet();
+    if (tv_temp.z > -1)
+    {
+        tv_temp.z = -1;
+    }
+    tv_temp.z = 1.0 / (3 * MATH_AbsFloat(tv_temp.z));
+    SND_VolSet(i_sound_nage, tv_temp.z);
+}

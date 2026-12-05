@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_activation_delay = 1.5;  // flags 0x99BB
+int des_i_franchissement = 2;  // flags 0x7474
+int des_i_aucun_recalage_entre_pa = 1;  // flags 0x7575
+int des_i_point_de_vie = 10;  // flags 0x9999
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x8583
+int des_puissance = 3;  // flags 0x8799
+float des_f_largeur = 5.0;

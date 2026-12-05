@@ -1,0 +1,99 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_i;
+int ti_bone_num;
+
+local_int_10 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_C = 0; local_int_C < @"INV_manager.gao" i_Animals_Nb; local_int_C++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_C] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_C == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_etage << 8) + 50;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+f_time_gener = TIME_Get() + MATH_RandFloat(0.2, 0.5);
+f_time_sin = TIME_Get();
+f_speed_sin = 0.2;
+f_rand_time = MATH_RandFloat(0, 2000);
+i_mode = 3;
+to_obj = ANI_CanalObjectGet(0);
+@to_obj OBJ_MorphProgSet(0, 0);
+ti_bone_num = 0;
+for (ti_i = 0; ti_i < i_nb_bones; ti_i++)
+{
+    if (ti_i == 0)
+    {
+        ti_bone_num = 3;
+    }
+    else
+    {
+        if (ti_i == 1)
+        {
+            ti_bone_num = 1;
+        }
+        else
+        {
+            if (ti_i == 2)
+            {
+                ti_bone_num = 4;
+            }
+            else
+            {
+                if (ti_i == 3)
+                {
+                    ti_bone_num = 0;
+                }
+                else
+                {
+                    if (ti_i == 4)
+                    {
+                        ti_bone_num = 5;
+                    }
+                    else
+                    {
+                        if (ti_i == 5)
+                        {
+                            ti_bone_num = 6;
+                        }
+                        else
+                        {
+                            if (ti_i == 6)
+                            {
+                                ti_bone_num = 7;
+                            }
+                            else
+                            {
+                                if (ti_i == 7)
+                                {
+                                    ti_bone_num = 2;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ao_bone[ti_i] = ANI_CanalObjectGet(ti_bone_num);
+    if (ti_i)
+    {
+        af_bone_length[ti_i] = MATH_VecNorm(@ao_bone[ti_i] OBJ_PosGet() - @ao_bone[ti_i - 1] OBJ_PosGet());
+    }
+}
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsTypeSet(2, 0);
+AI_CBAdd(OBJ_Me(), 2, "flavio_fv_loop_after_rec");  // flavio_fv_loop_after_rec = 0x7200496C
+AI_CBAdd(OBJ_Me(), 0, "flavio_fv_loop_before_display");  // flavio_fv_loop_before_display = 0x7200496D
+AI_TrackCurStop();

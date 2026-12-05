@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_look_interdit;
+optim object des_o_actor_zone1 = "EVT_peyj_retour_suivi_entree_5_1.gao";  // EVT_peyj_retour_suivi_entree_5_1.gao = 0xD90064C5
+int des_i_ripley = 1;
+int des_i_inventaire_interdit;

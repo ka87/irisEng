@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_cam_target;
+
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+if (i_mode_phase < 2)
+{
+    OBJ_BankingGeneralSet(OBJ_PosGet() - @"_PJ_Aircraft.gao" OBJ_PosGet(), cvector(0, 0, 1));  // _PJ_Aircraft.gao = 0x7100BBDC
+}
+else
+{
+    f_rot_speed = MATH_FloatBlend(f_rot_speed, 0.5, 0.5 * TIME_GetDt());
+    OBJ_RotateGlobalZ(-f_rot_speed * TIME_GetDt());
+}
+tv_pos = OBJ_PosGet();
+tv_pos += OBJ_SightGet() * 30.0;
+tv_pos += cvector(0.0, 0.0, 1.0);
+tv_cam_target = @"_PJ_Aircraft.gao" OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+tv_cam_target += cvector(0.0, 0.0, 8.0);
+@"_PJ_Camera_Derriere.gao" OBJ_PosSet(tv_pos);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" OBJ_SightGeneralSet(tv_cam_target - tv_pos, cvector(0, 0, 1));  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" VIEW_AssignObject(0);  // _PJ_Camera_Derriere.gao = 0x5E005FA2

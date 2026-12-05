@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_indice_gmat;
+float tf_coef;
+float tf_sens;
+vector tv_temp;
+vector tv_water_pos;
+vector tv_new_banking;
+object to_sender;
+
+i_flag_in_air = 0;
+AI_Execute("aircraft_air_exec_update_water_info");  // aircraft_air_exec_update_water_info = 0x72004CFE
+if (i_flag_in_water)
+{
+    COL_ColSetActivationSet(0, 1 + 16);
+}
+if (f_last_valid_water_Z != -100000000000000.0)
+{
+    AI_Execute("aircraft_air_exec_gravity");  // aircraft_air_exec_gravity = 0x72001CAE
+}
+else
+{
+    DYN_GravitySet(cvector(0.0, 0.0, -1.0));
+}
+AI_Execute("aircraft_air_exec_frictions");  // aircraft_air_exec_frictions = 0x7100BBED
+AI_Execute("aircraft_air_exec_waterforce");  // aircraft_air_exec_waterforce = 0x7100BBEA
+v_engine_force = @"univers.oin" Perso_ID_pos[10] - OBJ_PosGet();  // univers.oin = 0x71003FF9
+v_engine_force.z = 0;
+v_engine_force *= v_friction.y;
+DYN_TractionSet(v_water_force + v_engine_force);
+f_Z_angle = MATH_FloatBlend(f_Z_angle, 0.0, 6.0 * TIME_GetDt());
+if (i_flag_real_water)
+{
+    tv_new_banking = MATH_VecBlend(@o_visual OBJ_BankingGet(), v_new_normale_sol, 6.0 * TIME_GetDt());
+}
+else
+{
+    v_normale_sol = MATH_VecBlendRotate(v_normale_sol, cvector(0, 0, 1), 2.0 * TIME_GetDt());
+    f_angle += TIME_GetDt() * 0.785398;  // gold's constant; pi/4 rounded, not the nearest float
+    if (f_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+    {
+        f_angle -= 6.283185;  // gold's 2*pi
+    }
+    tf_coef = MATH_Sin(f_angle);
+    tv_new_banking = MATH_VecBlend(v_normale_sol, MATH_FloatSign(tf_coef) * @o_visual OBJ_HorizonGet(), MATH_AbsFloat(tf_coef) / 32);
+    tf_coef = MATH_Sin(f_angle * 2);
+    tv_new_banking = MATH_VecBlend(tv_new_banking, MATH_FloatSign(tf_coef) * @o_visual OBJ_SightGet(), MATH_AbsFloat(tf_coef) / 64);
+}
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_accostage_sight, 2 * TIME_GetDt()), cvector(0, 0, 1));
+@o_visual OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+m_mes = @"PJ_aircraft_helice_G.gao" MSG_Get();  // PJ_aircraft_helice_G.gao = 0x72002A33
+while (m_mes.msg_id)
+{
+    to_sender = m_mes.msg_sender;
+    if (m_mes.msg_id == 37)
+    {
+        if (m_mes.msg_int1 & 7)
+        {
+            tv_temp = @to_sender OBJ_PosGet() - @"PJ_aircraft_helice_G.gao" OBJ_PosGet();  // PJ_aircraft_helice_G.gao = 0x72002A33
+            tf_sens = MATH_VecDotProduct(tv_temp, @"PJ_aircraft_helice_G.gao" OBJ_BankingGet());  // PJ_aircraft_helice_G.gao = 0x72002A33
+            tv_temp = m_mes.msg_vec1;
+            tf_sens *= MATH_VecDotProduct(tv_temp, @"PJ_aircraft_helice_G.gao" OBJ_HorizonGet());  // PJ_aircraft_helice_G.gao = 0x72002A33
+            tf_sens = MATH_FloatMax(MATH_AbsFloat(tf_sens), 0.1) * MATH_FloatSign(tf_sens);
+            f_helice_G_rot_speed += tf_sens * 0.2;
+        }
+    }
+    m_mes = @"PJ_aircraft_helice_G.gao" MSG_Get();  // PJ_aircraft_helice_G.gao = 0x72002A33
+}
+m_mes = @"PJ_aircraft_helice_D.gao" MSG_Get();  // PJ_aircraft_helice_D.gao = 0x72002A35
+while (m_mes.msg_id)
+{
+    to_sender = m_mes.msg_sender;
+    if (m_mes.msg_id == 37)
+    {
+        if (m_mes.msg_int1 & 7)
+        {
+            tv_temp = @to_sender OBJ_PosGet() - @"PJ_aircraft_helice_D.gao" OBJ_PosGet();  // PJ_aircraft_helice_D.gao = 0x72002A35
+            tf_sens = MATH_VecDotProduct(tv_temp, @"PJ_aircraft_helice_D.gao" OBJ_BankingGet());  // PJ_aircraft_helice_D.gao = 0x72002A35
+            tv_temp = m_mes.msg_vec1;
+            tf_sens *= MATH_VecDotProduct(tv_temp, @"PJ_aircraft_helice_D.gao" OBJ_HorizonGet());  // PJ_aircraft_helice_D.gao = 0x72002A35
+            tf_sens = MATH_FloatMax(MATH_AbsFloat(tf_sens), 0.1) * MATH_FloatSign(tf_sens);
+            f_helice_D_rot_speed += tf_sens * 0.2;
+        }
+    }
+    m_mes = @"PJ_aircraft_helice_D.gao" MSG_Get();  // PJ_aircraft_helice_D.gao = 0x72002A35
+}

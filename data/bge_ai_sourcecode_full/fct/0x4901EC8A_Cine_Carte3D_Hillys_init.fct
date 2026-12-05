@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_ZoomInit = OBJ_ZoomGet();
+AI_TrackCurChangeNow("Cine_Carte3D_Hillys_loop");  // Cine_Carte3D_Hillys_loop = 0x4901EC87

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_Cine1 = "EVT_DonnePerle2.gao";  // EVT_DonnePerle2.gao = 0x3D00454F
+optim object o_Palet = "V00_Main.gao";  // V00_Main.gao = 0x4902102D
+object o_Cine = "EVT_DonnePerle.gao";  // EVT_DonnePerle.gao = 0x3D003539
+object o_Text = "TXT_Palet.gao";  // TXT_Palet.gao = 0x3D0039D9

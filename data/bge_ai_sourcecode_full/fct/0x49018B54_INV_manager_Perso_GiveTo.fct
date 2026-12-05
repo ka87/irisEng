@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int test;
+int perso;
+int equip;
+int status;
+int give;
+int offsetsource;
+int offsettarget;
+int number;
+
+i_ObjectGivenResult = 0;
+status = @"univers.oin" objet_status[i_SelObject];  // univers.oin = 0x71003FF9
+equip = status & 117440512 >> 24;
+offsetsource = 0;
+if (i_SelPerso == 10 || i_SelPerso == 9)
+{
+    offsetsource = 6;
+}
+if (i_Bt[0] == 15)
+{
+    AI_Execute("INV_manager_Perso_Eat");  // INV_manager_Perso_Eat = 0x49018B67
+    AI_Execute("INV_manager_Perso_GiveToNote");  // INV_manager_Perso_GiveToNote = 0x49019BCB
+    i_ObjectGivenResult = 1;
+    return;
+}
+offsettarget = 0;
+if (i_CurCase == i_ObjectGivenCase)
+{
+    perso = i_ObjectGivenPerso;
+}
+else
+{
+    perso = MATH_Modulo(i_CurCase + i_PersoOffset, i_PersoNumber);
+    perso = i_PersoId[perso];
+}
+if (perso >= 1000)
+{
+    push(195);
+    AI_Execute("INV_manager_Perso_GiveToNote");  // INV_manager_Perso_GiveToNote = 0x49019BCB
+    return;
+}
+if (perso == 10 || perso == 9)
+{
+    offsettarget = 4;
+}
+if (i_MenuAction == -1)
+{
+    return;
+}
+if (status & 65536 || (status & 65535) == (1 << i_SelPerso) || (status & 1048576 && i_SelPerso == 8 && @"univers.oin" objet_inventaire[i_SelPerso][i_SelObject] == 1) || !(status & 65535 & (1 << perso)))  // univers.oin = 0x71003FF9
+{
+    push(offsetsource + offsettarget + 175);
+    AI_Execute("INV_manager_Perso_GiveToNote");  // INV_manager_Perso_GiveToNote = 0x49019BCB
+    i_MenuHistNb++;
+    AI_Execute("INV_manager_Select_Back");  // INV_manager_Select_Back = 0x4900FE5F
+    return;
+}
+@"univers.oin" objet_inventaire[i_SelPerso][i_SelObject]--;  // univers.oin = 0x71003FF9
+if (@"univers.oin" objet_inventaire[perso][i_SelObject] < 99)  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" objet_inventaire[perso][i_SelObject]++;  // univers.oin = 0x71003FF9
+}
+AI_Execute("Global_Library_Perso_TreatEquipement");  // Global_Library_Perso_TreatEquipement = 0x49018B8D
+if (perso == 10 || perso == 9)
+{
+    if (i_SelObject == 14)
+    {
+        @"univers.oin" Perso_ID_Energie_courante[perso] = @"univers.oin" Perso_ID_Energie_max[perso];  // univers.oin = 0x71003FF9
+    }
+}
+push(1 + offsetsource + offsettarget + 175);
+AI_Execute("INV_manager_Perso_GiveToNote");  // INV_manager_Perso_GiveToNote = 0x49019BCB
+i_ObjectGivenResult = 1;

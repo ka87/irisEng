@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 14 6 15 3 1 2 17 20 23 7 9 10 12 16 18 22 11 19 4 5 21 13 8
+
+object des_o_target;  // flags 0x0008
+float des_f_hauteur;  // flags 0x0008
+int des_i_emetteur_fixe = 1;  // flags 0x000A
+int des_i_mat_id;  // flags 0x0008
+int des_i_particle_nbr = 50;  // flags 0x0008
+float des_f_emetteur_diametre = 0.30000001192092896;  // flags 0x0008
+float des_f_particle_lifetimeMin = 1.0;  // flags 0x0008
+float des_f_particle_lifetimeMax = 2.0;  // flags 0x0008
+private vector v_pos_target;  // flags 0x0009
+private float f_Light_Near = 5.0;
+private float f_Light_Far = 12.0;
+private float f_time_phase0 = 2.0;
+private float f_time_phase1 = 1.0;
+private float f_time1;
+float f_time2;
+private int i_on_mat_flags;
+private int i_off_mat_flags;
+private int i_old_flag_value;
+private int i_phase;  // flags 0x0009
+float f_LightStart;
+float f_LightEnd;
+private float f_GenStart = 1.7000000476837158;
+private float f_GenEnd;
+
+function track0 = "SFX_Disapear_dis_init";  // SFX_Disapear_dis_init = 0x49001D80

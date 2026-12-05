@@ -350,6 +350,18 @@ else()
     target_compile_options(irisEngVendor PRIVATE -w)
 endif()
 
+# minilzo 2.01 copies matches four bytes at a time through a uint32
+# pointer at any alignment. GCC may assume such a pointer is aligned,
+# and at -O3 it vectorises that copy with an overlap check counted in
+# whole words, which is wrong when the match is not a multiple of four
+# bytes behind: the big file decompresses into garbage and the loader
+# goes on to read game objects as AI functions. Debug builds and -O2
+# do not vectorise it. This is minilzo's own switch for the case; it
+# falls back to byte copies, and word copies only where both ends are
+# aligned.
+set_source_files_properties(thirdparty/minilzo/minilzo.c PROPERTIES
+    COMPILE_DEFINITIONS LZO_CFG_NO_UNALIGNED)
+
 # ---------------------------------------------------------------- ffmpeg
 #
 # Two sources, because there is only one of them to be had on each
@@ -559,6 +571,19 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 elseif(MSVC)
     target_compile_options(irisEng PRIVATE /Zi)
     target_link_options(irisEng PRIVATE /DEBUG)
+endif()
+
+# No type-based alias analysis. The engine reads floats as ints and
+# ints as floats through cast pointers -- *(float*)&bits, f2iMagic in
+# math.h, the UV transforms in MAT_UVDecompress -- some four hundred
+# times, which is what MSVC, the compiler it was written for, has
+# always allowed. GCC and Clang at -O2 and above assume a float* never
+# reads an int, drop the store as dead, and the read comes back with
+# whatever was on the stack: garbage UVs on textures, garbage indices,
+# a crash. Debug builds hid it, because -O0 does no alias analysis.
+# Building with -Wuninitialized at -O3 lists the puns it would break.
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(irisEng PRIVATE -fno-strict-aliasing)
 endif()
 
 # The memory debugging build. The engine carves everything out of one

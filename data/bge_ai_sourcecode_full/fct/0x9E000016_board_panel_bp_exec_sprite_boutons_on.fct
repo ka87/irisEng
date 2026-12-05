@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("board_panel_bp_exec_joje_set");  // board_panel_bp_exec_joje_set = 0x9E002FF7
+AI_Execute("board_panel_bp_INTF_boutonces_update_new");  // board_panel_bp_INTF_boutonces_update_new = 0x9E006771

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(f_time_att, des_f_time_att))
+{
+    f_time_att = 100000000000000.0;
+    ANI_FrequencySet(0, MATH_RandFloat(70, 80));
+}
+if (OBJ_FlagsControlGet() & 2097152)
+{
+    if (GFX_Halo)
+    {
+        GFX_Del(GFX_Halo);
+    }
+    OBJ_Destroy();
+}

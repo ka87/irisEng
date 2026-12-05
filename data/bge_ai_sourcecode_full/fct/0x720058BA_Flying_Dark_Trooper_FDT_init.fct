@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+object to_obj;
+
+o_canon_droit = ANI_CanalObjectGet(1);
+o_canon_gauche = ANI_CanalObjectGet(2);
+o_main_droite = ANI_CanalObjectGet(5);
+o_main_gauche = ANI_CanalObjectGet(6);
+o_verin_D = ANI_CanalObjectGet(3);
+o_verin_G = ANI_CanalObjectGet(4);
+o_aile_D = ANI_CanalObjectGet(7);
+o_aile_G = ANI_CanalObjectGet(8);
+if (des_wp_of_net)
+{
+    f_zoom = 1.0;
+    COL_ColSetActivationSet(0, -1);
+    n_net = @des_wp_of_net WAY_NetOfObj();
+    AI_CBAdd(OBJ_Me(), 2, "Flying_Dark_Trooper_FDT_exec_after_rec");  // Flying_Dark_Trooper_FDT_exec_after_rec = 0x720058BB
+    AI_TrackCurChangeNow("Flying_Dark_Trooper_FDT_mode_vole");  // Flying_Dark_Trooper_FDT_mode_vole = 0x720058BD
+}
+else
+{
+    if (OBJ_FlagsIdentityTest(131072))
+    {
+        TIME_Wait(f_time_shoot);
+        OBJ_FlagInvisibleSet(0);
+        COL_ColMapActivationSet(-1, 0);
+    }
+    else
+    {
+        f_sally_speed = 1.0;
+        for (ti_i = 0; ti_i < 5; ti_i++)
+        {
+            to_obj = OBJ_Duplicate(OBJ_PosGet());
+            @to_obj g_float_E8 = 1.0 + ti_i;
+            @to_obj g_float_3C = f_sally_speed;
+            @to_obj OBJ_FlagInvisibleSet(1);
+            @to_obj COL_ColMapActivationSet(0, -1);
+            f_sally_speed *= -1.0;
+        }
+    }
+    OBJ_ZoomSet(4.0);
+    f_zoom = 4.0;
+    COL_ColSetActivationSet(0, 1);
+    OBJ_FlagsIdentitySet(32768, 0);
+    OBJ_FlagsControlSet(0, 16777216);
+    i_flag_deploy = 1;
+    i_flag_dont_shoot = 0;
+    AI_CBAdd(OBJ_Me(), 2, "Flying_Dark_Trooper_FDT_exec_after_rec");  // Flying_Dark_Trooper_FDT_exec_after_rec = 0x720058BB
+    AI_TrackCurChangeNow("Flying_Dark_Trooper_FDT_mode_anti_pp");  // Flying_Dark_Trooper_FDT_mode_anti_pp = 0x72005B96
+}

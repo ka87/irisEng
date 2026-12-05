@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_cacher_groupe_de = "GRP_Conduit_Aeration01.gao";  // flags 0x3DCC; GRP_Conduit_Aeration01.gao = 0x83001CCC
+int des_i_culldoor;  // flags 0x4040
+object des_ao_virer_les_secteurs[40] = ("SCT_Cage_Ascenseur.gao", "SCT_Conduit_Aeration02.gao", "SCT_Coul_Bas_Ascen.gao", "SCT_Coul_Haut_Ascen.gao", "SCT_Entree_Puit.gao", "SCT_Puit_Haut.gao", "SCT_Puit_Millieu.gao", "SCT_Salle_Entree.gao", "SCT_Salle_Garde02.gao", "SCT_Salle_Sortie.gao", "SCT_Sas01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_Cage_Ascenseur.gao = 0x83001CF4; SCT_Conduit_Aeration02.gao = 0x83001CFA; SCT_Coul_Bas_Ascen.gao = 0x83001CF1; SCT_Coul_Haut_Ascen.gao = 0x83001CF7; SCT_Entree_Puit.gao = 0x83001CD8; SCT_Puit_Haut.gao = 0x83001CDB; SCT_Puit_Millieu.gao = 0x83001CDE; SCT_Salle_Entree.gao = 0x83001CD5; SCT_Salle_Garde02.gao = 0x83001CEE; SCT_Salle_Sortie.gao = 0x83001CFD; SCT_Sas01.gao = 0x83001CED

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_acteur = "COL_Torpille.gao";  // flags 0x05FF; COL_Torpille.gao = 0x100048B2
+int des_i_SpFlag = 2245;  // flags 0x4100
+int des_i_control_flags = -6291456;

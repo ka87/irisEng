@@ -1,0 +1,125 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 116 model variable(s)
+
+// declaration order: 7 68 20 45 69 103 28 88 34 104 60 35 109 61 96 70 79 89 21 80 81 90 2 97 46 54 71 62 72 36 47 63 22 8 91 40 110 98 9 92 37 55 41 64 82 10 65 42 29 15 48 93 49 105 3 30 43 11 16 99 23 83 73 111 56 84 57 94 38 106 100 31 74 50 107 95 44 39 75 85 24 4 86 32 51 76 112 17 77 18 78 1 87 52 25 5 53 58 113 19 114 12 26 27 66 6 67 13 108 115 116 101 59 33 14 102
+
+float f_scale_coef = 1.0;  // flags 0x0008
+float f_speed_coef = 64.0;  // flags 0x0008
+int I_Speak;  // flags 0x000A
+int SF_plage_reserve;  // flags 0x0008
+network n_occupation_network;
+float f_occupation_hour[30];
+int i_occupation_type[30];
+object o_occupation_pos[30];
+int i_action_trot = 3;
+private int i_occupation_indice = -1;
+private int i_occupation_courante;
+private int i_occupation_courante_old;
+private object o_nearest;
+private object o_nearest_old;
+private object o_occupation_dest;
+private object o_occupation_source;
+private int i_occupation_cherche_nouvelle;
+private object o_occupation_network_list[50];
+private int i_occupation_nbr_de_wp;
+private object o_occupation_wp_intermediaire;
+private int i_occupation_je_suis_sur_un_w;
+private float f_edt_hour;
+private float f_old_curent_hour;
+private int i_force_next_edt;
+private vector v_memo_axe;
+private float tf_size;  // flags 0x0009
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;  // flags 0x0009
+int des_i_type_acteur;  // flags 0x0002
+private object des_o_acteur_suividesyeux;
+private vector des_v_hauteur_cible = cvector(0.0, 0.0, 1.5);
+private int des_i_RT_flags;
+private float des_f_RT_vitesse_de_rotation = 0.15000000596046448;
+private object o_manager;
+private object o_le_loup;
+private object o_perso_a_attraper;
+private object o_safe_list[20];
+private int i_safe_nbr;
+private object o_attente_list[10];
+private int i_attente_nbr;
+private object o_safe;
+private float f_time_changetarget;
+private float f_time_changetarget_delay;
+private int i_fuite_frequency;
+private vector v_gogol;
+float f_distance_trop_proche = 3.0;
+float f_distance_trop_loin = 5.0;
+private float speed;
+private object o_old_capa_wp;
+private int i_old_capa;
+private object o_safe_backup;
+private float f_time_safe;
+float f_duree_safe = 1.5;
+float f_time_loup_init;
+private int i_zoom;  // flags 0x0003
+private float f_time_keep_anim;
+int i_interdit_pendant_mili_malad = 1;  // flags 0x0002
+float des_f_distance_talk = 2.0;
+float des_f_angle_talk = 180.0;
+int ai_conditions[20][4];
+text at_questionsReponses[20][2];  // flags 0x0008
+int ai_consequences[20][3];  // flags 0x0008
+int ai_consequences_plus[20][7];  // flags 0x0008
+int ai_grisage[20];  // flags 0x0008
+text at_question_reponse_OK[2];
+int i_dialogue_on;  // flags 0x0002
+private message m_dialogue;
+int Valide_Effet_1_Question = 1;  // flags 0x000A
+private object o_papa;
+private int i_talk_propose;  // flags 0x0003
+private float f_time_fin_talk;
+private int i_snd_dodo = -1;
+private int i_snd_depl = -1;
+private int i_flag;
+private int i_flag1;
+int i_SF_snap_on_wp;
+int i_SF_snap_on_wp1;
+object o_snap_on_wp;
+int i_snap_action = 11;
+int des_i_animaux = -1;
+int des_i_etage = -1;
+private int i_test_map_reset;
+
+function track2 = "Gam_emploi_du_temps_edt_init";  // Gam_emploi_du_temps_edt_init = 0x7100F76C

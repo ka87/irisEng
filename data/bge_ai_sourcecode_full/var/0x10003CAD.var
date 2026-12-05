@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0xFCFC
+int des_i_SPFlag_associe_vrai = 2702;  // flags 0xFCFC
+object des_o_actor_zone2 = "OBJ_Elevateur.gao";  // flags 0xFCFC; OBJ_Elevateur.gao = 0xE6001FB7
+float des_f_aire_visibilite;  // flags 0xFCFC
+object des_o_actor_visible1 = "PNJ_Spider_mc_03.gao";  // flags 0xFCFC; PNJ_Spider_mc_03.gao = 0x10002EE5
+object des_o_actor_detec2 = "PNJ_Spider_mc_03.gao";  // flags 0xFCFC; PNJ_Spider_mc_03.gao = 0x10002EE5
+int des_i_specialFlag_test1 = 2310;  // flags 0xFC7E
+int des_i_specialFlag_test2 = 2104;

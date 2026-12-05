@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+int i;
+
+AI_Execute("univers_univ_volume_manager");  // univers_univ_volume_manager = 0x26003350
+if (load_world)
+{
+    load_world = 0;
+    if (i_force_newgame_reinit)
+    {
+        AI_Execute("univers_univ_exec_new_game_init");  // univers_univ_exec_new_game_init = 0x7100C854
+    }
+    if (0)
+    {
+        world_key = 0;
+        world_ID = 1;
+        return;
+    }
+    else
+    {
+        AI_Execute("univers_univ_exec_get_world_key");  // univers_univ_exec_get_world_key = 0x710046D6
+    }
+    if (i_last_loaded_world_key == world_key)
+    {
+        if (SND_MuteIsEnable(2) && SND_MuteIsEnable(4))
+        {
+            for (i = 1; i <= 4; i++)
+            {
+                SND_Fade(i, 0, 1, 0.1);
+            }
+        }
+        SND_Seti(-2, 0);
+        SAVE_Validate();
+        WOR_Reinit();
+        return;
+    }
+    i_last_loaded_world_key = world_key;
+    SAVE_Validate();
+    AI_Execute("univers_univ_exec_load_new_world");  // univers_univ_exec_load_new_world = 0x7A000AF7
+    AI_Execute("univers_univ_exec_special_raz");  // univers_univ_exec_special_raz = 0x7100D95B
+    SAVE_Unvalidate();
+    meta (!WOR_Loaded())
+    {
+        GFX_AddWorld(0, 50);
+    }
+    world_loaded_id = WOR_Loaded() - 1;
+    WOR_Activate(world_loaded_id);
+}

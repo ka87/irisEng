@@ -1,0 +1,243 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float angle;
+float zoom;
+int i;
+int ti_Points;
+vector v;
+
+AI_TrackChange(1, "INV_manager_Loop2");  // INV_manager_Loop2 = 0x490186B4
+AI_TrackChange(2, "INV_manager_Loop_Cheat");  // INV_manager_Loop_Cheat = 0x49018728
+SND_TrackSeti(1040, 2, 0);
+@o_Photo GFX_AddSorted(17, 40);
+GFX_FlagSet(40, 0, 1);
+@o_Photo OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+@o_Photo OBJ_ZoomSet(1);
+@o_AnimauxSelecteur GFX_AddSorted(17, 51);
+GFX_FlagSet(51, 0, 1);
+@o_AnimauxSelecteur OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+@o_AnimauxSelecteur OBJ_FlagInvisibleSet(1);
+@o_AnimauxIcone GFX_AddSorted(17, 52);
+GFX_FlagSet(52, 0, 1);
+@o_AnimauxIcone OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+@o_AnimauxIcone OBJ_FlagInvisibleSet(1);
+if (@"univers.oin" Perso_ID_equipement[8][5] == -1)  // univers.oin = 0x71003FF9
+{
+    if (@"univers.oin" objet_inventaire[8][0])
+    {
+        @"univers.oin" Perso_ID_equipement[8][5] = 0;
+    }
+}
+if (@"univers.oin" Perso_ID_equipement[8][6] == -1)
+{
+    if (@"univers.oin" objet_inventaire[8][4])
+    {
+        @"univers.oin" Perso_ID_equipement[8][6] = 4;
+    }
+}
+if (@"univers.oin" Perso_ID_equipement[8][2] == -1)
+{
+    if (@"univers.oin" objet_inventaire[8][10])
+    {
+        @"univers.oin" Perso_ID_equipement[8][2] = 10;
+    }
+}
+if (@"univers.oin" objet_inventaire[8][0] > 1)
+{
+    @"univers.oin" objet_inventaire[8][0] = 1;
+}
+if (@"univers.oin" objet_inventaire[8][4] > 1)
+{
+    @"univers.oin" objet_inventaire[8][4] = 1;
+}
+if (@"univers.oin" objet_inventaire[8][10] > 1)
+{
+    @"univers.oin" objet_inventaire[8][10] = 1;
+}
+@"univers.oin" objet_inventaire[9][12] = 0;
+if (2504 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2504);
+}
+else
+{
+    i = 0;
+}
+if (i)
+{
+    @"univers.oin" objet_inventaire[9][12]++;
+}
+if (2505 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2505);
+}
+else
+{
+    i = 0;
+}
+if (i)
+{
+    @"univers.oin" objet_inventaire[9][12]++;
+}
+for (i = 0; i < 12; i++)
+{
+    i_PersoLife[i] = @"univers.oin" Perso_ID_Energie_courante[i];
+    i_PersoLifeMax[i] = @"univers.oin" Perso_ID_Energie_max[i];
+}
+fct_MoveCursor = "INV_manager_Move_Speed";  // INV_manager_Move_Speed = 0x4900FDF2
+OBJ_TextEffectDel(-1);
+OBJ_TextSetExt(13, 2031616 + 16777216 + 1044, txt_Gen + 60, cvector(0.05, 0.83, 0));
+if (i_Technology >= 0)
+{
+    OBJ_TextSet(2, "   ");
+    OBJ_TextFlagSet(2, 16 + 512);
+    AI_Execute("INV_manager_Update_Mail");  // INV_manager_Update_Mail = 0x49019640
+}
+if (i_Technology >= 3)
+{
+    OBJ_TextSetExt(3, 21 + 1245184, "\\P10\\'", cvector(0, 0, 0));
+    OBJ_TextSetExt(4, 21 + 1245184, "\\P10\\$", cvector(0, 0, 0));
+}
+OBJ_TextSetExt(5, 21 + 1245184, "\\P10\\%", cvector(0, 0, 0));
+OBJ_TextSetExt(21, 21 + 1245184, "", cvector(0, 0, 0));
+i_Case = 0;
+while (i_Case < 16)
+{
+    ai_Slice2Case[i_Case] = 1000;
+    i_Case++;
+}
+i_Case = 0;
+while (i_Case < 16)
+{
+    if (i_Case == 15 || i_Case == 14 || i_Case == 3)
+    {
+        ao_Case[i_Case] = 0;
+    }
+    else
+    {
+        if (i_Case != 0)
+        {
+            ao_Case[i_Case] = @ao_Case[0] OBJ_Duplicate(@ao_Case[0] OBJ_PosGet());
+            @ao_Case[i_Case] OBJ_BankingSet(@ao_Case[0] OBJ_BankingGet());
+        }
+        o_Case = ao_Case[i_Case];
+        if (i_Case < 7)
+        {
+            i_CurPos = 5 + i_Case;
+            if (i_Case <= 3)
+            {
+                @o_Case g_color_4 = ac_Color[1];
+            }
+            else
+            {
+                @o_Case g_color_4 = ac_Color[i_Case - 1];
+            }
+        }
+        else
+        {
+            i_CurPos = MATH_Modulo(3 + 16 - (i_Case - 7), 16);
+        }
+        ai_Slice2Case[i_CurPos] = i_Case;
+        angle = 0.3927 * i_CurPos;
+        v_Case = cvector(MATH_Sin(angle), 0, -MATH_Cos(angle));
+        @o_Case OBJ_SightSet(v_Case);
+        v_Case = @o_Case OBJ_PosGet();
+        v_Case += 0.13 * @o_Case OBJ_HorizonGet();
+        v_Case = VIEW_3dWorldTo2d(0, v_Case);
+        v_Case.z = 0.1;
+        if (i_Case < 3)
+        {
+            OBJ_TextPosSet(2, i_Case, 1, v_Case);
+        }
+        else
+        {
+            if (i_Case >= 4)
+            {
+                OBJ_TextPivotSet(i_Case - 1, v_Case);
+            }
+        }
+    }
+    i_Case++;
+}
+i_Allocated = 1;
+WOR_RefreshVisibility(0);
+i_NoteCur = -1;
+i_NotePrev = -1;
+i_NoteLocked = 0;
+i_CurCase = 0;
+i_CurPos = 3;
+i_MenuHistNb = 0;
+ai_MenuHist[0] = -1;
+i_Back = 0;
+o_CurObject = 0;
+f_Zoom = 3;
+i_Obj3DType = 0;
+i_Obj3DIndex = -1;
+i_ObjInfo_PageState = 0;
+i_NoUpdateObject = 0;
+i_PersoAnim[0] = 180;
+i_PersoAnim[8] = 180;
+if (i_Technology == -1)
+{
+    AI_Execute("INV_manager_INV_InitStartGame");  // INV_manager_INV_InitStartGame = 0x4900FE21
+}
+else
+{
+    if (i_Technology == 0)
+    {
+        AI_Execute("INV_manager_INV_InitStartGame");  // INV_manager_INV_InitStartGame = 0x4900FE21
+    }
+    else
+    {
+        if (i_Technology < 3)
+        {
+            OBJ_TextSet(3, "");
+            ai_Slice2Case[7] = 1000;
+            OBJ_TextSet(4, "");
+            ai_Slice2Case[6] = 1000;
+        }
+        i_SelPerso = 8;
+    }
+    AI_Execute("INV_manager_Perso_FillMenu");  // INV_manager_Perso_FillMenu = 0x49018B4E
+    AI_Execute("INV_manager_Perso_DisplayMenu");  // INV_manager_Perso_DisplayMenu = 0x49018B50
+}
+o_Jauge = "INTF_jade_life.gao";  // INTF_jade_life.gao = 0xD9008A6F
+v_Jauge_SavePos = @o_Jauge OBJ_PosGet();
+for (i = 0; i < 4; i++)
+{
+    af_Jauge_SaveProg[i] = @o_Jauge OBJ_MorphProgGet(i);
+    af_Jauge_SaveFactor[i] = @o_Jauge OBJ_MorphFactorGet(i);
+}
+@o_Jauge MAT_MT_EnableLevel(0, 0, 0);
+@o_Jauge MAT_MT_EnableLevel(1, 0, 0);
+@o_Jauge MAT_ConstantSet(3628392, 3);
+@o_Jauge MAT_ConstantSet(3628392, 11);
+@o_Jauge OBJ_MorphFactorSet(0, 2);
+@o_Jauge OBJ_MorphFactorSet(1, 2);
+@o_Jauge OBJ_MorphFactorSet(2, 0);
+@o_Jauge OBJ_MorphProgSet(2, 0);
+@o_Jauge OBJ_MorphFactorSet(3, 0);
+@o_Jauge OBJ_MorphProgSet(3, 0);
+@o_Jauge OBJ_MorphProgSet(4, 1);
+@o_Jauge OBJ_FlagInvisibleSet(1);
+i_PhotoRefresh = 1;
+i_ForceRefresh = 0;
+i_SpiralMode = -1;
+i_SpiralState = 2;
+i_MenuButton = 0;
+f_ContextTime = 0;
+f_ContextOldTime = 0;
+i_ContextOldCase = -1;
+i_ContextCase = -1;
+i_MsgWait = 0;
+i_Cheat_GameStatus = -1;
+i_SndPognes = -1;
+i_SndProgress = -1;
+i_SndPhoto1 = -1;
+i_SndPhoto2 = -1;
+i_SetLangage = -1;
+i_SetLangageState = 0;
+i_SelPersoOld = -1;
+AI_Execute("INV_manager_INV_InitSpecialMode");  // INV_manager_INV_InitSpecialMode = 0x4901889E

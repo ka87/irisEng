@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+reinit object o_open_max = "WP_Max_Porte_Indy.gao";  // flags 0x00AC; WP_Max_Porte_Indy.gao = 0x830016DA
+save reinit object o_close_max = "WP_Min_Porte_Indy.gao";  // flags 0x00B2; WP_Min_Porte_Indy.gao = 0x830016DB
+save reinit int type_de_fonctionnement = 2;  // flags 0x00B8
+saveal private object o_halo_simple = "DEC_11_05_light_porteIndy.gao";  // flags 0x00DD; DEC_11_05_light_porteIndy.gao = 0x830016E0
+saveal reinit private object TAG_WP_extremite_1 = "WP_Tag_Porte04_A.gao";  // flags 0x00F7; WP_Tag_Porte04_A.gao = 0x8300050E
+private optim object TAG_WP_extremite_2 = "WP_Tag_Porte04_B.gao";  // flags 0x0107; WP_Tag_Porte04_B.gao = 0x8300050F
+reinit private optim object Capa_qui_me_commande1 = "OBJ_Interrupteur_Indy.gao";  // flags 0x0123; OBJ_Interrupteur_Indy.gao = 0x9200120E
+saveal reinit optim float f_gravity_close_max = 2.5;  // flags 0x016C
+saveal reinit optim float f_close_speed = 0.15000000596046448;  // flags 0x017A
+saveal private optim int i_nbr_track_ouverture;  // flags 0x01C9
+float f_gravity = 8.0;

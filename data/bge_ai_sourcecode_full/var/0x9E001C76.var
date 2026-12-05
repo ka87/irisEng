@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+private object des_o_leader = 1;  // flags 0x000D
+save private object des_o_acteur_text = "TXT_Peyj.gao";  // flags 0x001B; TXT_Peyj.gao = 0x9E001C8C
+reinit private float des_dist_optim = 1.7000000476837158;  // flags 0x0029
+reinit private vector des_v_hauteur_cible = cvector(-0.2, 0.0, 1.5);  // flags 0x002F
+save reinit private float des_dist_toler = 1.0;  // flags 0x003D
+saveal private int des_i_type_acteur = 2;  // flags 0x0043
+saveal private object o_La_cle = "Cle_peyj.gao";  // flags 0x0057; Cle_peyj.gao = 0x9E003F76
+object o_SFX_special = "DUP_CoupCul_FX.gao";  // DUP_CoupCul_FX.gao = 0x9E00607D

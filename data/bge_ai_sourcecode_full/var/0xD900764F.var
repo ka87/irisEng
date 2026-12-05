@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+int i_Peyj_map = 173;
+object des_sally = "_PJ_Sally.gao";  // flags 0x07A7; _PJ_Sally.gao = 0x71003F5A
+object des_targetdeplacement_entree_ = "ES_151_10_cine_revo.gao";  // ES_151_10_cine_revo.gao = 0xD9007648
+object des_targetdeplacement_sortie_ = "ES_151_10_cine_revo_exit.gao";  // flags 0x07A7; ES_151_10_cine_revo_exit.gao = 0xD900765A
+int i_Milit_map = 173;
+int des_Carte_Etage = 1;  // flags 0x07A7
+int des_entree_cine_auto;
+int des_je_fais_aussi_sortie_de_m;  // flags 0x07A7
+int des_i_SF_a_Changer[20] = (2511, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int SF_validation = 2396;  // flags 0x07A7
+object des_pos_camera = "CAM_revolution_temp.gao";  // CAM_revolution_temp.gao = 0xD9007A6A
+int des_numero_de_l_entree = 10;  // flags 0x07A7
+object des_pos_sally = "ES_151_10_cine_revo.gao";  // ES_151_10_cine_revo.gao = 0xD9007648
+int des_vers_entree_numero = 10;  // flags 0x07A7
+object des_o_perso_detect = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+float des_distance_je_change_de_map = 50.0;  // flags 0x07A7
+int des_vers_map_numero = 173;
+int des_sortie_cine_auto;

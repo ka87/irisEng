@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 4 3 1 2
+
+object des_o_mode_ext;
+int des_i_foraircraft;
+int des_i_both;
+int i_ON;
+
+function track0 = "activator_simple_ac_loop";  // activator_simple_ac_loop = 0x3D003139

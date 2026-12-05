@@ -1,0 +1,240 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+int ti_i;
+int ti_index;
+int ti_flag_etincelle_index;
+int ti_flag_gen_materia;
+float tf_coef;
+float tf_main_axis_speed;
+float tf_me_to_main_dist;
+float tf_me_to_next_wp_dist;
+vector tv_new_sight;
+vector tv_me_to_next_wp;
+vector tv_temp;
+vector tv_etincelle_speed;
+vector tv_pos;
+
+if (i_current_mode != 1)
+{
+    if (!@"GST_Board_panel.gao" i_var_sorti_inv_de_merde_pour)  // GST_Board_panel.gao = 0x6C00AD97
+    {
+        returntrack;
+    }
+    i_current_mode = 1;
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        if (des_etincelles[ti_i])
+        {
+            v_etincelle_last_pos[ti_i] = @des_etincelles[ti_i] OBJ_PosGet();
+        }
+        else
+        {
+            break;
+        }
+    }
+    f_link_length = MATH_VecNorm(@o_next_wp OBJ_PosGet() - @o_last_wp OBJ_PosGet());
+    MSG_Clear();
+}
+@"GST_Global.gao" f_game_speed = des_poursuite_speed;  // GST_Global.gao = 0x710047BC
+OBJ_RotateGlobalZ(-f_paf_rot_side * f_paf_rot_angle);
+ti_flag_gen_materia = 0;
+to_main_actor = AI_MainActorGet(0);
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37 && m_msg.msg_sender != to_main_actor)
+    {
+        i_nb_shots++;
+        if (i_nb_shots > 5)
+        {
+            i_nb_shots = 0;
+            i_flag_init_visual_rot = 1;
+            if (!f_paf_rot_speed)
+            {
+                f_paf_rot_side = MATH_FloatSign(MATH_RandFloat(-1.0, 1.0));
+            }
+            f_paf_rot_speed += MATH_RandFloat(2.0, 4.0);
+            f_paf_rot_speed = MATH_FloatMin(f_paf_rot_speed, 6.0);
+        }
+        else
+        {
+            if (MATH_VecDotProduct(m_msg.msg_vec2 - OBJ_PosGet(), OBJ_HorizonGet()) > 0.0)
+            {
+                v_grav_speed += OBJ_HorizonGet() * MATH_RandFloat(40.0, 80.0);
+            }
+            else
+            {
+                v_grav_speed -= OBJ_HorizonGet() * MATH_RandFloat(40.0, 80.0);
+            }
+        }
+        ti_flag_gen_materia = 1;
+        ti_index = 0;
+        while (ti_index < 5 && ai_GFX_fumee[ti_index] != -1)
+        {
+            ti_index++;
+        }
+        if (ti_index != 5)
+        {
+            af_time_smoke[ti_index] = TIME_Get();
+            ai_GFX_flamme[ti_index] = -2;
+            ai_GFX_fumee[ti_index] = -2;
+            if (m_msg.msg_int2)
+            {
+                v_GFX_pos[ti_index] = MATH_VecGlobalToLocal(m_msg.msg_vec2 - OBJ_PosGet());
+                v_GFX_pos[ti_index].z = 1.0;
+            }
+            else
+            {
+                if (!ti_index)
+                {
+                    v_GFX_pos[ti_index] = cvector(-1.5, -1.0, 1.0);
+                }
+                else
+                {
+                    if (ti_index == 1)
+                    {
+                        v_GFX_pos[ti_index] = cvector(1.5, -1.0, 1.0);
+                    }
+                    else
+                    {
+                        if (ti_index == 2)
+                        {
+                            v_GFX_pos[ti_index] = cvector(-1.0, 0.0, 1.5);
+                        }
+                        else
+                        {
+                            if (ti_index == 3)
+                            {
+                                v_GFX_pos[ti_index] = cvector(1.0, 0.0, 1.5);
+                            }
+                            else
+                            {
+                                if (ti_index == 4)
+                                {
+                                    v_GFX_pos[ti_index] = cvector(0.0, 1.0, 1.0);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    m_msg = MSG_Get();
+}
+tf_me_to_main_dist = OBJ_SqrDist(to_main_actor);
+tv_me_to_next_wp = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+tf_me_to_next_wp_dist = MATH_VecNorm(tv_me_to_next_wp);
+AI_Execute("Pirates_Pirates_exec_check_doors");  // Pirates_Pirates_exec_check_doors = 0x720062E3
+if (@o_next_wp OBJ_CapaTest(4))
+{
+    if (i_flag_already_dead)
+    {
+        AI_TrackCurChangeNow("Pirates_Pirates_mode_meurt");  // Pirates_Pirates_mode_meurt = 0x72005830
+    }
+    else
+    {
+        AI_TrackCurChange("Pirates_Pirates_mode_final_fight");  // Pirates_Pirates_mode_final_fight = 0x7200582E
+    }
+}
+ti_flag_etincelle_index = -1;
+for (ti_i = 0; ti_i < 5; ti_i++)
+{
+    if (des_etincelles[ti_i])
+    {
+        tv_temp = @des_etincelles[ti_i] OBJ_PosGet();
+        if (ti_flag_etincelle_index == -1)
+        {
+            tv_etincelle_speed = (tv_temp - v_etincelle_last_pos[ti_i]) / TIME_GetDt();
+            if (MATH_VecDotProduct(tv_etincelle_speed, OBJ_SightGet()) > 0.0)
+            {
+                ti_flag_etincelle_index = ti_i;
+            }
+        }
+        v_etincelle_last_pos[ti_i] = tv_temp;
+    }
+    else
+    {
+        break;
+    }
+}
+if (ti_flag_etincelle_index != -1)
+{
+    tv_temp = @des_etincelles[ti_flag_etincelle_index] OBJ_PosGet();
+    tv_temp += OBJ_SightGet() * 50.0;
+    tv_temp -= OBJ_PosGet();
+    tf_main_axis_speed = MATH_VecDotProduct(tv_temp, OBJ_SightGet()) * 0.3;
+    if (tf_main_axis_speed > 0.0)
+    {
+        tf_main_axis_speed += MATH_FloatMax(MATH_VecDotProduct(tv_etincelle_speed, OBJ_SightGet()), 0.0);
+        tf_main_axis_speed = MATH_FloatLimit(tf_main_axis_speed, 40.0, 160.0);
+    }
+    else
+    {
+        tf_main_axis_speed = 40.0;
+    }
+}
+else
+{
+    tf_main_axis_speed = 40.0;
+}
+if (tf_me_to_main_dist < 10000.0)
+{
+    tv_temp = OBJ_PosGet();
+    tv_temp += OBJ_SightGet() * 50.0;
+    tv_temp -= @to_main_actor OBJ_PosGet();
+    tf_coef = tf_main_axis_speed;
+    tf_main_axis_speed = MATH_VecDotProduct(tv_temp, OBJ_SightGet());
+    tf_main_axis_speed = MATH_FloatMax(-tf_main_axis_speed, 0.0);
+    tf_main_axis_speed += MATH_FloatMax(MATH_VecDotProduct(@to_main_actor DYN_SpeedGetVector(), OBJ_SightGet()), 0.0);
+    tf_main_axis_speed = MATH_FloatMax(tf_main_axis_speed, tf_coef);
+    f_speed = MATH_FloatBlend(f_speed, tf_main_axis_speed, 6.0 * TIME_GetDt());
+}
+else
+{
+    if (ti_flag_etincelle_index != -1)
+    {
+        f_speed = MATH_FloatBlend(f_speed, tf_main_axis_speed, 6.0 * TIME_GetDt());
+    }
+    else
+    {
+        f_speed = MATH_FloatBlend(f_speed, 40.0, TIME_GetDt());
+    }
+}
+if (!i_flag_already_dead)
+{
+    tf_coef = MATH_FloatLimit(f_speed - 50.0, 0.0, 100.0) / 100.0;
+    tf_coef = 1.0 + (tf_coef * 0.4);
+    f_snd_motor_vol = MATH_FloatBlend(f_snd_motor_vol, f_snd_motor_volref * tf_coef, 12.0 * TIME_GetDt());
+    f_snd_motor_freq = MATH_FloatBlend(f_snd_motor_freq, f_snd_motor_freqref * tf_coef, 12.0 * TIME_GetDt());
+    SND_FreqSet(i_snd_motor, f_snd_motor_freq);
+    SND_VolSet(i_snd_motor, f_snd_motor_vol);
+}
+AI_Execute("Pirates_Pirates_exec_compute_position");  // Pirates_Pirates_exec_compute_position = 0x72005BC8
+AI_Execute("Pirates_Pirates_exec_rotation");  // Pirates_Pirates_exec_rotation = 0x72005732
+AI_Execute("Pirates_Pirates_exec_s_b");  // Pirates_Pirates_exec_s_b = 0x72005827
+AI_Execute("Pirates_Pirates_exec_GFX_Halo");  // Pirates_Pirates_exec_GFX_Halo = 0x72005726
+AI_Execute("Pirates_Pirates_exec_GFX_Smoke");  // Pirates_Pirates_exec_GFX_Smoke = 0x72005813
+AI_Execute("Pirates_Pirates_exec_GFX_Flash");  // Pirates_Pirates_exec_GFX_Flash = 0x72005829
+if (ti_flag_gen_materia)
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos += tv_me_to_next_wp * 10.0;
+    tv_pos += cvector(0.0, 0.0, 1.5);
+    tv_temp = cvector(0.0, 0.0, 20.0);
+    tv_temp += MATH_FloatMax(f_speed, 60.0) * tv_me_to_next_wp;
+    tv_temp += MATH_RandFloat(-10.0, 10.0) * MATH_VecCrossProduct(tv_me_to_next_wp, cvector(0, 0, 1));
+    local_object_60 = @"univers.oin" objet_liste_gao[3];  // univers.oin = 0x71003FF9
+    local_object_64 = @local_object_60 OBJ_Duplicate(tv_pos);
+    local_message_68.msg_id = 1;
+    local_message_68.msg_int1 = 1;
+    local_message_68.msg_int2 = 0;
+    local_message_68.msg_float1 = 5;
+    local_message_68.msg_float2 = 50.0;
+    local_message_68.msg_vec1 = tv_temp;
+    @local_object_64 MSG_Send(local_message_68);
+    @local_object_64 COL_ColSetActivationSet(0, 1);
+}

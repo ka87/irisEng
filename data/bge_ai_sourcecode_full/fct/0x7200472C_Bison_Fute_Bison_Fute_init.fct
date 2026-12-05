@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_pos;
+
+TIME_Wait(0.1);
+if (@"GST_Global.gao" f_eau_hauteurZ != -100000000000000.0)  // GST_Global.gao = 0x710047BC
+{
+    ti_i = 0;
+    while (ao_aircraft[ti_i])
+    {
+        tv_pos = @ao_aircraft[ti_i] OBJ_PosGet();
+        tv_pos.z = @"GST_Global.gao" f_eau_hauteurZ;  // GST_Global.gao = 0x710047BC
+        @ao_aircraft[ti_i] OBJ_PosSet(tv_pos);
+        ti_i++;
+    }
+}
+AI_TrackCurChangeNow("Bison_Fute_Bison_Fute_comportement");  // Bison_Fute_Bison_Fute_comportement; Bison_Fute_Bison_Fute_comportement = 0x7200472D

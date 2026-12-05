@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+// declaration order: 4 6 10 3 1 9 8 2 7 5
+
+float des_f_distance_max = 2.0;  // flags 0x0008
+int i_affiche_massage_a_la_fin;  // flags 0x000A
+private int i_reflex_prio_contextuel;  // flags 0x0009
+private message m_msg;  // flags 0x0009
+private object o_personnage;  // flags 0x0009
+private object o_BP;  // flags 0x0009
+private float f_distance_courante;  // flags 0x0009
+private vector v_perso_vers_chargeur;  // flags 0x0009
+private int i_snd_req_mana = -1;
+private float f_snd_mana_vol = 0.07999999821186066;
+
+function track1 = "mana_chargeur_mc_reflex";  // mana_chargeur_mc_reflex = 0x7200015F
+function track2 = "mana_chargeur_mc_init";  // mana_chargeur_mc_init = 0x7200015E

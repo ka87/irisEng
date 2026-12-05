@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_altitude_sol = -10.0;
+float des_f_generationrate = 0.004999999888241291;
+object des_o_ondedechoc = "Cine_SFX_Ondedechoc.gao";  // Cine_SFX_Ondedechoc.gao = 0x3500C026
+color des_c_halo = 0xFF5EF667;
+object des_o_explosion = "Cine_SFX_Oeuf_Kaboom.gao";  // Cine_SFX_Oeuf_Kaboom.gao = 0x3500DE6F
+color des_c_particules = 0x8014941F;

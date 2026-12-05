@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 67 model variable(s)
+
+// declaration order: 17 1 44 18 24 28 45 2 25 31 66 53 32 57 61 58 7 50 34 41 54 62 35 8 19 3 42 55 46 20 59 29 51 9 10 36 4 60 67 37 38 47 5 26 48 52 56 13 63 6 39 14 64 40 15 49 21 65 16 27 11 43 22 23 30 33 12
+
+object o_debrit;
+private int i_fight_on;  // flags 0x0003
+private int i_mode;
+private int i_mode_avt_paf;
+private object o_NMI;
+private object o_NMI_a_esquiver;
+private object o_me;
+int SF_Mort = -1;
+int se_reactive_tant_que_pas_capa;  // flags 0x0002
+object o_actor_capaswitch;
+int i_NMI = 1;  // flags 0x0002
+float f_Compagnon_delai_touche = 20.0;  // flags 0x0008
+private float i_Compagnon_attaque;
+object o_sauterelle_suivante;
+private float f_saut_time_last;
+private vector v_jump_speed;
+private int i_paf_nb_coup;
+private int i_paf_type;
+private vector v_paf_sens_coup;
+private float f_paf_time_col;
+private float f_paf_time_send;
+private float f_paf_time_dernier;
+private message t_mes;
+private float f_morph_progression;
+private float f_prog;
+private object o_body;
+private int i_nb_coup_max = 1;
+private int halo = -1;
+private int i_flag_order;
+private int i_flag_current;
+private vector v_traction;
+private float f_coef_traction;
+float f_distance_proche = 3.0;
+float f_distance_loin = 5.0;
+private float f_distance_proche2;
+private float f_distance_loin2;
+private float f_distance_milieu;
+private float f_distance_milieu2;
+private float f_distance_actuelle;  // flags 0x0005
+private int i_pas_chasse;
+private int i_decalage;
+private float f_start_decalage;
+private float f_time_last_move;
+private float f_delai_decalage;
+private vector v_sight;
+private float f_xmen_size;
+private float f_xmen_size_target;
+private float f_xmen_speed = 10.0;
+int i_mode_auto;  // flags 0x0002
+float f_delai_entre_attaque = 6.0;
+private float f_time_last_attaque;
+private float f_delai_attente;
+private float f_angle_ondule;
+private float f_time_ondule;
+private vector v_init_pos_sol;
+private object o_dernier_paf;
+private float f_yoyo_sin;
+private float f_yoyo_amplitude;
+int des_i_etage = -1;
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+private int i_snd_marche = -1;
+private int i_snd_attaque = -1;
+private int GFX = -1;
+private object ao_obj[8];
+private float af_lenos[8];
+private float f_tail_length;
+private int GFX_Halo_4;
+
+function track2 = "PNJ_sauterelle_sr_init";  // PNJ_sauterelle_sr_init = 0x9E006363

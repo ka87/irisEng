@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+// declaration order: 2 1
+
+object o_acteur_saut;  // flags 0x0008
+object o_acteur_a_desactiver_si_saut;  // flags 0x0008
+
+function track2 = "sally_jump_desactivator_sjd_test";  // sally_jump_desactivator_sjd_test = 0x7100F6D0

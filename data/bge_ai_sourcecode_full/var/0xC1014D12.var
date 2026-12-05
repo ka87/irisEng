@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_mode_test;  // flags 0x05F4
+object des_o_objet_a_tester = "OBJ_barriere_atterrissageA_WP.gao";  // OBJ_barriere_atterrissageA_WP.gao = 0xC1015C27
+object des_o_acteur_a_flasher[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // _PJ_Militaire.gao = 0x7100596B
+int des_capa_a_tester = 256;
+int des_mode_test3;
+object des_o_acteur_a_repousser[5] = ("_PJ_Peyj_le_petit_cochon.gao", "_PJ_Sally.gao", nobody, nobody, nobody);  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75; _PJ_Sally.gao = 0x71003F5A
+float des_f_largeur = 7.099999904632568;
+int des_i_axe_de_recalage = 1;

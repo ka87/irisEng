@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_sens;
+vector tv_vct;
+message tm_msg;
+float tf_scale;
+
+i_mode = 3;
+f_morph_progression = 0;
+@o_body OBJ_PosSet(MATH_VecBlend(@o_body OBJ_PosGet(), OBJ_PosGet(), 6.0 * TIME_GetDt()));
+GFX_Seti(GFX_Halo_4, 21101, 2545619);
+if (!TIME_Elapsed(f_saut_time_last, 0.5))
+{
+    OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), 10.0 * TIME_GetDt()));
+    return;
+}
+if (i_NMI == 1)
+{
+    AI_Execute("PNJ_sauterelle_sr_exec_positionement");  // PNJ_sauterelle_sr_exec_positionement = 0x9E0063AA
+}
+else
+{
+    tv_vct = v_init_pos_sol - OBJ_PosGet();
+    if (MATH_VecNullEpsilon(tv_vct))
+    {
+        tv_vct = OBJ_SightGet();
+    }
+    v_traction = 3.0 * MATH_VecNormalize(tv_vct);
+}
+if (f_distance_actuelle < f_distance_proche2 && COL_CollideType(128))
+{
+    DYN_FlagsSet(8388608, 0);
+}
+DYN_FrictionVectorSet(cvector(7.5, 7.5, 1));
+DYN_TractionSet(v_traction * DYN_FrictionGet());
+DBG_RenderVector(OBJ_PosGet(), v_traction, 16711680);
+tv_vct = DYN_SpeedGetVector();
+if (MATH_VecNullEpsilon(tv_vct))
+{
+    tv_vct = OBJ_SightGet();
+}
+OBJ_BankingGeneralSet(tv_vct, MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), 6.0 * TIME_GetDt()));

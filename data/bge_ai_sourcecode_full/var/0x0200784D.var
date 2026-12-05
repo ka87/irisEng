@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+vector des_v_sight_screen = cvector(-1.0, 0.0, 0.0);  // flags 0x6761
+object des_o_actor_detected = "LD_FG_Transfo_Kickable_NEW.gao";  // flags 0x6172; LD_FG_Transfo_Kickable_NEW.gao = 0x02006BDF
+object des_o_actor_CapaSwitch = "LD_G_CAM_Transfo_Jade_detect.gao";  // flags 0x5F6F; LD_G_CAM_Transfo_Jade_detect.gao = 0x02007851
+save reinit private vector des_v_sight = cvector(-1.0, 0.0, 0.0);
+private int des_i_mode = 1;  // flags 0x0009
+int des_i_cut_always = 1;  // flags 0x745F
+object des_o_actor_sight = "LD_G_CAM_Transfo_Jade_TGT.gao";  // LD_G_CAM_Transfo_Jade_TGT.gao = 0x02007850
+object des_o_actor_followed = "LD_G_CAM_Transfo_Jade_TGT.gao";  // flags 0x5F69; LD_G_CAM_Transfo_Jade_TGT.gao = 0x02007850
+saveal reinit private int des_i_cut_enter = 1;  // flags 0x0079
+int des_i_cut_leave = 1;

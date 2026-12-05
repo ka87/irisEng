@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 5 1 3 6 2 4
+
+private int i_flag_sally_out_BV;
+private int i_flag_reinit_done;
+private float f_speed_rotation;
+private float f_time_culled;
+private vector v_grav_pos;
+private vector v_grav_speed;
+
+function track0 = "Mobile_Mobile_init";  // Mobile_Mobile_init = 0x72004BD2

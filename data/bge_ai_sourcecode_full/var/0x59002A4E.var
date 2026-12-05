@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_sound_event_duree = 0.10000000149011612;
+float des_sound_event_portee = 0.699999988079071;  // flags 0x0BE7
+int interdire_separation_equipe;  // flags 0x0ACA
+int type_de_fonctionnement = 1;
+int paf_pendant_fermeture = 1;
+object Capa_qui_me_commande1 = "WP_Etage1.gao";  // WP_Etage1.gao = 0x59002A31

@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_paf_sensitive)
+{
+    OBJ_FlagsIdentitySet(32768, 0);
+}
+OBJ_FlagsTypeSet(2, 0);
+if (!des_sound_location)
+{
+    des_sound_location = OBJ_Me();
+}
+i_flag_ON = 1;
+OBJ_CapaSet(256, 0);
+c_ambiant_off = COLOR_Blend(c_ambiant_on, 0, 0.6);
+c_ambiant2_off = COLOR_Blend(c_ambiant2_on, 0, 0.6);
+des_f_light_trans_vib /= 2.0;
+i_nb_halo_simple = ARR_ObjSearch(des_o_halo_simple[0], 10, 0);
+if (i_nb_halo_simple == -1)
+{
+    i_nb_halo_simple = 10;
+}
+if (des_global_RLI)
+{
+    AI_TrackCurChangeNow("RLI_Variator_RLI_Variator_comportement");  // RLI_Variator_RLI_Variator_comportement = 0x720040AA
+}
+else
+{
+    AI_CBAdd(OBJ_Me(), 0, "RLI_Variator_RLI_Variator_exec_before_display");  // RLI_Variator_RLI_Variator_exec_before_display = 0x720055BA
+    AI_CBAdd(OBJ_Me(), 1, "RLI_Variator_RLI_Variator_exec_after_display");  // RLI_Variator_RLI_Variator_exec_after_display = 0x720055BB
+    AI_TrackCurStop();
+}

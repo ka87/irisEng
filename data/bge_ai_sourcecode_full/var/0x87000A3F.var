@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_CoteXB_projo.gao";  // SND_Ambiance_CoteXB_projo.gao = 0x87000A3B
+object o_mdf_son1_V = "SND_Ambiance_CoteXB.gao";  // SND_Ambiance_CoteXB.gao = 0x26000E16
+float f_taille_hysteresis = 1.0;

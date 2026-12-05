@@ -1,0 +1,107 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_G_pos;
+vector tv_last_pos_1;
+vector tv_last_pos_2;
+vector tv_grav_force;
+vector tv_GG;
+int ti_flag_speed_1_done;
+int ti_flag_speed_2_done;
+int ti_flag_grav_1_stop;
+int ti_flag_grav_2_stop;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    v_grav_pos = OBJ_PosGet();
+    v_grav_speed = OBJ_HorizonGet() * des_v_bas.x;
+    v_grav_speed += OBJ_SightGet() * des_v_bas.y;
+    v_grav_speed += OBJ_BankingGet() * des_v_bas.z;
+    v_grav_2_pos = OBJ_PosGet();
+    v_grav_2_pos += OBJ_BankingGet() * des_f_longueur;
+    v_grav_2_speed = OBJ_HorizonGet() * des_v_haut.x;
+    v_grav_2_speed += OBJ_SightGet() * des_v_haut.y;
+    v_grav_2_speed += OBJ_BankingGet() * des_v_haut.z;
+    f_time_start_mode = TIME_Get();
+}
+if (des_f_lifetime && TIME_Elapsed(f_time_start_mode, des_f_lifetime))
+{
+    if (des_invisible)
+    {
+        OBJ_FlagInvisibleSet(1);
+    }
+    OBJ_FlagInactiveSet(1);
+    stop;
+}
+ti_flag_speed_1_done = 0;
+ti_flag_speed_2_done = 0;
+ti_flag_grav_1_stop = 0;
+ti_flag_grav_2_stop = 0;
+tv_grav_force = cvector(0, 0, des_f_gravity * TIME_GetDt());
+tv_last_pos_1 = v_grav_pos;
+v_grav_speed += tv_grav_force;
+v_grav_speed -= v_grav_speed * (des_f_friction * TIME_GetDt());
+v_grav_pos += v_grav_speed * TIME_GetDt();
+if (v_grav_pos.z < f_init_Z)
+{
+    v_grav_pos.z = f_init_Z;
+    v_grav_speed -= 2 * MATH_VecDotProduct(v_grav_speed, cvector(0, 0, 1)) * cvector(0, 0, 1);
+    v_grav_speed.x *= des_f_ground_friction;
+    v_grav_speed.y *= des_f_ground_friction;
+    v_grav_speed.z *= des_f_rebound_friction;
+    if (v_grav_speed.z < -tv_grav_force.z)
+    {
+        ti_flag_grav_1_stop = 1;
+    }
+    ti_flag_speed_1_done = 1;
+}
+tv_last_pos_2 = v_grav_2_pos;
+v_grav_2_speed += tv_grav_force;
+v_grav_2_speed -= v_grav_2_speed * (des_f_friction * TIME_GetDt());
+v_grav_2_pos += v_grav_2_speed * TIME_GetDt();
+if (v_grav_2_pos.z < f_init_Z)
+{
+    ti_flag_speed_2_done = 1;
+    v_grav_2_pos.z = f_init_Z;
+    v_grav_2_speed -= 2 * MATH_VecDotProduct(v_grav_2_speed, cvector(0, 0, 1)) * cvector(0, 0, 1);
+    v_grav_2_speed.x *= des_f_ground_friction;
+    v_grav_2_speed.y *= des_f_ground_friction;
+    v_grav_2_speed.z *= des_f_rebound_friction;
+    if (v_grav_2_speed.z < -tv_grav_force.z)
+    {
+        ti_flag_grav_2_stop = 1;
+    }
+}
+tv_GG = v_grav_2_pos - v_grav_pos;
+tv_G_pos = v_grav_pos + (tv_GG / 2);
+MATH_VecSetNormalize(tv_GG);
+v_grav_pos = tv_G_pos - (tv_GG * (des_f_longueur / 2));
+v_grav_2_pos = tv_G_pos + (tv_GG * (des_f_longueur / 2));
+if (!ti_flag_speed_1_done)
+{
+    v_grav_speed = (v_grav_pos - tv_last_pos_1) / TIME_GetDt();
+}
+else
+{
+    v_grav_2_speed += v_grav_speed * des_f_rebound_friction;
+}
+if (!ti_flag_speed_2_done)
+{
+    v_grav_2_speed = (v_grav_2_pos - tv_last_pos_2) / TIME_GetDt();
+}
+else
+{
+    v_grav_speed += v_grav_2_speed * des_f_rebound_friction;
+}
+OBJ_PosSet(v_grav_pos);
+OBJ_BankingSet(tv_GG);
+if (ti_flag_grav_1_stop && ti_flag_grav_2_stop)
+{
+    if (des_invisible)
+    {
+        OBJ_FlagInvisibleSet(1);
+    }
+    OBJ_FlagInactiveSet(1);
+}

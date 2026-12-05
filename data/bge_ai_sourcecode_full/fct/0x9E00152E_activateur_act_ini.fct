@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag;
+object to_BV[5];
+
+if (des_o_actor_who_activate && COL_BVObjectObject(des_o_actor_who_activate) || COL_BVGetAllOverlaps(to_BV[0], des_i_CBits_Test, 0, 5))
+{
+    ti_flag = 4194304;
+    if (des_i_visibilite)
+    {
+        ti_flag += 2097152;
+    }
+    if (des_i_active_desactive)
+    {
+        @des_o_actor_to_activate OBJ_FlagsControlSet(0, ti_flag);
+    }
+    else
+    {
+        @des_o_actor_to_activate OBJ_FlagsControlSet(ti_flag, 0);
+    }
+}
+else
+{
+    if (des_i_change_hors_BV)
+    {
+        ti_flag = 4194304;
+        if (des_i_visibilite)
+        {
+            ti_flag += 2097152;
+        }
+        if (des_i_active_desactive)
+        {
+            @des_o_actor_to_activate OBJ_FlagsControlSet(ti_flag, 0);
+        }
+        else
+        {
+            @des_o_actor_to_activate OBJ_FlagsControlSet(0, ti_flag);
+        }
+    }
+}

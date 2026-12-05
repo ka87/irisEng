@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 42 model variable(s)
+
+object des_o_mamago_decor1 = "DEC_06_12_murpostbomb.gao";  // flags 0x2600; DEC_06_12_murpostbomb.gao = 0x4300516A
+float des_f_distance_talk = 3.0;
+int des_i_art_SELL_if_SF[10] = (2669, 2669, 2669, 0, 2669, 0, 0, 0, 0, 0);  // flags 0x2600
+object des_o_art_cacher1[10] = ("WP_PrixGiro_1.gao", "WP_PrixEngine_1.gao", nobody, "WP_PrixTesla_1.gao", "WP_PrixSaut_1.gao", "WP_PrixRepara_1.gao", nobody, nobody, nobody, nobody);  // WP_PrixGiro_1.gao = 0x3D003045; WP_PrixEngine_1.gao = 0x260030A0; WP_PrixTesla_1.gao = 0x3D003038; WP_PrixSaut_1.gao = 0x3D003042; WP_PrixRepara_1.gao = 0x260030A9
+int ai_consequences[20][3] = (1600, 1610, 1612, 1616, 1602, 1614, 1616, 1604, 1614, 1616, 1606, 1614, 1616, 1608, 1614, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x2600
+int i_comportement = 4;
+object des_o_art_cacher2[10] = ("WP_PrixGiro_2.gao", "WP_PrixEngine_Perle.gao", nobody, "WP_PrixTesla_2.gao", "WP_PrixSaut_Perle.gao", "WP_PrixRepara_2.gao", nobody, nobody, nobody, nobody);  // flags 0x2600; WP_PrixGiro_2.gao = 0x3D003053; WP_PrixEngine_Perle.gao = 0x260030CA; WP_PrixTesla_2.gao = 0x3D00304F; WP_PrixSaut_Perle.gao = 0x260030C2; WP_PrixRepara_2.gao = 0x3D00303F
+float des_f_dist_buy = 1.5;
+int Valide_Effet_1_Question;  // flags 0x2600
+object des_o_cam_wp = "CAM_parlote_vendeur.gao";  // CAM_parlote_vendeur.gao = 0xC100E1E6
+float f_dist_regarde_sally = 4.0;  // flags 0x9E00
+object des_o_ma_BV = "WP_BVVendeur.gao";  // WP_BVVendeur.gao = 0x3D003841
+object des_o_acteur_txt = "CINE_TXT_Vendeur.gao";  // flags 0x8700; CINE_TXT_Vendeur.gao = 0x100046E9
+int des_i_art_prix_vente[10] = (20, 30, 0, 15, 15, 1, 0, 0, 0, 0);
+object des_o_art_cacher3[10] = ("WP_PrixGiro_Prix.gao", "WP_PrixEngine_Perle_FB.gao", nobody, "WP_PrixTesla_Perle.gao", "WP_PrixSaut_Perle_FB.gao", "WP_PrixRepara_Perle.gao", nobody, nobody, nobody, nobody);  // flags 0x2600; WP_PrixGiro_Prix.gao = 0x3D003477; WP_PrixEngine_Perle_FB.gao = 0x2600337F; WP_PrixTesla_Perle.gao = 0x260030BE; WP_PrixSaut_Perle_FB.gao = 0x26003379; WP_PrixRepara_Perle.gao = 0x260030B9
+int i_active_la_rotationtete = 1;
+int des_i_art_type[10] = (12, 43, 44, 38, 36, 41, 0, 0, 0, 0);  // flags 0x8700
+object des_o_art_cacher4[10] = ("WP_PrixGyro_Perle.gao", "WP_PrixEngine_Prix.gao", nobody, "WP_PrixTesla_Perle_FB.gao", "WP_PrixSaut_Prix.gao", "WP_PrixRepara_Perle_FB.gao", nobody, nobody, nobody, nobody);  // WP_PrixGyro_Perle.gao = 0x260030C6; WP_PrixEngine_Prix.gao = 0x3D00347B; WP_PrixTesla_Perle_FB.gao = 0x26003376; WP_PrixSaut_Prix.gao = 0x3D003473; WP_PrixRepara_Perle_FB.gao = 0x26003373
+text at_questionsReponses[20][2] = (text(3489673258, 198), text(3489673258, 199), text(3489673258, 200), text(3489673258, 201), text(3489673258, 202), text(3489673258, 203), text(3489673258, 204), text(3489673258, 205), text(3489673258, 206), text(3489673258, 207), text(3489673258, 208), text(3489673258, 209), text(3489673258, 210), text(3489673258, 211), text(3489673258, 212), text(3489673258, 213), text(3489673258, 214), text(3489673258, 215), text(3489673258, 398), text(3489673258, 399), text(3489673258, 400), text(3489673258, 401), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x8700
+int des_i_art_SF[10] = (2452, 2180, 2672, 126, 2197, 2715, 0, 0, 0, 0);
+object des_o_art_cacher5[10] = ("WP_PrixGyro_Perle_FB.gao", nobody, nobody, "WP_PrixTesla_Prix.gao", nobody, "WP_PrixRepara_Prix.gao", nobody, nobody, nobody, nobody);  // flags 0x8700; WP_PrixGyro_Perle_FB.gao = 0x2600337C; WP_PrixTesla_Prix.gao = 0x3D00346F; WP_PrixRepara_Prix.gao = 0x3D00346B
+int des_i_animaux = 10;
+object des_o_sound_mamago = "SND_musique_mamag.gao";  // flags 0x2600; SND_musique_mamag.gao = 0x8700017E
+int des_i_art_qte[10] = (1, 1, 1, 1, 1, 1, 0, 0, 0, 0);
+int des_i_destinataire[10] = (8, 9, 9, 10, 10, 10, 8, 8, 8, 8);  // flags 0x2600
+int des_i_TXT_index_vente[10] = (-1, -1, -1, -1, -1, -1, 0, 0, 0, 0);
+int ai_conditions[20][4] = (11600, 12253, 0, 0, 11602, 2253, 12312, 0, 11604, 2312, 12255, 0, 11606, 2255, 12683, 0, 11608, 2683, 0, 0, 1610, 12253, 0, 0, 1612, 12253, 0, 0, 2178, 12180, 2452, 3725, 1616, 0, 0, 0, 2178, 13725, 0, 0, 2178, 3725, 12452, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xB300
+int ai_consequences_plus[20][7] = (1616, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_o_mamago_decor = "DEC_06_12_murbomb.gao";  // flags 0x9E00; DEC_06_12_murbomb.gao = 0x4300516B
+int ai_grisage[20] = (1601, 1603, 1605, 1607, 1609, 1611, 1613, 1615, 1617, 1658, 1660, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_o_perle = "WP_PerleMamago.gao";  // flags 0x9E00; WP_PerleMamago.gao = 0x3D00398D
+int des_i_type_acteur = 3;
+int des_i_vendeur_ID = 6;  // flags 0x2600
+int des_i_type;
+object des_o_mamago_decor_f = "SFX_fumée2.gao";  // flags 0x9E00; SFX_fumée2.gao = 0x4300515A
+object des_o_art_wp[10] = ("ART_Garagiste_Gyro.gao", "ART_Garagiste_boost.gao", nobody, "ART_Garagiste_tesla.gao", "ART_Garagiste_jump.gao", "ART_Garagiste_repara.gao", nobody, nobody, nobody, nobody);  // ART_Garagiste_Gyro.gao = 0x100030EF; ART_Garagiste_boost.gao = 0x100030EB; ART_Garagiste_tesla.gao = 0xD9007B67; ART_Garagiste_jump.gao = 0xD9007B68; ART_Garagiste_repara.gao = 0xC100D31E
+int des_i_TXT_index[10] = (7, 8, 9, 6, 6, 6, 0, 0, 0, 0);  // flags 0x2600
+object des_o_art_Prefetch[10] = (nobody, nobody, nobody, nobody, nobody, "EVT_prise_repara_new.gao", nobody, nobody, nobody, nobody);  // EVT_prise_repara_new.gao = 0xC100D73A
+int des_monaie = 1;  // flags 0x2600
+int i_pas_la_peine_de_carte = 1;
+object des_o_mamago_repar = "PNJ_Garagiste_boy2.gao";  // flags 0x9E00; PNJ_Garagiste_boy2.gao = 0xC100DB7D
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(4294967295, 0));

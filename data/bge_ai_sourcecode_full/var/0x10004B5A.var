@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_acteur = "ZONE_CS_Compagnon_Suivi.gao";  // ZONE_CS_Compagnon_Suivi.gao = 0x10004B34
+int des_i_SpFlag = 2098;  // flags 0x0603
+int des_i_control_flags = 4194304;

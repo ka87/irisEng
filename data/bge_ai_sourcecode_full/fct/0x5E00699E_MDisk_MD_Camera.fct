@@ -1,0 +1,119 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_joy;
+
+if (i_inventaire)
+{
+    return;
+}
+if (@"univers.oin" i_INV_PhotoDisplayed)  // univers.oin = 0x71003FF9
+{
+    @des_o_Board OBJ_MorphFactorSet(1, 1);
+    @des_o_Board OBJ_MorphFactorSet(3, 100);
+    @des_o_Board OBJ_MorphFactorSet(5, 100);
+    @des_o_Board OBJ_MorphFactorSet(6, 1);
+    @des_o_Board OBJ_MorphFactorSet(7, 1);
+}
+else
+{
+    @des_o_Board OBJ_MorphFactorSet(7, 0);
+}
+if (!photomode)
+{
+    if (@"univers.oin" i_INV_PhotoDisplayed == 0)  // univers.oin = 0x71003FF9
+    {
+        tv_joy = IO_JoyGetMove1();
+        @des_o_Board OBJ_MorphFactorSet(1, 1);
+        @des_o_Board OBJ_MorphFactorSet(4, tv_joy.x);
+        @des_o_Board OBJ_MorphFactorSet(5, 0);
+        @des_o_Board OBJ_MorphFactorSet(6, 1);
+    }
+    if (des_i_can_change_focal)
+    {
+        VIEW_FocaleSet(0, f_focal_cur);
+    }
+    return;
+}
+if (des_i_can_change_focal)
+{
+    tv_joy = IO_JoyGetMove1();
+    if (@"univers.oin" i_INV_PhotoDisplayed == 0)  // univers.oin = 0x71003FF9
+    {
+        @des_o_Board OBJ_MorphFactorSet(4, tv_joy.x);
+        @des_o_Board OBJ_MorphFactorSet(5, tv_joy.y);
+        @des_o_Board OBJ_MorphFactorSet(6, 0);
+    }
+    if (MATH_AbsFloat(tv_joy.y) < 0.5)
+    {
+        tv_joy.y = 0;
+    }
+    if (MATH_AbsFloat(tv_joy.x) > 0.5)
+    {
+        tv_joy.y = 0;
+    }
+    f_focal_cur -= tv_joy.y * TIME_GetDt();
+    if (f_focal_cur < des_f_focal_min)
+    {
+        f_focal_cur = des_f_focal_min;
+    }
+    if (f_focal_cur > 1.2)
+    {
+        f_focal_cur = 1.2;
+    }
+    VIEW_FocaleSet(0, f_focal_cur);
+}
+else
+{
+    if (@"univers.oin" i_INV_PhotoDisplayed == 0)  // univers.oin = 0x71003FF9
+    {
+        tv_joy = IO_JoyGetMove1();
+        @des_o_Board OBJ_MorphFactorSet(4, tv_joy.x);
+        @des_o_Board OBJ_MorphFactorSet(5, 0);
+        @des_o_Board OBJ_MorphFactorSet(6, 1);
+    }
+}
+if (des_i_can_pane)
+{
+    tv_joy = IO_JoyGetMove();
+    if (@"univers.oin" i_INV_PhotoDisplayed == 0)  // univers.oin = 0x71003FF9
+    {
+        @des_o_Board OBJ_MorphFactorSet(1, 0);
+        @des_o_Board OBJ_MorphFactorSet(2, tv_joy.x);
+        @des_o_Board OBJ_MorphFactorSet(3, tv_joy.y);
+    }
+    if (MATH_AbsFloat(tv_joy.x) < 0.1)
+    {
+        tv_joy.x = 0;
+    }
+    if (MATH_AbsFloat(tv_joy.y) < 0.1)
+    {
+        tv_joy.y = 0;
+    }
+    f_cur_h += tv_joy.x * 4 * TIME_GetDt();
+    f_cur_v += tv_joy.y * 4 * TIME_GetDt();
+    if (f_cur_h > des_f_maxdist_droite)
+    {
+        f_cur_h = des_f_maxdist_droite;
+    }
+    if (f_cur_h < des_f_maxdist_gauche)
+    {
+        f_cur_h = des_f_maxdist_gauche;
+    }
+    if (f_cur_v > des_f_maxdist_haut)
+    {
+        f_cur_v = des_f_maxdist_haut;
+    }
+    if (f_cur_v < des_f_maxdist_bas)
+    {
+        f_cur_v = des_f_maxdist_bas;
+    }
+}
+else
+{
+    if (@"univers.oin" i_INV_PhotoDisplayed == 0)  // univers.oin = 0x71003FF9
+    {
+        @des_o_Board OBJ_MorphFactorSet(1, 1);
+    }
+}

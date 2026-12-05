@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_numdest = 1;
+optim int des_i_type = 1;
+object des_ao_dest[20] = ("OBJ_Generateur02_SFX.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_Generateur02_SFX.gao = 0x20006C72
+int des_i_spark = 3;

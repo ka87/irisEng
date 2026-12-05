@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 39 model variable(s)
+
+// declaration order: 36 19 35 4 22 33 5 11 12 29 30 37 1 2 31 28 16 26 17 20 13 3 23 24 6 7 38 8 9 10 14 34 32 25 21 18 39 15 27
+
+int SF_activation = -1;  // flags 0x0008
+int SF_activation2 = -1;  // flags 0x0008
+object o_zone;  // flags 0x0008
+object o_perso = "_PJ_Sally.gao";  // flags 0x0008; _PJ_Sally.gao = 0x71003F5A
+int i_pivotBV;  // flags 0x000A
+object o_capa_activ;
+int i_capa_activ = 256;  // flags 0x0002
+int i_capa_active_vrai = 1;  // flags 0x0002
+object o_main_actor;  // flags 0x0008
+int i_main_actor_id = -1;  // flags 0x0008
+int nbr_evilmin_dans_fight = -1;
+int nbr_evilmax_dans_fight = -1;
+int i_test_si_joy_bloque;  // flags 0x0002
+int i_Sally_MainActor;  // flags 0x0002
+int i_valide_meme_en_cine;  // flags 0x0002
+object o_perso_visible;
+int i_text_ID_X = -1;
+int i_text_ID_Carre = -1;
+int i_mode_de_Sally = -1;  // flags 0x0008
+int i_test_special_mur;  // flags 0x0002
+int SF_destruction = -1;  // flags 0x0008
+object o_capa;  // flags 0x0008
+int i_capa = 256;  // flags 0x0002
+int i_test_touche;  // flags 0x0002
+int i_key;  // flags 0x0002
+int i_test_touche2;  // flags 0x0002
+int i_key2;  // flags 0x0002
+int i_lock;  // flags 0x000A
+int i_joyD_lateral;  // flags 0x0002
+int SF_encart_valide = -1;  // flags 0x0008
+text TXT_encart;  // flags 0x0008
+float f_duree_affichage_texte = 10000000.0;  // flags 0x0008
+float f_delai_attente_mon_txt = 0.5;
+float f_delai_attente_autre_txt = 0.5;
+private float f_delai;  // flags 0x0009
+private float f_time_texte;
+private int i_must_destroy;
+float f_delai_b4_efface;
+private float f_time_valide;
+
+function track2 = "TXT_Encart_TXT_init";  // TXT_Encart_TXT_init = 0x26003469

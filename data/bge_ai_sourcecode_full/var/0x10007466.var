@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_start_wp = "NET_Egout_Entrepot_10.gao";  // flags 0x7200; NET_Egout_Entrepot_10.gao = 0x1000743A
+float des_f_wait_delay = 15.0;

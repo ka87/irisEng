@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_time_on = 0.10000000149011612;  // flags 0x061D
+int des_i_interdire_en_fight = 1;  // flags 0x061E
+int i_interdire_si_comp_KO = 1;  // flags 0x3F80
+int des_i_SF_mecanisme_en_fonctio = 2709;
+int i_prio_action = 1;
+int i_valide_courant_aussi = 1;

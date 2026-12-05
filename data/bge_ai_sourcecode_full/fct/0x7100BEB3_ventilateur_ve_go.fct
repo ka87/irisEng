@@ -1,0 +1,108 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_message;
+vector tv_force;
+vector tv_pos;
+vector tv_vct;
+float tf_sign;
+float tf_speed;
+int ti_sf;
+
+tm_message = MSG_Get();
+while (tm_message.msg_id)
+{
+    if (tm_message.msg_id == 37)
+    {
+        if (tm_message.msg_int1 & 7)
+        {
+            tv_force = tm_message.msg_vec1;
+            tv_pos = tm_message.msg_vec2;
+            tv_vct = tv_pos - OBJ_PosGet();
+            tv_vct.z = 0;
+            if (f_rayon_activation_paf <= MATH_VecNorm(tv_vct))
+            {
+                f_time_paf = TIME_Get();
+                tf_sign = 1;
+                if (MATH_VecDotProduct(OBJ_SightGet(), tv_pos - OBJ_PosGet()) < 0)
+                {
+                    if (MATH_VecDotProduct(OBJ_HorizonGet(), tv_force) > 0)
+                    {
+                        tf_sign = -1;
+                    }
+                }
+                else
+                {
+                    if (MATH_VecDotProduct(OBJ_HorizonGet(), tv_force) < 0)
+                    {
+                        tf_sign = -1;
+                    }
+                }
+                f_angle += tf_sign * 0.017453 * des_f_forceducoup;   // gold's constant; pi/180 rounded, not the nearest float
+            }
+            SND_RequestPlay(1, -1);
+        }
+    }
+    else
+    {
+        if (tm_message.msg_id == 39)
+        {
+            f_angle += f_vitesse_rotation * tm_message.msg_float1;
+        }
+    }
+    tm_message = MSG_Get();
+}
+if (TIME_Elapsed(f_time_paf, des_duree_capa_vrai))
+{
+    OBJ_CapaSet(0, 256);
+}
+else
+{
+    OBJ_CapaSet(256, 0);
+}
+if (MATH_AbsFloat(f_angle) < 0.01)
+{
+    if (i_instance_son != -1)
+    {
+        SND_Destroy(i_instance_son);
+        i_instance_son = -1;
+    }
+}
+else
+{
+    if (i_instance_son == -1)
+    {
+        i_instance_son = SND_Request(0, 402653184);
+        SND_PlayLooped(i_instance_son);
+    }
+}
+OBJ_RotateLocalZ(f_angle * TIME_GetDt());
+if (SV_objet_orientation_ID != -1 && MATH_AbsFloat(f_angle) < 0.1)
+{
+    @"univers.oin" Special_vectors[SV_objet_orientation_ID] = OBJ_SightGet();  // univers.oin = 0x71003FF9
+}
+if (des_SF_alim)
+{
+    if (des_SF_alim > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_alim);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    tf_speed = des_f_rotation_speed * (1 - ti_sf);
+}
+else
+{
+    if (des_qui_mactive)
+    {
+        tf_speed = des_f_rotation_speed * @des_qui_mactive OBJ_CapaTest(256);
+    }
+    else
+    {
+        tf_speed = des_f_rotation_speed;
+    }
+}
+f_angle = MATH_FloatBlend(f_angle, tf_speed, des_f_inertie * TIME_GetDt());

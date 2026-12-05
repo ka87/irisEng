@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_etage = 100;
+int I_Speak = 1;
+text at_questionsReponses[20][2] = (text(3489673258, 246), text(3489673258, 247), text(3489673258, 248), text(3489673258, 249), text(3489673258, 340), text(3489673258, 341), text(3489673258, 342), text(3489673258, 343), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int i_occupation_type[30] = (3, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 46;
+int ai_conditions[20][4] = (12033, 0, 0, 0, 2033, 0, 0, 0, 2178, 12033, 0, 0, 2178, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (500, 501, 1520, 1521, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+network n_occupation_network = "waylink_Net_Pass_47.gao";  // waylink_Net_Pass_47.gao = 0x26000968
+object o_occupation_pos[30] = ("Net_Pass_Exit_Parking.gao", "Net_Pass_Att_Pont_01.gao", "Net_Pass_Att_Pont_03.gao", "Net_Pass_Bio01.gao", "Net_Pass_PosteRonde02.gao", "Net_Pass_PosteRonde03.gao", "Net_Pass_Exit_Parking.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Net_Pass_Exit_Parking.gao = 0x26000A89; Net_Pass_Att_Pont_01.gao = 0x26000A83; Net_Pass_Att_Pont_03.gao = 0x26000A81; Net_Pass_Bio01.gao = 0x26000A57; Net_Pass_PosteRonde02.gao = 0x26000CB0; Net_Pass_PosteRonde03.gao = 0x260034DE
+float f_occupation_hour[30] = (4.0, 8.0, 11.0, 15.0, 17.0, 20.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

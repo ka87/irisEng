@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC
+{
+    sight_checker_new_sight = @"GST_Global.gao" v_joy_camera_normalized;  // GST_Global.gao = 0x710047BC
+    if (MATH_VecNull(sight_checker_old_sight) || MATH_VecDotProduct(sight_checker_new_sight, sight_checker_old_sight) > 0.996195)  // gold's constant; cos 5 degrees rounded, not the nearest float
+    {
+        sight_checker_counter++;
+        sight_checker_old_sight = sight_checker_new_sight;
+    }
+    else
+    {
+        sight_checker_counter = 0;
+        sight_checker_old_sight = cvector(0, 0, 0);
+    }
+}
+else
+{
+    sight_checker_counter = 0;
+    sight_checker_old_sight = cvector(0, 0, 0);
+}

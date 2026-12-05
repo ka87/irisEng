@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_acteur)
+{
+    OBJ_PosSet(@des_acteur OBJ_PosGet() + v_offset);
+}

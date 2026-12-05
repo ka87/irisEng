@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_acteur_eau = "LD_OBJ_Asc_D1S5_lvl1_WP.gao";  // flags 0x3E96; LD_OBJ_Asc_D1S5_lvl1_WP.gao = 0xD900556F
+int des_triche_mili_status = 2;  // flags 0x3EA6
+int i_PLAN_liste_des_SF[31] = (1217, 1218, 1221, 1255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3EA6
+color i_Ambiant = 0xFF303C27;  // flags 0x3EDB
+color i_Ambiant2 = 0xFF3C4B2C;  // flags 0x3D03
+object o_PLAN_liste_des_zones[31] = ("DEC_1_5asc_cage_in.gao", "ZON_S05_OT_ZONE2.gao", "WP_CarteChangePiece_22.gao", "LD_DEC_1_5_Vers_01_14.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // DEC_1_5asc_cage_in.gao = 0x1600281E; ZON_S05_OT_ZONE2.gao = 0xD900577A; WP_CarteChangePiece_22.gao = 0x490265F1; LD_DEC_1_5_Vers_01_14.gao = 0x02005C77
+int des_numero_de_l_entree = 5;

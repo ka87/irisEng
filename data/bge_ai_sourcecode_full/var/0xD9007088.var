@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+int des_triche_ent_passengers = 1283;  // flags 0x3F6F
+int des_triche_aircraft_status = 1;  // flags 0x3F6F
+float SND_FX_Doppler = 0.23999999463558197;  // flags 0x3F6A
+int SND_stereo_souffle;  // flags 0x3F6F
+int des_triche_xb26_status = 2;  // flags 0x3F69
+object des_acteur_eau = "WP_ref_hauteur_Z_eau.gao";  // flags 0x3F6C; WP_ref_hauteur_Z_eau.gao = 0xC1015677
+int des_SF_a_mettre_a_1[10] = (13800, 13683, 13740, 13873, 13769, 13680, 13961, 14137, 0, 0);  // flags 0x3F6F
+int SND_FX_Feedback = 5;  // flags 0x3F69
+float SND_FX_Pourcentage = 0.10000000149011612;  // flags 0x3F6E
+int des_triche_ent_status = 1;  // flags 0x3F6F
+int SND_FX_Mode = 7;  // flags 0x3F7F
+color i_Ambiant = 0xFF51462A;  // flags 0x3F70
+color i_Ambiant2 = 0xFF71613A;  // flags 0x3F6D
+int des_triche_xb27_status = 2;  // flags 0x3F6F
+object des_perso_qui_centre_la_grill = "_PJ_Sally.gao";  // flags 0x3F71; _PJ_Sally.gao = 0x71003F5A
+object des_acteur_ciel = "LD_OBJ_ciel_WP.gao";  // flags 0x3F72; LD_OBJ_ciel_WP.gao = 0xD900765B
+float WTR_Water_Height = -100.0;  // flags 0x3F72
+int SND_FX_Delay = 400;  // flags 0x3F72
+object wp_gridpos[10][2] = ("ZONE_accostage.gao", "POS_grille_beluga.gao", "WP_POS_DOCK.gao", "Pos_Grille_Araignee.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F71; ZONE_accostage.gao = 0xC1013D28; POS_grille_beluga.gao = 0xC1013D71; WP_POS_DOCK.gao = 0x72005A07; Pos_Grille_Araignee.gao = 0xC10150A4
+int des_numero_de_l_entree = 2;  // flags 0x3F70
+int des_triche_domz_status = 2;  // flags 0x3F73
+int des_triche_xb25_status = 2;

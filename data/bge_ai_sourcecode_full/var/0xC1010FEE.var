@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_etincelles = 1;  // flags 0xFFFF
+float des_f_part_size = 0.5;  // flags 0xFFFF
+object des_o_start_wp = "PNJ_vaisseau_canon00.gao";  // PNJ_vaisseau_canon00.gao = 0xC101190A
+int des_halo = 1;  // flags 0xFFFF
+float des_f_size = 10.0;  // flags 0xFFFF
+object des_o_target = "ZONE_explose_boule_feu2_target_03.gao";  // flags 0x2600; ZONE_explose_boule_feu2_target_03.gao = 0xC1010FF9
+int des_particules;
+float des_f_epaisseur = 0.5;

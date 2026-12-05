@@ -20,6 +20,10 @@
 #   data/shaders            the OpenGL renderer's shaders
 #   data/fonts              the overlay's fonts, and their licence
 #   tools/irisEngAiCompiler the AI script and variable compilers
+#   LICENSE                 the engine's own licence
+#   licenses/               one file per vendored library
+#   data/bge_ai_sourcecode_full  the AI sources, in source form
+#   compile_ai_sources.sh / .bat compile them into data/
 #
 # What it cannot put there is the game's own data: the big file and the
 # special array are the player's and are named at the end of a run.
@@ -229,6 +233,71 @@ SHADERS=$(ls "$OUT/data/shaders" | wc -l | tr -d ' ')
 FONTS=$(ls "$OUT/data/fonts" | wc -l | tr -d ' ')
 echo "   data/shaders: $SHADERS file(s)"
 echo "   data/fonts:   $FONTS file(s)"
+
+# The licences. The engine's own goes to the root, where a LICENSE is
+# looked for; the vendored libraries' go in licenses/ beside it, one
+# file per library and each one verbatim.
+#
+# libjpeg's terms are the LEGAL ISSUES section of its README and it has
+# no separate licence file, so the README ships whole rather than being
+# sliced. freetype is the author's choice of two licences, so its own
+# LICENSE.TXT explaining the choice travels with both texts it names.
+# minilzo is GPL v2 "or (at your option) any later version", which the
+# root LICENSE is, so it needs no second copy.
+if [ -f LICENSE ]; then
+    cp LICENSE "$OUT/"
+else
+    echo "   LICENSE is not there, so the engine's own licence is missing" >&2
+fi
+
+case $ARCH in
+x64) FFLIC=thirdparty/ffmpeg/x64/LICENSE.txt ;;
+*)   FFLIC=thirdparty/ffmpeg/x32/LICENSE.txt ;;
+esac
+
+mkdir -p "$OUT/licenses"
+LICN=0
+for pair in \
+    "thirdparty/SDL3/LICENSE.txt:SDL3.txt" \
+    "thirdparty/freetype/LICENSE.TXT:freetype.txt" \
+    "thirdparty/freetype/docs/FTL.TXT:freetype-FTL.txt" \
+    "thirdparty/freetype/docs/GPLv2.TXT:freetype-GPLv2.txt" \
+    "thirdparty/libpng/LICENSE:libpng.txt" \
+    "thirdparty/zlib/LICENSE:zlib.txt" \
+    "thirdparty/jpeg-6b/README:libjpeg.txt" \
+    "$FFLIC:ffmpeg.txt"
+do
+    src=${pair%:*}
+    dst=${pair#*:}
+    if [ -f "$src" ]; then
+        cp "$src" "$OUT/licenses/$dst"
+        LICN=$((LICN + 1))
+    else
+        echo "   $src is not there, so licenses/$dst is missing" >&2
+    fi
+done
+echo "   licenses:     $LICN file(s), and LICENSE beside the game"
+
+# The AI sources, and the two scripts that compile them. The scripts go
+# beside the executable because that is where they look for data/ and
+# tools/, and the sources travel with them so a published install can
+# rebuild a behaviour with nothing else fetched.
+AISRC=data/bge_ai_sourcecode_full
+if [ -d "$AISRC" ]; then
+    mkdir -p "$OUT/$AISRC/fct" "$OUT/$AISRC/var"
+    cp "$AISRC"/fct/*.fct "$OUT/$AISRC/fct/"
+    cp "$AISRC"/var/*.var "$OUT/$AISRC/var/"
+    for f in "$AISRC"/keys.tsv "$AISRC"/behaviours.txt "$AISRC"/README.md; do
+        if [ -f "$f" ]; then cp "$f" "$OUT/$AISRC/"; fi
+    done
+    for f in compile_ai_sources.sh compile_ai_sources.bat; do
+        if [ -f "$f" ]; then cp "$f" "$OUT/"; fi
+    done
+    chmod +x "$OUT/compile_ai_sources.sh" 2>/dev/null || true
+    echo "   $AISRC: $(ls "$OUT/$AISRC/fct" | wc -l | tr -d ' ') behaviour(s), $(ls "$OUT/$AISRC/var" | wc -l | tr -d ' ') variable table(s)"
+else
+    echo "   $AISRC is not there, so no AI sources were copied" >&2
+fi
 
 # ffmpeg is the distribution's own off Windows and is linked against
 # the system's; on Windows it is a shared build in thirdparty and its

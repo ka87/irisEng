@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object acteur_a_detecter = "OBJ_Perle03.gao";  // OBJ_Perle03.gao = 0x83001114
+object object_a_activer[5] = ("OBJ_PlaqueDetectPorte2.gao", nobody, nobody, nobody, nobody);  // OBJ_PlaqueDetectPorte2.gao = 0xC100E5E0

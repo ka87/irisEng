@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"GST_Global.gao" o_musique_fight_list[i_type_de_perso] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+AI_TrackCurStop();

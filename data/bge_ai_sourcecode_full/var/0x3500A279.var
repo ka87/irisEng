@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+private int des_i_look_interdit;  // flags 0x0009
+object des_o_actor_capa1 = "OBJ_Interrupteur_AscInt.gao";  // flags 0x0008; OBJ_Interrupteur_AscInt.gao = 0x20000063
+object des_o_actor_zone1 = "TXT_au_7e_ciel.gao";  // flags 0x0008; TXT_au_7e_ciel.gao = 0x3500A278
+float des_f_duree_dialogues[5] = (2.0, 4.0, 0.0, 0.0, 0.0);  // flags 0x0008
+object des_ao_acteur_dialog[5] = ("_PJ_Sally.gao", "_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody);  // flags 0x0008; _PJ_Sally.gao = 0x71003F5A; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+float des_f_aire_visibilite = 1.0;  // flags 0x0008
+int des_i_prio_des_textes = 5100;  // flags 0x0008
+object des_o_actor_detec1 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x0008; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+text des_at_lignes_texte[5] = (text(889232981, 23), text(889232981, 24), text(0, 0), text(0, 0), text(0, 0));  // flags 0x0008
+int des_i_specialFlag_test2 = 2033;  // flags 0x0008
+int des_i_inventaire_interdit;

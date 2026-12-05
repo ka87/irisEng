@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object o_perso = "_PJ_Aircraft.gao";  // flags 0x6974; _PJ_Aircraft.gao = 0x7100BBDC
+int i_capa_activ = 128;  // flags 0x6F69
+int i_lock = 1;  // flags 0x6E65
+int SF_encart_valide = 1070;  // flags 0x636E
+int i_capa_active_vrai;
+text TXT_encart = text(1912604245, 176);  // flags 0x6574
+object o_perso_visible = "PNJ_Garde_Detroit.gao";  // flags 0x7874; PNJ_Garde_Detroit.gao = 0x02004390
+object o_capa_activ = "_PJ_Camera_Speciale.gao";  // flags 0x7463; _PJ_Camera_Speciale.gao = 0x9E0007E2
+object o_zone = "Encart_Lock.gao";  // flags 0x6574; Encart_Lock.gao = 0x260037BF
+int SF_activation = 126;

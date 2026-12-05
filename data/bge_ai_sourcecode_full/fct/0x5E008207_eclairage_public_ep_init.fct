@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_alea = MATH_RandFloat(-des_f_alea_time, des_f_alea_time);
+AI_TrackCurChangeNow("eclairage_public_ep_loop");  // eclairage_public_ep_loop = 0x5E00820A

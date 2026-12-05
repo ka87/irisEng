@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(f_time, 60))
+{
+    OBJ_Destroy();
+    return;
+}
+else
+{
+    v_mvt_target_pos = @des_o_lockedtarget OBJ_PosGet();
+    AI_Execute("ent_shoot_follower_est_exec_mvt");  // ent_shoot_follower_est_exec_mvt = 0x71004197
+}

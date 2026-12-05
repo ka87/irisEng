@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float des_f_OFF_size_max = 5.0;  // flags 0xBB4F
+int des_paf = 1;  // flags 0xFBAB
+float des_f_OFF_speed_min = 10.0;  // flags 0xFFFE
+float des_f_OFF_speed_max = 40.0;  // flags 0xE0AB
+float des_f_detail = 3.0;  // flags 0x4444
+vector des_v_friction = cvector(0.01, 0.01, 0.0);  // flags 0xCC87
+float des_f_ON_speed_min = 10.0;  // flags 0x2332
+float des_f_ON_speed_max = 100.0;  // flags 0x8566
+float des_f_ON_size_min = 3.0;  // flags 0x7C77
+float des_f_ON_size_max = 5.0;  // flags 0xCE77
+float des_f_wind;  // flags 0x5565
+float des_f_OFF_size_min = 1.0;  // flags 0x999A
+int des_i_degats = 20;

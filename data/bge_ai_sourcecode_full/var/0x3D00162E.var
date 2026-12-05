@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 11 3 2 9 7 4 1 8 5 6 10
+
+object des_o_pose;
+object des_o_att_capa;
+int des_i_SF;
+object des_o_repli;
+int des_i_att_capa;
+object des_o_main;
+private object o_emmene;
+private vector v_pos_repli;
+private vector v_pos_sort;
+private int i_num;
+private float f_blend_amene;
+
+function track0 = "AR_mangenut_mn_init";  // AR_mangenut_mn_init = 0x3D00162D

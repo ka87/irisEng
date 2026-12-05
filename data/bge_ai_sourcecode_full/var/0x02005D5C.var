@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_objet_a_tester = "LD_OBJ_inter_porte_lazer_detect.gao";  // LD_OBJ_inter_porte_lazer_detect.gao = 0x02005D93
+object des_o_acteur_a_flasher[5] = ("PNJ_gardien2.gao", nobody, nobody, nobody, nobody);  // PNJ_gardien2.gao = 0xC10019A2
+int des_capa_a_tester = 256;  // flags 0x3F80
+int des_mode_test3;
+object des_o_perso_localisation = "OBJ_Barriere_Alarme_CARRE.gao";  // OBJ_Barriere_Alarme_CARRE.gao = 0x02005D5F
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 4.5;

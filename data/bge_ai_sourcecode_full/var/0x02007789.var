@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_auto = 1;  // flags 0x6761
+float des_f_vala_distmax;  // flags 0x6172
+float des_f_vala_angle_belier = 5.0;  // flags 0x5F6F
+save reinit private object des_o_transfert_PafUniv = "LD_A_PNJ_Garde01.gao";  // LD_A_PNJ_Garde01.gao = 0x0200626B
+float des_f_agit_distmax = 20.0;  // flags 0x0080
+object des_o_target = "LD_A_PNJ_Garde01.gao";  // flags 0x745F; LD_A_PNJ_Garde01.gao = 0x0200626B
+int des_i_acteur_choix = 2;
+int des_i_action_type_mili;  // flags 0x5F69
+saveal reinit private float f_delai_attente_apres_action = 5.0;  // flags 0x0079
+object o_vala_visee = "LD_A_PNJ_Garde01.gao";  // LD_A_PNJ_Garde01.gao = 0x0200626B

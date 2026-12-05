@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_transfert_PafUniv = "LD_AB_OBJ_grille_stealth@b65c6bc.gao";  // flags 0x9E00; LD_AB_OBJ_grille_stealth@b65c6bc.gao = 0x02006796
+text des_t_action = text(4294967295, 0);

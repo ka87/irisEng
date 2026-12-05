@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+vector tv_pos;
+float tf_speed;
+
+DYN_GravitySet(cvector(0.0, 0.0, -40.0));
+tf_speed = DYN_SpeedGet();
+if (tf_speed)
+{
+    tv_new_sight = DYN_SpeedGetVector() / tf_speed;
+    tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, 2.0 * TIME_GetDt());
+    OBJ_SightGeneralSet(tv_new_sight, OBJ_BankingGet());
+    tf_speed *= TIME_GetDt();
+    tf_speed += 25.0;
+    COL_SpecificCrossableSet(0);
+    if (OBJ_PosGet().z < 10.0 || COL_RayObject_Dist(OBJ_PosGet(), tv_new_sight, tf_speed, -1, 0, 0, 1 + 0x80000000))
+    {
+        AI_TrackChange(0, "vaisseau_hyllis_vh_explosion");  // vaisseau_hyllis_vh_explosion = 0x72004D98
+    }
+}
+if (o_gameover_explosion)
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos += cvector(0.0, 0.0, 8.0);
+    @o_gameover_explosion OBJ_PosSet(tv_pos);
+}

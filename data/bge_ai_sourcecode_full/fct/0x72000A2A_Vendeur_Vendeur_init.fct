@@ -1,0 +1,102 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+int ti_i;
+
+if (des_i_animaux != -1)
+{
+    OBJ_InfoPhotoParamSet(4, des_i_animaux, 0, 0, 0.15, 1, 0.9, 0.5);
+    OBJ_Me().des_flags = 1 << 6;
+    local_int_C = 0;
+    if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+    {
+        for (local_int_8 = 0; local_int_8 < @"INV_manager.gao" i_Animals_Nb; local_int_8++)  // INV_manager.gao = 0x4900FDB4
+        {
+            if (@"INV_manager.gao" ao_Animals[local_int_8] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+            {
+                break;
+            }
+        }
+        if (local_int_8 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = des_i_etage << 8 + des_i_animaux;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+        }
+    }
+}
+BGE_PC_Price_Compute();
+OBJ_FlagsIdentitySet(32768, 0);
+if (ACT_HasActionKit() && i_active_la_rotationtete)
+{
+    AI_CBAdd(OBJ_Me(), 3, "Vendeur_Vendeur_AfterBlend");  // Vendeur_Vendeur_AfterBlend = 0x26000C9B
+    f_dist_regarde_sally *= f_dist_regarde_sally;
+}
+if (des_o_cam_wp)
+{
+    AI_PrioritySet(255);
+}
+if (950 + des_i_vendeur_ID > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 950 + des_i_vendeur_ID);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (!ti_val)
+{
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        @"univers.oin" ai_VEND_art_qte[des_i_vendeur_ID][ti_i] = des_i_art_qte[ti_i];  // univers.oin = 0x71003FF9
+    }
+    if (950 + des_i_vendeur_ID > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 950 + des_i_vendeur_ID);  // univers.oin = 0x71003FF9
+    }
+}
+for (ti_i = 0; ti_i < 10; ti_i++)
+{
+    des_i_art_prix_vente[ti_i] -= BGE_PC_Price_Check(des_i_vendeur_ID, ti_i);
+    if (des_o_art_wp[ti_i])
+    {
+        i_nb_articles++;
+        if (@"univers.oin" ai_VEND_art_qte[des_i_vendeur_ID][ti_i])  // univers.oin = 0x71003FF9
+        {
+            if (des_i_art_if_SF[ti_i])
+            {
+                if (des_i_art_if_SF[ti_i] > 0)
+                {
+                    i_show_art[ti_i] = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_art_if_SF[ti_i]);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    i_show_art[ti_i] = 0;
+                }
+            }
+            else
+            {
+                i_show_art[ti_i] = 1;
+            }
+        }
+        else
+        {
+            i_show_art[ti_i] = 0;
+        }
+        if (!i_show_art[ti_i])
+        {
+            @des_o_art_wp[ti_i] OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            @des_o_art_wp[ti_i] OBJ_FlagInvisibleSet(0);
+        }
+    }
+}
+des_f_dist_buy = des_f_dist_buy * des_f_dist_buy;
+des_f_distance_talk *= des_f_distance_talk;
+des_f_angle_talk = MATH_Cos(des_f_angle_talk * 0.017453);  // gold's constant; pi/180 rounded, not the nearest float
+AI_TrackChange(1, "Vendeur_Vendeur_reflex");  // Vendeur_Vendeur_reflex = 0x72000A2B
+AI_TrackCurChangeNow("Vendeur_Vendeur_Comportements");  // Vendeur_Vendeur_Comportements = 0x72000A2C

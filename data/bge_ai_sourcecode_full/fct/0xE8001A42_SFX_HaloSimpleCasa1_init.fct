@@ -1,0 +1,105 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_clignote)
+{
+    des_i_canmove = 1;
+}
+if (des_i_Type == 0)
+{
+}
+else
+{
+    if (des_i_Type == 1)
+    {
+        if (i_idhalo == -1)
+        {
+            i_idhalo = GFX_Add(21);
+            GFX_FlagSet(i_idhalo, 4, 1);
+            GFX_MaterialSet(i_idhalo, des_o_gaomat, 0);
+            GFX_Setf(i_idhalo, 21000, des_f_Radius);
+            GFX_Setf(i_idhalo, 21002, des_f_Radius / 20 * 0.2);
+            GFX_Setf(i_idhalo, 21003, 5);
+            GFX_Setf(i_idhalo, 21004, des_f_Extrude);
+            GFX_Seti(i_idhalo, 21101, des_c_color1);
+        }
+        GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+        if (!des_i_canmove)
+        {
+            OBJ_FlagInactiveSet(1);
+        }
+    }
+    else
+    {
+        if (des_i_Type == 2)
+        {
+            if (i_idhalo == -1)
+            {
+                i_idhalo = GFX_Add(21);
+                GFX_FlagSet(i_idhalo, 4, 1);
+                GFX_MaterialSet(i_idhalo, des_o_gaomat, 0);
+                GFX_Setf(i_idhalo, 21000, des_f_Radius);
+                GFX_Setf(i_idhalo, 21002, des_f_Offset);
+                GFX_Seti(i_idhalo, 21101, des_c_color1);
+                GFX_Seti(i_idhalo, 21103, 1);
+            }
+            GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+            if (!des_i_canmove)
+            {
+                OBJ_FlagInactiveSet(1);
+            }
+        }
+        else
+        {
+            if (des_i_Type == 3)
+            {
+                if (i_idhalo == -1)
+                {
+                    i_idhalo = GFX_Add(21);
+                    GFX_FlagSet(i_idhalo, 4, 1);
+                    GFX_MaterialSet(i_idhalo, des_o_gaomat, 0);
+                    GFX_Setf(i_idhalo, 21000, des_f_Radius);
+                    GFX_Setf(i_idhalo, 21002, des_f_Offset);
+                    GFX_Setf(i_idhalo, 21003, 5);
+                    GFX_Setf(i_idhalo, 21004, des_f_Extrude);
+                    GFX_Seti(i_idhalo, 21101, des_c_color1);
+                    GFX_Seti(i_idhalo, 21100, 2);
+                }
+                GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+                if (!des_i_canmove)
+                {
+                    OBJ_FlagInactiveSet(1);
+                }
+            }
+            else
+            {
+                if (i_idhalo == -1)
+                {
+                    i_idhalo = GFX_Add(21);
+                    GFX_FlagSet(i_idhalo, 4, 1);
+                    GFX_MaterialSet(i_idhalo, des_o_gaomat, 0);
+                    GFX_Setf(i_idhalo, 21000, des_f_Radius);
+                    GFX_Setf(i_idhalo, 21002, des_f_Offset);
+                    GFX_Setf(i_idhalo, 21003, 5);
+                    GFX_Setf(i_idhalo, 21004, des_f_Extrude);
+                    GFX_Setf(i_idhalo, 21006, des_f_Angle);
+                    GFX_Seti(i_idhalo, 21101, des_c_color1);
+                    GFX_Seti(i_idhalo, 21104, des_i_Number);
+                }
+                GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+                GFX_Setv(i_idhalo, 21201, OBJ_SightGet());
+                if (!des_i_canmove)
+                {
+                    OBJ_FlagInactiveSet(1);
+                }
+            }
+        }
+    }
+}
+TIME_Wait(des_f_time_init);
+f_time_cur = TIME_Get();
+b_aircraftpass = 0;
+c_color = des_c_color1;
+COL_ColMapActivationSet(-1, 0);
+AI_TrackCurChangeNow("SFX_HaloSimpleCasa1_move");  // SFX_HaloSimpleCasa1_move = 0xE8001A43

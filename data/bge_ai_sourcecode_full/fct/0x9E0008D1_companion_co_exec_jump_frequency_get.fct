@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_shift;
+
+tv_shift = (v_jump_pos - v_jump_offset_position) - OBJ_PosGet();
+if (tv_shift.z < 0)
+{
+    f_jump_timming1 = MATH_FloatSqrt(f_jump_amplitude * 1000.0);
+    f_jump_timming2 = MATH_FloatSqrt((f_jump_amplitude - tv_shift.z) * 1000.0);
+}
+else
+{
+    f_jump_timming1 = MATH_FloatSqrt((f_jump_amplitude + tv_shift.z) * 1000.0);
+    f_jump_timming2 = MATH_FloatSqrt(f_jump_amplitude * 1000.0);
+}
+f_jump_timming1 /= 100.0;
+f_jump_timming2 /= 100.0;
+if (!i_jump_down && MATH_VecNull(v_jump_offset_position))
+{
+    f_jump_timming1 = MATH_FloatMin((64.0 * 0.4) / f_jump_timming1, 255.0);
+    f_jump_timming2 = MATH_FloatMin((64.0 * 0.4) / f_jump_timming2, 255.0);
+}
+else
+{
+    f_jump_timming1 = MATH_FloatMin((48.0 * 0.4) / (f_jump_timming1 + f_jump_timming2), 255.0);
+    f_jump_timming2 = f_jump_timming1;
+}

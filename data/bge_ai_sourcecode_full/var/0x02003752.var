@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "_PJ_Sally.gao";  // flags 0x0B79; _PJ_Sally.gao = 0x71003F5A
+int i_bv_pivot = 1;
+object object_a_activer1 = "WP_Z1_COL_Fight.gao";  // WP_Z1_COL_Fight.gao = 0x0200374E

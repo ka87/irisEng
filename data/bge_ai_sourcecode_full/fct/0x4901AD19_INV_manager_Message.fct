@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector v;
+vector w;
+vector pos;
+float x;
+float y;
+float dy;
+
+i_MsgFlags = i_MsgType & 16711680;
+i_MsgType = i_MsgType & 255;
+f_MsgFunctionBefore = AI_TrackCurGet();
+i_MsgModeBefore = i_Mode;
+i_MsgPhotoTextStatus = @o_PhotoText OBJ_FlagsControlGet() & 2097152;
+if (i_MsgPhotoTextStatus)
+{
+    @o_PhotoText OBJ_TextReset();
+}
+if (i_MsgNote == -1)
+{
+    if (i_MsgPhotoTextStatus)
+    {
+        @o_PhotoText OBJ_FlagInvisibleSet(1);
+    }
+    return;
+}
+OBJ_TextSet(24, "");
+OBJ_TextSet(25, "");
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+if (i_MsgNote > 1000)
+{
+    @o_PhotoText OBJ_TextSet(20, txt_MemCard + (i_MsgNote - 1000));
+}
+else
+{
+    @o_PhotoText OBJ_TextSet(20, txt_Gen + i_MsgNote);
+}
+if (i_MsgNote == 196)
+{
+    OBJ_TextSet(20, txt_Object + i_SelObject);
+    @o_PhotoText OBJ_TextCharSet(20, -11, OBJ_TextCharGet(20, 0));
+    OBJ_TextSet(20, "");
+}
+@o_PhotoText OBJ_TextFlagSet(20, 16 + 1 + 256);
+@o_PhotoText OBJ_TextSizeSet(20, 0, -1, cvector(-1.0, 0, 0));
+@o_PhotoText OBJ_TextPivotSet(20, cvector(0.5, 0.5, 0));
+@o_PhotoText OBJ_TextAlign(20, 0, -1, 1);
+@o_PhotoText OBJ_TextAlign(20, 0, -1, 0);
+v = @o_PhotoText OBJ_TextSizeGet(20, 0, -1);
+if (i_MsgType == 1 || i_MsgType == 3)
+{
+    @o_PhotoText OBJ_TextSet(21, txt_Gen + 165);
+    @o_PhotoText OBJ_TextInsert(21, -1, "    ");
+    if (i_MsgType == 3)
+    {
+        @o_PhotoText OBJ_TextInsert(21, -1, txt_Gen + 159);
+    }
+    else
+    {
+        @o_PhotoText OBJ_TextInsert(21, -1, txt_Gen + 161);
+    }
+}
+else
+{
+    if (i_MsgType == 0)
+    {
+        @o_PhotoText OBJ_TextSet(21, txt_Gen + 160);
+    }
+}
+@o_PhotoText OBJ_TextFlagSet(21, 16 + 1);
+@o_PhotoText OBJ_TextSizeSet(21, 0, -1, cvector(-1.0, 0, 0));
+@o_PhotoText OBJ_TextAlign(21, 0, -1, 1);
+w = @o_PhotoText OBJ_TextSizeGet(21, 0, -1);
+y = v.y + 0.01 + w.y;
+x = MATH_FloatMax(v.x, w.x);
+@o_PhotoText OBJ_TextPivotSet(20, cvector(0.5, 0.5 - (y / 2.0), 0));
+@o_PhotoText OBJ_TextPivotSet(21, cvector(0.5, (y / 2.0) + 0.5 - w.y, 0));
+@o_PhotoText OBJ_TextFrameSet(20, 9, 32);
+@o_PhotoText OBJ_TextFrameBorderSet(20, 0.01);
+@o_PhotoText OBJ_TextFrameColorSet(20, 0xFFFFFFFF);
+v.x = MATH_FloatMin((v.x - x) / 2.0, 0);
+v.y = 0;
+v.z = 0;
+@o_PhotoText OBJ_TextFramePosSet(20, v, cvector(x, y, 0));
+AI_TrackCurChangeNow("INV_manager_Message_Loop");  // INV_manager_Message_Loop = 0x4901AD1B

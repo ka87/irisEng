@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+
+if (o_saut_object)
+{
+    msg.msg_id = 93;
+    msg.msg_float1 = i_saut_prio;
+    @o_saut_object MSG_Send(msg);
+}

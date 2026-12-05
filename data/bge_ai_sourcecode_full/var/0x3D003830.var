@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 1 5 6 4 3 2
+
+object o_secundo;
+object o_Text;
+private int i_fric;
+private int i_State;
+private float f_Timer;
+private float f_time;
+
+function track0 = "INV_PresMateria_INV_PM_Init";  // INV_PresMateria_INV_PM_Init = 0x720068F7

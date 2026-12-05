@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_numid = 5;  // flags 0x3FE6
+int des_i_numclign;  // flags 0x3F80
+int des_ai_id[20] = (369115302, 369115306, 369115310, 369115313, 369115314, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x4120
+int des_ai_clignote[20];

@@ -1,0 +1,80 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 69 model variable(s)
+
+// declaration order: 58 15 53 59 63 65 1 8 20 4 64 32 33 37 16 34 38 42 48 9 60 49 21 22 50 43 2 54 39 27 5 55 6 61 44 12 35 23 45 56 13 17 46 51 52 28 36 18 19 40 62 24 66 31 14 29 10 25 67 7 30 68 57 41 3 26 11 47 69
+
+int des_i_type;  // flags 0x0002
+int SF_Mdisk_lu;
+text txt_Bt0;
+text txt_Bt1;
+text txt_Bt2;
+text txt_Bt3;
+text txt_Bt4;
+int SF_Context_Lu;
+int SF_ai_Context[4];
+float des_f_maxdist_droite = 3.0;
+float des_f_maxdist_gauche = -3.0;
+float des_f_maxdist_haut = 3.0;
+float des_f_maxdist_bas = -3.0;
+float des_f_focal_min = 0.10000000149011612;
+int des_i_can_change_focal = 1;  // flags 0x0002
+int des_i_can_pane = 1;  // flags 0x0002
+int des_i_sfx_level0 = 1;  // flags 0x0002
+int des_i_sfx_level1 = 1;  // flags 0x0002
+int des_i_sfx_level2 = 1;  // flags 0x0002
+int des_i_interface = 1;  // flags 0x0002
+int des_i_interface_bottom = 1;  // flags 0x0002
+int des_i_sfx_scanlines = 1;  // flags 0x0002
+object des_o_camera_AVI;
+float des_f_duree_avi = 10.0;  // flags 0x0008
+vector des_v_position_text = cvector(0.5, 0.8, 0.3);
+private int i_inventaire;
+private int i_forceinventaire;
+private float f_cur_h;
+private float f_cur_v;
+private float f_focal_cur = 1.0;
+private float f_abstime;
+private int inpause;
+object des_o_camera_PHOTO;
+int des_i_max_photos;
+text des_ao_text[50];
+vector des_av_pos[50];
+int des_i_single_pos = 1;  // flags 0x0002
+float des_f_offset = 20.0;
+int des_i_move_smooth;  // flags 0x0002
+int des_i_speed_smooth = 10;
+private int i_cur_photo;
+private int i_can_smooth;  // flags 0x0003
+private int sfx_mdisk;
+private int i_mask_photo;
+private int i_can_exit;
+private int i_force_exit;
+private int i_gfx_ID_01;
+private float f_gfx_size = 50.0;
+private int i_gfx_switch = 1;
+private vector v_gfx_01 = cvector(0.0, -0.5, 0.0);
+private int photomode;
+private int autoplay;
+private vector vmovejoy;
+private float f_focalinitcamera;
+private float f_total_time_read;
+private float f_waitjoyzero;
+private int i_instance_blabla = -1;
+private int i_mdisk_deja_lu;
+object des_o_phototexture;
+int des_ai_photovalue[50];
+private int i_curphotovalue;
+private object des_o_Board;
+object des_o_Interface;
+object des_o_micro;
+object des_o_snd_mdf;  // flags 0x0008
+private int i_snd_instance = -1;
+private int i_snd_freq;
+private float f_snd_volume = 1.0;
+private int i_snd_mode;
+
+function track0 = "MDisk_MD_init";  // MDisk_MD_init = 0x5E006922
+function track2 = "MDisk_MD_reflex";  // MDisk_MD_reflex = 0x5E00692F
+function track3 = "MDisk_MD_Camera";  // MDisk_MD_Camera = 0x5E00699E

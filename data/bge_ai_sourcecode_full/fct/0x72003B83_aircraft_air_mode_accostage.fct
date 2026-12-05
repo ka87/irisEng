@@ -1,0 +1,89 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_best_gao_index;
+int ti_flag_orientation_done;
+int ti_flag_in_axe_done;
+int ti_flag_contre_le_quai;
+float tf_dot_product;
+float tf_speed_coef;
+float tf_coef;
+vector tv_traction;
+vector tv_traction_laterale;
+vector tv_new_banking;
+
+AI_Execute("aircraft_air_exec_normales_get");  // aircraft_air_exec_normales_get = 0x72000775
+AI_Execute("aircraft_air_exec_waterforce");  // aircraft_air_exec_waterforce = 0x7100BBEA
+AI_Execute("aircraft_air_exec_check_plug");  // aircraft_air_exec_check_plug = 0x72001CAC
+AI_Execute("aircraft_air_exec_gravity");  // aircraft_air_exec_gravity = 0x72001CAE
+AI_Execute("aircraft_air_exec_frictions");  // aircraft_air_exec_frictions = 0x7100BBED
+f_accostage_blend_coef = MATH_FloatBlend(f_accostage_blend_coef, 3, 4 * TIME_GetDt());
+ti_flag_orientation_done = 0;
+ti_flag_in_axe_done = 0;
+ti_flag_contre_le_quai = 0;
+tv_traction = v_accostage_pos - OBJ_PosGet();
+tv_traction.z = 0.0;
+if (COL_BestWallGaoGet(tv_traction, ti_best_gao_index) && MATH_VecDotProduct(@o_visual OBJ_SightGet(), v_accostage_sight) > 0.5)
+{
+    ti_flag_contre_le_quai = 1;
+}
+tf_dot_product = MATH_VecDotProduct(tv_traction, v_accostage_horizon);
+tv_traction_laterale = v_accostage_horizon * tf_dot_product;
+tv_traction_laterale *= 6.0;
+if (MATH_AbsFloat(tf_dot_product) < 0.2)
+{
+    ti_flag_in_axe_done = 1;
+}
+tf_speed_coef = MATH_FloatMin(2.0 + (f_speed / 20.0), 6.0);
+if (i_flag_real_water)
+{
+    tv_new_banking = v_normale_sol;
+}
+else
+{
+    f_angle += TIME_GetDt() * 0.785398 * MATH_FloatMax(f_speed / 8.0, 1.0);  // gold's constant; pi/4 rounded, not the nearest float
+    if (f_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+    {
+        f_angle -= 6.283185;  // gold's 2*pi
+    }
+    tf_coef = MATH_Sin(f_angle);
+    tv_new_banking = MATH_VecBlend(v_normale_sol, MATH_FloatSign(tf_coef) * @o_visual OBJ_HorizonGet(), MATH_AbsFloat(tf_coef) / (8.0 * tf_speed_coef));
+    tf_coef = MATH_Sin(f_angle * 2.0);
+    tv_new_banking = MATH_VecBlend(tv_new_banking, MATH_FloatSign(tf_coef) * @o_visual OBJ_SightGet(), MATH_AbsFloat(tf_coef) / (16.0 * tf_speed_coef));
+}
+tf_dot_product = MATH_VecDotProduct(OBJ_SightGet(), v_accostage_sight);
+if (tf_dot_product > 0.0)
+{
+    i_flag_gen_cam_allowed = 1;
+}
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_accostage_sight, f_accostage_blend_coef * TIME_GetDt()), cvector(0, 0, 1));
+@o_visual OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlend(@o_visual OBJ_BankingGet(), tv_new_banking, 6.0 * TIME_GetDt()));
+if (ti_flag_contre_le_quai && tf_dot_product > 0.984808)  // gold's constant; cos 10 degrees rounded, not the nearest float
+{
+    ti_flag_orientation_done = 1;
+}
+if (ti_flag_contre_le_quai && ti_flag_orientation_done && ti_flag_in_axe_done && !f_trappe_angle)
+{
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    DYN_TractionSet(v_water_force);
+    i_flag_accostage_done = 1;
+    f_speed = 0.0;
+    f_hor_speed = 0.0;
+    v_speed = OBJ_SightGet();
+    v_normalized_speed = v_speed;
+    v_hor_speed = v_speed;
+    v_normalized_speed = v_speed;
+    @"univers.oin" Perso_ID_pos[10] = OBJ_PosGet();  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[10] = OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[10] = @"univers.oin" world_ID;
+    @"univers.oin" Perso_ID_status[10] = 0;
+    old_aircraft_status = -1;
+}
+else
+{
+    tv_traction += MATH_VecNormalize(tv_traction) * 10.0;
+    DYN_TractionSet(tv_traction + tv_traction_laterale + v_water_force);
+}
+v_last_speed = v_speed;
+AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907

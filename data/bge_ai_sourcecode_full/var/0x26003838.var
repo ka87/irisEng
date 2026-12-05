@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int i_capa_activ = 128;
+optim int i_key = 2;
+int i_capa_active_vrai;
+text TXT_encart = text(1912604245, 177);  // flags 0xE6F5
+float f_delai_attente_autre_txt = 0.10000000149011612;  // flags 0xE6F5
+int i_text_ID_Carre = 22;  // flags 0xE6F5
+int i_main_actor_id = 10;  // flags 0xE6F5
+float f_duree_affichage_texte = 100000000.0;

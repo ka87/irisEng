@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (1036, 12594, 12595, 12596, 12597, 12598, 12599, 12600, 12601, 12602, 11010, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_targetdeplacement_entree_ = "ESS_12_in.gao";  // ESS_12_in.gao = 0x02000C14
+object des_targetdeplacement_sortie_ = "ESS_12_out.gao";  // ESS_12_out.gao = 0x3D004306
+object des_pos_camera = "CAM_RetourCourse.gao";  // CAM_RetourCourse.gao = 0x02001789
+float des_distance_je_rend_le_contr = 15.0;
+int des_numero_de_l_entree = 12;
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 25;
+float des_distance_je_change_de_map = 60.0;
+int des_vers_map_numero = 90;
+int des_sortie_cine_auto;

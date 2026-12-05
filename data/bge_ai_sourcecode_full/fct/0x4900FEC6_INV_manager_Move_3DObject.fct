@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector v;
+
+if (i_Obj3DType == 0 || o_CurObject == 0)
+{
+    return;
+}
+if (i_Obj3DType == 2 || (i_Obj3DType == 1 && i_Mode == 2))
+{
+    v = IO_JoyGetMove1();
+    if (MATH_AbsFloat(v.x) > 0.4 && MATH_AbsFloat(v.x) > MATH_AbsFloat(v.y))
+    {
+        @o_CurObject OBJ_RotateGlobalZ(3.0 * TIME_GetDt() * v.x);
+    }
+    if (MATH_AbsFloat(v.y) > 0.4 && MATH_AbsFloat(v.y) > MATH_AbsFloat(v.x))
+    {
+        @o_CurObject OBJ_RotateGlobalX(-3.0 * TIME_GetDt() * v.y);
+    }
+    if (i_Obj3DType == 2)
+    {
+        @o_CurObject OBJ_ZoomSet(f_Zoom / f_BVSize);
+    }
+    return;
+}
+if (i_Obj3DType == 3)
+{
+    return;
+}
+if (i_Obj3DType == 4)
+{
+    v = IO_JoyGetMove1();
+    if (MATH_AbsFloat(v.y) > 0.4)
+    {
+        if (v.y > 0.0)
+        {
+            v.y -= 0.4;
+        }
+        else
+        {
+            v.y += 0.4;
+        }
+        f_Zoom += v.y / 10.0;
+        if (f_Zoom > 2.0)
+        {
+            f_Zoom = 2.0;
+        }
+        else
+        {
+            if (f_Zoom < 0.5)
+            {
+                f_Zoom = 0.5;
+            }
+        }
+    }
+    @o_Photo OBJ_ZoomSet(f_Zoom);
+    return;
+}
+if (i_Obj3DType == 1)
+{
+    v = @o_Camera OBJ_PosGet() + (f_Zoom * @o_Camera OBJ_SightGet());
+    @o_CurObject OBJ_PosSet(v - v_BVCenter);
+    AI_Execute("INV_manager_Perso_Equip");  // INV_manager_Perso_Equip = 0x4901A4EC
+    return;
+}

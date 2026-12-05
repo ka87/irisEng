@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (GFX_Halo != -1)
+{
+    GFX_Setv(GFX_Halo, 21200, OBJ_PosGet());
+}
+if (GFX_Lightning_1 != -1)
+{
+    GFX_Setv(GFX_Lightning_1, 1200, OBJ_PosGet() + (MATH_RandFloat(f_amplitude_min, f_amplitude_max) * OBJ_BankingGet()));
+    GFX_Setv(GFX_Lightning_1, 1201, OBJ_PosGet() + (MATH_RandFloat(-f_amplitude_max, -f_amplitude_min) * OBJ_BankingGet()));
+}
+if (GFX_Lightning_2 != -1)
+{
+    GFX_Setv(GFX_Lightning_2, 1200, OBJ_PosGet() + (MATH_RandFloat(f_amplitude_min, f_amplitude_max) * OBJ_HorizonGet()));
+    GFX_Setv(GFX_Lightning_2, 1201, OBJ_PosGet() + (MATH_RandFloat(-f_amplitude_max, -f_amplitude_min) * OBJ_HorizonGet()));
+}
+if (GFX_Lightning_3 != -1)
+{
+    GFX_Setv(GFX_Lightning_3, 1200, OBJ_PosGet() + (MATH_RandFloat(f_amplitude_min, f_amplitude_max) * OBJ_SightGet()));
+    GFX_Setv(GFX_Lightning_3, 1201, OBJ_PosGet() + (MATH_RandFloat(-f_amplitude_max, -f_amplitude_min) * OBJ_SightGet()));
+}

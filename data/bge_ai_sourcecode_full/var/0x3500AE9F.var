@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 4 1 2 3
+
+float des_f_periode = 3.0;
+private float f_temps;
+private float f_m_prog;
+private float f_m_factor;
+
+function track2 = "Zyeux_Aleablink_zyab_init";  // Zyeux_Aleablink_zyab_init = 0x3500AE9C

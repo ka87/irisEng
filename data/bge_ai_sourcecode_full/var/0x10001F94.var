@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_zone1 = "EVT_ES3_Decollage.gao";  // flags 0x0684; EVT_ES3_Decollage.gao = 0x10001F93
+object des_o_actor_detec1 = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E

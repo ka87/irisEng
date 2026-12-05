@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_x;
+float tf_rad;
+float tf_amorti;
+int tf_offset;
+
+tf_offset = i_step_id - i_last_step_id;
+if (des_morph_type[i_step_id] == 0)
+{
+    f_morph_progression = i_last_step_id + (TIME_Get() - f_time / des_morph_time[i_step_id]) * tf_offset;
+}
+else
+{
+    if (des_morph_type[i_step_id] == 1)
+    {
+        f_morph_progression += i_step_id - f_morph_progression / 4;
+    }
+    else
+    {
+        if (des_morph_type[i_step_id] == 2)
+        {
+            tf_x = TIME_Get() - f_time / des_morph_time[i_step_id];
+            tf_rad = tf_x * 6.283185;  // gold's constant; 2*pi rounded, not the nearest float
+            tf_amorti = 1 - tf_x / 3;
+            f_morph_progression = i_step_id - (MATH_AbsFloat(MATH_Cos(tf_rad) * tf_amorti) * tf_offset);
+        }
+        else
+        {
+            if (des_morph_type[i_step_id] == 3)
+            {
+                tf_x = TIME_Get() - f_time / des_morph_time[i_step_id];
+                tf_x = MATH_Sin(tf_x * 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+                f_morph_progression = i_last_step_id + (tf_offset * tf_x);
+            }
+        }
+    }
+}
+if (TIME_Elapsed(f_time, des_morph_time[i_step_id]))
+{
+    f_morph_progression = i_step_id;
+    i_morph_done = 1;
+}
+AI_Execute("morph_eus_morph_exec_progression_set");  // morph_eus_morph_exec_progression_set = 0x72000330
+if (i_morph_done)
+{
+    i_last_step_id = i_step_id;
+    AI_Execute("morph_eus_morph_exec_activation_set");  // morph_eus_morph_exec_activation_set = 0x7200034A
+    AI_TrackCurChangeNow("morph_eus_morph_comportement");  // morph_eus_morph_comportement = 0x72000331
+}

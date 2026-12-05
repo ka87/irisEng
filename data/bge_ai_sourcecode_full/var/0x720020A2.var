@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 8 4 6 5 12 2 1 10 3 9 11 7
+
+object des_gameplay_manager;
+object des_o_ennemi[10];
+object des_o_ami[30];
+private int i_ennemi_nb;
+private int i_ami_nb;
+private int i_next_enemy_index;
+private int i_next_friend_index;
+private object ao_ami[31];
+private object ao_ami_cible[31];
+private object ao_ennemi[10];
+private object ao_ennemi_cible[10];
+private message m_msg;
+
+function track0 = "Dog_Fight_Manager_DFM_init";  // Dog_Fight_Manager_DFM_init = 0x720020A0

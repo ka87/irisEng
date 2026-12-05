@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+// declaration order: 14 9 12 16 18 7 15 13 17 20 5 1 3 10 4 11 19 21 8 6 2
+
+object des_planete_associe;  // flags 0x0008
+float des_rayon_planete;  // flags 0x0008
+float des_rayon_delta;  // flags 0x0008
+private float des_Prayon_planete_carre;
+private float des_Grayon_planete_carre;
+int des_je_fais_entree_de_map = 1;  // flags 0x000A
+int des_numero_de_l_entree;
+object des_perso_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_vers_entree_numero;  // flags 0x0008
+int des_vers_map_numero;  // flags 0x0008
+int des_i_fade_displayname;
+int Je_Suis_1_Entree_Radar;  // flags 0x000A
+int SF_Entree_Connue;  // flags 0x0008
+text Nom_De_L_Entree_Radar;  // flags 0x0008
+private int world_ID;
+private int world_key;
+private int i_get_map_id;  // flags 0x000B
+private function f_nextFn;
+private int i_flag_valid;
+private object o_pp_joy_actor;
+private int i_must_freeze_joy;  // flags 0x0003
+
+function track2 = "ES_planete_esp_enter_the_map";  // ES_planete_esp_enter_the_map = 0x7100BD2C

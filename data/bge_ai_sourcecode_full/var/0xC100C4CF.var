@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_object = -1;
+int des_SF_destroy_on_load = 3302;  // flags 0x0B8E
+int des_i_choix = 1;  // flags 0x0B45
+int des_generer_un_magnet;

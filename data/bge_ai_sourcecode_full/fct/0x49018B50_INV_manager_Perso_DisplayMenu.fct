@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int nb;
+int cur;
+int start;
+int str;
+int perso;
+color col;
+
+start = i_PersoOffset;
+nb = MATH_FloatMin(i_PersoNumber, 3.0);
+cur = 0;
+while (cur < nb)
+{
+    perso = i_PersoId[MATH_Modulo(cur + start, i_PersoNumber)];
+    if (perso >= 1000)
+    {
+        col = 0x4FFFFFFF;
+        perso -= 1000;
+        @ao_Case[cur] g_color_4 = ac_Color[6];
+    }
+    else
+    {
+        col = 0xFFFFFFFF;
+        ai_Slice2Case[5 + cur] = cur;
+        @ao_Case[cur] g_color_4 = ac_Color[1];
+    }
+    OBJ_TextSet(18, txt_Gen + (23 + perso));
+    OBJ_TextCharSet(2, cur, OBJ_TextCharGet(18, 0));
+    OBJ_TextColorSet(2, cur, 1, col);
+    cur++;
+}
+OBJ_TextCharFlagSet(2, 0, -1, 3);
+OBJ_TextSizeSet(2, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextSet(18, "");
+i_PersoNextBlink = 0;
+while (cur < i_PersoNumber)
+{
+    perso = MATH_Modulo(cur + start, i_PersoNumber);
+    if (i_PersoId[perso] < 1000)
+    {
+        i_PersoNextBlink = 1;
+        break;
+    }
+    cur++;
+}
+if (i_PersoNumber > 3)
+{
+    ai_Slice2Case[8] = 3;
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(0);
+    @o_ButtonNextPerso g_color_4 = ac_Color[1];
+}
+else
+{
+    ai_Slice2Case[8] = 1000;
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+    for (nb = i_PersoNumber; nb < 3; nb++)
+    {
+        ai_Slice2Case[5 + nb] = 1000;
+        @ao_Case[nb] g_color_4 = ac_Color[6];
+    }
+}

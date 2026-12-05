@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_look_interdit;
+object des_o_actor_zone1 = "HLP_HH_Perdu.gao";  // HLP_HH_Perdu.gao = 0x3500A27E
+float des_f_aire_visibilite = 1.0;
+text des_at_lignes_texte[5] = (text(3489672179, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_specialFlag_test2 = 2033;
+int des_i_inventaire_interdit;

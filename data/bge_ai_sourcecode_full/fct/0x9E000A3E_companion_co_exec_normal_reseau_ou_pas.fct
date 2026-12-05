@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_distance;
+vector tv_offset_leader;
+object to_startwp;
+object to_endwp;
+int ti_test_Capa;
+int ti_test_non_Capa;
+
+i_way_use_network = 0;
+v_way_currentpos = OBJ_PosGet();
+tv_offset_leader = @des_o_leader OBJ_PosGet() - v_way_currentpos;
+tf_distance = MATH_VecNorm(tv_offset_leader);
+if (OBJ_CapaTest(16384) != @des_o_leader OBJ_CapaTest(16384))
+{
+    tf_distance = 100;
+}
+if (tf_distance > 2 + 1)
+{
+    if (des_n_walk_network)
+    {
+        n_way_cur_network = des_n_walk_network;
+        ti_test_Capa = -1;
+        ti_test_non_Capa = 16384;
+        if (OBJ_CapaTest(16384))
+        {
+            ti_test_Capa = 16384;
+            ti_test_non_Capa = 0;
+        }
+        to_startwp = WAY_WPNearestOfOBJ(n_way_cur_network, ti_test_Capa, ti_test_non_Capa, 3);
+        if (!to_startwp)
+        {
+            if (ti_test_Capa == 16384)
+            {
+                ti_test_Capa = -1;
+                ti_test_non_Capa = 16384;
+            }
+            else
+            {
+                ti_test_Capa = 16384;
+                ti_test_non_Capa = 0;
+            }
+            to_startwp = WAY_WPNearestOfOBJ(n_way_cur_network, ti_test_Capa, ti_test_non_Capa, 3);
+        }
+        ti_test_Capa = -1;
+        ti_test_non_Capa = 16384;
+        if (@des_o_leader OBJ_CapaTest(16384))
+        {
+            ti_test_Capa = 16384;
+            ti_test_non_Capa = 0;
+        }
+        to_endwp = @des_o_leader WAY_WPNearestOfOBJ(n_way_cur_network, ti_test_Capa, ti_test_non_Capa, 3);
+        if (!to_endwp)
+        {
+            if (ti_test_Capa == 16384)
+            {
+                ti_test_Capa = -1;
+                ti_test_non_Capa = 16384;
+            }
+            else
+            {
+                ti_test_Capa = 16384;
+                ti_test_non_Capa = 0;
+            }
+            to_endwp = @des_o_leader WAY_WPNearestOfOBJ(n_way_cur_network, ti_test_Capa, ti_test_non_Capa, 3);
+        }
+        i_way_indice_wp = WAY_ShortWay(n_way_cur_network, ao_way_wp_list[0], to_startwp, to_endwp);
+        if (i_way_indice_wp > 1)
+        {
+            i_way_force_recompute = 1;
+            i_way_use_network = 1;
+        }
+    }
+}

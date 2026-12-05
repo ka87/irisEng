@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("WP_DetectSpoon2.gao", "WP_DetectSpoon3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0008; WP_DetectSpoon2.gao = 0x3D0042FD; WP_DetectSpoon3.gao = 0x3D004532
+int des_i_type_test = 1;

@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+vector tv_temp;
+object to_canal;
+object to_obj;
+int ti_act;
+int detect;
+
+to_obj = ANI_CanalObjectGet(0);
+@to_obj BV_MinSet(cvector(-0.15, -0.15, -0.15));
+@to_obj BV_MaxSet(cvector(0.15, 0.15, 0.15));
+tv_temp = MATH_VecNormalize(@des_o_retraite OBJ_PosGet() - OBJ_PosGet());
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 10 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_temp, cvector(0, 0, 1));
+ACT_ActionSet(2);
+msg = MSG_Get();
+AI_Execute("AR_ratblanc_rb_exec_detect");   // AR_ratblanc_rb_exec_detect = 0x3D001677
+if (i_detect || msg.msg_id == 37)
+{
+    ACT_ActionSet(3);
+    TIME_Wait(1.0);
+    AI_TrackCurChangeNow("AR_ratblanc_rb_retraite");   // AR_ratblanc_rb_retraite = 0x3D00166D
+}

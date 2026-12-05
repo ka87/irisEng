@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+// 3 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object des_o_actor_detected = 2;  // flags 0x3F0A
+vector des_v_sight = cvector(0.0, 0.0, 3.0);  // flags 0x3F5A
+int des_i_mode = 1;  // flags 0x3EC2
+object des_o_actor_sight = 2;  // flags 0x3EA1
+int des_i_auto_desactive = 1;  // flags 0x3F05
+int des_i_user_to_mario;  // flags 0x3ED3
+object des_o_actor_followed = 2;  // flags 0x3EC2
+int des_i_cut_enter = 1;  // flags 0x3F58
+int des_i_cut_leave = 1;  // flags 0x3F1B
+int des_i_can_look;
+int des_i_test_ground;

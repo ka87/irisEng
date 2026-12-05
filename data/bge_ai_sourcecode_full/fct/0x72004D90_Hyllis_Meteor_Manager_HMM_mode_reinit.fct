@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    f_time_start_wait = TIME_Get();
+    f_delai_before_reinit = MATH_RandFloat(120.0, 240.0);
+}
+if (2718 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    return;
+}
+OBJ_Reinit(1);

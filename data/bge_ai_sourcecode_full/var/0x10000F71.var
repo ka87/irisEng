@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_enterobj = "CAM_ES_6_Cible.gao";  // flags 0x615F; CAM_ES_6_Cible.gao = 0x10000F6F
+object des_o_actor_detected = "_PJ_Sally.gao";  // flags 0x6961; _PJ_Sally.gao = 0x71003F5A
+float des_f_idealdist = 4.0;  // flags 0x7461
+object des_o_visee_fromlautre = "CAM_ES_6.gao";  // flags 0x7478; CAM_ES_6.gao = 0x10000F70
+object des_o_visee_fromme = "CAM_ES_6_Cible.gao";  // CAM_ES_6_Cible.gao = 0x10000F6F

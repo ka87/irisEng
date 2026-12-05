@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_capa_activ = 128;
+int SF_destruction = 2187;  // flags 0x3C23
+text TXT_encart = text(1912604245, 154);  // flags 0x4000
+float f_delai_attente_autre_txt;
+object o_capa_activ = "_PJ_Camera_Speciale.gao";  // flags 0x0B7C; _PJ_Camera_Speciale.gao = 0x9E0007E2
+object o_zone = "Encart_Zoom.gao";  // Encart_Zoom.gao = 0x260034E7

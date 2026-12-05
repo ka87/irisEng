@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_offset_leader;
+vector tv_norm_offset;
+vector tv_cam_sight;
+float tf_distance;
+int ti_error;
+
+tv_offset_leader = @des_o_leader OBJ_PosGet() - v_way_currentpos;
+tf_distance = MATH_VecNorm(tv_offset_leader);
+if ((des_dist_optim + des_dist_toler) < tf_distance)
+{
+    tv_norm_offset = MATH_VecNormalize(tv_offset_leader);
+    tv_cam_sight = @"_PJ_Camera.gao" OBJ_SightGet();  // _PJ_Camera.gao = 0x71003F56
+    MATH_VecSetHorzNormalize(tv_cam_sight);
+    v_way_destpos = GRID_PosGet(@des_o_leader OBJ_PosGet()) - tv_norm_offset;
+    v_way_destpos.z = OBJ_PosGet().z;
+    ti_error = 0;
+}
+else
+{
+    if (des_dist_optim > tf_distance)
+    {
+        ti_error = 1;
+    }
+    else
+    {
+        ti_error = 0;
+    }
+}
+tv_offset_leader = v_way_destpos - v_way_currentpos;
+tv_offset_leader.z = 0;
+if (MATH_VecDotProduct(tv_offset_leader, tv_offset_leader) < 0.25)
+{
+    ti_error = 1;
+}
+if (ti_error)
+{
+    i_way_moving = 0;
+    AI_Execute("companion_co_exec_anim_arret");  // companion_co_exec_anim_arret = 0x6C00AA8F
+    return;
+}
+AI_Execute("companion_co_exec_normal_reseau_ou_pas");  // companion_co_exec_normal_reseau_ou_pas = 0x9E000A3E
+AI_Execute("companion_co_exec_normal_choix_anim");  // companion_co_exec_normal_choix_anim = 0x9E000A40

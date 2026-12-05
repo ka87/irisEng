@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_cine_type = 7;
+int des_i_HlpTxt_Interdit = 1;
+int des_i_SndMdf_Voix;
+object des_o_actor_capa1 = "_PNJ_grand_pretre.gao";  // _PNJ_grand_pretre.gao = 0xC1013B7D
+int des_i_capa_test1 = 32768;
+int des_i_blocage_joy = 1;
+float des_f_Fadergroup = 1.0;
+int i_sf_fade = 1;
+int des_i_specialFlag_test1 = 3695;

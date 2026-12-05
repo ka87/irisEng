@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int nb_cases_x = 4;
+int nb_cases_y = 1;  // flags 0x4040
+int SF_activation = 2719;

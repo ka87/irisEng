@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (10998, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x06C8
+object des_pos_militaire = "ZONE_occupation_companion_WP01.gao";  // flags 0xFFFF; ZONE_occupation_companion_WP01.gao = 0xC1009D1E
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xFFFF; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_play_snk_recup_disk = 1;  // flags 0xFFFF
+object des_pos_camera = "CAM_MDISK.gao";  // flags 0xFFFF; CAM_MDISK.gao = 0xC100A463
+object des_militaire = "_PJ_Militaire.gao";  // flags 0xFFFF; _PJ_Militaire.gao = 0x7100596B
+object des_pos_sally = "ES_Mdisk_153_SallyPos.gao";  // flags 0xFFFF; ES_Mdisk_153_SallyPos.gao = 0x26000603
+object des_pos_peyj = "ZONE_occupation_companion_WP01.gao";  // ZONE_occupation_companion_WP01.gao = 0xC1009D1E
+optim int i_play_snk_insert_disk;  // flags 0x0182
+private int des_mode_mdisk = 1;
+object des_mode_mdisk_put_here = "ES_Mdisk_disk.gao";  // ES_Mdisk_disk.gao = 0xC1009D44

@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_time;
+vector tv_temp;
+object to_temp;
+
+to_temp = VIEW_GetObject(0);
+tv_temp = @to_temp OBJ_PosGet() - OBJ_PosGet();
+tf_time = MATH_VecDotProduct(tv_temp, tv_temp);
+if (tf_time > des_f_sqrdist)
+{
+    OBJ_FlagInvisibleSet(1);
+}
+else
+{
+    OBJ_FlagInvisibleSet(0);
+    tf_time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+    if (tf_time > 5 && tf_time < 17)
+    {
+        OBJ_PagGeneratorFreqSet(1, des_f_freq);
+    }
+    else
+    {
+        OBJ_PagGeneratorFreqSet(1, 0);
+    }
+}

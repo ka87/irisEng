@@ -1,0 +1,155 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 145 model variable(s)
+
+// declaration order: 126 78 79 68 6 80 51 127 1 26 41 69 117 32 70 71 53 42 33 43 72 140 15 16 7 128 104 129 86 2 59 105 17 141 118 95 18 60 8 73 130 34 74 35 61 19 54 119 3 120 20 9 81 44 96 106 87 36 10 97 62 98 131 99 100 11 55 88 45 132 75 27 28 107 89 121 108 46 82 101 52 83 21 29 133 109 142 110 122 143 111 76 12 63 102 112 64 22 37 23 13 103 24 90 30 123 91 113 47 38 77 25 144 114 84 31 134 56 92 65 135 39 4 115 48 5 57 136 137 66 49 50 124 138 67 139 125 93 85 145 14 116 40 94 58
+
+private object o_alarme_perso_detecte;  // flags 0x0009
+private float f_alarme_timer_autooff = 8.0;  // flags 0x0009
+private float f_alarme_timer_start = -1.0;  // flags 0x0009
+private float f_reinit_time;  // flags 0x0009
+private float f_time_active_avancement_jeu;
+vector v_joy_camera;  // flags 0x0008
+private vector v_joy_camera_old;  // flags 0x0009
+private vector v_joy_camera_startblend;  // flags 0x0009
+vector v_joy_camera_normalized;  // flags 0x0008
+private vector v_joy_camera_normalized_old;  // flags 0x0009
+vector v_joy_camera_normalized_start;  // flags 0x0008
+private vector v_joy_cam_sight;  // flags 0x0009
+private vector v_joy_cam_sight_old;  // flags 0x0009
+float f_joy_norm;  // flags 0x0008
+private float f_joy_norm_startblend;  // flags 0x0009
+private float f_joy_norm_old;  // flags 0x0009
+private int i_joy_transition_en_cours;  // flags 0x0009
+private float f_joy_timeref;  // flags 0x0009
+private object o_joy_acteur;  // flags 0x0009
+int i_button_SpecialJustPressed[6];  // flags 0x0008
+int i_button_SpecialLongPress[6];  // flags 0x0008
+float f_button_time[6];  // flags 0x0008
+private object o_look_acteur;  // flags 0x0009
+private object o_pupille_acteur;  // flags 0x0009
+private object o_pupille_acteur_bis;  // flags 0x0009
+private float f_vitesse_suiviregard = 1.0;  // flags 0x0009
+private int i_tempint;  // flags 0x0009
+private object o_checkpoint;  // flags 0x0009
+private int i_blabla_priorite;  // flags 0x0009
+private object o_acteur_blabla_actif;  // flags 0x0009
+private int i_HlpTxt_Interdit;  // flags 0x000B
+private int i_HlpTxt_Interdit_old;  // flags 0x000B
+private object o_acteur_cine_actif;  // flags 0x0009
+private object o_acteur_cine_actif_back;
+private int i_flash_on;  // flags 0x000B
+private float f_flash_time;  // flags 0x0009
+private object o_objet_flash;
+object o_objet_FX[20];
+private object o_board_panel;
+private int i_snd_global_priority;
+private object o_snd_global_priority_object;
+private vector v_event_sound_pos[20];
+private float f_event_sound_size[20];
+private float f_event_sound_time[20];
+private object o_event_sound_actor[20];
+private int i_event_sound_nbr;
+private int i_event_sound_id[20];
+private int i_event_sound_next_id;
+private object o_targets[100];
+private vector v_targets_offset[100];
+private int i_targets_nb;
+private object o_locking_target;
+private object o_selected_target[10];
+private vector v_selected_target_offset[10];
+private int i_selected_target_nb;
+private vector v_reticule_visee;
+private int i_reticule_on;
+object o_eau_acteur;
+float f_eau_hauteurZ;
+object o_ciel_acteur;
+float f_ciel_hauteurZ;
+float Planetes_Rotations[50];
+float f_Hour_Set = -2.0;
+int i_mise_a_jour_des_SF;  // flags 0x0002
+int i_compagnon_qui_parle = -1;
+float f_mat_resistance[10];
+object o_cur_activator;
+int i_optim_nb_dialogue;
+int i_optim_nb_avancement;
+object ao_optim_dialogue[50];
+float f_fade_start_time;
+float f_fade_delay;
+int i_fade_priority;
+int i_mort_en_cours = -1;
+int i_mort_en_cours_old = -1;
+int i_CheckpointDesable;  // flags 0x0002
+float f_vol_mort = 1.0;
+private int i_Perso_ID_a_checker;  // flags 0x0009
+private int i_map_virtuelle;  // flags 0x0009
+private int des_i_numplanete;
+private int i_map_just_reset = 10;  // flags 0x0009
+private int i_nb_compagnon_en_suivi;  // flags 0x0009
+private int i_nb_compagnon_en_suivi_old;  // flags 0x0009
+private int i_id_compagnon_en_suivi;  // flags 0x0009
+private int i_id_compagnon_en_suivi_old;  // flags 0x0009
+private int i_snd_mm_instance[4];
+private float f_snd_mm_volume_ref[4];
+private float f_snd_mm_volume_tgt[4];
+private float f_snd_mm_volume_cur[4];
+private float f_snd_mm_vitessefade[4];
+private int i_ambiance_courante;
+private object o_ambiance_acteur;  // flags 0x0009
+private int i_nb_sfx_disp_addmat_users;
+private int i_nb_sfx_disp_revelateur_user;
+color c_fade_color_1 = 0xFFFFFFFF;
+color c_fade_color_2 = 0x00FFFFFF;
+private float f_enterprise_speed_max;
+private vector v_alarme_pos;  // flags 0x0009
+private object o_musique_fight_list[20];
+private int i_fight_action;
+private float f_game_speed = 1.0;
+private float f_cheat_speed = 1.0;
+private float f_old_game_speed = -1.0;
+private float f_old_old_game_speed = -1.0;
+private int i_projectile_ami_nbr;
+private object oa_projectile_ami[10];
+private float f_dist_mine;
+private object o_actor_texte[5];
+private object o_tesla_recepteur[20];
+private int i_nb_tesla_recepteurs;
+private message m_msg;
+private float f_time_reinit;
+private object ao_list_of_modelooktarget[50];
+private int i_nbr_of_modelooktarget;
+private vector v_Perso_ID_actor_stockage_pos[12];
+private vector v_Perso_ID_actor_stockage_sig[12];
+private int i_nb_materia_around_sally;
+private float f_last_materia;
+private vector ao_actors_pos[12];
+private vector ao_actors_sight[12];
+private int i_mode_matrix;  // flags 0x0003
+private int i_mode_matrix_old;  // flags 0x0003
+private object o_mode_matrix_acteur;
+private object o_mode_uppercuted_acteur;
+private int i_mode_matrix_aborted;  // flags 0x0003
+private object o_dernier_garde_en_alarme;
+private object o_dernier_garde_en_recherche;
+private float f_sally_dernier_paf;
+private object o_sally_baton_intro;
+vector v_joy_camera_pour_blend;
+private int i_nb_SFX_Explosion_Fire_SND;
+private int i_Domz_Attack_Boat_Shoot_NB;
+private object o_micro;
+private int i_sens = 1;  // flags 0x0009
+private object ao_vaisseau_pote[50];
+private int i_nb_vaisseau_pote;
+private int i_freeze_joy;  // flags 0x0003
+private float f_crochax_DT = -1.0;
+private int i_exit_the_map;  // flags 0x0003
+private object o_compagnon_talk;
+private object o_aircraft_col;
+private int i_nb_materia_on;
+private float f_joy_min;
+private int i_disable_hysteresis;
+float time_screen_saver;
+
+function track1 = "Global_glob_reflex";  // Global_glob_reflex = 0x7100BD05
+function track2 = "Global_glob_init";  // Global_glob_init = 0x71003B28

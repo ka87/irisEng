@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (SF_a_tester > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_a_tester);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf != i_son_qd_SF_a_vrai)
+{
+    SND_MdFStop(-1);
+    AI_TrackCurChange("Snd_mdf_SF_snd_mdf_stop");  // Snd_mdf_SF_snd_mdf_stop = 0x26000233
+}

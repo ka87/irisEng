@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_old_capa = 0;
+OBJ_CustomBitsSet(256, 0);
+o_manager = o_occupation_dest.des_object1;
+i_safe_nbr = WAY_NetFill(@o_manager g_network_0, 0, o_safe_list[0]);
+i_attente_nbr = WAY_NetFill(@o_manager g_network_4, 0, o_attente_list[0]);
+o_le_loup = @o_manager g_object_8;
+if (o_le_loup)
+{
+    @o_manager g_object_C[@o_manager g_int_60] = OBJ_Me();
+    @o_manager g_int_60++;
+    AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_loup_nargue");  // Gam_emploi_du_temps_edt_occupation_loup_nargue = 0x2600004D
+}
+else
+{
+    @o_manager g_object_8 = OBJ_Me();
+    o_le_loup = OBJ_Me();
+    AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_loup_attentejoueur");  // Gam_emploi_du_temps_edt_occupation_loup_attentejoueur = 0x26000049
+}

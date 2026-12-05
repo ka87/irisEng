@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object o_players_cine[15] = ("CINE_REVEIL_JADE.gao", "CINE_WAF_FUITE_EVENT.gao", "CINE_FACTURE_PAYEE.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // CINE_REVEIL_JADE.gao = 0x3500BBDE; CINE_WAF_FUITE_EVENT.gao = 0x100026B3; CINE_FACTURE_PAYEE.gao = 0x3500BCEC

@@ -1,0 +1,107 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_time_cercle;
+vector tv_pos;
+vector tv_temp;
+vector tv_pivot_pos;
+
+if (des_f_quantite_energie == -1.0)
+{
+    OBJ_ZoomSet(MATH_FloatMax(OBJ_ZoomGet() - (TIME_GetDt() * 1.0), 0.00001));
+    if (!i_face_de_mort)
+    {
+        if (o_afterrec_gao == @"univers.oin" Perso_ID_actor[8])  // univers.oin = 0x71003FF9
+        {
+            OBJ_PosSet(@o_sally_sac OBJ_PosGet());
+        }
+        else
+        {
+            tv_pos = @o_afterrec_gao OBJ_PosGet();
+            tv_pos += cvector(0.0, 0.0, 1.5);
+            OBJ_PosSet(tv_pos);
+        }
+        if (o_afterrec_gao != "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+        {
+            XMEN_OnOff(-1, 0);
+        }
+    }
+}
+else
+{
+    if (i_tourne)
+    {
+        if (o_afterrec_gao == @"univers.oin" Perso_ID_actor[8])  // univers.oin = 0x71003FF9
+        {
+            if (!f_time_init_tourne)
+            {
+                f_time_init_tourne = TIME_Get();
+                v_rot_vector = OBJ_PosGet() - @o_afterrec_gao OBJ_PosGet();
+                v_rot_vector.z = 0.0;
+                f_rayon_tourne = MATH_VecNorm(v_rot_vector);
+                f_rayon_tourne_init = f_rayon_tourne;
+            }
+            OBJ_ZoomSet(MATH_FloatMax(OBJ_ZoomGet() - (TIME_GetDt() * 4.0), 0.5));
+            f_blend_tourne = MATH_FloatMin(f_blend_tourne + (15.0 * TIME_GetDt()), f_rot_speed);
+            tf_time_cercle = f_blend_tourne * TIME_GetDt() * i_rot_sens;
+            v_rot_vector = MATH_VecRotate(v_rot_vector, cvector(0, 0, 1.0), tf_time_cercle);
+            tv_pos = @o_sally_sac OBJ_PosGet() + v_rot_vector;
+            OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), tv_pos, 8.0 * TIME_GetDt()));
+            f_rayon_tourne = MATH_FloatMax(f_rayon_tourne - ((f_blend_tourne + 1.0 / 3.0) * TIME_GetDt()), 0.1);
+            MATH_VecSetNorm(v_rot_vector, f_rayon_tourne);
+            if (f_rayon_tourne <= 0.1)
+            {
+                des_f_quantite_energie = -1.0;
+            }
+        }
+        else
+        {
+            tv_pivot_pos = @o_afterrec_gao OBJ_PosGet();
+            tv_pivot_pos += @o_afterrec_gao OBJ_BankingGet() * 1.5;
+            if (!f_time_init_tourne)
+            {
+                f_time_init_tourne = TIME_Get();
+                v_rot_vector = OBJ_PosGet() - tv_pivot_pos;
+                f_rayon_tourne = MATH_VecNorm(v_rot_vector);
+                f_rayon_tourne_init = f_rayon_tourne;
+                f_blend_tourne = 0.0;
+            }
+            OBJ_ZoomSet(MATH_FloatMax(OBJ_ZoomGet() - (TIME_GetDt() * 3.0), 0.5));
+            f_blend_tourne = MATH_FloatBlend(f_blend_tourne, 10.0, 0.5 * TIME_GetDt());
+            tv_temp = MATH_VecBlend(@o_afterrec_gao OBJ_BankingGet(), @o_afterrec_gao OBJ_SightGet(), 0.75);
+            tv_temp = MATH_VecBlend(tv_temp, i_rot_sens * @o_afterrec_gao OBJ_HorizonGet(), 0.5);
+            v_rot_vector = MATH_VecBlendRotate(v_rot_vector, tv_temp, f_blend_tourne * TIME_GetDt());
+            f_rayon_tourne = MATH_VecNorm(v_rot_vector);
+            tv_pos = tv_pivot_pos;
+            tv_pos += v_rot_vector;
+            OBJ_PosSet(tv_pos);
+            if (f_rayon_tourne <= 1.2)
+            {
+                des_f_quantite_energie = -1.0;
+                SND_RequestPlayRandomFreq(1, -1.0, 0.99, 1.01);
+            }
+        }
+    }
+    else
+    {
+        OBJ_RotateGlobalY(2.0 * TIME_GetDt());
+        if (!MATH_VecNullEpsilon(v_pos_sol))
+        {
+            f_oscosol_angle += f_oscosol_speed * TIME_GetDt();
+            if (f_oscosol_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+            {
+                f_oscosol_angle -= 6.283185;  // gold's 2*pi
+            }
+            if (o_afterrec_gao == @"univers.oin" Perso_ID_actor[8])  // univers.oin = 0x71003FF9
+            {
+                OBJ_PosSet(v_pos_sol + cvector(0.0, 0.0, -0.125 * MATH_Sin(f_oscosol_angle)));
+            }
+            else
+            {
+                OBJ_PosSet(v_pos_sol + cvector(0.0, 0.0, -2.0 * MATH_Sin(f_oscosol_angle)));
+            }
+        }
+    }
+}
+i_nb_materia = @"GST_Global.gao" i_nb_materia_around_sally;  // GST_Global.gao = 0x710047BC

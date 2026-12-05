@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_temp;
+
+local_int_14 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_10 = 0; local_int_10 < @"INV_manager.gao" i_Animals_Nb; local_int_10++)
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_10] == OBJ_Me())
+        {
+            break;
+        }
+    }
+    if (local_int_10 == @"INV_manager.gao" i_Animals_Nb)
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (i_MapEtage << 8) + 29;
+        @"INV_manager.gao" i_Animals_Nb++;
+    }
+}
+if (i_snd_marche != -1)
+{
+    SND_Destroy(i_snd_marche);
+}
+i_snd_marche = SND_Request(0, 402653184);
+if (TIME_Elapsed(f_arrivee, f_rand_bouge))
+{
+    f_rand_bouge = MATH_RandFloat(1, 2);
+    i_cpt_bouge++;
+    f_arrivee = TIME_Get();
+    if (i_cpt_bouge == 3)
+    {
+        v_dest_pos = OBJ_PosInitGet();
+        i_cpt_bouge = 0;
+    }
+    else
+    {
+        tv_temp.x = MATH_RandFloat(-f_max_debat, f_max_debat);
+        tv_temp.y = MATH_RandFloat(-f_max_debat, f_max_debat);
+        tv_temp.z = 0;
+        v_dest_pos = OBJ_PosGet() + tv_temp;
+    }
+    AI_TrackCurChangeNow("AR_tickpoil_art_marche");  // AR_tickpoil_art_marche = 0x3D0030F2
+}
+to_obj = AI_MainActorGet(0);
+tv_temp = OBJ_PosInitGet() - @to_obj OBJ_PosGet();
+if (MATH_VecNorm(tv_temp) < f_dist - 2)
+{
+    i_fuite = 1;
+    v_dest_pos = @o_fuite OBJ_PosGet();
+    AI_TrackCurChangeNow("AR_tickpoil_art_marche");
+}

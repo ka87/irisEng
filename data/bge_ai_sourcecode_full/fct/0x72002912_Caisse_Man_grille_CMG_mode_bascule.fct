@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_last_grav_pos;
+vector tv_new_banking;
+vector tv_me_to_grav;
+vector tv_my_pos;
+vector tv_vec_limit;
+vector tv_vec_limit_2;
+vector tv_grav_force;
+float tf_dot_product;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    v_grav_pos = OBJ_PosGet() + (OBJ_BankingGet() * des_f_pont_length);
+    v_grav_speed = OBJ_HorizonGet() * des_f_init_speed;
+}
+if (!OBJ_CapaTest(256))
+{
+    AI_TrackCurChangeNow("Caisse_Man_grille_CMG_mode_wait");   // Caisse_Man_grille_CMG_mode_wait = 0x72002941
+}
+tv_my_pos = OBJ_PosGet();
+tv_last_grav_pos = v_grav_pos;
+tv_grav_force = cvector(0, 0, des_f_gravity) * TIME_GetDt();
+v_grav_speed += tv_grav_force;
+v_grav_speed -= v_grav_speed * (des_f_friction * TIME_GetDt());
+v_grav_pos += v_grav_speed * TIME_GetDt();
+v_grav_pos -= MATH_VecDotProduct(v_grav_pos - tv_my_pos, OBJ_SightGet()) * OBJ_SightGet();
+tv_me_to_grav = v_grav_pos - tv_my_pos;
+MATH_VecSetNormalize(tv_me_to_grav);
+v_grav_pos = tv_my_pos + (tv_me_to_grav * des_f_pont_length);
+if (des_o_wp_limit_pont)
+{
+    tv_vec_limit = @des_o_wp_limit_pont OBJ_PosGet() - tv_my_pos;
+    tv_vec_limit -= OBJ_SightGet() * MATH_VecDotProduct(tv_vec_limit, OBJ_SightGet());
+    MATH_VecSetNormalize(tv_vec_limit);
+    tv_vec_limit_2 = MATH_VecCrossProduct(OBJ_SightGet(), tv_vec_limit);
+    if (MATH_VecDotProduct(tv_me_to_grav, tv_vec_limit_2) < 0)
+    {
+        v_grav_pos = tv_my_pos + (tv_vec_limit * des_f_pont_length);
+        tf_dot_product = MATH_AbsFloat(MATH_VecDotProduct(v_grav_speed, tv_vec_limit_2));
+        if (tf_dot_product > MATH_AbsFloat(MATH_VecDotProduct(tv_grav_force, tv_vec_limit_2)))
+        {
+            v_grav_speed = (tf_dot_product * des_f_rebound_friction) * tv_vec_limit_2;
+        }
+        else
+        {
+            AI_TrackCurStop();
+        }
+    }
+    else
+    {
+        v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+    }
+}
+else
+{
+    v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+}
+tv_new_banking = v_grav_pos - tv_my_pos;
+MATH_VecSetNormalize(tv_new_banking);
+OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);

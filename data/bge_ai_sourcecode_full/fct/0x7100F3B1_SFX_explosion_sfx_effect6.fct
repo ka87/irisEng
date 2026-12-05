@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX = GFX_Add(9);
+GFX_FlagSet(GFX, 0, 1);
+GFX_FlagSet(GFX, 2, 1);
+GFX_MaterialSet(GFX, o_sfx_explode, 2);
+GFX_Setf(GFX, 9000, 3.141593);  // gold's constant; pi rounded, not the nearest float
+GFX_Setf(GFX, 9001, 2.0 * f_size_coef);
+GFX_Setf(GFX, 9002, 4.0 * f_size_coef);
+GFX_Setf(GFX, 9004, 5.0 * f_size_coef);
+GFX_Setf(GFX, 9005, 0.1);
+GFX_Setf(GFX, 9006, 2.0);
+GFX_Setf(GFX, 9007, 5.0);
+GFX_Setf(GFX, 9008, 0);
+GFX_Seti(GFX, 9100, (1.0 + 5.0) * Detail);
+GFX_Seti(GFX, 9102, 9);
+GFX_Setv(GFX, 9200, FFR);
+GFX_Setv(GFX, 9201, OBJ_SightGet());
+GFX_Setv(GFX, 9202, cvector(0, 0, -0.5 * OoSpeedcoef));

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_CoteGarde.gao";  // SND_Ambiance_CoteGarde.gao = 0x26000E17
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_play_snk_recup_disk = 1;
+object des_mode_mdisk_regarde_la = "LD_LMDisk_Texte@c138dcc.gao";  // LD_LMDisk_Texte@c138dcc.gao = 0x02006D18
+int des_Carte_Etage = 1;
+int des_entree_cine_auto;
+object des_pos_camera = "ES_SAVE_01_01_cam_init@c138e54.gao";  // ES_SAVE_01_01_cam_init@c138e54.gao = 0x02006D19
+int des_numero_de_l_entree = 41;  // flags 0x0C27
+int i_play_snk_insert_disk;  // flags 0x3F00
+int des_mode_mdisk = 1;
+object des_mode_mdisk_put_here = "ES_SAVE_01_01_mdisk_put@c138edc.gao";  // ES_SAVE_01_01_mdisk_put@c138edc.gao = 0x02006D1A
+int des_sortie_cine_auto;

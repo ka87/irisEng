@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+private int des_i_control_axis = 1;  // flags 0x0087
+private float des_f_focale = 1.2999999523162842;  // flags 0x008D
+save private vector des_v_sight = cvector(0.0, -2.0, 2.0);  // flags 0x0097
+save private int des_i_mode = 2;  // flags 0x009D
+reinit private int des_i_control_Z = 1;  // flags 0x00A7
+save private optim float des_f_idealdist = 7.0;  // flags 0x019D
+reinit optim object des_o_actor_sight = "CAM_infiltration_target.gao";  // flags 0x01A6; CAM_infiltration_target.gao = 0xC101400F
+reinit private optim int des_i_auto_desactive = 1;  // flags 0x01AF
+save reinit private optim int des_i_axis_sens;  // flags 0x01B5
+saveal private optim int des_i_user_to_mario;  // flags 0x01C1
+saveal private optim int des_i_proj_gen = 1;  // flags 0x01C7
+saveal private optim int des_i_user_ctrl = 1;  // flags 0x01CD
+int des_i_user_cut = 1;

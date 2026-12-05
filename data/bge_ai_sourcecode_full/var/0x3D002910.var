@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object o_perle_dist = "WP_Perle_Pos.gao";  // flags 0x7574; WP_Perle_Pos.gao = 0x26002925
+saveal reinit private object o_pag_tir = "PAG_Tir.gao";  // flags 0x0065; PAG_Tir.gao = 0x3D0029FA
+network o_vala = "waylink_NET_MonstroBas01.gao";  // flags 0x5F66; waylink_NET_MonstroBas01.gao = 0x3D002900
+object o_tige = "MonstroTige.gao";  // flags 0x6172; MonstroTige.gao = 0x3D002934
+saveal reinit private object o_monstro_plante = "PNJ_Monstroplante.gao";  // flags 0x0073; PNJ_Monstroplante.gao = 0x260028C7
+object o_checkpoint_bas = "ES_CheckPoint.gao";  // flags 0x6564; ES_CheckPoint.gao = 0x3D002A29
+object o_text_intro = "HLP_Txt_Intro.gao";  // flags 0x6F00; HLP_Txt_Intro.gao = 0x3D00333A
+object o_faisceau = "faisceau_delamort@4122c28.gao";  // flags 0x5F63; faisceau_delamort@4122c28.gao = 0x3D0029EC
+object o_zde_bas = "WP_ZdeBas.gao";  // flags 0x6500; WP_ZdeBas.gao = 0x3D002FD7
+saveal reinit private object o_prison_1 = "MontroPrison1.gao";  // flags 0x0073; MontroPrison1.gao = 0x3D0028EA
+int des_i_type = 1;  // flags 0x736F
+save reinit object o_txt_peyj = "TXT_Peyj.gao";  // flags 0x0032; TXT_Peyj.gao = 0x9E001C8C
+object o_perle = "WP_Perle_intro.gao";  // flags 0x5F6F; WP_Perle_intro.gao = 0x020045AB
+object o_pag = "PAG_Monstro.gao";  // flags 0x6973; PAG_Monstro.gao = 0x3D0029DD
+object o_musique_fight = "SND_phase_2.gao";  // SND_phase_2.gao = 0xBD0001C1

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_snd_motor_loop != -1)
+{
+    SND_Destroy(i_snd_motor_loop);
+    i_snd_motor_loop = -1;
+}
+if (i_snd_reactor_loop != -1)
+{
+    SND_Destroy(i_snd_reactor_loop);
+    i_snd_reactor_loop = -1;
+}
+if (i_snd_frottement != -1)
+{
+    SND_Destroy(i_snd_frottement);
+    i_snd_frottement = -1;
+}

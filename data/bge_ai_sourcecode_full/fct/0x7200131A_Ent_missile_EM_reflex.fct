@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_paf_inerte;
+
+if (!des_o_target || (des_f_life_time > 0 && TIME_Elapsed(f_time_start, des_f_life_time)))
+{
+    f_time_start = TIME_Get();
+    COL_ColSetActivationSet(0, -1);
+    AI_TrackChange(2, "Ent_missile_EM_disparition");  // Ent_missile_EM_disparition = 0x72001317
+    AI_TrackCurStop();
+    return;
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_paf_inerte = m_msg.msg_int1 & 7;
+        if (ti_paf_inerte > 5)
+        {
+            f_time_start = TIME_Get();
+            COL_ColSetActivationSet(0, -1);
+            AI_TrackChange(2, "Ent_missile_EM_disparition");  // Ent_missile_EM_disparition = 0x72001317
+            AI_TrackCurStop();
+            return;
+        }
+    }
+    m_msg = MSG_Get();
+}

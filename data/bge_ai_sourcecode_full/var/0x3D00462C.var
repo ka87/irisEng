@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_etage;  // flags 0x4316
+object des_o_wp_of_net = "NET_worm00.gao";  // NET_worm00.gao = 0x3D004630

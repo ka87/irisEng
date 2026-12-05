@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_bouffable;  // flags 0x9F8F
+int des_i_type_magnet = -1;  // flags 0x6479
+int des_i_poussable = 1;  // flags 0xCAC1
+int des_i_force_necessaire = 2;  // flags 0xAFAF
+int SV_objet_position_ID = 9;  // flags 0x4B6B
+int i_snd_freq1 = 14000;  // flags 0xFBEC
+int i_snd_freq2 = 200;  // flags 0xE4B3
+object des_tagoff_si_capaswich = "LD_OBJ_passe_medusa_5_1_iCOL.gao";  // flags 0x2626; LD_OBJ_passe_medusa_5_1_iCOL.gao = 0xD90064CF
+int des_i_VertPasVert;

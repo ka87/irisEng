@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_camera;
+float tf_coef;
+float tf_dot_product;
+vector tv_pos;
+
+if (i_flag_already_dead)
+{
+    return;
+}
+if (i_current_mode == 0 && i_mode_phase)
+{
+    if (GFX_Flash == -1)
+    {
+        GFX_Flash = GFX_Add(18);
+        GFX_MaterialSet(GFX_Flash, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_FlagSet(GFX_Flash, 2, 1);
+        GFX_Setf(GFX_Flash, 18010, 3.0);
+        GFX_Setf(GFX_Flash, 18012, 10000.0);
+        GFX_Setf(GFX_Flash, 18000, 0.1);
+        GFX_Setf(GFX_Flash, 18001, 8.0);
+        GFX_Setf(GFX_Flash, 18002, 16.0);
+        GFX_Setf(GFX_Flash, 18003, 2.0);
+        GFX_Setf(GFX_Flash, 18004, 4.0);
+        GFX_Setf(GFX_Flash, 18005, 0.75);
+        GFX_Setf(GFX_Flash, 18006, 6.0);
+        GFX_Setf(GFX_Flash, 18007, 12.0);
+        GFX_Setf(GFX_Flash, 18008, 1.5);
+        GFX_Setf(GFX_Flash, 18009, 3.0);
+        GFX_Setf(GFX_Flash, 18011, 5.0);
+        GFX_Seti(GFX_Flash, 18101, 16);
+        GFX_Seti(GFX_Flash, 18103, 8);
+        GFX_Seti(GFX_Flash, 18100, 1);
+    }
+    to_camera = VIEW_GetObject(0);
+    tv_pos = OBJ_PosGet();
+    tv_pos += OBJ_BankingGet() * 2.3;
+    tv_pos += OBJ_SightGet() * 2.5;
+    tv_pos += OBJ_HorizonGet() * 2.5;
+    DBG_RenderVector(tv_pos, OBJ_SightGet() * 5.0, 65535);
+    GFX_Setv(GFX_Flash, 18200, tv_pos);
+    GFX_Setf(GFX_Flash, 18013, 30.0);
+    tf_dot_product = MATH_VecDotProduct(OBJ_SightGet(), -@to_camera OBJ_SightGet());
+    tf_dot_product = MATH_FloatMax(tf_dot_product, 0.0);
+    tf_coef = tf_dot_product;
+    GFX_Seti(GFX_Flash, 18102, COLOR_Blend(0, 2113600, tf_coef));
+}
+else
+{
+    if (GFX_Flash != -1)
+    {
+        if (TIME_Elapsed(f_time_phase, 0.5))
+        {
+            GFX_Del(GFX_Flash);
+            GFX_Flash = -1;
+        }
+        else
+        {
+            tf_coef = (TIME_Get() - f_time_phase) / 0.5;
+            to_camera = VIEW_GetObject(0);
+            tv_pos = OBJ_PosGet();
+            tv_pos -= OBJ_BankingGet() * 3.9;
+            tv_pos += OBJ_SightGet() * 8.0;
+            tv_pos += OBJ_HorizonGet() * 0.9;
+            GFX_Setv(GFX_Flash, 18200, tv_pos);
+            GFX_Setf(GFX_Flash, 18013, 30.0);
+            tf_dot_product = MATH_VecDotProduct(OBJ_SightGet(), -@to_camera OBJ_SightGet());
+            tf_dot_product = MATH_FloatMax(tf_dot_product, 0.0);
+            tf_coef *= 1.0 - tf_dot_product;
+            GFX_Seti(GFX_Flash, 18102, COLOR_Blend(4210752, 0, tf_coef));
+        }
+    }
+}

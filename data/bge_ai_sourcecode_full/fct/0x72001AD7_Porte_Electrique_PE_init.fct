@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+COL_LODSet(1, 1);
+DYN_On();
+DYN_FlagsSet(4 + 131072 + 32768 + 16777216, 0);  // gold folds to 0x1028004
+DYN_GravitySet(cvector(0, 0, des_f_gravity));
+DYN_FrictionSet(des_f_friction);
+AI_TrackCurChangeNow("Porte_Electrique_PE_comportement");  // Porte_Electrique_PE_comportement = 0x72001AD8

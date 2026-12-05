@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_SF_dois_je_m_activer = 1007;  // flags 0x000C
+save private float des_f_coef_volume = 0.699999988079071;  // flags 0x0017
+reinit private int des_i_nb_kick_for_break = -1;  // flags 0x0023
+save reinit private text des_t_action = text(2650800130, 1);  // flags 0x0033
+save reinit private int des_mode_info = 1;  // flags 0x003B
+saveal int des_i_action = 22;  // flags 0x004C
+int des_i_evt_cycle = 1;

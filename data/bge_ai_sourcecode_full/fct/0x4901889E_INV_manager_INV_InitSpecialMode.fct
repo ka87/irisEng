@@ -1,0 +1,174 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int status;
+int equip;
+int saveobject;
+
+i_ModeValue = 0;
+if (i_Mode == 1 || i_Mode == 8)
+{
+    i_SpiralMode = 0;
+    i_NoEffect = 1;
+    AI_Execute("INV_manager_Spiral_Init");  // INV_manager_Spiral_Init = 0x4900FEBC
+    if (i_Mode == 1)
+    {
+        return;
+    }
+}
+if (i_Mode == 10)
+{
+    i_SelPerso = 8;
+    i_Mode = 2;
+    i_SubMode = 10;
+}
+if (i_Mode == 17)
+{
+    i_ModeValue = 1;
+    AI_Execute("INV_manager_Options_Init");  // INV_manager_Options_Init = 0x4901C2ED
+    return;
+}
+if (i_Mode == 2 && (i_SelObject != -1 && i_Technology > 0))
+{
+    if (i_SubMode == 0)
+    {
+        i_SubMode = 2;
+    }
+    if (i_SelObject >= 1100)
+    {
+        @"univers.oin" objet_valeur1[27] = i_SelObject - 1100;  // univers.oin = 0x71003FF9
+        i_SelObject = 27;
+    }
+    push(1);
+    push(i_SelPerso);
+    AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+    i_MenuHistNb = 2;
+    ai_MenuHist[0] = i_SelPerso;
+    AI_Execute("INV_manager_Object_Init");  // INV_manager_Object_Init = 0x490188A7
+    return;
+}
+if (i_Mode == 5)
+{
+    i_MenuHistNb = 2;
+    ai_MenuHist[0] = 8;
+    if (i_LastMissionPhoto < 0 || i_LastMissionPhoto >= 90)
+    {
+        i_LastMissionPhoto = 0;
+    }
+    i_SelPhoto = i_LastMissionPhoto;
+    if (i_LastMissionPhoto < 70)
+    {
+        i_SelMission = 4;
+    }
+    else
+    {
+        if (i_LastMissionPhoto < 85)
+        {
+            i_SelMission = 1;
+        }
+        else
+        {
+            i_SelMission = 0;
+        }
+    }
+    i_SelPhoto = i_LastMissionPhoto;
+    AI_Execute("INV_manager_Mission_Params");  // INV_manager_Mission_Params = 0x49018B78
+    i_SelPhoto = i_LastMissionPhoto;
+    i_ModeValue = 1;
+    AI_Execute("INV_manager_MissionPhoto_Init");  // INV_manager_MissionPhoto_Init = 0x4901B293
+    return;
+}
+if (i_Mode == 24 || i_Mode == 6 || (i_Mode == 3 || i_Mode == 27))
+{
+    if (i_Mode == 27)
+    {
+        i_Locked = 1;
+        IO_JoyFreeze(0xFFFFFFFF);
+        i_Aide_Page = 2;
+    }
+    if (i_Mode == 3)
+    {
+        i_Aide_Page = 2;
+    }
+    else
+    {
+        if (i_Mode == 6)
+        {
+            i_Aide_Page = 0;
+        }
+    }
+    if (i_Mode != 27)
+    {
+        i_Mode = 6;
+    }
+    i_NoEffect = 1;
+    if (i_Aide_Page == 0)
+    {
+        i_CurCase = 5;
+    }
+    else
+    {
+        i_CurCase = 4;
+    }
+    i_ModeValue = 1;
+    AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+    return;
+}
+if (i_Mode == 14 || i_Mode == 13)
+{
+    ai_MenuHist[0] = 10000 + 5;
+    i_MenuHistNb = 2;
+    i_ModeValue = 1;
+    if (i_Mode == 13)
+    {
+        i_Technology = -1;
+    }
+    AI_Execute("INV_manager_File_Init");  // INV_manager_File_Init = 0x4901BA56
+    return;
+}
+if (i_Mode == 19)
+{
+    AI_Execute("INV_manager_Pognes_Init");  // INV_manager_Pognes_Init = 0x4901C2DF
+    return;
+}
+if (i_Mode == 20)
+{
+    i_PhotoType = 101;
+    i_SelMission = -1;
+    i_SubMode = i_LastAlbumPhoto;
+    AI_Execute("INV_manager_MissionPhoto_Init");  // INV_manager_MissionPhoto_Init = 0x4901B293
+    return;
+}
+if (i_Mode == 21)
+{
+    i_PhotoType = 100;
+    i_SelMission = -1;
+    i_SubMode = i_LastAlbumPhoto;
+    AI_Execute("INV_manager_MissionPhoto_Init");  // INV_manager_MissionPhoto_Init = 0x4901B293
+    return;
+}
+if (i_Mode == 25)
+{
+    AI_TrackChange(0, "INV_manager_Cheat_Init");  // INV_manager_Cheat_Init = 0x4901C08C
+    return;
+}
+i_NoEffect = 1;
+AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+if (i_CurCase < 3)
+{
+    i_CurCase = -1;
+    AI_Execute("INV_manager_Perso_Select");  // INV_manager_Perso_Select = 0x49018B52
+}
+AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+i_NoEffect = 0;
+i_UpdateMenu = 0;
+if (i_Technology >= 0)
+{
+    push(1);
+    push(i_SelPerso);
+    AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+}
+AI_TrackCurChangeNow("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0

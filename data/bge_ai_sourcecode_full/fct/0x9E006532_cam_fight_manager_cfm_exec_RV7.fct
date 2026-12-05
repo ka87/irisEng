@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+vector tv_pos;
+float tf_norm;
+object to_obj;
+int ti_nbr;
+int ti_loop;
+vector tv_pos_target;
+object to_gao;
+
+if (@o_perso_qui_fight OBJ_CapaTest(4))
+{
+    ti_nbr = @"GST_Fight_Manager.gao" i_Evil_NbActor;  // GST_Fight_Manager.gao = 0x9E002FFA
+    ti_loop = 0;
+    tv_pos_target = cvector(0, 0, 0);
+    while (ti_nbr)
+    {
+        to_gao = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_loop];  // GST_Fight_Manager.gao = 0x9E002FFA
+        if (to_gao)
+        {
+            tv_pos_target += @to_gao OBJ_PosGet();
+            ti_nbr--;
+        }
+        ti_loop++;
+    }
+    tv_pos_target /= @"GST_Fight_Manager.gao" i_Evil_NbActor;  // GST_Fight_Manager.gao = 0x9E002FFA
+    tv_temp = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    tv_temp1 = tv_pos_target - @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    tf_norm = MATH_VecNorm(tv_temp1);
+    MATH_VecSetHorzNormalize(tv_temp1);
+    tv_temp -= tv_temp1 * (2.5 + (10.0 / tf_norm));
+    tv_temp += cvector(0, 0, 1.3005);
+    tv_pos = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.3);  // _PJ_Sally.gao = 0x71003F5A
+    to_obj = @"_PJ_Camera.gao" COL_RayObject_Vector(tv_pos, tv_temp - tv_pos, -1, 32, 0 + 0, 1);  // _PJ_Camera.gao = 0x71003F56
+    DBG_RenderVector(tv_pos, tv_temp - tv_pos, 65280);
+    if (to_obj)
+    {
+        tv_temp = COL_RayObject_PosGet();
+        @"_PJ_Camera.gao" OBJ_PosSet(MATH_VecBlend(@"_PJ_Camera.gao" OBJ_PosGet(), tv_temp, 10.0 * TIME_GetDt()));  // _PJ_Camera.gao = 0x71003F56
+    }
+    else
+    {
+        if (!TIME_Elapsed(f_start_mode, 0.5))
+        {
+            @"_PJ_Camera.gao" OBJ_PosSet(MATH_VecBlend(@"_PJ_Camera.gao" OBJ_PosGet(), tv_temp, 4.0 * TIME_GetDt()));  // _PJ_Camera.gao = 0x71003F56
+        }
+        else
+        {
+            @"_PJ_Camera.gao" OBJ_PosSet(MATH_VecBlend(@"_PJ_Camera.gao" OBJ_PosGet(), tv_temp, 10.0 * TIME_GetDt()));  // _PJ_Camera.gao = 0x71003F56
+        }
+    }
+    @"_PJ_Camera.gao" cam_i_priority = 1;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" OBJ_BankingGeneralSet(tv_temp1, cvector(0, 0, 1));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" i_echec_vis = 1;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" DYN_SpeedSetVector(cvector(0, 0, 0));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" DYN_TractionSet(cvector(0, 0, 0));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera_Target.gao" v_global_pos = tv_pos_target + cvector(0, 0, -0.5);  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera_Target.gao" f_speed_trans = 10;  // _PJ_Camera_Target.gao = 0x35006499
+}
+else
+{
+    f_start_mode = TIME_Get();
+    @"_PJ_Camera_Target.gao" v_global_pos = @o_perso_qui_fight OBJ_PosGet() + cvector(0, 0, -0.5);  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera_Target.gao" f_speed_trans = 100;  // _PJ_Camera_Target.gao = 0x35006499
+}

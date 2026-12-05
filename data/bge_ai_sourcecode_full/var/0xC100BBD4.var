@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int SF_qui_me_commande = 2470;
+optim object Capa_qui_me_commande1 = "Detect_o_capa_mur_2.gao";  // Detect_o_capa_mur_2.gao = 0xC100AFF9
+int ne_touche_pas_aux_colmaps = 1;
+int i_nbr_track_ouverture = 12;

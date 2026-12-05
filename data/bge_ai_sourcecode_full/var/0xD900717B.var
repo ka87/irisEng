@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit int i_Peyj_vala = 1;  // flags 0x0072
+float f_time_attente = 1.0;  // flags 0x6A62
+int i_Mili_vala = 1;  // flags 0x5F6F
+object o_actor_a_detecter = "LD_OBJ_passe_medusa_dummy.gao";  // flags 0x5F67; LD_OBJ_passe_medusa_dummy.gao = 0xD9007179
+object o_destinationVala[5] = ("NET_passerelle_5_1_WP7.gao", "NET_passerelle_5_1_WP7.gao", nobody, nobody, nobody);  // NET_passerelle_5_1_WP7.gao = 0xD90064DF

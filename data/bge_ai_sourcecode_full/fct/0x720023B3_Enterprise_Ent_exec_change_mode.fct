@@ -1,0 +1,107 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_old_enterprise_status = m_mes.msg_int1;
+@"univers.oin" Perso_ID_status[9] = m_mes.msg_int1;  // univers.oin = 0x71003FF9
+if (m_mes.msg_int2 == 1)
+{
+    i_last_mode = 1;
+    OBJ_CapaSet(0, 1024);
+    AI_TrackChange(1, "Enterprise_Ent_mode_enter_in_enterprise");  // Enterprise_Ent_mode_enter_in_enterprise = 0x72001EC3
+}
+else
+{
+    if (m_mes.msg_int2 == 6)
+    {
+        i_last_mode = 6;
+        OBJ_CapaSet(0, 1024);
+        o_wp_decollage = m_mes.msg_gao;
+        AI_TrackChange(1, "Enterprise_Ent_mode_takeoff");  // Enterprise_Ent_mode_takeoff = 0x72001EC7
+    }
+    else
+    {
+        if (m_mes.msg_int2 == 2)
+        {
+            i_last_mode = 2;
+            OBJ_CapaSet(0, 1024);
+            AI_TrackChange(1, "Enterprise_Ent_mode_flying");  // Enterprise_Ent_mode_flying = 0x72001E9F
+        }
+        else
+        {
+            if (m_mes.msg_int2 == 3)
+            {
+                i_last_mode = 3;
+                OBJ_CapaSet(0, 1024);
+                o_wp_atterrissage = m_mes.msg_gao;
+                AI_TrackChange(1, "Enterprise_Ent_mode_landing");  // Enterprise_Ent_mode_landing = 0x72001EC4
+            }
+            else
+            {
+                if (m_mes.msg_int2 == 4 || m_mes.msg_int2 == 5)
+                {
+                    i_last_mode = 4;
+                    OBJ_CapaSet(0, 1024);
+                    AI_TrackChange(1, "Enterprise_Ent_mode_on_ground");  // Enterprise_Ent_mode_on_ground = 0x72001EC5
+                }
+                else
+                {
+                    if (m_mes.msg_int2 == 7)
+                    {
+                        i_last_mode = 7;
+                        OBJ_CapaSet(0, 1024);
+                        AI_TrackChange(1, "Enterprise_Ent_mode_wait_aircraft");  // Enterprise_Ent_mode_wait_aircraft = 0x72001EC8
+                    }
+                    else
+                    {
+                        if (m_mes.msg_int2 == 0)
+                        {
+                            OBJ_CapaSet(1024, 8);
+                            i_flag_amorto_on_ground = 0;
+                            if (GFX_Halo_G == -1)
+                            {
+                                GFX_Halo_G = GFX_Add(21);
+                                GFX_FlagSet(GFX_Halo_G, 4, 1);
+                                GFX_MaterialSet(GFX_Halo_G, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+                                GFX_Setf(GFX_Halo_G, 21002, 0);
+                                GFX_Seti(GFX_Halo_G, 21103, 5);
+                                GFX_Seti(GFX_Halo_G, 21104, 3);
+                                GFX_Seti(GFX_Halo_G, 21101, des_c_halo);
+                                GFX_Seti(GFX_Halo_G, 21100, 4);
+                                GFX_Halo_D = GFX_Add(21);
+                                GFX_FlagSet(GFX_Halo_D, 4, 1);
+                                GFX_MaterialSet(GFX_Halo_D, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+                                GFX_Setf(GFX_Halo_D, 21002, 0);
+                                GFX_Seti(GFX_Halo_D, 21103, 5);
+                                GFX_Seti(GFX_Halo_D, 21104, 3);
+                                GFX_Seti(GFX_Halo_D, 21101, des_c_halo);
+                                GFX_Seti(GFX_Halo_D, 21100, 4);
+                                if (GFX_Phare_G == -1)
+                                {
+                                    GFX_Phare_G = GFX_Add(21);
+                                    GFX_FlagSet(GFX_Phare_G, 4, 1);
+                                    GFX_MaterialSet(GFX_Phare_G, "SFX_light&smoke.gao", 1);  // SFX_light&smoke.gao = 0x62000F8F
+                                    GFX_Setf(GFX_Phare_G, 21000, 4);
+                                    GFX_Setf(GFX_Phare_G, 21002, 0.4);
+                                    GFX_Seti(GFX_Phare_G, 21103, 1);
+                                    GFX_Seti(GFX_Phare_G, 21101, des_c_halo);
+                                    GFX_Phare_D = GFX_Add(21);
+                                    GFX_FlagSet(GFX_Phare_D, 4, 1);
+                                    GFX_MaterialSet(GFX_Phare_D, "SFX_light&smoke.gao", 1);  // SFX_light&smoke.gao = 0x62000F8F
+                                    GFX_Setf(GFX_Phare_D, 21000, 4);
+                                    GFX_Setf(GFX_Phare_D, 21002, 0.4);
+                                    GFX_Seti(GFX_Phare_D, 21103, 1);
+                                    GFX_Seti(GFX_Phare_D, 21101, des_c_halo);
+                                }
+                            }
+                            XMEN_OnOff(0, 1);
+                            AI_Execute("Enterprise_Ent_exec_snd_allume_les_moteurs");  // Enterprise_Ent_exec_snd_allume_les_moteurs = 0x26002206
+                            f_Z_ground = m_mes.msg_float1;
+                            AI_TrackChange(1, "Enterprise_Ent_mode_cine");  // Enterprise_Ent_mode_cine = 0x72001EC2
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

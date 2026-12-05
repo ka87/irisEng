@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_int_egout.gao";  // flags 0x41A0; SND_Ambiance_int_egout.gao = 0x87000F15
+object o_mdf_son1_V = "SND_Amb_ext@8a4b2f8.gao";  // flags 0x4120; SND_Amb_ext@8a4b2f8.gao = 0x87000F0C
+float f_taille_hysteresis = 1.0;

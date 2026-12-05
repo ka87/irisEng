@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_force_wait;
+object to_perso;
+int ti_erreur;
+
+if (ACT_CustomBitTest(64) && !ACT_ActionFinished())
+{
+    return;
+}
+ti_erreur = 0;
+if (!i_occupation_cherche_nouvelle)
+{
+    o_occupation_wp_intermediaire = o_occupation_network_list[i_occupation_nbr_de_wp - 1];
+    v_way_destpos = @o_occupation_wp_intermediaire OBJ_PosGet();
+    v_way_currentpos = OBJ_PosGet();
+    i_way_etage_dest = @o_occupation_wp_intermediaire OBJ_CapaTest(16384);
+    i_way_moving = 1;
+    f_way_blendrotate = 0.125;
+    AI_Execute("Gam_emploi_du_temps_edt_exec_recherche_chemin");  // Gam_emploi_du_temps_edt_exec_recherche_chemin = 0x7100F791
+    if (!i_way_moving)
+    {
+        ti_erreur = 1;
+    }
+}
+if (!o_occupation_dest || !i_way_moving)
+{
+    if (!ti_erreur || (ti_erreur && TIME_Elapsed(f_time_keep_anim, 0.1)))
+    {
+        ACT_ActionSet(0);
+    }
+    i_way_force_recompute = 1;
+    i_occupation_cherche_nouvelle = 1;
+}
+else
+{
+    f_time_keep_anim = TIME_Get();
+    to_perso = o_occupation_network_list[0];
+    if (OBJ_SqrDist(to_perso) < 16 || (o_old_capa_wp && OBJ_SqrDist(o_old_capa_wp) < 9))
+    {
+        ACT_ActionSet(1);
+    }
+    else
+    {
+        ACT_ActionSet(i_action_trot);
+    }
+    ANI_FrequencySet(0, i_fuite_frequency);
+    if (!ACT_CustomBitTest(1))
+    {
+        if (i_old_capa)
+        {
+            @o_old_capa_wp OBJ_CapaSet(i_old_capa, ~i_old_capa);
+            i_old_capa = 0;
+        }
+        OBJ_BankingGeneralSet(v_way_sight, cvector(0, 0, 1));
+        if (!@o_occupation_dest OBJ_CapaGet())
+        {
+            i_occupation_cherche_nouvelle = 1;
+        }
+        if (COL_BVObjectObject(o_occupation_wp_intermediaire))
+        {
+            i_occupation_cherche_nouvelle = 1;
+        }
+    }
+}

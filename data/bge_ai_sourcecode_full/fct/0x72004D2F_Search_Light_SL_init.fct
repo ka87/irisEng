@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_dist;
+
+des_point_de_vie = 20;
+f_sqr_distance = des_f_distance;
+f_sqr_distance *= f_sqr_distance;
+if (!des_o_object_capa)
+{
+    des_o_object_capa = OBJ_Me();
+}
+des_Halo_angle *= 0.017453 * 0.5;  // gold's constant; radians per degree rounded, not the nearest float
+v_last_pos = OBJ_PosGet();
+v_last_last_pos = OBJ_PosGet();
+AI_CBAdd(OBJ_Me(), 2, "Search_Light_SL_detect");  // Search_Light_SL_detect = 0x72004D31
+if (MATH_FloatSign(MATH_RandFloat(-10.0, 10.0)) > 0)
+{
+    f_rand_rot_speed = MATH_RandFloat(0.2, 0.5);
+}
+else
+{
+    f_rand_rot_speed = MATH_RandFloat(-0.2, -0.5);
+}
+if (des_o_point_A && des_o_point_B)
+{
+    if (des_o_point_A != des_o_point_B)
+    {
+        tv_temp = @des_o_point_A OBJ_PosGet() - OBJ_PosGet();
+        tf_dist = MATH_VecNorm(tv_temp);
+        if (tf_dist < 0.1)
+        {
+            o_current_wp = des_o_point_A;
+            o_next_wp = des_o_point_B;
+        }
+        else
+        {
+            o_current_wp = des_o_point_B;
+            o_next_wp = des_o_point_A;
+        }
+        if (des_o_point_C)
+        {
+            tv_temp = @des_o_point_C OBJ_PosGet() - OBJ_PosGet();
+            if (MATH_VecNorm(tv_temp) < tf_dist)
+            {
+                o_next_wp = des_o_point_C;
+            }
+        }
+        f_cur_speed = 0.0;
+        v_speed = MATH_VecNormalize(@o_next_wp OBJ_PosGet() - OBJ_PosGet());
+        AI_TrackCurChangeNow("Search_Light_SL_move");  // Search_Light_SL_move = 0x72004D30
+    }
+    else
+    {
+        AI_TrackCurChangeNow("Search_Light_SL_tremble");  // Search_Light_SL_tremble = 0x72004DB6
+    }
+}
+else
+{
+    AI_TrackCurStop();
+}

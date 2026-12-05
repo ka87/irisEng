@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_targetdeplacement_sortie_ = "ES_sortie_course2_target.gao";  // ES_sortie_course2_target.gao = 0xC100FE95
+int des_je_fais_entree_de_map;  // flags 0x000A
+private int des_entree_cine_auto;  // flags 0x0009
+int des_vers_entree_numero = 8;  // flags 0x0008
+private float des_distance_je_change_de_map = 50000.0;  // flags 0x0009
+int des_vers_map_numero = 74;

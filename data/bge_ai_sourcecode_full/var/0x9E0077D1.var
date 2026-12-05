@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+text Nom_De_L_Entree_Radar = text(3489673253, 13);  // flags 0x7200
+object ao_ES[5] = ("ES_10_entree_cite_1.gao", "ES_15_cite_2.gao", nobody, nobody, nobody);  // ES_10_entree_cite_1.gao = 0x02001834; ES_15_cite_2.gao = 0xC100CB8F

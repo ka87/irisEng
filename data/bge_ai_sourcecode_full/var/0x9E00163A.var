@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 2 3 1 4
+
+int i_type_projectile;  // flags 0x0002
+private vector v_param_speed;
+private float f_time;
+private object o_sender;  // flags 0x0009
+
+function track2 = "projectile_pr_init";  // projectile_pr_init = 0x7100AF33

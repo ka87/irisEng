@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_me_to_next_waypoint;
+int ti_indice;
+
+if (i_current_mode != 2)
+{
+    i_current_mode = 2;
+}
+tv_me_to_next_waypoint = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+if (MATH_VecDotProduct(tv_me_to_next_waypoint, v_my_sight) < 0)
+{
+    o_current_waypoint = o_next_waypoint;
+    o_next_waypoint = WAY_NetNextWP(n_net, o_current_waypoint, 0, 0);
+    if (!o_next_waypoint)
+    {
+        if (o_generateur)
+        {
+            ti_indice = @o_generateur i_free_indice;
+            @o_generateur o_stock[ti_indice] = OBJ_Me();
+            @o_generateur i_free_indice++;
+            OBJ_FlagInvisibleSet(1);
+            if (des_o_contenu)
+            {
+                @des_o_contenu OBJ_FlagInvisibleSet(1);
+            }
+            if (des_o_contenu_avec_offset)
+            {
+                @des_o_contenu_avec_offset OBJ_FlagInvisibleSet(1);
+            }
+            DYN_Off();
+            AI_TrackCurChangeNow("GM_caisse_GM_caisse_mode_wait_msg");  // GM_caisse_GM_caisse_mode_wait_msg = 0x7200276A
+        }
+        else
+        {
+            if (des_o_contenu)
+            {
+                @des_o_contenu OBJ_Destroy();
+            }
+            if (des_o_contenu_avec_offset)
+            {
+                @des_o_contenu_avec_offset OBJ_Destroy();
+            }
+            OBJ_Destroy();
+        }
+    }
+    tv_me_to_next_waypoint = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+    i_anim_num = @o_current_waypoint OBJ_CapaGet() & 32767;
+    ACT_ActionSet(i_anim_num);
+    if (@o_current_waypoint OBJ_CapaTest(32768))
+    {
+        DYN_On();
+        DYN_FlagsSet(4, 0);
+        DYN_GravitySet(cvector(0, 0, des_f_gravity));
+    }
+    AI_Execute("GM_caisse_GM_caisse_banking_set");  // GM_caisse_GM_caisse_banking_set = 0x7200055E
+}
+if (@o_current_waypoint OBJ_CapaTest(32768))
+{
+    OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), v_my_sight, des_f_blend_speed * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), v_my_banking, des_f_blend_speed * TIME_GetDt()));
+}
+else
+{
+    OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), v_my_sight, des_f_blend_speed * TIME_GetDt()), cvector(0, 0, 1));
+}

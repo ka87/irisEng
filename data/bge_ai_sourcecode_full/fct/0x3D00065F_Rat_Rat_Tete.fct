@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_look;
+vector tv_base;
+vector tv_temp;
+
+if (i_etatavance == 8)
+{
+    force_tete = 1;
+}
+if (force_tete)
+{
+    to_obj = ANI_CanalObjectGet(0);
+    if (o_actuer_suivi_regard)
+    {
+        to_look = o_actuer_suivi_regard;
+    }
+    else
+    {
+        to_look = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    }
+    tv_temp = @to_look OBJ_PosGet() + cvector(0, 0, 1);
+    tv_temp -= @to_obj OBJ_PosGet();
+    v_sight_tete = MATH_VecBlendRotate(v_sight_tete, tv_temp, 5 * TIME_GetDt());
+}
+to_obj = ANI_CanalObjectGet(0);
+tv_base = @to_obj OBJ_BankingGet();
+@to_obj OBJ_BankingGeneralSet(@to_obj OBJ_SightGet(), v_sight_tete);
+if (!force_tete)
+{
+    v_sight_tete = MATH_VecBlendRotate(v_sight_tete, tv_base, 10 * TIME_GetDt());
+}
+force_tete = 0;

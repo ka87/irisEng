@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x3EC8
+int des_i_control_Z = 1;  // flags 0x3EFE
+float des_f_idealdist = 5.0;  // flags 0x3EFE
+object des_o_actor_sight = "ES-54_04_entree_Sally_WP.gao";  // flags 0x3EFE; ES-54_04_entree_Sally_WP.gao = 0xD9005577
+int des_i_axis_sens;  // flags 0x3EFE
+int des_i_cut_enter = 1;
+int des_i_proj_gen = 1;

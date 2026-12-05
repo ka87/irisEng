@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_delai = 1.0;
+optim int des_i_qui = -1;
+int des_i_nbWps = 3;
+object des_o_tabWps[5] = ("WP_Attente_Compagnon_00.gao", "WP_Attente_Compagnon_01.gao", "WP_Attente_Compagnon_02.gao", nobody, nobody);  // WP_Attente_Compagnon_00.gao = 0x10004B3F; WP_Attente_Compagnon_01.gao = 0x10004B3D; WP_Attente_Compagnon_02.gao = 0x10004B3E

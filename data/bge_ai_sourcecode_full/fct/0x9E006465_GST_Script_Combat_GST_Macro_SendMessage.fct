@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+object to_perso;
+int ti_loop;
+vector tv_vct;
+int ti_vivant;
+
+tm_msg.msg_id = 16;
+ti_loop = Scr_ScriptParam[Scr_Indice][0] / 10000.0;
+if (!ti_loop)
+{
+    tm_msg.msg_float1 = Scr_ScriptParam[Scr_Indice][0];
+    tm_msg.msg_float2 = Scr_ScriptParam[Scr_Indice][1];
+    ti_vivant = 0;
+    for (ti_loop = 0; ti_loop < Scr_Actor_Nbr; ti_loop++)
+    {
+        if (Scr_Actor_Nbr > 1)
+        {
+            tv_vct.x = ti_vivant * Scr_ScriptParam[Scr_Indice][2];
+        }
+        else
+        {
+            tv_vct.x = Scr_ScriptParam[Scr_Indice][2];
+        }
+        tv_vct.y = 0;
+        tv_vct.z = 0;
+        tm_msg.msg_vec1 = tv_vct;
+        to_perso = Scr_Slot[ti_loop];
+        @to_perso MSG_Send(tm_msg);
+        if (!(to_perso.des_int2 & 32768))
+        {
+            ti_vivant++;
+        }
+    }
+}
+else
+{
+    tm_msg.msg_float1 = Scr_ScriptParam[Scr_Indice][0] - (10000 * ti_loop);
+    tm_msg.msg_float2 = Scr_ScriptParam[Scr_Indice][1];
+    ti_vivant = 0;
+    tv_vct.x = Scr_ScriptParam[Scr_Indice][2];
+    tv_vct.y = 0;
+    tv_vct.z = 0;
+    tm_msg.msg_vec1 = tv_vct;
+    to_perso = Scr_Slot[ti_loop - 1];
+    @to_perso MSG_Send(tm_msg);
+}
+Scr_Indice++;

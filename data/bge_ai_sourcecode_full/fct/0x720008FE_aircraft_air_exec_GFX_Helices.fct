@@ -1,0 +1,93 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+float t_dt;
+float tf_vit_rot_max;
+
+if (des_visuel != 1)
+{
+    return;
+}
+if (!i_flag_en_deplacement && f_helice_G_rot_speed + f_helice_D_rot_speed == 0.0)
+{
+    @o_helice_G MAT_MT_SetLocalAlpha(2, 0, 0.0);
+    @o_helice_D MAT_MT_SetLocalAlpha(2, 0, 0.0);
+    return;
+}
+tf_vit_rot_max = 0;
+t_dt = TIME_GetDt();
+tf_coef = -f_engine_rotspeed / f_coef_braquage;
+if (i_flag_en_deplacement)
+{
+    if (OBJ_Me() != AI_MainActorGet(0))
+    {
+        tf_vit_rot_max = pri_f_joy_norm * f_vitesse_max / 100;
+    }
+    else
+    {
+        if (!i_flag_courant_ok || (i_flag_en_panne || i_current_mode == 7))
+        {
+            tf_vit_rot_max = 0.0;
+        }
+        else
+        {
+            if (i_flag_full_throttle)
+            {
+                tf_vit_rot_max = -MATH_FloatMin(f_speed / 1000.0, 0.15);
+            }
+            else
+            {
+                if (!@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128) && pri_f_joy_norm)  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                {
+                    tf_vit_rot_max = pri_f_joy_norm;
+                }
+                else
+                {
+                    tf_vit_rot_max = 0.1;
+                }
+            }
+        }
+    }
+}
+else
+{
+    tf_vit_rot_max = 0;
+}
+if (MATH_AbsFloat(tf_vit_rot_max * (1.0 + tf_coef)) > MATH_AbsFloat(f_helice_G_rot_speed))
+{
+    f_helice_G_rot_speed = MATH_FloatBlend(f_helice_G_rot_speed, tf_vit_rot_max * (1.0 + tf_coef), 10 * t_dt);
+}
+else
+{
+    f_helice_G_rot_speed = MATH_FloatBlend(f_helice_G_rot_speed, tf_vit_rot_max * (1 + tf_coef), 0.75 * t_dt);
+}
+if (MATH_AbsFloat(tf_vit_rot_max * (1.0 - tf_coef)) > MATH_AbsFloat(f_helice_D_rot_speed))
+{
+    f_helice_D_rot_speed = MATH_FloatBlend(f_helice_D_rot_speed, tf_vit_rot_max * (1.0 - tf_coef), 10.0 * t_dt);
+}
+else
+{
+    f_helice_D_rot_speed = MATH_FloatBlend(f_helice_D_rot_speed, tf_vit_rot_max * (1 - tf_coef), 0.75 * t_dt);
+}
+f_helice_G_rot_speed = MATH_FloatSign(f_helice_G_rot_speed) * MATH_FloatMin(MATH_AbsFloat(f_helice_G_rot_speed), 1.0);
+f_helice_D_rot_speed = MATH_FloatSign(f_helice_D_rot_speed) * MATH_FloatMin(MATH_AbsFloat(f_helice_D_rot_speed), 1.0);
+if (MATH_FloatNullToler(f_helice_G_rot_speed, 0.001))
+{
+    f_helice_G_rot_speed = 0.0;
+}
+if (MATH_FloatNullToler(f_helice_D_rot_speed, 0.001))
+{
+    f_helice_D_rot_speed = 0.0;
+}
+tf_coef = MATH_AbsFloat(f_helice_G_rot_speed) - 0.2;
+tf_coef /= 0.8;
+tf_coef = MATH_FloatLimit(tf_coef, 0.0, 1.0);
+@o_helice_G MAT_MT_SetLocalAlpha(2, 0, 255 * tf_coef);
+tf_coef = MATH_AbsFloat(f_helice_D_rot_speed) - 0.2;
+tf_coef /= 0.8;
+tf_coef = MATH_FloatLimit(tf_coef, 0.0, 1.0);
+@o_helice_D MAT_MT_SetLocalAlpha(2, 0, 255 * tf_coef);
+@o_helice_G OBJ_RotateLocalY(0.017453 * 1800 * f_helice_G_rot_speed * t_dt);  // gold's constant; pi/180 rounded, not the nearest float
+@o_helice_D OBJ_RotateLocalY(0.017453 * 1800 * f_helice_D_rot_speed * t_dt);  // gold's pi/180

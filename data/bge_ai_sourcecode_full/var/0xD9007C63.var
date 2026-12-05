@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2661;  // flags 0x0806
+int des_i_cine_temporaire = 1;  // flags 0x4040
+int des_i_blocage_joy = 1;  // flags 0x3F00
+float des_f_duree_dialogues[5] = (4.0, 0.0, 0.0, 0.0, 0.0);  // flags 0xBF80
+int des_i_specialFlag_test1 = 913;  // flags 0x4080
+text des_at_lignes_texte[5] = (text(889230920, 28), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

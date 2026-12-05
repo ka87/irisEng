@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+m_msg.msg_id = 42;
+m_msg.msg_sender = OBJ_Me();
+m_msg.msg_float1 = 10;
+m_msg.msg_float2 = 500;
+m_msg.msg_int2 = i_affiche_massage_a_la_fin;
+@o_personnage MSG_Send(m_msg);

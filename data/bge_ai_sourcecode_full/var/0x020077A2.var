@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_CoteXB_projo.gao";  // flags 0xFFFF; SND_Ambiance_CoteXB_projo.gao = 0x87000A3B
+object des_sally = "_PJ_Sally.gao";  // flags 0xFFFF; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_CheckPoint_Laser_POS_HH.gao";  // flags 0xFFFF; ES_CheckPoint_Laser_POS_HH.gao = 0x020077A5
+object des_pos_target = "ES_CheckPoint_Laser.gao";  // flags 0xFFFF; ES_CheckPoint_Laser.gao = 0x020077A4
+int des_Carte_Etage = 1;  // flags 0xFFFF
+int des_entree_cine_auto;  // flags 0xFFFF
+int des_je_fais_aussi_sortie_de_m;  // flags 0xFFFF
+int i_auto_reactivate_checkpoint_ = 1;  // flags 0xFFFF
+int SF_validation = 14072;  // flags 0xFFFF
+int des_mode_checkpoint = 1;  // flags 0xFFFF
+object des_pos_camera = "ES_CheckPoint_Laser_POS_CAM.gao";  // flags 0xFFFF; ES_CheckPoint_Laser_POS_CAM.gao = 0x020077A6
+object des_militaire = "_PJ_Militaire.gao";  // flags 0xFFFF; _PJ_Militaire.gao = 0x7100596B
+float des_distance_je_rend_le_contr = 1.0;  // flags 0xFFFF
+int des_numero_de_l_entree = 25;  // flags 0xFFFF
+int des_vers_entree_numero = 4;  // flags 0xFFFF
+float des_distance_je_change_de_map = 1.0;  // flags 0xFFFF
+int des_vers_map_numero = 116;  // flags 0xFFFF
+int des_sortie_cine_auto;

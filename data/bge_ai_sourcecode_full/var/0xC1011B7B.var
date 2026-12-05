@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+color des_c_color_OFF = 0x00E23118;  // flags 0x656C
+int des_i_nombre_rays = 1;  // flags 0xFFFF
+int des_i_halo_type = 4;  // flags 0x5F66
+float des_f_size = 80.0;  // flags 0x6569
+saveal reinit private float des_f_angle_rays;  // flags 0x00FF
+object des_o_actor_capa = "LD_DEC_Inter_Geant_00.gao";  // flags 0x6169; LD_DEC_Inter_Geant_00.gao = 0x10003663
+save reinit private float des_f_longueur_rays = 30.0;
+color des_c_color_ON_1 = 0x001B2BF6;  // flags 0x6170
+saveal reinit int des_i_SF_je_suis_la = 13769;  // flags 0x0074
+color des_c_color_ON_2 = 0x001B2BF6;

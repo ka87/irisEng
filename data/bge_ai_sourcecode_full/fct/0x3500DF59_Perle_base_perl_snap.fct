@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+object to_module;
+
+if (OBJ_CapaTest(256))
+{
+    if (!i_transit && des_perso_a_suivre)
+    {
+        to_module = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+        OBJ_PosSet(@to_module OBJ_PosGet());
+        OBJ_SightGeneralSet(@to_module OBJ_SightGet(), @to_module OBJ_BankingGet());
+        if (des_suivre_taille)
+        {
+            OBJ_ScaleSet(@des_perso_a_suivre OBJ_ScaleGet());
+        }
+    }
+}
+else
+{
+    if (!OBJ_CapaTest(512))
+    {
+        tv_temp = OBJ_PosGet();
+        f_angle += TIME_GetDt();
+        f_prev_amplitude = MATH_Sin(f_angle * 2) * 0.01 - f_prev_amplitude;
+        tv_temp.z += f_prev_amplitude;
+        OBJ_PosSet(tv_temp);
+    }
+}

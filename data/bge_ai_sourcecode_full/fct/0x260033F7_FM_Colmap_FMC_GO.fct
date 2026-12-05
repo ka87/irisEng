@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    COL_ColMapActivationSet(-1, 0);
+}
+else
+{
+    COL_ColMapActivationSet(0, -1);
+}

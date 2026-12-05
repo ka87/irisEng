@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_etage = 2;  // flags 0x4026
+network des_o_network = "waylink_Unnamed26.gao";  // flags 0xBD28; waylink_Unnamed26.gao = 0x3D00456A
+int des_i_peut_courrir;  // flags 0xC120
+float des_f_blend_rot = 2.0;  // flags 0x4142
+int des_i_peut_taper;  // flags 0x3E80
+float des_f_time_change_etat = 4.0;  // flags 0x3BA3
+int des_i_snap;
+int des_i_peut_mourrir;
+int des_i_animal = 38;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(2))
+{
+    OBJ_CapaSet(0, -1);
+    OBJ_FlagInvisibleSet(0);
+    AI_TrackCurChangeNow("SFX_Sally_Shield_SS_C_Apparition");  // SFX_Sally_Shield_SS_C_Apparition = 0x2600217D
+}

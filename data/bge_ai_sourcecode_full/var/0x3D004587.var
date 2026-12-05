@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object pos_basse = "OBJ_Porte1_PosBasse.gao";  // flags 0x3F00; OBJ_Porte1_PosBasse.gao = 0x3D004589
+int TAG_etage = 1;  // flags 0x3DF7
+object pos_haute = "OBJ_Porte1_PosHaute.gao";  // flags 0x3F1F; OBJ_Porte1_PosHaute.gao = 0x3D00458A
+int paf_pendant_fermeture = 1;  // flags 0x3ED1
+object TAG_WP_extremite_1 = "WP_TagPorte1.gao";  // flags 0x3E48; WP_TagPorte1.gao = 0x3D008D03
+object TAG_WP_extremite_2 = "WP_TagPorte2.gao";  // flags 0x3E25; WP_TagPorte2.gao = 0x3D008D04
+object Capa_qui_me_commande1 = "OBJ_InterPorte2.gao";  // flags 0x3D84; OBJ_InterPorte2.gao = 0x3D004606
+object o_BV_test_separation = "OBJ_Porte1_PosBasse.gao";  // OBJ_Porte1_PosBasse.gao = 0x3D004589
+int ne_touche_pas_aux_colmaps = 1;

@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float xxmin;
+float xxmax;
+float yy;
+vector v;
+
+if (i_Player == 0)
+{
+    if ((v_ChoosePos[0].y - v_Offset.y) > -0.3)
+    {
+        v_Orient[0] = cvector(0, 1, 0);
+        return;
+    }
+    xxmin = -0.32;
+    xxmax = 0;
+    yy = -0.28;
+}
+else
+{
+    if ((v_ChoosePos[1].y - v_Offset.y) < 0.3)
+    {
+        v_Orient[1] = cvector(0, -1, 0);
+        return;
+    }
+    xxmin = 0;
+    xxmax = 0.32;
+    yy = 0.28;
+}
+v = cvector((xxmin + xxmax) / 2, yy, 0) + v_Offset;
+v = v - v_ChoosePos[i_Player];
+v_Orient[i_Player] = MATH_VecNormalize(v);

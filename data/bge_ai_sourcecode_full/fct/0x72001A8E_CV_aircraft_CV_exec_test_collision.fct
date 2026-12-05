@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_hit_speed;
+float tf_dot;
+float tf_coef;
+object to_hit_objet;
+vector tv_hit_direction;
+vector tv_hit_speed;
+int ti_BW;
+int ti_index;
+object to_obj;
+
+to_obj = VIEW_GetObject(0);
+if (COL_BestWallGaoGet(OBJ_SightGet(), ti_BW))
+{
+    to_hit_objet = COL_ObjectGet(0x80000000 + ti_BW);
+    if (to_hit_objet && (@to_hit_objet OBJ_FlagsIdentityTest(32) && @to_hit_objet AI_IsModel("<0x72000E6F>")))
+    {
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = 0;
+        m_msg.msg_int1 = 7 + 96;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_vec1 = @to_hit_objet OBJ_PosGet() - OBJ_PosGet();
+        m_msg.msg_vec2 = OBJ_PosGet();
+        m_msg.msg_float1 = 1000.0;
+        m_msg.msg_float2 = 1000;
+        @to_hit_objet MSG_Send(m_msg);
+    }
+    to_obj = AI_MainActorGet(0);
+    if (to_hit_objet == to_obj)
+    {
+        if (v_last_speed != cvector(0, 0, 0))
+        {
+            tv_hit_direction = @to_hit_objet OBJ_PosGet() - OBJ_PosGet();
+            MATH_VecSetHorzNormalize(tv_hit_direction);
+            tf_dot = MATH_VecDotProduct(OBJ_SightGet(), tv_hit_direction);
+            if (tf_dot > 0.866025)  // gold's constant; cos 30 degrees rounded, not the nearest float
+            {
+                tv_hit_direction = MATH_VecRotate(OBJ_SightGet(), cvector(0, 0, 1), 0.017453 * 30 * MATH_FloatSign(MATH_VecDotProduct(tv_hit_direction, OBJ_HorizonGet())));  // gold's constant; pi/180 rounded, not the nearest float
+            }
+            MATH_VecSetNorm(tv_hit_direction, MATH_VecNorm(v_last_speed) * tf_dot);
+            if (des_o_acteur_texte && (TIME_Elapsed(f_time_affiche_texte, 5.0) && !SND_TrackStatusGet(1040)))
+            {
+                ti_index = -1;
+                if (@"univers.oin" Perso_ID_passengers_list[10] & (1 << 0))  // univers.oin = 0x71003FF9
+                {
+                    if (!i_last_txt_is_comp)
+                    {
+                        i_last_txt_is_comp = 1;
+                        ti_index = @des_o_bison_fute g_int_88;
+                        ti_index = MATH_Modulo(ti_index + 1, des_peyj_col_nb);
+                        @des_o_bison_fute g_int_88 = ti_index;
+                        ti_index += des_peyj_col_index;
+                        local_message_34.msg_id = 30;
+                        local_message_34.msg_int1 = ti_index;
+                        local_message_34.msg_int2 = 100;
+                        local_message_34.msg_float1 = 2;
+                        local_message_34.msg_vec1 = cvector(0, 0, 0);
+                        local_message_34.msg_vec2 = cvector(0, 0, 0);
+                        local_message_34.msg_sender = 0;
+                        local_message_34.msg_gao = o_aircraft;
+                        @des_o_acteur_texte MSG_Send(local_message_34);
+                    }
+                }
+                if (ti_index == -1)
+                {
+                    i_last_txt_is_comp = 0;
+                    ti_index = @des_o_bison_fute g_int_8C;
+                    ti_index = MATH_Modulo(ti_index + 1, des_peyj_col_nb);
+                    @des_o_bison_fute g_int_8C = ti_index;
+                    ti_index += des_sally_col_index;
+                    local_message_34.msg_id = 30;
+                    local_message_34.msg_int1 = ti_index;
+                    local_message_34.msg_int2 = 100;
+                    local_message_34.msg_float1 = 1;
+                    local_message_34.msg_vec1 = cvector(0, 0, 0);
+                    local_message_34.msg_vec2 = cvector(0, 0, 0);
+                    local_message_34.msg_sender = 0;
+                    local_message_34.msg_gao = o_aircraft;
+                    @des_o_acteur_texte MSG_Send(local_message_34);
+                }
+            }
+        }
+    }
+}

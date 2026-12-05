@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_temp;
+
+if (OBJ_CapaTest(256))
+{
+    for (local_int_10 = 0; local_int_10 < @"INV_manager.gao" i_Animals_Nb; local_int_10++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_10] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" i_Animals_Nb--;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ao_Animals[local_int_10] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ai_AnimalsData[local_int_10] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+            break;
+        }
+    }
+    OBJ_Destroy();
+}
+i_dans_la_place = 1;
+to_obj = des_o_followed;
+if (!to_obj)
+{
+    to_obj = AI_MainActorGet(0);
+}
+tv_temp = @to_obj OBJ_PosGet();
+if (des_i_mode != 1)
+{
+    tv_temp.z -= 50;
+    tv_temp += @to_obj OBJ_SightGet() * MATH_RandFloat(100, 200);
+    tv_temp += @to_obj OBJ_HorizonGet() * MATH_RandFloat(-50, 50);
+}
+OBJ_PosSet(tv_temp);
+OBJ_FlagInvisibleSet(0);
+f_time_inside_etat = 0;
+f_time_change_etat = 0;
+AI_TrackCurChangeNow("Raskass_r_move");  // Raskass_r_move = 0x3D000CDB

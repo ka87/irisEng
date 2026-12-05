@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_zoom_talk_allowed;  // flags 0x6673
+saveal reinit int des_i_mode = 1;  // flags 0x0076
+int des_i_cut_always = 1;  // flags 0x5F74
+int des_i_cut_enter = 1;  // flags 0x6E61
+int des_i_cut_leave = 1;

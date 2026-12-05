@@ -1,0 +1,79 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_pos;
+int i;
+object to_obj;
+float tf_dist;
+
+if (!AI_MainActorGet(0))
+{
+    return;
+}
+to_obj = ANI_CanalObjectGet(1);
+tv_temp = MATH_VecGlobalToLocal(@to_obj OBJ_PosGet() - OBJ_PosGet());
+COL_GeoColMapPosSet(0, tv_temp);
+to_obj = ANI_CanalObjectGet(2);
+tv_temp = MATH_VecGlobalToLocal(@to_obj OBJ_PosGet() - OBJ_PosGet());
+COL_GeoColMapPosSet(1, tv_temp);
+to_obj = ANI_CanalObjectGet(3);
+tv_temp = MATH_VecGlobalToLocal(@to_obj OBJ_PosGet() - OBJ_PosGet());
+COL_GeoColMapPosSet(2, tv_temp);
+to_obj = ANI_CanalObjectGet(4);
+tv_temp = MATH_VecGlobalToLocal(@to_obj OBJ_PosGet() - OBJ_PosGet());
+COL_GeoColMapPosSet(3, tv_temp);
+to_obj = ANI_CanalObjectGet(5);
+tv_temp = MATH_VecGlobalToLocal(@to_obj OBJ_PosGet() - OBJ_PosGet());
+COL_GeoColMapPosSet(4, tv_temp);
+f_inertia = MATH_FloatBlend(f_inertia, f_reqinertia, 2 * TIME_GetDt());
+SNAKE_SetInertia(f_inertia);
+if (TIME_Elapsed(f_time_ripple, 0.5))
+{
+    for (i = 0; i < 10; i++)
+    {
+        to_obj = ANI_CanalObjectGet(i);
+        tv_temp = @to_obj OBJ_PosGet();
+        if (tv_temp.z > -25.0 && tv_temp.z < 5.0)
+        {
+            f_time_ripple = TIME_Get();
+            i_can_queue = 1;
+            v_queue = @to_obj OBJ_PosGet();
+            AI_Execute("Fun_baleine_bal_queue");  // Fun_baleine_bal_queue = 0x3D000D3E
+        }
+    }
+}
+tv_temp = -OBJ_SightGet() * 22;
+tv_temp += OBJ_BankingGet() * 25;
+tv_temp += OBJ_PosGet();
+if (tv_temp.z < -2)
+{
+    return;
+}
+if (!TIME_Elapsed(f_time_jet, 8))
+{
+    return;
+}
+f_time_jet = TIME_Get();
+i_Gfx = GFX_Add(9);
+GFX_FlagSet(i_Gfx, 0, 1);
+GFX_FlagSet(i_Gfx, 2, 1);
+GFX_MaterialSet(i_Gfx, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setv(i_Gfx, 9200, tv_temp);
+GFX_Setv(i_Gfx, 9201, cvector(0, 0, 1));
+GFX_Setv(i_Gfx, 9202, cvector(0, 0, -40));
+GFX_Seti(i_Gfx, 9100, 150);
+GFX_Seti(i_Gfx, 9101, 2101264);
+GFX_Seti(i_Gfx, 9102, 24);
+GFX_Setf(i_Gfx, 9000, 0.05);
+GFX_Setf(i_Gfx, 9001, 80);
+GFX_Setf(i_Gfx, 9002, 200);
+GFX_Setf(i_Gfx, 9003, 0.995);
+GFX_Setf(i_Gfx, 9004, 2);
+GFX_Setf(i_Gfx, 9005, 0.5);
+GFX_Setf(i_Gfx, 9006, 1.0);
+GFX_Setf(i_Gfx, 9007, 6);
+GFX_Setf(i_Gfx, 9008, 0.0);
+GFX_Setf(i_Gfx, 9009, 0.2);
+GFX_Setf(i_Gfx, 9010, 0.3);

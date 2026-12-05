@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_o_perso)
+{
+    if (!des_o_actionkit)
+    {
+        des_o_actionkit = OBJ_Me();
+    }
+    @des_o_perso ACT_KitMerge(des_o_actionkit, des_i_act_debut, des_i_act_fin);
+}
+OBJ_Destroy();

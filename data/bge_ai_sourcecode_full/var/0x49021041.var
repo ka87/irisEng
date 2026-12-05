@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+saveal private optim object o_Texte = "V00_Texte.gao";  // flags 0x014D; V00_Texte.gao = 0x49021075
+saveal reinit optim object o_DecoSup = "tabl_palet_toit01.gao";  // flags 0x01EA; tabl_palet_toit01.gao = 0x1600409D
+object o_Obstacle = "V00_Obstacle_1111001111.gao";  // flags 0x0249; V00_Obstacle_1111001111.gao = 0x49021056
+int i_ModeAsked = 2;  // flags 0x024F
+int i_Mode = 2;  // flags 0x0255
+object o_Voices = "V00_Texte.gao";  // flags 0x02AC; V00_Texte.gao = 0x49021075
+object o_Orient[2] = ("V00_Orient.gao", nobody);  // flags 0x02B2; V00_Orient.gao = 0x49021043
+object o_LightSwap[2] = ("V00_Swap0.gao", "V00_Swap1.gao");  // flags 0x02B8; V00_Swap0.gao = 0x49021067; V00_Swap1.gao = 0x4902106A
+object o_Camera = "V00_Camera.gao";  // flags 0x02BE; V00_Camera.gao = 0x49021072
+object ao_Palet[8] = ("V00_palet.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x02DC; V00_palet.gao = 0x49021030
+object o_Choose[2] = ("V00_Choose0.gao", "V00_Choose1.gao");  // V00_Choose0.gao = 0x49021049; V00_Choose1.gao = 0x49029D79

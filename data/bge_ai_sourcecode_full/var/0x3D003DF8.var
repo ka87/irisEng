@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 5 7 1 8 2 3 6 4
+
+int mode_main = 1;
+int i_map;
+object o_capa;
+float time;
+object o_camera;
+int i_Effect;
+object o_Pad[3];
+object o_PadButtons[3];
+
+function track0 = "main_E3_loadmap_me3_finit";  // main_E3_loadmap_me3_finit = 0x3D003E04

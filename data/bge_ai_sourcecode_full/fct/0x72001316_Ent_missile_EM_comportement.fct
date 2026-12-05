@@ -1,0 +1,121 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_me_to_target;
+vector tv_new_sight;
+vector tv_engine_force;
+vector tv_hit_direction;
+int ti_fade;
+float tf_traction;
+float tf_dist;
+float tf_target_speed;
+float tf_DT;
+
+if (!des_o_target)
+{
+    return;
+}
+tf_DT = TIME_GetDt();
+tf_dist = OBJ_SqrDist(des_o_target);
+v_target_pos = @des_o_target OBJ_PosGet();
+if (tf_dist < 225)
+{
+    AI_TrackCurChangeNow("Ent_missile_EM_explosion");  // Ent_missile_EM_explosion = 0x72001318
+}
+tf_traction = des_f_traction;
+if (des_o_target == AI_MainActorGet(0))
+{
+    if (TIME_Elapsed(f_time_start_fade, 1) && tf_dist < 160000)
+    {
+        if (100 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+        {
+            @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_fade_delay = 0 + 0.21 + 0.1 + 0.2 + 0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" i_fade_priority = 100;  // GST_Global.gao = 0x710047BC
+            GFX_Del(10);
+            ti_fade = GFX_AddSorted(11, 10);
+            @"univers.oin" i_fade_fx = ti_fade;  // univers.oin = 0x71003FF9
+            GFX_FlagSet(ti_fade, 0, 1);
+            GFX_FlagSet(ti_fade, 2, 1);
+            GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+            GFX_Seti(ti_fade, 11100, 0);
+            GFX_Seti(ti_fade, 11101, 1073742079);
+            GFX_Setf(ti_fade, 11000, 0);
+            GFX_Setf(ti_fade, 11001, 0.21);
+            GFX_Setf(ti_fade, 11002, 0.1);
+            GFX_Setf(ti_fade, 11003, 0.2);
+            GFX_Setf(ti_fade, 11004, 0);
+        }
+        else
+        {
+            ti_fade = -1;
+        }
+        if (ti_fade != -1)
+        {
+            f_time_start_fade = TIME_Get();
+        }
+    }
+    if (tf_dist < 2500)
+    {
+        tf_target_speed = MATH_FloatMin(@des_o_target DYN_SpeedGet(), des_f_traction);
+        tf_traction = MATH_FloatLimit(tf_target_speed + (tf_dist / 10), tf_target_speed, des_f_traction);
+    }
+}
+tv_me_to_target = v_target_pos - OBJ_PosGet();
+MATH_VecSetNormalize(tv_me_to_target);
+f_largeur_X_men = MATH_FloatBlend(f_largeur_X_men, 15, 0.5 * tf_DT);
+XMEN_SetSize(0, -1, f_largeur_X_men);
+tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_me_to_target, des_f_rotation_speed * tf_DT);
+OBJ_SightSet(tv_new_sight);
+des_f_rotation_speed = MATH_FloatBlend(des_f_rotation_speed, des_f_rotation_speed_max, des_f_rot_coef_blend_speed * tf_DT);
+des_f_friction = MATH_FloatBlend(des_f_friction, des_f_friction_max, des_f_friction_blend_speed * tf_DT);
+if (tf_dist < 10000 && !MATH_FloatNullEpsilon(tf_dist))
+{
+    des_f_rotation_speed = 100000 / tf_dist;
+    des_f_friction = MATH_FloatMin(80000 / tf_dist, 20);
+}
+DYN_FrictionSet(des_f_friction);
+tv_engine_force = OBJ_SightGet() * tf_traction;
+DYN_TractionSet(tv_engine_force * DYN_FrictionGet());
+if (GFX_Halo != -1)
+{
+    c_color = COLOR_Blend(0x8000FF00, 0x80008000, MATH_RandFloat(0, 1));
+    GFX_Seti(GFX_Halo, 21101, c_color);
+}
+if (COL_CollideType(128))
+{
+    o_collide_object = COL_ObjectGet(128);
+    tv_hit_direction = @o_collide_object OBJ_PosGet() - OBJ_PosGet();
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = des_puissance + 96;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = tv_hit_direction;
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = des_i_point_de_vie;
+    m_msg.msg_float2 = 1000;
+    @o_collide_object MSG_Send(m_msg);
+    AI_TrackCurChangeNow("Ent_missile_EM_explosion");
+}
+if (COL_CollideType(64))
+{
+    o_collide_object = COL_ObjectGet(64);
+    tv_hit_direction = @o_collide_object OBJ_PosGet() - OBJ_PosGet();
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = des_puissance + 96;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = tv_hit_direction;
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = des_i_point_de_vie;
+    m_msg.msg_float2 = 1000;
+    @o_collide_object MSG_Send(m_msg);
+    AI_TrackCurChangeNow("Ent_missile_EM_explosion");
+}
+if (OBJ_PosGet().z < @"GST_Global.gao" f_eau_hauteurZ)  // GST_Global.gao = 0x710047BC
+{
+    AI_TrackCurChangeNow("Ent_missile_EM_explosion");
+}

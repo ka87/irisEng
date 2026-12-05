@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_delai = 1.0;  // flags 0x7400
+int SF_Desactivation = 2744;  // flags 0x6961
+int des_i_qui = -1;  // flags 0x5F69
+saveal reinit private int des_i_nbWps = 2;  // flags 0x0065
+object des_o_tabWps[5] = ("ZON_OT_2_1WP.gao", "ZON_OT_2_2WP.gao", nobody, nobody, nobody);  // ZON_OT_2_1WP.gao = 0x02001212; ZON_OT_2_2WP.gao = 0x02001213

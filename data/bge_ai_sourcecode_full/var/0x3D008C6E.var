@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_obj_detect = "_PJ_Aircraft.gao";  // flags 0x6574; _PJ_Aircraft.gao = 0x7100BBDC
+saveal reinit private object o_laser = "DUP_DCA_Laser_Flotte.gao";  // flags 0x0065; DUP_DCA_Laser_Flotte.gao = 0x3D008BBC
+object o_gao_axis_paf = "OBJ_trukblokz_centre_de_monde.gao";  // flags 0x6564; OBJ_trukblokz_centre_de_monde.gao = 0x26003D87
+float des_f_dist_text2 = 1500.0;  // flags 0x656D
+float des_f_dist_shoot = 1000.0;

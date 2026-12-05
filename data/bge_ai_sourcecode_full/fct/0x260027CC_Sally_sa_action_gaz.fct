@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_unused;
+int ti_unused;
+
+current_pm_mode = 21;
+current_pm_priority = 40;
+if (old_pm_mode != current_pm_mode)
+{
+    old_pm_mode = current_pm_mode;
+    f_look_hauteur_tete = 1.35;
+    f_look_disthoriz_tete = 0.0;
+    i_joy_action_kit_old = -1;
+}
+if (@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+{
+    ACT_ActionSet(186);
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @"GST_Global.gao" v_joy_camera_normalized, 2.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+}
+else
+{
+    ACT_ActionSet(185);
+    OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+}

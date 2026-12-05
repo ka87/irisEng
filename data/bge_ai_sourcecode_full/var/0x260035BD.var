@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 2 3 1
+
+int i_axis_mode;  // flags 0x000A
+object o_desactive;
+private int i_flag;
+
+function track2 = "Roulade_Rol_go";  // Roulade_Rol_go = 0x260035BC

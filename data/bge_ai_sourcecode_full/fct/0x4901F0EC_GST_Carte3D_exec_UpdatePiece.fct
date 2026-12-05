@@ -1,0 +1,123 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int i_MapState;
+int i_Etage;
+int i_Alpha;
+int First;
+int Last;
+int i_Color;
+object o_Etage;
+float f_Height;
+vector v;
+
+if (i_EtageTransition)
+{
+    i_EtageTransition = 0;
+    for (i = 0; i < des_i_NbEtages; i++)
+    {
+        if (f_EtageState[i] != f_EtageStateNext[i])
+        {
+            i_EtageTransition = 1;
+            if (f_EtageState[i] < f_EtageStateNext[i])
+            {
+                f_EtageState[i] += TIME_GetDt() * 5.0;
+                if (f_EtageState[i] > f_EtageStateNext[i])
+                {
+                    f_EtageState[i] = f_EtageStateNext[i];
+                }
+            }
+            else
+            {
+                f_EtageState[i] -= TIME_GetDt() * 5.0;
+                if (f_EtageState[i] < f_EtageStateNext[i])
+                {
+                    f_EtageState[i] = f_EtageStateNext[i];
+                }
+            }
+        }
+    }
+}
+des_f_Z = i_EtageCur * des_f_EtageEcart;
+for (i = 0; i < des_i_NbEtages; i++)
+{
+    if (des_ao_Etage[i])
+    {
+        if (f_EtageState[i] == 0.0)
+        {
+            @des_ao_Etage[i] OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            @des_ao_Etage[i] OBJ_FlagInvisibleSet(0);
+            @des_ao_Etage[i] OBJ_RLICarteSet(-2, 3);
+            i_Color = COLOR_Blend(0xFF000000, 0, f_EtageState[i]);
+            @des_ao_Etage[i] OBJ_RLICarteSet(0, i_Color);
+        }
+    }
+}
+if (79 + des_i_CarteNum > 0)
+{
+    i_MapState = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 79 + des_i_CarteNum);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_MapState = 0;
+}
+for (i = 0; i < des_i_NbPieces; i++)
+{
+    i_Etage = des_ai_PieceData[i] & 255;
+    if (i_Etage != 100)
+    {
+        if (i_Etage == 255)
+        {
+            First = 0;
+            Last = des_i_NbEtages - 1;
+        }
+        else
+        {
+            First = i_Etage;
+            Last = i_Etage;
+        }
+        for (i_Etage = First; i_Etage <= Last; i_Etage++)
+        {
+            o_Etage = des_ao_Etage[i_Etage];
+            if (o_Etage && f_EtageState[i_Etage])
+            {
+                if (des_ai_PieceState[i] != 2)
+                {
+                    if (des_i_SFPiece + i > 0)
+                    {
+                        des_ai_PieceState[i] = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SFPiece + i);  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        des_ai_PieceState[i] = 0;
+                    }
+                }
+                if (des_ai_PieceState[i] || i_MapState)
+                {
+                    i_Color = 7631988;
+                    if (des_ai_PieceState[i])
+                    {
+                        i_Color = COLOR_Blend(i_Color, 0, f_EtageState[i_Etage]);
+                    }
+                    i_Alpha = (1.0 - f_EtageState[i_Etage]) * 255.0;
+                    i_Color |= i_Alpha << 24;
+                }
+                else
+                {
+                    i_Color = 0xFFFFFFFF;
+                }
+                des_ai_PieceColor[i] = i_Color;
+                @o_Etage OBJ_RLICarteSet(i + 1, i_Color);
+            }
+            else
+            {
+                des_ai_PieceColor[i] = 0xFFFFFFFF;
+            }
+        }
+    }
+}

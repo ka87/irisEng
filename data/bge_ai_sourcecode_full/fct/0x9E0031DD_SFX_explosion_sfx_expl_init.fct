@@ -1,0 +1,74 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_message;
+vector tv_vec;
+
+if (f_delai_init)
+{
+    TIME_Wait(f_delai_init);
+}
+i_int = 1;
+o_sfx_explode = OBJ_Me();
+if (OBJ_FlagsIdentityTest(32768))
+{
+    tm_message = MSG_Get();
+    if (tm_message.msg_id)
+    {
+        i_effect_nbr = tm_message.msg_int1;
+        if (tm_message.msg_float1)
+        {
+            f_size_coef = tm_message.msg_float1;
+        }
+        if (tm_message.msg_float2)
+        {
+            f_speed_coef = tm_message.msg_float2;
+        }
+        tv_vec = tm_message.msg_vec1;
+        if (tv_vec.z)
+        {
+            f_particules_Z = tv_vec.z;
+        }
+        if (tv_vec.x)
+        {
+            Detail = tv_vec.x;
+        }
+    }
+}
+OoSpeedcoef = 1.0 / f_speed_coef;
+OoSizecoef = 1.0 / f_size_coef;
+Npa = 1.0 + MATH_FloatLimit(Detail * f_size_coef / 2.0, Detail * 5.0, Detail * 20.0);
+FFR = OBJ_PosGet();
+BV = f_size_coef * 0.0005;
+FFR.x += MATH_RandFloat(-BV, BV);
+FFR.y += MATH_RandFloat(-BV, BV);
+FFR.z += 0.0;
+OBJ_FlagsControlSet(0x8000000 | 0x10000000, 0);
+if (des_perso_a_suivre)
+{
+    i_flag_snap_on_actor = 1;
+    OBJ_RegisterKill(des_perso_a_suivre, des_perso_a_suivre);
+    AI_CBAdd(OBJ_Me(), 2, "SFX_explosion_sfx_AfterRec_snap");  // SFX_explosion_sfx_AfterRec_snap = 0x3500A897
+    if (des_moving_sfx)
+    {
+        AI_CBAdd(OBJ_Me(), 2, table_fonction[i_effect_nbr]);
+        AI_TrackCurStop();
+    }
+    else
+    {
+        AI_TrackCurChange(table_fonction[i_effect_nbr]);
+    }
+}
+else
+{
+    if (des_moving_sfx)
+    {
+        AI_CBAdd(OBJ_Me(), 2, table_fonction[i_effect_nbr]);
+        AI_TrackCurStop();
+    }
+    else
+    {
+        AI_TrackCurChange(table_fonction[i_effect_nbr]);
+    }
+}

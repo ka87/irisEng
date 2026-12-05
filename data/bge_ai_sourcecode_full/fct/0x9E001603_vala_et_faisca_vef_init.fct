@@ -1,0 +1,96 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (des_o_master && !@des_o_master OBJ_CapaTest(256))
+{
+    return;
+}
+i_vala_fini = 0;
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_CustomBitsSet(0, -1);
+if (SF_Init_Capa_Swich_Vrai > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Init_Capa_Swich_Vrai);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    OBJ_CapaSet(256, 0);
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    return;
+}
+if (des_i_action_type_peyj == 1)
+{
+    ai_action[0] = 4 + 2560;
+}
+else
+{
+    if (des_i_action_type_peyj == 11)
+    {
+        ai_action[0] = 5 + 2560;
+    }
+    else
+    {
+        if (des_i_action_type_peyj == 3)
+        {
+            ai_action[0] = 21 + 0;
+        }
+        else
+        {
+            if (des_i_action_type_peyj == 4)
+            {
+                ai_action[0] = 20 + 0;
+            }
+            else
+            {
+                if (des_i_action_type_peyj == 5)
+                {
+                    ai_action[0] = 22 + 0;
+                }
+                else
+                {
+                    if (des_i_action_type_peyj == 13)
+                    {
+                        ai_action[0] = 13 + 2816;
+                    }
+                    else
+                    {
+                        ai_action[0] = des_i_action_type_peyj + 0;
+                    }
+                }
+            }
+        }
+    }
+}
+if (des_i_action_type_mili == 0)
+{
+    ai_action[1] = 3 + 0;
+}
+else
+{
+    if (des_i_action_type_mili == 13)
+    {
+        ai_action[1] = 13 + 2816;
+    }
+    else
+    {
+        ai_action[1] = des_i_action_type_mili + 0;
+    }
+}
+ai_action[2] = des_i_action_type_domz;
+if (des_i_action_type_XB == 10)
+{
+    ai_action[3] = 10 + 2560;
+    ai_action[4] = 10 + 2560;
+}
+if (!des_o_target)
+{
+    des_o_target = OBJ_Me();
+}
+AI_TrackCurChange("vala_et_faisca_vef_wait");  // vala_et_faisca_vef_wait = 0x9E0015FE

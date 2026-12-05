@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+int des_sens = -1;
+float des_f_angle = 45.0;
+vector des_v_gravity = cvector(0.0, 0.0, -10.0);  // flags 0x6573
+float des_f_generation_period = 0.05000000074505806;
+int des_i_nb = 5;
+saveal reinit float des_f_life_time_min = 0.20000000298023224;  // flags 0x006E
+float des_f_life_time_max = 0.30000001192092896;
+object des_o_actor_capa = "Cine_SFX_ArcElec_01.gao";  // flags 0x6874; Cine_SFX_ArcElec_01.gao = 0x3500A7AF
+float des_f_friction = 0.5;
+float des_f_length_multiplifier = 0.699999988079071;
+float des_f_speed_min = 2.0;  // flags 0x6874
+color des_c_color_1 = 0x00FFDACB;
+float des_f_speed_max = 5.0;  // flags 0x7861
+color des_c_color_2 = 0x00FF8FC5;
+float des_f_epaisseur = 0.10000000149011612;

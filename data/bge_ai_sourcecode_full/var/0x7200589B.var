@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 10 11 5 3 12 13 6 1 7 8 4 2 9
+
+object des_target_ES;
+object des_perle;
+int des_course_num;
+private int i_current_mode = -1;
+private int i_mode_phase;
+private int i_flag_1st_reward;
+private int i_flag_2nd_reward;
+private int i_flag_3rd_reward;
+private int i_flag_record_reward;
+private float f_time_phase;
+private float f_rot_speed;
+private float f_blend_speed;
+private int GFX_Ballon[4] = (-1, -1, -1, -1);
+
+function track0 = "Course_Rewarder_Course_Rewarder_init";  // Course_Rewarder_Course_Rewarder_init = 0x72005899

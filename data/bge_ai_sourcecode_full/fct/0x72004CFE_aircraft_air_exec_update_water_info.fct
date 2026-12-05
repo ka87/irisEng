@@ -1,0 +1,186 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_normale_eau_temp;
+vector tv_point_A1;
+vector tv_point_B1;
+vector tv_point_C1;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_point_C;
+vector tv_pos;
+float tf_coef;
+float tf_Z_temp;
+float tf_dot_product;
+float tf_Z_offset;
+int ti_i;
+int ti_indice_gmat;
+int ti_colmap_water;
+object to_collide_object;
+
+if (i_flag_en_deplacement)
+{
+    tf_Z_offset = 0.45;
+}
+else
+{
+    tf_Z_offset = 0.75;
+}
+tv_point_A1 = OBJ_PosGet();
+tv_point_A1 -= @o_visual OBJ_SightGet() * 3.0;
+tv_point_A1 -= @o_visual OBJ_BankingGet() * tf_Z_offset;
+tv_point_B1 = OBJ_PosGet();
+tv_point_B1 += @o_visual OBJ_SightGet() * 3.0;
+tv_point_B1 += @o_visual OBJ_HorizonGet() * 2.5;
+tv_point_B1 -= @o_visual OBJ_BankingGet() * tf_Z_offset;
+tv_point_C1 = OBJ_PosGet();
+tv_point_C1 += @o_visual OBJ_SightGet() * 3.0;
+tv_point_C1 -= @o_visual OBJ_HorizonGet() * 2.5;
+tv_point_C1 -= @o_visual OBJ_BankingGet() * tf_Z_offset;
+tv_point_A = WTR_GetDif(tv_point_A1);
+tv_normale_eau_temp = v_new_normale_sol;
+ti_colmap_water = 1;
+ti_indice_gmat = -1;
+if (COL_ColSetActivationGet() & (1 + 16))
+{
+    ti_indice_gmat = COL_GMatReportGet(16);
+    if (ti_indice_gmat != -1)
+    {
+        v_last_water_collide_pos = COL_CollidedPointGet(0x80000000 + ti_indice_gmat);
+        tv_normale_eau_temp = COL_NormalGet(0x80000000 + ti_indice_gmat);
+        if (tv_normale_eau_temp.z < 0.0)
+        {
+            tv_normale_eau_temp *= -1.0;
+        }
+    }
+    else
+    {
+        if (MATH_VecDotProduct(COL_ZonePosGet(0) - v_last_water_collide_pos, v_new_normale_sol) > 0.0)
+        {
+            f_water_Z = -100000000000000.0;
+            v_last_water_collide_pos = cvector(0.0, 0.0, f_water_Z);
+        }
+    }
+}
+if (tv_point_A.z != -1000000000.0 && tv_point_A.z > v_last_water_collide_pos.z)
+{
+    ti_colmap_water = 0;
+    i_flag_water_secto = 0;
+    tv_point_B = WTR_GetDif(tv_point_B1);
+    tv_point_C = WTR_GetDif(tv_point_C1);
+    tv_normale_eau_temp = MATH_VecCrossProduct(tv_point_C - tv_point_A, tv_point_B - tv_point_A);
+    MATH_VecSetNormalize(tv_normale_eau_temp);
+    v_last_water_real_pos = tv_point_A;
+    v_last_water_collide_pos = cvector(0.0, 0.0, -100000000000000.0);
+}
+else
+{
+    if (i_flag_water_secto || (i_flag_real_water && tv_point_A.z == -1000000000.0))
+    {
+        i_flag_water_secto = 1;
+        tv_point_A = v_last_water_real_pos;
+        tv_normale_eau_temp = v_new_normale_sol;
+    }
+    else
+    {
+        tv_point_A = v_last_water_collide_pos;
+    }
+}
+f_profondeur = 0.0;
+f_real_profondeur = 0.0;
+i_flag_in_water = 0;
+i_flag_real_water = 0;
+if (tv_point_A.z > -1000000000.0)
+{
+    if (i_flag_en_deplacement)
+    {
+        tf_coef = MATH_FloatMin(f_hor_speed / (f_vitesse_max * 0.5), 1.0);
+        tv_normale_eau_temp = MATH_VecBlendRotate(tv_normale_eau_temp, cvector(0, 0, 1), tf_coef);
+        tf_Z_temp = 100000000000000.0;
+        for (ti_i = 0; ti_i < 3; ti_i++)
+        {
+            if (!ti_i)
+            {
+                tv_pos = tv_point_A1;
+            }
+            else
+            {
+                if (ti_i == 1)
+                {
+                    tv_pos = tv_point_B1;
+                }
+                else
+                {
+                    tv_pos = tv_point_C1;
+                }
+            }
+            tf_dot_product = MATH_VecDotProduct(tv_pos - tv_point_A, tv_normale_eau_temp);
+            if (tf_dot_product < tf_Z_temp)
+            {
+                tf_Z_temp = tf_dot_product;
+                tv_point_A1 = tv_pos;
+            }
+        }
+        tv_point_A1 = MATH_VecBlend(OBJ_PosGet() - (@o_visual OBJ_BankingGet() * tf_Z_offset), tv_point_A1, tf_coef);
+    }
+    else
+    {
+        tf_coef = 0.0;
+        tv_point_A1 = OBJ_PosGet() - (@o_visual OBJ_BankingGet() * tf_Z_offset);
+        tf_Z_temp = MATH_VecDotProduct(tv_point_A1 - tv_point_A, tv_normale_eau_temp);
+    }
+    if (des_visuel == 1)
+    {
+        f_real_profondeur = MATH_VecDotProduct(tv_point_A - @o_visual OBJ_PosGet(), tv_normale_eau_temp);
+        f_real_profondeur = MATH_FloatLimit(f_real_profondeur, 0.0, tf_coef * 0.6 + 0.4);
+        f_real_profondeur *= MATH_AbsFloat(MATH_VecDotProduct(@o_visual OBJ_BankingGet(), tv_normale_eau_temp));
+    }
+    if (tf_Z_temp <= tf_coef)
+    {
+        i_flag_in_water = 1;
+        f_profondeur = MATH_FloatMax(-tf_Z_temp, 0.0);
+        tv_point_A1 -= tf_Z_temp * tv_normale_eau_temp;
+        v_normale_eau = tv_normale_eau_temp;
+        v_new_normale_sol = tv_normale_eau_temp;
+        tf_Z_temp = tv_point_A1.z;
+        tf_Z_temp -= 0.25;
+        if (ti_colmap_water)
+        {
+            i_flag_real_water = 0;
+            f_water_Z = tf_Z_temp;
+            if (ti_indice_gmat != -1)
+            {
+                if (v_new_normale_sol != tv_normale_eau_temp)
+                {
+                    v_new_normale_sol = tv_normale_eau_temp;
+                    f_blend_change_normale_sol = 0.0;
+                }
+                to_collide_object = COL_ObjectGet(0x80000000 + ti_indice_gmat);
+                c_water_color = @to_collide_object MAT_ConstantGet(0);
+                i_snd_ground_matiere = COL_GMAT_SoundGet(0x80000000 + ti_indice_gmat);
+                if (i_snd_ground_matiere < 10)
+                {
+                    f_sol_resistance = @"GST_Global.gao" f_mat_resistance[i_snd_ground_matiere];  // GST_Global.gao = 0x710047BC
+                }
+            }
+        }
+        else
+        {
+            i_flag_real_water = 1;
+            v_last_water_real_pos = tv_point_A;
+            if (f_water_Z == -100000000000000.0)
+            {
+                f_water_Z = tf_Z_temp;
+            }
+            else
+            {
+                f_water_Z = MATH_FloatBlend(f_water_Z, tf_Z_temp, 1000.0 - (tf_coef * 999.0) * TIME_GetDt());
+            }
+            f_sol_resistance = 0.9;
+            c_water_color = 0xFFFFFF;
+        }
+        f_compteur_air = 0.0;
+        f_last_valid_water_Z = f_water_Z;
+    }
+}

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+optim color des_c_const_allum = 0x00EDB161;
+int des_i_numdest = 5;  // flags 0xBF80
+object des_o_const_gao = "obj_cable1.gao";  // flags 0x0375; obj_cable1.gao = 0xC10011E1
+int des_i_forcelum = 2;  // flags 0x0A0D
+int des_i_generator = 1;
+int des_i_canreflect = 1;
+int des_i_type = 1;
+int des_i_forceelec = 3;
+object des_ao_dest[20] = ("OBJ_ventilateur1_recepteur1_WP.gao", "OBJ_ventilateur1_recepteur2_WP.gao", "OBJ_pilier_recepteur1_WP.gao", "OBJ_pilier_recepteur2_WP.gao", "OBJ_cable2_recepteur_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_ventilateur1_recepteur1_WP.gao = 0xC1001200; OBJ_ventilateur1_recepteur2_WP.gao = 0xC10014BB; OBJ_pilier_recepteur1_WP.gao = 0xC10011F7; OBJ_pilier_recepteur2_WP.gao = 0xC10011FA; OBJ_cable2_recepteur_WP.gao = 0xC1000063
+int des_i_spark = 3;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_first_wp = "NET_mini_nautiles03.gao";  // flags 0x5000; NET_mini_nautiles03.gao = 0x0200373C
+saveal float des_f_taille_halo = 0.20000000298023224;  // flags 0x0044
+network des_o_network = "waylink_NET_mini_nautiles00.gao";  // flags 0x5F66; waylink_NET_mini_nautiles00.gao = 0x0200373E
+float des_f_taille_gener = 0.20000000298023224;  // flags 0x6574
+float des_f_taille_bulles = 0.5;

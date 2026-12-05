@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+local_int_4 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_0 = 0; local_int_0 < @"INV_manager.gao" i_Animals_Nb; local_int_0++)
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_0] == OBJ_Me())
+        {
+            break;
+        }
+    }
+    if (local_int_0 == @"INV_manager.gao" i_Animals_Nb)
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 17;
+        @"INV_manager.gao" i_Animals_Nb++;
+    }
+}
+OBJ_FlagInvisibleSet(0);
+EVT_Play(0);
+meta (!EVT_IsStop(0))
+{
+}
+AI_TrackCurChangeNow("knaki_k_attend");  // knaki_k_attend = 0x3D001435

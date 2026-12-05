@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+int des_i_auto = 1;  // flags 0xFFFF
+int des_i_vala_allowed = 1;  // flags 0xFFFF
+int des_i_carte_d_access = 21;  // flags 0xFFFF
+float des_f_vala_distmax = 20.0;  // flags 0xFF00
+int des_i_sally_text_index = 24;  // flags 0xFFFF
+float des_f_time_on = 5.0;  // flags 0xFFFF
+int des_sound_mode = 1;  // flags 0xFFFF
+int des_i_interdire_en_fight = 1;  // flags 0xFFFF
+int Interdiction_pendant_fight = 1;  // flags 0xFFFF
+float des_delay_sans_son = 1.0;  // flags 0xFFFF
+object des_o_target = "F_OBJ_Inter_GPlay2.gao";  // flags 0xFFFF; F_OBJ_Inter_GPlay2.gao = 0x02004EDA
+float des_f_vala_angle = 45.0;  // flags 0xFFFF
+int des_i_action_type_peyj = 13;  // flags 0xFFFF
+int i_prio_action = 1;  // flags 0xFFFF
+int des_i_action_type_mili = 13;  // flags 0xFFFF
+float f_delai_attente_apres_action = 8.0;  // flags 0xFFFF
+float des_f_distmax_sally = 17.0;  // flags 0xFFFF
+object o_vala_visee = "F_OBJ_Inter_GPlay2.gao";  // F_OBJ_Inter_GPlay2.gao = 0x02004EDA

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_actor_detected = "_PJ_Sally.gao";  // flags 0xFCFC; _PJ_Sally.gao = 0x71003F5A
+object des_o_actor_CapaSwitch = "OBJ_Shuttle_Interrupteur_Ext.gao";  // flags 0xFCFC; OBJ_Shuttle_Interrupteur_Ext.gao = 0x02000604
+int des_i_mode = 1;  // flags 0xFCFC
+object des_o_actor_sight = "ES_2.gao";  // flags 0xFCFC; ES_2.gao = 0x0200059E
+int des_i_auto_desactive = 1;  // flags 0xFC7C
+object des_o_actor_followed = "ES_2.gao";  // ES_2.gao = 0x0200059E

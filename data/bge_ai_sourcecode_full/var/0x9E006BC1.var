@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "PNJ_Robot_Dark_V700.gao";  // PNJ_Robot_Dark_V700.gao = 0x1000373C
+object object_a_activer[5] = ("PNJ_Robot_Dark_V701.gao", "PNJ_Robot_Dark_V702.gao", nobody, nobody, nobody);  // flags 0x3F4C; PNJ_Robot_Dark_V701.gao = 0x9E006BBA; PNJ_Robot_Dark_V702.gao = 0x9E006BBF
+int rend_invisible_aussi = 1;

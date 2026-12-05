@@ -1,0 +1,111 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int num;
+int val;
+object to_obj;
+
+for (i = 0; i < 5; i++)
+{
+    num = des_ai_special_flags[i];
+    if (num)
+    {
+        if (num > 0)
+        {
+            if (num >= 10000)
+            {
+                val = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], num - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], num);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            val = 0;
+        }
+        if (!val)
+        {
+            i_ready = 0;
+            return;
+        }
+    }
+}
+for (i = 0; i < 5; i++)
+{
+    num = des_ai_special_flags_off[i];
+    if (num)
+    {
+        if (num > 0)
+        {
+            if (num >= 10000)
+            {
+                val = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], num - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], num);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            val = 0;
+        }
+        if (val)
+        {
+            i_ready = 0;
+            return;
+        }
+    }
+}
+if (@"_PJ_Camera.gao" i_jai_pris_la_main)  // _PJ_Camera.gao = 0x71003F56
+{
+    i_ready = 0;
+    return;
+}
+if (OBJ_CapaTest(2))
+{
+    i_ready = 0;
+    return;
+}
+if (OBJ_CapaTest(4))
+{
+    i_ready = 1;
+    return;
+}
+if (!@"_PJ_Camera_Target.gao" i_cine_mode)  // _PJ_Camera_Target.gao = 0x35006499
+{
+    if (des_o_actor_detected && @des_o_actor_detected COL_Pivot_BVCollide(OBJ_Me()) && (!des_o_actor_CapaSwitch || @des_o_actor_CapaSwitch OBJ_CapaTest(256)))
+    {
+        if (des_i_mode != 4 && @"_PJ_Sally.gao" i_Fight_dymmy)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            @"_PJ_Camera.gao" o_perso_fight = OBJ_Me();  // _PJ_Camera.gao = 0x71003F56
+        }
+        if (!des_i_fight || @"_PJ_Camera.gao" o_perso_fight)  // _PJ_Camera.gao = 0x71003F56
+        {
+            if (AI_PriorityGet() < @"_PJ_Camera.gao" cam_i_priority)  // _PJ_Camera.gao = 0x71003F56
+            {
+                i_ready = 1;
+            }
+            else
+            {
+                i_ready = 0;
+            }
+        }
+        else
+        {
+            i_ready = 0;
+        }
+    }
+    else
+    {
+        i_ready = 0;
+    }
+}
+else
+{
+    i_ready = 0;
+}

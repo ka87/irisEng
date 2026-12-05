@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float f_distance_react_hauteur = 100.0;
+int i_etat_initial = 1;
+object o_zone_de_combat_limite = "ZON_Sparazites_Boss.gao";  // ZON_Sparazites_Boss.gao = 0x72002C2F

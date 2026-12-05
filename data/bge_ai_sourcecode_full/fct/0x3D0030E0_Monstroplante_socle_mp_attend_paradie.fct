@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!OBJ_CapaTest(0x400))
+{
+    return;
+}
+i_num_materia = 20;
+TIME_Wait(14);
+TIME_Wait(3);
+AI_TrackStop(0);
+AI_TrackStop(1);
+AI_TrackStop(2);
+AI_TrackStop(3);
+AI_TrackStop(4);

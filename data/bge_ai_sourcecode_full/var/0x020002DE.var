@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+text des_t_take = text(2650800130, 2);  // flags 0xFFFF
+int des_SF_active_on_destroy = 2037;  // flags 0xFFFF
+int des_i_object = 2;  // flags 0xFFFF
+int des_SF_destroy_on_load = 2037;  // flags 0xFFFF
+object des_o_valide_take = "OBJ_fusible_Pompe_Alim.gao";  // flags 0xFFFF; OBJ_fusible_Pompe_Alim.gao = 0x02007700
+text des_t_put = text(2650800130, 7);  // flags 0xFFFF
+int des_SF_inverse_status = 1;

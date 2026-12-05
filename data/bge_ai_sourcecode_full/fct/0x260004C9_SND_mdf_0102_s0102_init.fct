@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_time = TIME_Get();
+AI_TrackCurChange("SND_mdf_0102_s0102_go");   // SND_mdf_0102_s0102_go = 0x260004CA

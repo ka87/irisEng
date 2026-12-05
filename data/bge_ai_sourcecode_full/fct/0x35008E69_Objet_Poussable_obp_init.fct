@@ -1,0 +1,178 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_altitude;
+vector tv_sight;
+vector tv_offset_pos_global;
+vector tv_grid;
+vector tv_sv;
+int ti_SF;
+
+if (i_SF_detruit > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_detruit);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    if (des_objet_a_detruire1)
+    {
+        @des_objet_a_detruire1 OBJ_Destroy();
+    }
+    if (des_objet_a_detruire2)
+    {
+        @des_objet_a_detruire2 OBJ_Destroy();
+    }
+    if (des_objet_a_detruire3)
+    {
+        @des_objet_a_detruire3 OBJ_Destroy();
+    }
+    if (des_objet_a_detruire4)
+    {
+        @des_objet_a_detruire4 OBJ_Destroy();
+    }
+    OBJ_Destroy();
+}
+if (des_i_type)
+{
+    i_instance = SND_Request(2, 128 + 402653184);
+    SND_VolSet(i_instance, 0.2);
+    SND_SetNearFar(i_instance, 6, 12);
+    SND_PlayLooped(i_instance);
+}
+COL_PrioritySet(des_prio_de_collision);
+if (GRID_IsIn(OBJ_PosGet()))
+{
+    if (des_special_tag_value)
+    {
+        tag_change_value = des_special_tag_value;
+    }
+    tag_change_mode = des_tag_mode_special;
+    OBJ_CustomBitsSet(0, 65280);
+    OBJ_FlagsControlSet(0, 16777216);
+    if (des_i_type_magnet == -1)
+    {
+        i_default_tag_type = 256;
+        v_offset_pos = MATH_VecLocalToGlobal(cvector(0.5 * (1 - MATH_Modulo(des_i_TailleX, 2)), 0.5 * (1 - MATH_Modulo(des_i_TailleY, 2)), 0));
+        v_tag_free_offset = MATH_VecLocalToGlobal(cvector(des_i_TailleX / 2, des_i_TailleY / 2, 0)) - v_offset_pos;
+    }
+    else
+    {
+        if (des_i_type_magnet == 10)
+        {
+            i_default_tag_type = 2130706432;
+            v_offset_pos = OBJ_HorizonGet() * 0.5;
+        }
+        else
+        {
+            if (des_i_type_magnet == 11)
+            {
+                i_default_tag_type = 0xFF000000;
+                v_offset_pos = OBJ_SightGet() * 0.5;
+            }
+            else
+            {
+                if (des_i_type_magnet == 15)
+                {
+                    i_default_tag_type = 0;
+                    v_offset_pos = MATH_VecLocalToGlobal(cvector(0.5, 0.5, 0));
+                }
+                else
+                {
+                    if (des_i_type_magnet == 20)
+                    {
+                        i_default_tag_type = -1;
+                        v_offset_pos = MATH_VecLocalToGlobal(cvector(0.5, 0.5, 0));
+                    }
+                    else
+                    {
+                        i_default_tag_type = 1;
+                        v_offset_pos = cvector(0, 0, 0);
+                    }
+                }
+            }
+        }
+    }
+    tag_change_type = i_default_tag_type;
+    if (des_i_bouffable)
+    {
+        if (!OBJ_FlagsIdentityTest(1024))
+        {
+            DBG_Error("(Objet_obstacle) Affecter un CollSet avec une ZDE !");
+        }
+        OBJ_FlagsTypeSet(1, 0);
+        COL_ColSetActivationSet(2, 0);
+    }
+    else
+    {
+        OBJ_FlagsTypeSet(0, 1);
+        COL_ColSetActivationSet(0, 2);
+    }
+    if (des_i_poussable)
+    {
+        OBJ_CapaSet(32768, 0);
+        if (des_alignement_axe_monde)
+        {
+            tv_sight = OBJ_SightGet();
+            if (MATH_AbsFloat(tv_sight.x) > MATH_AbsFloat(tv_sight.y))
+            {
+                tv_sight = cvector(MATH_FloatSign(tv_sight.x), 0, 0);
+            }
+            else
+            {
+                tv_sight = cvector(0, MATH_FloatSign(tv_sight.y), 0);
+            }
+            OBJ_SightSet(tv_sight);
+        }
+        AI_Execute("Global_Library_exec_magnets_generation");  // Global_Library_exec_magnets_generation = 0x35009242
+        if (!OBJ_FlagsIdentityTest(32768))
+        {
+            DBG_Error("(Objet_obstacle) Allouer MSG dans les IdentityFlags !");
+        }
+        if (!OBJ_FlagsIdentityTest(256))
+        {
+            DBG_Error("(Objet_obstacle) Affecter une Colmap dans les IdentityFlags !");
+        }
+    }
+    if (des_i_deplacable)
+    {
+        if (SV_objet_position_ID != -1)
+        {
+            tv_sv = @"univers.oin" Special_vectors[SV_objet_position_ID];  // univers.oin = 0x71003FF9
+            if (!MATH_VecNull(tv_sv))
+            {
+                OBJ_PosSet(tv_sv);
+            }
+        }
+        if (!OBJ_FlagsIdentityTest(512))
+        {
+            DBG_Error("(Objet_obstacle) Affecter un CollSet avec une ZDM !");
+        }
+        DYN_On();
+        DYN_FlagsSet(4 + 131072, 0);
+        DYN_FrictionSet(0);
+        DYN_GravitySet(cvector(0, 0, -20));
+    }
+    else
+    {
+        if (OBJ_FlagsIdentityTest(512))
+        {
+            COL_ColSetActivationSet(0, 1);
+        }
+    }
+    AI_TrackChange(0, "Objet_Poussable_obp_tag_off");  // Objet_Poussable_obp_tag_off = 0x35008E6A
+    AI_TrackChange(1, "Objet_Poussable_obp_reflex");  // Objet_Poussable_obp_reflex = 0x7100BA8A
+    AI_TrackChange(4, "Objet_Poussable_obp_tag_on");  // Objet_Poussable_obp_tag_on = 0x35008E6B
+    if (des_i_poussable)
+    {
+        AI_TrackCurChange("Objet_Poussable_obp_go");  // Objet_Poussable_obp_go = 0x35008E6C
+    }
+    else
+    {
+        AI_TrackCurStop();
+    }
+}

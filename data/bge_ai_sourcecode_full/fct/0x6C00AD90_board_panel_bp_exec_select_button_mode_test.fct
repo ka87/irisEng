@@ -1,0 +1,162 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+object to_bp;
+int ti_status_aircraft;
+int ti_status_enterprise;
+object to_enterprise;
+object to_aircraft;
+int ti_SF;
+
+ti_status_aircraft = @"univers.oin" Perso_ID_status[10];  // univers.oin = 0x71003FF9
+ti_status_enterprise = @"univers.oin" Perso_ID_status[9];  // univers.oin = 0x71003FF9
+if (IO_ButtonPressed(4) && IO_ButtonPressed(6))
+{
+    return;
+}
+if (@"_PJ_Sally.gao" i_fight_on)  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (ai_dialog_consequences[0])
+    {
+        ti_ind = 0;
+        while (ti_ind < 10)
+        {
+            ai_dialog_consequences[ti_ind] = 0;
+            ti_ind++;
+        }
+    }
+}
+else
+{
+    if (!@"_PJ_Sally.gao" i_fight_on && o_sally_contextuel != OBJ_Me())  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (@"_PJ_Sally.gao" i_fight_on_old)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            Boutonces_CurAction = 0;
+        }
+    }
+}
+if (!OBJ_CapaTest(256))
+{
+    if (ti_status_enterprise == 1 && (i_current_mode != 32 && (i_current_mode != 4 && i_current_mode != 8)))
+    {
+        i_init_enterprise = 1;
+        to_aircraft = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+        if (i_look_aircraft)
+        {
+            @to_aircraft OBJ_FlagsControlSet(0, 2097152);
+        }
+        if (i_look_aircraft_photo)
+        {
+            AI_Execute("board_panel_bp_exec_button_valide_look");  // board_panel_bp_exec_button_valide_look = 0x9E000857
+        }
+        i_look_aircraft = 0;
+        i_MainActor_ID = 9;
+        AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+        AI_TrackChange(2, "board_panel_bp_mode_enterprise");  // board_panel_bp_mode_enterprise = 0x9E0014FB
+    }
+    else
+    {
+        if (ti_status_enterprise == 0 && i_current_mode == 32)
+        {
+            i_MainActor_ID = 8;
+            AI_Execute("board_panel_bp_exec_button_valide_nextfastitem");  // board_panel_bp_exec_button_valide_nextfastitem = 0x9E000844
+            AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+            AI_TrackChange(2, "board_panel_bp_mode_normal");  // board_panel_bp_mode_normal = 0x6C00AD9C
+        }
+    }
+    if (ti_status_aircraft == 1 && (i_current_mode != 64 && (i_current_mode != 4 && i_current_mode != 8)))
+    {
+        i_init_aircraft = 1;
+        to_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+        if (i_look_enterprise)
+        {
+            @to_enterprise OBJ_FlagsControlSet(0, 2097152);
+        }
+        if (i_look_enterprise_photo)
+        {
+            AI_Execute("board_panel_bp_exec_button_valide_look");  // board_panel_bp_exec_button_valide_look = 0x9E000857
+        }
+        i_look_enterprise = 0;
+        i_MainActor_ID = 10;
+        AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+        AI_TrackChange(2, "board_panel_bp_mode_aircraft");  // board_panel_bp_mode_aircraft = 0x9E003D74
+    }
+    else
+    {
+        if (ti_status_aircraft == 0 && i_current_mode == 64)
+        {
+            i_MainActor_ID = 8;
+            @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+            @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+            @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+            AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+            AI_Execute("board_panel_bp_exec_button_valide_nextfastitem");  // board_panel_bp_exec_button_valide_nextfastitem = 0x9E000844
+            AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+            AI_TrackChange(2, "board_panel_bp_mode_normal");  // board_panel_bp_mode_normal = 0x6C00AD9C
+        }
+    }
+}
+if (i_current_mode != 8 && i_current_mode != 2 && i_current_mode != 4)
+{
+    if (@"_PJ_Sally.gao" i_fight_on > @"_PJ_Sally.gao" i_fight_on_old)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (@"univers.oin" objet_inventaire[i_MainActor_ID][30])  // univers.oin = 0x71003FF9
+        {
+            i_objet_inventaire = 30;
+            @"univers.oin" Perso_ID_equipement[i_MainActor_ID][0] = 30;  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            if (@"univers.oin" objet_inventaire[i_MainActor_ID][23])  // univers.oin = 0x71003FF9
+            {
+                i_objet_inventaire = 23;
+                @"univers.oin" Perso_ID_equipement[i_MainActor_ID][0] = 23;  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    else
+    {
+        i_objet_inventaire = @"univers.oin" Perso_ID_equipement[i_MainActor_ID][0];  // univers.oin = 0x71003FF9
+        AI_Execute("board_panel_bp_exec_menu_swap");  // board_panel_bp_exec_menu_swap = 0x9E003C68
+    }
+}
+if (i_current_mode == 1)
+{
+    AI_Execute("board_panel_bp_exec_select_button_normal_mode");  // board_panel_bp_exec_select_button_normal_mode = 0x9E000A23
+    return;
+}
+else
+{
+    if (i_current_mode == 32)
+    {
+        AI_Execute("board_panel_bp_exec_select_button_enterprise");  // board_panel_bp_exec_select_button_enterprise = 0x9E0014FD
+        return;
+    }
+    else
+    {
+        if (i_current_mode == 64)
+        {
+            AI_Execute("board_panel_bp_exec_select_button_enterprise");  // board_panel_bp_exec_select_button_enterprise = 0x9E0014FD
+            return;
+        }
+        else
+        {
+            if (i_current_mode == 8)
+            {
+                AI_Execute("board_panel_bp_exec_select_button_dialog_mode");  // board_panel_bp_exec_select_button_dialog_mode = 0x9E000A25
+                return;
+            }
+            else
+            {
+                if (i_current_mode == 2)
+                {
+                    AI_Execute("board_panel_bp_exec_select_button_look_mode_shift");  // board_panel_bp_exec_select_button_look_mode_shift = 0x9E000A26
+                    return;
+                }
+            }
+        }
+    }
+}

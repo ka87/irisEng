@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_direction;
+vector tv_virtual_horizon;
+
+tv_direction = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+if (!MATH_VecNull(tv_direction))
+{
+    MATH_VecSetNormalize(tv_direction);
+    tv_virtual_horizon = MATH_VecCrossProduct(tv_direction, cvector(0, 0, 1));
+    v_my_banking = MATH_VecCrossProduct(tv_virtual_horizon, tv_direction);
+    if (OBJ_FlagsIdentityTest(2) || !des_mode)
+    {
+        v_my_sight = tv_direction;
+    }
+}

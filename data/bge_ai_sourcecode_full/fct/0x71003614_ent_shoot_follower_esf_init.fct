@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_On();
+DYN_FlagsSet(4 + 512, 0);
+DYN_SpeedSetVector(des_v_speed + (MATH_VecNormalize(des_v_speed) * 30));
+f_time = TIME_Get();
+AI_TrackCurChangeNow("ent_shoot_follower_esf_follow");  // ent_shoot_follower_esf_follow = 0x71003615

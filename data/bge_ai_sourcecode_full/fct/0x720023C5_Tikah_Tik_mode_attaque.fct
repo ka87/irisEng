@@ -1,0 +1,143 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dot_product;
+int ti_id;
+int i;
+vector tv_me_to_sally;
+vector tv_speed;
+object to_camera;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    DYN_On();
+    DYN_FlagsSet(4 + 16777216 + 32768 + 131072 + 33554432, 0);
+    DYN_GravitySet(cvector(0, 0, -10));
+    DYN_ApplyRecFactorSet(0.8999999761581421);
+    DYN_FrictionSet(0);
+    i_flag_dyn_on = 1;
+    COL_ColSetActivationSet(-1, 0);
+    COL_ColMapActivationSet(-1, 0);
+    COL_CrossableSet(0, 16 + 16);
+    COL_ZoneSizeSet(1, cvector(0.6000000238418579, 0.6000000238418579, 0.6000000238418579));
+    COL_ZoneSizeSet(0, cvector(0.5, 0.5, 0.5));
+    COL_ZonePosSet(0, cvector(0.0, 0.0, 0.550000011920929));
+    local_int_28 = OBJ_Me().des_flags;
+    local_int_28 &= ~(268435456 + 0x80000000 + 1073741824 + 536870912);
+    local_int_28 |= 134217728;
+    OBJ_Me().des_flags = local_int_28;
+    i_flag_lock_enemy = 0;
+    f_time_start_mode = TIME_Get();
+    SND_PlayLooped(i_snd_marche);
+}
+if (OBJ_PosGet().z > @"_PJ_Sally.gao" OBJ_PosGet().z + 1.5)  // _PJ_Sally.gao = 0x71003F5A
+{
+    local_int_28 = OBJ_Me().des_flags;
+    local_int_28 &= ~0;
+    local_int_28 |= 536870912 + 131072;
+    OBJ_Me().des_flags = local_int_28;
+}
+else
+{
+    local_int_28 = OBJ_Me().des_flags;
+    local_int_28 &= ~536870912;
+    local_int_28 |= 131072;
+    OBJ_Me().des_flags = local_int_28;
+}
+if (OBJ_Me().des_flags & 524288)
+{
+    local_int_28 = OBJ_Me().des_flags;
+    local_int_28 &= ~536870912;
+    local_int_28 |= 131072;
+    OBJ_Me().des_flags = local_int_28;
+}
+else
+{
+    local_int_28 = OBJ_Me().des_flags;
+    local_int_28 &= ~0;
+    local_int_28 |= 536870912 + 131072;
+    OBJ_Me().des_flags = local_int_28;
+}
+AI_Execute("Tikah_Tik_exec_s_b");  // Tikah_Tik_exec_s_b = 0x720023D3
+f_morph_progression += 6 * TIME_GetDt();
+if (f_morph_progression > 10)
+{
+    f_morph_progression -= 10;
+}
+if (TIME_Elapsed(f_time_ground_col, 0.30000001192092896))
+{
+    DYN_TractionSet(cvector(0, 0, 0));
+    tv_speed = DYN_SpeedGetVector();
+    tv_speed.x = 0;
+    tv_speed.y = 0;
+    DYN_SpeedSetVector(tv_speed);
+}
+else
+{
+    DYN_TractionSet(OBJ_SightGet() * (f_traction_force * DYN_FrictionGet()));
+}
+if (!o_FM_enemy)
+{
+    return;
+}
+if (o_FM_enemy != "_PJ_Sally.gao" && !des_type)  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (o_collide_obj == o_FM_enemy && OBJ_PosGet().z > @o_FM_enemy OBJ_PosGet().z + 0.10000000149011612)
+    {
+        v_jump_dir = v_me_to_enemy;
+        AI_Execute("Tikah_Tik_exec_push_enemy");  // Tikah_Tik_exec_push_enemy = 0x720025E4
+    }
+    return;
+}
+if (!@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+{
+    if (o_FM_enemy == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+    {
+        to_camera = VIEW_GetObject(0);
+        v_cam_hor_sight = @to_camera OBJ_SightGet();
+        MATH_VecSetHorzNormalize(v_cam_hor_sight);
+        i = 0;
+        ti_id = 0;
+    label_275:
+        if (@"GST_Fight_Manager.gao" ao_Evil_Actor[i] != OBJ_Me())  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            if (@"GST_Fight_Manager.gao" ao_Evil_Actor[i])  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                ti_id++;
+            }
+            i++;
+            goto label_275;
+        }
+        v_cam_hor_sight = MATH_VecRotate(v_cam_hor_sight, cvector(0, 0, 1), ((@"GST_Fight_Manager.gao" i_Evil_NbActor / 2) - ti_id) * 0.392699);   // gold's constant; pi/8 rounded, not the nearest float; GST_Fight_Manager.gao = 0x9E002FFA
+        tv_me_to_sally = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+        MATH_VecSetNormalize(tv_me_to_sally);
+        tf_dot_product = MATH_VecDotProduct(-@to_camera OBJ_SightGet(), tv_me_to_sally);
+    }
+    else
+    {
+        tf_dot_product = 1;
+    }
+    if (tf_dot_product < 0.34202)
+    {
+        f_time_visible = TIME_Get();
+    }
+    if (OBJ_Me().des_int1 & 8 || i_paf_compagnon)
+    {
+        if (!@o_FM_enemy OBJ_CapaTest(512))
+        {
+            f_time_fin_attak += TIME_GetDt();
+        }
+        if (f_time_fin_attak >= f_delai_avant_action || i_paf_compagnon)
+        {
+            f_time_fin_attak = 0;
+            OBJ_Me().des_int2 = 8;
+            AI_TrackCurChangeNow("Tikah_Tik_mode_saute");  // Tikah_Tik_mode_saute = 0x720023C6
+        }
+    }
+    if (OBJ_Me().des_int1 & 16)
+    {
+        OBJ_Me().des_int2 = 16;
+    }
+}

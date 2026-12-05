@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+ACT_ActionSet(0);
+OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @o_blabla OBJ_PosGet() - OBJ_PosGet(), 6 * TIME_GetDt()), cvector(0, 0, 1));
+if (TIME_Elapsed(f_time_blabla, f_time_duree_blabla))
+{
+    tm_msg.msg_id = 86;
+    tm_msg.msg_int1 = 0;
+    tm_msg.msg_sender = OBJ_Me();
+    @o_blabla MSG_Send(tm_msg);
+    f_time_fin_blabla = TIME_Get();
+    i_blabla_status = 0;
+    o_blabla = 0;
+    AI_TrackCurChange(f_blabla_track);
+}

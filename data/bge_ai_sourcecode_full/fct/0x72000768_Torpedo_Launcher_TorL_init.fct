@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_i_torpedo_max_nb = MATH_FloatMin(des_i_torpedo_max_nb, 10);
+f_time_last_launch = -100000000000000.0;
+m_msg.msg_id = 1;
+m_msg.msg_gao = des_o_target;
+m_msg.msg_float1 = des_f_base_speed;
+m_msg.msg_float2 = des_f_base_rot_speed;
+m_msg.msg_int1 = 0;
+m_msg.msg_int2 = 0;
+m_msg.msg_vec1 = cvector(0, 0, 0);
+m_msg.msg_vec2 = cvector(0, 0, 0);
+if (des_o_wp)
+{
+    des_i_torpedo_nb = 1;
+}
+AI_TrackCurChangeNow("Torpedo_Launcher_TorL_wait");  // Torpedo_Launcher_TorL_wait = 0x72000769

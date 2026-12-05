@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+message tm_msg;
+int ti_sf;
+int ti_joyfreeze;
+
+if (1103 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1103);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    OBJ_Destroy();
+    return;
+}
+if (@"GST_Board_panel.gao" OBJ_CapaTest(256) || @"GST_Board_panel.gao" OBJ_CapaTest(4096))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    i_State = 5;
+}
+else
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    i_State--;
+}
+if (i_State > 0)
+{
+    returntrack;
+}
+i_fric = @"univers.oin" f_sally_fric;  // univers.oin = 0x71003FF9
+@"_PJ_Camera.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera.gao = 0x71003F56
+DBG_TraceString("go");
+tv_temp = OBJ_PosGet() + (OBJ_BankingGet() * 5);
+tv_temp -= OBJ_HorizonGet() * 2;
+@"_PJ_Camera_Derriere.gao" VIEW_AssignObject(0);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" OBJ_PosSet(tv_temp);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+tv_temp = OBJ_PosGet() + (OBJ_BankingGet() * 2);
+tv_temp -= OBJ_SightGet();
+tv_temp -= @"_PJ_Camera_Derriere.gao" OBJ_PosGet();  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+during (1.8)
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    @"_PJ_Sally.gao" OBJ_PosSet(cvector(4.45, 90.65, 4.1));  // _PJ_Sally.gao = 0x71003F5A
+    ti_joyfreeze = 512 | 1 | 2 | 4 | 8 | 16777216 | 33554432 | 16 | 64 | 32 | 128 | 1024 | 4096 | 16384;
+    IO_JoyFreeze(ti_joyfreeze);
+}
+IO_JoyFreeze(0);
+if (@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    returntrack;
+}
+if (@"GST_Board_panel.gao" OBJ_CapaTest(4096))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    returntrack;
+}
+@"INV_manager.gao" o_ModeEmpty_Obj = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" i_ModeEmpty_Flags = 268435457;  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" o_Object[3] = "INV_OBJ03_Materia.gao";  // INV_manager.gao = 0x4900FDB4; INV_OBJ03_Materia.gao = 0x3D00382B
+tm_msg.msg_id = 62;
+tm_msg.msg_int1 = 3;
+tm_msg.msg_int2 = 1;
+@"GST_Global.gao" MSG_Send(tm_msg);  // GST_Global.gao = 0x710047BC
+i_State = 0;
+AI_TrackCurChange("INV_PresMateria_INV_next");  // INV_PresMateria_INV_next = 0x3D003836
+OBJ_FlagInactiveSet(1);

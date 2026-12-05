@@ -1,0 +1,176 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_vct;
+int ti_num;
+int ti_snd;
+object to_obj[100];
+object to_fragment;
+object to_light;
+object to_debrit;
+message t_msg;
+int ti_return;
+int ti_ind;
+
+for (ti_ind = 0; ti_ind < 6; ti_ind++)
+{
+    if (!o_caisse_enchaine[ti_ind])
+    {
+        i_expose_enchaine[ti_ind] = 1;
+    }
+    if (!i_expose_enchaine[ti_ind])
+    {
+        if (TIME_Elapsed(f_time_start_explode, f_delai_enchaine[ti_ind]))
+        {
+            tv_temp = @o_caisse_enchaine[ti_ind] OBJ_PosGet();
+            local_object_1FC = @"SFX_explosion.gao" OBJ_Duplicate(tv_temp);  // SFX_explosion.gao = 0x9E0031D5
+            local_message_200.msg_id = 1;
+            local_message_200.msg_int1 = i_sfx_explode_type[ti_ind];
+            local_message_200.msg_float1 = f_sfx_explode_size[ti_ind];
+            local_message_200.msg_float2 = 2;
+            local_message_200.msg_vec1 = cvector(1, 0, 1);
+            @local_object_1FC MSG_Send(local_message_200);
+            if (i_sfx_explode_type[ti_ind] == 20)
+            {
+                IO_PafSet(MATH_FloatMin(MATH_RandInt(50, 80) * f_sfx_explode_size[ti_ind], 255), 6);
+            }
+            else
+            {
+                if (i_sfx_explode_type[ti_ind] == 36)
+                {
+                    IO_PafSet(200, 8);
+                    IO_PifSet(4);
+                }
+            }
+            ti_snd = SND_Request(0, 402653184 + 128);
+            SND_Play(ti_snd);
+            SND_VolSet(ti_snd, SND_VolGet(ti_snd) * MATH_RandFloat(0.75, 1.0));
+            SND_FreqSet(ti_snd, SND_FreqGet(ti_snd) * MATH_RandFloat(0.9, 1.2));
+            if (i_light[ti_ind])
+            {
+                tv_vct = @o_caisse_enchaine[ti_ind] OBJ_PosGet() + cvector(0, 0, 0.5);
+                local_object_1FC = @"Light_PAF.gao" OBJ_Duplicate(tv_vct);  // Light_PAF.gao = 0x9E005BDD
+                @local_object_1FC OBJ_CapaSet(256, 0);
+                @local_object_1FC g_float_4 = 15;    // f_far of 0x9E005BD2
+                @local_object_1FC g_float_0 = 10;    // f_near
+                @local_object_1FC g_color_8 = 6;     // i_color
+                @local_object_1FC g_float_C = 0;     // f_blend
+                @local_object_1FC g_float_10 = 255;  // f_blend2
+                @local_object_1FC g_int_20 = 0;      // i_type
+            }
+            if (o_debrit[ti_ind] && o_fragment)
+            {
+                tv_vct = cvector(1, 1, 1);
+                to_fragment = @o_fragment OBJ_Duplicate(tv_temp);
+                t_msg.msg_id = 10;
+                t_msg.msg_int1 = 4;
+                t_msg.msg_int2 = 1;
+                t_msg.msg_float1 = 0.7;
+                t_msg.msg_float2 = 90;
+                t_msg.msg_vec1 = cvector(0, 0, 1);
+                @to_fragment MSG_Send(t_msg);
+                t_msg.msg_id = 11;
+                t_msg.msg_float1 = 12;
+                t_msg.msg_float2 = 16;
+                t_msg.msg_vec1 = tv_vct;
+                t_msg.msg_vec2 = cvector(0, 0, -20);
+                @to_fragment MSG_Send(t_msg);
+                to_debrit = @o_debrit[ti_ind] OBJ_Duplicate(tv_temp);
+                @to_debrit OBJ_FlagInvisibleSet(0);
+                @to_debrit OBJ_HierarchySet(to_fragment);
+                o_hierarchy[ti_ind][0] = to_fragment;
+                o_hierarchy[ti_ind][1] = to_debrit;
+            }
+            ti_num = COL_BVGetAllOverlaps(to_obj[0], 32, 0, 0);
+            while (ti_num)
+            {
+                ti_num--;
+                tv_temp = @to_obj[ti_num] OBJ_PosGet() - @o_caisse_enchaine[ti_ind] OBJ_PosGet();
+                MATH_VecSetNormalize(tv_temp);
+                t_msg.msg_id = 37;
+                t_msg.msg_sender = OBJ_Me();
+                t_msg.msg_gao = 0;
+                t_msg.msg_int1 = 3;
+                t_msg.msg_int2 = 0;
+                t_msg.msg_vec1 = tv_temp;
+                t_msg.msg_vec2 = OBJ_PosGet();
+                t_msg.msg_float1 = 20;
+                t_msg.msg_float2 = 1000;
+                @to_obj[ti_num] MSG_Send(t_msg);
+            }
+            i_expose_enchaine[ti_ind] = 1;
+        }
+    }
+}
+ti_return = 0;
+for (ti_ind = 0; ti_ind < 5; ti_ind++)
+{
+    if (o_debrit[ti_ind] && o_fragment)
+    {
+        if (o_hierarchy[ti_ind][0] && o_hierarchy[ti_ind][1] && @o_hierarchy[ti_ind][0] OBJ_CapaTest(256))
+        {
+            @o_hierarchy[ti_ind][1] OBJ_Destroy();
+            o_hierarchy[ti_ind][0] = 0;
+            o_hierarchy[ti_ind][1] = 0;
+        }
+        else
+        {
+            ti_return = 1;
+        }
+    }
+}
+for (ti_ind = 0; ti_ind < 6; ti_ind++)
+{
+    if (i_expose_enchaine[ti_ind])
+    {
+        if (TIME_Elapsed(f_time_start_explode, f_delai_enchaine[ti_ind] + 0.2))
+        {
+            if (ti_ind < 5)
+            {
+                if (o_caisse_enchaine[ti_ind])
+                {
+                    @o_caisse_enchaine[ti_ind] OBJ_FlagInvisibleSet(1);
+                    @o_caisse_enchaine[ti_ind] OBJ_FlagInactiveSet(1);
+                }
+                if ((i_numero_caisse_explose_chang - 1) == ti_ind)
+                {
+                    if (des_i_special_flag)
+                    {
+                        if (des_i_special_flag > 0)
+                        {
+                            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_special_flag);  // univers.oin = 0x71003FF9
+                        }
+                    }
+                }
+            }
+            else
+            {
+                OBJ_FlagInvisibleSet(1);
+                if (!i_numero_caisse_explose_chang && des_i_special_flag)
+                {
+                    if (des_i_special_flag > 0)
+                    {
+                        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_special_flag);  // univers.oin = 0x71003FF9
+                    }
+                }
+            }
+        }
+        else
+        {
+            ti_return = 1;
+        }
+    }
+    else
+    {
+        ti_return = 1;
+    }
+}
+if (ti_return)
+{
+    return;
+}
+SND_MdFPlay(0);
+TIME_Wait(10.0);
+OBJ_Destroy();

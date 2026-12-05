@@ -1,0 +1,126 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_allowed;
+object to_me;
+
+object to_accostage_object[5];
+to_me = OBJ_Me();
+if (COL_Pivot_BVListGet(to_accostage_object[0], 64, 0, 1))
+{
+    o_perso_accostage = to_accostage_object[0];
+    o_colmap_sup = 0;
+    i_flag_accostage_zone = 1;
+    if (@o_perso_accostage OBJ_FlagsIdentityTest(4194304))
+    {
+        o_perso_accostage = @o_perso_accostage OBJ_HierarchyGet();
+        if (@o_perso_accostage OBJ_FlagsIdentityTest(64))
+        {
+            o_colmap_sup = o_perso_accostage.des_object1;
+        }
+    }
+}
+else
+{
+    o_perso_accostage = 0;
+    o_colmap_sup = 0;
+    i_flag_accostage_zone = 0;
+}
+if (o_perso_accostage)
+{
+    OBJ_CapaSet(32, 0);
+}
+else
+{
+    OBJ_CapaSet(0, 32);
+}
+if (OBJ_CapaTest(32768) && o_perso_accostage)
+{
+    if (2083 > 0)
+    {
+        ti_allowed = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_allowed = 0;
+    }
+    if (ti_allowed)
+    {
+        OBJ_CapaSet(0, 32768);
+        local_message_20.msg_id = 30;
+        local_message_20.msg_int1 = 60;
+        local_message_20.msg_int2 = 0;
+        local_message_20.msg_float1 = 1;
+        local_message_20.msg_vec1 = cvector(0, 0, 0);
+        local_message_20.msg_vec2 = cvector(0, 0, 0);
+        local_message_20.msg_sender = 0;
+        local_message_20.msg_gao = OBJ_Me();
+        @"TXT_Sally.gao" MSG_Send(local_message_20);  // TXT_Sally.gao = 0x7200064E
+    }
+    else
+    {
+        AI_TrackChange(2, "aircraft_air_mode_accostage_init");  // aircraft_air_mode_accostage_init = 0x7100C4F2
+    }
+}
+if (i_flag_ES)
+{
+    return;
+}
+if (o_perso_accostage)
+{
+    f_houle_coef = 16;
+    i_flag_dash_allowed = 0;
+    i_flag_shoot_allowed = 0;
+    i_flag_jump_allowed = 0;
+    if (i_reflex_prio_contextuel == 1001)
+    {
+        if (2083 > 0)
+        {
+            ti_allowed = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);
+        }
+        else
+        {
+            ti_allowed = 0;
+        }
+        if (ti_allowed)
+        {
+            local_message_20.msg_id = 30;
+            local_message_20.msg_int1 = 60;
+            local_message_20.msg_int2 = 0;
+            local_message_20.msg_float1 = 1;
+            local_message_20.msg_vec1 = cvector(0, 0, 0);
+            local_message_20.msg_vec2 = cvector(0, 0, 0);
+            local_message_20.msg_sender = 0;
+            local_message_20.msg_gao = OBJ_Me();
+            @"TXT_Sally.gao" MSG_Send(local_message_20);  // TXT_Sally.gao = 0x7200064E
+        }
+        else
+        {
+            AI_TrackChange(2, "aircraft_air_mode_accostage_init");  // aircraft_air_mode_accostage_init = 0x7100C4F2
+        }
+    }
+    else
+    {
+        ti_allowed = 1;
+        if (ti_allowed && 1001 > @"GST_Board_panel.gao" i_sally_priority)  // GST_Board_panel.gao = 0x6C00AD97
+        {
+            @"GST_Board_panel.gao" o_sally_contextuel = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_sally_priority = 1001;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_sally_action = 2;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" v_sally_offset = cvector(0, 0, 0);  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+        }
+    }
+}
+else
+{
+    if (i_flag_presque_mort)
+    {
+        f_houle_coef = 2;
+    }
+    else
+    {
+        f_houle_coef = 4;
+    }
+}

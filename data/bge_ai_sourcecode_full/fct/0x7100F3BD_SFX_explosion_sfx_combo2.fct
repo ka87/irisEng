@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_play_sound)
+{
+    SND_RequestPlayRandomFreq(22, -1, 0.95, 1.05);
+}
+if (!OBJ_CapaTest(1))
+{
+    pos_alea = cvector(MATH_RandFloat(-0.1, 0.1), MATH_RandFloat(-0.1, 0.1), 0.2 * f_size_coef + MATH_RandFloat(-0.1, 0.1));
+    AI_Execute("SFX_explosion_sfx_effect2");  // SFX_explosion_sfx_effect2 = 0x7100F3AD
+}
+Npa = 3;
+AI_Execute("SFX_explosion_sfx_effect5");  // SFX_explosion_sfx_effect5 = 0x7100F3B0
+TIME_Wait(3.5);
+OBJ_Destroy();

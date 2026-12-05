@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object o_mdf_son1 = "SND_Amb_Puit.gao";  // flags 0x6F72; SND_Amb_Puit.gao = 0x87000F5B
+object des_sally = "_PJ_Sally.gao";  // flags 0xFC5C; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "WP_Milli_A.gao";  // flags 0x5F6F; WP_Milli_A.gao = 0x83001670
+int des_entree_cine_auto;  // flags 0x7463
+saveal reinit int des_je_fais_aussi_sortie_de_m;  // flags 0x007C
+int des_mode_checkpoint = 1;  // flags 0x5F65
+object des_pos_camera = "CAM_Checkpoint02_bis.gao";  // flags 0xFC00; CAM_Checkpoint02_bis.gao = 0x85001034
+int des_numero_de_l_entree = 14;  // flags 0x5F6F
+object des_pos_sally = "LD_Checkpoint02_Bis.gao";  // flags 0x656D; LD_Checkpoint02_Bis.gao = 0x85001033
+int des_sortie_cine_auto;

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float des_f_OFF_size_max;
+float des_f_OFF_speed_min;
+float des_f_OFF_speed_max;
+float des_f_gravity;
+float des_f_ON_speed_min = 1.0;
+float des_f_ON_speed_max = 18.0;
+float des_f_ON_size_min = 0.5;
+float des_f_ON_size_max = 0.800000011920929;
+object des_o_BV = "OBJ_tuyau_tournant_hor_flamme.gao";  // OBJ_tuyau_tournant_hor_flamme.gao = 0xC1010F36
+float des_f_wind;
+float des_f_wind_current_speed_coef;
+float des_f_OFF_size_min;

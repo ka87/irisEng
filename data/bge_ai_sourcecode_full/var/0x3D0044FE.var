@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int des_i_Mode = 2;
+int des_i_Wait = 10;
+int des_i_IndexOrCode = 300;
+key des_txt_File = "<unresolved:0xD0002C9E>";

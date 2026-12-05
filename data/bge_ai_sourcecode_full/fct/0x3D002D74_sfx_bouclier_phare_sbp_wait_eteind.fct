@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_after = 0;
+if (!i_cine && OBJ_CapaTest(0x100))
+{
+    return;
+}
+f_time = TIME_Get();
+if (!i_cine)
+{
+    SND_MdFPlay(0);
+}
+AI_TrackCurChangeNow("sfx_bouclier_phare_sbp_disparition");  // sfx_bouclier_phare_sbp_disparition = 0x3D002D66

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+save private float des_f_rot_friction_water = 1.0;
+reinit int i_flag_ejection_allowed = 4057;  // flags 0x0024
+reinit float des_f_dist_centre_grav = 20.0;  // flags 0x002A
+save reinit int des_SF_mort_ID = 4057;
+saveal private float des_f_archimede_offset = -3.0;  // flags 0x0041
+saveal int des_resistance = 5;  // flags 0x0048
+saveal private int SV_objet_position_ID;  // flags 0x0057
+saveal reinit vector des_v_water_friction = cvector(1.0, 1.0, 6.0);  // flags 0x0060
+saveal reinit private float des_f_archimede = 90.0;  // flags 0x006F
+saveal reinit private int des_i_sf_je_suis_la = 4007;  // flags 0x0075
+saveal reinit private int des_i_settings = 3;  // flags 0x007B
+int des_mode = 1;  // flags 0x008E
+float des_f_coef_banking_aircraft = 0.10000000149011612;

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_auto = 1;  // flags 0x695F
+saveal reinit private float des_f_vala_distmax = 6.0;  // flags 0x0065
+float des_f_vala_angle_belier = 5.0;  // flags 0x5F69
+int Interdiction_pendant_fight = 1;  // flags 0x6964
+private object des_o_transfert_PafUniv = "LD_FG_Transfo_Kickable_NEW.gao";  // LD_FG_Transfo_Kickable_NEW.gao = 0x02006BDF
+float des_f_agit_distmax = 6.0;  // flags 0x5F72
+save reinit object des_o_target = "LD_FG_Transfo_Kickable_NEW.gao";  // flags 0x0032; LD_FG_Transfo_Kickable_NEW.gao = 0x02006BDF
+int des_i_acteur_choix = 2;  // flags 0x5F69
+int des_i_action_type_mili;  // flags 0x695F
+object o_vala_visee = "LD_FG_Transfo_Kickable_AR.gao";  // LD_FG_Transfo_Kickable_AR.gao = 0x020069E0

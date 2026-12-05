@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 39 model variable(s)
+
+// declaration order: 19 1 38 13 24 27 31 36 11 33 20 15 16 21 2 22 28 34 3 17 7 32 4 18 39 14 29 5 8 25 35 9 37 23 30 6 12 10 26
+
+object des_colmap;
+int des_desactive_ma_colmap;  // flags 0x0002
+object des_colmap_a_desactiver_si_to;
+float des_f_max_verin_length = 6.5;
+float des_f_start_speed = -6.0;
+float des_f_gravity = -20.0;
+float des_f_friction = 0.20000000298023224;
+float des_f_rebound_friction = 0.4000000059604645;
+float des_f_pont_length = 10.0;
+object des_o_wp_limit_pont;
+object des_o_axe;
+object des_o_verin_fils;
+object des_o_verin_pere;
+float f_temp_mort_avant_de_tomber;
+float des_f_angle_init_speed = 0.800000011920929;
+float des_f_angle_retour_speed = 4.0;
+float des_f_angle_rebound = 0.25;
+int des_SF_mode;  // flags 0x0002
+int des_o_SF;
+private int i_current_mode = -1;
+private float f_time_start_mode;
+private float f_axe_X_offset;
+private float f_axe_Y_offset;
+private float f_axe_Z_offset;
+private float C;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_IO;
+private float f_angle_speed;
+private float f_angle;
+private int i_flag_2nd_trame;
+private int i_snd_bong = -1;
+private int i_snd_chute = -1;
+private float f_Z_amplitude;
+private float f_snd_vol = 1.0;
+float f_volume = 0.20000000298023224;
+float f_volume_speed = 0.25;
+private float f_volume_ref;
+private int i_flag_pif_paf;
+
+function track0 = "Pont_Basculant_PB_init";  // Pont_Basculant_PB_init = 0x720028C4

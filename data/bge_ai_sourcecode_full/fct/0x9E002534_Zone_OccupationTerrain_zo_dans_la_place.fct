@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (Mode)
+{
+    return;
+}
+if (@"univers.oin" Perso_ID_Companion == -1 || @"univers.oin" Perso_ID_Companion >= 5)  // univers.oin = 0x71003FF9
+{
+    return;
+}
+if (i_capa_out && @"univers.oin" Perso_ID_status[i_Actor_Test] != 4 || (!i_capa_out && !COL_BV_PivotCollide(AI_MainActorGet(0))))
+{
+    AI_Execute("Zone_OccupationTerrain_zo_exec_clear");  // Zone_OccupationTerrain_zo_exec_clear = 0x7100F59C
+    AI_TrackCurChange("Zone_OccupationTerrain_zo_dehors");  // Zone_OccupationTerrain_zo_dehors = 0x9E002535
+}

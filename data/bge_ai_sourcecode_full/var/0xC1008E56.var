@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+float sfx_WR_ZPlane = -1.0;  // flags 0xBF87
+object des_acteur_eau = "ENV_HIL_04-Mer.gao";  // flags 0x4025; ENV_HIL_04-Mer.gao = 0x62000978
+int des_SF_a_mettre_a_1[10] = (1100, 2452, 2668, 2670, 2709, 0, 0, 0, 0, 0);  // flags 0x0760
+float sfx_WR_ZHeight = 0.5;  // flags 0xBF87
+int SND_FX_Feedback = 20;  // flags 0x4025
+int des_triche_mili_status = 2;  // flags 0x0797
+int i_PLAN_liste_des_SF[31] = (1354, 1357, 1358, 1353, 1356, 1353, 1356, 1356, 1356, 1355, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F44
+float SND_FX_Pourcentage = 0.029999999329447746;  // flags 0x4025
+float WTR_Tiling = 0.004999999888241291;  // flags 0x0797
+float WTR_Speed = 0.10000000149011612;  // flags 0xBF87
+int SND_FX_Mode = 7;  // flags 0x3F44
+float WTR_Waves_Height = 0.02500000037252903;  // flags 0x0797
+object des_perso_qui_centre_la_grill = "_PJ_Sally.gao";  // flags 0x3F44; _PJ_Sally.gao = 0x71003F5A
+float sfx_contrast = 0.46000000834465027;  // flags 0x4025
+int SND_FX_Delay = 400;  // flags 0x0797
+object o_PLAN_liste_des_zones[31] = ("MAP_ZONE_1354.gao", "MAP_Zone_1357.gao", "MAP_Zone_1358.gao", "MAP_Zone_A_1353.gao", "MAP_Zone_A_1356.gao", "MAP_Zone_B_1353.gao", "MAP_Zone_B_1356.gao", "MAP_Zone_C_1356.gao", "MAP_Zone_D_1356.gao", "MAP_Zone_1355.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xBF87; MAP_ZONE_1354.gao = 0x10006290; MAP_Zone_1357.gao = 0x1000628B; MAP_Zone_1358.gao = 0x1000628C; MAP_Zone_A_1353.gao = 0x1000628E; MAP_Zone_A_1356.gao = 0x1000628D; MAP_Zone_B_1353.gao = 0x1000628F; MAP_Zone_B_1356.gao = 0x10006288; MAP_Zone_C_1356.gao = 0x10006289; MAP_Zone_D_1356.gao = 0x1000628A; MAP_Zone_1355.gao = 0x10006291
+int des_numero_de_l_entree = 1;  // flags 0x3F44
+float sfx_Fog_near = 0.3400000035762787;  // flags 0x0797
+int des_triche_peyj_status = 2;  // flags 0xBF87
+float sfx_Fog_far = 2.6630001068115234;  // flags 0x4025
+float WTR_Wave_dir = 0.25;

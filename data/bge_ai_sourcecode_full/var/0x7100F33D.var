@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 3 2 1
+
+private float f_last_pas_sally;  // flags 0x0009
+private int i_last_snd_id_sally;  // flags 0x0009
+private int i_sally_nbr_avant_snd;
+
+function track2 = "GST_Sound_Manager_gs_play_sound";  // GST_Sound_Manager_gs_play_sound = 0x7100F33C

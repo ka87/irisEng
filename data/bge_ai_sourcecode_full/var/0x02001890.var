@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_taille_plaque_sortie = 25.0;  // flags 0x656C
+int Je_Suis_1_Entree_Radar = 1;  // flags 0x7561
+object des_sally = "_PJ_Sally.gao";  // flags 0x5F6F; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x7463
+object des_targetdeplacement_entree_ = "ES_9_entrepot_entree_In.gao";  // ES_9_entrepot_entree_In.gao = 0x020043EA
+object des_targetdeplacement_sortie_ = "ES_9_entrepot_entree_Out.gao";  // flags 0x646C; ES_9_entrepot_entree_Out.gao = 0x020043EB
+int des_i_SF_a_Changer[20] = (14114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x6F69
+text Nom_De_L_Entree_Radar = text(3489673253, 0);  // flags 0x5F6F
+object des_pos_camera = "CAM_ES_9_entrepot_entree.gao";  // flags 0x616C; CAM_ES_9_entrepot_entree.gao = 0x0200188F
+float des_distance_je_rend_le_contr = 105.0;
+int des_numero_de_l_entree = 9;  // flags 0x5F65
+save reinit private object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 9;  // flags 0x5F69
+float des_distance_je_change_de_map = 100.0;  // flags 0x705F
+int des_vers_map_numero = 49;

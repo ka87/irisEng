@@ -1,0 +1,130 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int k;
+int sf;
+int str;
+vector pos;
+
+i_Mode = 1;
+for (local_int_20 = 2; local_int_20 <= 12; local_int_20++)
+{
+    OBJ_TextFlagSet(local_int_20, OBJ_TextFlagGet(local_int_20) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+local_int_20 = 0;
+while (local_int_20 < 16 - 1)
+{
+    if (ao_Case[local_int_20] != 0)
+    {
+        @ao_Case[local_int_20] OBJ_FlagInvisibleSet(1);
+    }
+    local_int_20++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+OBJ_TextFlagSet(13, 20);
+OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+OBJ_TextSet(21, "");
+push(0);
+push(-1);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+i = 0;
+pos = @o_SelCursor OBJ_PosGet();
+while (i < 23)
+{
+    o_SpiralObj[i] = @o_SelCursor OBJ_Duplicate(pos);
+    @o_SpiralObj[i] OBJ_SightSet(@o_SelCursor OBJ_SightGet());
+    @o_SpiralObj[i] OBJ_BankingSet(@o_SelCursor OBJ_BankingGet());
+    i++;
+}
+@o_PhotoText OBJ_TextReset();
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+@o_PhotoText OBJ_TextSetExt(0, 1245184 + 21, txt_Gen + 19, cvector(0, 0, 0));
+i_Rotate0 = @o_PhotoText OBJ_TextEffectAdd(15, 0, 0, -1);
+@o_PhotoText OBJ_TextSetExt(1, 1245184 + 21, txt_Gen + 18, cvector(0, 0, 0));
+i_Rotate1 = @o_PhotoText OBJ_TextEffectAdd(15, 1, 0, -1);
+i_NbLetter = 38;
+if (i_SpiralMode == 0)
+{
+    i = 0;
+    str = 2;
+    while (i < 30)
+    {
+        if (50 + i > 0)
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 50 + i);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            sf = 0;
+        }
+        if (i >= 2 && i <= 7 && i != 3)
+        {
+            sf = 0;
+        }
+        if (sf)
+        {
+            j = 0;
+            while (1)
+            {
+                k = @"univers.oin" ai_codes[i][j];  // univers.oin = 0x71003FF9
+                if (k == 0)
+                {
+                    break;
+                }
+                @o_PhotoText OBJ_TextInsert(str, -1, " ");
+                if (k < 27)
+                {
+                    @o_PhotoText OBJ_TextCharSet(str, j, k + 64);
+                }
+                else
+                {
+                    if (k < 37)
+                    {
+                        @o_PhotoText OBJ_TextCharSet(str, j, k - 27 + 48);
+                    }
+                }
+                j++;
+            }
+            @o_PhotoText OBJ_TextFlagSet(str, 16 + 5);
+            @o_PhotoText OBJ_TextSizeSet(str, 0, -1, cvector(-1, 0, 0));
+            ai_CodeNum[str - 2] = i;
+            str++;
+            i_NbLetter++;
+        }
+        i++;
+    }
+}
+else
+{
+    if (i_SpiralMode != 3)
+    {
+        i_NbLetter = 12;
+    }
+}
+OBJ_TextSetExt(18, 1245184 + 16 + 512, "01234567890123456789012", cvector(0, 0, 0));
+OBJ_TextSetExt(20, 1507328 - 131072 + 21, " ", cvector(0.5, 0.5, 0));
+OBJ_TextSetExt(24, 2031616 + 16777216 + 22, txt_Gen + 168, cvector(0.95, 0.84, 0));
+OBJ_TextSetExt(25, 2031616 + 16777216 + 22, txt_Gen + 167, cvector(0.95, 0.84, 0));
+@o_PhotoText OBJ_TextSetExt(30, 1507328 + 21, txt_Gen + 137, cvector(0.5, 0.44, 0));
+i_Effect = @o_PhotoText OBJ_TextEffectAdd(2, 30, 0, -1);
+@o_PhotoText OBJ_TextEffectSeti(i_Effect, 0, 1);
+@o_PhotoText OBJ_TextEffectSeti(i_Effect, 200, 0xFFFFFFFF);
+@o_PhotoText OBJ_TextEffectSeti(i_Effect, 201, 0xFF4F4F4F);
+@o_PhotoText OBJ_TextEffectSetf(i_Effect, 250, 0.4);
+i_CanSel = 0;
+i_Code = -1;
+i_CurLetter = 0;
+i_PrevLetter = -1;
+i_SpiralState = 0;
+f_Timer = 3;
+AI_Execute("INV_manager_Spiral_DisplayCase");  // INV_manager_Spiral_DisplayCase = 0x4900FEC0
+AI_TrackCurChange("INV_manager_Spiral_Loop");  // INV_manager_Spiral_Loop = 0x4900FEC2

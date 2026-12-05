@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_f_offsetZ_regard_sally;
+optim object des_o_transfert_PafUniv = "LD_OBJ_grille_stealth.gao";  // LD_OBJ_grille_stealth.gao = 0x02005DB1
+float des_i_distance_action = 1.5;
+text des_t_action = text(2650800130, 1);

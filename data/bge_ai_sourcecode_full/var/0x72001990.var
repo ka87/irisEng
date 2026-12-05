@@ -1,0 +1,112 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 103 model variable(s)
+
+// declaration order: 73 91 36 25 37 7 92 38 39 52 93 26 64 74 84 1 2 100 8 33 14 101 9 85 94 10 34 35 80 11 46 59 87 40 65 95 60 75 81 66 82 47 53 54 61 55 67 68 48 19 96 56 15 41 20 16 12 3 102 88 4 89 57 5 27 13 21 6 76 28 29 69 90 42 70 71 43 30 31 17 83 22 77 103 97 62 32 63 58 44 72 23 45 49 78 86 50 98 79 24 51 99 18
+
+object des_o_bison_fute;
+object des_o_wp_of_net;  // flags 0x0008
+network n_fuite;
+int des_rand_bv_pos;  // flags 0x0002
+int des_type;  // flags 0x0002
+int des_type_speed;  // flags 0x0002
+int des_mode;  // flags 0x0002
+float des_f_speed;
+vector des_v_friction;
+int des_water_trace = 1;  // flags 0x0002
+int des_ignore_player_aircraft;  // flags 0x0002
+int des_SF_desactivation;
+float des_f_rot_speed;
+int des_i_temps_echec = 4;
+float des_f_break_dist_factor = 10.0;
+int des_bateau = 1;  // flags 0x0002
+int des_i_quartier_pietons;
+vector v_lock_offset;
+float des_f_Y_min_offset = -1.0;
+float des_f_Y_max_offset = 5.0;
+float des_f_Z_water_offset;
+object des_o_acteur_texte;
+int des_peyj_col_index;
+int des_peyj_col_nb = 7;
+int des_sally_col_index = 21;
+int des_sally_col_nb = 6;
+int des_tir_index = 45;
+int des_tir_nb = 7;
+int des_peyj_tir_index = 52;
+int des_peyj_tir_nb = 3;
+int des_SOS_index = 55;
+int des_SOS_nb = 5;
+private float f_time_affiche_texte;
+private int i_current_mode = -1;
+private int GFX_Airtrace = -1;
+private int i_flag_trace_on;
+private int i_flag_fuite;
+private int i_flag_water_picking_side = 1;
+private float f_water_Z;
+private float f_virage_coef;
+private float f_vitesse;
+private float f_speed_target;
+private float f_time;
+private float f_rot_speed;
+private float f_time_gfx_trace;
+private float f_blocking_time;
+private float f_brake_dist;
+private float f_time_ground_col;
+private float f_aircraft_dist;
+private float f_camera_dist;
+private float f_largeur_test;
+private float f_banking_coef;
+private object o_current_wp;
+private object o_next_wp;
+private object o_monstros;
+private object o_aircraft;
+private vector v_water_force;
+private vector v_engine_force;
+private vector v_new_sight;
+private vector v_last_speed;
+private vector v_ground_normal = cvector(0.0, 0.0, 1.0);
+private vector v_water_normal = cvector(0.0, 0.0, 1.0);
+private vector v_dest_pos;
+private vector v_water_last_diff = cvector(1.0, 1.0, 0.0);
+private network n_net;
+private message m_mes;
+private int GFX_Halo_G = -1;
+private int GFX_Halo_D = -1;
+private color c_phares;
+private int GFX_Smoke = -1;
+vector des_v_pos_fumee;
+private int GFX_Flammes = -1;
+private int GFX_Fire_Smoke = -1;
+private float f_time_black_smoke;
+private int i_num_mat;
+private int i_flag_low_res;
+private object o_fuite_wp;
+private int i_snd_loop_motor = -1;
+private int i_snd_loop_water = -1;
+private float f_snd_time_bip;
+private float f_snd_delai_bip;
+private int i_snd_klaxon;  // flags 0x0003
+private float f_snd_freq_bip;
+private int i_snd_mode;
+private int i_snd_tut = -1;
+private float f_snd_tut;
+private float f_snd_freq_tut;
+private message m_msg;
+private float f_time_no_fire;
+private int i_flag_on_coule;
+private object o_sfx_explosion;
+private int i_limo_categ;
+private int i_water_z_categ0 = 17;
+private int i_water_z_categ1 = 22;
+object des_police;
+object des_vaisseau_police;
+private int i_nb_laser_pris;
+private float f_time_collision = -100000000376832.0;
+private float f_collision_rot_speed;
+private int i_last_check;
+private int i_last_txt_is_comp;  // flags 0x0003
+int des_i_sf_jesuisla;
+int des_i_v_hyllis;
+
+function track0 = "CV_aircraft_CV_init";  // CV_aircraft_CV_init = 0x7200198C

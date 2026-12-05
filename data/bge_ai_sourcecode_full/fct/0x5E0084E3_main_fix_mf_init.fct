@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+TEXT_SetLanguage(0);
+SND_Setf(11, 0.5);
+SND_Setf(12, 0.140000001);
+@"univers.oin" world_ID = 1000;  // univers.oin = 0x71003FF9
+@"univers.oin" load_world = 1;

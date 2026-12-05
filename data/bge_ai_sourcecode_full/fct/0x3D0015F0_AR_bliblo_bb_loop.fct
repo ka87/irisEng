@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+float tf_dot1;
+float tf_dot2;
+
+tv_temp = @"_PJ_Camera_Speciale.gao" OBJ_SightGet();  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+tv_temp1 = MATH_VecNormalize(v_pos_init - @"_PJ_Sally.gao" OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+tf_dot1 = MATH_VecDotProduct(tv_temp, tv_temp1) + 0.1;
+tv_temp = @"_PJ_Camera_Speciale.gao" OBJ_SightGet();
+tv_temp1 = MATH_VecNormalize(@des_o_other_pos OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet());
+tf_dot2 = MATH_VecDotProduct(tv_temp, tv_temp1);
+if (tf_dot1 > tf_dot2 && mode == 0)
+{
+    AI_TrackCurChangeNow("AR_bliblo_AR_entre");  // AR_bliblo_AR_entre = 0x3D0015F7
+}
+if (tf_dot1 < tf_dot2 && mode == 1)
+{
+    AI_TrackCurChangeNow("AR_bliblo_AR_entre");
+}

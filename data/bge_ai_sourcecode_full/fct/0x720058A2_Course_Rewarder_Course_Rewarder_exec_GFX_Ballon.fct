@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_pos;
+vector tv_wind;
+float tf_coef;
+
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    if (GFX_Ballon[ti_i] == -1)
+    {
+        GFX_Ballon[ti_i] = GFX_Add(13);
+        GFX_Seti(GFX_Ballon[ti_i], 13100, 100);
+        GFX_Seti(GFX_Ballon[ti_i], 13106, 99999999999999);
+        GFX_MaterialSet(GFX_Ballon[ti_i], "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Ballon[ti_i], 13101, 6);
+        if (!ti_i)
+        {
+            GFX_Seti(GFX_Ballon[ti_i], 13103, 2105520);
+            GFX_Seti(GFX_Ballon[ti_i], 13104, 2105520);
+        }
+        else
+        {
+            if (ti_i == 1)
+            {
+                GFX_Seti(GFX_Ballon[ti_i], 13103, 2142240);
+                GFX_Seti(GFX_Ballon[ti_i], 13104, 2142240);
+            }
+            else
+            {
+                if (ti_i == 2)
+                {
+                    GFX_Seti(GFX_Ballon[ti_i], 13103, 11542592);
+                    GFX_Seti(GFX_Ballon[ti_i], 13104, 11542592);
+                }
+                else
+                {
+                    GFX_Seti(GFX_Ballon[ti_i], 13103, 2142384);
+                    GFX_Seti(GFX_Ballon[ti_i], 13104, 2142384);
+                }
+            }
+        }
+        GFX_Seti(GFX_Ballon[ti_i], 13105, 2105376);
+        tf_coef = MATH_RandFloat(0.2, 0.4);
+        GFX_Setf(GFX_Ballon[ti_i], 13005, tf_coef);
+        GFX_Setf(GFX_Ballon[ti_i], 13006, tf_coef);
+        GFX_Seti(GFX_Ballon[ti_i], 13107, 0);
+        GFX_Setf(GFX_Ballon[ti_i], 13000, 0.0);
+        GFX_Setf(GFX_Ballon[ti_i], 13001, 0.0);
+        GFX_Setf(GFX_Ballon[ti_i], 13002, 1.0);
+        GFX_Setf(GFX_Ballon[ti_i], 13003, 3.0);
+        GFX_Setf(GFX_Ballon[ti_i], 13004, 0.2);
+        GFX_Setf(GFX_Ballon[ti_i], 13009, 2.0);
+        GFX_Setf(GFX_Ballon[ti_i], 13010, 4.0);
+        GFX_FlagSet(GFX_Ballon[ti_i], 0, 1);
+        GFX_FlagSet(GFX_Ballon[ti_i], 2, 1);
+        GFX_Setf(GFX_Ballon[ti_i], 13012, 0);
+        GFX_Setv(GFX_Ballon[ti_i], 13201, cvector(-1.0, -1.0, 0.0));
+        GFX_Setv(GFX_Ballon[ti_i], 13202, cvector(1.0, 1.0, 0.0));
+        GFX_Setv(GFX_Ballon[ti_i], 13203, cvector(0.01, 0.01, 0.0));
+        GFX_Setv(GFX_Ballon[ti_i], 13205, cvector(0, 0, 0));
+        GFX_Setv(GFX_Ballon[ti_i], 13206, cvector(0, 0, 0));
+        GFX_Setf(GFX_Ballon[ti_i], 13007, MATH_RandFloat(-0.75, -2.0));
+        GFX_Setf(GFX_Ballon[ti_i], 13008, 0.1);
+        GFX_Setf(GFX_Ballon[ti_i], 13011, OBJ_PosGet().z);
+        tv_pos = BV_RandomPosGet(0);
+        GFX_Setv(GFX_Ballon[ti_i], 13200, tv_pos);
+        tv_wind = cvector(0.0, 0.0, -8.0);
+        GFX_Setv(GFX_Ballon[ti_i], 13204, tv_wind);
+    }
+}

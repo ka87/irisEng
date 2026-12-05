@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_objet_a_detruire2 = "OBJ_5_01_Wagon02_roue_avant@80fecc4.gao";  // flags 0x3F1C; OBJ_5_01_Wagon02_roue_avant@80fecc4.gao = 0x260031F3
+int des_i_bouffable;  // flags 0x3F1C
+vector v_paffed = cvector(0.0, -8.0, 0.0);  // flags 0x3F1C
+int des_i_type_magnet = -1;  // flags 0x3F1C
+object o_prefetch = "CINE_0501_CROCHAXSURPRISE_EVENT.gao";  // flags 0x3F1C; CINE_0501_CROCHAXSURPRISE_EVENT.gao = 0xBF002200
+int des_i_poussable = 1;  // flags 0x3F1C
+object o_wp_max = "OBJ_ChariotDyna1_Bump.gao";  // flags 0x3F1C; OBJ_ChariotDyna1_Bump.gao = 0x2600330C
+int des_i_TailleY = 1;  // flags 0x3F00
+int SV_objet_position_ID = 56;  // flags 0x3F00
+int i_SF_detruit = 2719;  // flags 0x3F00
+int des_i_VertPasVert;  // flags 0x3F00
+object des_objet_a_detruire1 = "OBJ_5_01_Wagon02_roue_arrier@80f9680.gao";  // OBJ_5_01_Wagon02_roue_arrier@80f9680.gao = 0x260031F0
+int i_snd_freq_solo = 16000;

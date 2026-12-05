@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fin;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    @des_music_gao SND_MdFPlay(0);
+    @o_ambiance SND_MdFStop(0);
+    f_time_start_mode = TIME_Get();
+    f_cam_dest_Z = multi_spectre_camera_Z;
+    f_cam_dest_dist = multi_spectre_camera_dist;
+    f_cam_dest_focale = multi_spectre_focale;
+    f_target_dest_Z = multi_spectre_target_Z;
+    if (!OBJ_CapaTest(8))
+    {
+        OBJ_CapaSet(8, 0);
+        m_msg.msg_id = 49;
+        m_msg.msg_int1 = 3;
+        m_msg.msg_int2 = 112;
+        m_msg.msg_float1 = 0.0;
+        m_msg.msg_float2 = 0.0;
+        m_msg.msg_vec1 = v_prison_peyj;
+        m_msg.msg_vec2 = cvector(0, 0, 0);
+        @o_peyj MSG_Send(m_msg);
+    }
+    if (3819 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3819);  // univers.oin = 0x71003FF9
+    }
+    if (des_SF_etape_1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_etape_1);  // univers.oin = 0x71003FF9
+    }
+    @des_checkpoint OBJ_CustomBitsSet(256, 0);
+    ACT_ActionSet(0);
+    TIME_Wait(f_delai_multi_spectre);
+    @des_1st_script OBJ_FlagInactiveSet(0);
+    if (@des_1st_script OBJ_FlagsIdentityTest(8388608))
+    {
+        @des_1st_script GRP_FlagInactiveSet(0);
+    }
+    @des_music_gao SND_MdFPlay(0);
+}
+ti_fin = 1;
+if (@o_spectre_sup OBJ_FlagsStatusGet() & 1)
+{
+    ti_fin = 0;
+}
+if (@des_1st_script OBJ_CapaTest(256) && (ti_fin && !@"GST_Fight_Manager.gao" i_Evil_NbActor))  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    @des_1st_script OBJ_FlagInactiveSet(1);
+    AI_TrackCurChangeNow("Jade_Sister_JS_phase_LaserHH");   // Jade_Sister_JS_phase_LaserHH; Jade_Sister_JS_phase_LaserHH = 0x9E006C31
+}

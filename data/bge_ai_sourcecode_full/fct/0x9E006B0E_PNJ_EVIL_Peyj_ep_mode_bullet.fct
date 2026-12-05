@@ -1,0 +1,186 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_offset;
+object to_actor;
+int ti_int;
+message tm_msg;
+vector tv_test1;
+float tf_angle;
+vector tv_vec;
+int ti_snd;
+int ti_flag_sally_flag;
+
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    DYN_FrictionVectorSet(cvector(0.0, 0.0, 0.0));
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    COL_CrossableSet(32, 0);
+    DYN_GravitySet(cvector(0, 0, 0));
+    OBJ_CapaSet(1, 0);
+    ACT_ActionSet(5);
+    f_time_gen = TIME_Get() - 2.0;
+    f_time_eject = TIME_Get();
+}
+if (MATH_VecNullEpsilon(v_paf_bullet))
+{
+    v_paf_bullet = OBJ_SightGet();
+}
+OBJ_BankingGeneralSet(-v_paf_bullet, cvector(0, 0, 1));
+if (!TIME_Elapsed(f_time_paf, 0.35))
+{
+    if (TIME_Elapsed(f_time_gen, 0.016))
+    {
+        f_time_gen = TIME_Get();
+        local_int_6C = GFX_Add(13);
+        GFX_Seti(local_int_6C, 13100, 200);
+        GFX_Seti(local_int_6C, 13106, f_time_paf + 0.3 - TIME_Get() * 10);
+        GFX_MaterialSet(local_int_6C, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(local_int_6C, 13101, 0);
+        GFX_Seti(local_int_6C, 13103, 14329282);
+        GFX_Seti(local_int_6C, 13104, 12542357);
+        GFX_Seti(local_int_6C, 13105, 0);
+        GFX_Seti(local_int_6C, 13107, 0);
+        GFX_Setf(local_int_6C, 13000, 0.1);
+        GFX_Setf(local_int_6C, 13001, 0.3);
+        GFX_Setf(local_int_6C, 13002, 0.5);
+        GFX_Setf(local_int_6C, 13003, MATH_RandFloat(0.1, 0.5));
+        GFX_Setf(local_int_6C, 13004, MATH_RandFloat(0.1, 0.8));
+        GFX_Setf(local_int_6C, 13005, 0.1);
+        GFX_Setf(local_int_6C, 13006, 1);
+        GFX_Setf(local_int_6C, 13007, -10);
+        GFX_Setf(local_int_6C, 13008, 0.000001);
+        GFX_Setf(local_int_6C, 13009, 1.0);
+        GFX_Setf(local_int_6C, 13010, 3.0);
+        GFX_Setv(local_int_6C, 13201, MATH_VecRotate(DYN_SpeedGetVector(), cvector(0, 0, 1), 0.017453 * 45));  // gold's constant; pi/180 rounded, not the nearest float
+        GFX_Setv(local_int_6C, 13202, MATH_VecRotate(DYN_SpeedGetVector(), cvector(0, 0, 1), 0.017453 * -5));  // gold's pi/180
+        GFX_Setv(local_int_6C, 13203, cvector(0, 0, 0));
+        GFX_Setv(local_int_6C, 13204, -OBJ_SightGet() * 2);
+        GFX_Setv(local_int_6C, 13205, cvector(0, 0, 0));
+        GFX_Setv(local_int_6C, 13206, cvector(0.001, 0.001, 0.001));
+        GFX_FlagSet(local_int_6C, 0, 1);
+        GFX_FlagSet(local_int_6C, 2, 1);
+        GFX_Setf(local_int_6C, 13012, 0);
+        GFX_Setv(local_int_6C, 13200, OBJ_PosGet() + cvector(0, 0, 1) + (OBJ_SightGet() * 0.5));
+    }
+}
+if (MATH_AbsFloat(MATH_VecDotProduct(v_paf_bullet, cvector(0, 0, 1))) == 1)
+{
+    DBG_Error("Vector paf bullet horizontal !!!");
+}
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), -v_paf_bullet, TIME_GetDt() * 12.0), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10.0 * TIME_GetDt()));
+DYN_SpeedSetVector(v_paf_bullet);
+ti_flag_sally_flag = @"_PJ_Sally.gao" OBJ_FlagsControlGet() & 16777216;  // _PJ_Sally.gao = 0x71003F5A
+@"_PJ_Sally.gao" OBJ_FlagsControlSet(16777216, 0);  // _PJ_Sally.gao = 0x71003F5A
+COL_SpecificCrossableSet(-1);
+to_actor = COL_RayObject_Vector(OBJ_PosGet(), DYN_SpeedGetVector() * TIME_GetDt(), -1, 0, 0, 1 + 0x80000000);
+if (!ti_flag_sally_flag)
+{
+    @"_PJ_Sally.gao" OBJ_FlagsControlSet(0, 16777216);  // _PJ_Sally.gao = 0x71003F5A
+}
+if (to_actor && to_actor != "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (@to_actor AI_IsModel("<0x9E00668C>") || @to_actor AI_IsModel("<0x9E006AFF>"))
+    {
+        tv_vec = DYN_SpeedGetVector();
+        tv_vec.z = 0.0;
+        if (MATH_VecNorm(tv_vec) > 2.0)
+        {
+            tv_offset = @to_actor OBJ_PosGet() - OBJ_PosGet();
+            MATH_VecSetHorzNormalize(tv_offset);
+            tv_offset = MATH_VecInCone(tv_offset, MATH_VecNormalize(tv_vec), 0.642788, -1);  // gold's constant; cos 50 degrees rounded, not the nearest float
+            tv_offset = MATH_VecBlend(tv_offset, cvector(0, 0, 1), 0.5);
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = 5;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = tv_offset;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = 0;
+            tm_msg.msg_float2 = 1000;
+            @to_actor MSG_Send(tm_msg);
+        }
+    }
+    else
+    {
+        if (@to_actor OBJ_FlagsIdentityTest(32768))
+        {
+            tv_vec = DYN_SpeedGetVector();
+            tv_vec.z = 0.0;
+            if (MATH_VecNorm(tv_vec) > 2.0)
+            {
+                tv_offset = @to_actor OBJ_PosGet() - OBJ_PosGet();
+                MATH_VecSetHorzNormalize(tv_offset);
+                tv_offset = MATH_VecInCone(tv_offset, MATH_VecNormalize(tv_vec), 0.642788, -1);  // gold's cos 50 degrees
+                tv_offset = MATH_VecBlend(tv_offset, cvector(0, 0, 1), 0.5);
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = 5;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = tv_offset;
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = 0;
+                tm_msg.msg_float2 = 1000;
+                @to_actor MSG_Send(tm_msg);
+                DYN_TractionSet(cvector(0, 0, 0));
+                DYN_SpeedSetVector(cvector(0, 0, 0));
+            }
+        }
+        if (!@to_actor OBJ_FlagsIdentityTest(2 + 4))
+        {
+            v_paf_bullet = MATH_VecBlend(v_paf_bullet, cvector(0, 0, 0), 10 * TIME_GetDt());
+            DYN_FrictionVectorSet(cvector(5.0, 5.0, 0.0));
+        }
+        else
+        {
+            if (!@to_actor OBJ_FlagsIdentityTest(32 + 32768))
+            {
+                DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+            }
+        }
+        if (o_spectre_a_activer_a_ma_mort)
+        {
+            @o_spectre_a_activer_a_ma_mort OBJ_Reinit(1);
+            @o_spectre_a_activer_a_ma_mort OBJ_FlagInactiveSet(0);
+            @o_spectre_a_activer_a_ma_mort OBJ_PosSet(OBJ_PosGet());
+            @o_spectre_a_activer_a_ma_mort g_object_28C = OBJ_Me();  // by offset: the receiver's model is not resolvable here
+        }
+        COL_ColMapActivationSet(0, -1);
+        AI_TrackChange(2, "PNJ_EVIL_Peyj_ep_mort");  // PNJ_EVIL_Peyj_ep_mort = 0x9E006B09
+        AI_TrackStop(0);
+        AI_TrackStop(1);
+        AI_TrackStop(4);
+        return;
+    }
+}
+if (COL_CollideType(64))
+{
+    v_paf_bullet = MATH_VecBlend(v_paf_bullet, cvector(0, 0, 0), 10 * TIME_GetDt());
+    if (DYN_SpeedGet() < 2.0)
+    {
+        COL_ColSetActivationSet(1 + 2, 64 + 16);
+        DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+        DYN_FrictionVectorSet(cvector(5.0, 5.0, 0.0));
+        AI_TrackCurChange("PNJ_EVIL_Peyj_ep_mode_fight_CoupCle");  // PNJ_EVIL_Peyj_ep_mode_fight_CoupCle = 0x9E006CA7
+    }
+}
+if (TIME_Elapsed(f_time_eject, 3.0))
+{
+    if (o_spectre_a_activer_a_ma_mort)
+    {
+        @o_spectre_a_activer_a_ma_mort OBJ_Reinit(1);
+        @o_spectre_a_activer_a_ma_mort OBJ_FlagInactiveSet(0);
+        @o_spectre_a_activer_a_ma_mort OBJ_PosSet(OBJ_PosGet());
+        @o_spectre_a_activer_a_ma_mort g_object_28C = OBJ_Me();  // by offset, as above
+    }
+    COL_ColMapActivationSet(0, -1);
+    AI_TrackChange(2, "PNJ_EVIL_Peyj_ep_mort");  // = 0x9E006B09
+    AI_TrackStop(0);
+    AI_TrackStop(1);
+    AI_TrackStop(4);
+}

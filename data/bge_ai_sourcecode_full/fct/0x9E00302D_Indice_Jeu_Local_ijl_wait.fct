@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_TrackCurChangeNow("Indice_Jeu_Local_iaj_change");  // Indice_Jeu_Local_iaj_change = 0x9E00302E
+}
+else
+{
+    OBJ_FlagsControlSet(0x200000 | 0x400000, 0);
+}

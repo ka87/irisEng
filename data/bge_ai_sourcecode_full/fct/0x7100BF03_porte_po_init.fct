@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!Capa_qui_me_commande1)
+{
+    DBG_Error("il faut preciser l'acteur qui ouvre la porte");
+}
+if (!des_sound_event_open_pos)
+{
+    des_sound_event_open_pos = OBJ_Me();
+}
+if (!des_sound_event_close_pos)
+{
+    des_sound_event_close_pos = OBJ_Me();
+}
+if (i_sound_BR)
+{
+    AI_TrackChange(1, "porte_po_reflex");  // porte_po_reflex = 0x26000748
+}
+if (type_de_fonctionnement == 2)
+{
+    f_epaisseur_porte *= 0.5;
+    AI_CBAdd("_PJ_Sally.gao", 2, "porte_po_mode_indy_ARec");  // porte_po_mode_indy_ARec = 0x260035B5; _PJ_Sally.gao = 0x71003F5A
+    AI_TrackCurChangeNow("porte_po_mode_indy");  // porte_po_mode_indy = 0x260035B1
+}
+if (SF_qui_me_commande > 0)
+{
+    i_bit = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_qui_me_commande);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_bit = 0;
+}
+if (i_bit)
+{
+    i_instantane = 1;
+    AI_TrackCurChangeNow("porte_po_ouvre_toi");  // porte_po_ouvre_toi = 0x7100BF42
+}
+else
+{
+    if (play_close_on_init)
+    {
+        i_instantane = 1;
+        AI_TrackCurChangeNow("porte_po_ferme_toi");  // porte_po_ferme_toi = 0x7100BF43
+    }
+    else
+    {
+        if (!ne_touche_pas_aux_colmaps)
+        {
+            COL_ColMapActivationSet(-1, 0);
+        }
+        if (TAG_WP_extremite_1)
+        {
+            GRID_CurrentSet(TAG_etage);
+            GRID_TagBox(@TAG_WP_extremite_1 OBJ_PosGet(), @TAG_WP_extremite_2 OBJ_PosGet(), 64);
+        }
+        AI_TrackCurChangeNow("porte_po_etat_ferme");  // porte_po_etat_ferme = 0x7100BF02
+    }
+}

@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int effect;
+
+if (i_SndPognes != -1)
+{
+    SND_Destroy(i_SndPognes);
+    i_SndPognes = -1;
+}
+@"univers.oin" f_sally_fric += i_Fric2Add;  // univers.oin = 0x71003FF9
+i_Fric2Add = 0;
+@o_CadrePognes OBJ_FlagInvisibleSet(1);
+if (i_Mode != 19)
+{
+    for (i = 23; i <= 27; i++)
+    {
+        effect = @o_PhotoText OBJ_TextEffectAdd(14, i, 0, -1);
+        @o_PhotoText OBJ_TextEffectSetf(effect, 1350, 0.4);
+        @o_PhotoText OBJ_TextEffectSetf(effect, 1351, 0.01);
+    }
+    return;
+}
+o_Camera = ao_Camera[0];
+@o_Camera VIEW_AssignObject(0);
+@o_CadreAlbum OBJ_MorphProgSet(1, 0.0);
+@o_PhotoText OBJ_TextReset();
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+if (i_Allocated == 0)
+{
+    return;
+}
+local_int_8 = 0;
+while (local_int_8 < 16 - 1)
+{
+    if (ao_Case[local_int_8] != 0)
+    {
+        @ao_Case[local_int_8] OBJ_FlagInvisibleSet(0);
+    }
+    local_int_8++;
+}
+if (ai_Slice2Case[12] != 1000)
+{
+    @o_ButtonNext OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[4] != 1000)
+{
+    @o_ButtonPrevious OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[8] != 1000)
+{
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(0);
+}
+local_int_8 = 2;
+while (local_int_8 <= 12)
+{
+    OBJ_TextFlagSet(local_int_8, OBJ_TextFlagGet(local_int_8) & ~1024);
+    local_int_8++;
+}
+@o_Cursor OBJ_FlagInvisibleSet(0);
+@o_SelCursor OBJ_FlagInvisibleSet(0);
+i_Mode = 0;
+AI_TrackCurChangeNow("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0

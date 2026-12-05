@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_flag_je_desactive_la_camera = 0;
+@"_PJ_Camera.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera.gao = 0x71003F56
+if (@o_camera AI_IsModel("<0x8D005218>"))
+{
+    @o_camera OBJ_FlagInactiveSet(1);
+}
+@"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" v_use_sight = @o_camera OBJ_SightGet();  // _PJ_Camera_Derriere.gao = 0x5E005FA2

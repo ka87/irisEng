@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+if (!i_generated)
+{
+    AI_TrackCurChangeNow("sfx_pas_poussiere_spp_bv");  // sfx_pas_poussiere_spp_bv = 0x3D00298B
+}
+else
+{
+    f_time_gen = TIME_Get();
+    AI_TrackCurStop();
+}

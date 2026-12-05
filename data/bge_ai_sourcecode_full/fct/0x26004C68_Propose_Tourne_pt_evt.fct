@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+
+for (ti_loop = i_track_deb; ti_loop < i_nbr_track + i_track_deb; ti_loop++)
+{
+    @o_event EVT_Play(ti_loop);
+}
+TIME_Wait(0.01);
+for (ti_loop = i_track_deb; ti_loop < i_nbr_track + i_track_deb; ti_loop++)
+{
+    @o_event EVT_SetEnd(ti_loop);
+}
+@o_mirror OBJ_FlagInactiveSet(0);
+TIME_Wait(0.1);
+@o_event OBJ_Destroy();
+AI_TrackCurStop();

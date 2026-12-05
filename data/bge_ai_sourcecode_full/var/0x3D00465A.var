@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_explose = 1;  // flags 0x3F00
+int des_i_freq_ani_min = 64;  // flags 0x0B69
+network des_o_network = "waylink_NET_krapo01.gao";  // waylink_NET_krapo01.gao = 0x3D00463E
+float des_f_blend_rot = 2.0;
+int des_i_peut_taper;
+float des_f_time_change_etat = 5.0;
+int des_i_posaleat;
+int des_i_peut_mourrir;
+int des_i_animal = 42;

@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int particles;
+float min;
+float max;
+float val;
+float angle;
+float x;
+float y;
+vector v;
+object cam;
+
+if (ai_Flags[i_CurObj] & 16)
+{
+    MAT_MT_FlagSet(i_CurObj, 1000, 0, 64);
+    min = 0;
+}
+else
+{
+    MAT_MT_FlagSet(i_CurObj, 1000, 64, 0);
+    min = @ao_Object[i_CurObj] OBJ_PosGet().z;
+}
+max = min + af_Max[i_CurObj];
+min += af_Min[i_CurObj];
+particles = 0;
+angle = 0;
+if (af_TimeCur[i_CurObj] > af_Time2[i_CurObj])
+{
+    val = af_TimeCur[i_CurObj] - af_Time2[i_CurObj];
+    val /= af_Time1[i_CurObj];
+    if (ai_Flags[i_CurObj] & 2048)
+    {
+        angle = 0.5;
+    }
+    else
+    {
+        val = 1.0 - val;
+    }
+    if (ai_Flags[i_CurObj] & 2)
+    {
+        @ao_Object[i_CurObj] OBJ_FlagInvisibleSet(0);
+        @ao_Object[i_CurObj] OBJ_DrawMaskSet(0, 537919488);
+        particles = 1;
+    }
+}
+else
+{
+    val = af_TimeCur[i_CurObj];
+    val /= af_Time2[i_CurObj];
+    if (ai_Flags[i_CurObj] & 32768)
+    {
+        angle = 0.5;
+        val = 1.0 - val;
+    }
+    if (ai_Flags[i_CurObj] & 2)
+    {
+        @ao_Object[i_CurObj] OBJ_FlagInvisibleSet(0);
+        @ao_Object[i_CurObj] OBJ_DrawMaskSet(537919488, 0);
+    }
+    else
+    {
+        @ao_Object[i_CurObj] OBJ_DrawMaskSet(0, 537919488);
+        particles = 1;
+    }
+}
+val = max + (val * (min - max));
+af_ZCur[i_CurObj] = val;
+if (angle == 0)
+{
+    val = -val;
+}
+MAT_MT_SetUV(i_CurObj, 0, 4, angle);
+MAT_MT_SetUV(i_CurObj, 0, 1, val);
+x = 0.2 * MATH_Sin(af_TimeCur[i_CurObj] * 3.0);
+y = 0.2 * MATH_Cos(af_TimeCur[i_CurObj] * 3.0);
+MAT_MT_SetUV(i_CurObj, 2, 0, x);
+MAT_MT_SetUV(i_CurObj, 2, 1, y);
+MAT_MT_SetUV(i_CurObj, 3, 0, x / 3.0);
+MAT_MT_SetUV(i_CurObj, 3, 1, y / 3.0);
+MAT_MT_SetUV(i_CurObj, 1, 3, 3.6 * af_Scale[i_CurObj]);
+x = 1.18 * af_Scale[i_CurObj];
+MAT_MT_SetUV(i_CurObj, 2, 2, x);
+MAT_MT_SetUV(i_CurObj, 2, 3, x);
+x = 1.29 * af_Scale[i_CurObj];
+MAT_MT_SetUV(i_CurObj, 3, 2, x);
+MAT_MT_SetUV(i_CurObj, 3, 3, x);

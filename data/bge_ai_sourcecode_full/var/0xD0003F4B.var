@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_actor_zone1 = "ZONE_active SF dial.gao";  // flags 0x4060; ZONE_active SF dial.gao = 0xD0003F45
+int des_i_ripley = 2;  // flags 0x0611
+object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC

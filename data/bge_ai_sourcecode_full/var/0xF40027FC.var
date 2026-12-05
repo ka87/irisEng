@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_actor_zone2 = "HLP_Fuite_Pirate_HH.gao";  // flags 0x067F; HLP_Fuite_Pirate_HH.gao = 0xF40027F9
+object des_ai_perso_localisation[5] = (1, nobody, nobody, nobody, nobody);
+float des_f_duree_dialogues[5] = (3.0, 0.0, 0.0, 0.0, 0.0);
+float des_f_aire_visibilite = 1.0;
+int des_ai_son_associe[5] = (1, 0, 0, 0, 0);
+object des_o_actor_detec2 = "PNJ_Pirate.gao";  // PNJ_Pirate.gao = 0x72005780
+int des_i_specialFlag_test1 = 1501;
+text des_at_lignes_texte[5] = (text(3489678124, 1), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_specialFlag_test2 = 4007;

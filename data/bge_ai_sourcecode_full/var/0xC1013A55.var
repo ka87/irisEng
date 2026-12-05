@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int i_compagnon_status_objectif = 4;  // flags 0x7475
+int i_Mili_change_status = 1;  // flags 0x2065
+object OT_a_activer_en_attente[5] = ("ZONE_occupation_companion_M.gao", "ZONE_occupation_companion_P.gao", nobody, nobody, nobody);  // flags 0x72E9; ZONE_occupation_companion_M.gao = 0xC100ABFB; ZONE_occupation_companion_P.gao = 0xC100AC00
+int i_Peyj_change_status = 1;

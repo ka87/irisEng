@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_companion_ID = 1;  // flags 0x5F73
+int des_companion_status_objectif = 1;
+text des_t_texte_attente_mili = text(2650807396, 27);  // flags 0x5F66
+save reinit private object des_o_pos_reinit_perso = "ES_CheckPoint_B_POS_HH.gao";  // ES_CheckPoint_B_POS_HH.gao = 0x0200650E
+object des_OT_a_activer_en_attente = "LD_AB_ZON_OT_HH.gao";  // LD_AB_ZON_OT_HH.gao = 0x0200651E

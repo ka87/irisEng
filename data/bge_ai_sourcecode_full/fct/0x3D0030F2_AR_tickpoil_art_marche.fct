@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+if (i_snd_marche != -1)
+{
+    SND_PlayLooped(i_snd_marche);
+}
+tv_temp = v_dest_pos - OBJ_PosGet();
+DBG_RenderVector(OBJ_PosGet(), tv_temp, 2563);
+if (MATH_VecNorm(tv_temp) < 0.1)
+{
+    AI_TrackCurChangeNow("AR_tickpoil_art_att");  // AR_tickpoil_art_att = 0x3D0030F4
+}
+MATH_VecSetNorm(tv_temp, MATH_FloatMin(MATH_VecNorm(tv_temp), f_speed * TIME_GetDt()));
+OBJ_PosSet(OBJ_PosGet() + tv_temp);
+f_morph += 12 * TIME_GetDt();
+if (f_morph > 6)
+{
+    f_morph = 1;
+}
+OBJ_MorphProgSet(0, f_morph);

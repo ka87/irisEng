@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_aircraft;
+object des_o_colmap;
+object des_o_ToLanceEvent;
+
+function track0 = "Col_Bv_Evet_Col_2_lanceEvent";  // Col_Bv_Evet_Col_2_lanceEvent = 0xE800127E

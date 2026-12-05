@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_end;
+vector tv_sight;
+float tf_dist;
+
+i_interdit_action = 1 + 4 + 2;
+i_fight_action_ok = 0;
+ti_end = 0;
+if (o_fight_hideout)
+{
+    tf_dist = OBJ_SqrDistHorz(o_fight_hideout);
+}
+else
+{
+    tf_dist = 0;
+}
+if (tf_dist > 1.0)
+{
+    v_way_destpos = GRID_PosGet(@o_fight_hideout OBJ_PosGet());
+    i_way_moving = 1;
+    i_slave_run = 1;
+    v_way_currentpos = OBJ_PosGet();
+    i_way_etage_dest = OBJ_CapaGet() & 16384;
+    AI_Execute("companion_co_exec_deplacements");  // companion_co_exec_deplacements = 0x71004B4A
+    if (!i_way_moving && tf_dist < 9.0)
+    {
+        ti_end = 1;
+    }
+}
+else
+{
+    ti_end = 1;
+}
+if (ti_end)
+{
+    i_fight_action_ok = 1;
+    i_fight_action = 3;
+    tv_sight = v_way_sight;
+    if (MATH_VecNullEpsilon(tv_sight))
+    {
+        tv_sight = OBJ_SightGet();
+    }
+    OBJ_BankingGeneralSet(tv_sight, cvector(0, 0, 1.0));
+}
+else
+{
+    if (i_way_moving)
+    {
+        if (MATH_VecNullEpsilon(v_way_sight))
+        {
+            v_way_sight = OBJ_SightGet();
+        }
+        OBJ_BankingGeneralSet(v_way_sight, cvector(0, 0, 1.0));
+        if (!MATH_VecNull(v_way_case_dest))
+        {
+            AI_Execute("companion_co_exec_test_rayjump");  // companion_co_exec_test_rayjump = 0x9E00156B
+        }
+    }
+    ACT_ActionSet(55);
+}

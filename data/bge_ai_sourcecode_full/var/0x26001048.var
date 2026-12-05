@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 1 2 3 5 4 6
+
+private int i_snd_mdf1;
+private int i_snd_mdf2;
+object o_mdf1;
+object o_mdf2;
+float snd_vol_max;
+private int i_vol_changed;  // flags 0x0003
+
+function track2 = "snd_0312_sss_int";  // snd_0312_sss_int = 0x26001046

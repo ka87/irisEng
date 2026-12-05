@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+object WTR_Zone[5] = ("WP_Active_Eau.gao", "WP_Active_Eau@bf136ac.gao", "WP_Active_Eau@bf921d8.gao", "WP_Active_Eau@c36a770.gao", nobody);  // flags 0x6761; WP_Active_Eau.gao = 0x020077BE; WP_Active_Eau@bf136ac.gao = 0x020077C0; WP_Active_Eau@bf921d8.gao = 0x020077C1; WP_Active_Eau@c36a770.gao = 0x020077BF
+color WTR_water_color = 0x007D8551;  // flags 0x6172
+color WTR_sky_color = 0x00111A61;  // flags 0x5F69
+object des_acteur_eau = "WP_Eau.gao";  // flags 0xFCFC; WP_Eau.gao = 0x020066BA
+saveal reinit int des_SF_a_mettre_a_1[10] = (3104, 3690, 3691, 3692, 3693, 3364, 3365, 0, 0, 0);  // flags 0x00FC
+int i_PLAN_liste_des_SF[31] = (581, 582, 583, 584, 607, 608, 609, 610, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x7478
+float SND_FX_Pourcentage = 0.5;  // flags 0xFCFC
+float WTR_Tiling = 0.05000000074505806;  // flags 0x5F69
+saveal reinit float WTR_Speed = 0.30000001192092896;  // flags 0x0078
+saveal reinit color i_Ambiant = 0xFF343C33;  // flags 0x00FC
+color i_Ambiant2 = 0xFF292F34;  // flags 0x6761
+color WTR_bottom_color = 0x00161A1A;  // flags 0xFCFC
+float WTR_Waves_Height = 0.10000000149011612;  // flags 0x5F66
+object des_perso_qui_centre_la_grill = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+saveal reinit float WTR_Water_Height = -100.0;  // flags 0x00FC
+object o_PLAN_liste_des_zones[31] = ("OBJ_Shuttle.gao", "F_Mur_colmap_barriere_WP_02.gao", "OBJ_Z1_porte_Tag02.gao", "DEC_3_7_Z1_Murs2zz.gao", "S1_LD_DEC_MAP.gao", "WP_CartePiece_59.gao", "WP_CarteChangeEtage_59.gao", "WP_CartePiece_61.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x6169; OBJ_Shuttle.gao = 0x02000649; F_Mur_colmap_barriere_WP_02.gao = 0x10006CAA; OBJ_Z1_porte_Tag02.gao = 0x02002781; DEC_3_7_Z1_Murs2zz.gao = 0x16002F53; S1_LD_DEC_MAP.gao = 0x02006610; WP_CartePiece_59.gao = 0x4902715B; WP_CarteChangeEtage_59.gao = 0x4902715C; WP_CartePiece_61.gao = 0x4902715F
+save reinit private int des_numero_de_l_entree = 1;
+int des_triche_peyj_status = 2;  // flags 0x5F69
+int des_SF_a_mettre_a_0r[4] = (0, 3105, 0, 0);  // flags 0x5F67
+float WTR_Wave_dir = 0.5;

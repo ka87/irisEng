@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(0x800))
+{
+    LIGHT_RLIFactorState(0);
+    LIGHT_RLIFactorSet(old_factor);
+    LIGHT_RLIDestColorSet(old_color);
+    MAT_ConstantSet(old_constantcolor0, 1);
+    MAT_ConstantSet(old_constantcolor1, 2);
+    i_after = 0;
+}
+MAT_ConstantSet(c_constant_old, 0);
+MAT_ConstantSet(c_constant_old_2, 2);

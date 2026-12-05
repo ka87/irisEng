@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_auto = 1;
+int des_i_vala_allowed = 1;
+int des_i_carte_d_access = 22;
+float des_f_time_on = 0.10000000149011612;
+object des_o_target = "Porte_Indy_Inter.gao";  // flags 0x0750; Porte_Indy_Inter.gao = 0x10005BB2
+float des_f_vala_angle = 80.0;  // flags 0x0751
+int des_i_action_type_mili = 13;
+float des_f_distmax_sally = 4.0;
+object o_vala_visee = "Porte_Indy_Inter.gao";  // Porte_Indy_Inter.gao = 0x10005BB2

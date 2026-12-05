@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_triche_mili_status = 2;
+float SND_FX_Pourcentage = 0.5;
+int SND_FX_Mode = 2;
+color i_Ambiant = 0xFF2A3D53;
+color i_Ambiant2 = 0xFF364F6C;  // flags 0xB2CF
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // flags 0xB204; GST_MAP_MANAGER.gao = 0xC100941B
+int des_numero_de_l_entree = 5;  // flags 0xB204
+int des_triche_peyj_status = 2;

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object o_target;
+vector tv_temp;
+object to_obj;
+object to_next;
+
+i_att = 0;
+o_target = AI_MainActorGet(0);
+if (OBJ_SqrDistHorz(o_next_wp) < 25)
+{
+    to_next = WAY_NetNextWP(des_o_net, o_next_wp, 1, 0);
+    if (to_next == o_prev_wp)
+    {
+        to_next = WAY_NetNextWP(des_o_net, o_next_wp, 3, 0);
+    }
+    o_prev_wp = o_next_wp;
+    o_next_wp = to_next;
+    v_pos_to_go = @o_next_wp OBJ_PosGet();
+}
+f_inertie_move = des_f_inertie_move;
+f_inertie_rot = des_f_inertie_rot;

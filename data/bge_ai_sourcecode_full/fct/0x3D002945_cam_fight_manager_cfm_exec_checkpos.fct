@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tt;
+object to_mur_devant;
+vector tv_temp;
+
+tv_temp = v_pos_check;
+i_res_check = 1;
+tt = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.0);  // _PJ_Sally.gao = 0x71003F5A
+to_mur_devant = COL_RayObject_Vector(tt, tv_temp - tt, 2 | 16384, 0, 0, 0);
+DBG_RenderVector(tt, tv_temp - tt, 65535);
+if (to_mur_devant)
+{
+    i_res_check = 0;
+}

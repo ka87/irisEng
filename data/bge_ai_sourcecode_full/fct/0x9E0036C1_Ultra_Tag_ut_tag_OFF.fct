@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (OBJ_CapaTest(i_capa_a_tester) || @o_capa_switch OBJ_CapaTest(i_capa_a_tester))
+{
+    i_tag_done = 0;
+    AI_TrackCurChangeNow("Ultra_Tag_ut_tag_ON");  // Ultra_Tag_ut_tag_ON = 0x9E0036C0
+}
+if (!i_tag_done)
+{
+    GRID_CurrentSet(TAG_etage);
+    GRID_TagBox(OBJ_PosGet(), OBJ_PosGet() + cvector(nb_cases_x - 1, nb_cases_y - 1, 0), -64);
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    i_tag_done = 1;
+}
+if (SF_detruction > 0)
+{
+    if (SF_detruction >= 10000)
+    {
+        ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_detruction - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_detruction);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    OBJ_Destroy();
+}

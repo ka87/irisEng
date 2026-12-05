@@ -1,0 +1,79 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_air;
+vector tv_speed_air;
+vector tv_pos_go;
+vector tv_temp;
+vector tv_temp1;
+object to_mine;
+message t_msg;
+float tf_temp;
+int ti_snd;
+
+OBJ_CapaSet(256, 0);
+i_attaque = 1;
+tv_temp = @"_PJ_Aircraft.gao" OBJ_PosGet() - @des_o_wp_de_base OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+tf_temp = MATH_VecNorm(tv_temp);
+if (MATH_VecNorm(tv_temp) > des_f_dist_retour || AI_MainActorGet(0) != "_PJ_Aircraft.gao")  // _PJ_Aircraft.gao = 0x7100BBDC
+{
+    f_time_mine = 0;
+    i_mode_arrdep = 0;
+    AI_TrackCurChangeNow("Garde_Barriere_Mine_GBM_attend");  // Garde_Barriere_Mine_GBM_attend = 0x3D000DA3
+}
+tv_pos_air = @"_PJ_Aircraft.gao" OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+tv_pos_air.z += 30;
+tv_speed_air = @"_PJ_Aircraft.gao" OBJ_SightGet() * (@"_PJ_Aircraft.gao" DYN_SpeedGet() * 3);  // _PJ_Aircraft.gao = 0x7100BBDC
+tv_speed_air.z = 0;
+tv_pos_go = tv_pos_air + tv_speed_air;
+if (TIME_Elapsed(f_time_pos, 2))
+{
+    f_time_pos = TIME_Get();
+    v_add_pos.x = MATH_RandFloat(30, 50);
+    if (v_add_pos_blend.x >= 0)
+    {
+        v_add_pos.x = -v_add_pos.x;
+    }
+}
+v_add_pos_blend = MATH_VecBlend(v_add_pos_blend, v_add_pos, 6 * TIME_GetDt());
+tv_pos_go += @"_PJ_Aircraft.gao" MATH_VecLocalToGlobal(v_add_pos_blend);  // _PJ_Aircraft.gao = 0x7100BBDC
+v_pos_togo = tv_pos_go;
+DBG_RenderVector(v_pos_togo, cvector(0, 0, 10), 255);
+tv_temp = tv_pos_go - OBJ_PosGet();
+tv_temp1 = DYN_SpeedGetVector();
+tf_temp = MATH_FloatBlend(MATH_VecNorm(tv_temp1), MATH_VecNorm(tv_temp), 3 * TIME_GetDt());
+MATH_VecSetNorm(tv_temp, tf_temp);
+DYN_SpeedSetVector(tv_temp);
+if (TIME_Elapsed(f_time_mine1, f_alea_mine))
+{
+    f_alea_mine = MATH_RandFloat(3, 5);
+    i_num_mine = MATH_RandInt(4, 6);
+    f_time_mine1 = TIME_Get();
+}
+if (TIME_Elapsed(f_time_mine, 0.5))
+{
+    if (i_num_mine)
+    {
+        tv_temp = OBJ_PosGet();
+        tv_temp -= OBJ_BankingGet() * 12;
+        if (tv_temp.z > 2)
+        {
+            i_num_mine--;
+            f_time_mine = TIME_Get();
+            ti_snd = @des_o_mine_base SND_Request(2, 402653184 + 128);
+            to_mine = @des_o_mine_base OBJ_Duplicate(OBJ_PosGet());
+            @to_mine SND_Play(ti_snd);
+            @to_mine COL_StartMatrixSet(tv_temp);
+            @to_mine OBJ_PosSet(tv_temp);
+            t_msg.msg_id = 1;
+            t_msg.msg_gao = 0;
+            t_msg.msg_float1 = 0;
+            t_msg.msg_float2 = 0;
+            tv_temp = @"_PJ_Aircraft.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+            t_msg.msg_vec1 = cvector(0, 0, -100) + (DYN_SpeedGetVector() * 0.5);
+            t_msg.msg_vec2 = cvector(0, 0, 0);
+            @to_mine MSG_Send(t_msg);
+        }
+    }
+}

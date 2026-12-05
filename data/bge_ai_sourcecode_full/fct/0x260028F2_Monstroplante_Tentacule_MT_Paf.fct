@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nbr_of_paf;
+vector tv_axe;
+message tm_msg;
+object to_perso_paf;
+int ti_paf;
+
+if (TIME_Elapsed(t_time_paf, 0.5))
+{
+    ti_nbr_of_paf = 0;
+    if (!ti_nbr_of_paf)
+    {
+        COL_ZonePosSet(6, MATH_VecGlobalToLocal(@o_queue OBJ_PosGet() - (@o_queue OBJ_SightGet() * 0.3) - OBJ_PosGet()));
+        COL_ZoneSizeSet(6, cvector(0.8, 0.8, 0.8));
+        ti_nbr_of_paf = COL_ZDE_ZDEListGet(ao_overlap_actor[0], 6, 1, 1, 0, 1);
+    }
+    if (ti_nbr_of_paf)
+    {
+        to_perso_paf = ao_overlap_actor[0];
+        ti_paf = 1;
+        if (to_perso_paf == "_PJ_Sally.gao" || to_perso_paf == "_PJ_Peyj_le_petit_cochon.gao")  // _PJ_Sally.gao = 0x71003F5A; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+        {
+            if (to_perso_paf.des_flags & 268435456)
+            {
+                ti_paf = 0;
+            }
+        }
+        if (ti_paf)
+        {
+            tv_axe = @to_perso_paf OBJ_PosGet() - OBJ_PosGet();
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = 4;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = tv_axe;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = 10.0;
+            tm_msg.msg_float2 = 1000.0;
+            @to_perso_paf MSG_Send(tm_msg);
+            t_time_paf = TIME_Get();
+        }
+    }
+}

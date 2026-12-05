@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+if (OBJ_SqrDist(to_main_actor) < 640000.0)
+{
+    if (i_snd_loop == -1)
+    {
+        i_snd_loop = SND_Request(2, 402653184);
+    }
+    if (TIME_Elapsed(f_time_ripple, 2.0))
+    {
+        SND_Stop(i_snd_loop);
+    }
+    else
+    {
+        SND_PlayLooped(i_snd_loop);
+    }
+}
+else
+{
+    if (i_snd_loop != -1)
+    {
+        SND_Destroy(i_snd_loop);
+        i_snd_loop = -1;
+    }
+}

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_me;
+int ti_des_flags;
+
+des_f_dist_fight *= des_f_dist_fight;
+OBJ_FlagsIdentitySet(64 + 32768, 0);
+OBJ_FlagsTypeSet(2, 0);
+to_me = OBJ_Me();
+ti_des_flags = to_me.des_flags;
+ti_des_flags = to_me.des_flags;
+ti_des_flags |= 536870912 + 8388608;
+to_me.des_flags = ti_des_flags;
+AI_TrackCurChange("Fight_Me_Fight_Me_comportement");  // Fight_Me_Fight_Me_comportement = 0x720009C5

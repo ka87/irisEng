@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+if (2718 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i = 0;
+}
+if (i)
+{
+    return;
+}
+f_time = 0;
+AI_TrackCurChangeNow("hyllis_gp_manager_hgm_init");  // hyllis_gp_manager_hgm_init = 0x3D001AE5

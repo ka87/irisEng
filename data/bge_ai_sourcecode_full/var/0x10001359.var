@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_idealzangle = 0.009999999776482582;  // flags 0x41AF
+int des_i_calc_vis = 1;  // flags 0x4297
+float des_f_focale = 1.600000023841858;  // flags 0x3F80
+object des_o_actor_CapaSwitch = "WP_Detect_o_Torpille.gao";  // WP_Detect_o_Torpille.gao = 0x1000706E
+float des_f_idealdist = 35.0;
+int des_i_user_to_mario;  // flags 0x41AF
+int des_i_user_ctrl = 1;
+int des_i_user_cut = 1;

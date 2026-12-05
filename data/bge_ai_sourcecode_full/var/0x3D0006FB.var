@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 5 3 4 1 6 2
+
+private float time;
+private float size;
+private float alea;
+private vector speed;
+float des_f_z = 200.0;
+int espace;
+
+function track0 = "Fun_EtoileFilante_ef_init";  // Fun_EtoileFilante_ef_init = 0x3D000701

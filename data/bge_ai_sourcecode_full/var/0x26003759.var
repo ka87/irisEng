@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int SF_END = 3359;  // flags 0x5F73
+saveal reinit object o_chain_script = "PNJ_Sauterelle_Script2.gao";  // flags 0x006E; PNJ_Sauterelle_Script2.gao = 0x9E00695D
+int i_script_indice = 2;  // flags 0x5F66
+int i_active_actor_on_init = 1;  // flags 0x7500
+object Actors[30] = ("PNJ_Sauterelle2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Sauterelle2.gao = 0x9E006948

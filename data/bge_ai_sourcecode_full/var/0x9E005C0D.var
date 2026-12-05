@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 6 15 10 12 7 2 5 1 9 11 3 4 13 8 14
+
+object o_father_watch_child;  // flags 0x0008
+object o_childs[10];  // flags 0x0008
+object o_snap[10];  // flags 0x0008
+int i_nb_child = 1;
+float f_largeur = 2.0;
+object o_object_to_inform;
+int i_auto_desactive = 1;  // flags 0x0002
+int i_mode_ON;  // flags 0x0002
+private int i_nb_snap;  // flags 0x0009
+private int i_nb_current;  // flags 0x0009
+private int i_nb_old;  // flags 0x0009
+private int i_ind_plug[10];  // flags 0x0009
+int i_SF_inactive;
+int i_inactive_snap_too = 1;  // flags 0x0002
+private float f_part;
+
+function track2 = "Detect_o_Hierarchy_doh_init";  // Detect_o_Hierarchy_doh_init = 0x9E005C1A

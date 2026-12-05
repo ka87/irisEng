@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x616C
+object Capa_qui_me_commande1 = "E_G_LD_DEC_Ascenceur_WP_B.gao";  // flags 0x7564; E_G_LD_DEC_Ascenceur_WP_B.gao = 0x10006E4A
+int i_nbr_track_ouverture = 2;

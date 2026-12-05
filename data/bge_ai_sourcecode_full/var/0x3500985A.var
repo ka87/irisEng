@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+reinit int des_i_SPFlag_associe_vrai = 2008;  // flags 0x0026
+save reinit private int des_i_cine_type = 4;
+save reinit private int des_i_SndMdf_Voix;  // flags 0x003D
+saveal private object des_o_actor_capa1 = "WP_BullRushAeration00.gao";  // flags 0x0043; WP_BullRushAeration00.gao = 0xE6002119
+saveal private int des_i_capa_test1 = 8;  // flags 0x0049
+saveal object des_o_actor_status1 = "_PJ_Militaire.gao";  // flags 0x0056; _PJ_Militaire.gao = 0x7100596B
+saveal reinit private int des_i_activity_test1 = 1;  // flags 0x0061
+save float des_f_aire_visibilite = 1.0;  // flags 0x0092
+reinit private object des_o_actor_visible1 = "WP_BullRushAeration00.gao";  // flags 0x00AD; WP_BullRushAeration00.gao = 0xE6002119
+save reinit private object des_o_actor_detec1 = "_PJ_Militaire.gao";  // flags 0x00B5; _PJ_Militaire.gao = 0x7100596B
+saveal private int des_i_collision_type2;  // flags 0x00CB
+private optim object des_o_actor_detec2 = "_PJ_Sally.gao";  // flags 0x0109; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test1 = 2007;

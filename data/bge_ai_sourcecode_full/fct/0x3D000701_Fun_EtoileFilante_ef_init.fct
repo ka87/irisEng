@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+speed.x = MATH_RandFloat(-1, 1) * 100;
+speed.y = MATH_RandFloat(-1.5, 1.5) * 100;
+speed.z = 0;
+alea = MATH_RandFloat(0.5, 1.5);
+OBJ_FlagInvisibleSet(1);
+time = TIME_Get();
+AI_TrackCurChangeNow("Fun_EtoileFilante_ef_loop");  // Fun_EtoileFilante_ef_loop = 0x3D0006FA

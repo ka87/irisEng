@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_object = "LD_Detect_Sally_01.gao";  // LD_Detect_Sally_01.gao = 0x83000BEB

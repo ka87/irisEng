@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_idealzangle = 0.699999988079071;  // flags 0x7372
+int des_i_control_axis = 1;  // flags 0x7571
+int des_i_mode = 1;  // flags 0x632D
+int des_i_control_Z = 1;  // flags 0x7265
+float des_f_idealdist = 5.0;  // flags 0x6172
+float des_f_trans_factor = 3.0;  // flags 0x2063
+object des_o_actor_sight = "WP_TGT_Camrail.gao";  // flags 0x7466; WP_TGT_Camrail.gao = 0x10007171
+int des_i_cut_enter = 1;

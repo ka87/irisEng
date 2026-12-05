@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_delai = 0.20000000298023224;  // flags 0x695F
+saveal reinit private int des_i_nb_reactivations = 1;  // flags 0x0065
+object des_o_obj_list[20] = ("PNJ_Meduse_00.gao", "PNJ_Meduse_04.gao", "PNJ_Meduse_05.gao", "PNJ_Meduse_02B.gao", "PNJ_Meduse_11.gao", "PNJ_Meduse_12.gao", "PNJ_Meduse_PeyJ.gao", "PNJ_Meduse_ZZZ.gao", "PNJ_Meduse_22.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F69; PNJ_Meduse_00.gao = 0x10002030; PNJ_Meduse_04.gao = 0x10002038; PNJ_Meduse_05.gao = 0x10002051; PNJ_Meduse_02B.gao = 0x1000203D; PNJ_Meduse_11.gao = 0x10002056; PNJ_Meduse_12.gao = 0x1000205B; PNJ_Meduse_PeyJ.gao = 0x9E005FFD; PNJ_Meduse_ZZZ.gao = 0x9E006004; PNJ_Meduse_22.gao = 0x9E006010
+object des_o_wp[20] = ("Flavio@4c73300.gao", "Flavio@4c73300.gao", "Flavio@4c73300.gao", "Flavio.gao", "Flavio@4c73300.gao", "Flavio@4c73300.gao", "Flavio@4c73300.gao", "Flavio.gao", "Flavio.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F67; Flavio@4c73300.gao = 0x3D001379; Flavio.gao = 0x3D001371
+int des_i_mode = 1;

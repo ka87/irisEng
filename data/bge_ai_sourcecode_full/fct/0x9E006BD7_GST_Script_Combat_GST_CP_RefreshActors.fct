@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_ind2;
+object to_perso;
+
+if (Scr_ConditionParam[Scr_Condition_Indice][1] <= Scr_nb_refresh)
+{
+    OBJ_CapaSet(2, 0);
+    return;
+}
+ti_ind = 0;
+while (Scr_ConditionParam[Scr_Condition_Indice][0] > ti_ind)
+{
+    to_perso = Scr_Slot[ti_ind];
+    if (to_perso && (to_perso.des_int2 & 32768))
+    {
+        for (ti_ind2 = 0; ti_ind2 < 30; ti_ind2++)
+        {
+            to_perso = Actors[ti_ind2];
+            if (to_perso && (ARR_ObjSearch(Scr_Slot[0], Scr_Actor_Nbr, to_perso) == -1))
+            {
+                if ((@to_perso OBJ_FlagsStatusGet() & 1) && !(to_perso.des_int2 & 32768))
+                {
+                    Scr_nb_refresh++;
+                    Scr_Actor_Nbr++;
+                    Scr_Slot[ti_ind] = to_perso;
+                    break;
+                }
+            }
+        }
+    }
+    ti_ind++;
+}

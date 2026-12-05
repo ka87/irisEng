@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_comportement == 1)
+{
+    AI_TrackCurChangeNow("Vendeur_Vendeur_Comp_Bio");  // Vendeur_Vendeur_Comp_Bio = 0x26000D31
+}
+else
+{
+    if (i_comportement == 2)
+    {
+        if (2272 > 0)
+        {
+            i_status1 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2272);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            i_status1 = 0;
+        }
+        if (2273 > 0)
+        {
+            i_status2 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2273);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            i_status2 = 0;
+        }
+        AI_TrackCurChangeNow("Vendeur_Vendeur_Comp_Journaux");  // Vendeur_Vendeur_Comp_Journaux = 0x26000D32
+    }
+    else
+    {
+        if (i_comportement == 4)
+        {
+            AI_TrackCurChangeNow("Vendeur_Vendeur_mamago");  // Vendeur_Vendeur_mamago = 0x3D003032
+        }
+        else
+        {
+            AI_TrackCurChangeNow("Vendeur_Vendeur_Comp_Simple");  // Vendeur_Vendeur_Comp_Simple = 0x260013F8
+        }
+    }
+}

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_temp;
+
+DYN_On();
+DYN_FlagsSet(4 + 131072, 0);
+DYN_GravitySet(cvector(0, 0, -15));
+DYN_FrictionSet(1);
+DYN_ReboundSet(0.75);
+tf_temp = f_vitesse_dep * 0.25;
+DYN_SpeedSetVector(-OBJ_SightGet() * MATH_RandFloat(f_vitesse_dep - tf_temp, f_vitesse_dep + tf_temp));
+i_snd = MATH_RandInt(0, 3);
+AI_TrackCurChange("Objet_genere_obge_normal");  // Objet_genere_obge_normal; Objet_genere_obge_normal = 0x35009FC5

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_ES_HH_malade = 1;
+int i_SF_a_Changer[20] = (12748, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_targetdeplacement_entree_ = "ES-31_04_entree_aircraft.gao";  // flags 0xFFFF; ES-31_04_entree_aircraft.gao = 0xD900581C
+object des_targetdeplacement_sortie_ = "ES-31_04_sortie_aircraft.gao";  // flags 0xFFFF; ES-31_04_sortie_aircraft.gao = 0xD9005898
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0xFFFF; _PJ_Enterprise.gao = 0x71003F3E
+vector des_offset_enterprise = cvector(0.0, -0.2, 0.0);  // flags 0xFFFF
+float des_distance_je_rend_le_contr = 20.0;  // flags 0xFFFF
+int des_numero_de_l_entree = 4;  // flags 0xFFFF
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 4;
+float des_distance_je_change_de_map = 13.0;
+int des_vers_map_numero = 90;

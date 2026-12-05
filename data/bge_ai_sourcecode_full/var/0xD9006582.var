@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_auto = 1;  // flags 0x3636
+int des_i_vala_allowed = 1;  // flags 0x5D5D
+int des_i_sally_text_index;  // flags 0x5D5D
+float des_f_time_on = 0.10000000149011612;  // flags 0x375E
+float des_f_vala_angle = 90.0;  // flags 0x365E
+object o_vala_visee = "LD_OBJ_inter_porte_cassee_5_1.gao";  // LD_OBJ_inter_porte_cassee_5_1.gao = 0xD90063A9

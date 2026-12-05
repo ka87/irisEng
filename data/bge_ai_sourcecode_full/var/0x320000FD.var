@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 1 4 2 5 3
+
+object Perso_a_detecter_et_teleporte = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object Sally_pos_et_orientation;
+object Camera_pos_et_orientation;
+object Perso_a_teleporter[3];
+object Perso_a_teleporter_pos[3];
+
+function track2 = "Zone_Teleporte_zt_go";  // Zone_Teleporte_zt_go = 0x320000FC

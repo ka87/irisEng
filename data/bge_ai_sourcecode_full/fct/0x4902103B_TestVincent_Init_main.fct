@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_Offset = OBJ_PosGet();
+if (i_Mode != 0)
+{
+    @o_Camera VIEW_AssignObject(0);
+}
+@o_Texte GFX_AddSorted(17, 111);
+GFX_FlagSet(111, 0, 1);
+GFX_FlagSet(111, 2, 1);
+txt_Texte = TEXT_Get(1224876423, 0);  // 1224876423 = 0x49022187
+txt_Inv = TEXT_Get(1224801733, 0);  // 1224801733 = 0x4900FDC5
+AI_Execute("TestVincent_Init_defaultvalue_game");  // TestVincent_Init_defaultvalue_game = 0x4902107C
+i_GameState = 0;
+i_PlayerType[0] = 0;
+i_CompLevel[0] = 0;
+i_PlayerType[1] = 1;
+i_CompLevel[1] = 0;
+ai_Bt[0][0] = 0;
+ai_Bt[0][1] = 1;
+ai_Bt[1][0] = 5;
+ai_Bt[1][1] = 7;
+ai_Pad[0] = 0;
+ai_Pad[1] = 0;
+ai_Stick[0] = 0;
+ai_Stick[1] = 1;
+i_Texte = 0;
+i_Win = 0;
+i_Bet = 0;
+AI_TrackCurChangeNow("TestVincent_game2_menu");  // TestVincent_game2_menu = 0x49021079

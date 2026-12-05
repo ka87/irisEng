@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_temps_iris_1 = 0.03999999910593033;
+float des_f_temps_iris_2 = 0.03999999910593033;
+float des_f_temps_obturation = 0.10000000149011612;

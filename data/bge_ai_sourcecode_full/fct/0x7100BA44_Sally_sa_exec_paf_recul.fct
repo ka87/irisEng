@@ -1,0 +1,105 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_axe_force_recul;
+int ti_force_du_coup;
+int ti_paf_dos;
+int ti_action;
+int ti_sound;
+
+ti_force_du_coup = pop();
+IO_PafSet(120 + (ti_force_du_coup << 4), 8 + (ti_force_du_coup << 1));
+if (ti_force_du_coup > 1)
+{
+    IO_PifSet(ti_force_du_coup);
+}
+if (o_objet_en_main)
+{
+    @o_objet_en_main OBJ_Destroy();
+    o_objet_en_main = 0;
+}
+i_SFX_Ano = 0;
+local_int_1C = OBJ_Me().des_flags;
+local_int_1C &= ~268435456;
+local_int_1C |= 0;
+OBJ_Me().des_flags = local_int_1C;
+OBJ_CapaSet(0, 4);
+COL_ColMapActivationSet(1, 2);
+COL_ColSetActivationSet(1, 64);
+COL_CrossableSet(0, 2);
+tv_axe_force_recul = message_action.msg_vec1;
+if (MATH_VecNull(tv_axe_force_recul))
+{
+    tv_axe_force_recul = -OBJ_SightGet();
+}
+if (!(message_action.msg_int1 & 67108864) && MATH_VecDotProduct(tv_axe_force_recul, OBJ_SightGet()) > 0 && !i_sally_est_force_accroupi)
+{
+    if (ti_force_du_coup > 4 || @"univers.oin" Perso_ID_Energie_courante[8] <= i_paf_force_du_coup)  // univers.oin = 0x71003FF9
+    {
+        OBJ_BankingGeneralSet(-tv_axe_force_recul, cvector(0, 0, 1));
+        ti_paf_dos = 0;
+    }
+    else
+    {
+        OBJ_BankingGeneralSet(tv_axe_force_recul, cvector(0, 0, 1));
+        ti_paf_dos = 1;
+    }
+}
+else
+{
+    OBJ_BankingGeneralSet(-tv_axe_force_recul, cvector(0, 0, 1));
+    ti_paf_dos = 0;
+}
+tv_axe_force_recul.z = 0;
+if (MATH_VecNull(tv_axe_force_recul))
+{
+    tv_axe_force_recul = -OBJ_SightGet();
+}
+MATH_VecSetNorm(tv_axe_force_recul, 4 + (3 * ti_force_du_coup));
+i_paf_en_cours = 1;
+i_fight_action = 0;
+if (i_sally_est_force_accroupi)
+{
+    ti_action = 86;
+    ti_sound = 63;
+    tv_axe_force_recul *= 0.8;
+}
+else
+{
+    if (ti_force_du_coup == 4 && !ti_paf_dos)
+    {
+        ti_action = 30;
+        ti_sound = 62;
+    }
+    else
+    {
+        if (ti_force_du_coup > 4)
+        {
+            ti_action = 31;
+            ti_sound = 63;
+        }
+        else
+        {
+            if (ti_paf_dos)
+            {
+                ti_action = 87;
+                ti_sound = 61;
+            }
+            else
+            {
+                ti_action = 113;
+                ti_sound = 61;
+            }
+        }
+    }
+}
+if (i_reflex_action_courante == ti_action)
+{
+    ACT_ActionSet(0);
+}
+ACT_ActionSet(ti_action);
+SND_RequestPlay(ti_sound, -1);
+DYN_FrictionVectorSet(cvector(7, 7, 0));
+DYN_SpeedSetVector(tv_axe_force_recul);
+AI_TrackChange(2, "Sally_sa_action_paf");  // Sally_sa_action_paf = 0x7100B98B

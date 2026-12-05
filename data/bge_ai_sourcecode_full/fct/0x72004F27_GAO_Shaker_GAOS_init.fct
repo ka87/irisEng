@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_coord)
+{
+    OBJ_BankingGeneralSet(cvector(0, 1.0, 0), cvector(0, 0, 1.0));
+}
+if (des_stop_delai_max)
+{
+    i_nb_phases = 1;
+}
+else
+{
+    i_nb_phases = 0;
+}
+v_init_pos = OBJ_PosGet();
+AI_TrackCurChangeNow("GAO_Shaker_GAOS_comportement");  // GAO_Shaker_GAOS_comportement = 0x72004F28

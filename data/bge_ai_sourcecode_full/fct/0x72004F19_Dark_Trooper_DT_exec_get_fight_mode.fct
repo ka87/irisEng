@@ -1,0 +1,106 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_best_index;
+int ti_fight_mode;
+int ti_flag_ok;
+float tf_dist;
+float tf_best_dist;
+object to_evil_actor;
+
+ti_best_index = -1;
+if (i_wanted_actor_index == 1)
+{
+    i_flag_force_bouclier = 1;
+    i_flag_force_fight = 0;
+    return;
+}
+if (i_current_mode == 7)
+{
+    if (i_way_moving)
+    {
+        tf_best_dist = f_way_length;
+    }
+    else
+    {
+        tf_best_dist = 100000000000000.0;
+    }
+}
+else
+{
+    tf_best_dist = f_event_dist;
+}
+i_flag_force_fight = 0;
+i_flag_force_bouclier = 0;
+ti_fight_mode = i_flag_force_fight;
+ti_fight_mode += i_flag_force_bouclier * 2;
+i_nb_gardes_en_fight = 0;
+if (!OBJ_CapaTest(256))
+{
+    return;
+}
+for (ti_i = 0; ti_i < 30; ti_i++)
+{
+    to_evil_actor = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_i];  // GST_Fight_Manager.gao = 0x9E002FFA
+    if (to_evil_actor == o_me)
+    {
+        to_evil_actor = 0;
+    }
+    if (to_evil_actor && @to_evil_actor AI_IsModel("<0x72002647>"))
+    {
+        if (@"GST_Fight_Manager.gao" ao_Evil_Target[ti_i] == o_wanted_actor && @to_evil_actor OBJ_CapaGet() & (32 + 64))  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            i_nb_gardes_en_fight++;
+            if (to_evil_actor.des_int2 == 2)
+            {
+                tf_dist = to_evil_actor.des_float1;
+                if (tf_dist < tf_best_dist)
+                {
+                    tf_best_dist = tf_dist;
+                    ti_best_index = ti_i;
+                }
+            }
+        }
+    }
+}
+ti_flag_ok = 1;
+if (!i_nb_gardes_en_fight)
+{
+    ti_flag_ok = 0;
+}
+else
+{
+    if (i_current_mode != 8 && !i_way_moving)
+    {
+        ti_flag_ok = 0;
+    }
+    else
+    {
+        if (i_flag_target_out_bv)
+        {
+            ti_flag_ok = 0;
+        }
+        else
+        {
+            if (i_flag_sally_pendue_au_dessus)
+            {
+                ti_flag_ok = 0;
+            }
+        }
+    }
+}
+if (ti_flag_ok)
+{
+    if (ti_best_index == -1)
+    {
+        OBJ_CapaSet(64, 32);
+        i_flag_force_bouclier = 1;
+    }
+    else
+    {
+        OBJ_CapaSet(32, 64);
+        i_flag_force_fight = 1;
+    }
+}

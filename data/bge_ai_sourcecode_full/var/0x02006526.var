@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_objet_a_tester = "LD_B_OBJ_Inter_Barriere.gao";  // LD_B_OBJ_Inter_Barriere.gao = 0x02006302
+optim int des_capa_a_tester = 256;
+float des_f_sound_delay = 2.0;
+int des_f_sound_rayon = 20;

@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_old_capa_wp = o_occupation_dest;
+i_old_capa = @o_old_capa_wp OBJ_CapaGet();
+if (i_occupation_courante == 0)
+{
+    AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_attente_infini");  // Foule_emploi_du_temps_edt_occupation_attente_infini = 0x2600094E
+}
+else
+{
+    if (i_occupation_courante == 1)
+    {
+        AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_random_achat");  // Foule_emploi_du_temps_edt_occupation_random_achat = 0x26000955
+    }
+    else
+    {
+        if (i_occupation_courante == 2)
+        {
+            AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_boire_au_bar");  // Foule_emploi_du_temps_edt_occupation_boire_au_bar = 0x26000956
+        }
+        else
+        {
+            if (i_occupation_courante == 3)
+            {
+                AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_dormir");  // Foule_emploi_du_temps_edt_occupation_dormir = 0x26000A0D
+            }
+            else
+            {
+                if (i_occupation_courante == 4)
+                {
+                    AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_changemap");  // Foule_emploi_du_temps_edt_occupation_changemap = 0x73000002
+                }
+                else
+                {
+                    if (i_occupation_courante == 5)
+                    {
+                        AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_attente_garde");  // Foule_emploi_du_temps_edt_occupation_attente_garde = 0x26000CAF
+                    }
+                    else
+                    {
+                        if (i_occupation_courante == 6)
+                        {
+                            AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_livrer");  // Foule_emploi_du_temps_edt_occupation_livrer = 0x26000CC6
+                        }
+                        else
+                        {
+                            if (i_occupation_courante == 7)
+                            {
+                                AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_dormir");  // Foule_emploi_du_temps_edt_occupation_dormir = 0x26000A0D
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+returntrack;

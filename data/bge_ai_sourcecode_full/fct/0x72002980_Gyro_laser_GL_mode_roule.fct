@@ -1,0 +1,123 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+float tf_dist_deplacement;
+float tf_speed_coef;
+float tf_dot_product;
+vector tv_temp;
+vector tv_speed;
+vector tv_new_banking;
+vector tv_deplacement;
+vector tv_axe_deplacement;
+object to_collide_object;
+
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    if (halo_impact != -1)
+    {
+        GFX_Del(halo_impact);
+        halo_impact = -1;
+    }
+    if (i_snd_vacille != -1)
+    {
+        SND_Destroy(i_snd_vacille);
+        i_snd_vacille = -1;
+    }
+    DYN_On();
+    DYN_FlagsSet(4 + 32768 + 16777216 + 131072, 0);
+    DYN_GravitySet(cvector(0, 0, -10));
+    DYN_ApplyRecFactorSet(0.9);
+    DYN_ReboundSet(0.5);
+    DYN_FrictionSet(1);
+    if (SF_objet_Down > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_objet_Down);  // univers.oin = 0x71003FF9
+    }
+    tv_axe_deplacement = MATH_VecCrossProduct(OBJ_BankingGet(), cvector(0, 0, 1));
+    tv_speed = MATH_VecDotProduct(v_grav_speed, tv_axe_deplacement) * tv_axe_deplacement;
+    tv_speed += f_rotation_speed * 0.6 * tv_axe_deplacement;
+    DYN_SpeedSetVector(tv_speed);
+    COL_ColSetActivationSet(1 + 2, 0);
+    tag_change_type = 256;
+    v_last_pos = OBJ_PosGet();
+}
+tv_deplacement = OBJ_PosGet() - v_last_pos;
+tv_deplacement.z = 0;
+tv_axe_deplacement = MATH_VecCrossProduct(OBJ_BankingGet(), cvector(0, 0, 1));
+MATH_VecSetHorzNormalize(tv_axe_deplacement);
+DBG_RenderVector(OBJ_PosGet(), tv_axe_deplacement, 16777215);
+tf_dist_deplacement = MATH_VecDotProduct(tv_axe_deplacement, tv_deplacement);
+OBJ_RotateLocalZ(tf_dist_deplacement / 0.6);
+if (!MATH_FloatNullToler(tf_dist_deplacement, 0.001))
+{
+    if (i_snd_roule == -1)
+    {
+        i_snd_roule = SND_Request(4, 402653184);
+        i_snd_roule_freq = SND_FreqGet(i_snd_roule);
+        f_snd_roule_vol = SND_VolGet(i_snd_roule);
+        SND_PlayLooped(i_snd_roule);
+    }
+    tf_coef = MATH_FloatLimit(MATH_AbsFloat(tf_dist_deplacement) * 5, 0.6, 1);
+    SND_FreqSet(i_snd_roule, i_snd_roule_freq * tf_coef);
+    tf_coef = MATH_FloatMin(MATH_AbsFloat(tf_dist_deplacement) * 10, 1);
+    SND_VolSet(i_snd_roule, f_snd_roule_vol * tf_coef);
+}
+else
+{
+    if (i_snd_roule != -1)
+    {
+        SND_VolSet(i_snd_roule, 0);
+    }
+}
+if (COL_CollideType(128))
+{
+    v_normale_wall = COL_NormalGet(128);
+    to_collide_object = COL_ObjectGet(128);
+    tf_dot_product = MATH_VecDotProduct(v_last_speed, v_normale_wall);
+    if (tf_dot_product < -0.5)
+    {
+        v_grav_speed.z = tf_dot_product;
+        AI_Execute("Gyro_laser_GL_exec_sound");  // Gyro_laser_GL_exec_sound = 0x720029F3
+    }
+    if (tf_dot_product < -1 && @to_collide_object OBJ_FlagsIdentityTest(32768 + 32))
+    {
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = 0;
+        m_msg.msg_int1 = 2;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_vec1 = -v_normale_wall;
+        m_msg.msg_vec2 = OBJ_PosGet();
+        m_msg.msg_float1 = 0;
+        m_msg.msg_float2 = 1000;
+        @to_collide_object MSG_Send(m_msg);
+    }
+    if (!@to_collide_object OBJ_FlagsIdentityTest(4) && tf_dot_product < 0)
+    {
+        f_time_col = TIME_Get();
+    }
+}
+if (!TIME_Elapsed(f_time_col, 0.2))
+{
+    tv_temp = MATH_VecCrossProduct(v_normale_wall, cvector(0, 0, 1));
+    if (MATH_VecDotProduct(OBJ_BankingGet(), tv_temp) < 0)
+    {
+        tv_temp *= -1;
+    }
+    tf_speed_coef = MATH_FloatMin(1 + (DYN_SpeedGet() * 2), 6);
+    tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_temp, tf_speed_coef * TIME_GetDt());
+    OBJ_BankingSet(tv_new_banking);
+}
+if (SV_objet_position_ID)
+{
+    @"univers.oin" Special_vectors[SV_objet_position_ID] = v_last_pos + cvector(0, 0, 0.05);  // univers.oin = 0x71003FF9
+}
+if (SV_objet_banking_ID)
+{
+    @"univers.oin" Special_vectors[SV_objet_banking_ID] = OBJ_BankingGet();  // univers.oin = 0x71003FF9
+}
+v_last_speed = DYN_SpeedGetVector();
+v_last_pos = OBJ_PosGet();

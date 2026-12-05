@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object a_activer_a_louverture1 = "OBJ_MDisk.gao";  // OBJ_MDisk.gao = 0x2000789B
+int switch_SF_reste_ouverte = 2107;
+object switch_condition_ouverture = "OBJ_1_10_interrupteur_armoire.gao";  // OBJ_1_10_interrupteur_armoire.gao = 0x16002BF8

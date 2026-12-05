@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int SND_stereo_souffle;
+int des_SF_a_mettre_a_1[10] = (2093, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_PLAN_liste_des_SF[31] = (555, 556, 557, 558, 559, 568, 566, 563, 567, 560, 561, 562, 593, 564, 565, 574, 570, 569, 572, 571, 573, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+color i_Ambiant = 0xFF1E372A;
+saveal color i_Ambiant2 = 0xFF2A3835;  // flags 0x005A
+saveal object o_PLAN_liste_des_zones[31] = ("ES_3_Cam.gao", "DEC_3_14_Plateforme_Eclair_Seule01.gao", "C_BV_Desactive _Gardes_00_01_02.gao", "C_WP_Detect_Actor.gao", "C_D_LD_DEC_Ascenceur_WP_A.gao", "WP_CarteChangeEtage_10.gao", "WP_CartePiece_17.gao", "WP_CartePiece_14.gao", "DD_WP_Detect_Actor.gao", "E_WP_Detect_Actor.gao", "WP_CartePiece_12.gao", "WP_CartePiece_13.gao", "WP_CartePiece_44.gao", "WP_CartePiece_15.gao", "E_G_LD_DEC_Ascenceur.gao", "WP_CarteChangeEtage_16.gao", "F_WP_Detect_Actor.gao", "WP_CartePiece_20.gao", "F_WP_Detect_Actor_Bis.gao", "G_CAM_Garde_TGT.gao", "A_WP_Desactive_OT.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x005A; ES_3_Cam.gao = 0x10006B11; DEC_3_14_Plateforme_Eclair_Seule01.gao = 0xF3000BB2; C_BV_Desactive _Gardes_00_01_02.gao = 0x10006A48; C_WP_Detect_Actor.gao = 0x10006A77; C_D_LD_DEC_Ascenceur_WP_A.gao = 0x10006D3E; WP_CarteChangeEtage_10.gao = 0x4902714D; WP_CartePiece_17.gao = 0x49027150; WP_CartePiece_14.gao = 0x49027151; DD_WP_Detect_Actor.gao = 0x10006EAE; E_WP_Detect_Actor.gao = 0x10006B0F; WP_CartePiece_12.gao = 0x49027152; WP_CartePiece_13.gao = 0x49027153; WP_CartePiece_44.gao = 0x49027154; WP_CartePiece_15.gao = 0x49027155; E_G_LD_DEC_Ascenceur.gao = 0x10006E3A; WP_CarteChangeEtage_16.gao = 0x49027156; F_WP_Detect_Actor.gao = 0x10006B63; WP_CartePiece_20.gao = 0x4902715A; F_WP_Detect_Actor_Bis.gao = 0x10006E28; G_CAM_Garde_TGT.gao = 0x10006B07; A_WP_Desactive_OT.gao = 0x10006B43
+int des_numero_de_l_entree = 1;
+float sfx_Fog_near = 1.2000000476837158;  // flags 0x0082
+int des_triche_peyj_status = 2;
+reinit int des_SF_a_mettre_a_1r[4] = (2333, 122, 0, 0);
+float sfx_Fog_far = 5.0;

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+local_int_4 = -1;
+for (local_int_0 = 0; local_int_0 < 8; local_int_0++)
+{
+    if (!@"INV_manager.gao" ao_GameText[local_int_0])  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_4 = local_int_0;
+        break;
+    }
+    if (@"INV_manager.gao" ao_GameText[local_int_0] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_4 = local_int_0;
+        break;
+    }
+}
+if (local_int_4 != -1)
+{
+    @"INV_manager.gao" ao_GameText[local_int_4] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+}
+f_time_debut_affichage = TIME_Get() - 1.0;
+AI_TrackCurChangeNow("cine_text_display_ctd_manager");  // cine_text_display_ctd_manager = 0x7100E7A6

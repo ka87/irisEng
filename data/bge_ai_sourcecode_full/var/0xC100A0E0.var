@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_focale = 1.600000023841858;
+object des_o_actor_activate[5] = ("LD_OBJ_Bidon_Mili_tuyau.gao", nobody, nobody, nobody, nobody);  // flags 0x4100; LD_OBJ_Bidon_Mili_tuyau.gao = 0xC100A0DE
+int des_i_mode = 1;  // flags 0x41F0
+float des_i_spycam = 1.0;  // flags 0x3F00
+int des_i_user_to_mario;
+int des_i_user_cut = 1;

@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int effect;
+
+if (animal_cur == animal_new)
+{
+    return;
+}
+if (animal_cur != -1)
+{
+    @des_o_Texte OBJ_TextEffectSeti(1, -1, 2);
+    @des_o_Texte OBJ_TextSetExt(2, 1507328 + 21, txt_Animals + animal_cur, cvector(0.53, 0.8, 0));
+    effect = @des_o_Texte OBJ_TextEffectAdd(4, 2, 0, -1);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 400, 0xFFFFFFFF);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 401, 0xFF000000);
+    @des_o_Texte OBJ_TextEffectSetf(effect, 450, 0.2);
+}
+else
+{
+    @des_o_Texte OBJ_TextSet(2, "");
+}
+if (animal_new != -1)
+{
+    @des_o_Texte OBJ_TextEffectSeti(1, -1, 1);
+    @des_o_Texte OBJ_TextSetExt(1, 1507328 + 21, txt_Animals + animal_new, cvector(0.53, 0.8, 0));
+    effect = @des_o_Texte OBJ_TextEffectAdd(4, 1, 0, -1);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 400, 0xFF000000);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);
+    @des_o_Texte OBJ_TextEffectSetf(effect, 450, 0.3);
+}
+else
+{
+    @des_o_Texte OBJ_TextSet(1, "");
+}
+animal_cur = animal_new;

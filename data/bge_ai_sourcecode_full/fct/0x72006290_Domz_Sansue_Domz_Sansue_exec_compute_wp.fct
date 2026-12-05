@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_link;
+vector tv_next;
+vector tv_up;
+vector tv_mid;
+object to_last;
+object to_next;
+object to_wp;
+
+to_last = o_last_wp;
+to_next = o_next_wp;
+@to_next OBJ_SightSet(@to_next OBJ_PosGet() - @to_last OBJ_PosGet());
+to_wp = @to_next WAY_NetNextWP(n_net, to_next, 3, 0);
+tv_link = @to_last OBJ_PosGet() - @to_next OBJ_PosGet();
+f_link_length = MATH_VecNorm(tv_link);
+tv_next = @to_wp OBJ_PosGet() - @to_next OBJ_PosGet();
+tv_up = MATH_VecCrossProduct(tv_link, tv_next);
+MATH_VecSetNormalize(tv_up);
+tv_mid = MATH_VecBlendRotate(tv_link, tv_next, 0.5);
+@to_next OBJ_SightSet(MATH_VecCrossProduct(tv_up, tv_mid));

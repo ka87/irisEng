@@ -1,0 +1,186 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bitstate;
+int ti_indice;
+int i_tests_reussis;
+
+if (des_i_cine_independante)
+{
+    des_i_look_interdit = 0;
+    des_i_inventaire_interdit = 0;
+}
+if (i_sf_fade)
+{
+    if (i_sf_fade > 0)
+    {
+        local_int_C = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_sf_fade);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        local_int_C = 0;
+    }
+    if (!local_int_C)
+    {
+        if (7000 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+        {
+            @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_fade_delay = 0 + 8 + 0 + 0 + 0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" i_fade_priority = 7000;  // GST_Global.gao = 0x710047BC
+            GFX_Del(10);
+            local_int_C = GFX_AddSorted(11, 10);
+            @"univers.oin" i_fade_fx = local_int_C;  // univers.oin = 0x71003FF9
+            GFX_FlagSet(local_int_C, 0, 1);
+            GFX_FlagSet(local_int_C, 2, 1);
+            GFX_MaterialSet(local_int_C, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+            GFX_Seti(local_int_C, 11100, -1);
+            GFX_Seti(local_int_C, 11101, 0);
+            GFX_Setf(local_int_C, 11000, 0);
+            GFX_Setf(local_int_C, 11001, 8);
+            GFX_Setf(local_int_C, 11002, 0);
+            GFX_Setf(local_int_C, 11003, 0);
+            GFX_Setf(local_int_C, 11004, 0);
+        }
+        else
+        {
+            local_int_C = -1;
+        }
+    }
+    i_sf_fade = 0;
+}
+if (des_i_ripley == 0 && (des_i_SPFlag_associe_vrai || des_i_SPFlag_associe_faux))
+{
+    i_tests_reussis = 0;
+    i_tests_a_reussir = 0;
+    if (des_i_SPFlag_associe_vrai)
+    {
+        i_tests_a_reussir++;
+        if (des_i_SPFlag_associe_vrai > 0)
+        {
+            if (des_i_SPFlag_associe_vrai >= 10000)
+            {
+                ti_bitstate = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_associe_vrai - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_associe_vrai);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            ti_bitstate = 0;
+        }
+        if (ti_bitstate == 1)
+        {
+            i_tests_reussis++;
+        }
+    }
+    if (des_i_SPFlag_associe_faux)
+    {
+        i_tests_a_reussir++;
+        if (des_i_SPFlag_associe_faux > 0)
+        {
+            if (des_i_SPFlag_associe_faux >= 10000)
+            {
+                ti_bitstate = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_associe_faux - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_associe_faux);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            ti_bitstate = 0;
+        }
+        if (ti_bitstate == 0)
+        {
+            i_tests_reussis++;
+        }
+    }
+    if (i_tests_reussis >= i_tests_a_reussir)
+    {
+        OBJ_Destroy();
+    }
+}
+i_tests_a_reussir = 0;
+i_tests_a_reussir_exit = 0;
+OBJ_CustomBitsSet(0, 65280);
+f_track_init = "Cine_Events_cine_init";  // Cine_Events_cine_init = 0x350091C2
+if (des_i_actor_type1)
+{
+    if (!des_o_actor_zone1)
+    {
+        des_o_actor_zone1 = OBJ_Me();
+    }
+}
+if (des_o_actor_zone1)
+{
+    if (!des_o_actor_detec1 && !des_i_actor_type1)
+    {
+        DBG_Error("(Cine_Events) Il faut mettre un acteur dans des_o_actor_detec1, Nandidiou !");
+    }
+    i_tests_a_reussir += 1;
+}
+if (des_o_actor_zone2)
+{
+    if (!des_o_actor_detec2)
+    {
+        DBG_Error("(Cine_Events) Il faut mettre un acteur dans des_o_actor_detec2, Nandidiou !");
+    }
+    i_tests_a_reussir += 2;
+}
+if (des_o_actor_status1)
+{
+    i_tests_a_reussir += 4;
+}
+if (des_o_actor_capa1)
+{
+    i_tests_a_reussir += 8;
+}
+if (des_o_actor_cbit1)
+{
+    i_tests_a_reussir += 16;
+}
+if (des_o_acteur_msg)
+{
+    i_tests_a_reussir += 32;
+}
+if (des_o_actor_visible1)
+{
+    i_tests_a_reussir += 64;
+}
+if (des_i_specialFlag_test1)
+{
+    i_tests_a_reussir += 128;
+}
+if (des_i_specialFlag_test2)
+{
+    i_tests_a_reussir += 256;
+}
+if (des_o_actor_desstruct)
+{
+    i_tests_a_reussir += 512;
+}
+if (des_o_actor_zone_exit1)
+{
+    if (!des_o_actor_detec_exit1)
+    {
+        DBG_Error("(Cine_Events) Il faut mettre un acteur dans des_o_actor_detec2, Nandidiou !");
+    }
+    i_tests_a_reussir_exit += 1;
+}
+if (des_o_actor_status_exit1)
+{
+    i_tests_a_reussir_exit += 4;
+}
+if (des_o_actor_capa_exit1)
+{
+    i_tests_a_reussir_exit += 8;
+}
+if (des_i_SPFlag_test_exit1)
+{
+    i_tests_a_reussir_exit += 128;
+}
+AI_TrackCurChangeNow("Cine_Events_cine_tests_depart");  // Cine_Events_cine_tests_depart = 0x350091C8

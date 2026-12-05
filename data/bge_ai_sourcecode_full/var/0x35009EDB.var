@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2049;
+int des_i_cine_type = 7;
+int des_i_look_EJECT = 1;
+int des_i_SndMdf_Voix;
+object des_o_actor_zone1 = "CINE_BYEBYE_PEYJ_EVENTS.gao";  // CINE_BYEBYE_PEYJ_EVENTS.gao = 0x35009EDA
+object des_o_actor_status1 = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_activity_test1 = 1;
+float des_f_aire_visibilite = 1.0;
+int des_i_specialFlag_test2 = 2049;

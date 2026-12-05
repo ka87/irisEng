@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_norm;
+
+GFX_Setv(GFX_Halo, 21200, OBJ_PosGet());
+OBJ_RotateLocalZ(TIME_GetDt() * 10);
+tf_norm = OBJ_SqrDist(AI_MainActorGet(0));
+if (tf_norm < 50)
+{
+    o_send_paf = AI_MainActorGet(0);
+    AI_TrackChange(0, "Flic_Tir_ft_explode");  // Flic_Tir_ft_explode = 0x3D001159
+}

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float f_scale_coef = 1.0399999618530273;  // flags 0x6F17
+int des_i_etage = 100;  // flags 0x6661
+float f_offset_bassin = 0.10000000149011612;  // flags 0xF8FD
+object o_caisse_a_livrer = "DUP_Caisse_Livreur_Fruits.gao";  // flags 0xDEDE; DUP_Caisse_Livreur_Fruits.gao = 0x260011F5
+int i_occupation_type[30] = (3, 6, 3, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xF6F6
+int des_i_animaux = 46;  // flags 0x757D
+int i_occupation_flags[30] = (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x2E2E
+network n_occupation_network = "waylink_Net_Pass_47.gao";  // flags 0xF2F2; waylink_Net_Pass_47.gao = 0x26000968
+int des_i_type_acteur = 1;  // flags 0xF2F2
+object o_occupation_pos[30] = ("Net_Pass_Exit_Parking.gao", "Net_Pass_Exit_Paradize.gao", "Net_Pass_Exit_Parking.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xACC1; Net_Pass_Exit_Parking.gao = 0x26000A89; Net_Pass_Exit_Paradize.gao = 0x26000A70
+float f_occupation_hour[30] = (3.0, 15.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x5B6B
+int des_i_sf_jesuisla = 10057;  // flags 0x6B2E
+int i_perso_foule_id = 7;  // flags 0xCBC0
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 68 model variable(s)
+
+// declaration order: 31 22 23 55 59 24 63 64 17 65 1 32 60 6 18 66 33 61 56 25 40 41 26 44 52 19 11 47 15 37 34 45 48 38 12 2 35 3 57 46 27 58 20 39 28 62 67 42 49 53 4 7 13 14 5 8 29 9 50 43 21 36 10 30 54 51 16 68
+
+int des_SF_inactif;
+object des_o_wp;  // flags 0x0008
+float des_f_my_nrj = 200.0;
+float des_f_dist_min = 1000.0;  // flags 0x0008
+float des_f_dist_max = 1500.0;  // flags 0x0008
+object des_o_bouclier;
+object des_o_attraction_center;
+float des_f_delai_avant_tir = 1.5;
+float des_f_delai_tir = 2.0;
+float des_f_delai_apres_tir = 2.0;
+object des_o_projectile;
+int des_i_modules_nb = 3;
+float des_f_modules_nrj = 100.0;
+object des_o_modules[10];
+private float f_modules_nrj[10];
+private int i_modules_halos[10];
+int des_i_nb = 6;
+object des_porte_fragment;
+private object des_o_obj[10];
+float des_f_rayon = 10.0;
+float des_f_ouverture_delai = 1.25;
+float des_f_fermeture_delai = 0.75;
+private int i_current_mode = -1;
+private int i_flag_spark;
+private int i_big_shoot_phase;
+private int i_flag_force_beluga_strafe;
+private int i_modules_hs_nb;
+private int i_flag_porte_ouverte;
+private int i_module_paf_index = -1;
+private int i_flag_modules_hs;
+private int i_flag_target_added;
+private float f_sqr_dist_min;
+private float f_sqr_dist_max;
+private float f_time_change_mode;
+private float f_time_paf;
+private float f_time_missile_shoot;
+private float f_time_big_shoot;
+private float f_time_send_joy_msg;
+private float f_time_send_paf;
+private float f_time_joy_max;
+private float f_time_action;
+private float f_zoom;
+private float f_time_impact;
+private float f_time_module_paf;
+private float f_time_module_explosion[10];
+private float f_sign_rot_paf;
+private float f_energie;
+private float f_rotation_speed_X;
+private float f_rotation_speed_Z;
+private float f_laser_length;
+private vector v_my_pos;
+private vector v_axe_plan;
+private vector av_modules_dest_offset[10];
+private vector av_modules_dest_pos[10];
+private vector av_modules_offset[10];
+private vector v_last_pos;
+private vector v_laser_impact;
+private object o_main_actor;
+private object o_flash_object;
+private message m_msg;
+private int GFX_Halo = -1;
+private int GFX_Halo_impact = -1;
+private int GFX_smoke = -1;
+private int GFX_smoke2 = -1;
+private int GFX_laser = -1;
+private int GFX_lightning[3];
+private float f_time_sfx_gaz;
+private float f_delay_sfx_gaz;
+
+function track0 = "Garde_Satellite_GardeS_init";  // Garde_Satellite_GardeS_init = 0x72002A14

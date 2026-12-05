@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_acteur_detecte1 = "_PJ_Militaire.gao";  // flags 0x40A0; _PJ_Militaire.gao = 0x7100596B
+int des_i_SPFlag_invert01 = 2669;

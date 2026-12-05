@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("C_Detect_o_Alarm.gao", "E_Detect_o_alarm.gao", "F_PNJ_garde_contournement.gao", "G_PNJ_Garde_a_piege.gao", "B_PNJ_garde_fixe.gao", "H_WP_Detect_Alarm.gao", "DD_WP_Detect_alarm.gao", nobody, nobody, nobody);  // C_Detect_o_Alarm.gao = 0x10006A5E; E_Detect_o_alarm.gao = 0x10006A69; F_PNJ_garde_contournement.gao = 0x100069E1; G_PNJ_Garde_a_piege.gao = 0x10006A25; B_PNJ_garde_fixe.gao = 0x1000690A; H_WP_Detect_Alarm.gao = 0x10006ADA; DD_WP_Detect_alarm.gao = 0x10006FC7
+int des_i_type_test = 1;

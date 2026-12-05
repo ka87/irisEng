@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!i_do_not_destroy_sound)
+{
+    if (i_request_play != -1)
+    {
+        SND_Destroy(i_request_play);
+        i_request_play = -1;
+        i_snd_cur_mat = -1;
+        o_snd_old_target = 0;
+    }
+    if (i_sndGFX != -1)
+    {
+        i_sndGFX = -1;
+    }
+}
+else
+{
+    i_do_not_destroy_sound = 0;
+}
+if (i_oldGFX == -1)
+{
+    return;
+}
+if (i_oldGFX & 16)
+{
+    GFX_Del(i_ideclaire);
+}
+if (i_oldGFX & 1)
+{
+    GFX_Seti(i_idspark[0], 9102, GFX_Geti(i_idspark[0], 9102) | 4);
+}
+if (i_oldGFX & 4)
+{
+    GFX_Seti(i_idspark[1], 9102, GFX_Geti(i_idspark[1], 9102) | 4);
+}
+if (i_oldGFX & 2)
+{
+    GFX_Del(i_idhalo[0]);
+}
+if (i_oldGFX & 8)
+{
+    GFX_Del(i_idhalo[1]);
+}
+i_oldGFX = -1;

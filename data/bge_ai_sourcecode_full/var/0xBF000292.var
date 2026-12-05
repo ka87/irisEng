@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 1 3 2 4
+
+object des_o_actionkit;
+object des_o_perso;
+int des_i_act_debut = 200;
+int des_i_act_fin = 230;
+
+function track2 = "Merge_ActionKit_mak_init";  // Merge_ActionKit_mak_init = 0xBF000291

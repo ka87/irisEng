@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_Mode != 3)
+{
+    if (i_Mode == 1)
+    {
+        GFX_AddSorted(17, 40);
+        GFX_Setf(40, 17000, 1.2);
+        OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+        i_Status = 0;
+        f_time = 1.1;
+        i_Mode = 3;
+    }
+    else
+    {
+        GFX_Del(40);
+        @o_StringObj OBJ_TextSet(i_String, "");
+        OBJ_FlagInvisibleSet(1);
+        @o_StringObj OBJ_FlagInvisibleSet(1);
+        o_StringObj = 0;
+        @"univers.oin" i_INV_PhotoDisplayed = 0;  // univers.oin = 0x71003FF9
+        AI_TrackCurChangeNow("INV_Photo_Loop");  // INV_Photo_Loop = 0x49018734
+    }
+}
+else
+{
+    OBJ_PosSet(cvector(0.04789 - f_offset, -0.1, -0.033));
+    OBJ_ZoomSet(0.030786);
+}
+if (i_Status == 0)
+{
+    if (f_time > 0)
+    {
+        f_offset = f_time;
+        f_time -= 4 * TIME_GetDt();
+    }
+    else
+    {
+        f_offset = 0;
+        i_Status = 1;
+        f_time = 5;
+    }
+}
+else
+{
+    if (i_Status == 1)
+    {
+        if (f_time > 0)
+        {
+            f_time -= TIME_GetDt();
+        }
+        else
+        {
+            i_Status = 2;
+            f_time = 1;
+        }
+    }
+    else
+    {
+        f_time -= 2 * TIME_GetDt();
+        if (f_time > 0)
+        {
+            f_offset = 1 - f_time;
+        }
+        else
+        {
+            OBJ_FlagInvisibleSet(1);
+            f_offset = 1;
+            i_Mode = 0;
+        }
+    }
+}
+if (i_Status == 1 && i_EffacePhoto != -1 && IO_ButtonJustPressed(7))
+{
+    push(i_EffacePhoto);
+    AI_Execute("Global_Library_photo_del");  // Global_Library_photo_del = 0x49018A17
+    i_EffacePhoto = -1;
+    @o_StringObj OBJ_TextFlagSet(i_String, OBJ_TextFlagGet(i_String) | 1024);
+    i_String = i_StringEfface;
+    @o_StringObj OBJ_TextFlagSet(i_String, 16);
+    f_time = 2;
+}
+@o_StringObj OBJ_TextPivotSet(i_String, cvector(0.3, 0.8 + (f_offset * 0.3), 0));
+f_offset = -f_offset * des_f_width;

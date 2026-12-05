@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 10 15 14 3 8 6 17 7 4 5 9 11 13 2 1 12 16
+
+int des_i_SpFlag = -1;
+float des_f_temps = 0.15000000596046448;
+object o_colmap_destroyed;  // flags 0x0008
+float f_init_speed;
+float f_rotation_speed;
+float f_rotation_friction;
+private float f_coeffmorph;
+private int i_current_mode = -1;
+private vector v_init_pos;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_norm_OG;
+private float f_norm_OH;
+private float f_norm_HI;
+private vector v_IO;
+private int i_flag_stop_dyn;
+private float f_time_bing;
+
+function track2 = "Generateurs_Destructeur_GenD_Init";  // Generateurs_Destructeur_GenD_Init = 0x3500A589

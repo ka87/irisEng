@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_banking;
+vector tv_temp;
+vector tv_centre_gravite;
+
+tv_centre_gravite = COL_ZonePosGet(0);
+tv_temp = v_grav_pos;
+v_grav_pos = v_grav_pos + (v_grav_speed * 0.95 * TIME_GetDt());
+v_grav_pos += cvector(0, 0, -2) * TIME_GetDt();
+v_grav_pos = v_grav_pos - tv_centre_gravite;
+MATH_VecSetNorm(v_grav_pos, 1.5);
+v_grav_pos += tv_centre_gravite;
+v_grav_speed = (v_grav_pos - tv_temp) / TIME_GetDt();
+tv_new_banking = MATH_VecNormalize(tv_centre_gravite - v_grav_pos);
+OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+OBJ_RotateGlobalZ(f_grav_rotation_speed * TIME_GetDt());
+f_grav_rotation_speed -= f_grav_rotation_speed * 0.6 * TIME_GetDt();
+@o_body OBJ_PosSet(OBJ_PosGet() + (OBJ_BankingGet() * MATH_RandFloat(0.4 - 0.02, 0.4 + 0.02)));

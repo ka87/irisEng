@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+saveal reinit private int des_i_auto = 1;  // flags 0x00FF
+saveal reinit private int des_i_vala_allowed = 1;  // flags 0x00FF
+saveal reinit private float des_f_vala_distmax = 6.0;  // flags 0x00FF
+saveal reinit private int des_i_sally_text_index;  // flags 0x00FF
+saveal reinit private float des_f_time_on = 0.10000000149011612;  // flags 0x00FF
+int Interdiction_pendant_fight = 1;
+float des_f_vala_angle = 90.0;
+object des_o_actor_who_allow_it = "DEC_5_01_boitelec1.gao";  // DEC_5_01_boitelec1.gao = 0x160032F4
+object o_vala_visee = "LD_OBJ_inter_porte_cassee_5_1.gao";  // LD_OBJ_inter_porte_cassee_5_1.gao = 0xD90063A9

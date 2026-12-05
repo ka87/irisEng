@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_module_tete = ANI_CanalObjectGet(0);
+o_module_cheuveux = ANI_CanalObjectGet(8);
+o_module_pupD = ANI_CanalObjectGet(4);
+o_module_pupG = ANI_CanalObjectGet(5);
+o_module_mainG = ANI_CanalObjectGet(3);
+o_module_mainD = ANI_CanalObjectGet(2);
+o_module_PlugMainG = ANI_CanalObjectGet(40);
+o_module_shield = ANI_CanalObjectGet(38);
+o_module_torce = ANI_CanalObjectGet(1);
+o_module_bassin = ANI_CanalObjectGet(9);
+o_module_ventre = ANI_CanalObjectGet(12);
+o_module_sac = ANI_CanalObjectGet(100);

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x0008
+object des_o_actor_zone1 = "CINE_FIN_APPEL_DOUBLEH.gao";  // CINE_FIN_APPEL_DOUBLEH.gao = 0x3500E1EF

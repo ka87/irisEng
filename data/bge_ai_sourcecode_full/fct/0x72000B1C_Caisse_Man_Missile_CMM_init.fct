@@ -1,0 +1,133 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+object to_tete;
+object to_sender;
+
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 16777216, 0);
+OBJ_FlagsControlSet(268435456, 0);
+if (@"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND < 5)  // GST_Global.gao = 0x710047BC
+{
+    i_flag_play_generation_snd = 1;
+    @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND++;  // GST_Global.gao = 0x710047BC
+    SND_RequestPlay(1, -1.0);
+}
+i_sound = SND_Request(0, 402653184 + 4096);
+SND_PlayLooped(i_sound);
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    to_sender = tm_msg.msg_sender;
+    if (@to_sender AI_IsModel("<0x5E000320>"))
+    {
+        i_flag_preset = 1;
+    }
+    else
+    {
+        i_flag_preset = 0;
+    }
+    if (tm_msg.msg_id == 1)
+    {
+        i_mode_suivi = 1;
+        i_mode_test_PAF = 0;
+        if (tm_msg.msg_gao)
+        {
+            des_o_target = tm_msg.msg_gao;
+        }
+        if (tm_msg.msg_float1 >= 0)
+        {
+            des_f_rotation_speed = tm_msg.msg_float1;
+        }
+        if (tm_msg.msg_float2 >= 0)
+        {
+            des_f_init_speed = tm_msg.msg_float2;
+        }
+        if (tm_msg.msg_int1 >= 0)
+        {
+            des_f_life_time = tm_msg.msg_int1;
+        }
+        if (tm_msg.msg_int2 >= 0)
+        {
+            des_f_traction = tm_msg.msg_int2;
+        }
+        if (!MATH_VecNull(tm_msg.msg_vec1))
+        {
+            des_v_gravity = tm_msg.msg_vec1;
+        }
+        if (!MATH_VecNull(tm_msg.msg_vec2))
+        {
+            des_v_friction = tm_msg.msg_vec2;
+        }
+        o_mon_papa = tm_msg.msg_sender;
+        to_tete = @des_o_target ANI_CanalObjectGet(0);
+        if (to_tete)
+        {
+            o_target = to_tete;
+        }
+        else
+        {
+            o_target = des_o_target;
+        }
+        v_dest_pos = @o_target OBJ_PosGet();
+    }
+    else
+    {
+        if (tm_msg.msg_id == 2)
+        {
+            i_mode_suivi = 0;
+            i_mode_test_PAF = tm_msg.msg_int1;
+            v_dest_pos = tm_msg.msg_vec1;
+            des_drop = 3;
+        }
+    }
+    tm_msg = MSG_Get();
+}
+f_time_start = TIME_Get();
+if (des_o_target == @"univers.oin" Perso_ID_actor[9])  // univers.oin = 0x71003FF9
+{
+    i_beluga = 1;
+}
+DYN_GravitySet(des_v_gravity);
+DYN_FrictionVectorSet(des_v_friction);
+DYN_SpeedSetVector(OBJ_SightGet() * des_f_init_speed);
+GFX_Halo = GFX_Add(21);
+GFX_FlagSet(GFX_Halo, 4, 1);
+GFX_Setf(GFX_Halo, 21002, 0);
+GFX_Seti(GFX_Halo, 21103, 1);
+if (i_beluga)
+{
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo, 21000, f_size / 5);
+}
+else
+{
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo, 21000, 2);
+}
+if (!i_beluga)
+{
+    GFX_Lightning_1 = GFX_Add(1);
+    GFX_FlagSet(GFX_Lightning_1, 0, 1);
+    GFX_FlagSet(GFX_Lightning_1, 2, 1);
+    GFX_MaterialSet(GFX_Lightning_1, "SFX_light&smoke.gao", 15);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Lightning_1, 1000, 0.1);
+    GFX_Seti(GFX_Lightning_1, 1100, 671098880);
+    GFX_Lightning_2 = GFX_Add(1);
+    GFX_FlagSet(GFX_Lightning_2, 0, 1);
+    GFX_FlagSet(GFX_Lightning_2, 2, 1);
+    GFX_MaterialSet(GFX_Lightning_2, "SFX_light&smoke.gao", 15);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Lightning_2, 1000, 0.1);
+    GFX_Seti(GFX_Lightning_2, 1100, 671098880);
+    GFX_Lightning_3 = GFX_Add(1);
+    GFX_FlagSet(GFX_Lightning_3, 0, 1);
+    GFX_FlagSet(GFX_Lightning_3, 2, 1);
+    GFX_MaterialSet(GFX_Lightning_3, "SFX_light&smoke.gao", 15);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Lightning_3, 1000, 0.1);
+    GFX_Seti(GFX_Lightning_3, 1100, 671098880);
+}
+AI_CBAdd(OBJ_Me(), 2, "Caisse_Man_Missile_CMM_afterrec");  // Caisse_Man_Missile_CMM_afterrec = 0x72000B28
+AI_TrackChange(2, "Caisse_Man_Missile_CMM_comportement");  // Caisse_Man_Missile_CMM_comportement = 0x72000B1D
+AI_TrackCurChangeNow("Caisse_Man_Missile_CMM_reflex");  // Caisse_Man_Missile_CMM_reflex = 0x72000B1E

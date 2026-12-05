@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 3 1 2
+
+int SF_a_tester = 1500;  // flags 0x0008
+int SF_destruction;  // flags 0x0008
+int i_son_qd_SF_a_vrai = 1;  // flags 0x000A
+
+function track2 = "Snd_mdf_SF_snd_mdf_init";  // Snd_mdf_SF_snd_mdf_init = 0x26000235

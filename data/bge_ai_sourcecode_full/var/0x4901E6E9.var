@@ -1,0 +1,120 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 111 model variable(s)
+
+// declaration order: 84 10 85 79 46 27 73 1 47 48 92 28 11 2 54 87 80 74 105 75 62 49 41 12 63 13 35 21 3 93 64 65 42 14 55 15 106 94 66 56 36 4 81 5 43 29 67 98 22 95 6 99 16 30 107 17 108 96 97 7 50 8 31 100 76 37 101 88 23 38 18 57 89 24 58 77 32 51 68 59 82 78 109 110 111 44 69 70 71 39 33 25 60 102 103 90 34 19 20 104 52 83 91 61 26 40 9 86 53 45 72
+
+int des_i_CarteNum;
+int des_i_SFPiece;
+int des_i_Close;
+int des_i_ForceTaken;
+int des_i_InvertZoom;
+vector des_v_Pos = cvector(0.0, 20.0, 0.0);
+private vector v_SavePos;
+float des_f_Z;
+int des_i_NbEtages;
+object des_ao_Etage[8];
+int des_i_DefaultEtage;
+int i_EtageRequired;
+private int i_EtageCur;
+private int i_EtageTransition;
+private float f_EtageState[8];
+private float f_EtageStateNext[8];
+float des_af_EtageZ[8];
+float des_f_EtageEcart;
+int des_i_EtageInInv;  // flags 0x0008
+int des_i_NbFleches;
+int des_i_FlecheEtage[32];
+int des_i_FlecheGroup[32];
+int des_i_FlechePiece[32];
+private float f_FlecheTimer;
+int des_i_NbPieces;
+int des_ai_PieceState[64];
+int des_ai_PieceData[64];
+int des_ai_PieceColor[64];
+int des_i_MapNb;
+int des_ai_MapIndex[16];
+vector des_av_MapOffset[16];
+int des_ai_MapRotation[16];
+int des_ai_FixedSpot[16];
+private vector v_Offset;
+private int i_Rotation;
+private int i_CurMap;
+private int i_FixedSpot;
+object des_o_Spot;
+int i_SpotType;
+private int i_SpotIndex;
+private int i_SpotOnMap;
+private int i_SpotOnFloor;
+color des_c_SpotColor[5] = (0xFF20FF20, 0xFFFFFFFF, 0xFF0000FF, 0xFF00FFFF, 0xFFFFFF00);
+int ai_CompState[12];
+int des_i_NbNotes;
+int des_ai_Note[32];
+int des_ai_NoteSF[32];
+vector des_av_NotePos[32];  // flags 0x0008
+int des_i_NbAnimals;
+int des_ai_Animal[80];
+int des_ai_AnimalEtage[80];
+int des_ai_AnimalMap[80];
+int des_ai_AnimalState[80];
+vector des_av_AnimalPos[80];
+int des_ai_AnimalSF[80];
+private int i_NbAnimalsVisible;
+private int i_AnimalDynNb;
+private vector av_AnimalDynPos[32];
+private int ai_AnimalDynData[32];
+int des_i_NbPearls;
+int des_ai_Pearl[40];
+int des_ai_PearlSF[40];
+int des_ai_PearlSF2[40];
+int des_ai_PearlMap[40];
+int des_ai_PearlEtage[40];
+vector des_av_PearlPos[40];
+private int des_i_NbPearlVisible;
+int des_i_PearlNbGroup;
+int des_i_PearlGroupFirst[16];
+private int des_i_PearlGroupNb[16];
+int des_i_NbConsole;
+vector des_av_ConsolePos[10];  // flags 0x0008
+int des_i_CanZoom = 1;
+int des_i_CanPane;
+float des_f_Zoom = 0.009999999776482582;
+private float f_ZoomScale;
+private vector v_ZoomPos;
+private vector v_ZoomPosInit;
+float f_ZoomMinX;
+float f_ZoomMaxX;
+float f_ZoomMinZ;
+float f_ZoomMaxZ;
+private int i_ZoomWait1;
+private float f_ZoomMinTime;
+float des_f_Alpha;
+float des_f_Beta;
+private int i_Appear;
+private int i_EffectRot;
+private int i_exec_State;
+private vector v_exec_3DPos;
+private vector v_exec_2DPos;
+private int i_exec_Icone;
+private int i_exec_Resize;
+private int i_exec_Rotate;
+private color c_exec_Color;
+private int i_Edit_Clean;
+private int i_Edit_CurPage;
+private int i_Edit_Page0_CurLine;
+private int i_Edit_Page0_Offset;
+private int i_Edit_Page1_CurLine;
+private int i_Edit_Page1_Offset;
+private int i_Edit_Page2_CurLine;
+private int i_Edit_Page2_Offset;
+private int i_Edit_Page3_CurLine;
+private int i_Edit_Page3_Offset;
+private int i_Edit_Page4_CurLine;
+private int i_Edit_ShowAnimalsStatic;
+private int i_Edit_ShowAnimalsDyn;
+private float f_Edit_Delay;
+private float f_Edit_CurDelay;
+private float f_EtageProg;
+
+function track0 = "GST_Carte3D_Init";  // GST_Carte3D_Init = 0x4901E6F0

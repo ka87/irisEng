@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2787;  // flags 0xBF2A
+int des_i_cine_type = 15;  // flags 0xBED1
+object des_o_actor_capa1 = "GST_Board_panel.gao";  // flags 0xBED1; GST_Board_panel.gao = 0x6C00AD97
+int des_i_capa_etat1;  // flags 0xBF2A
+int des_i_SndMdf_Ambiance;  // flags 0x3F2A
+float des_f_Fadergroup = 1.0;  // flags 0x3ED1
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x3ED1; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test1 = 2782;

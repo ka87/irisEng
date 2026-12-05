@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object a_activer_a_louverture1 = "LD_OBJ_inter_emetteur.gao";  // LD_OBJ_inter_emetteur.gao = 0xD9006FD4
+int switch_SF_reste_ouverte = 2396;
+object switch_condition_ouverture = "LD_OBJ_lecteur_code_console.gao";  // LD_OBJ_lecteur_code_console.gao = 0xD9007C77

@@ -1,0 +1,213 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_perso_loc3D;
+int ti_instance;
+vector tv_vec;
+int tii;
+int ti_Effect;
+int ti_Flags;
+int ti_SF;
+text txt_Object;
+text txt_Nom;
+int ti_object;
+int ti_loc;
+
+i_txt = 1 - (@"univers.oin" i_INV_OptionsFlags & 1);  // univers.oin = 0x71003FF9
+if (TIME_Elapsed(f_time_debut_affichage, 0.5))
+{
+    if (message_a_traiter.msg_id)
+    {
+        message_a_traiter.msg_id = 0;
+        o_dernier_cinetxt = message_a_traiter.msg_sender;
+        if (message_a_traiter.msg_int1 < 0)
+        {
+            prio_message_a_traiter = -1;
+            if (AI_TrackGet(3))
+            {
+                if (message_a_traiter.msg_int1 == -2)
+                {
+                    i_affiche = 0;
+                }
+                else
+                {
+                    i_affiche = -1;
+                }
+            }
+        }
+        else
+        {
+            if (i_encart || (i_txt && !i_encart))
+            {
+                o_dernier_visual_txt = o_dernier_cinetxt;
+                if (i_encart)
+                {
+                    o_dernier_snd_txt = o_dernier_cinetxt;
+                }
+                i_affiche = 1;
+                message_a_traiter_display = message_a_traiter;
+                texte_message_a_traiter_displ = texte_message_a_traiter;
+                prio_message_a_traiter_displa = prio_message_a_traiter;
+                i_Sound_ID_display = i_Sound_ID;
+                o_Sound_Localisation3D_displa = o_Sound_Localisation3D;
+                f_Sound_Volume_display = f_Sound_Volume;
+                i_encart_display = i_encart;
+                f_duree_affichage = MATH_FloatMax(0, message_a_traiter_display.msg_float1);
+                f_time_debut_affichage = TIME_Get();
+                OBJ_TextSet(0, "");
+                OBJ_TextEffectSeti(1, -1, 0);
+                TIME_Wait(0.001);
+                if (!MATH_VecNull(message_a_traiter_display.msg_vec1))
+                {
+                    v_pos_text = message_a_traiter_display.msg_vec1;
+                    if (!v_pos_text.x)
+                    {
+                        v_pos_text.x = 0.5;
+                    }
+                    v_pos_text.y = 1 - v_pos_text.y;
+                    ti_Flags = 1;
+                    i_set_pos = 1;
+                }
+                else
+                {
+                    v_pos_text = cvector(0.5, 0.9, 0);
+                    ti_Flags = 9;
+                    i_set_pos = 2;
+                }
+                i_txt_empty = 0;
+                ti_object = message_a_traiter_display.msg_float2;
+                if (ti_object == -1)
+                {
+                    OBJ_TextSet(0, texte_message_a_traiter_displ);
+                }
+                else
+                {
+                    if (ti_object >= 1100)
+                    {
+                        ti_object = 27;
+                    }
+                    OBJ_TextSet(0, TEXT_Get(1224836982, ti_object));
+                    if (message_a_traiter_display.msg_int2)
+                    {
+                        OBJ_TextInsert(0, -1, ": ");
+                        OBJ_TextFloatInsert(0, -1, message_a_traiter_display.msg_int2, 0);
+                        OBJ_TextInsert(0, -1, "\\p12\\'");
+                    }
+                    OBJ_TextInsert(0, 0, TEXT_Get(1224836977, ti_object));
+                }
+                if (!OBJ_TextLength(0))
+                {
+                    i_txt_empty = 1;
+                }
+                tv_vec = message_a_traiter_display.msg_vec2;
+                if (tv_vec.x)
+                {
+                    OBJ_TextFloatInsert(0, -11, tv_vec.x, 0);
+                }
+                if (tv_vec.y)
+                {
+                    OBJ_TextFloatInsert(0, -12, tv_vec.y, 0);
+                }
+                if (tv_vec.z)
+                {
+                    OBJ_TextFloatInsert(0, -13, tv_vec.z, 0);
+                }
+                if (MATH_Modulo(OBJ_TextCharGet(0, 0) >> 12, 16) > 8)
+                {
+                    OBJ_TextCharFlagSet(0, 0, 1, 16);
+                    OBJ_TextPosSet(0, 1, 1, cvector(0, 0, 0));
+                }
+                OBJ_TextFrameSet(0, 9, 32);
+                OBJ_TextFrameBorderSet(0, 0.015);
+                OBJ_TextFrameColorSet(0, 0xFFFFFFFF);
+                for (tii = 0; tii < 4; tii++)
+                {
+                    ti_SF = OBJ_TextCountMark(0, 0, -1, 4 + tii) - 1;
+                    if (ti_SF)
+                    {
+                        OBJ_TextGlobalSet(11 + tii, "           ");
+                        for (local_int_40 = 0; local_int_40 < 16; local_int_40++)
+                        {
+                            local_int_3C = @"univers.oin" ai_Pseudo[tii][local_int_40 / 4];  // univers.oin = 0x71003FF9
+                            local_int_44 = local_int_3C & (255 << (8 * MATH_Modulo(local_int_40, 4))) >> (8 * MATH_Modulo(local_int_40, 4));
+                            OBJ_TextGlobalCharSet(11 + tii, local_int_40, local_int_44);
+                        }
+                        OBJ_TextInsert(0, -(14 + tii), "\\d1");
+                    }
+                }
+                OBJ_TextSetExt(0, 1441792 + ti_Flags + 16 + 32 + 256, "", cvector(100, 100, 0));
+                v_taille_ligne = OBJ_TextSizeGet(0, 0, -1);
+                if (i_encart == 1)
+                {
+                    if (i_Effect == -1)
+                    {
+                        i_Effect = OBJ_TextEffectAdd(2, 0, 0, -1);
+                        OBJ_TextEffectSeti(i_Effect, 0, 1);
+                        OBJ_TextEffectSeti(i_Effect, 200, 0xFFFFFFFF);
+                        OBJ_TextEffectSeti(i_Effect, 201, 0xFF4F4F4F);
+                        OBJ_TextEffectSetf(i_Effect, 250, 0.5);
+                    }
+                }
+                else
+                {
+                    if (i_Effect != -1)
+                    {
+                        OBJ_TextEffectDel(i_Effect);
+                        i_Effect = -1;
+                    }
+                }
+                if (message_a_traiter_display.msg_int1 < 100)
+                {
+                    ti_Effect = OBJ_TextEffectAdd(1, 0, 0, -1);
+                    OBJ_TextEffectSeti(ti_Effect, 1, 1);
+                    OBJ_TextEffectSeti(ti_Effect, 0, 1);
+                    OBJ_TextEffectSetf(ti_Effect, 150, 0.5);
+                }
+                GFX_AddSorted(17, 45);
+                GFX_FlagSet(45, 0, 1);
+                GFX_FlagSet(45, 2, 1);
+            }
+            if (i_Sound_Localisation_type != -1)
+            {
+                ti_loc = i_Sound_Localisation_type;
+                i_Sound_Localisation_type = -1;
+            }
+            else
+            {
+                ti_loc = 134217728;
+            }
+            ti_instance = @o_dernier_cinetxt SND_Request(i_Sound_ID, ti_loc + 128);
+            if (ti_instance != -1)
+            {
+                o_dernier_snd_txt = o_dernier_cinetxt;
+                SND_VolSet(ti_instance, f_Sound_Volume);
+                if (f_near == f_far)
+                {
+                    f_near = 0;
+                    f_far = 50;
+                }
+                SND_SetNearFar(ti_instance, f_near, f_far);
+                f_near = 0;
+                f_far = 50;
+                to_perso_loc3D = message_a_traiter.msg_gao;
+                if (!to_perso_loc3D)
+                {
+                    to_perso_loc3D = o_Sound_Localisation3D;
+                }
+                if (to_perso_loc3D)
+                {
+                    @to_perso_loc3D SND_PlaySoundOnTrack(ti_instance);
+                }
+                else
+                {
+                    @"_PJ_Camera.gao" SND_PlaySoundOnTrack(ti_instance);  // _PJ_Camera.gao = 0x71003F56
+                }
+            }
+            if (i_encart || (i_txt && !i_encart))
+            {
+                AI_TrackChange(3, "cine_text_display_ctd_display");  // cine_text_display_ctd_display = 0x7100E7A7
+            }
+        }
+    }
+}

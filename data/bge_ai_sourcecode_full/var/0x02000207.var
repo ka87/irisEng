@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_morph_time[5] = (0.0, 0.10000000149011612, 0.5, 0.0, 0.0);  // flags 0x6950
+object des_perso_colmap[5] = ("OBJ_BNK_Z1_GrilleMorph.gao", "OBJ_BNK_Z1_GrilleMorph.gao", "OBJ_BNK_Z1_COL_GrilleMorph.gao", nobody, nobody);  // flags 0x6563; OBJ_BNK_Z1_GrilleMorph.gao = 0x6200123C; OBJ_BNK_Z1_COL_GrilleMorph.gao = 0x0200020A
+int des_SF_step[5] = (0, 2000, 2038, 0, 0);  // flags 0x6A20
+int des_morph_type[5] = (0, 1, 2, 0, 0);

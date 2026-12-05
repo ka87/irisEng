@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (des_mode)
+    {
+        m_msg.msg_gao = OBJ_Me();
+    }
+    @des_o_message_transfer MSG_Send(m_msg);
+    m_msg = MSG_Get();
+}

@@ -1,0 +1,279 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+float tf_force;
+float tf_force_1;
+float tf_force_2;
+float tf_target_roulis;
+float tf_angle;
+float tf_angle2;
+float tf_rot_speed;
+vector tv_temp;
+int ti_sens;
+
+if (i_current_mode != 2)
+{
+}
+else
+{
+    if (i_flag_in_space)
+    {
+        AI_Execute("Enterprise_Ent_exec_s_b_space");  // Enterprise_Ent_exec_s_b_space = 0x720043D5
+        return;
+    }
+    ti_sens = MATH_FloatSign(OBJ_BankingGet().z);
+    if (i_flag_reoriente)
+    {
+        if (tir_dca.msg_id)
+        {
+            if (COL_CollideType(128) || COL_CollideType(64))
+            {
+                tir_dca.msg_float1 = 400;
+                MSG_Send(tir_dca);
+            }
+        }
+        v_reoriente_dir = MATH_VecInCone(v_reoriente_dir, v_hor_sight, 1.56, 0);
+        f_reoriente_blend_speed = MATH_FloatBlend(f_reoriente_blend_speed, 4.0, TIME_GetDt());
+        v_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), v_reoriente_dir, f_reoriente_blend_speed * TIME_GetDt());
+        OBJ_SightGeneralSet(v_new_sight, cvector(0, 0, 1));
+        v_new_banking = OBJ_BankingGet();
+        v_vert_banking = v_new_banking;
+        v_hor_horizon = OBJ_HorizonGet();
+        if (i_flag_strafe_on || MATH_VecDotProduct(OBJ_SightGet(), v_reoriente_dir) > 0.996195)  // gold's constant; cos 5 degrees rounded, not the nearest float
+        {
+            tir_dca.msg_id = 0;
+            i_flag_reoriente = 0;
+            f_reoriente_blend_speed = 0.0;
+        }
+    }
+    else
+    {
+        if (i_flag_strafe_on && i_joy_mode == 1)
+        {
+            f_sight_blend_speed = MATH_FloatBlend(f_sight_blend_speed, 6.0, TIME_GetDt());
+            if (MATH_AbsInt(i_joy_strafe_mode) == 1)
+            {
+                v_new_sight = MATH_IntSign(i_joy_strafe_mode) * @o_sight_object OBJ_HorizonGet();
+            }
+            else
+            {
+                if (MATH_AbsInt(i_joy_strafe_mode) == 2)
+                {
+                    v_new_sight = MATH_IntSign(i_joy_strafe_mode) * @o_sight_object OBJ_SightGet();
+                }
+                else
+                {
+                    if (MATH_AbsInt(i_joy_strafe_mode) == 3)
+                    {
+                        v_new_sight = MATH_IntSign(i_joy_strafe_mode) * @o_sight_object OBJ_BankingGet();
+                    }
+                    else
+                    {
+                        v_new_sight = MATH_VecNormalize(@o_sight_object OBJ_PosGet() - OBJ_PosGet());
+                    }
+                }
+            }
+            v_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), v_new_sight, f_sight_blend_speed * TIME_GetDt());
+            v_new_banking = OBJ_BankingGet();
+            tv_temp = MATH_VecCrossProduct(v_new_sight, cvector(0, 0, 1));
+            if (MATH_VecNull(tv_temp))
+            {
+                v_vert_banking = v_new_banking;
+            }
+            else
+            {
+                MATH_VecSetNormalize(tv_temp);
+                v_vert_banking = OBJ_BankingGet();
+                v_vert_banking -= tv_temp * MATH_VecDotProduct(tv_temp, v_vert_banking);
+                OBJ_SightGeneralSet(v_new_sight, v_vert_banking);
+            }
+            v_hor_horizon = OBJ_HorizonGet();
+        }
+        else
+        {
+            if (i_flag_vrille_on)
+            {
+                f_cam_banking_blend_speed = 2;
+                OBJ_RotateLocalY(f_coef_roulis * TIME_GetDt());
+                OBJ_RotateLocalX(f_coef_tangage * 2.0 * TIME_GetDt());
+                v_new_sight = OBJ_SightGet();
+                v_new_banking = OBJ_BankingGet();
+                tv_temp = MATH_VecCrossProduct(v_new_sight, cvector(0, 0, 1));
+                if (MATH_VecNull(tv_temp))
+                {
+                    v_vert_banking = v_new_banking;
+                }
+                else
+                {
+                    MATH_VecSetNormalize(tv_temp);
+                    v_vert_banking = OBJ_BankingGet();
+                    v_vert_banking -= tv_temp * MATH_VecDotProduct(tv_temp, v_vert_banking);
+                    MATH_VecSetNormalize(v_vert_banking);
+                }
+                v_hor_horizon = MATH_VecCrossProduct(v_vert_banking, v_new_sight);
+                f_roulis_blend_speed = MATH_FloatBlend(f_roulis_blend_speed, 1, 0.25 * TIME_GetDt());
+                @"_PJ_Camera.gao" g_vector_290 = MATH_VecBlendRotate(@"_PJ_Camera.gao" g_vector_290, v_new_banking, f_roulis_blend_speed);  // g_vector_290 is v_cam_banking; _PJ_Camera.gao = 0x71003F56
+                f_angle_roulis = MATH_VecAngle(OBJ_BankingGet(), v_vert_banking, OBJ_SightGet());
+            }
+            else
+            {
+                OBJ_RotateGlobalZ(ti_sens * f_coef_lacet * 4.0 * TIME_GetDt());
+                v_new_sight = OBJ_SightGet();
+                v_new_banking = OBJ_BankingGet();
+                tv_temp = MATH_VecCrossProduct(v_new_sight, cvector(0, 0, 1));
+                if (MATH_VecNull(tv_temp))
+                {
+                    v_vert_banking = v_new_banking;
+                }
+                else
+                {
+                    MATH_VecSetNormalize(tv_temp);
+                    v_vert_banking = OBJ_BankingGet();
+                    v_vert_banking -= tv_temp * MATH_VecDotProduct(tv_temp, v_vert_banking);
+                    MATH_VecSetNormalize(v_vert_banking);
+                    OBJ_BankingGeneralSet(v_new_sight, v_vert_banking);
+                }
+                v_hor_horizon = OBJ_HorizonGet();
+                tv_temp = OBJ_SightGet();
+                MATH_VecSetHorzNormalize(tv_temp);
+                tf_angle2 = f_coef_tangage * 2.0 * TIME_GetDt();
+                if (i_flag_valid_hyperdrive)
+                {
+                    tf_angle = -MATH_VecAngle(OBJ_SightGet(), tv_temp, v_hor_horizon);
+                    tf_angle2 = MATH_FloatLimit(tf_angle2, -1.56 - tf_angle, 1.56 - tf_angle);
+                }
+                else
+                {
+                    tf_angle = -MATH_VecAngle(OBJ_SightGet(), tv_temp, v_hor_horizon);
+                    tf_angle2 = MATH_FloatLimit(tf_angle2, -1.5 - tf_angle, 1.5 - tf_angle);
+                }
+                OBJ_RotateLocalX(tf_angle2);
+                if (!f_Y_blend_coef && MATH_AbsFloat(v_new_sight.z) < 0.25)
+                {
+                    f_snap_X_speed = MATH_FloatMin(0.5 - f_snap_X_speed, 0.5 * TIME_GetDt());
+                    tf_angle = MATH_VecAngle(v_new_sight, MATH_VecCrossProduct(v_hor_horizon, ti_sens * cvector(0, 0, 1)), OBJ_HorizonGet());
+                    tf_angle = MATH_FloatSign(tf_angle) * MATH_FloatMin(MATH_AbsFloat(tf_angle), f_snap_X_speed * TIME_GetDt());
+                    OBJ_RotateLocalX(tf_angle);
+                }
+                else
+                {
+                    f_snap_X_speed = 0.0;
+                }
+            }
+        }
+    }
+    v_new_sight = OBJ_SightGet();
+    v_new_banking = OBJ_BankingGet();
+    v_vert_banking = v_new_banking;
+    ti_sens = MATH_FloatSign(v_new_banking.z);
+    v_hor_sight = MATH_VecCrossProduct(v_hor_horizon, ti_sens * cvector(0, 0, 1));
+    AI_Execute("Enterprise_Ent_exec_constraint_collision");  // Enterprise_Ent_exec_constraint_collision = 0x72002053
+    AI_Execute("Enterprise_Ent_exec_constraint_Z");  // Enterprise_Ent_exec_constraint_Z = 0x72001EA4
+    v_new_banking.z = MATH_FloatMax(v_new_banking.z, 0.05);
+    MATH_VecSetNormalize(v_new_banking);
+    OBJ_BankingGeneralSet(v_new_sight, v_new_banking);
+    v_vert_banking = v_new_banking;
+    if (!i_flag_vrille_on)
+    {
+        tf_force_1 = MATH_FloatLimit(f_coef_lateral_strafe, -0.5, 0.5);
+        tf_force_2 = MATH_FloatLimit(f_coef_lacet * 2, -0.75, 0.75);
+        if (MATH_AbsFloat(tf_force_1) > MATH_AbsFloat(tf_force_2))
+        {
+            tf_target_roulis = tf_force_1;
+        }
+        else
+        {
+            tf_target_roulis = tf_force_2;
+        }
+        if (i_joy_mode == 1)
+        {
+            f_angle_roulis = MATH_FloatBlend(f_angle_roulis, tf_target_roulis * 0.785398, 2.0 * TIME_GetDt());  // gold's constant; pi/4 rounded, not the nearest float
+        }
+        else
+        {
+            f_angle_roulis = MATH_FloatBlend(f_angle_roulis, tf_target_roulis * 1.570796, 2.0 * TIME_GetDt());  // gold's constant; pi/2 rounded, not the nearest float
+        }
+        if (f_time_retournement && !TIME_Elapsed(f_time_retournement, 1.0))
+        {
+            f_angle_roulis = MATH_FloatBlend(f_angle_roulis, 0.0, 12.0 * TIME_GetDt());
+            tf_coef = TIME_Get() - f_time_retournement;
+            tf_coef = 1.0 + MATH_Cos(3.141593 + (tf_coef * 3.141593)) * 0.5;  // gold's constant; pi rounded, not the nearest float
+            if (v_vert_banking.z < 0.0)
+            {
+                v_vert_banking *= -1.0;
+            }
+            tf_angle = MATH_VecAngle(v_new_banking, v_vert_banking, OBJ_SightGet());
+            tf_angle *= tf_coef;
+            v_new_banking = MATH_VecRotate(v_new_banking, OBJ_SightGet(), tf_angle);
+            OBJ_BankingGeneralSet(v_new_sight, v_new_banking);
+            @"_PJ_Camera.gao" g_vector_290 = MATH_VecBlendRotate(@"_PJ_Camera.gao" g_vector_290, v_new_banking, MATH_FloatMax(6.0 * TIME_GetDt(), tf_coef));  // _PJ_Camera.gao = 0x71003F56
+        }
+        else
+        {
+            f_time_retournement = 0.0;
+            @"_PJ_Camera.gao" g_vector_290 = v_vert_banking;  // _PJ_Camera.gao = 0x71003F56
+        }
+        OBJ_RotateLocalY(f_angle_roulis);
+        v_new_banking = OBJ_BankingGet();
+    }
+}
+if (f_time_violent_paf && !TIME_Elapsed(f_time_violent_paf, 1.0))
+{
+    f_coef_tangage_visuel = 0;
+    tf_coef = TIME_Get() - f_time_violent_paf;
+    tf_coef = MATH_Sin(tf_coef * 1.570796);  // gold's pi/2
+    if (TIME_Elapsed(f_time_roulis_set, f_delay_roulis_set))
+    {
+        f_time_roulis_set = TIME_Get();
+        f_delay_roulis_set = MATH_RandFloat(0.05, 0.3);
+        f_roulis_new_val = MATH_RandFloat(0.1, 1.570796) * -MATH_FloatSign(f_roulis_new_val);  // gold's pi/2
+    }
+    else
+    {
+        f_coef_roulis_visuel = MATH_FloatBlend(f_coef_roulis_visuel, f_roulis_new_val, 16 * TIME_GetDt());
+    }
+    f_coef_roulis_visuel *= 1 - tf_coef;
+    @o_visual OBJ_RestoreInitMatrix();
+    @o_visual OBJ_RotateLocalX(f_sign_X_rot * tf_coef * 6.283185);  // gold's constant; 2*pi rounded, not the nearest float
+    @o_visual OBJ_RotateLocalY(f_sign_Y_rot * f_coef_roulis_visuel);
+    @o_visual OBJ_RotateLocalZ(f_sign_Z_rot * tf_coef * 6.283185);  // gold's 2*pi
+}
+else
+{
+    if (!TIME_Elapsed(f_time_paf, 1.0))
+    {
+        tf_force = TIME_Get() - f_time_paf;
+        tf_force = MATH_Sin(tf_force * 6.283185 * 2) * (1 - tf_force);  // gold's 2*pi
+        tf_force *= f_paf_roulis_sens;
+        tf_force *= 0.75;
+        f_coef_roulis_visuel = MATH_FloatBlend(f_coef_roulis_visuel, tf_force, 4 * TIME_GetDt());
+    }
+    else
+    {
+        if (TIME_Elapsed(f_time_ground_col, 0.1) && TIME_Elapsed(f_time_wall_col, 0.1))
+        {
+            f_coef_tangage_visuel = MATH_FloatBlend(f_coef_tangage_visuel, 0, 4 * TIME_GetDt());
+            f_coef_roulis_visuel = MATH_FloatBlend(f_coef_roulis_visuel, 0, 4 * TIME_GetDt());
+        }
+        else
+        {
+            if (TIME_Elapsed(f_time_roulis_set, f_delay_roulis_set))
+            {
+                f_time_roulis_set = TIME_Get();
+                f_delay_roulis_set = MATH_RandFloat(0.05, 0.15);
+                f_roulis_new_val = MATH_RandFloat(0.05, 0.1) * -MATH_FloatSign(f_roulis_new_val);
+                f_tangage_new_val = MATH_RandFloat(-0.1, 0.1);
+            }
+            else
+            {
+                f_coef_roulis_visuel = MATH_FloatBlend(f_coef_roulis_visuel, f_roulis_new_val, 8 * TIME_GetDt());
+                f_coef_tangage_visuel = MATH_FloatBlend(f_coef_tangage_visuel, f_tangage_new_val, 8 * TIME_GetDt());
+            }
+        }
+    }
+    @o_visual OBJ_RestoreInitMatrix();
+    @o_visual OBJ_RotateLocalX(f_coef_tangage_visuel * 1.570796);  // gold's pi/2
+    @o_visual OBJ_RotateLocalY(f_coef_roulis_visuel * 1.570796);  // gold's pi/2
+}

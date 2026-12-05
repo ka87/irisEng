@@ -1,0 +1,5 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("Foule_emploi_du_temps_edt_exec_test_changemap");  // Foule_emploi_du_temps_edt_exec_test_changemap = 0x26000CC7

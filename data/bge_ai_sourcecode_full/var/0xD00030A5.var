@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+text txt_Bt4 = text(1224801733, 13);  // flags 0xFF89
+object des_o_snd_mdf = "MDisk_Board.gao";  // flags 0xFF87; MDisk_Board.gao = 0x49018E96
+float des_f_maxdist_droite;  // flags 0xFF87
+object des_o_camera_PHOTO = "Cam_Mdisk.gao";  // flags 0xFF87; Cam_Mdisk.gao = 0xD00030A7
+int des_i_interface;  // flags 0xFF87
+vector des_av_pos[50] = (cvector(0.52, 0.4, 0.0), cvector(0.52, 0.4, 0.0), cvector(0.52, 0.4, 0.0), cvector(0.52, 0.4, 0.0), cvector(0.52, 0.4, 0.0), cvector(0.135, 0.38, 0.0), cvector(0.17, 0.38, 0.0), cvector(0.59, 0.525, 0.0), cvector(0.2, 0.755, 0.0), cvector(0.52, 0.38, 0.0), cvector(0.2, 0.755, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0xFF86
+int SF_Mdisk_lu = 2287;  // flags 0xFF85
+float des_f_maxdist_haut;  // flags 0xFF83
+float des_f_maxdist_bas;  // flags 0xFF85
+int des_i_can_pane;  // flags 0xFF81
+int des_i_single_pos;  // flags 0xFF83
+text des_ao_text[50] = (text(3489673385, 0), text(3489673385, 1), text(3489673385, 2), text(3489673385, 3), text(3489673385, 4), text(1224837814, 19), text(1224837814, 13), text(1224837814, 13), text(1224837814, 13), text(3489673385, 1), text(1224837814, 19), text(3489673385, 11), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0xFF83
+vector des_v_position_text = cvector(0.4, 0.75, 0.0);  // flags 0xFF81
+text txt_Bt0 = text(1224801733, 2);  // flags 0xFF81
+object des_o_Interface = "MDiskAnimaux_Pelloch.gao";  // flags 0xFF7F; MDiskAnimaux_Pelloch.gao = 0x4901F70B
+int des_i_type = 2;  // flags 0xFF7F
+text txt_Bt1 = text(1224801733, 12);  // flags 0xFF7F
+int des_i_max_photos = 11;  // flags 0xFF7D
+text txt_Bt2 = text(1224801733, 12);  // flags 0xFF7F
+float des_f_maxdist_gauche;  // flags 0xFF7D
+text txt_Bt3 = text(1224801733, 3);  // flags 0xFF7D

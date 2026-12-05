@@ -1,0 +1,191 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 182 model variable(s)
+
+// declaration order: 153 174 121 106 154 12 50 80 155 122 51 81 123 148 1 175 156 134 27 135 36 74 13 136 37 2 157 14 38 3 28 52 124 82 107 137 158 22 23 39 176 108 53 109 177 63 166 178 54 4 15 83 138 84 110 139 179 55 167 149 94 140 16 85 56 95 111 64 96 125 141 65 57 97 86 98 126 87 159 88 29 89 90 142 143 24 112 5 113 75 76 40 58 25 160 91 168 161 127 30 6 169 66 31 17 170 67 162 68 18 114 59 77 60 99 163 171 32 164 100 172 115 101 116 144 173 92 128 41 129 180 69 33 61 117 102 145 42 43 7 70 130 93 103 8 9 44 19 131 71 165 104 146 150 118 132 20 34 133 62 105 10 45 26 72 46 181 182 35 47 78 147 151 152 48 119 79 120 49 21 11 73
+
+int des_SF_mort;  // flags 0x0008
+int des_SF_start_fight = 1581;  // flags 0x0008
+float des_f_fight_dist = 10.0;  // flags 0x0008
+object des_o_nerf;
+float des_f_cam_dist_crache = 7.0;
+float des_f_cam_dist_saute = 5.0;
+private float f_blend_trans;
+private int i_will_cut;
+private float f_time_cam;
+private int i_premier_coup_peyj;
+private float f_time_ride;
+object des_o_start_wp;  // flags 0x0008
+object des_wp_tab[20];  // flags 0x0008
+float des_f_vert_offset_sup = 3.0;  // flags 0x0008
+float des_f_vert_offset_inf = 3.0;  // flags 0x0008
+object des_o_colmap_normale[20];
+object des_o_colmap_saut[20];
+object des_o_Z_ground;  // flags 0x0008
+int des_DBG_direct_ride;  // flags 0x0002
+float des_f_1st_ride_traction = 25.0;
+float des_f_ride_traction = 45.0;
+float des_f_sight_blend_speed = 3.5;
+float des_f_banking_blend_speed = 4.0;
+object des_o_oeil_gauche;
+object des_o_oeil_droit;
+object des_o_projectile;
+int des_i_ennemi_apres;  // flags 0x0002
+int des_i_nb_max_coup_pris = 3;  // flags 0x0008
+float des_f_max_flight_time = 15.0;  // flags 0x0008
+int des_i_max_meduses_sim = 8;  // flags 0x0008
+int des_i_nb_meduses = 8;  // flags 0x0008
+int des_i_nb_min_meduses = 1;  // flags 0x0008
+object des_o_meduse_model;  // flags 0x0008
+int des_i_max_crochax_sim = 3;  // flags 0x0008
+int des_i_nb_crochax = 3;  // flags 0x0008
+int des_i_nb_min_crochax = 1;  // flags 0x0008
+object des_o_crochax_model;
+object des_start_wp[10];
+float f_Energie_courante = 100.0;
+float f_Energie_max = 100.0;
+float f_Shield_courant;
+float f_Shield_max;
+int i_cine_fin_fight_id;  // flags 0x0002
+private int i_nb_wp = 1;  // flags 0x0009
+private int i_nb_start_wp;  // flags 0x0009
+private int i_current_mode = -1;  // flags 0x0009
+private int i_mode_phase;  // flags 0x0009
+private int i_FM_flag_already_in;  // flags 0x0009
+private int i_flag_instant_orient;  // flags 0x0009
+private int i_flag_paf;  // flags 0x0009
+private int i_nb_meduses_gen;  // flags 0x0009
+private int i_nb_crochax_gen;  // flags 0x0009
+private int i_nb_coup_pris;
+private int i_flag_rotation;
+private int i_flag_cri_done;
+private int i_wp_index;
+private int i_bestiole_phase;
+private int i_flag_meduse_cam_cut;
+private int i_flag_crochax_cam_cut;
+private int i_flag_last_turn;
+private int i_flag_gen_allowed;
+private int i_nb_phases;
+private int i_flag_mega_paf;
+private int i_flag_compute_start_wp;
+private int i_flag_compute_dest_wp;
+private int i_start_wp_index;
+private int i_dest_wp_index;
+private int i_next_mode;
+private int i_flag_1st_ride = 1;
+private int i_flag_init_visual_rot;
+private int i_nb_shoot;
+private int i_flag_ride_after_paf;
+private int i_flag_exit_done;
+private float f_dist_me_to_enemy;
+private float f_fight_force_du_coup;
+private float f_time_phase;  // flags 0x0009
+private float f_time_shoot;  // flags 0x0009
+private float f_time_change_mode;
+private float f_time_send_paf;
+private float f_time_anim_sync;
+private float f_time_paf;
+private float f_angle;
+private float f_sin;
+private float f_angle_2;
+private float f_sight_inertie;
+private float f_banking_inertie;
+private float f_coef_oscillation;
+private float f_time_sight_vert;
+private float f_time_cri;
+private float f_time_cut_cam;
+private float f_rotation_speed;
+private float f_rotation_angle;
+private float f_rotation_dec_angle;
+private float f_rotation_dec_delay;
+private float f_rotation_dec_time;
+private float f_rotation_dec_speed;
+private float f_rotation_dec_angle_compl;
+private float f_paf_rot_speed;
+private float f_paf_rot_angle;
+private float f_paf_rot_dec_angle;
+private float f_paf_rot_dec_delay;
+private float f_paf_rot_dec_time;
+private float f_paf_rot_dec_speed;
+private float f_paf_rot_dec_angle_compl;
+private float f_Z_max;
+private float f_oscillation_amplitude;
+private float f_time_peyj_a_terre;
+private float f_time_souffre;
+private float f_time_last_shoot;
+private float f_dist_to_center;
+private float f_time_grogne;
+private vector v_speed;  // flags 0x0009
+private vector v_start_wp_pos;  // flags 0x0009
+private vector v_dest_wp_pos;  // flags 0x0009
+private vector v_hor_sight;  // flags 0x0009
+private vector v_me_to_enemy;  // flags 0x0009
+private vector v_queue_speed;  // flags 0x0009
+private vector v_queue_last_pos;  // flags 0x0009
+private vector v_centre_arene_pos;  // flags 0x0009
+private vector v_last_banking;
+private vector v_target_pos;
+private vector v_center_to_me;
+private vector v_ride_after_paf_dest_pos;
+private object o_me;
+private object o_queue;  // flags 0x0009
+private object o_center_wp;
+private object o_start_wp;  // flags 0x0009
+private object o_dest_wp;  // flags 0x0009
+private object o_last_wp;  // flags 0x0009
+private object o_flash_object;  // flags 0x0009
+private object ao_meduses[10];  // flags 0x0009
+private object ao_crochax[10];  // flags 0x0009
+private object o_oeil_gauche;
+private object o_oeil_droit;
+private object o_cut_cam_actor;
+private message m_msg;
+int des_i_numbones = 1;  // flags 0x0008
+float des_f_attenuation;
+private object ao_obj[40];
+private int ai_canaux[40];
+private float af_lenos[40];
+private int i_flag_special_cam;
+private float f_cam_dist;
+private vector v_cam_ideal_axe;
+private vector v_peyj_a_terre_cam_axe;
+private int i_cam_avant;
+private object o_bone_sound_G;
+private object o_bone_sound_D;
+private int i_freq_ref_cri_toupie;
+private int i_flag_sound_ailes;
+private int i_flag_sound_cri_toupie;
+private int i_sound_debout_toupie = -1;
+private int i_sound_debout_aile_1 = -1;
+private int i_sound_debout_aile_2 = -1;
+private int i_sound_vol_aile_1 = -1;
+private int i_sound_vol_aile_2 = -1;
+private int i_sound_vol_tete = -1;
+private int i_sound_vol_queue = -1;
+private int i_flag_coup_de_cul_done_once;
+private int i_flag_sally_fight_me_once;
+object des_o_actor_text;
+int des_i_text_index;
+private network n_net;
+private object o_current_wp;
+private object o_next_wp;
+private vector v_link;
+private float f_link_length;
+private float f_sight_blend_coef;
+private float f_banking_blend_coef;
+private float f_cam_blend_coef;
+private float f_angle_X_rotation;
+private float f_angle_Y_rotation;
+private float f_time_crache;
+private float f_gen_rate;
+private int GFX = -1;
+private int GFX_2 = -1;
+private int GFX_Flash = -1;
+private object o_sfx_flash_gao;
+private int i_col_update_num = -1;
+private int i_col_update_wp_index;
+object o_zone_son;
+object des_o_commence_sortie;
+
+function track1 = "Big_Snake_BS_init";  // Big_Snake_BS_init = 0x72000994

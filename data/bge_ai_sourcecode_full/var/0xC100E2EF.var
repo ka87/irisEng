@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+vector des_v_sight_screen = cvector(-3.0, 0.0, 0.0);  // flags 0x3EFF
+object des_o_actor_activate[5] = ("EVT_intersol_laser_2.gao", nobody, nobody, nobody, nobody);  // flags 0x3F32; EVT_intersol_laser_2.gao = 0xC100E169
+vector des_v_sight = cvector(0.0, 0.0, 1.5);  // flags 0x3F00
+float des_f_idealdist = 6.0;  // flags 0x3E9A
+int des_i_auto_desactive = 1;  // flags 0x3F32
+int des_i_axis_sens;  // flags 0x3E9A
+int des_i_user_to_mario;  // flags 0x3EFF
+int des_i_can_look;
+int des_i_user_cut = 1;

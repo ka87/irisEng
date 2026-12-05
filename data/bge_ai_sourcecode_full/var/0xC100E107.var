@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object Camera_pos_et_orientation = "CAM_ZONE_E.gao";  // CAM_ZONE_E.gao = 0xC100E106
+object Sally_pos_et_orientation = "ZONE_E.gao";  // ZONE_E.gao = 0xC100E105

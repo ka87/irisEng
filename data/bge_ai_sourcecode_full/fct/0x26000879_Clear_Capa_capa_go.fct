@@ -1,0 +1,116 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_nb_trames < 10)
+{
+    i_nb_trames++;
+    i_flag_activation = OBJ_CapaTest(i_capa_a_clearer);
+}
+if (des_f_halo_size)
+{
+    if (OBJ_CapaTest(i_capa_a_clearer))
+    {
+        OBJ_CapaSet(0, 1);
+        if (OBJ_SqrDist("_PJ_Sally.gao") < 1600.0)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (!i_flag_activation)
+            {
+                SND_RequestPlayRandomFreq(2, -1.0, 0.95, 1.05);
+            }
+            if (i_snd_loop == -1)
+            {
+                i_snd_loop = SND_Request(1, 402653184);
+                SND_PlayLooped(i_snd_loop);
+            }
+        }
+        else
+        {
+            if (i_snd_loop != -1)
+            {
+                SND_Destroy(i_snd_loop);
+                i_snd_loop = -1;
+            }
+        }
+        i_flag_activation = 1;
+        if (i_gfx_halo == -1)
+        {
+            i_gfx_halo = GFX_Add(21);
+            GFX_MaterialSet(i_gfx_halo, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_FlagSet(i_gfx_halo, 4, 1);
+            GFX_Seti(i_gfx_halo, 21103, 1);
+            GFX_Seti(i_gfx_halo, 21101, des_c_halo_color);
+            GFX_Setv(i_gfx_halo, 21200, OBJ_PosGet());
+            GFX_Setf(i_gfx_halo, 21002, 1.0);
+            GFX_Setf(i_gfx_halo, 21005, 0.2);
+            GFX_Seti(i_gfx_halo, 21100, 16);
+        }
+        f_halo_size = MATH_FloatBlend(f_halo_size, des_f_halo_size, 7.5 * TIME_GetDt());
+        GFX_Setf(i_gfx_halo, 21000, MATH_FloatMax(0.0, f_halo_size + MATH_RandFloat(-0.4, 0.4)));
+    }
+    else
+    {
+        i_flag_activation = 0;
+        if (i_snd_loop != -1)
+        {
+            SND_Destroy(i_snd_loop);
+            i_snd_loop = -1;
+        }
+        OBJ_CapaSet(1, 0);
+        f_halo_size = MATH_FloatBlend(f_halo_size, 0, 5.0 * TIME_GetDt());
+        GFX_Setf(i_gfx_halo, 21000, f_halo_size);
+        if (f_halo_size < 0.2)
+        {
+            if (i_gfx_halo != -1)
+            {
+                GFX_Del(i_gfx_halo);
+                i_gfx_halo = -1;
+            }
+        }
+    }
+}
+if (i_SF && OBJ_CapaTest(i_capa_a_clearer))
+{
+    if (i_SF > 0)
+    {
+        if (i_SF >= 10000)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], i_SF - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], i_SF);
+        }
+    }
+}
+else
+{
+    if (i_SF > 0)
+    {
+        if (i_SF >= 10000)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], i_SF - 10000);
+        }
+        else
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], i_SF);
+        }
+    }
+}
+if (f_capa_duree)
+{
+    f_capa_status = OBJ_CapaTest(i_capa_a_clearer);
+    if (!f_capa_status && f_old_capa_status)
+    {
+        f_time = TIME_Get();
+    }
+    if (TIME_Elapsed(f_time, f_capa_duree))
+    {
+        OBJ_CapaSet(0, i_capa_a_clearer);
+    }
+    f_old_capa_status = f_capa_status;
+}
+else
+{
+    OBJ_CapaSet(0, i_capa_a_clearer);
+}

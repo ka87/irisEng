@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+local_int_0 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, OBJ_Me());  // GST_Global.gao = 0x710047BC
+if (local_int_0 != -1)
+{
+    @"GST_Global.gao" o_targets[local_int_0] = @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" v_targets_offset[local_int_0] = @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_targets_nb--;  // GST_Global.gao = 0x710047BC
+}
+local_int_0 = ARR_ObjSearch(@"GST_Global.gao" o_selected_target[0], 10, OBJ_Me());  // GST_Global.gao = 0x710047BC
+if (local_int_0 != -1)
+{
+    @"GST_Global.gao" o_selected_target[local_int_0] = @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" v_selected_target_offset[local_int_0] = @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_selected_target_nb--;  // GST_Global.gao = 0x710047BC
+}
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(2.0);
+OBJ_Destroy();

@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 52 model variable(s)
+
+// declaration order: 13 52 29 19 15 42 7 20 3 10 43 4 5 30 9 33 16 31 34 11 21 38 1 12 47 51 27 39 17 44 45 6 32 22 8 24 40 46 48 23 41 35 14 49 50 36 2 37 25 28 18 26
+
+int i_lock_aircraft;  // flags 0x0002
+private vector v_postogo;
+private float f_angleh;
+private float f_anglev;
+private object o_next_wp;
+private int i_idhaloL = -1;
+private int i_idhaloR = -1;
+private float f_alea_halo;
+private float f_alea_speed;
+private int i_ok_halo;
+private float f_rank_z = 5.0;
+private object o_leader;
+private vector v_blend_eviting;
+private vector v_cur_eviting;
+private int i_force_leader;
+private vector v_cur_sight;
+private vector v_forcepostogo;
+private float f_forcepostogo;
+private float f_speed;
+private int GFX_Smoke = -1;
+private object GFX_Flamme;
+private float f_time_smoke;
+private int i_nb_paf;
+private float f_blend_paf;
+private int i_cur_replique;
+private float f_time_gen;
+float des_f_dechalo;
+color des_c_colorhalo = 0x000000FF;
+float des_f_nervosite = 0.30000001192092896;
+float des_f_max_speed = 80.0;
+float des_f_blend_speed = 5.0;
+float des_f_blend_sight = 1.0;
+float des_f_blend_angleh = 0.800000011920929;
+float des_f_blend_anglev = 4.0;
+float f_speed_pal = 30.0;
+network des_o_network;
+object des_o_beg;
+object des_o_init;
+int des_i_id;
+int des_i_canmovez = 1;
+object des_o_text;
+int des_i_replique;
+int des_i_can_wait;  // flags 0x0002
+object des_o_flic;
+private int i_snd_indice_loop = -1;
+int des_i_sf_je_suis_la;
+private float f_freq;
+private float f_rot_blend_speed;
+private float f_banking_coef;
+private int i_flag_gameover;
+private float f_time_crash;
+private object o_gameover_explosion;
+
+function track0 = "vaisseau_hyllis_vh_init";  // vaisseau_hyllis_vh_init = 0x3D000E45

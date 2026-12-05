@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_delai_fade_out;
+int des_i_decoupage = 20;  // flags 0x4120
+float des_f_rayon = 0.4000000059604645;
+float des_f_delai_OFF_min;  // flags 0x4170
+float des_f_delai_OFF_max;  // flags 0x3E4C
+color des_c_color_ON_2 = 0x00C89696;  // flags 0x4000
+object des_o_wp_dest = "B_cableelec_00_00_05.gao";  // B_cableelec_00_00_05.gao = 0xA9004068

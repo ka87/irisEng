@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+saveal optim int des_i_SPFlag_associe_vrai = 2604;  // flags 0x0148
+saveal optim int des_i_cine_type = 7;  // flags 0x014E
+saveal optim int des_i_SndMdf_Voix;  // flags 0x0154
+saveal optim object des_o_actor_capa1 = "GST_Fight_Manager.gao";  // flags 0x015A; GST_Fight_Manager.gao = 0x9E002FFA
+saveal reinit private optim int des_i_desstruct_flag;  // flags 0x0169
+saveal reinit private optim int des_i_desstruct_num;  // flags 0x016F
+saveal private optim int des_i_blocage_joy = 1;  // flags 0x01D1
+saveal private optim object des_o_actor_zone1 = "CINE_REWARD_SPECTRES_EVENTS.gao";  // flags 0x01D7; CINE_REWARD_SPECTRES_EVENTS.gao = 0x3500AF96
+saveal private optim int des_i_capa_etat1;  // flags 0x01DD
+float des_f_tempo = 1.0;  // flags 0x023C
+float des_f_aire_visibilite = 1.0;  // flags 0x027C
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x0294; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test1 = 2198;

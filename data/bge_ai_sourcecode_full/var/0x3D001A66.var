@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+int des_type_speed = 1;
+float des_f_Y_min_offset = -7.0;
+float des_f_Z_water_offset = -2.0;
+int des_rand_bv_pos = 1;
+int des_SF_desactivation = 2302;
+float des_f_Y_max_offset = 17.0;
+network n_fuite = "waylink_NET_Fuite_Home_WP_00.gao";  // waylink_NET_Fuite_Home_WP_00.gao = 0x72004B62
+int des_type = 3;
+float des_f_speed = 10.0;
+vector des_v_friction = cvector(2.0, 2.0, 10.0);
+float des_f_rot_speed = 0.25;
+object des_o_bison_fute = "GST_BizonFute_Home.gao";  // GST_BizonFute_Home.gao = 0x3D001A40
+int des_i_temps_echec = 15;
+object des_police = "PNJ_Police_Home.gao";  // PNJ_Police_Home.gao = 0x72005405
+float des_f_break_dist_factor = 15.0;
+object des_vaisseau_police = "Vaisseau_Flic.gao";  // flags 0x42A0; Vaisseau_Flic.gao = 0x3D001148
+object des_o_wp_of_net = "NET_vehicules_home204.gao";  // NET_vehicules_home204.gao = 0x3D001D93
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72004D08

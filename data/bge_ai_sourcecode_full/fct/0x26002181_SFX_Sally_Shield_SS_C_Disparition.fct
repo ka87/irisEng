@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_opacite_step;
+float tf_noise_step;
+
+i_after = 0;
+if (OBJ_CapaTest(2))
+{
+    OBJ_CapaSet(0, 2);
+    MSG_Clear();
+    AI_TrackCurChangeNow("SFX_Sally_Shield_SS_C_Apparition");  // SFX_Sally_Shield_SS_C_Apparition = 0x2600217D
+}
+OBJ_CapaSet(0, 16);
+if (OBJ_CapaTest(4))
+{
+    tf_opacite_step = 1.5 / @"GST_Global.gao" f_game_speed;  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+    tf_noise_step = 100.0 / @"GST_Global.gao" f_game_speed;  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+}
+else
+{
+    tf_opacite_step = 1.5 / @"GST_Global.gao" f_game_speed;  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+    tf_noise_step = 100.0 / @"GST_Global.gao" f_game_speed;  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+}
+f_coef_opacite += tf_opacite_step * TIME_GetDt();
+if (f_coef_opacite >= 1.0)
+{
+    f_coef_noiseB = 100.0;
+    OBJ_FlagInvisibleSet(1);
+    AI_TrackCurChangeNow("SFX_Sally_Shield_SS_C_Wait");  // SFX_Sally_Shield_SS_C_Wait = 0x26002183
+}
+f_coef_opacite = MATH_FloatMin(1.0, f_coef_opacite);
+f_coef_noiseB += tf_noise_step * TIME_GetDt();
+SPG_SetNoise(f_coef_noiseB);

@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_distance;
+int ti_move;
+
+if (ANI_IsInBlend())
+{
+    return;
+}
+tf_distance = MATH_VecDistance(@des_o_leader OBJ_PosGet(), v_way_currentpos);
+ti_move = 0;
+if (OBJ_CapaTest(16384) != @des_o_leader OBJ_CapaTest(16384))
+{
+    ti_move = 1;
+}
+if (tf_distance > des_dist_optim + des_dist_toler)
+{
+    ti_move = 1;
+}
+if (ti_move)
+{
+    i_way_moving = 1;
+    f_way_time_force_recompute = 0;
+    i_way_force_recompute = 1;
+}
+else
+{
+    AI_Execute("companion_co_exec_anim_arret");  // companion_co_exec_anim_arret = 0x6C00AA8F
+}

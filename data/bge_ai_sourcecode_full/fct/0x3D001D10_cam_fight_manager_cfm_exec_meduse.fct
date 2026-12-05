@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_sally;
+vector tv_temp1;
+vector tv_temp2;
+vector tv_temp3;
+
+if (i_demarrage_plan)
+{
+    return;
+}
+if (i_cancel_plan)
+{
+    return;
+}
+des_f_freq_spec = 10;
+if (@o_perso_qui_fight g_int_124 == 3 && @"_PJ_Sally.gao" ACT_ActionGet() == 141)  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (!TIME_Elapsed(f_debut_plan_spec, des_f_freq_spec))
+    {
+        return;
+    }
+    f_debut_plan_spec = TIME_Get();
+    if (i_next_plan == 0)
+    {
+        f_duree_plan = 0.2;
+        f_ralentit_plan = 0.25;
+        i_demarrage_plan = 1;
+        tv_sally = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.0);  // _PJ_Sally.gao = 0x71003F5A
+        tv_temp = tv_sally - (@"_PJ_Sally.gao" OBJ_SightGet() * 2);  // _PJ_Sally.gao = 0x71003F5A
+        @des_o_obj_cam OBJ_PosSet(tv_temp);
+        v_pos_check = tv_temp;
+        AI_Execute("cam_fight_manager_cfm_exec_checkpos");  // cam_fight_manager_cfm_exec_checkpos = 0x3D002945
+        if (!i_res_check)
+        {
+            i_demarrage_plan = 0;
+            return;
+        }
+        tv_temp1 = tv_sally + cvector(0, 0, 1) + @"_PJ_Sally.gao" OBJ_SightGet();  // _PJ_Sally.gao = 0x71003F5A
+        tv_temp1 -= tv_temp;
+        @des_o_obj_cam OBJ_SightGeneralSet(tv_temp1, cvector(0, 0, 1));
+        i_next_plan = 0;
+        return;
+    }
+}

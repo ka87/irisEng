@@ -1,0 +1,125 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_blend;
+object to_sally;
+vector tv_sight;
+object to_evil;
+int ti_flags;
+vector tv_pos;
+object to_module_tete;
+float tf_speed;
+
+if (OBJ_HasBeenKilled(des_o_acteur_suividesyeux))
+{
+    des_o_acteur_suividesyeux = 0;
+}
+tf_speed = des_f_RT_vitesse_de_rotation;
+if (des_f_RT_vitesse_de_rotation < 1)
+{
+    tf_speed *= TIME_GetDt() * 20;
+}
+if (des_o_acteur_suividesyeux && ACT_CustomBitTest(4))
+{
+    if (des_i_RT_flags & 65536)
+    {
+        ti_flags = des_i_RT_flags & ~65536;
+        to_module_tete = @des_o_acteur_suividesyeux ANI_CanalObjectGet(0);
+        if (to_module_tete)
+        {
+            if (des_v_hauteur_cible.z > 10000)
+            {
+                des_v_hauteur_cible.z -= 10000;
+                tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+            }
+            else
+            {
+                tv_pos = @to_module_tete OBJ_PosGet() + cvector(0, 0, 0.25);
+                if (des_o_acteur_suividesyeux != OBJ_Me())
+                {
+                    des_v_hauteur_cible = cvector(0, 0, 0);
+                }
+            }
+        }
+        else
+        {
+            tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+        }
+    }
+    else
+    {
+        ti_flags = des_i_RT_flags;
+        tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+    }
+    OBJ_EyeFollow(tv_pos + des_v_hauteur_cible, MATH_FloatLimit(tf_speed, 0, 1), des_i_type_acteur + ti_flags);
+}
+else
+{
+    ti_flags = des_i_RT_flags & ~65536;
+    OBJ_EyeFollow(cvector(0, 0, 0), MATH_FloatLimit(tf_speed, 0, 1), des_i_type_acteur + ti_flags);
+}
+if (o_slave_ObjInHand)
+{
+    tf_blend = TIME_GetDt() * 12;
+    if (i_slave_blendversactor_mode == 1)
+    {
+        @o_slave_ObjInHand OBJ_PosSet(MATH_VecBlend(@o_slave_ObjInHand OBJ_PosGet(), @o_slave_actor_action OBJ_PosGet(), tf_blend));
+        @o_slave_ObjInHand OBJ_BankingGeneralSet(MATH_VecBlend(@o_slave_ObjInHand OBJ_SightGet(), @o_slave_actor_action OBJ_SightGet(), tf_blend), MATH_VecBlend(@o_slave_ObjInHand OBJ_BankingGet(), @o_slave_actor_action OBJ_BankingGet(), tf_blend));
+    }
+    else
+    {
+        if (i_slave_blendversactor_mode == 2)
+        {
+            @o_slave_ObjInHand OBJ_PosSet(MATH_VecBlend(@o_slave_ObjInHand OBJ_PosGet(), @o_module_PlugMainG OBJ_PosGet(), tf_blend));
+            @o_slave_ObjInHand OBJ_BankingGeneralSet(MATH_VecBlend(@o_slave_ObjInHand OBJ_SightGet(), @o_module_PlugMainG OBJ_SightGet(), tf_blend), MATH_VecBlend(@o_slave_ObjInHand OBJ_BankingGet(), @o_module_PlugMainG OBJ_BankingGet(), tf_blend));
+        }
+        else
+        {
+            @o_slave_ObjInHand OBJ_PosSet(@o_module_PlugMainG OBJ_PosGet());
+            @o_slave_ObjInHand OBJ_BankingGeneralSet(@o_module_PlugMainG OBJ_SightGet(), @o_module_PlugMainG OBJ_BankingGet());
+        }
+    }
+    f_slave_scale = MATH_FloatBlend(f_slave_scale, f_slave_scale_target, TIME_GetDt() * 4);
+    @o_slave_ObjInHand OBJ_ZoomSet(f_slave_scale);
+}
+if (ACT_CustomBitTest(64) && !o_cle && f_scale_lim)
+{
+    o_cle = @o_La_cle OBJ_Duplicate(@o_module_PlugMainG OBJ_PosGet());
+    i_cle_must_apear = 1;
+    @o_cle OBJ_ZoomSet(0.1);
+}
+if (o_cle)
+{
+    if (ACT_ActionGet() == 93 && ACT_ActionItemGet() == 1 || ACT_ActionGet() == 136)
+    {
+        @o_cle OBJ_ZoomSet(0.09);
+    }
+    if (i_cle_must_desapear)
+    {
+        @o_cle OBJ_ZoomSet(@o_cle OBJ_ZoomGet() * f_scale_cle);
+        if (@o_cle OBJ_ScaleGet().x < 0.1)
+        {
+            @o_cle OBJ_Destroy();
+            o_cle = 0;
+            i_cle_must_desapear = 0;
+        }
+    }
+    else
+    {
+        if (i_cle_must_apear)
+        {
+            @o_cle OBJ_ZoomSet(@o_cle OBJ_ZoomGet() * 1.35);
+            if (@o_cle OBJ_ScaleGet().x > 0.9)
+            {
+                @o_cle OBJ_ZoomSet(1);
+                i_cle_must_apear = 0;
+            }
+        }
+    }
+    if (o_cle)
+    {
+        @o_cle OBJ_PosSet(@o_module_PlugMainG OBJ_PosGet());
+        @o_cle OBJ_SightGeneralSet(@o_module_PlugMainG OBJ_SightGet(), @o_module_PlugMainG OBJ_BankingGet());
+    }
+}

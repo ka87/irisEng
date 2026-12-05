@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_pupilleG;
+object to_pupilleD;
+object to_tete;
+vector tv_oriente_pupilles_x;
+vector tv_oriente_pupilles_z;
+int ti_flags;
+vector tv_pos;
+object to_module_tete;
+float tf_speed;
+
+if (des_o_pupille_acteur)
+{
+    to_pupilleG = ANI_CanalObjectGet(10);
+    to_pupilleD = ANI_CanalObjectGet(11);
+    to_tete = ANI_CanalObjectGet(0);
+    v_oriente_pupilles = @des_o_pupille_acteur OBJ_PosGet() - @to_pupilleG OBJ_PosGet();
+    MATH_VecSetNormalize(v_oriente_pupilles);
+    v_oriente_pupilles = @to_tete MATH_VecGlobalToLocal(v_oriente_pupilles);
+    tf_oriente_pupilles_z = MATH_FloatLimit(v_oriente_pupilles.z, 0.35, 0.45);
+    v_oriente_pupilles.z = tf_oriente_pupilles_z;
+    MATH_VecSetNormalize(v_oriente_pupilles);
+    @to_pupilleG OBJ_SightGeneralSet(@to_tete MATH_VecLocalToGlobal(v_oriente_pupilles), @to_tete OBJ_BankingGet());
+    v_oriente_pupilles = @des_o_pupille_acteur OBJ_PosGet() - @to_pupilleD OBJ_PosGet();
+    MATH_VecSetNormalize(v_oriente_pupilles);
+    v_oriente_pupilles = @to_tete MATH_VecGlobalToLocal(v_oriente_pupilles);
+    tf_oriente_pupilles_z = MATH_FloatLimit(v_oriente_pupilles.z, 0.35, 0.45);
+    v_oriente_pupilles.z = tf_oriente_pupilles_z;
+    MATH_VecSetNormalize(v_oriente_pupilles);
+    @to_pupilleD OBJ_SightGeneralSet(@to_tete MATH_VecLocalToGlobal(v_oriente_pupilles), @to_tete OBJ_BankingGet());
+}
+if (OBJ_HasBeenKilled(des_o_acteur_suividesyeux))
+{
+    des_o_acteur_suividesyeux = 0;
+}
+tf_speed = des_f_RT_vitesse_de_rotation;
+if (des_f_RT_vitesse_de_rotation < 1)
+{
+    tf_speed *= TIME_GetDt() * 20;
+}
+if (des_o_acteur_suividesyeux && ACT_CustomBitTest(4))
+{
+    if (des_i_RT_flags & 65536)
+    {
+        ti_flags = des_i_RT_flags & ~65536;
+        to_module_tete = @des_o_acteur_suividesyeux ANI_CanalObjectGet(0);
+        if (to_module_tete)
+        {
+            if (des_v_hauteur_cible.z > 10000)
+            {
+                des_v_hauteur_cible.z -= 10000;
+                tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+            }
+            else
+            {
+                tv_pos = @to_module_tete OBJ_PosGet() + cvector(0, 0, 0.25);
+                if (des_o_acteur_suividesyeux != OBJ_Me())
+                {
+                    des_v_hauteur_cible = cvector(0, 0, 0);
+                }
+            }
+        }
+        else
+        {
+            tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+        }
+    }
+    else
+    {
+        ti_flags = des_i_RT_flags;
+        tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+    }
+    OBJ_EyeFollow(tv_pos + des_v_hauteur_cible, MATH_FloatLimit(tf_speed, 0, 1), des_i_type_acteur + ti_flags);
+}
+else
+{
+    ti_flags = des_i_RT_flags & ~65536;
+    OBJ_EyeFollow(cvector(0, 0, 0), MATH_FloatLimit(tf_speed, 0, 1), des_i_type_acteur + ti_flags);
+}

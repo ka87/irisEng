@@ -1,0 +1,173 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_traction;
+float tf_alpha;
+float tf_traction;
+float tf_coef;
+int ti_Halo_Color;
+
+if (i_current_mode != 7)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 7;
+    i_flag_on_ground = 1;
+    i_flag_landing_done = 1;
+    DYN_Off();
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    AI_TrackStop(1);
+}
+i_flag_paf = 0;
+i_flag_enemy_non_culled = 0;
+i_flag_do_after_done = 0;
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 49)
+    {
+        if (i_last_mode == 6)
+        {
+            AI_TrackCurChange("Medusa_Med_mode_apparition");  // Medusa_Med_mode_apparition = 0x7200128A
+        }
+        else
+        {
+            if (i_last_mode == 2)
+            {
+                AI_TrackCurChange("Medusa_Med_mode_deplacement");  // Medusa_Med_mode_deplacement = 0x72000CF5
+            }
+            else
+            {
+                if (i_last_mode == 10)
+                {
+                    AI_TrackCurChange("Medusa_Med_mode_explose");  // Medusa_Med_mode_explose = 0x72003C4C
+                }
+                else
+                {
+                    if (i_last_mode == 1)
+                    {
+                        AI_TrackCurChange("Medusa_Med_mode_naissance");  // Medusa_Med_mode_naissance = 0x72000CF4
+                    }
+                    else
+                    {
+                        if (i_last_mode == 3)
+                        {
+                            AI_TrackCurChange("Medusa_Med_mode_paf");  // Medusa_Med_mode_paf = 0x72000CF6
+                        }
+                        else
+                        {
+                            if (i_last_mode == 5)
+                            {
+                                AI_TrackCurChange("Medusa_Med_mode_projectile");  // Medusa_Med_mode_projectile = 0x72000D7D
+                            }
+                            else
+                            {
+                                if (i_last_mode == 4)
+                                {
+                                    AI_TrackCurChange("Medusa_Med_mode_saute");  // Medusa_Med_mode_saute = 0x72000E3B
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        AI_TrackChange(1, "Medusa_Med_reflex");  // Medusa_Med_reflex = 0x72000CF7
+        return;
+    }
+    m_msg = MSG_Get();
+}
+f_dist_to_Sally = OBJ_SqrDist("_PJ_Sally.gao");  // _PJ_Sally.gao = 0x71003F5A; _PJ_Sally.gao = 0x71003F5A
+f_angle += TIME_GetDt() * 0.523599;  // gold's constant; pi/6 rounded, not the nearest float
+if (f_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+{
+    f_angle -= 6.283185;  // gold's 2*pi
+}
+f_morph_factor = MATH_FloatBlend(f_morph_factor, 0.25 + (MATH_AbsFloat(MATH_Sin(f_angle)) * 0.5), 8 * TIME_GetDt());
+f_morph_progression += 4 / (f_morph_factor * 2) * TIME_GetDt();
+if (f_morph_progression > 13.0)
+{
+    i_sound_move = -1;
+    f_morph_progression = 7.0 + (f_morph_progression - 13.0);
+}
+if (f_dist_to_Sally < 64 && (f_morph_progression > 10 && i_sound_move == -1))
+{
+    i_sound_move = SND_RequestPlay(MATH_RandInt(6, 8 + 1), -1);
+    SND_FreqSet(i_sound_move, 10000 * (2 - (f_morph_factor / 0.75)));
+}
+if (f_rotation_speed)
+{
+    f_rotation_speed -= f_rotation_speed * (f_rotation_friction * TIME_GetDt());
+    OBJ_RotateLocalZ(f_rotation_speed * TIME_GetDt());
+}
+AI_Execute("Medusa_Med_exec_s_b");  // Medusa_Med_exec_s_b = 0x72000D36
+if (o_FM_enemy)
+{
+    v_me_to_enemy = @o_FM_enemy OBJ_PosGet() - OBJ_PosGet();
+    v_me_to_enemy.z = 0;
+    f_dist_to_enemy = MATH_VecNorm(v_me_to_enemy);
+    if (f_dist_to_enemy)
+    {
+        v_me_to_enemy /= f_dist_to_enemy;
+    }
+}
+else
+{
+    return;
+}
+if (OBJ_CapaTest(1))
+{
+    if (GFX_Halo_1 == -1)
+    {
+        f_time_start_fight = TIME_Get();
+        GFX_Halo_1 = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo_1, 4, 1);
+        GFX_MaterialSet(GFX_Halo_1, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_Halo_1, 21002, 1.5);
+        GFX_Seti(GFX_Halo_1, 21103, 1);
+        GFX_Setf(GFX_Halo_1, 21000, 1.5);
+    }
+    if (TIME_Elapsed(f_time_start_fight, f_time_send_paf))
+    {
+        tf_coef = TIME_Get() - (f_time_start_fight + 1) / 0.5;
+        tf_coef = MATH_Sin(tf_coef * 3.141593);  // gold's constant; pi rounded, not the nearest float
+        GFX_Seti(GFX_Halo_1, 21101, 0x804000FF);
+        if (GFX_Lightning_1 == -1)
+        {
+            GFX_Lightning_1 = GFX_Add(2);
+            GFX_FlagSet(GFX_Lightning_1, 0, 1);
+            GFX_FlagSet(GFX_Lightning_1, 2, 1);
+            GFX_MaterialSet(GFX_Lightning_1, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Lightning_1, 2101, 2);
+            GFX_Setf(GFX_Lightning_1, 2001, 0.5);
+            GFX_Seti(GFX_Lightning_1, 2100, 16);
+            SND_RequestPlay(1, -1);
+        }
+        GFX_Setf(GFX_Lightning_1, 2000, tf_coef * 0.5);
+        GFX_Seti(GFX_Lightning_1, 2102, COLOR_Blend(des_c_arc_color, 0xFFFFFFFF, tf_coef));
+        if (GFX_Halo_2 == -1)
+        {
+            GFX_Halo_2 = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo_2, 4, 1);
+            GFX_MaterialSet(GFX_Halo_2, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(GFX_Halo_2, 21002, 1.5);
+            GFX_Seti(GFX_Halo_2, 21103, 1);
+            GFX_Seti(GFX_Halo_2, 21101, 0x80FFFFFF);
+        }
+        GFX_Setf(GFX_Halo_2, 21000, tf_coef * 1.5);
+    }
+    else
+    {
+        tf_alpha = TIME_Get() - f_time_start_fight;
+        ti_Halo_Color = COLOR_Blend(0, 0x804000FF, tf_alpha);
+        GFX_Seti(GFX_Halo_1, 21101, ti_Halo_Color);
+    }
+}
+else
+{
+    if (GFX_Lightning_1 > 0)
+    {
+        f_dist_to_enemy = 100000000000000.0;
+    }
+}

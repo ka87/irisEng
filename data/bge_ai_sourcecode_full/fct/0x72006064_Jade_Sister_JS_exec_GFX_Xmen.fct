@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_SFX_XMEN;
+object to_start_actor;
+object to_dest_actor;
+vector tv_dest_bone_offset;
+vector tv_dest_bone_dir;
+
+tv_dest_bone_dir = pop();
+tv_dest_bone_offset = pop();
+to_start_actor = pop();
+to_dest_actor = pop();
+to_SFX_XMEN = @"DUP_SFX_XMEN_Dark.gao" OBJ_Duplicate(@to_start_actor OBJ_PosGet());  // DUP_SFX_XMEN_Dark.gao = 0x2600363B
+@to_SFX_XMEN g_object_0 = to_start_actor;
+@to_SFX_XMEN g_int_4 = 0;
+@to_SFX_XMEN g_vector_8 = cvector(0.0, 0.0, 0.0);
+@to_SFX_XMEN g_object_14 = to_dest_actor;
+@to_SFX_XMEN g_vector_1C = tv_dest_bone_offset;
+@to_SFX_XMEN g_vector_28 = tv_dest_bone_dir;
+@to_SFX_XMEN g_float_3C = MATH_RandFloat(0.2, 0.4);
+@to_SFX_XMEN g_float_34 = MATH_RandFloat(0.5, 1.0);
+@to_SFX_XMEN g_int_7C = 0;
+@to_SFX_XMEN OBJ_FlagInvisibleSet(1);

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_qui_me_commande = 2177;  // flags 0x0646
+object Capa_qui_me_commande1 = "DEC_MAP_ilotzz.gao";  // flags 0x064D; DEC_MAP_ilotzz.gao = 0x1600319D
+int snd_le_son_douverture_boucle = 1;

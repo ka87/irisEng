@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_ciel_pos;
+int ti_passage_valide;
+
+if (des_i_test_SF)
+{
+    if (des_i_test_SF > 0)
+    {
+        ti_passage_valide = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_test_SF);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_passage_valide = 0;
+    }
+    if (ti_passage_valide)
+    {
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        stop;
+    }
+}
+o_beluga = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+if (o_beluga)
+{
+    AI_PrioritySet(@o_beluga AI_PriorityGet() - 1);
+    o_ciel_actor = @"GST_Global.gao" o_ciel_acteur;  // GST_Global.gao = 0x710047BC
+    tv_ciel_pos = @o_ciel_actor OBJ_PosGet();
+    des_f_altitude_stop += tv_ciel_pos.z;
+    des_f_altitude_test += tv_ciel_pos.z;
+    AI_CBAdd(OBJ_Me(), 2, "Garde_anti_vaisseau_gav_interception");  // Garde_anti_vaisseau_gav_interception = 0x720025ED
+    AI_TrackCurChangeNow("Garde_anti_vaisseau_gav_test");  // Garde_anti_vaisseau_gav_test = 0x720025EB
+}

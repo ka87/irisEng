@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_valide;
+
+if (!TIME_Elapsed(f_time, f_every))
+{
+    return;
+}
+f_time = TIME_Get();
+ti_valide = 1;
+for (ti_ind = 0; ti_ind < 4; ti_ind++)
+{
+    if (SF[ti_ind * 4] && !ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], SF[ti_ind * 4], SF[(ti_ind * 4) + 1], SF[(ti_ind * 4) + 2], SF[(ti_ind * 4) + 3]))  // univers.oin = 0x71003FF9
+    {
+        ti_valide = 0;
+        break;
+    }
+}
+if (ti_valide)
+{
+    if (SF_result_a_1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_1);
+    }
+    if (SF_result_a_0 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_0);
+    }
+    OBJ_CapaSet(256, 0);
+}
+else
+{
+    if (SF_result_a_1 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_1);
+    }
+    if (SF_result_a_0 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_result_a_0);
+    }
+    OBJ_CapaSet(0, 256);
+}

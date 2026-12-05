@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2676;
+int des_i_cine_type = 7;
+int des_i_SndMdf_Voix;
+int des_i_blocage_joy = 1;
+object des_o_actor_zone1 = "CINE_INTRO_SPECTRES_EVENTS.gao";  // CINE_INTRO_SPECTRES_EVENTS.gao = 0x3500ACE4
+float des_f_Fadergroup = 1.0;
+int des_i_specialFlag_test2 = 2676;

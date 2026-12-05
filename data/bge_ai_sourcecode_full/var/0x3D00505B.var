@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+float des_z_water = 23.899999618530273;
+network des_o_net = "waylink_NET_Spot_Interieur00.gao";  // waylink_NET_Spot_Interieur00.gao = 0x100023C6

@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+int ti_indice;
+object to_comp;
+
+if (!MSG_GetCount())
+{
+    return;
+}
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 37)
+{
+    if ((tm_msg.msg_int1 & 7) >= des_i_force_paf)
+    {
+        if (des_i_compagnon != -1)
+        {
+            to_comp = @"univers.oin" Perso_ID_actor[des_i_compagnon];  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            if (@"univers.oin" Perso_ID_Companion != -1)  // univers.oin = 0x71003FF9
+            {
+                to_comp = @"univers.oin" Perso_ID_actor[@"univers.oin" Perso_ID_Companion];  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                return;
+            }
+        }
+        o_acteur_text = @to_comp g_object_1C;
+        local_message_3C.msg_id = 30;
+        local_message_3C.msg_int1 = des_i_Indice_texte;
+        local_message_3C.msg_int2 = 0;
+        local_message_3C.msg_float1 = 2;
+        local_message_3C.msg_vec1 = cvector(0, 0, 0);
+        local_message_3C.msg_vec2 = cvector(0, 0, 0);
+        local_message_3C.msg_sender = 0;
+        local_message_3C.msg_gao = OBJ_Me();
+        @o_acteur_text MSG_Send(local_message_3C);
+    }
+}

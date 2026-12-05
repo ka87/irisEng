@@ -1,0 +1,246 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_value;
+int ti_allowed;
+int ti_int;
+
+COL_ColMapActivationSet(1, 2);
+COL_ZonePosSet(1, cvector(0, 0, 0.92));
+i_stealth_accroupi = 0;
+i_regard_mode_regard = 0;
+if (i_joy_external_action_kit)
+{
+    i_joy_action_kit = i_joy_external_action_kit;
+    OBJ_CapaSet(0, 4096);
+}
+else
+{
+    i_joy_action_kit = 1;
+    OBJ_CapaSet(4096, 0);
+    if ((IO_ButtonPressed(6) || IO_ButtonPressed(4)) && (!i_freeze || @"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128) || @"_PJ_Camera_Speciale.gao" OBJ_CapaTest(256)) || i_sally_est_force_accroupi)  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    {
+        i_joy_action_kit = 5;
+        COL_ColMapActivationSet(2, 1);
+        COL_ZonePosSet(1, cvector(0, 0, 0.45));
+        i_stealth_accroupi = 1;
+        i_regard_mode_regard = 134217728;
+        OBJ_EyeFollowParamSet(0.785398, -0.785398, 0.392699, -0.392699, 1000, 1000, 1000);  // gold's constants; pi/4 and pi/8 rounded, not the nearest floats
+    }
+    else
+    {
+        if (i_fight_on)
+        {
+            i_joy_action_kit = 7;
+        }
+        else
+        {
+            if (OBJ_CapaTest(1))
+            {
+                i_joy_action_kit = 3;
+                i_regard_mode_regard = 134217728;
+                OBJ_EyeFollowParamSet(1.570796, -1.570796, 0.392699, -0.392699, 1000, 1000, 1000);  // gold's constants; pi/2 and pi/8 rounded, not the nearest floats
+            }
+        }
+    }
+    if (OBJ_CapaTest(1))
+    {
+        i_stealth_mode = 1;
+        g_int_40 = 171;  // i_joy_external_attente_action at +64
+    }
+    else
+    {
+        i_stealth_mode = 0;
+        g_int_40 = 0;  // i_joy_external_attente_action at +64
+    }
+    OBJ_CapaSet(0, 1);
+    if (IO_ButtonPressed(7) || @"GST_Global.gao" OBJ_CapaTest(4))  // GST_Global.gao = 0x710047BC
+    {
+        @"GST_Global.gao" OBJ_CapaSet(0, 4);  // GST_Global.gao = 0x710047BC
+        i_joy_action_kit++;
+    }
+}
+if (COL_CollideType(64))
+{
+    ti_value = COL_GMAT_SlideGet(64) * 10;
+    if (ti_value)
+    {
+        i_joy_action_kit = ti_value - 1;
+    }
+}
+i_joy_external_action_kit = 0;
+if (i_joy_action_kit == i_joy_action_kit_old)
+{
+    return;
+}
+if (i_joy_action_kit == 1)
+{
+    i_expression_kit = 2;
+    i_joy_action_list[0] = 0;
+    i_joy_action_list[1] = 1;
+    i_joy_action_list[2] = 1;
+    i_joy_action_list[3] = 1;
+    i_joy_action_list[4] = 1;
+    i_joy_action_list[5] = 1;
+    i_joy_action_list[6] = 1;
+    i_joy_action_list[7] = 1;
+    i_joy_action_list[8] = 4;
+    i_joy_action_list[9] = 3;
+    i_joy_action_list[10] = 116;
+    i_joy_action_list[11] = 123;
+    f_look_hauteur_tete = 1.35;
+    f_look_disthoriz_tete = 0;
+}
+else
+{
+    if (i_joy_action_kit == 2)
+    {
+        i_expression_kit = 2;
+        i_joy_action_list[0] = 0;
+        i_joy_action_list[1] = 1;
+        i_joy_action_list[2] = 1;
+        i_joy_action_list[3] = 1;
+        i_joy_action_list[4] = 1;
+        i_joy_action_list[5] = 1;
+        i_joy_action_list[6] = 3;
+        i_joy_action_list[7] = 3;
+        i_joy_action_list[8] = 3;
+        i_joy_action_list[9] = 2;
+        i_joy_action_list[10] = 116;
+        i_joy_action_list[11] = 123;
+        f_look_hauteur_tete = 1.35;
+        f_look_disthoriz_tete = 0;
+    }
+    else
+    {
+        if (i_joy_action_kit == 3)
+        {
+            i_expression_kit = 3;
+            i_joy_action_list[0] = 10;
+            i_joy_action_list[1] = 11;
+            i_joy_action_list[2] = 11;
+            i_joy_action_list[3] = 11;
+            i_joy_action_list[4] = 11;
+            i_joy_action_list[5] = 11;
+            i_joy_action_list[6] = 11;
+            i_joy_action_list[7] = 11;
+            i_joy_action_list[8] = 11;
+            i_joy_action_list[9] = 11;
+            i_joy_action_list[10] = 116;
+            i_joy_action_list[11] = 10;
+            f_look_hauteur_tete = 1.2;
+            f_look_disthoriz_tete = 0.3;
+        }
+        else
+        {
+            if (i_joy_action_kit == 4)
+            {
+                i_expression_kit = 3;
+                i_joy_action_list[0] = 10;
+                i_joy_action_list[1] = 11;
+                i_joy_action_list[2] = 11;
+                i_joy_action_list[3] = 11;
+                i_joy_action_list[4] = 11;
+                i_joy_action_list[5] = 11;
+                i_joy_action_list[6] = 11;
+                i_joy_action_list[7] = 11;
+                i_joy_action_list[8] = 11;
+                i_joy_action_list[9] = 2;
+                i_joy_action_list[10] = 116;
+                i_joy_action_list[11] = 10;
+                f_look_hauteur_tete = 1.2;
+                f_look_disthoriz_tete = 0.3;
+            }
+            else
+            {
+                if (i_joy_action_kit == 5)
+                {
+                    g_int_1124 = -1;  // i_joy_internal_attente_action at +4388
+                    i_expression_kit = 3;
+                    i_joy_action_list[0] = 12;
+                    i_joy_action_list[1] = 13;
+                    i_joy_action_list[2] = 13;
+                    i_joy_action_list[3] = 13;
+                    i_joy_action_list[4] = 13;
+                    i_joy_action_list[5] = 13;
+                    i_joy_action_list[6] = 13;
+                    i_joy_action_list[7] = 13;
+                    i_joy_action_list[8] = 13;
+                    i_joy_action_list[9] = 14;
+                    i_joy_action_list[10] = 20;
+                    i_joy_action_list[11] = 12;
+                    f_look_hauteur_tete = 0.6;
+                    f_look_disthoriz_tete = 0.2;
+                }
+                else
+                {
+                    if (i_joy_action_kit == 6)
+                    {
+                        g_int_1124 = -1;  // i_joy_internal_attente_action at +4388
+                        i_expression_kit = 3;
+                        i_joy_action_list[0] = 12;
+                        i_joy_action_list[1] = 14;
+                        i_joy_action_list[2] = 14;
+                        i_joy_action_list[3] = 14;
+                        i_joy_action_list[4] = 14;
+                        i_joy_action_list[5] = 14;
+                        i_joy_action_list[6] = 14;
+                        i_joy_action_list[7] = 14;
+                        i_joy_action_list[8] = 14;
+                        i_joy_action_list[9] = 14;
+                        i_joy_action_list[10] = 20;
+                        i_joy_action_list[11] = 12;
+                        f_look_hauteur_tete = 0.6;
+                        f_look_disthoriz_tete = 0.2;
+                    }
+                    else
+                    {
+                        if (i_joy_action_kit == 7)
+                        {
+                            g_int_1124 = -1;  // i_joy_internal_attente_action at +4388
+                            i_expression_kit = 3;
+                            i_joy_action_list[0] = 110;
+                            i_joy_action_list[1] = 3;
+                            i_joy_action_list[2] = 3;
+                            i_joy_action_list[3] = 3;
+                            i_joy_action_list[4] = 3;
+                            i_joy_action_list[5] = 3;
+                            i_joy_action_list[6] = 3;
+                            i_joy_action_list[7] = 3;
+                            i_joy_action_list[8] = 3;
+                            i_joy_action_list[9] = 3;
+                            i_joy_action_list[10] = -1;
+                            i_joy_action_list[11] = 110;
+                            f_look_hauteur_tete = 1.2;
+                            f_look_disthoriz_tete = 0.3;
+                        }
+                        else
+                        {
+                            if (i_joy_action_kit == 8)
+                            {
+                                g_int_1124 = -1;  // i_joy_internal_attente_action at +4388
+                                i_expression_kit = 3;
+                                i_joy_action_list[0] = 110;
+                                i_joy_action_list[1] = 3;
+                                i_joy_action_list[2] = 3;
+                                i_joy_action_list[3] = 3;
+                                i_joy_action_list[4] = 3;
+                                i_joy_action_list[5] = 3;
+                                i_joy_action_list[6] = 3;
+                                i_joy_action_list[7] = 3;
+                                i_joy_action_list[8] = 3;
+                                i_joy_action_list[9] = 2;
+                                i_joy_action_list[10] = -1;
+                                i_joy_action_list[11] = 110;
+                                f_look_hauteur_tete = 1.2;
+                                f_look_disthoriz_tete = 0.3;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+i_joy_action_kit_old = i_joy_action_kit;

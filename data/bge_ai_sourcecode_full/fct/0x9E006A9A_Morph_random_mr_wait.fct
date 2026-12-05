@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color tc_color_1;
+color tc_color_2;
+
+if (i_flag_fade_off || OBJ_FlagsControlGet() & 2097152)
+{
+    if (c_color_coef)
+    {
+        i_flag_fade_off = 1;
+        c_color_coef -= MATH_FloatMin(c_color_coef, 0.5 * TIME_GetDt());
+        OBJ_FlagInvisibleSet(0);
+        SND_PlayLooped(i_snd);
+        SND_VolSet(i_snd, 1.0);
+    }
+    else
+    {
+        if (!i_morph_change)
+        {
+            i_flag_fade_off = 0;
+            OBJ_FlagInvisibleSet(1);
+            SND_Stop(i_snd);
+            i_morph_change = 1;
+            OBJ_MorphProgSet(0, MATH_RandInt(i_morph_min, i_morph_max));
+        }
+    }
+}
+else
+{
+    i_morph_change = 0;
+    i_flag_fade_off = 0;
+    c_color_coef += MATH_FloatMin(1.0 - c_color_coef, TIME_GetDt());
+    SND_PlayLooped(i_snd);
+}
+c_local_constant = COLOR_Blend(0, c_constant_backup, c_color_coef);
+SND_VolSet(i_snd, c_color_coef);
+if (des_light)
+{
+    if (i_morph_change)
+    {
+        @des_light LIGHT_FlagSet(3, 0);
+    }
+    else
+    {
+        @des_light LIGHT_FlagSet(3, 1);
+        tc_color_1 = COLOR_Blend(0, des_color_1, c_color_coef);
+        tc_color_2 = COLOR_Blend(0, des_color_2, c_color_coef);
+        @des_light LIGHT_ColorSet(COLOR_Blend(tc_color_1, tc_color_2, MATH_RandFloat(0.0, 1.0)));
+    }
+}

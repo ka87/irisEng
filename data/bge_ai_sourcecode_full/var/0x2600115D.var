@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 1 2 3 4
+
+float f_dist_max;
+float f_vol_min;
+float f_vol_speed_coef;
+float f_speed_min;
+private int i_req_snd;
+
+function track2 = "snd_volumator_vol_init";  // snd_volumator_vol_init = 0x2600115B

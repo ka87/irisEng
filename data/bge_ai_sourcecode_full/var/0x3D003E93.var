@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_numzones = 1;
+float des_f_hauteur_peut_saut = 0.25;
+float f_inertie_rot = 400.0;
+float f_lime_va_vite = 1.0;
+int des_i_mode = 1;
+object des_o_followed = "WP_Raskass.gao";  // WP_Raskass.gao = 0x3D003E96
+float f_water_Z = 6.699999809265137;
+float f_inertie_sinus = 0.10000000149011612;
+float des_f_max_speed = 0.699999988079071;  // flags 0x0200
+object des_o_allzones[20] = ("WP_Raskass.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F80; WP_Raskass.gao = 0x3D003E96
+int des_i_constraint = 1;
+int des_i_animal = 15;
+float des_f_dist_aileron = 0.10000000149011612;

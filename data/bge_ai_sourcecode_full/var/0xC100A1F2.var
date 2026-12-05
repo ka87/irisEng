@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_look_interdit;
+object des_o_actor_zone1 = "EVT_porte_secrete_ferme.gao";  // EVT_porte_secrete_ferme.gao = 0xC100A245
+int des_i_SPFlag_associe_faux = 2288;
+int des_i_ripley = 1;
+int des_i_specialFlag_test1 = 2288;
+int des_i_inventaire_interdit;

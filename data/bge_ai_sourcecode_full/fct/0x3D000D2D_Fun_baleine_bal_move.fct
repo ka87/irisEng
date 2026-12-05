@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+int ti_rand;
+object to_obj;
+float tf_dist;
+
+tf_dist = OBJ_SqrDist(AI_MainActorGet(0));
+if (tf_dist > 4000 * 4000)
+{
+    return;
+}
+i_count_plouf = 0;
+i_etat = 0;
+f_reqinertia = 3;
+v_speed_saut = MATH_VecBlend(v_speed_saut, cvector(0, 0, 0), 3 * TIME_GetDt());
+tv_temp = @o_curwp OBJ_PosGet() - OBJ_PosGet();
+tv_temp.z = 0;
+if (MATH_VecNorm(tv_temp) < 50)
+{
+    o_curwp = WAY_NetNextWP(des_o_network, o_curwp, 1, 0);
+}
+tv_temp = @o_curwp OBJ_PosGet();
+tv_temp.z = z_pos;
+tv_temp -= OBJ_PosGet();
+MATH_VecSetNormalize(tv_temp);
+tv_temp = MATH_VecRotate(tv_temp, cvector(0, 0, 1), 0.5 * MATH_Sin(TIME_Get()));
+tv_temp = MATH_VecRotate(tv_temp, cvector(1, 0, 0), 0.5 * MATH_Sin(TIME_Get()));
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, TIME_GetDt());
+tv_temp1 = MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), TIME_GetDt());
+OBJ_SightGeneralSet(tv_temp, tv_temp1);
+tv_temp = OBJ_SightGet() * (f_speed * TIME_GetDt());
+tv_temp += OBJ_PosGet();
+if (tv_temp.z > -5)
+{
+    tv_temp.z = -5;
+}
+OBJ_PosSet(tv_temp);
+f_speed = MATH_FloatBlend(f_speed, 40, TIME_GetDt());
+if (TIME_Elapsed(f_time_etat, f_alea_etat))
+{
+    f_alea_etat = MATH_RandFloat(3, 5);
+    f_time_etat = TIME_Get();
+    z_pos = MATH_RandFloat(-10, -50);
+}
+tv_temp = OBJ_PosGet();
+if (tv_temp.z > -25)
+{
+    if (TIME_Elapsed(f_time_plonge, 15))
+    {
+        ti_rand = MATH_RandInt(0, 2);
+        if (ti_rand)
+        {
+            f_time_etat = TIME_Get();
+            i_can_queue = 1;
+            i_can_plonge = 1;
+            AI_TrackCurChangeNow("Fun_baleine_bal_plonge");  // Fun_baleine_bal_plonge = 0x3D000D36
+        }
+    }
+}
+tv_temp = OBJ_PosGet();
+if (tv_temp.z < -30)
+{
+    tv_temp = OBJ_SightGet();
+    if (tv_temp.z > 0.2)
+    {
+        if (TIME_Elapsed(f_time_saut, 15))
+        {
+            ti_rand = MATH_RandInt(0, 2);
+            if (ti_rand)
+            {
+                f_time_etat = TIME_Get();
+                i_can_queue = 1;
+                v_speed_saut = cvector(0, 0, 0);
+                AI_TrackCurChangeNow("Fun_baleine_bal_saute");  // Fun_baleine_bal_saute = 0x3D000D38
+            }
+        }
+    }
+}

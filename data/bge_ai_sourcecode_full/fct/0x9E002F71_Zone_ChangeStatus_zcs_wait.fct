@@ -1,0 +1,116 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_status;
+message tm_msg;
+int ti_ind;
+int ti_valide;
+int ti_SF;
+
+if (SF_destruction != -1)
+{
+    if (SF_destruction > 0)
+    {
+        if (SF_destruction >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_destruction - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_destruction);
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        OBJ_Destroy();
+    }
+}
+ti_valide = 1;
+if (SF_activation != -1)
+{
+    if (SF_activation > 0)
+    {
+        if (SF_activation >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_activation - 10000);
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_activation);
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        ti_valide = 0;
+    }
+}
+if (COL_BVObjectObject("_PJ_Sally.gao") && ti_valide)  // _PJ_Sally.gao = 0x71003F5A
+{
+    ti_status = @"univers.oin" Perso_ID_status[i_ind_compagnon];
+    if (ti_status == 4 && des_companion_status_objectif == 0 || (ti_status == 0 && des_companion_status_objectif == 4))
+    {
+        tm_msg.msg_id = 49;
+        tm_msg.msg_int1 = des_companion_status_objectif;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_float1 = 0;
+        tm_msg.msg_float2 = 0;
+        if (des_o_pos_reinit_perso)
+        {
+            tm_msg.msg_vec1 = @des_o_pos_reinit_perso OBJ_PosGet();
+            tm_msg.msg_vec2 = @des_o_pos_reinit_perso OBJ_SightGet();
+        }
+        else
+        {
+            tm_msg.msg_vec1 = cvector(0, 0, 0);
+            tm_msg.msg_vec2 = cvector(0, 0, 0);
+        }
+        @o_compagnon MSG_Send(tm_msg);
+        if (des_companion_status_objectif == 4 && ti_status != 4)
+        {
+            if (des_OT_a_activer_en_attente)
+            {
+                @des_OT_a_activer_en_attente OBJ_FlagsControlSet(0, 2097152 + 4194304);
+            }
+            else
+            {
+                @o_compagnon g_int_408 = 0;
+                ti_ind = 0;
+                while (ti_ind < 5)
+                {
+                    @o_compagnon g_object_40C[ti_ind] = 0;
+                    ti_ind++;
+                }
+            }
+            if (des_i_affiche_texte)
+            {
+                AI_Execute("Zone_ChangeStatus_zcs_exec_texte");  // Zone_ChangeStatus_zcs_exec_texte = 0x9E002FB1
+            }
+        }
+        else
+        {
+            if (des_companion_status_objectif == 0 && ti_status != 0)
+            {
+                if (des_OT_a_activer_en_attente)
+                {
+                    @o_compagnon g_int_408 = 0;
+                    ti_ind = 0;
+                    while (ti_ind < 5)
+                    {
+                        @o_compagnon g_object_40C[ti_ind] = 0;
+                        ti_ind++;
+                    }
+                    @des_OT_a_activer_en_attente g_int_34 = 1;
+                }
+            }
+        }
+    }
+}

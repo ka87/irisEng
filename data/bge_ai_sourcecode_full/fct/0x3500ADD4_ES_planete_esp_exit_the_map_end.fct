@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fade;
+
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+if (des_i_fade_displayname && @"univers.oin" world_ID != des_vers_map_numero)  // univers.oin = 0x71003FF9
+{
+    local_object_4 = "INV_manager.gao";  // INV_manager.gao = 0x4900FDB4
+    local_int_8 = @local_object_4 GFX_AddSorted(19, 5);
+    GFX_MaterialSet(local_int_8, local_object_4, 1);
+    GFX_FlagSet(local_int_8, 2, 1);
+    for (local_int_C = 0; local_int_C < 101; local_int_C++)
+    {
+        if (@"univers.oin" i_indice_de_map[0 + local_int_C] == des_vers_map_numero)  // univers.oin = 0x71003FF9
+        {
+            @local_object_4 OBJ_TextSet(30, TEXT_Get(637535806, local_int_C));
+            @local_object_4 OBJ_TextToUpper(30, 0, -1);
+            @local_object_4 OBJ_TextPageSet(30, 0, -1, 1, -1);
+            @local_object_4 OBJ_TextSetExt(30, 1441792 + 21, "", cvector(0.5, 0.5, 0));
+            GFX_Seti(local_int_8, 19100, 30);
+            @local_object_4 OBJ_TextSet(30, "");
+            break;
+        }
+    }
+    if (0)
+    {
+        local_int_8 = @local_object_4 GFX_AddSorted(19, 6);
+        GFX_MaterialSet(local_int_8, local_object_4, 0);
+        GFX_FlagSet(local_int_8, 2, 1);
+        @local_object_4 OBJ_TextSetExt(31, 1507328 + 21, TEXT_Get(1224883814, 17), cvector(0.5, 0.8, 0));
+        GFX_Seti(local_int_8, 19100, 31);
+        @local_object_4 OBJ_TextSet(31, "");
+    }
+}
+SND_Seti(9, 1);
+if (5000 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+{
+    @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" f_fade_delay = 0 + 0.2 + 1 + 0 + 0;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_fade_priority = 5000;  // GST_Global.gao = 0x710047BC
+    GFX_Del(10);
+    ti_fade = GFX_AddSorted(11, 10);
+    GFX_FlagSet(ti_fade, 0, 1);
+    GFX_FlagSet(ti_fade, 2, 1);
+    GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 8);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_fade, 11100, 16777215);
+    GFX_Seti(ti_fade, 11101, 0xFFFFFFFF);
+    GFX_Setf(ti_fade, 11000, 0);
+    GFX_Setf(ti_fade, 11001, 0.2);
+    GFX_Setf(ti_fade, 11002, 1);
+    GFX_Setf(ti_fade, 11003, 0);
+    GFX_Setf(ti_fade, 11004, 0);
+}
+else
+{
+    ti_fade = -1;
+}
+TIME_Wait(0.4);
+@"univers.oin" i_special_init = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9
+@"univers.oin" world_ID = des_vers_map_numero;  // univers.oin = 0x71003FF9
+@"univers.oin" world_entrance_ID = des_vers_entree_numero;  // univers.oin = 0x71003FF9
+stop;

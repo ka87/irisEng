@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_canmovez;  // flags 0x6D2D
+network des_o_network = "waylink_NET_GT_Vaisseau_00.gao";  // flags 0x6C42; waylink_NET_GT_Vaisseau_00.gao = 0x10004234
+color des_c_colorhalo = 0x009AFA7E;  // flags 0x4E20
+object des_o_init = "NET_GT_Vaisseau_04.gao";  // flags 0x2032; NET_GT_Vaisseau_04.gao = 0x10004232
+int des_i_id = 3;

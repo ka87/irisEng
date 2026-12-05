@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+int ti_control;
+object to_perso;
+
+for (ti_loop = 0; ti_loop < Scr_Actor_Nbr; ti_loop++)
+{
+    to_perso = Scr_Slot[ti_loop];
+    to_perso.des_int1 = Scr_ScriptParam[Scr_Indice][0];
+}
+Scr_Indice++;

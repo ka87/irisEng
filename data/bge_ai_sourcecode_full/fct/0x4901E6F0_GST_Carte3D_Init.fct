@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+if (des_i_CarteNum == 15)
+{
+    if (2452 > 0)
+    {
+        i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2452);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        i = 0;
+    }
+    if (i)
+    {
+        des_i_NbEtages = 3;
+    }
+}
+f_FlecheTimer = 0;
+if (des_i_ForceTaken)
+{
+    if (79 + des_i_CarteNum > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 79 + des_i_CarteNum);  // univers.oin = 0x71003FF9
+    }
+}
+@"univers.oin" Carte3D_o_Object = OBJ_Me();  // univers.oin = 0x71003FF9
+@"univers.oin" Carte3D_i_CurCarte = des_i_CarteNum;  // univers.oin = 0x71003FF9
+if (@"univers.oin" Carte3D_i_CurEtage < 0 || @"univers.oin" Carte3D_i_CurEtage >= des_i_NbEtages)  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" Carte3D_i_CurEtage = des_i_DefaultEtage;  // univers.oin = 0x71003FF9
+}
+for (i = 0; i < 12; i++)
+{
+    if (@"univers.oin" Perso_ID_CarteEtage[i] < 0 || @"univers.oin" Perso_ID_CarteEtage[i] >= des_i_NbEtages)  // univers.oin = 0x71003FF9
+    {
+        @"univers.oin" Perso_ID_CarteEtage[i] = des_i_DefaultEtage;  // univers.oin = 0x71003FF9
+    }
+}
+for (i = 0; i < des_i_MapNb; i++)
+{
+    if (des_ai_MapIndex[i] == @"univers.oin" world_ID)  // univers.oin = 0x71003FF9
+    {
+        i_CurMap = i;
+        v_Offset = des_av_MapOffset[i];
+        i_Rotation = des_ai_MapRotation[i];
+        i_FixedSpot = des_ai_FixedSpot[i];
+    }
+}
+ai_CompState[0] = 16 + 1 + (14 << 24) + (33 << 16) + (0 << 12);
+ai_CompState[1] = 16 + 1 + (14 << 24) + (32 << 16) + (1 << 12);
+ai_CompState[2] = 16 + 1 + (14 << 24) + (43 << 16) + (2 << 12);
+ai_CompState[3] = 16 + 1 + (14 << 24) + (38 << 16) + (3 << 12);
+ai_CompState[4] = 16 + 1 + (14 << 24) + (38 << 16) + (4 << 12);
+ai_CompState[5] = 16 + 1 + (14 << 24) + (38 << 16) + (5 << 12);
+ai_CompState[6] = 16 + 1 + (14 << 24) + (38 << 16) + (6 << 12);
+ai_CompState[7] = 16 + 1 + (14 << 24) + (38 << 16) + (7 << 12);
+ai_CompState[8] = 16 + 1 + (14 << 24) + (34 << 16) + (8 << 12);
+ai_CompState[9] = 16 + 1 + (14 << 24) + (39 << 16) + (9 << 12);
+ai_CompState[10] = 16 + 1 + (14 << 24) + (35 << 16) + (10 << 12);
+i_Edit_CurPage = 0;
+i_Edit_Page0_CurLine = 0;
+i_Edit_Page1_CurLine = 0;
+f_Edit_Delay = 0;
+i_Edit_ShowAnimalsStatic = 1;
+i_Edit_ShowAnimalsDyn = 1;
+AI_TrackCurChangeNow("GST_Carte3D_Close");  // GST_Carte3D_Close = 0x4901E6E7

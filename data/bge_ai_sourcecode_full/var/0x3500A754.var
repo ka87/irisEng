@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+float des_f_delai_fade_out = 2.0;
+float des_f_delai_fade_in = 1.0;
+float des_f_delai_OFF_min = 1.0;
+float des_f_delai_OFF_max = 2.0;
+float des_f_size = 1.25;
+float des_f_extraction = 0.10000000149011612;
+float des_f_freq;
+float des_f_delai_ON_max = 2.0;
+color des_c_color_ON_1 = 0x00001EFF;
+color des_c_color_ON_2 = 0x00001EFF;
+object des_o_gmat_gao = "Cine_SFX_Halo_Marto.gao";  // Cine_SFX_Halo_Marto.gao = 0x3500A756

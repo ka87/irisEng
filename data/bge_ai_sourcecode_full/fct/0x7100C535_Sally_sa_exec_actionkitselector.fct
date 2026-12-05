@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_fight_on)
+{
+    o_action_kit_owner = 0;
+}
+if (o_action_kit_owner != o_action_kit_owner_old)
+{
+    o_action_kit_owner_old = o_action_kit_owner;
+    if (o_action_kit_owner)
+    {
+        ACT_KitMerge(o_action_kit_owner, 10, 19);
+    }
+}
+o_action_kit_owner = 0;

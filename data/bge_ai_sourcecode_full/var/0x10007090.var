@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+float des_f_time_on = 0.10000000149011612;
+object des_o_target = "D_LD_OBJ_armoire_bonus_Switch.gao";  // D_LD_OBJ_armoire_bonus_Switch.gao = 0x10007093

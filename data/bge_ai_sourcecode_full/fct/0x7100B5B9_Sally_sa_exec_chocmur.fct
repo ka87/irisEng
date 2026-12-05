@@ -1,0 +1,231 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_2d_custom_sight;
+message tm_mess;
+object to_perso_choc;
+int ti_choc;
+object ttt;
+float tf_dot;
+float tf_float;
+vector tv_axis;
+vector tv_axis2;
+vector tv_speed;
+int ti_bw;
+object to_mur;
+int ti_gmat;
+vector tv_vala_pos;
+vector tv_mur;
+float tf_dist2;
+int x;
+int y;
+int ti_negate;
+vector tv_vec;
+int ti_ind;
+object to_comp;
+int ti_nbr_of_report;
+int ti_wall;
+int ti_loop;
+int ti_contre_mur;
+vector tv_ray_deb;
+object to_ray_wall;
+float tf_blend;
+
+if (i_fight_on && (!(i_fight_action == 5) && !(i_fight_action == 4) && i_fight_action) || (!i_fight_on && ACT_CustomBitTest(128) || !i_d2_use_joy_sight))
+{
+    i_d2_marche_contre_le_mur = 0;
+    f_time_cogne_comp = 0;
+    return;
+}
+ti_contre_mur = 0;
+if (f_joy_norm)
+{
+    tv_axis = @"GST_Global.gao" v_joy_camera_normalized;  // GST_Global.gao = 0x710047BC
+}
+else
+{
+    if (f_reflex_speed_courant > 1.5)
+    {
+        if (i_d2_marche_contre_le_mur)
+        {
+            tv_axis = v_mur_axis_old;
+        }
+        else
+        {
+            tv_axis = OBJ_SightGet();
+        }
+    }
+    else
+    {
+        if (i_joy_action_kit >= 3 && i_joy_action_kit <= 6)
+        {
+            if (i_d2_marche_contre_le_mur)
+            {
+                tv_axis = v_mur_axis_old;
+            }
+            else
+            {
+                tv_axis = OBJ_SightGet();
+            }
+        }
+        else
+        {
+            i_d2_marche_contre_le_mur = 0;
+            f_time_cogne_comp = 0;
+            return;
+        }
+    }
+}
+if (i_fight_on && MATH_VecDotProduct(DYN_SpeedGetVector(), OBJ_SightGet()) < 0)
+{
+    tv_axis2 = tv_axis;
+    if (!f_joy_norm)
+    {
+        tv_axis = -tv_axis;
+        ti_negate = 0;
+    }
+    else
+    {
+        ti_negate = 1;
+    }
+}
+else
+{
+    tv_axis2 = tv_axis;
+    ti_negate = 0;
+}
+to_mur = COL_BestWallGaoGet(tv_axis, ti_bw);
+if (to_mur)
+{
+    v_2d_bong_normale = COL_NormalGet(0x80000000 + ti_bw);
+    MATH_VecSetHorzNormalize(v_2d_bong_normale);
+    if (@to_mur AI_IsModel("<0x35001FF8>") && !@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+    {
+        f_time_cogne_comp += TIME_GetDt();
+        tv_speed = @to_mur DYN_SpeedGetVector();
+        tv_speed.z = 0.01;
+        if (MATH_VecNorm(tv_speed) < 0.3 && f_time_cogne_comp > 0.15)
+        {
+            tm_mess.msg_id = 97;
+            tm_mess.msg_float2 = 1;
+            @to_mur MSG_Send(tm_mess);
+        }
+    }
+    else
+    {
+        f_time_cogne_comp = 0;
+    }
+    ti_gmat = COL_GMAT_FlagsGet(0x80000000 + ti_bw);
+    if (i_joy_action_kit <= 3)
+    {
+        tf_dot = MATH_VecDotProduct(v_2d_bong_normale, MATH_VecNormalize(tv_axis));
+        f_joy_norm = MATH_FloatBlend(f_joy_norm, MATH_FloatMin(f_joy_norm, 1.45 + tf_dot), 8 * TIME_GetDt());
+    }
+    ti_choc = 0;
+    if (i_fight_action == 0)
+    {
+        if (COL_HasGMat(0x80000000 + ti_bw))
+        {
+            if (MATH_VecDotProduct(v_2d_bong_normale, -v_reflex_sight) > 0.766044)  // gold's constant; cos 40 degrees rounded, not the nearest float
+            {
+                if (MATH_VecDotProduct(v_2d_bong_normale, -tv_axis) > 0.766044)  // gold's cos 40 degrees
+                {
+                    if (!i_d2_marche_contre_le_mur && f_reflex_speed_courant > 4)
+                    {
+                        if (ti_gmat & 64 || !(ti_gmat & (2 + 1 + 33554432)))
+                        {
+                            if (COL_CollideType(128 + 1) || COL_CollideType(128 + 512))
+                            {
+                                ti_choc = 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (ANI_IsInBlend())
+        {
+            ti_choc = 0;
+        }
+        if (!TIME_Elapsed(f_time_plaquecontre, 1))
+        {
+            ti_choc = 0;
+        }
+    }
+    if (ti_choc && TIME_Elapsed(f_time_last_wait, 1.3) && ti_gmat & 64)
+    {
+        f_time_last_wait = TIME_Get();
+        OBJ_BankingGeneralSet(-v_2d_bong_normale, cvector(0, 0, 1));
+        f_joy_norm = 0;
+        SND_RequestPlay(60, -1);
+        ACT_ActionSet(7);
+    }
+    else
+    {
+        f_time_last_wait = TIME_Get();
+        v_mur_axis_old = tv_axis;
+        if (!COL_HasGMat(0x80000000 + ti_bw))
+        {
+            return;
+        }
+        if (ti_gmat & (4194304 + 2 + 64))
+        {
+            return;
+        }
+        if (o_magnet)
+        {
+            return;
+        }
+        if (i_reflex_action_courante == 191 || (i_reflex_action_courante == 194 || i_reflex_action_courante == 195))
+        {
+            return;
+        }
+        i_d2_use_joy_sight = 0;
+        i_d2_marche_contre_le_mur = 1;
+        tv_2d_custom_sight = MATH_VecCrossProduct(v_2d_bong_normale, cvector(0, 0, 1));
+        tf_dot = MATH_VecDotProduct(tv_axis2, v_2d_bong_normale);
+        if (tf_dot < -0.707107)  // gold's constant; sqrt(1/2) rounded, not the nearest float
+        {
+            if (tf_dot < 0 && MATH_VecDotProduct(OBJ_SightGet(), tv_axis2) < -0.2 && !COL_CollideType(2048))
+            {
+                f_joy_norm = 0;
+            }
+            tv_2d_custom_sight *= MATH_FloatSign(MATH_VecDotProduct(tv_2d_custom_sight, OBJ_SightGet()));
+        }
+        else
+        {
+            tv_2d_custom_sight *= MATH_FloatSign(MATH_VecDotProduct(tv_2d_custom_sight, tv_axis2));
+        }
+        tf_blend = 0.9;
+        tv_ray_deb = OBJ_PosGet() + cvector(0, 0, 0.4) + (tv_2d_custom_sight * 0.45);
+        to_ray_wall = COL_RayObject_Dist(tv_ray_deb, -v_2d_bong_normale, 0.6, -1, 2, 0, 5);
+        DBG_RenderVector(tv_ray_deb, -v_2d_bong_normale * 0.6, 65280);
+        if (!to_ray_wall && @to_mur OBJ_CustomBitsGet() & 65280 != 65280)
+        {
+            tv_ray_deb = OBJ_PosGet() + cvector(0, 0, 0.4) + (tv_2d_custom_sight * 0.45) + (v_2d_bong_normale * -0.6);
+            to_ray_wall = COL_RayObject_Dist(tv_ray_deb, -tv_2d_custom_sight, 0.6, -1, 2, 0, 5);
+            DBG_RenderVector(tv_ray_deb, -tv_2d_custom_sight * 0.6, 8323327);
+            tf_blend -= MATH_VecNorm(tv_ray_deb - COL_RayObject_PosGet()) * 1.5;
+            if (@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC
+            {
+                tf_blend = MATH_FloatLimit(tf_blend, MATH_VecDotProduct(tv_2d_custom_sight, v_axe_sightjoy), 0.9);
+            }
+            tv_2d_custom_sight = MATH_VecBlendRotate(-v_2d_bong_normale, tv_2d_custom_sight, tf_blend);
+        }
+        else
+        {
+            tv_2d_custom_sight = MATH_VecBlendRotate(-v_2d_bong_normale, tv_2d_custom_sight, tf_blend);
+        }
+        if (ti_negate)
+        {
+            tv_2d_custom_sight = -tv_2d_custom_sight;
+        }
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(v_reflex_sight, tv_2d_custom_sight, 5.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10 * TIME_GetDt()));
+    }
+}
+else
+{
+    i_d2_marche_contre_le_mur = 0;
+    f_time_cogne_comp = 0;
+}

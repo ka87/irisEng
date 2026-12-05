@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_init;
+
+o_obj_detect = AI_MainActorGet(0);
+tv_init = OBJ_PosInitGet();
+tv_pos = OBJ_PosGet();
+tv_pos.z = MATH_FloatBlend(tv_pos.z, tv_init.z, TIME_GetDt());
+OBJ_PosSet(tv_pos);
+f_morph -= 5 * TIME_GetDt();
+if (f_morph <= 1)
+{
+    OBJ_DrawMaskSet(0, 8);
+    f_morph = 1;
+    OBJ_MorphProgSet(0, 1);
+    AI_TrackCurChangeNow("tir_blok_hyllis_tbh_attend");  // tir_blok_hyllis_tbh_attend = 0x3D001250
+}
+OBJ_MorphProgSet(0, f_morph);

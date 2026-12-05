@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 56 model variable(s)
+
+// declaration order: 6 7 1 32 27 24 10 49 50 2 35 42 18 34 39 14 45 36 46 21 51 11 40 41 52 25 8 9 22 15 53 43 37 55 38 28 54 3 16 47 12 29 19 48 56 13 30 4 23 26 5 44 31 20 33 17
+
+object des_o_followed_actor = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+private int End_mode;
+private float f_focal_curr;
+private float f_focal;
+private float f_Look_focal_init;
+private float f_focal_normal = 1.2000000476837158;
+private float f_focal_target;  // flags 0x0009
+private float f_focal_speed;  // flags 0x0009
+private int i_sens;  // flags 0x0009
+private int init_look = 1;  // flags 0x0003
+private vector v_old_joyvector;
+private vector v_lim_left;
+private vector v_lim_right;
+private float tf_angle_side_min;
+private int i_special_exit;
+private vector v_banking;
+private float f_angle_cumul;
+private float f_angle_dt;
+private float f_time_start_look;
+private int dist = 1;  // flags 0x0003
+private vector v_offset_vertical;
+private vector v_offset_horizontal;
+private float f_offset_z = 1.5;
+private float f_look_disthoriz_tete;
+private float f_alfa_incline;
+private float f_joy_incline;
+private float f_joy_incline_old;
+private float f_angle_limite;
+private int i_lock_ZDM;  // flags 0x0003
+private vector v_ZDM_init;
+private int i_cam_check_pos;  // flags 0x0003
+private vector v_horizon_init;
+private vector v_sight_init;
+private float f_offset_horizontal_coef;
+private float f_offset_horizontal_sens;
+private float f_offset_horizontal_sens_old;
+private float f_dist_max;
+private float f_dist_max_old;
+private object o_tete;
+private object o_bassin;
+private object o_torse;
+private int i_init_stealth;
+private int i_can_smooth;  // flags 0x0003
+private vector v_pos_dest;
+private vector v_wanted_sight;
+private float f_init_dist;
+private int i_effect_on;  // flags 0x0003
+private vector v_pos_init_tete;
+private vector v_pos_init_torse;
+private vector v_pos_dest_camera;
+private int i_snd_zoom = -1;
+private float f_snd_freq_zoom;
+private int i_must_zero = 1;
+private vector v_sight_sally_good;
+private vector v_bank_sally_good;
+private vector v_sight_sally_cam;
+
+function track1 = "camera_speciale_cs_reflex";  // camera_speciale_cs_reflex = 0x9E0035AD
+function track2 = "camera_speciale_cs_init";  // camera_speciale_cs_init = 0x9E0007ED

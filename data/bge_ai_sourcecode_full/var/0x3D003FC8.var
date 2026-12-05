@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x695F; _PJ_Sally.gao = 0x71003F5A
+saveal reinit private int i_SF_a_Changer[20] = (4122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0065
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x5F69; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_Carte_Etage = 1;  // flags 0x6964
+saveal reinit private int des_entree_cine_auto;  // flags 0x0065
+int des_je_fais_aussi_sortie_de_m;  // flags 0x6169
+save reinit int des_i_SF_a_Changer[20] = (14122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0032
+object des_pos_camera = "CAM_sortie_ES_33_0.gao";  // flags 0x5F69; CAM_sortie_ES_33_0.gao = 0xC1008E76
+object des_pos_sally = "ES_33_PosSally.gao";  // flags 0x695F; ES_33_PosSally.gao = 0x3D00022E
+object des_pos_peyj = "WP_Start_Peyj.gao";  // WP_Start_Peyj.gao = 0x10002FB8

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_wp1 = "WP_Mouche1.gao";  // WP_Mouche1.gao = 0x3D0011A5
+int des_i_Etage = 1;
+object des_o_wp = "WP_Mouche.gao";  // WP_Mouche.gao = 0x3D00119C

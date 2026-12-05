@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 7 19 21 1 20 2 22 8 16 9 18 12 10 13 23 11 3 14 4 5 17 15 6
+
+network des_o_net;  // flags 0x0008
+float des_f_inertie_move = 10.0;
+float des_f_inertie_rot = 2.0;
+int des_i_resistance = 1;
+float des_f_dist_att = 30.0;
+float des_z_water;
+object des_o_att_wp;
+color des_c_ripple = 0x00666666;
+float des_f_speed_factor;
+private int i_att;
+private int i_mort;
+private float f_inertie_move;
+private float f_inertie_rot;
+private object o_next_wp;
+private vector v_pos_to_go;
+private int c_color;
+private float f_alea;
+private float f_angle;
+private float time_ripple;
+private int ripple;
+private float time_paf;
+private object o_prev_wp;
+private int i_snd_loop = -1;
+
+function track0 = "serpent_elec_se_init";  // serpent_elec_se_init = 0x3D00029B
+function track1 = "serpent_elec_se_s_b";  // serpent_elec_se_s_b = 0x3D0002A9
+function track2 = "serpent_elec_se_reflex";  // serpent_elec_se_reflex = 0x3D0002AD

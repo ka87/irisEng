@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object object_a_activer[5] = ("ZONE_suivi_militaire3.gao", "ZONE_occupation2_militaire.gao", nobody, nobody, nobody);  // flags 0x076C; ZONE_suivi_militaire3.gao = 0xC1002108; ZONE_occupation2_militaire.gao = 0xC1002132
+int SF_activation = 3059;

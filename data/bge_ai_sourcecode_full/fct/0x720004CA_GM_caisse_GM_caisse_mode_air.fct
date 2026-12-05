@@ -1,0 +1,104 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_me_to_next_waypoint;
+vector tv_pos;
+float tf_speed;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    return;
+}
+if (@o_generateur OBJ_FlagsControlGet() & 131072)
+{
+    if (!i_flag_sectorisation)
+    {
+        i_flag_sectorisation = 1;
+        OBJ_FlagInvisibleSet(1);
+        if (des_o_contenu)
+        {
+            @des_o_contenu OBJ_FlagInvisibleSet(1);
+        }
+        if (des_o_contenu_avec_offset)
+        {
+            @des_o_contenu_avec_offset OBJ_FlagInvisibleSet(1);
+        }
+        if (OBJ_FlagsIdentityTest(4))
+        {
+            i_flag_dyn_was_on = 1;
+            v_secto_speed = DYN_SpeedGetVector();
+            DYN_Off();
+        }
+        else
+        {
+            i_flag_dyn_was_on = 0;
+        }
+    }
+    return;
+}
+else
+{
+    if (i_flag_sectorisation)
+    {
+        i_flag_sectorisation = 0;
+        OBJ_FlagInvisibleSet(0);
+        if (des_o_contenu)
+        {
+            @des_o_contenu OBJ_FlagInvisibleSet(0);
+        }
+        if (des_o_contenu_avec_offset)
+        {
+            @des_o_contenu_avec_offset OBJ_FlagInvisibleSet(0);
+        }
+        if (i_flag_dyn_was_on)
+        {
+            DYN_On();
+            DYN_FlagsSet(4, 0);
+            DYN_GravitySet(cvector(0, 0, des_f_gravity));
+            DYN_SpeedSetVector(v_secto_speed);
+        }
+    }
+}
+if (!OBJ_CapaTest(256))
+{
+    if (MATH_VecNullEpsilon(v_speed))
+    {
+        DYN_On();
+        DYN_FlagsSet(4, 0);
+        DYN_GravitySet(cvector(0, 0, des_f_gravity));
+        o_next_waypoint = WAY_WPNearestOfOBJ(n_net, 128, 0, 0);
+    }
+    tv_me_to_next_waypoint = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+    v_speed = DYN_SpeedGetVector();
+    if (MATH_VecDotProduct(tv_me_to_next_waypoint, v_speed) < 0)
+    {
+        o_wp_chute = o_next_waypoint;
+        @o_wp_chute OBJ_CapaSet(256, 0);
+        DYN_Off();
+        tv_pos = OBJ_PosGet();
+        tv_pos.z = @o_next_waypoint OBJ_PosGet().z;
+        OBJ_PosSet(tv_pos);
+        v_speed = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+        tf_speed = MATH_VecNorm(v_speed);
+        if (tf_speed)
+        {
+            v_speed /= tf_speed;
+        }
+        else
+        {
+            o_current_waypoint = o_next_waypoint;
+            o_next_waypoint = WAY_NetNextWP(n_net, o_current_waypoint, 0, 0);
+            v_speed = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+            tf_speed = MATH_VecNorm(v_speed);
+            if (tf_speed)
+            {
+                v_speed /= tf_speed;
+            }
+        }
+        f_delai_pause = 0.0;
+        AI_CBDel(OBJ_Me(), 2, "GM_caisse_GM_caisse_mode_air");  // GM_caisse_GM_caisse_mode_air = 0x720004CA
+        AI_TrackChange(0, "GM_caisse_GM_caisse_mode_sol");  // GM_caisse_GM_caisse_mode_sol = 0x720004BD
+    }
+}

@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 37 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 25 3 27 18 31 33 19 13 8 5 1 9 28 20 21 14 35 6 2 15 10 11 16 29 36 4 7 37 32 22 23 12 17 26 30 24 34
+
+object des_o_startingwp;  // flags 0x0008
+object des_o_tracked_object = 1;  // flags 0x0008
+object des_o_tracked_object2;  // flags 0x0008
+int des_i_orientation;  // flags 0x000A
+object des_o_activation_zone;  // flags 0x0008
+float des_f_speed_multiplier = 100.0;  // flags 0x0008
+int des_i_loopnet;  // flags 0x000A
+float des_f_distance_actor = 2.0;  // flags 0x0008
+private network n_rail;  // flags 0x0009
+private int i_indice_A;  // flags 0x0009
+private int i_indice_O;  // flags 0x0009
+private int i_indice_B;  // flags 0x0009
+private int i_OldIndiceO;
+private vector v_mypos;  // flags 0x0009
+private object ao_WP[50];  // flags 0x0009
+private int i_nbWP;  // flags 0x0009
+private int i_ProjType;  // flags 0x0009
+private vector v_A;  // flags 0x0009
+private vector v_O;  // flags 0x0009
+private vector v_Obis;  // flags 0x0009
+private vector v_B;  // flags 0x0009
+private vector v_u;  // flags 0x0009
+private vector v_v;  // flags 0x0009
+private float f_rO;  // flags 0x0009
+private float f_norm_OM;  // flags 0x0009
+private vector v_Ha;  // flags 0x0009
+private vector v_Hb;  // flags 0x0009
+private vector v_DstPos;  // flags 0x0009
+private vector v_tangent;
+private int i_FollowMode;  // flags 0x0009
+private float f_Time;
+private float f_norm_OA;
+private float f_norm_OB;
+private float f_distance_old;
+private message m_msg;
+private float f_speed_multiplier = 100.0;
+private float f_coeff;
+
+function track2 = "network_tracker_nt_init";  // network_tracker_nt_init = 0x3500ABA2

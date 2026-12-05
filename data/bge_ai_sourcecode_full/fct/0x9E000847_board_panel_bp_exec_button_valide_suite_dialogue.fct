@@ -1,0 +1,71 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb;
+message tm_msg;
+
+if (i_dialog_phase == 1 && !TEXT_IsEmpty(at_dialog_reponses[i_dialog_act_pos]))
+{
+    i_dialog_phase = 2;
+    if (ai_dialog_consequences[i_dialog_act_pos] == 253)
+    {
+        i_dialog_phase = 4;
+        if (o_dialogue_actor)
+        {
+            tm_msg.msg_id = 20;
+            tm_msg.msg_float1 = i_dialog_act_pos;
+            tm_msg.msg_float2 = ai_dialog_consequences[i_dialog_act_pos];
+            @o_dialogue_actor MSG_Send(tm_msg);
+        }
+    }
+}
+else
+{
+    if (i_dialog_phase == 2 && !TEXT_IsEmpty(at_dialog_reponses[i_dialog_act_pos]))
+    {
+        i_dialog_phase = 3;
+    }
+    else
+    {
+        if (i_dialog_phase == 3 || TEXT_IsEmpty(at_dialog_reponses[i_dialog_act_pos]))
+        {
+            if (i_dialog_page_actu == i_dialog_page_nb || TEXT_IsEmpty(at_dialog_reponses[i_dialog_act_pos]))
+            {
+                if (i_dialog_1_question)
+                {
+                    DBG_TraceString("Reponse qui fait sortir");
+                    OBJ_CustomBitsSet(1024, 0);
+                    tm_msg.msg_id = 20;
+                    tm_msg.msg_float1 = i_dialog_act_pos;
+                    tm_msg.msg_float2 = ai_dialog_consequences[i_dialog_act_pos];
+                    @o_dialogue_actor MSG_Send(tm_msg);
+                }
+                else
+                {
+                    if (!i_dialog_1_question && o_dialogue_actor)
+                    {
+                        tm_msg.msg_id = 20;
+                        tm_msg.msg_float1 = i_dialog_act_pos;
+                        tm_msg.msg_float2 = ai_dialog_consequences[i_dialog_act_pos];
+                        @o_dialogue_actor MSG_Send(tm_msg);
+                    }
+                }
+                if (929 > 0)
+                {
+                    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 929);  // univers.oin = 0x71003FF9
+                }
+                if (ai_dialog_grisage[i_dialog_act_pos] > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], ai_dialog_grisage[i_dialog_act_pos]);  // univers.oin = 0x71003FF9
+                }
+                i_dialog_phase = 1;
+            }
+            else
+            {
+                i_dialog_page_actu++;
+            }
+            i_dialog_init_choix = 1;
+        }
+    }
+}

@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_blink_progress_sin;
+float tf_expr_cur;
+
+if (current_pm_mode == 18)
+{
+    f_blink_time = TIME_Get();
+}
+if (TIME_Elapsed(f_blink_time, f_blink_delai) || i_blink_now)
+{
+    i_blink_now = 1;
+    f_blink_progress += TIME_GetDt() * 15.0;
+    f_blink_progress = MATH_FloatMin(f_blink_progress, 3.141593);  // gold's constant; pi rounded, not the nearest float
+    tf_blink_progress_sin = MATH_Sin(f_blink_progress);
+    tf_expr_cur = f_expr_factor_current[0];
+    @o_module_tete OBJ_MorphFactorSet(0, tf_expr_cur + (tf_blink_progress_sin * (1.0 - tf_expr_cur)));
+    tf_expr_cur = f_expr_factor_current[1];
+    @o_module_tete OBJ_MorphFactorSet(1, tf_expr_cur + (tf_blink_progress_sin * (1.0 - tf_expr_cur)));
+    if (f_blink_progress == 3.141593)  // gold's pi
+    {
+        i_blink_now = 0;
+        if (MATH_RandInt(0, 100) > 90 && i_blink_double_allowed)
+        {
+            f_blink_delai = MATH_RandFloat(0.2, 0.3);
+            i_blink_double_allowed = 0;
+        }
+        else
+        {
+            f_blink_delai = MATH_RandFloat(2.0, 3.0);
+            i_blink_double_allowed = 1;
+        }
+        f_blink_time = TIME_Get();
+        f_blink_progress = 0;
+    }
+}

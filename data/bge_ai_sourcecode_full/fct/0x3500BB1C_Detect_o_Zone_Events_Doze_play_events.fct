@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(2) && des_o_acteur_TRL_2)
+{
+    if (@des_o_acteur_TRL_2 EVT_IsStopAll())
+    {
+        OBJ_CapaSet(0, 256);
+    }
+}
+else
+{
+    if (EVT_IsStopAll())
+    {
+        OBJ_CapaSet(2, 256);
+    }
+}
+if (!OBJ_CapaTest(256))
+{
+    if (des_i_replay)
+    {
+        AI_TrackCurChangeNow("Detect_o_Zone_Events_Doze_attente");   // Detect_o_Zone_Events_Doze_attente = 0x3500BB16
+    }
+    else
+    {
+        OBJ_Destroy();
+    }
+}

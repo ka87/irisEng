@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int j;
+
+if (2452 > 0)
+{
+    ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2452);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_i = 0;
+}
+if (ti_i)
+{
+    @des_o_haut_phare OBJ_Destroy();
+    @des_o_dome OBJ_Destroy();
+    @des_o_colmap_fermee OBJ_Destroy();
+    @des_o_colmap_ouverte OBJ_Destroy();
+    OBJ_Destroy();
+}
+OBJ_MorphFactorSet(0, 1.0);
+OBJ_MorphProgSet(0, 1.0);
+@des_o_dome OBJ_MorphProgSet(0, 1.0);
+@des_o_dome OBJ_FlagInvisibleSet(1);
+@des_o_haut_phare OBJ_MorphProgSet(0, 1.0);
+MAT_ConstantSet(0x444444, 1124076171);
+if (!OBJ_CapaTest(256))
+{
+    return;
+}
+OBJ_CapaSet(32768, 0);
+@des_o_colmap_fermee COL_ColMapActivationSet(0, -1);
+@des_o_colmap_ouverte COL_ColMapActivationSet(-1, 0);
+if (2748 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2748);  // univers.oin = 0x71003FF9
+}
+AI_CBAdd(des_o_dome, 0, "sfx_bouclier_phare_sbp_bdisplay");  // sfx_bouclier_phare_sbp_bdisplay = 0x3D002D82
+AI_CBAdd(des_o_dome, 1, "sfx_bouclier_phare_sbp_adisplay");  // sfx_bouclier_phare_sbp_adisplay = 0x3D002D83
+f_time = TIME_Get();
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    i_idhalo[ti_i] = GFX_Add(21);
+    j = i_idhalo[ti_i];
+    GFX_FlagSet(j, 4, 1);
+    GFX_MaterialSet(j, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(j, 21002, 5.0);
+    GFX_Seti(j, 21104, 20);
+    GFX_Seti(j, 21101, 0);
+    GFX_Seti(j, 21103, 1);
+}
+AI_TrackCurChangeNow("sfx_bouclier_phare_sbp_apparition0");  // sfx_bouclier_phare_sbp_apparition0 = 0x3D00309D

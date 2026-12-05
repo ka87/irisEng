@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int SF_Detruite = 4021;  // flags 0xFFFF
+int des_sound_event = 1;

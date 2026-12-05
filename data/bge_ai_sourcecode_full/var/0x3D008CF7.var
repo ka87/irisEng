@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_zone1 = "EVT_ResetDistrib_AvantDoomz.gao";  // EVT_ResetDistrib_AvantDoomz.gao = 0x3D008CFA
+int des_i_specialFlag_test2 = 2902;

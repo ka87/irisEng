@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_backup_ambiant = WOR_AmbiantColGet(0);
+i_backup_ambiant2 = WOR_Ambiant2ColGet(0);
+f_backup_RLI_Factor = LIGHT_RLIFactorGet();
+c_backup_RLI_DestColor = LIGHT_RLIDestColorGet();
+AI_Execute("RLI_Variator_RLI_Variator_comportement");  // RLI_Variator_RLI_Variator_comportement = 0x720040AA

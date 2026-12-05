@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_req;
+int ti_ok;
+
+if (@"INV_manager.gao" i_OpeningMode)  // INV_manager.gao = 0x4900FDB4; INV_manager.gao = 0x4900FDB4
+{
+    return;
+}
+if (3054 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3054);  // univers.oin = 0x71003FF9
+}
+AI_Execute("Global_Library_photo_add");  // Global_Library_photo_add = 0x49018899
+i_look_PhotoIndex = pop();
+if (i_look_PhotoIndex >= 16777216)
+{
+    @"INV_manager.gao" i_OpeningMode = 5;  // INV_manager.gao = 0x4900FDB4; INV_manager.gao = 0x4900FDB4
+    OBJ_CapaSet(4096, 0);
+}
+ti_req = @"INV_manager.gao" SND_Request(0, 402653184 + 128);  // INV_manager.gao = 0x4900FDB4; INV_manager.gao = 0x4900FDB4
+@"_PJ_Sally.gao" SND_Play(ti_req);  // _PJ_Sally.gao = 0x71003F5A; _PJ_Sally.gao = 0x71003F5A
+push(i_look_PhotoIndex);
+AI_Execute("Global_Library_photo_take");  // Global_Library_photo_take = 0x49018A1C
+if (120 > 0)
+{
+    ti_ok = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 120);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_ok = 0;
+}
+if (ti_ok)
+{
+    @"GST_Global.gao" i_flash_on = 1;  // GST_Global.gao = 0x710047BC; GST_Global.gao = 0x710047BC
+}

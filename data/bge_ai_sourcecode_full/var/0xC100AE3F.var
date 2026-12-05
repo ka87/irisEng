@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_look_interdit;
+object des_o_actor_zone1 = "CAM_sur_caisse.gao";  // CAM_sur_caisse.gao = 0xC100AD24
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int des_i_inventaire_interdit;

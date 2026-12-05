@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit object des_targetdeplacement_entree_ = "jf_ES_course_2_sas2_target_entree.gao";  // flags 0x0064; jf_ES_course_2_sas2_target_entree.gao = 0xC10110FF
+object des_targetdeplacement_sortie_ = "jf_ES_course_2_sas2_target_sortie.gao";  // flags 0xBF80; jf_ES_course_2_sas2_target_sortie.gao = 0xC1011100
+object des_pos_camera = "jf_CAM_ES_course2_sas2.gao";  // flags 0x5F69; jf_CAM_ES_course2_sas2.gao = 0xC10110EE
+float des_distance_je_rend_le_contr = 50.0;  // flags 0x7463
+int des_numero_de_l_entree = 8;
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x6E65; _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 2;  // flags 0x4310
+object des_pos_aircraft = "jf_ES_course_2_sas2.gao";  // flags 0x6961; jf_ES_course_2_sas2.gao = 0xC10110FE
+float des_distance_je_change_de_map = 40.0;  // flags 0x705F
+int des_vers_map_numero = 74;

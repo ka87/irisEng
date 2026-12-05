@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int SF_a_VRAI[10] = (2361, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+optim int SF_a_tester = 2312;
+int SF_Destroy_on_init;
+int SF_Destroy_if_test_ok;

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_actor_detected = "_The_Boss_Pont.gao";  // flags 0x4153; _The_Boss_Pont.gao = 0x020043D3
+int des_i_mode = 1;  // flags 0x2074
+float des_f_idealdist = 10.0;  // flags 0x2045
+float des_f_max_angle = 0.20000000298023224;  // flags 0x4E45
+object des_o_actor_sight = "CAM_Z3_Rocher_target.gao";  // flags 0x4441; CAM_Z3_Rocher_target.gao = 0x02001A19
+int des_i_auto_desactive = 1;  // flags 0x6F63
+object des_o_actor_followed = "CAM_Z3_Rocher_target.gao";  // flags 0x6576; CAM_Z3_Rocher_target.gao = 0x02001A19
+int des_i_cut_enter = 1;  // flags 0x6544
+int des_i_cut_leave = 1;

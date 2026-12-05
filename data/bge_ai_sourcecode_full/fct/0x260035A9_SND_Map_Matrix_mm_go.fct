@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@o_zic_stealth OBJ_Destroy();
+@o_txt_garde OBJ_Destroy();
+meta (!@o_cine OBJ_CapaTest(256))
+{
+}
+SND_MdFPlay(0);
+meta (!@o_matrix OBJ_CapaTest(256))
+{
+}
+f_faderM = @"univers.oin" f_volume_inventaire[2];  // univers.oin = 0x71003FF9
+f_faderM_C = f_faderM;
+f_faderB = @"univers.oin" f_volume_inventaire[1];  // univers.oin = 0x71003FF9
+f_faderB_C = f_faderB;
+SND_EnableMute(10, 1);
+SND_MdFPlay(11);
+meta (@o_matrix OBJ_CapaTest(256))
+{
+    f_faderM_C = MATH_FloatBlend(f_faderM_C, 0.0, 2.0 * TIME_GetDt());
+    @"univers.oin" f_volume_infodesign[2] = f_faderM_C;  // univers.oin = 0x71003FF9
+    f_faderB_C = MATH_FloatBlend(f_faderB_C, 0.3, 2.0 * TIME_GetDt());
+    @"univers.oin" f_volume_infodesign[1] = f_faderB_C;  // univers.oin = 0x71003FF9
+    SND_SetUpMute(10, 1.0 / f_faderB_C, 1.0);
+    SND_MdFPlay(6);
+    SND_MdFPlay(9);
+}
+SND_MdFStop(6);
+SND_MdFStop(9);
+meta (!@o_grand_saut OBJ_CapaTest(256))
+{
+    @"univers.oin" f_volume_infodesign[2] = f_faderM_C;  // univers.oin = 0x71003FF9
+    @"univers.oin" f_volume_infodesign[1] = f_faderB_C;  // univers.oin = 0x71003FF9
+}
+meta (@"_PJ_Sally.gao" current_pm_mode != 4)  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"univers.oin" f_volume_infodesign[2] = f_faderM_C;  // univers.oin = 0x71003FF9
+    @"univers.oin" f_volume_infodesign[1] = f_faderB_C;  // univers.oin = 0x71003FF9
+}
+SND_MdFStop(0);
+SND_MdFPlay(1);
+SND_MdFPlay(2);
+SND_MdFPrefetch(3);
+meta (@"_PJ_Sally.gao" current_pm_mode == 4)  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"univers.oin" f_volume_infodesign[2] = f_faderM_C;  // univers.oin = 0x71003FF9
+}
+SND_EnableMute(10, 0);
+SND_MdFPlay(7);
+SND_MdFStop(1);
+SND_MdFStop(2);
+SND_MdFPlay(3);
+meta (@"_PJ_Sally.gao" current_pm_mode != 18)  // _PJ_Sally.gao = 0x71003F5A
+{
+}
+SND_MdFStop(3);
+SND_MdFPlay(5);
+SND_MdFPlay(10);
+meta (1)
+{
+}

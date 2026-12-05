@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_special_flag = 2223;  // flags 0x5420
+float des_f_dist_z = 20.0;  // flags 0x300A
+int des_Perle_ID = 23;  // flags 0x6142
+int des_mode = 1;

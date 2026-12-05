@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+color c_color;
+
+if (!i_brasG_on)
+{
+    MAT_MT_EnableLevel(i_key_brasG, 0, 0);
+}
+if (!i_brasD_on)
+{
+    MAT_MT_EnableLevel(i_key_brasD, 0, 0);
+}
+if (i_mode == 9)
+{
+    i_color_membrane = COLOR_Blend(i_color_membrane, 0, 5.0 * TIME_GetDt());
+}
+else
+{
+    if (i_attaque_on && !TIME_Elapsed(f_time_debut_attaque, f_color_duration))
+    {
+        f_blend_color_membrane = MATH_FloatBlend(f_blend_color_membrane, 1.0, 4.0 * TIME_GetDt());
+        i_color_membrane = COLOR_Blend(0x668748C0, 0x66FFFFFF, f_blend_color_membrane);
+    }
+    else
+    {
+        if (i_auto_color_membrane)
+        {
+            f_blend_color_membrane = MATH_FloatBlend(f_blend_color_membrane, 0.0, 1.0 * TIME_GetDt());
+            i_color_membrane = COLOR_Blend(0x668748C0, 0x66FFFFFF, f_blend_color_membrane);
+        }
+    }
+}
+MAT_ConstantSet(i_color_membrane, i_key_mask);
+if (o_body)
+{
+    @o_body MAT_MT_SetLocalAlpha(2, 0, f_vitre_local_alpha);
+    @o_body MAT_MT_SetAlphaTresh(0, 0, f_local_tresh_alpha);
+    @o_body MAT_MT_SetAlphaTresh(4, 0, f_local_tresh_alpha);
+    @o_body MAT_MT_SetAlphaTresh(5, 0, f_local_tresh_alpha);
+}

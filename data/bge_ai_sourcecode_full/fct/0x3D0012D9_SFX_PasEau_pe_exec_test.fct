@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ripple;
+int i_Gfx;
+vector tv_temp;
+object to_obj;
+
+if (COL_BV_PivotCollide(o_test_obj))
+{
+    if (@o_test_obj DYN_SpeedGet() > 0.9)
+    {
+        ripple = GFX_Add(20);
+        GFX_MaterialSet(ripple, "SFX_light&smoke.gao", 16);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(ripple, 20000, MATH_RandFloat(0.5, 1));
+        GFX_Setf(ripple, 20001, 1.5 + MATH_RandFloat(0.8, 1.2));
+        GFX_Setf(ripple, 20002, 0);
+        GFX_Setf(ripple, 20003, 0);
+        GFX_Setf(ripple, 20004, 1);
+        GFX_Seti(ripple, 20100, 1);
+        GFX_Seti(ripple, 20100, -2);
+        GFX_Seti(ripple, 20101, des_c_color);
+        GFX_Seti(ripple, 20102, 0);
+        tv_temp = @o_test_obj OBJ_PosGet();
+        tv_temp.z = des_f_hauteur_eau;
+        GFX_Setv(ripple, 20200, tv_temp);
+    }
+    if (des_i_plouf && TIME_Elapsed(f_time_sparks, 0.3))
+    {
+        f_time_sparks = TIME_Get();
+        if (@o_test_obj DYN_SpeedGet() > 2)
+        {
+            i_Gfx = GFX_Add(9);
+            GFX_FlagSet(i_Gfx, 0, 1);
+            GFX_FlagSet(i_Gfx, 2, 1);
+            GFX_MaterialSet(i_Gfx, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+            tv_temp = @o_test_obj OBJ_PosGet();
+            tv_temp.z = des_f_hauteur_eau;
+            GFX_Setv(i_Gfx, 9200, tv_temp);
+            GFX_Setv(i_Gfx, 9201, cvector(0, 0, 0.1));
+            GFX_Setv(i_Gfx, 9202, cvector(0, 0, -5));
+            GFX_Seti(i_Gfx, 9100, 30);
+            GFX_Seti(i_Gfx, 9101, des_c_color_plouf);
+            GFX_Seti(i_Gfx, 9102, 24);
+            GFX_Setf(i_Gfx, 9000, 0.1);
+            GFX_Setf(i_Gfx, 9001, 30);
+            GFX_Setf(i_Gfx, 9002, 40);
+            GFX_Setf(i_Gfx, 9003, 0.98);
+            GFX_Setf(i_Gfx, 9004, 0.03);
+            GFX_Setf(i_Gfx, 9005, 0.3);
+            GFX_Setf(i_Gfx, 9006, 0.4);
+            GFX_Setf(i_Gfx, 9007, 2);
+            GFX_Setf(i_Gfx, 9008, 0.0);
+            GFX_Setf(i_Gfx, 9009, 0.2);
+            GFX_Setf(i_Gfx, 9010, 0.3);
+        }
+    }
+}

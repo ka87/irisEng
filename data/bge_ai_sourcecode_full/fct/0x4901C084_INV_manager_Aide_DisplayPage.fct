@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+// pool 32, and the code reads only ti_i; the other 28 bytes are
+// declared and never used.
+int ti_unused1;
+int ti_unused2;
+int ti_unused3;
+int ti_unused4;
+int ti_unused5;
+int ti_unused6;
+int ti_unused7;
+
+@o_PhotoText OBJ_TextEffectSeti(1, -1, 3);
+if (i_Aide_Page == 0)
+{
+    AI_Execute("INV_manager_Aide_NoteDisplay");  // INV_manager_Aide_NoteDisplay = 0x49018E29
+    AI_Execute("INV_manager_Aide_DisplayCarte");  // INV_manager_Aide_DisplayCarte = 0x49023E6C
+}
+if (i_Aide_Page == 2)
+{
+    for (ti_i = 3; ti_i <= 20; ti_i++)
+    {
+        @o_PhotoText OBJ_TextSet(ti_i, "");
+    }
+    if (@"univers.oin" i_NbMails == 0)  // univers.oin = 0x71003FF9
+    {
+        // 1507328 + 21 is 0x170015: the halves of the id, see the notes
+        @o_PhotoText OBJ_TextSetExt(3, 1507328 + 21, txt_Mail t+ 6, cvector(0.675000012, 0.540000021, 0.100000001));
+        return;
+    }
+    AI_Execute("INV_manager_Aide_MailDisplay");  // INV_manager_Aide_MailDisplay = 0x49018E22
+}

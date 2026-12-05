@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 63 model variable(s)
+
+// declaration order: 57 58 48 59 6 41 18 26 11 24 34 19 27 28 14 49 36 1 29 9 42 10 52 2 30 43 44 20 31 15 16 50 53 21 45 8 22 62 60 32 63 37 54 55 12 7 17 51 46 56 39 3 4 61 23 13 38 47 33 40 25 35 5
+
+int i_sally;  // flags 0x0002
+int i_peyj;  // flags 0x0002
+int i_gamin;  // flags 0x0002
+object o_pag;
+int i_phase;
+float f_offset_z;
+int i_SallyFight_ActionDisable;
+float f_grav;
+object o_papa;
+private int haloG = -1;
+private float haloG_size;
+private float i_not_dead;
+private float f_time;
+private int i_paf;
+private float t_time_paf;
+private float f_time_rentre;
+object o_gros_pere;
+object o_camera;
+private float f_speed_angle = 2.0;
+private object ao_overlap_actor[10];
+int des_i_numbones = 11;
+float des_f_length_last_bone;
+private float f_tentacule_length;
+float f_length_coef = 0.800000011920929;
+private vector v_scale;
+private int i_flag_snap;
+private object o_queue;
+private float f_time_snap;
+private object o_snap_actor;
+private vector v_snap_actor_offset;
+private float f_angle_max;
+int i_kick;
+private float f_scale;
+private float af_lenos[20];
+private float f_sight_inertie = 0.4000000059604645;
+private float f_banking_inertie = 0.4000000059604645;
+private float f_angle_sight;
+private float f_angle_banking;
+private float f_angle_sight_speed;
+private float f_angle_banking_speed;
+private float f_sin_angle_sight;
+private float f_sin_angle_banking;
+private float f_sight_amplitude;
+private float f_banking_amplitude;
+private object ao_obj[20];
+private vector av_bone_pos[20];
+private int i_kick_nbr;
+private float f_delta;
+private int i_sally_chope;
+private float f_time_debut;
+private int i_gen_materia;
+private object o_socle_bas;
+private float f_time_app;
+private int i_idhalo;
+private float f_rayon_halo;
+private float f_time_pag;
+private float f_time_piques;
+private vector v_paf_dir;
+private int i_snd_peyj_chope = -1;
+private object o_flash;
+private float f_time_touche;
+private int i_ok_2;
+private int i_anim_att;
+
+function track2 = "Monstroplante_Tentacule_MT_First_Init";  // Monstroplante_Tentacule_MT_First_Init = 0x260028EF

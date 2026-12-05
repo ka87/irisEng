@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_PosSet(OBJ_PosGet() + (v_rot_vectorRef / 2));
+GFX_Setv(haloG, 21200, OBJ_PosGet());

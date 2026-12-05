@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+// declaration order: 2 12 6 10 4 8 7 3 5 14 13 11 9 1
+
+int i_AI_prio = 125;
+int i_capa_a_clearer = 256;  // flags 0x0002
+float f_capa_duree;
+int i_SF;
+private float f_capa_status;
+private float f_old_capa_status;
+private float f_time;
+float des_f_halo_size;
+color des_c_halo_color = 0x006BFBF7;
+private float f_halo_size;
+private int i_gfx_halo;
+private int i_nb_trames;
+private int i_flag_activation;
+private int i_snd_loop = -1;
+
+function track2 = "Clear_Capa_capa_init";  // Clear_Capa_capa_init = 0x2600087A

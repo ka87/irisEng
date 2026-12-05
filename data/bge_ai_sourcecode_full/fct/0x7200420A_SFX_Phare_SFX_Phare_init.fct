@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_me_to_wp;
+vector tv_my_sight;
+
+if (des_SF_desactivation > 0)
+{
+    ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_desactivation);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_i = 0;
+}
+if (ti_i)
+{
+    OBJ_Destroy();
+}
+i_nb_wp = ARR_ObjSearch(des_o_wp[0], 5, 0);
+if (i_nb_wp == -1)
+{
+    i_nb_wp = 5;
+}
+BV_MinSet(cvector(-des_f_light_length, -des_f_light_length, -5));
+BV_MaxSet(cvector(des_f_light_length, des_f_light_length, 5));
+OBJ_RestoreInitMatrix();
+tv_my_sight = OBJ_SightGet();
+MATH_VecSetHorzNormalize(tv_my_sight);
+for (ti_i = 0; ti_i < i_nb_wp; ti_i++)
+{
+    tv_me_to_wp = @des_o_wp[ti_i] OBJ_PosGet() - OBJ_PosGet();
+    MATH_VecSetHorzNormalize(tv_me_to_wp);
+    af_angle[ti_i] = MATH_VecAngle(tv_my_sight, tv_me_to_wp, cvector(0, 0, 1));
+    if (af_angle[ti_i] < 0)
+    {
+        af_angle[ti_i] += 6.28318501;  // gold's constant; 2*pi rounded, not the nearest float
+    }
+}
+AI_TrackCurChangeNow("SFX_Phare_SFX_Phare_comportement");  // SFX_Phare_SFX_Phare_comportement = 0x72004209

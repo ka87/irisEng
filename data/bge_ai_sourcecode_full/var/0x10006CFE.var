@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_objet_a_tester = "LD_OBJ_Inter_Barriere_alarme_OFF.gao";  // flags 0x3DCC; LD_OBJ_Inter_Barriere_alarme_OFF.gao = 0x10006D08
+int des_activation_instantannee;
+int des_i_franchissement = 1;  // flags 0x0BE5
+int des_capa_a_tester = 256;
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 2.9000000953674316;
+int des_i_axe_de_recalage = 1;

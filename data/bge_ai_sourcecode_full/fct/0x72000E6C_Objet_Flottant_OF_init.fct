@@ -1,0 +1,252 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+vector tv_pos;
+
+if (des_SF_destruction)
+{
+    if (des_SF_destruction > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_destruction);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        OBJ_Destroy();
+    }
+}
+OBJ_FlagInvisibleSet(1);
+COL_ColMapActivationSet(0, -1);
+COL_ColSetActivationSet(0, -1);
+OBJ_BoneDisplayOrder(-1, 1);
+if (des_i_sf_je_suis_la)
+{
+    if (des_i_sf_je_suis_la > 0)
+    {
+        if (des_i_sf_je_suis_la >= 10000)
+        {
+            ti_val = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_je_suis_la - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_je_suis_la);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (!ti_val)
+    {
+        if (des_wait_until_sf)
+        {
+            returntrack;
+        }
+        else
+        {
+            OBJ_Destroy();
+        }
+    }
+}
+if (OBJ_FlagsIdentityTest(131072))
+{
+    SV_objet_position_ID = -1;
+    des_SF_mort_ID = 0;
+}
+if (des_SF_mort_ID > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort_ID);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+OBJ_FlagInvisibleSet(0);
+COL_ColMapActivationSet(-1, 0);
+COL_ColSetActivationSet(-1, 0);
+COL_CrossableSet(0, 128);
+if (des_i_settings)
+{
+    OBJ_FlagsTypeSet(8, 0);
+    local_int_10 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_10 == -1)
+    {
+        local_int_10 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+        if (local_int_10 != -1)
+        {
+            @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_targets[local_int_10] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[local_int_10] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        }
+    }
+    if (des_i_settings == 1)
+    {
+        des_mobilite = 0;
+        des_rotation = 1;
+        des_f_base_gravity = -80;
+        des_f_perso_gravity = -20;
+        des_f_aircraft_gravity = -40;
+        des_v_water_friction = cvector(3.0, 3.0, 6.0);
+        des_v_ground_friction = cvector(4.0, 4.0, 0.0);
+        des_f_rebound_coef = 0.2;
+        des_f_dist_centre_grav = 40;
+        des_f_water_gravity = -20;
+        des_f_water_friction = 0.9;
+        des_f_air_gravity = -5;
+        des_f_air_friction = 0.5;
+        des_f_coef_banking_perso = 0.05;
+        des_f_coef_banking_aircraft = 0.1;
+        des_mode = 1;
+        des_resistance = 4;
+        des_energie = 0;
+        des_i_explosion_type = 20;
+        des_i_explosion_size = 8;
+        des_i_GFX_Smoke = 0;
+        i_expulse_special = 0;
+    }
+    else
+    {
+        if (des_i_settings == 2)
+        {
+            des_mobilite = 0;
+            des_rotation = 1;
+            des_f_base_gravity = -80;
+            des_f_perso_gravity = -20;
+            des_f_aircraft_gravity = -40;
+            des_v_water_friction = cvector(3.0, 3.0, 6.0);
+            des_v_ground_friction = cvector(4.0, 4.0, 0.0);
+            des_f_rebound_coef = 0.2;
+            des_f_dist_centre_grav = 40;
+            des_f_water_gravity = -20;
+            des_f_water_friction = 0.9;
+            des_f_air_gravity = -5;
+            des_f_air_friction = 0.5;
+            des_f_coef_banking_perso = 0.05;
+            des_f_coef_banking_aircraft = 0.1;
+            des_mode = 1;
+            des_resistance = 2;
+            des_energie = 6;
+            des_i_explosion_type = 20;
+            des_i_explosion_size = 8;
+            des_i_GFX_Smoke = 0;
+            i_expulse_special = 0;
+        }
+        else
+        {
+            if (des_i_settings == 3)
+            {
+                des_mobilite = 0;
+                des_rotation = 0;
+                i_optim_VF = 1;
+                des_f_base_gravity = 0;
+                des_f_perso_gravity = 0;
+                des_f_aircraft_gravity = 0;
+                des_f_coef_banking_perso = 0.05;
+                des_f_coef_banking_aircraft = 0.1;
+                des_mode = 1;
+                des_resistance = 2;
+                des_energie = 2;
+                des_i_explosion_type = 20;
+                des_i_explosion_size = 8;
+                des_i_GFX_Smoke = 1;
+                i_expulse_special = 1;
+                des_f_air_friction = 0.99;
+            }
+            else
+            {
+                if (des_i_settings == 4)
+                {
+                    des_mobilite = 0;
+                    des_rotation = 0;
+                    i_optim_VF = 1;
+                    des_f_base_gravity = -80.0;
+                    des_f_perso_gravity = 0;
+                    des_f_aircraft_gravity = 0;
+                    des_f_coef_banking_perso = 0.05;
+                    des_f_coef_banking_aircraft = 0.1;
+                    des_mode = 1;
+                    des_resistance = 2;
+                    des_energie = 2;
+                    des_i_explosion_type = 20;
+                    des_i_explosion_size = 8;
+                    des_i_GFX_Smoke = 1;
+                    i_expulse_special = 1;
+                    des_f_air_friction = 0.99;
+                }
+                else
+                {
+                    if (des_i_settings == 5)
+                    {
+                        des_mobilite = 0;
+                        des_rotation = 0;
+                        i_optim_VF = 1;
+                        des_f_base_gravity = 0;
+                        des_f_perso_gravity = 0;
+                        des_f_aircraft_gravity = 0;
+                        des_f_coef_banking_perso = 0.05;
+                        des_f_coef_banking_aircraft = 0.1;
+                        des_mode = 1;
+                        des_resistance = 2;
+                        des_energie = 6;
+                        des_i_explosion_type = 20;
+                        des_i_explosion_size = 8;
+                        des_i_GFX_Smoke = 1;
+                        i_expulse_special = 1;
+                        des_f_air_friction = 0.99;
+                    }
+                }
+            }
+        }
+    }
+}
+else
+{
+    DBG_TraceString("La caisse suivante n'a pas de Setting : ");
+    DBG_TraceObject(OBJ_Me());
+}
+OBJ_DrawMaskSet(8, 0);
+f_sqr_dist_max = des_f_dist_max * des_f_dist_max;
+i_obj_sup_nb = ARR_ObjSearch(des_o_obj_list[0], 5, 0);
+if (i_obj_sup_nb == -1)
+{
+    i_obj_sup_nb = 5;
+}
+if (SV_objet_position_ID > 0)
+{
+    tv_pos = @"univers.oin" Special_vectors[SV_objet_position_ID];  // univers.oin = 0x71003FF9
+    if (!MATH_VecNull(tv_pos))
+    {
+        OBJ_PosSet(tv_pos);
+        OBJ_BankingGeneralSet(OBJ_SightGet(), cvector(0, 0, 1));
+    }
+}
+OBJ_FlagsIdentitySet(32768, 0);
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 16777216 + 33554432 + 131072, 0);
+COL_PrioritySet(100);
+COL_LODSet(3, 3);
+f_water_Z = -100000000000000.0;
+f_zdm_rayon = COL_ZoneSizeGet(0);
+DYN_SpeedSetVector(MATH_VecLocalToGlobal(des_v_init_speed));
+v_grav_pos = OBJ_PosGet() - (des_f_dist_centre_grav * OBJ_BankingGet());
+v_grav_speed = MATH_VecLocalToGlobal(des_v_grav_init_speed);
+v_last_pos = OBJ_PosGet();
+AI_CBAdd(OBJ_Me(), 2, "Objet_Flottant_OF_afterrec");  // Objet_Flottant_OF_afterrec = 0x72001190
+if (i_expulse_special)
+{
+    AI_TrackCurChange("Objet_Flottant_OF_mode_ground");  // Objet_Flottant_OF_mode_ground = 0x72005EA7
+}
+else
+{
+    AI_TrackCurChange("Objet_Flottant_OF_comportement");  // Objet_Flottant_OF_comportement = 0x72000E6D
+}

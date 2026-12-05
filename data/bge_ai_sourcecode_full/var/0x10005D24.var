@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_activation_delay = 1.5;  // flags 0x3EFF
+int des_i_franchissement = 2;  // flags 0x3F32
+int des_i_point_de_vie = 20;  // flags 0x3F00
+object des_o_objet_actif = "G_LD_BarriereJaune@5a825e4.gao";  // flags 0x3E9A; G_LD_BarriereJaune@5a825e4.gao = 0x020055B1
+int des_mode_test3;  // flags 0x3F32
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x3E9A
+int des_puissance = 3;  // flags 0x3EFF
+float des_f_largeur = 3.0;
+int des_i_axe_de_recalage = 1;

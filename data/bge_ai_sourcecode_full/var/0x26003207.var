@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float f_temps_mort = 0.5;
+float f_duree_plan = 3.0;  // flags 0xFFFF
+int i_test_capa = 1;  // flags 0x07CF
+object o_actor_capa = "LD_OBJ_CaisseTNT_P3.gao";  // LD_OBJ_CaisseTNT_P3.gao = 0x9E005D7A
+int i_capa_a_tester = 2;

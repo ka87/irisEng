@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_pos_base = OBJ_PosGet();
+v_pos_init = OBJ_PosGet();
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();
+    @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 4;
+    @"INV_manager.gao" i_Animals_Nb++;
+}
+AI_TrackCurChangeNow("AR_bliblo_AR_sort");  // AR_bliblo_AR_sort = 0x3D0015FB

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 7 1 13 8 11 2 6 4 12 3 5 15 9 14 10
+
+float f_Time;
+float af_MorphStartTime[7];
+vector av_ExplodePos[20];
+float af_ExplodeTime[20];
+object o_ExplodeCircleDup;
+object ao_ExplodeCircle[20];
+float af_ExplodeCircleTime[20];
+int i_CutCam;
+object o_Particles;
+float f_ParticleZMin;
+float f_ParticleZMaxLow;
+float f_ParticleZMaxHigh;
+float f_ParticleZMaxStart;
+float f_ParticleZMaxLength;
+float f_ParticleStop;
+
+function track0 = "monstroplante_death_mpd_init";  // monstroplante_death_mpd_init = 0x49020BF8

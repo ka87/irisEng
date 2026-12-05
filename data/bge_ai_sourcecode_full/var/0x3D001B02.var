@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+text at_domz[6] = (text(2650807440, 81), text(2650807440, 82), text(2650807440, 83), text(2650807440, 84), text(2650807440, 85), text(2650807440, 86));  // flags 0x695F
+saveal reinit private object des_o_env = "ENV_HIL_Spirale_domz_Exterieur.gao";  // flags 0x0065; ENV_HIL_Spirale_domz_Exterieur.gao = 0x3200018D
+object des_o_meteor = "WP_Meteor2.gao";  // flags 0x5F69; WP_Meteor2.gao = 0x3D002D3B
+object des_o_plouf = "ExploCom_Morph01.gao";  // flags 0x5F67; ExploCom_Morph01.gao = 0x3D002E22
+object des_o_paf = "SFX_Impact_Meteore03.gao";  // SFX_Impact_Meteore03.gao = 0x3D002D2F

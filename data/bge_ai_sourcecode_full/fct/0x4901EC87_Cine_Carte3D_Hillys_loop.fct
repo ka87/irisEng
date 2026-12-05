@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_Mode == 0)
+{
+    i_OldMode = 0;
+    return;
+}
+if (des_i_Mode == 1)
+{
+    if (i_OldMode != 1)
+    {
+        i_NoWork = 1;
+        i_OldMode = 1;
+    }
+    if (!des_o_centre_zoom)
+    {
+        AI_Execute("Cine_Carte3D_Hillys_loop_cine");  // Cine_Carte3D_Hillys_loop_cine = 0x4901EC88
+    }
+    else
+    {
+        AI_Execute("Cine_Carte3D_Hillys_loop_cine_2");  // Cine_Carte3D_Hillys_loop_cine_2 = 0x3500BA01
+    }
+    return;
+}
+if (des_i_Mode == 2)
+{
+    if (i_OldMode != 2)
+    {
+        v_Offset = OBJ_PosGet() - OBJ_PosInitGet();
+        f_Zoom = OBJ_ZoomGet() / f_ZoomInit;
+        i_OldMode = 2;
+    }
+    AI_Execute("Cine_Carte3D_Hillys_loop_free");  // Cine_Carte3D_Hillys_loop_free = 0x4901EC89
+    return;
+}

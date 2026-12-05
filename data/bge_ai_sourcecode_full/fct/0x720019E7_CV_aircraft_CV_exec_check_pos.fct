@@ -1,0 +1,152 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_object;
+object tao_object[10];
+int ti_i;
+float tf_dot_product_1;
+float tf_dot_product_2;
+float tf_dot_product_3;
+float tf_dist;
+float tf_obj_speed;
+float tf_my_speed;
+vector tv_me_to_obj;
+vector tv_object_sight;
+vector tv_temp;
+float tf_break_dist;
+float tf_largeur_test;
+int ti_can;
+
+f_speed_target = des_f_speed;
+DYN_SpeedLimitSet(100000000000000.0);
+if (des_i_quartier_pietons)
+{
+    return;
+}
+tf_my_speed = DYN_SpeedGet();
+ti_i = i_last_check;
+i_last_check++;
+if (i_last_check == @des_o_bison_fute g_int_0)
+{
+    i_last_check = 0;
+}
+to_object = @des_o_bison_fute g_object_8[ti_i];
+ti_can = 1;
+if (des_mode == 1 && des_mode == @to_object g_int_18)
+{
+    if (i_limo_categ != @to_object g_int_224)
+    {
+        ti_can = 0;
+    }
+}
+if (ti_can && to_object != OBJ_Me())
+{
+    tv_me_to_obj = @to_object OBJ_PosGet();
+    tv_me_to_obj -= OBJ_PosGet() + (OBJ_SightGet() * des_f_Y_max_offset);
+    tf_dist = MATH_VecNorm(tv_me_to_obj);
+    tf_largeur_test = MATH_FloatMax(f_largeur_test, @to_object g_float_D8);
+    tf_largeur_test += f_brake_dist;
+    if (tf_dist < tf_largeur_test + des_f_Y_max_offset)
+    {
+        tv_object_sight = @to_object OBJ_SightGet();
+        tf_dot_product_1 = MATH_VecDotProduct(OBJ_SightGet(), tv_me_to_obj);
+        if (tf_dot_product_1 > 0.0 && MATH_AbsFloat(OBJ_PosGet().z - @to_object OBJ_PosGet().z) < 4.0)
+        {
+            tf_dot_product_3 = -MATH_VecDotProduct(tv_me_to_obj, OBJ_HorizonGet());
+            tv_me_to_obj /= tf_dist;
+            tv_object_sight = @to_object g_vector_108;
+            tf_dot_product_2 = MATH_VecDotProduct(v_new_sight, tv_object_sight);
+            tv_temp = @to_object DYN_SpeedGetVector();
+            if (@to_object DYN_SpeedGet() < 1)
+            {
+                tv_temp = @to_object OBJ_SightGet();
+            }
+            tf_largeur_test = MATH_FloatMax(f_largeur_test, @to_object g_float_D8);
+            tf_obj_speed = MATH_VecDotProduct(tv_temp, tv_me_to_obj);
+            if (tf_obj_speed > 10 && (tf_dot_product_1 < MATH_FloatMax(f_vitesse, f_brake_dist) && (tf_dot_product_2 > 0 && (tf_dot_product_3 > -100 && tf_dot_product_3 < 0))))
+            {
+                f_speed_target = 0;
+                i_limo_categ = MATH_Modulo(i_limo_categ + 1, 2);
+            }
+            else
+            {
+                if (MATH_AbsFloat(tf_dot_product_3) < tf_largeur_test)
+                {
+                    tf_break_dist = MATH_FloatMax(f_brake_dist, @to_object g_float_C8);
+                    if (tf_dot_product_1 < tf_break_dist)
+                    {
+                        f_speed_target = 0;
+                        i_limo_categ = MATH_Modulo(i_limo_categ + 1, 2);
+                        DYN_SpeedLimitSet(MATH_FloatLimit(tf_dot_product_1 - 10, 0, DYN_SpeedLimitGet()));
+                    }
+                    else
+                    {
+                        if (tf_dot_product_2 > 0.707107 && tf_dot_product_1 < f_vitesse)  // gold's constant; sqrt(1/2) rounded, not the nearest float
+                        {
+                            f_speed_target = MATH_FloatMin(f_vitesse, @to_object g_float_B4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+if (!des_ignore_player_aircraft)
+{
+    to_object = AI_MainActorGet(0);
+    tv_me_to_obj = @to_object OBJ_PosGet() - OBJ_PosGet();
+    tf_dist = MATH_VecNorm(tv_me_to_obj);
+    if (tf_dist / tf_my_speed < 0.5)
+    {
+        tv_object_sight = @to_object OBJ_SightGet();
+        tf_dot_product_1 = MATH_VecDotProduct(OBJ_SightGet(), tv_me_to_obj);
+        if (tf_dot_product_1 > 5)
+        {
+            tf_dot_product_3 = -MATH_VecDotProduct(tv_me_to_obj, OBJ_HorizonGet());
+            tv_me_to_obj /= tf_dist;
+            tf_dot_product_2 = MATH_VecDotProduct(v_new_sight, tv_object_sight);
+            tf_obj_speed = MATH_VecDotProduct(@to_object DYN_SpeedGetVector(), tv_me_to_obj);
+            if (tf_obj_speed > 20 && (tf_dot_product_1 < f_vitesse && (tf_dot_product_2 > 0 && (tf_dot_product_3 > -100 && tf_dot_product_3 < 0))))
+            {
+                f_speed_target = 0;
+                if (!i_snd_klaxon)
+                {
+                    i_snd_klaxon = 1;
+                    f_snd_time_bip = TIME_Get();
+                }
+            }
+            else
+            {
+                if (MATH_AbsFloat(tf_dot_product_3) < f_largeur_test)
+                {
+                    tf_break_dist = MATH_FloatMax(f_brake_dist, @to_object g_float_C8);
+                    if (tf_dot_product_1 < tf_break_dist)
+                    {
+                        f_speed_target = 0;
+                        if (!i_snd_klaxon)
+                        {
+                            i_snd_klaxon = 1;
+                            f_snd_time_bip = TIME_Get();
+                        }
+                    }
+                    else
+                    {
+                        if (tf_dot_product_2 > 0.707107 && tf_dot_product_1 < f_vitesse)  // gold's sqrt(1/2)
+                        {
+                            f_speed_target = @to_object DYN_SpeedGet();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+if (f_speed_target <= f_vitesse)
+{
+    f_vitesse = MATH_FloatBlend(f_vitesse, f_speed_target, 3 * TIME_GetDt());
+}
+else
+{
+    f_vitesse = MATH_FloatBlend(f_vitesse, f_speed_target, 4 - des_type * TIME_GetDt());
+}

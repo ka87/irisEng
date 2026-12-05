@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 1 5 3 2 4
+
+private float f_mvt_proj_speed = 80.0;  // flags 0x0009
+private vector v_mvt_target_pos;  // flags 0x0009
+object des_o_lockedtarget = "_PJ_Enterprise.gao";  // flags 0x0008; _PJ_Enterprise.gao = 0x71003F3E
+private vector des_v_speed;  // flags 0x0009
+private float f_time;  // flags 0x0009
+
+function track2 = "ent_shoot_follower_esf_init";  // ent_shoot_follower_esf_init = 0x71003614

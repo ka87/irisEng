@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 256);
+if (des_acteur_detecte1)
+{
+    if (OBJ_FlagsIdentityTest(1024))
+    {
+        AI_TrackCurChange("Detect_o_Zone_doz_detec_o_ZDE");  // Detect_o_Zone_doz_detec_o_ZDE = 0x35008314
+    }
+    else
+    {
+        AI_TrackCurChange("Detect_o_Zone_doz_detec_o_BV");  // Detect_o_Zone_doz_detec_o_BV = 0x35008313
+    }
+}

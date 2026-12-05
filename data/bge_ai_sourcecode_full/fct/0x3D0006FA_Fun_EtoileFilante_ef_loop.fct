@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_unused;
+object to_obj;
+float heure;
+
+if (!espace)
+{
+    heure = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+    if (heure > 5 && heure < 20)
+    {
+        return;
+    }
+}
+if (TIME_Elapsed(time, 2 * alea))
+{
+    OBJ_FlagsControlSet(268435456, 0);
+    OBJ_FlagInvisibleSet(0);
+    time = TIME_Get();
+    to_obj = AI_MainActorGet(0);
+    if (espace)
+    {
+        speed = @to_obj OBJ_PosGet() + (@to_obj OBJ_SightGet() * 200);
+    }
+    else
+    {
+        speed = @to_obj OBJ_PosGet() + (@to_obj OBJ_SightGet() * des_f_z);
+        speed.z = des_f_z;
+    }
+    OBJ_PosSet(speed);
+    speed.x = MATH_RandFloat(-1, 1) * 100;
+    speed.y = MATH_RandFloat(-1, 1) * 100;
+    speed.z = 0;
+    AI_TrackCurChangeNow("Fun_EtoileFilante_ef_move");  // Fun_EtoileFilante_ef_move = 0x3D000703
+}

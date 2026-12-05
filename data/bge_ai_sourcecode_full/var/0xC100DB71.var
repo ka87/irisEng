@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_idealzangle = 0.5;  // flags 0x6527
+object des_o_actor_activate[5] = ("CAM_accostage_depart.gao", "CAM_Sortie.gao", nobody, nobody, nobody);  // flags 0x554F; CAM_accostage_depart.gao = 0x62002EE1; CAM_Sortie.gao = 0x3D003BFF
+float des_f_idealdist = 3.0;  // flags 0x20E9
+int des_i_test_ground;  // flags 0x656C
+int des_i_user_ctrl = 1;  // flags 0x6769
+int des_i_user_cut = 1;

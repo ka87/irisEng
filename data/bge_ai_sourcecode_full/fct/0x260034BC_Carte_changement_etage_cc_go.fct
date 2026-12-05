@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_BV_PivotCollide(o_actor))
+{
+    if (MATH_VecDotProduct(OBJ_SightGet(), @o_actor OBJ_PosGet() - OBJ_PosGet()) < 0)
+    {
+        @"univers.oin" Perso_ID_CarteEtage[i_perso_id] = i_etage_cote_vert;  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_CarteEtage[i_perso_id] = i_etage_cote_nonvert;  // univers.oin = 0x71003FF9
+    }
+}

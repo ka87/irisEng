@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_dot_product;
+
+if (i_flag_me_out_bv && i_flag_target_out_bv && MATH_VecDistance(v_last_valid_pos, OBJ_PosGet()) > 3.0)
+{
+    i_flag_return_in_BV = 1;
+}
+if (i_flag_return_in_BV)
+{
+    if (i_flag_target_good_Z && f_event_dist < 4.0)
+    {
+        f_time_protect = TIME_Get();
+    }
+    if (i_flag_full_vision[i_wanted_actor_index] || i_flag_sally_pendue_vue && (TIME_Elapsed(f_time_course, 1.0) && !TIME_Elapsed(f_time_protect, 1.25)))
+    {
+        AI_TrackCurChangeNow("Dark_Trooper_DT_mode_fight_bouclier");  // Dark_Trooper_DT_mode_fight_bouclier = 0x72004DFA
+    }
+    if (!i_flag_me_out_bv)
+    {
+        i_flag_return_in_BV = 0;
+    }
+    else
+    {
+        v_dest_sight = v_last_valid_pos - OBJ_PosGet();
+        v_dest_sight.z = 0.0;
+        tf_dist = MATH_VecNorm(v_dest_sight);
+        if (tf_dist)
+        {
+            v_dest_sight /= tf_dist;
+            tf_dot_product = MATH_VecDotProduct(v_dest_sight, OBJ_SightGet());
+            if (tf_dot_product > 0.0)
+            {
+                v_dest_sight = MATH_VecBlendRotate(OBJ_SightGet(), v_dest_sight, f_way_blendrotate * (TIME_GetDt() * 30));
+            }
+            else
+            {
+                v_dest_sight = MATH_VecBlendRotate(OBJ_SightGet(), -v_dest_sight, f_way_blendrotate * (TIME_GetDt() * 30));
+            }
+            if (!ANI_IsInBlend() && !ACT_ActionIsTransition())
+            {
+                if (ACT_ActionGet() != 24 || ACT_ActionFinished())
+                {
+                    if (tf_dot_product > 0.0)
+                    {
+                        ACT_ActionSet(1 + i_marteau_degaine);
+                    }
+                    else
+                    {
+                        ACT_ActionSet(24);
+                    }
+                }
+            }
+        }
+        returntrack;
+    }
+}

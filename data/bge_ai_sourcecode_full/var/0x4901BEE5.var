@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+// declaration order: 3 7 12 10 4 5 13 8 11 1 9 2 14 6
+
+int des_i_SubMat;
+int des_i_SubMatLevel;
+int des_i_StopAtEnd;
+object des_o_Interrupteur;
+object des_o_stopsound;
+int i_Play;
+int des_i_sf_jesuisla;
+int des_i_sf_modifier_vrai;
+int des_i_sf_on_off;
+key des_i_mat;
+object des_o_snd_stop;
+float des_f_duree_here = 4.0;
+int des_f_init_la;
+int des_i_SND_modifier = 1;  // flags 0x0002
+
+function track0 = "mpegplayer_init";  // mpegplayer_init = 0x4901BEE3

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 1 3 4 2
+
+private int SF_Mode_Retrait_Pognes = 998;  // flags 0x0009
+int objet_lecteur;  // flags 0x000A
+int des_i_vendeur_ID;  // flags 0x0008
+int i_afficher_tune;  // flags 0x0002
+
+function track2 = "LecteurCarte_lcrt_init";  // LecteurCarte_lcrt_init = 0x9E003B37

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_result_a_1 = 198;  // flags 0x0BDE
+int SF_1 = 2007;
+float f_every = -1.0;

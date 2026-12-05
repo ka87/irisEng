@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+color des_color_1 = 0xFF3AF5FF;  // flags 0x4157
+int des_i_decors = 1;  // flags 0x3F80
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0xC0A0; SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFF3AF5FF;  // flags 0x4220
+float f_snd_dist_nosound = 140.0;  // flags 0x3F00
+int des_i_detect_all = 1;  // flags 0x3BA3
+int des_puissance = 2;
+int des_i_type = 1;
+object des_ao_dest[20] = ("WP_Gener_eclair_03_1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_Gener_eclair_03_1.gao = 0x650002D9

@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+int des_triche_aircraft_status = 1;
+color WTR_water_color = 0x00134D42;
+int i_PLAN_liste_des_SF_sup[31] = (0, 1240, 1240, 1242, 1242, 0, 0, 1242, 1242, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+color WTR_sky_color = 0x00103040;
+object des_acteur_eau = "LD_04_Eau.gao";  // LD_04_Eau.gao = 0xC1002012
+int des_SF_a_mettre_a_1[10] = (3059, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_PLAN_liste_des_SF[31] = (576, 585, 577, 575, 587, 586, 552, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float SND_FX_Pourcentage = 0.6000000238418579;
+float WTR_Tiling = 0.10000000149011612;
+float WTR_Speed = 0.4000000059604645;
+int SND_FX_Mode = 6;
+color i_Ambiant = 0xFF13334F;
+color i_Ambiant2 = 0xFF246169;
+int i_disable_throttle_toggle = 1;
+object des_triche_aircraft_dock = "ZONE_triche_aircraft_2_WP.gao";  // ZONE_triche_aircraft_2_WP.gao = 0xC100A11C
+int WTR_activation = 1;
+color WTR_bottom_color = 0x000A151B;
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // GST_MAP_MANAGER.gao = 0xC100202B
+object o_PLAN_liste_des_zones[31] = ("WP_CartePiece_27.gao", "WP_CarteChangeEtage_27.gao", "EVT_embarquement1_retour.gao", "ES_114_7_accostage_aircraft.gao", "WP_CartePiece_30.gao", "DEC_3_4_piece_secrete01.gao", "WP_CartePiece_3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_CartePiece_27.gao = 0xC100A118; WP_CarteChangeEtage_27.gao = 0x4902713D; EVT_embarquement1_retour.gao = 0xC10094DB; ES_114_7_accostage_aircraft.gao = 0xC100A11D; WP_CartePiece_30.gao = 0x49027144; DEC_3_4_piece_secrete01.gao = 0xC10093F9; WP_CartePiece_3.gao = 0xC100A119
+int des_numero_de_l_entree = 6;
+int des_triche_aircraft_passenger = 258;
+int des_triche_peyj_status = 2;
+int des_SF_a_mettre_a_1r[4] = (1015, 0, 0, 0);
+float WTR_Wave_dir = 0.20000000298023224;

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_distrib = "Distributeur_Visuel.gao";  // flags 0x0B09; Distributeur_Visuel.gao = 0x3D005024
+int des_ai_prix[6] = (500, 500, 500, 100, 100, 100);  // flags 0x3F86
+text des_at_explication[6] = (text(1912604245, 120), text(1912604245, 120), text(1912604245, 120), text(1912604245, 119), text(1912604245, 119), text(1912604245, 119));  // flags 0x0C50
+object des_ao_contenu[6] = ("Distributeur_obj_K-Bups01.gao", nobody, nobody, "Distributeur_obj_Starkos.gao", "Distributeur_obj_Starkos1.gao", "Distributeur_obj_Starkos2.gao");  // flags 0x0C07; Distributeur_obj_K-Bups01.gao = 0x3D00502A; Distributeur_obj_Starkos.gao = 0x3D005033; Distributeur_obj_Starkos1.gao = 0x3D005036; Distributeur_obj_Starkos2.gao = 0x3D005039
+int des_ai_son[6] = (1, 1, 1, 0, 0, 0);
+text des_at_prix[6] = (text(3489672350, 45), text(3489672350, 45), text(3489672350, 45), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43));
+text des_at_noms[6] = (text(3489672350, 49), text(3489672350, 49), text(3489672350, 49), text(3489672350, 50), text(3489672350, 50), text(3489672350, 50));

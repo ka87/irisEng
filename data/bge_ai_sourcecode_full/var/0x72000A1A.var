@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 7 3 10 11 1 8 9 5 2 4 6
+
+object des_o_target;  // flags 0x0008
+object des_o_message_transfer;  // flags 0x0008
+int des_mode;  // flags 0x0002
+int des_orientation;  // flags 0x0002
+int des_dyn_on;  // flags 0x0002
+int des_i_1st_bone;  // flags 0x0008
+int des_i_nb_bones;  // flags 0x0008
+float des_f_rayon = 1.0;  // flags 0x0008
+vector des_v_offset;  // flags 0x0008
+private object o_bone;
+private message m_msg;
+
+function track2 = "Snap_Bones_And_Messages_SBAM_init";  // Snap_Bones_And_Messages_SBAM_init = 0x72000A17

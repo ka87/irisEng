@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_pp;
+int ti_indice;
+vector tv_pp_pos;
+float tf_hauteur;
+vector tv_pos;
+float tf_angle;
+float tf_dist;
+int ti_fade;
+
+to_pp = AI_MainActorGet(0);
+if (!to_pp)
+{
+    return;
+}
+tf_hauteur = OBJ_PosGet().z;
+tv_pp_pos = @to_pp OBJ_PosGet();
+if (@"GST_Global.gao" i_mort_en_cours == -1 && tv_pp_pos.z > tf_hauteur)  // GST_Global.gao = 0x710047BC
+{
+    tv_pp_pos.z = 0;
+    tf_angle = MATH_VecAngle(cvector(1, 0, 0), tv_pp_pos, cvector(0, 0, 1));
+    @"univers.oin" world_entrance_angle = tf_angle;  // univers.oin = 0x71003FF9
+    tf_dist = MATH_VecNorm(tv_pp_pos) / des_diametre_surface;
+    @"univers.oin" world_entrance_percent = tf_dist;  // univers.oin = 0x71003FF9
+    if (!@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+    {
+        i_must_freeze_joy = 1;
+    }
+    SND_Seti(9, 1);
+    if (5000 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+    {
+        @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" f_fade_delay = 0 + 0.2 + 1 + 0 + 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" i_fade_priority = 5000;  // GST_Global.gao = 0x710047BC
+        GFX_Del(10);
+        ti_fade = GFX_AddSorted(11, 10);
+        @"univers.oin" i_fade_fx = ti_fade;  // univers.oin = 0x71003FF9
+        GFX_FlagSet(ti_fade, 0, 1);
+        GFX_FlagSet(ti_fade, 2, 1);
+        GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+        GFX_Seti(ti_fade, 11100, 0);
+        GFX_Seti(ti_fade, 11101, 0xFF000000);
+        GFX_Setf(ti_fade, 11000, 0);
+        GFX_Setf(ti_fade, 11001, 0.2);
+        GFX_Setf(ti_fade, 11002, 1);
+        GFX_Setf(ti_fade, 11003, 0);
+        GFX_Setf(ti_fade, 11004, 0);
+    }
+    else
+    {
+        ti_fade = -1;
+    }
+    TIME_Wait(0.4);
+    @"univers.oin" i_special_init = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" world_ID = des_vers_map_numero;  // univers.oin = 0x71003FF9
+    @"univers.oin" world_entrance_ID = des_vers_entree_numero;  // univers.oin = 0x71003FF9
+    stop;
+}

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+float des_f_fade_length = 2.0;  // flags 0x075F
+object o_mdf_son1 = "SND_Ambiance_Haute.gao";  // SND_Ambiance_Haute.gao = 0x2600259D
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "WP_Pos_Compagnon_2.gao";  // WP_Pos_Compagnon_2.gao = 0x10003015
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES_Ellipse_Phare01_Up.gao";  // ES_Ellipse_Phare01_Up.gao = 0x10001F47
+object des_targetdeplacement_sortie_ = "ES_Ellipse_Phare01_Dn.gao";  // ES_Ellipse_Phare01_Dn.gao = 0x10001F48
+int des_vers_map_numero_bis = 35;
+int des_i_SF_sortie_bis = 2452;  // flags 0x075F
+int des_Carte_Etage = 3;
+object des_pos_camera = "WP_Start_Cam_Haut_Phare.gao";  // WP_Start_Cam_Haut_Phare.gao = 0x100036D3
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 12;
+object des_pos_peyj = "WP_Pos_Compagnon.gao";  // WP_Pos_Compagnon.gao = 0x10003014
+int des_vers_entree_numero = 11;
+int des_vers_map_numero = 33;

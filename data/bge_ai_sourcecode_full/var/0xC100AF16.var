@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_detect_anim;
+float des_f_step = 0.15000000596046448;
+object des_o_linked = "LD_poteau1.gao";  // LD_poteau1.gao = 0xC100AEBE
+color des_color_1 = 0xFF4CD244;
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFFA8BE59;
+int des_i_detect_all = 1;
+float des_f_maxlen = 30.0;
+int des_i_detect_meca;
+int des_i_forcelum = 3;
+int des_i_detect_ai;
+float des_f_angletoler = 0.004999999888241291;
+int des_i_canreflect = 1;

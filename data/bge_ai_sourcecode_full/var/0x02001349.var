@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+float f_distance_react_hauteur = 10.0;
+optim int des_i_etage = 1;
+int i_etat_initial = 2;
+optim float f_scale_ratio = 0.4000000059604645;
+int i_flag_aide_au_tir = 1;
+object o_detection_BVPivot = "Zone_Reactivation_Spara.gao";  // flags 0xFFFF; Zone_Reactivation_Spara.gao = 0x9E005C74
+object ao_wp_aide_au_tir[10] = ("LD_OBJ_passerelle_1_AideTir2.gao", "LD_OBJ_passerelle_1_AideTir1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFFFF; LD_OBJ_passerelle_1_AideTir2.gao = 0x9E005BF9; LD_OBJ_passerelle_1_AideTir1.gao = 0x9E005C06
+float f_timing_sup = 0.5;  // flags 0xFF20
+int SF_je_suis_mort = 2186;  // flags 0xFFFF
+object o_zone_de_combat_limite = "ZON_Sparazites.gao";  // flags 0xFFFF; ZON_Sparazites.gao = 0x020013F6
+object o_je_saute_la = "WP_Jump_Spara04.gao";  // WP_Jump_Spara04.gao = 0x020031AF

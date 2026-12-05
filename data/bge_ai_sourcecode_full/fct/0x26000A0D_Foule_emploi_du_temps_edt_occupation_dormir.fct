@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_flag_recupcaisse = 1;
+i_flag_livrer = 0;
+AI_Execute("Foule_emploi_du_temps_edt_exec_test_changemap");  // Foule_emploi_du_temps_edt_exec_test_changemap = 0x26000CC7
+i_cache = 1;
+i_old_capa = 0;
+ACT_ActionSet(0);
+OBJ_FlagsControlSet(2097152, 0);
+COL_ColMapActivationSet(0, -1);
+COL_ColSetActivationSet(0, -1);
+DYN_GravitySet(cvector(0, 0, 0));
+tag_change_type = -1;
+OBJ_BankingGeneralSet(@o_old_capa_wp OBJ_SightGet(), cvector(0, 0, 1));
+DBG_TraceObject(OBJ_Me());
+DBG_TraceFloat(@"univers.oin" Planetes_CurHour - goyo);  // univers.oin = 0x71003FF9
+DBG_TraceString(" ");
+meta (1)
+{
+}

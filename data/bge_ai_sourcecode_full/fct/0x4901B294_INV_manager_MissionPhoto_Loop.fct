@@ -1,0 +1,565 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector pos;
+int i;
+int j;
+int k;
+int sf;
+int gen;
+int code;
+float blend;
+float time0;
+float time1;
+
+IO_SetControlSubmode(6);
+if ((i_Exit && !i_Locked) || i_Mode == 6)
+{
+    @"univers.oin" f_sally_fric = @"univers.oin" f_sally_fric + i_Fric2Add;  // univers.oin = 0x71003FF9
+    i_Fric2Add = 0;
+    if (i_Mode == 6)
+    {
+        SND_Request(7, 2176);
+    }
+    @o_PhotoText OBJ_TextReset();
+    AI_Execute("INV_manager_MissionPhoto_Exit");  // INV_manager_MissionPhoto_Exit = 0x4901B295
+    return;
+}
+if (i_SelMission == 0)
+{
+    if (IO_ButtonJustPressed(3))
+    {
+        SND_Request(7, 2176);
+        AI_Execute("INV_manager_MissionPhoto_Exit");  // INV_manager_MissionPhoto_Exit = 0x4901B295
+        return;
+    }
+    if (i_PhotoNumber == 0)
+    {
+        return;
+    }
+    if (i_Send_State > 0)
+    {
+        i_Send_State = i_Send_State - 1;
+        if (i_Send_State == 0)
+        {
+            @o_Photo MAT_ConstantSet(0xFFFFFFFF, 0);
+            i_Send_State = 0;
+        }
+    }
+    if (IO_ButtonJustPressed(1))
+    {
+        SND_Request(1, 2176);
+        SND_Request(7, 2176);
+        push(i_SelPhoto);
+        AI_Execute("Global_Library_photo_del");  // Global_Library_photo_del = 0x49018A17
+        AI_Execute("INV_manager_MissionPhoto_Album");  // INV_manager_MissionPhoto_Album = 0x4901BB23
+    }
+    pos = IO_JoyGetMove();
+    if (MATH_AbsFloat(pos.x) > 0.3)
+    {
+        f_RepeatTime = f_RepeatTime - TIME_GetDt();
+        if (f_RepeatTime <= 0)
+        {
+            k = i_SelPhoto + MATH_FloatSign(pos.x);
+            if (k < i_PhotoFirst)
+            {
+                k = i_PhotoFirst;
+            }
+            if (k >= i_PhotoFirst + i_PhotoNumber)
+            {
+                k = (i_PhotoFirst + i_PhotoNumber) - 1;
+            }
+            if (k != i_SelPhoto)
+            {
+                i_SelPhoto = k;
+                AI_Execute("INV_manager_MissionPhoto_Album");  // INV_manager_MissionPhoto_Album = 0x4901BB23
+                SND_Request(5, 2176);
+            }
+            f_RepeatTime = 0.5;
+        }
+    }
+    else
+    {
+        f_RepeatTime = 0;
+    }
+    return;
+}
+if (i_Send_State == 0)
+{
+    if (IO_ButtonJustPressed(0))
+    {
+        SND_Request(6, 2176);
+        @o_CadreAlbum OBJ_MorphProgSet(2, 1);
+        @o_PhotoText OBJ_TextSet(4, "");
+        f_Timer = 0.5;
+        i_Send_State = 1;
+        if (i_PhotoType == 100)
+        {
+            MAT_ProSeti(@o_Photo MAT_ProGet(0, 0), 3, 500);
+        }
+    }
+    return;
+}
+if (i_Send_State == 1)
+{
+    if (i_SndProgress == -1)
+    {
+        i_SndProgress = SND_Request(3, 0);
+        SND_PlayLooped(i_SndProgress);
+    }
+    f_Timer = f_Timer - TIME_GetDt();
+    if (f_Timer < 0)
+    {
+        @o_CadreAlbum OBJ_MorphProgSet(2, 0);
+        f_Timer = 0;
+        i_Send_State = 2;
+        if (i_SndProgress != -1)
+        {
+            SND_Destroy(i_SndProgress);
+            i_SndProgress = -1;
+        }
+    }
+    else
+    {
+        @o_CadreAlbum OBJ_MorphProgSet(2, 2 - (f_Timer + f_Timer));
+    }
+    return;
+}
+if (i_Send_State == 2)
+{
+    gen = 0;
+    if (i_SelMission == -1 && i_PhotoType == 100)
+    {
+        i_Locked = 0;
+        if (i_SubMode - 7000 == 0)
+        {
+            i_Aide_Page = 1;
+            i_Mode = 6;
+            return;
+        }
+        pos = cvector(0.5, 0.8, 0);
+        @o_PhotoText OBJ_TextSetExt(5, 2031616 + 21, txt_Gen + 202, pos);
+        OBJ_TextFlagSet(13, 20);
+        OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+        i_Send_State = 5;
+        f_Timer = 0.2;
+        return;
+    }
+    if (i_SelMission == -1 && i_PhotoType == 101)
+    {
+        j = i_SubMode;
+        gen = j * 2 + 908;
+        if (910 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 910);  // univers.oin = 0x71003FF9
+        }
+        if (gen + 1 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], gen + 1);  // univers.oin = 0x71003FF9
+        }
+        if (gen > 0)
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], gen);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            sf = 0;
+        }
+        if (sf)
+        {
+            i_Locked = 0;
+            i_Send_State = 5;
+            OBJ_TextFlagSet(13, 20);
+            OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+            if (j + 894 > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], j + 894);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                sf = 0;
+            }
+            if (sf)
+            {
+                gen = 145;
+                i = 237;
+            }
+            else
+            {
+                if (j + 894 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], j + 894);  // univers.oin = 0x71003FF9
+                }
+                gen = j + 139;
+                i = j + 231;
+            }
+        }
+        else
+        {
+            i_Locked = 1;
+            i_Send_State = 6;
+            i_SelMission = j - 1;
+            if (i_SelMission == 0)
+            {
+                i_SelPhoto = 70;
+            }
+            else
+            {
+                if (i_SelMission == 1)
+                {
+                    i_SelPhoto = 71;
+                }
+                else
+                {
+                    if (i_SelMission == 2)
+                    {
+                        i_SelPhoto = 72;
+                    }
+                    else
+                    {
+                        if (i_SelMission == 3)
+                        {
+                            i_SelPhoto = 74;
+                        }
+                        else
+                        {
+                            i_SelPhoto = 77;
+                        }
+                    }
+                }
+            }
+            i_SelMission = 1;
+            AI_Execute("INV_manager_Mission_Params");  // INV_manager_Mission_Params = 0x49018B78
+            if (j + 894 > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], j + 894);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                sf = 0;
+            }
+            if (j + 894 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], j + 894);  // univers.oin = 0x71003FF9
+            }
+            if (sf)
+            {
+                gen = j + 134;
+                i = 231;
+            }
+            else
+            {
+                gen = j + 129;
+                i = 230;
+            }
+        }
+        pos = cvector(0.5, 0.75, 0);
+        @o_PhotoText OBJ_TextSetExt(5, 2031616 + 21, txt_Mail + gen, pos);
+        k = @o_PhotoText OBJ_TextEffectAdd(8, 5, 0, -1);
+        @o_PhotoText OBJ_TextEffectSetf(k, 750, 1);
+        @o_PhotoText OBJ_TextEffectSetf(k, 751, 0.1);
+        i_SndPhoto1 = @o_PhotoText SND_Request(i, 0);
+        SND_Play(i_SndPhoto1);
+        SND_VolSet(i_SndPhoto1, 0.120000005);
+        time0 = SND_InstanceGetf(i_SndPhoto1, 4116);
+        if (i_Locked)
+        {
+            @o_PhotoText OBJ_TextSetExt(4, 22 + 2031616 + 16777216, txt_Gen + 163, cvector(0.97, 0.84, 0));
+            k = @o_PhotoText OBJ_TextEffectAdd(4, 4, 0, -1);
+            @o_PhotoText OBJ_TextEffectSeti(k, 400, 0);
+            @o_PhotoText OBJ_TextEffectSeti(k, 401, 0xFFFFFFFF);
+            @o_PhotoText OBJ_TextEffectSetf(k, 450, 0.1);
+            @o_PhotoText OBJ_TextEffectSetf(k, 451, MATH_FloatMax(time0, 1) - 0.1);
+        }
+        f_Timer = 0.2;
+        return;
+    }
+    if (i_SelMission == 1)
+    {
+        AI_Execute("INV_manager_Mission_Init");  // INV_manager_Mission_Init = 0x4901874A
+        return;
+    }
+    if (i_SelMission == 2)
+    {
+        k = 0;
+        if (i_SubMode == 1)
+        {
+            k = 1;
+            if (2187 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2187);  // univers.oin = 0x71003FF9
+            }
+            if (1582 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1582);  // univers.oin = 0x71003FF9
+            }
+            i_SubMode = 0;
+            AI_Execute("INV_manager_Mission_Init");  // INV_manager_Mission_Init = 0x4901874A
+            return;
+        }
+        SAVE_PhotoDel(i_SelPhoto);
+        @"univers.oin" ai_Photos[i_SelPhoto] = 0;  // univers.oin = 0x71003FF9
+        i_SndPhoto1 = @o_PhotoText SND_Request(k + 61, 0);
+        SND_Play(i_SndPhoto1);
+        SND_VolSet(i_SndPhoto1, 0.120000005);
+        @o_PhotoText OBJ_TextSetExt(5, 2031616 + 16, txt_ReportGen + k + 93, av_PosPhotos[5]);
+        OBJ_TextFlagSet(13, 20);
+        OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+        i_Locked = 0;
+        i_Send_State = 3;
+        f_Timer = 0.2;
+        return;
+    }
+    if (i_SelMission == 4)
+    {
+        gen = i_PhotoMaxNumber - i_PhotoNumber;
+        if (i_SelAnimalCollect == 0 && i_PhotoNumber == 1)
+        {
+            i_SndPhoto1 = @o_PhotoText SND_Request(50, 0);
+        }
+        else
+        {
+            i_SndPhoto1 = @o_PhotoText SND_Request(i_SelAnimal + 100, 0);
+        }
+        code = -1;
+        if (i_SndPhoto1 == -1)
+        {
+            code = MATH_RandInt(0, 16) + 1;
+            if (code > 3)
+            {
+                code = code + 1;
+            }
+            i_SndPhoto1 = @o_PhotoText SND_Request(code + 30, 0);
+        }
+        SND_InstanceSetf(i_SndPhoto1, 4114, 0.5);
+        SND_Play(i_SndPhoto1);
+        SND_VolSet(i_SndPhoto1, 0.120000005);
+        if (SND_VolGet(i_SndPhoto1) < 0.2)
+        {
+            SND_VolSet(i_SndPhoto1, 0.8);
+        }
+        time0 = SND_InstanceGetf(i_SndPhoto1, 4116);
+        k = 5;
+        if (i_SelAnimalCollect == 0 && i_PhotoNumber == 1)
+        {
+            code = 180;
+        }
+        else
+        {
+            if (code == -1)
+            {
+                code = i_SelAnimal + 65;
+            }
+            else
+            {
+                code = code + 160;
+            }
+        }
+        @o_PhotoText OBJ_TextSetExt(k, 1507328 + 16, txt_ReportAnimals + code, cvector(0.1, 0.24, 0));
+        i = @o_PhotoText OBJ_TextEffectAdd(8, k, 0, -1);
+        @o_PhotoText OBJ_TextEffectSetf(i, 750, -0.02);
+        @o_PhotoText OBJ_TextEffectSetf(i, 751, 0.02);
+        @o_PhotoText OBJ_TextEffectSetf(i, 752, 0.5);
+        time1 = @o_PhotoText OBJ_TextLength(k) * 0.02;
+        @o_PhotoText OBJ_TextSetExt(4, 22 + 1024 + 2031616 + 16777216, txt_Gen + 163, cvector(0.95, 0.84, 0));
+        if (i_Fric2Add)
+        {
+            k = @o_PhotoText OBJ_TextLength(0);
+            @o_PhotoText OBJ_TextInsert(0, 0, "    ");
+            @o_PhotoText OBJ_TextFloatInsert(0, 0, i_Fric2Add, 0);
+            @o_PhotoText OBJ_TextInsert(0, 0, " ");
+            @o_PhotoText OBJ_TextInsert(0, 0, txt_Object + 34);
+            k = @o_PhotoText OBJ_TextLength(0) - k;
+            @o_PhotoText OBJ_TextPageSet(0, 1, k - 1, 1, -1);
+            @o_PhotoText OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+            @o_PhotoText OBJ_TextAlign(0, 0, -1, 1);
+        }
+        i_SmallTransfert = 1;
+        i_FricWithPerso = 14;
+        f_PogneAppearTimeFixed = 0.5;
+        if (time0 > time1)
+        {
+            f_PogneAppearTimeFixed = (time0 - time1) + f_PogneAppearTimeFixed;
+        }
+        f_PogneDelay = time1 + 0.6;
+        AI_Execute("INV_manager_Pognes_Init");  // INV_manager_Pognes_Init = 0x4901C2DF
+        i_Send_State = 3;
+        f_Timer = 0.2;
+    }
+    return;
+}
+if (i_Send_State == 3)
+{
+    f_Timer = f_Timer - TIME_GetDt();
+    if (f_Timer < 0)
+    {
+        f_Timer = 0;
+    }
+    blend = 1 - (f_Timer * 5);
+    pos = av_PosPhotos[1];
+    pos.x = pos.x - blend;
+    @o_PhotoText OBJ_TextPivotSet(1, pos);
+    pos = av_PosPhotos[7];
+    pos.x = (blend + blend) + pos.x;
+    @o_Photo OBJ_PosSet(pos);
+    pos = av_PosPhotos[8];
+    pos.x = pos.x - (blend * 15);
+    @o_CadrePhotoSolo OBJ_PosSet(pos);
+    if (i_Fric2Add)
+    {
+        AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+    }
+    if (f_Timer == 0)
+    {
+        if (i_Fric2Add)
+        {
+            f_Timer = 2;
+        }
+        if (i_SelMission == 4)
+        {
+            i_Send_State = 4;
+        }
+        else
+        {
+            i_Locked = 0;
+            i_Send_State = 5;
+        }
+    }
+    return;
+}
+if (i_Send_State == 4)
+{
+    if (IO_ButtonJustPressed(0) || IO_ButtonJustPressed(3) || !i_Fric2Add)
+    {
+        SND_Request(6, 2176);
+        @o_PhotoText OBJ_TextEffectSeti(1, -1, 5);
+        @o_PhotoText OBJ_TextFlagSet(4, 22);
+        k = @o_PhotoText OBJ_TextEffectAdd(4, 4, 0, -1);
+        @o_PhotoText OBJ_TextEffectSeti(k, 400, 0xFF000000);
+        @o_PhotoText OBJ_TextEffectSeti(k, 401, 0xFFFFFFFF);
+        @o_PhotoText OBJ_TextEffectSetf(k, 450, 0.5);
+        @o_CadreAlbum OBJ_MorphProgSet(1, 1);
+        f_PogneAppearTime = 0.00001;
+        AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+        i_Send_State = 5;
+        return;
+    }
+    if (f_PogneAppearTime == 0)
+    {
+        if (i_SndPognes == -1)
+        {
+            i_SndPognes = SND_Request(4, 0);
+            SND_PlayLooped(i_SndPognes);
+        }
+        if (i_Fric2Add)
+        {
+            f_Timer = f_Timer - TIME_GetDt();
+            if (f_Timer <= 0)
+            {
+                k = i_Fric2Add;
+            }
+            else
+            {
+                blend = TIME_GetDt() / (f_Timer * 0.8);
+                k = blend * i_Fric2Add;
+            }
+            i_Fric2Add = i_Fric2Add - k;
+            @"univers.oin" f_sally_fric = @"univers.oin" f_sally_fric + k;  // univers.oin = 0x71003FF9
+        }
+    }
+    AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+    blend = @o_CadrePognes OBJ_MorphProgGet(0);
+    @o_CadreAlbum OBJ_MorphProgSet(1, 1 - blend);
+    return;
+}
+if (i_Send_State == 5)
+{
+    if (i_Fric2Add)
+    {
+        if (i_SndPognes == -1)
+        {
+            i_SndPognes = SND_Request(4, 0);
+            SND_PlayLooped(i_SndPognes);
+        }
+        f_Timer = f_Timer - TIME_GetDt();
+        if (f_Timer <= 0)
+        {
+            k = i_Fric2Add;
+        }
+        else
+        {
+            blend = TIME_GetDt() / (f_Timer * 0.8);
+            k = blend * i_Fric2Add;
+        }
+        i_Fric2Add = i_Fric2Add - k;
+        @"univers.oin" f_sally_fric = @"univers.oin" f_sally_fric + k;  // univers.oin = 0x71003FF9
+        AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+    }
+    else
+    {
+        if (i_SndPognes != -1)
+        {
+            SND_Destroy(i_SndPognes);
+            i_SndPognes = -1;
+        }
+    }
+    if (IO_ButtonJustPressed(3) && i_Locked == 0)
+    {
+        if (i_SndPhoto1 != -1)
+        {
+            SND_Destroy(i_SndPhoto1);
+            i_SndPhoto1 = -1;
+        }
+        @o_CadrePognes OBJ_FlagInvisibleSet(1);
+        SND_Request(7, 2176);
+        if (i_SndPognes != -1)
+        {
+            SND_Destroy(i_SndPognes);
+            i_SndPognes = -1;
+        }
+        @"univers.oin" f_sally_fric = @"univers.oin" f_sally_fric + i_Fric2Add;  // univers.oin = 0x71003FF9
+        i_Fric2Add = 0;
+        i_AskExit = 1;
+        return;
+    }
+    if (IO_ButtonJustPressed(0) && i_Locked)
+    {
+        if (i_SndPhoto1 != -1)
+        {
+            SND_Destroy(i_SndPhoto1);
+            i_SndPhoto1 = -1;
+        }
+        @o_CadrePognes OBJ_FlagInvisibleSet(1);
+        SND_Request(6, 2176);
+        i_Locked = 0;
+        if (i_AnimalReward)
+        {
+            i_Locked = 1;
+        }
+        if (i_SndPognes != -1)
+        {
+            SND_Destroy(i_SndPognes);
+            i_SndPognes = -1;
+        }
+        @"univers.oin" f_sally_fric = @"univers.oin" f_sally_fric + i_Fric2Add;  // univers.oin = 0x71003FF9
+        i_Fric2Add = 0;
+        i_Fric2AddInit = 0;
+        if (i_AnimalReward == 2)
+        {
+            i_Mode = 25;
+            AI_Execute("INV_manager_MissionPhoto_Exit");  // INV_manager_MissionPhoto_Exit = 0x4901B295
+            return;
+        }
+        AI_Execute("INV_manager_Mission_Init");  // INV_manager_Mission_Init = 0x4901874A
+        return;
+    }
+}
+if (i_Send_State == 6)
+{
+    if (@o_PhotoText OBJ_TextEffectGeti(-1, 4) == -1)
+    {
+        i_Send_State = 5;
+    }
+}
+return;

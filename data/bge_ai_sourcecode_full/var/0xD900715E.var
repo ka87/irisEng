@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_desactive_ma_colmap = 1;  // flags 0xC0E0
+int des_o_SF = 2719;  // flags 0x3DCC
+float des_f_pont_length = 9.0;
+float des_f_max_verin_length;
+object des_colmap = "LD_OBJ_passerelle_5_1_iCOL_tombe.gao";  // LD_OBJ_passerelle_5_1_iCOL_tombe.gao = 0xD9007159
+float f_temp_mort_avant_de_tomber = 1.0;
+object des_o_wp_limit_pont = "LD_OBJ_passerelle_5_1_WP.gao";  // LD_OBJ_passerelle_5_1_WP.gao = 0xD9007160

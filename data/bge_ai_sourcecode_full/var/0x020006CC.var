@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_fight = 1;  // flags 0xFFF2
+float des_f_idealzangle = 0.20000000298023224;  // flags 0xFFF9
+int des_i_calc_vis = 1;  // flags 0xFFFC
+float des_f_focale = 1.399999976158142;  // flags 0xFF11
+object des_o_actor_detected = "_PJ_Camera.gao";  // flags 0xFF00; _PJ_Camera.gao = 0x71003F56
+int des_i_mode = 4;  // flags 0xFF00
+float des_f_idealdist = 6.0;  // flags 0xFF00
+float des_f_trans_factor = 5.0;  // flags 0xFF00
+object des_o_actor_sight = "_PJ_Militaire.gao";  // flags 0xFF00; _PJ_Militaire.gao = 0x7100596B
+int des_i_axis_sens = 10;  // flags 0xFF00
+int des_i_user_to_mario;  // flags 0xFF59
+int des_i_user_ctrl = 1;  // flags 0xFF62
+int des_i_user_cut = 1;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_test_actor = "PNJ_Aracnoblast.gao";  // flags 0x7400; PNJ_Aracnoblast.gao = 0x72000F36
+float des_f_speed = 1800.0;  // flags 0x6961
+object des_o_start_wp = "PNJ_Aracnoblast.gao";  // flags 0x5F69; PNJ_Aracnoblast.gao = 0x72000F36
+saveal reinit private object des_o_target = "LD_explose_2.gao";  // flags 0x0065; LD_explose_2.gao = 0xC100BC3C
+int des_SF_done = 2620;

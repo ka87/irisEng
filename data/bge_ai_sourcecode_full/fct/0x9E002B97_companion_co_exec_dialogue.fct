@@ -1,0 +1,308 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tmes_rec;
+int ti_ind_text;
+int ti_ind_temp;
+object BoardPanel;
+int ti_condition;
+int i_test;
+int ti_SF;
+object to_obj;
+object to_sally;
+
+if (co_current_mode == 11)
+{
+    return;
+}
+if (m_dial_recieved_msg.msg_id == 10 && co_current_mode != 14)
+{
+    i_dialog_mode_ini = 0;
+    i_crypt_action = 0;
+    @"GST_Global.gao" i_mise_a_jour_des_SF = 1;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_compagnon_qui_parle = des_i_friend;
+    ti_ind_temp = 0;
+    while (ti_ind_temp < @"GST_Global.gao" i_optim_nb_dialogue + @"GST_Global.gao" i_optim_nb_avancement)
+    {
+        to_obj = @"GST_Global.gao" ao_optim_dialogue[ti_ind_temp];
+        @to_obj OBJ_FlagsControlSet(0, 2097152 + 4194304);
+        ti_ind_temp++;
+    }
+    ti_ind_temp = 0;
+    while (ti_ind_temp < 5)
+    {
+        ai_start_positions[ti_ind_temp] = ai_current_positions[ti_ind_temp];
+        ti_ind_temp++;
+    }
+    i_dialog_mode_ini = 1;
+}
+else
+{
+    if (m_dial_recieved_msg.msg_id == 20)
+    {
+        i_dialog_position = m_dial_recieved_msg.msg_float1;
+        i_dialog_consequence = m_dial_recieved_msg.msg_float2;
+        i_crypt_action = i_dialog_consequence & 255;
+        i_crypt_val1 = i_dialog_consequence & 65280 >> 8;
+        i_crypt_val2 = i_dialog_consequence & 16711680 >> 16;
+        i_crypt_val3 = i_dialog_consequence & 0xFF000000 >> 24;
+        if (i_crypt_action == 255)
+        {
+            ti_ind_text = i_dialog_position;
+            while (ti_ind_text < 4)
+            {
+                ai_current_positions[ti_ind_text] = ai_current_positions[ti_ind_text + 1];
+                ti_ind_text++;
+            }
+            ai_current_positions[ti_ind_text] = -1;
+            ti_ind_temp = i_dialog_position;
+            while (ti_ind_temp < 4)
+            {
+                ai_start_positions[ti_ind_temp] = ai_start_positions[ti_ind_temp + 1];
+                ti_ind_temp++;
+            }
+            ai_start_positions[ti_ind_temp] = -1;
+        }
+        else
+        {
+            if (i_crypt_action == 254 || i_crypt_action == 253)
+            {
+                ti_ind_text = 0;
+                while (ti_ind_text < 10)
+                {
+                    BoardPanel = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+                    @BoardPanel g_int_598[ti_ind_text] = 0;  // 0x6C00AD8C +0x598 = ai_dialog_consequences
+                    ai_consequences[ti_ind_text] = 0;
+                    ti_ind_text++;
+                }
+                ti_ind_temp = 0;
+                while (ti_ind_temp < 5)
+                {
+                    ai_current_positions[ti_ind_temp] = -1;
+                    ti_ind_temp++;
+                }
+            }
+            else
+            {
+                i_test = 0;
+                if (i_crypt_action != -1)
+                {
+                    ti_condition = ai_conditions[i_crypt_action];
+                }
+                else
+                {
+                    ti_condition = -1;
+                }
+                if (ti_condition != -1)
+                {
+                    if (ti_condition > 10000)
+                    {
+                        if (ti_condition - 10000 > 0)
+                        {
+                            i_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_condition - 10000);  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            i_test = 0;
+                        }
+                        if (!i_test)
+                        {
+                            i_test = 1;
+                        }
+                        else
+                        {
+                            i_test = 0;
+                        }
+                    }
+                    else
+                    {
+                        if (ti_condition > 0)
+                        {
+                            i_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_condition);
+                        }
+                        else
+                        {
+                            i_test = 0;
+                        }
+                    }
+                }
+                else
+                {
+                    i_test = 1;
+                }
+                if (i_test)
+                {
+                    ai_current_positions[i_dialog_position] = i_crypt_action;
+                }
+                else
+                {
+                    ti_ind_text = i_dialog_position;
+                    while (ti_ind_text < 4)
+                    {
+                        ai_current_positions[ti_ind_text] = ai_current_positions[ti_ind_text + 1];
+                        ti_ind_text++;
+                    }
+                    ai_current_positions[4] = -1;
+                }
+                ai_start_positions[i_dialog_position] = i_crypt_action;
+                if (i_crypt_val1)
+                {
+                    i_crypt_val1--;
+                    i_test = 0;
+                    if (i_crypt_val2 != -1)
+                    {
+                        ti_condition = ai_conditions[i_crypt_val2];
+                    }
+                    else
+                    {
+                        ti_condition = -1;
+                    }
+                    if (ti_condition != -1)
+                    {
+                        if (ti_condition > 10000)
+                        {
+                            if (ti_condition - 10000 > 0)
+                            {
+                                i_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_condition - 10000);
+                            }
+                            else
+                            {
+                                i_test = 0;
+                            }
+                            if (!i_test)
+                            {
+                                i_test = 1;
+                            }
+                            else
+                            {
+                                i_test = 0;
+                            }
+                        }
+                        else
+                        {
+                            if (ti_condition > 0)
+                            {
+                                i_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_condition);
+                            }
+                            else
+                            {
+                                i_test = 0;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        i_test = 1;
+                    }
+                    if (i_test)
+                    {
+                        ai_current_positions[i_crypt_val1] = i_crypt_val2;
+                        ti_ind_text = 0;
+                        while (ti_ind_text < i_crypt_val1)
+                        {
+                            if (ai_current_positions[ti_ind_text] == -1)
+                            {
+                                ti_ind_temp = ti_ind_text;
+                                while (ti_ind_temp < 4)
+                                {
+                                    ai_current_positions[ti_ind_temp] = ai_current_positions[ti_ind_temp + 1];
+                                    ti_ind_temp++;
+                                }
+                                ai_current_positions[4] = -1;
+                            }
+                            ti_ind_text++;
+                        }
+                    }
+                    else
+                    {
+                        ti_ind_text = i_crypt_val1;
+                        while (ti_ind_text < 4)
+                        {
+                            ai_current_positions[ti_ind_text] = ai_current_positions[ti_ind_text + 1];
+                            ti_ind_text++;
+                        }
+                        ai_current_positions[4] = -1;
+                    }
+                    ai_start_positions[i_crypt_val1] = i_crypt_val2;
+                }
+            }
+        }
+    }
+}
+if (i_dialog_mode_ini)
+{
+    if ((@"univers.oin" objet_inventaire[8][30] || @"univers.oin" objet_inventaire[8][23]) && ACT_ActionGet() < 200 && !@"_PJ_Sally.gao" i_sally_est_force_accroupi_ol)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (2794 > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2794);
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (!ti_SF && @"univers.oin" world_ID != 62)
+        {
+            if (906 > 0)
+            {
+                if (906 >= 10000)
+                {
+                    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 906 - 10000);
+                }
+                else
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 906);
+                }
+            }
+        }
+        else
+        {
+            if (906 > 0)
+            {
+                if (906 >= 10000)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 906 - 10000);
+                }
+                else
+                {
+                    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 906);
+                }
+            }
+        }
+    }
+    else
+    {
+        if (906 > 0)
+        {
+            if (906 >= 10000)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 906 - 10000);
+            }
+            else
+            {
+                ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 906);
+            }
+        }
+    }
+    @"GST_Global.gao" o_compagnon_talk = OBJ_Me();
+    i_dialog_mode_ini = 0;
+    i_way_force_recompute = 1;
+    f_speak_back = AI_TrackGet(2);
+    co_old_mode = co_current_mode;
+    @"GST_Board_panel.gao" o_dialogue_actor = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+    f_dialog_time_start = TIME_Get();
+    AI_TrackChange(2, "companion_co_action_parle");  // companion_co_action_parle = 0x9E0006E0
+    return;
+}
+if (i_crypt_action == 254 || i_crypt_action == 253)
+{
+    i_crypt_action = 0;
+    i_interdit_action = 0;
+    tmes_rec.msg_id = 0;
+    tmes_rec.msg_float2 = 0;
+    am_recieved[0] = tmes_rec;
+    co_current_mode = co_old_mode;
+    f_time = TIME_Get();
+    AI_TrackChange(2, f_speak_back);
+}

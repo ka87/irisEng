@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+}
+if (OBJ_CapaTest(256))
+{
+    AI_TrackCurChangeNow("Caisse_Man_grille_CMG_mode_bascule");   // Caisse_Man_grille_CMG_mode_bascule = 0x72002912
+}

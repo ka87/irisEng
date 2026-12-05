@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+// declaration order: 1 8 5 2 22 23 14 6 9 12 3 17 15 10 18 13 20 19 4 24 21 16 11 7
+
+object des_o_gaomat;  // flags 0x0008
+float des_f_Radius = 20.0;
+float des_f_Offset = 0.20000000298023224;
+object des_o_aircraft;
+float des_f_DureeColor = 2.0;
+private float f_durreColor;
+private int b_aircraftpass;  // flags 0x0003
+color des_c_color1 = 0xFFFFFFFF;
+color des_c_color2 = 0xFFFFFFFF;
+int des_i_TestCol;  // flags 0x0002
+int des_i_canmove;  // flags 0x0002
+int des_i_Type;  // flags 0x0002
+float des_f_Extrude = 1.0;
+float des_f_Angle;
+int des_i_Number = 1;
+int des_i_clignote;  // flags 0x0002
+float des_f_time_init;
+float des_f_freq;
+float des_f_speed_clignote = 8.0;
+private float f_time_cur;
+private int i_idhalo = -1;
+private int i_mode;
+private int c_color;
+private object ao_obj[20];
+
+function track0 = "SFX_HaloSimpleCasa1_init";  // SFX_HaloSimpleCasa1_init = 0xE8001A42

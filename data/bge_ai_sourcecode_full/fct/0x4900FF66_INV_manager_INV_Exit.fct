@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+if (SND_TrackStatusGet(1040))
+{
+    SND_Destroy(i_SecundoVoice);
+    i_SecundoVoice = -1;
+}
+VIEW_ForceNoFog(0);
+IO_JoyFreeze(i_JoyBlocage);
+@o_Jauge OBJ_PosSet(v_Jauge_SavePos);
+for (i = 0; i < 4; i++)
+{
+    @o_Jauge OBJ_MorphProgSet(i, af_Jauge_SaveProg[i]);
+    @o_Jauge OBJ_MorphFactorSet(i, af_Jauge_SaveFactor[i]);
+}
+@o_Jauge OBJ_MorphProgSet(4, 0.0);
+@o_Jauge MAT_MT_EnableLevel(0, 0, 1);
+@o_Jauge MAT_MT_EnableLevel(1, 0, 1);
+@"INV_reference_WP.gao" GRP_FlagInvisibleSet(1);  // INV_reference_WP.gao = 0x620013B8
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+@o_Photo OBJ_FlagInvisibleSet(1);
+if (i_Allocated)
+{
+    i_Allocated = 0;
+    i = 1;
+    while (i < 16)
+    {
+        if (ao_Case[i] != 0)
+        {
+            @ao_Case[i] OBJ_Destroy();
+            ao_Case[i] = 0;
+        }
+        i++;
+    }
+}
+push(0);
+push(-1);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+for (local_int_4 = 0; local_int_4 < 8; local_int_4++)
+{
+    if (@"INV_manager.gao" ao_GameText[local_int_4])  // INV_manager.gao = 0x4900FDB4
+    {
+        local_object_8 = @"INV_manager.gao" ao_GameText[local_int_4];  // INV_manager.gao = 0x4900FDB4
+        @local_object_8 OBJ_FlagInvisibleSet(0);
+    }
+}
+@o_Photo OBJ_PosSet(cvector(-10.0, -10.0, -10.0));
+i_Mode = 0;
+i_CineMode = 0;
+i_Exit = 0;
+i_OpeningMode = 0;
+i_OpeningParamInt = -1;
+AI_TrackCurChange("INV_manager_INV_InitFirstTrame");  // INV_manager_INV_InitFirstTrame = 0x4900FE1F
+OBJ_FlagInactiveSet(1);

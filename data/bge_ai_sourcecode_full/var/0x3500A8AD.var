@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+save private int des_i_SPFlag_associe_vrai = 2261;  // flags 0x001F
+reinit private int des_i_cine_type = 7;  // flags 0x0025
+saveal reinit private object des_o_actor_capa1 = "DEC_00_01_ecran_clavier_WP.gao";  // flags 0x006B; DEC_00_01_ecran_clavier_WP.gao = 0xD90071FB
+saveal reinit private int des_i_blocage_joy = 1;
+saveal reinit private int des_i_SndMdf_Ambiance;  // flags 0x007F
+private float des_f_aire_visibilite;  // flags 0x0085
+int des_i_specialFlag_test2 = 2044;

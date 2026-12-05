@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main;
+
+if (i_current_mode != 2)
+{
+    i_init_look = 1;
+    if (i_current_mode == 32)
+    {
+        if (i_look_enterprise_photo)
+        {
+            i_look_enterprise_photo = 0;
+            OBJ_CapaSet(0, 1024);
+            @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+            AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+        }
+        else
+        {
+            i_look_enterprise_photo = 1;
+            if (@"univers.oin" objet_inventaire[8][0])  // univers.oin = 0x71003FF9
+            {
+                i_look_info_on = 1;
+            }
+            to_main = AI_MainActorGet(0);
+            v_look_before_inv = @to_main OBJ_SightGet();
+            @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        }
+    }
+    else
+    {
+        if (i_current_mode == 64)
+        {
+            if (i_look_aircraft_photo)
+            {
+                i_look_aircraft_photo = 0;
+                OBJ_CapaSet(0, 1024);
+                @"_PJ_Camera_Speciale.gao" i_special_exit = 1;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+            }
+            else
+            {
+                i_look_aircraft_photo = 1;
+                if (@"univers.oin" objet_inventaire[8][0])  // univers.oin = 0x71003FF9
+                {
+                    i_look_info_on = 1;
+                }
+                to_main = AI_MainActorGet(0);
+                v_look_before_inv = @to_main OBJ_SightGet();
+                @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+            }
+        }
+        else
+        {
+            if (@"_PJ_Sally.gao" ACT_CustomBitTest(8))  // _PJ_Sally.gao = 0x71003F5A
+            {
+                to_main = AI_MainActorGet(0);
+                v_look_before_inv = @to_main OBJ_SightGet();
+                @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                if (to_main == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    @"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+                }
+                AI_TrackChange(2, "board_panel_bp_mode_look");  // board_panel_bp_mode_look = 0x6C00AD93
+            }
+        }
+    }
+    returntrack;
+}
+else
+{
+    AI_Execute("board_panel_bp_exec_look_reset");  // board_panel_bp_exec_look_reset = 0x9E00008A
+    AI_TrackChange(2, "board_panel_bp_mode_normal");  // board_panel_bp_mode_normal = 0x6C00AD9C
+    returntrack;
+}

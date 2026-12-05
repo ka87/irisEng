@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_mode_de_deplacement = 1;  // flags 0x2061
+object o_cases_interrupteurs[5] = ("OBJ_ascenseur_vers_lune_inter_D.gao", "OBJ_ascenseur_vers_lune_inter_G.gao", "OBJ_ascenseur_vers_lune_inter_fake.gao", nobody, nobody);  // OBJ_ascenseur_vers_lune_inter_D.gao = 0xC10138A2; OBJ_ascenseur_vers_lune_inter_G.gao = 0xC10138A1; OBJ_ascenseur_vers_lune_inter_fake.gao = 0xC1013933

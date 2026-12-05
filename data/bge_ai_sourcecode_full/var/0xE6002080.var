@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_o_BV_tolerance = "ZONE_Cyc_Toler.gao";  // ZONE_Cyc_Toler.gao = 0x72004843
+float des_f_speedrotation = 1.0;
+float des_f_speedtrans = 1.0;
+float des_f_timeattend = 1.2000000476837158;
+object des_o_objapparition = "PNJ_Cyclopeus_WP_Chute.gao";  // PNJ_Cyclopeus_WP_Chute.gao = 0x100008FD
+float des_f_lenray = 10.0;
+float des_f_distfight = 8.0;
+float des_f_maxspeed = 2.0;
+object des_o_objectposinit = "WP_Att_Cylcopeus.gao";  // WP_Att_Cylcopeus.gao = 0x5E0063D8
+int SF_je_suis_mort = 2005;
+float des_f_timeshoot = 2.0;
+float des_f_distdetect = 7.5;
+object des_o_objlimit = "ZONE_Cyclopeus.gao";  // ZONE_Cyclopeus.gao = 0x10003B86

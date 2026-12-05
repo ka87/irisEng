@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_main_actor = AI_MainActorGet(0);
+AI_Execute("Arac_Walking_AW_exec_get_beluga");  // Arac_Walking_AW_exec_get_beluga = 0x72005A69

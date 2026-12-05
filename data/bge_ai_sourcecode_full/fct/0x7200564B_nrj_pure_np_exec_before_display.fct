@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+c_base_constant_1 = MAT_ConstantGet(1);
+MAT_ConstantSet(COLOR_Blend(0, c_base_constant_1, OBJ_ZoomGet()), 1);

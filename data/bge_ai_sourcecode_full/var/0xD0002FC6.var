@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int i_Mission_ID = 2;
+int i_Photo2_ID = 21;
+int i_Photo1_ID = 12;
+int SF_a_passer_a_vrai = 1573;

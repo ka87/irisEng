@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (2007 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2007);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    AI_TrackCurChangeNow("TeteMonstro_01_04_perle1");   // TeteMonstro_01_04_perle1 = 0x3D00472A
+}
+f_prog = 1;
+AI_TrackCurChangeNow("TeteMonstro_01_04_loop");   // TeteMonstro_01_04_loop = 0x3D004243

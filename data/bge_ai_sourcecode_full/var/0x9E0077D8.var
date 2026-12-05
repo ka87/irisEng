@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object object_a_activer[5] = ("DEC_6_12_gyro.gao", "DETECT_Gyro_Off_Spoon_joue.gao", nobody, nobody, nobody);  // DEC_6_12_gyro.gao = 0x43000979; DETECT_Gyro_Off_Spoon_joue.gao = 0x9E0077D7
+optim int rend_invisible_aussi = 1;
+int SF_activation = 12255;
+int i_active_ou_desactive = 2;

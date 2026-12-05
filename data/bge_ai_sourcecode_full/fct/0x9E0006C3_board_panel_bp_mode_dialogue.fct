@@ -1,0 +1,221 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_icone;
+vector tv_pos;
+vector tv_pos_cadre;
+vector tv_joy;
+int ti_SF;
+int tii;
+vector v;
+vector vmax;
+
+i_current_mode = 8;
+ti_ind = 0;
+if (@"_PJ_Sally.gao" current_pm_mode == 4)  // _PJ_Sally.gao = 0x71003F5A
+{
+    OBJ_CustomBitsSet(1024, 0);
+}
+if (OBJ_CustomBitsTest(1024))
+{
+    return;
+}
+@"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+if (i_dialog_phase == 1)
+{
+    if (i_dialog_init_choix)
+    {
+        OBJ_TextSetExt(26, 1507328 + 21, at_actions[18], cvector(0.195, 0.295, 5) + cvector(0, -0.02, 0.05));
+        i_dialog_page_actu = 0;
+        i_dialog_ind_questions_max = 4;
+        i_dialog_act_pos = -1;
+        ti_ind = 0;
+        vmax = cvector(-1, 0, 0);
+        while (ti_ind < 5)
+        {
+            if (ai_dialog_consequences[ti_ind] && (!i_dialog_1_question || ti_ind <= 0))
+            {
+                OBJ_TextSet(ai_ind_dialog_phr[ti_ind], "");
+                OBJ_TextInsert(ai_ind_dialog_phr[ti_ind], -1, at_dialog_questions[ti_ind]);
+                OBJ_TextSetExt(ai_ind_dialog_phr[ti_ind], 1441792 + 16, "", cvector(0.04, 0.4, 0) + cvector(0.04, vmax.y, 0));
+                tii = OBJ_TextEffectAdd(8, ai_ind_dialog_phr[ti_ind], 0, -1);
+                OBJ_TextEffectSetf(tii, 750, 0.3);
+                OBJ_TextEffectSetf(tii, 751, 0.3);
+                OBJ_TextEffectSetf(tii, 752, 0.2 * ti_ind);
+                v = OBJ_TextSizeGet(ai_ind_dialog_phr[ti_ind], 0, -1);
+                if (v.x == 0)
+                {
+                    DBG_Error("HOLA malheureux; Call 192");
+                }
+                if (v.x > vmax.x)
+                {
+                    vmax.x = v.x;
+                }
+                vmax.y += v.y + 0.01;
+                if (ai_dialog_grisage[ti_ind] > 0)
+                {
+                    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ai_dialog_grisage[ti_ind]);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    ti_SF = 0;
+                }
+                if (ti_SF)
+                {
+                    OBJ_TextColorSet(ai_ind_dialog_phr[ti_ind], 0, -1, 0xFF6F6F6F);
+                }
+                else
+                {
+                    if (i_dialog_act_pos == -1)
+                    {
+                        i_dialog_act_pos = ti_ind;
+                    }
+                }
+            }
+            else
+            {
+                i_dialog_ind_questions_max--;
+                OBJ_TextSet(ai_ind_dialog_phr[ti_ind], "");
+            }
+            ti_ind++;
+        }
+        if (vmax.x > 0)
+        {
+            OBJ_TextFlagSet(ai_ind_dialog_phr[0], 16 + 256);
+            OBJ_TextFrameSet(ai_ind_dialog_phr[0], 9, 32);
+            OBJ_TextFrameBorderSet(ai_ind_dialog_phr[0], 0.015);
+            OBJ_TextFrameColorSet(ai_ind_dialog_phr[0], 0xFFFFFFFF);
+            OBJ_TextFramePosSet(ai_ind_dialog_phr[0], cvector(-0.05, 0, 0), vmax);
+        }
+        if (929 > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 929);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF)
+        {
+            OBJ_TextSet(ai_ind_dialog_phr[i_dialog_ind_questions_max], "");
+            i_dialog_ind_questions_max--;
+        }
+        i_dialog_init_choix = 0;
+        if (i_dialog_act_pos == -1)
+        {
+            i_dialog_act_pos = 0;
+        }
+        OBJ_TextSetExt(22, 1245184 + 18, "\\p16\\0", cvector(0, 0, 0));
+    }
+    tv_joy = IO_JoyGetMove();
+    if (MATH_AbsFloat(tv_joy.y) > 0.35)
+    {
+        if (TIME_Elapsed(Gen_Time, 0.35))
+        {
+            if (tv_joy.y < -0.5)
+            {
+                Gen_Time = TIME_Get();
+                i_dialog_act_pos++;
+                if (i_dialog_act_pos > i_dialog_ind_questions_max)
+                {
+                    i_dialog_act_pos = i_dialog_ind_questions_max;
+                }
+            }
+            else
+            {
+                if (tv_joy.y > 0.5)
+                {
+                    Gen_Time = TIME_Get();
+                    i_dialog_act_pos--;
+                    if (i_dialog_act_pos < 0)
+                    {
+                        i_dialog_act_pos = 0;
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        Gen_Time = TIME_Get() - 200;
+    }
+    v = OBJ_TextSizeGet(22, 0, 1) - OBJ_TextSizeGet(ai_ind_dialog_phr[i_dialog_act_pos], 0, -1);
+    v.y = MATH_FloatMax(0, v.y) / 2;
+    vmax = OBJ_TextPivotGet(ai_ind_dialog_phr[i_dialog_act_pos]);
+    vmax.x += 0.045 - 0.055;
+    vmax.y -= v.y;
+    OBJ_TextPivotSet(22, vmax);
+}
+else
+{
+    if (i_dialog_phase == 2)
+    {
+        i_dialog_init_choix = 1;
+        OBJ_TextSet(ai_ind_dialog_phr[1], "");
+        OBJ_TextSet(ai_ind_dialog_phr[2], "");
+        OBJ_TextSet(ai_ind_dialog_phr[3], "");
+        OBJ_TextSet(ai_ind_dialog_phr[4], "");
+        OBJ_TextSet(22, "");
+        i_dialog_phase = 3;
+        i_dialog_page_actu = 0;
+        i_dialog_page_nb = 0;
+    }
+    else
+    {
+        if (i_dialog_phase == 3)
+        {
+            if (i_dialog_init_choix)
+            {
+                i_dialog_init_choix = 0;
+                OBJ_TextCharSet(0, 0, 0);
+                OBJ_TextSet(ai_ind_dialog_phr[0], at_dialog_reponses[i_dialog_act_pos]);
+                if (i_dialog_page_actu == 0)
+                {
+                    i_dialog_page_nb = OBJ_TextCountMark(ai_ind_dialog_phr[0], 0, -1, 15) - 1;
+                }
+                else
+                {
+                    ti_ind = i_dialog_page_actu;
+                    while (ti_ind)
+                    {
+                        OBJ_TextDelete(ai_ind_dialog_phr[0], 0, -25);
+                        OBJ_TextPosSet(ai_ind_dialog_phr[0], 0, -1, cvector(0, 0, 0));
+                        ti_ind--;
+                    }
+                }
+                if (OBJ_TextCountMark(ai_ind_dialog_phr[0], 0, -1, 15))
+                {
+                    OBJ_TextDelete(ai_ind_dialog_phr[0], -65, -1);
+                }
+                ti_ind = OBJ_TextCountMark(ai_ind_dialog_phr[0], -2, -2, 14) - 1;
+                if (ti_ind)
+                {
+                    tv_pos = cvector(0.04, 0.4, 0) + cvector(0.04, 0, 0);
+                }
+                else
+                {
+                    tv_pos = cvector(0.45, 0.4, 0);
+                }
+                if (MATH_Modulo(OBJ_TextCharGet(ai_ind_dialog_phr[0], 0) >> 12, 16) > 8)
+                {
+                    OBJ_TextCharFlagSet(ai_ind_dialog_phr[0], 0, 1, 16);
+                    OBJ_TextPosSet(ai_ind_dialog_phr[0], 1, 1, cvector(0, 0, 0));
+                    tv_pos.x += 0.05;
+                }
+                OBJ_TextSetExt(ai_ind_dialog_phr[0], 1441792 + 16 + 32 + 256, "", tv_pos);
+                OBJ_TextFrameSet(ai_ind_dialog_phr[0], 9, 32);
+                OBJ_TextFrameBorderSet(ai_ind_dialog_phr[0], 0.015);
+                OBJ_TextFrameColorSet(ai_ind_dialog_phr[0], 0xFFFFFFFF);
+                tii = OBJ_TextEffectAdd(8, ai_ind_dialog_phr[0], -2, -2);
+                OBJ_TextEffectSetf(tii, 750, 1);
+                OBJ_TextEffectSetf(tii, 751, 0.01);
+            }
+        }
+    }
+}
+if (@"_PJ_Sally.gao" current_pm_mode != 16)  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"_PJ_Sally.gao" OBJ_BankingGeneralSet(MATH_VecBlendRotate(@"_PJ_Sally.gao" OBJ_SightGet(), @o_dialogue_actor OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet(), 0.3), cvector(0, 0, 1));  // _PJ_Sally.gao = 0x71003F5A
+}

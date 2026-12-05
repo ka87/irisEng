@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_waypoint_pop = "WP_waypoint_pop.gao";  // flags 0x615F; WP_waypoint_pop.gao = 0x6200151D
+private object des_pag = "OBJ_remplisseur_particules.gao";  // flags 0x0003; OBJ_remplisseur_particules.gao = 0x62001543
+object o_waypoint_repos = "WP_waypoint_repos.gao";  // flags 0x7461; WP_waypoint_repos.gao = 0x6200151E
+object o_waypoint_push = "WP_waypoint_push.gao";  // flags 0x7478; WP_waypoint_push.gao = 0x62001520
+int des_mode = 1;

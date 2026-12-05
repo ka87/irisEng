@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.18000000715255737;  // flags 0x7365
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+float des_i_samples = 1.0;  // flags 0x6566
+int des_i_submat = 4;
+int des_i_forcechaleur;
+saveal reinit int des_i_numdest = 2;  // flags 0x0066
+float des_f_radius = 0.5;
+int des_i_forcelum;  // flags 0x5F65
+int des_i_forceinerte;
+int des_i_canreflect = 1;
+int des_i_alone = 2;  // flags 0x6665
+int des_i_type = 1;
+int des_i_forceelec = 3;  // flags 0x5F65
+saveal reinit private object des_ao_dest[20] = ("OBJ_goldorak_gen0_0_1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0065; OBJ_goldorak_gen0_0_1.gao = 0xD9005D4C
+int des_i_spark = 3;

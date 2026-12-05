@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private float f_force_hour = 23.0;  // flags 0x0007
+private object des_sally = "_PJ_Sally.gao";  // flags 0x000D; _PJ_Sally.gao = 0x71003F5A
+save int i_SF_a_Changer[20] = (2046, 2047, 120, 122, 2333, 3053, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0014
+save object des_targetdeplacement_entree_ = "ES_matrix_target.gao";  // flags 0x001A; ES_matrix_target.gao = 0xC101126B
+reinit int des_je_fais_aussi_sortie_de_m;
+reinit object des_pos_camera = "_CAM_ES_new@bcd3efc.gao";  // flags 0x002C; _CAM_ES_new@bcd3efc.gao = 0x02006CCF
+save reinit int des_numero_de_l_entree = 1;  // flags 0x0032
+save reinit object des_pos_sally = "ES_matrix.gao";  // flags 0x0038; ES_matrix.gao = 0xC100E46A
+int des_sortie_cine_auto;

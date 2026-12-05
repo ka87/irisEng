@@ -1,0 +1,131 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_pos;
+float tf_altitude;
+float tf_coef;
+float tf_paf_coef;
+object to_obj;
+
+f_dot_product = MATH_VecDotProduct(OBJ_SightGet(), v_me_to_target);
+if (!f_time_paf || TIME_Elapsed(f_time_paf, 1.0))
+{
+    if (i_mode_phase == 2)
+    {
+        f_blend_speed += MATH_FloatMin(8.0 - f_blend_speed, 4.0 * TIME_GetDt());
+        tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), MATH_VecNormalize(@o_enterprise OBJ_PosGet() - OBJ_PosGet()), f_blend_speed * TIME_GetDt());
+    }
+    else
+    {
+        if (f_dot_product < 0.0)
+        {
+            f_blend_speed = MATH_FloatBlend(f_blend_speed, 2.0, 2.0 * TIME_GetDt());
+            tv_new_sight = MATH_VecCrossProduct(OBJ_SightGet(), cvector(0, 0, 1));
+            if (MATH_VecDotProduct(tv_new_sight, v_me_to_target) > 0.0)
+            {
+                tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, f_blend_speed * TIME_GetDt());
+            }
+            else
+            {
+                tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), -tv_new_sight, f_blend_speed * TIME_GetDt());
+            }
+        }
+        else
+        {
+            if (i_mode_phase == 1 && (!des_gentil || o_target != o_enterprise))
+            {
+                f_blend_speed += MATH_FloatMin(20.0 - f_blend_speed, 4.0 * TIME_GetDt());
+            }
+            else
+            {
+                f_blend_speed += MATH_FloatMin(f_blend_max_speed - f_blend_speed, 2.0 * TIME_GetDt());
+            }
+            tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), v_me_to_target, f_blend_speed * TIME_GetDt());
+        }
+    }
+}
+else
+{
+    tv_new_sight = OBJ_SightGet();
+}
+if (des_fake_beluga)
+{
+    f_Z_min = -100000000000000.0;
+    f_Z_max = 100000000000000.0;
+}
+else
+{
+    if (@o_enterprise OBJ_CapaTest(256))
+    {
+        if (@o_enterprise OBJ_CapaTest(2048))
+        {
+            f_Z_min = MATH_FloatBlend(f_Z_min, @o_enterprise OBJ_PosGet().z + 20.0, 6.0 * TIME_GetDt());
+        }
+        else
+        {
+            f_Z_min = MATH_FloatBlend(f_Z_min, @o_enterprise OBJ_PosGet().z - 400.0, 6.0 * TIME_GetDt());
+        }
+    }
+    else
+    {
+        f_Z_min = @o_enterprise OBJ_PosGet().z + 20.0;
+    }
+    f_Z_min = MATH_FloatMax(f_Z_min, 400.0);
+    f_Z_max = f_Z_min + 800.0;
+}
+if (0)
+{
+    tf_altitude = OBJ_PosGet().z;
+    if (tf_altitude < f_Z_min + 100.0)
+    {
+        tf_coef = 1 - (MATH_FloatMax(tf_altitude - f_Z_min, 0) / 100.0);
+        tv_temp = tv_new_sight;
+        MATH_VecSetHorzNormalize(tv_temp);
+        tv_temp = MATH_VecBlend(-cvector(0, 0, 1), tv_temp, tf_coef);
+        if (tv_new_sight.z < tv_temp.z)
+        {
+            tv_new_sight = tv_temp;
+        }
+        tv_pos = OBJ_PosGet();
+        if (tv_pos.z < f_Z_min)
+        {
+            tv_pos.z = f_Z_min;
+            OBJ_PosSet(tv_pos);
+        }
+    }
+    if (tf_altitude > f_Z_max - 100.0)
+    {
+        tf_coef = 1.0 - (MATH_FloatMax(f_Z_max - tf_altitude, 0.0) / 100.0);
+        tv_temp = tv_new_sight;
+        MATH_VecSetHorzNormalize(tv_temp);
+        tv_temp = MATH_VecBlend(cvector(0, 0, 1), tv_temp, tf_coef);
+        if (tv_new_sight.z > tv_temp.z)
+        {
+            tv_new_sight = tv_temp;
+        }
+        tv_pos = OBJ_PosGet();
+        if (tv_pos.z > f_Z_max)
+        {
+            tv_pos.z = f_Z_max;
+            OBJ_PosSet(tv_pos);
+        }
+    }
+}
+v_grav_pos.z += OBJ_PosGet().z - v_last_pos.z;
+tv_temp = v_grav_pos;
+v_grav_pos.z -= 60.0 * TIME_GetDt();
+v_grav_pos += v_grav_speed * (0.9 * TIME_GetDt());
+tv_new_banking = OBJ_PosGet() - v_grav_pos;
+if (MATH_VecNull(tv_new_banking))
+{
+    tv_new_banking = OBJ_BankingGet();
+}
+OBJ_SightGeneralSet(tv_new_sight, tv_new_banking);
+v_grav_pos = OBJ_PosGet();
+v_grav_pos -= OBJ_BankingGet() * 60.0;
+v_grav_speed = (v_grav_pos - tv_temp) / TIME_GetDt();
+v_last_pos = OBJ_PosGet();

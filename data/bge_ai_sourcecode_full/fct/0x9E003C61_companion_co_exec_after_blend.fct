@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_nmi_tete;
+object to_actor;
+object to_obj;
+object to_module;
+vector tv_pos;
+vector tv_shoot;
+
+AI_Execute("companion_co_exec_suivi_des_yeux");  // companion_co_exec_suivi_des_yeux = 0x9E0004A1
+AI_Execute("companion_co_SFX_coup_de_cul");  // companion_co_SFX_coup_de_cul = 0x72004204
+if (i_sfx_halo != -1 && TIME_Elapsed(f_sfx_halo_time, 0.075))
+{
+    GFX_Del(i_sfx_halo);
+    i_sfx_halo = -1;
+}
+if (des_i_friend == 0)
+{
+    AI_Execute("companion_co_SFX_pied");  // companion_co_SFX_pied = 0x9E005352
+}
+tv_pos = @o_module_PlugMainG OBJ_PosGet();
+tv_pos -= @o_module_PlugMainG OBJ_SightGet() * 0.15;
+if (o_shield)
+{
+    if (!OBJ_CapaTest(64))
+    {
+        @o_shield OBJ_BankingGeneralSet(@o_module_PlugMainG OBJ_BankingGet(), cvector(0, 0, 1.0));
+        @o_shield OBJ_PosSet(tv_pos);
+    }
+    else
+    {
+        to_module = ANI_CanalObjectGet(16);
+        @o_shield OBJ_PosSet(@to_module OBJ_PosGet() - (@to_module OBJ_SightGet() * 0.2));
+        @o_shield OBJ_BankingGeneralSet(@to_module OBJ_HorizonGet(), @to_module OBJ_BankingGet());
+    }
+}

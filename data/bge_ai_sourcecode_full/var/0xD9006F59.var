@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private float f_time_reinit = 90.0;  // flags 0x0005
+private int SND_stereo_souffle;  // flags 0x000B
+save private int i_PLAN_liste_des_SF[31] = (1378, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+save private float SND_FX_Pourcentage = 0.4000000059604645;  // flags 0x0017
+save private int SND_FX_Mode = 4;  // flags 0x001D
+reinit private color i_Ambiant = 0xFF51462A;  // flags 0x0023
+reinit private color i_Ambiant2 = 0xFF71613A;  // flags 0x0029
+reinit private object o_PLAN_liste_des_zones[31] = ("DEC_08_03_arrivéefuni.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x002F; DEC_08_03_arrivéefuni.gao = 0x430055CB
+int des_numero_de_l_entree = 5;

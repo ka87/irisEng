@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_triche_mili_status = 2;
+int i_PLAN_liste_des_SF[31] = (1227, 1228, 1230, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+color i_Ambiant = 0xFF202D34;
+color i_Ambiant2 = 0xFF2E3840;
+object o_PLAN_liste_des_zones[31] = ("ES_506_7.gao", "WP_CarteChangePiece_29.gao", "DEC_1_8_salleCyclope.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ES_506_7.gao = 0x1000063F; WP_CarteChangePiece_29.gao = 0x49026600; DEC_1_8_salleCyclope.gao = 0x1600296E
+int des_numero_de_l_entree = 7;
+int des_triche_peyj_status = 2;

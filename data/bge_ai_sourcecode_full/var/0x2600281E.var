@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_special_flag = 2659;  // flags 0x3DCC
+float f_delai_enchaine[6] = (0.30000001192092896, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x3DCC
+object o_caisse_enchaine[6] = ("LD_OBJ_CaisseTNT_PS@5424394.gao", nobody, nobody, nobody, nobody, nobody);  // flags 0x4120; LD_OBJ_CaisseTNT_PS@5424394.gao = 0x02004871
+float f_sfx_explode_size[6] = (3.0, 3.0, 1.0, 0.0, 0.0, 1.0);

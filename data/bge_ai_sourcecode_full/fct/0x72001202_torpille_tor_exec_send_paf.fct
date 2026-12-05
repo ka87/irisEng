@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_num;
+message tm_msg;
+object to_object;
+
+f_time_send_paf = TIME_Get();
+if (o_collide_object)
+{
+    DBG_TraceObject(o_collide_object);
+}
+if (o_collide_object && @o_collide_object OBJ_FlagsIdentityTest(32 + 32768))
+{
+    tm_msg.msg_id = 37;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = 0;
+    tm_msg.msg_int1 = des_puissance;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_vec1 = @o_collide_object OBJ_PosGet() - OBJ_PosGet();
+    tm_msg.msg_vec2 = OBJ_PosGet();
+    tm_msg.msg_float1 = des_i_point_de_vie;
+    tm_msg.msg_float2 = 1000;
+    @o_collide_object MSG_Send(tm_msg);
+}
+ti_num = COL_ZDE_ZDEListGet(ao_obj[0], 1, 1, 32 + 32768, 0, 0);
+while (ti_num)
+{
+    ti_num--;
+    to_object = ao_obj[ti_num];
+    if (to_object != o_collide_object)
+    {
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = des_puissance;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = @to_object OBJ_PosGet() - OBJ_PosGet();
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = des_i_point_de_vie;
+        tm_msg.msg_float2 = 1000;
+        @to_object MSG_Send(tm_msg);
+    }
+}

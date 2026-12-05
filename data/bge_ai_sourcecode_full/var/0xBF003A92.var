@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_Peyj_vala = 1;  // flags 0x7053
+float f_time_attente;  // flags 0x2029
+int i_mode_de_deplacement = 1;  // flags 0x6169
+int i_sedesactive_apres_ordre = 1;  // flags 0x7365
+object o_actor_a_detecter = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x6E6F; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object o_destinationVala[5] = ("Cine_Vala_tombe_passerelle_wp_fin_vala.gao", nobody, nobody, nobody, nobody);  // Cine_Vala_tombe_passerelle_wp_fin_vala.gao = 0xBF003A94

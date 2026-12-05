@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_course_mgr = "GST_COURSE_MANAGER_course01.gao";  // flags 0x6761; GST_COURSE_MANAGER_course01.gao = 0x75002700
+int des_i_numconcurrents = 7;  // flags 0x6961
+object des_ao_concurrents[20] = ("PNJ_Dark_aircraft_02_Course01.gao", "PNJ_Dark_aircraft_03_Course01.gao", "PNJ_Dark_aircraft_04_Course01.gao", "PNJ_Dark_aircraft_05_Course01.gao", "PNJ_Dark_aircraft_06_Course01.gao", "PNJ_Dark_aircraft_07_Course01.gao", "PNJ_Dark_aircraft_08_Course01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F66; PNJ_Dark_aircraft_02_Course01.gao = 0x750026DC; PNJ_Dark_aircraft_03_Course01.gao = 0x750026E1; PNJ_Dark_aircraft_04_Course01.gao = 0x750026E6; PNJ_Dark_aircraft_05_Course01.gao = 0x750026EB; PNJ_Dark_aircraft_06_Course01.gao = 0x750026F0; PNJ_Dark_aircraft_07_Course01.gao = 0x750026F5; PNJ_Dark_aircraft_08_Course01.gao = 0x750026FA
+network des_o_network = "waylink_NET_Fly_WP00.gao";  // flags 0x7275; waylink_NET_Fly_WP00.gao = 0x750041EC
+object des_o_text_3D = "WP_FlyTexte.gao";  // WP_FlyTexte.gao = 0x750041C0

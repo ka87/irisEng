@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+local_int_8 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_4 = 0; local_int_4 < @"INV_manager.gao" i_Animals_Nb; local_int_4++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_4] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_4 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_etage << 8) + 35;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+o_me = OBJ_Me();
+o_bulbux = ANI_CanalObjectGet(1);
+v_bulbux_sight = @o_bulbux OBJ_SightInitGet();
+v_bulbux_banking = @o_bulbux OBJ_BankingGet();
+f_time_gonfle = TIME_Get();
+f_max_morph = 0.5;
+AI_TrackChange(3, "testiman_tm_rouge_gonfle");  // testiman_tm_rouge_gonfle = 0x3D0014C6
+if (des_i_rouge)
+{
+    AI_Execute("testiman_tm_TagOn");  // testiman_tm_TagOn = 0x260031DB
+    COL_SwapToSpecific(0);
+    COL_ZonePosSet(0, cvector(0, 0.07, 0.11));
+    COL_ZoneSizeSet(0, cvector(0.3, 0.3, 0.3));
+    ANI_ShapeSelect(0, 1);
+    ANI_ShapeSelect(1, 1);
+    ANI_ShapeSelect(0, 253);
+    ANI_ShapeSelect(2, 253);
+    ANI_ShapeSelect(3, 253);
+    ANI_ShapeSelect(4, 253);
+    @o_bulbux OBJ_MorphProgSet(0, 1);
+    if (o_colmap_testi)
+    {
+        to_obj = @o_colmap_testi OBJ_Duplicate(OBJ_PosGet());
+        @to_obj OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+    }
+    AI_TrackCurChangeNow("testiman_tm_rouge_au_sol");  // testiman_tm_rouge_au_sol = 0x260031B8
+}
+else
+{
+    ANI_ShapeSelect(0, 0);
+    ANI_ShapeSelect(1, 0);
+    AI_TrackCurStop();
+}

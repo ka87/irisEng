@@ -1,0 +1,120 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+BGE_PC_Samsue_Compute();
+OBJ_FlagInvisibleSet(1);
+o_main_aircraft = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+if (!o_main_aircraft)
+{
+    return;
+}
+v_real_sight = OBJ_SightGet();
+if (!OBJ_FlagsIdentityTest(131072))
+{
+    AI_TrackCurChangeNow("Domz_Sansue_Domz_Sansue_Manager");  // Domz_Sansue_Domz_Sansue_Manager = 0x72004C64
+}
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsIdentitySet(64, 0);
+OBJ_FlagsTypeSet(2, 1);
+DYN_On();
+DYN_FlagsSet(32768 + 16777216, 0);
+if (OBJ_CapaTest(256))
+{
+    AI_CBAdd(OBJ_Me(), 2, "Domz_Sansue_Domz_Sansue_mode_projectile");  // Domz_Sansue_Domz_Sansue_mode_projectile = 0x720051A6
+    AI_TrackCurStop();
+    returntrack;
+}
+f_scale = 60.0;
+OBJ_InfoPhotoParamSet(4, 26, 0, 0, 0.1, 1, 0.8, 30.0);
+OBJ_Me().des_flags = 1 << 6;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 26;  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+}
+BV_MinSet(cvector(-f_scale, -f_scale, -f_scale));
+BV_MaxSet(cvector(f_scale, f_scale, f_scale));
+OBJ_DrawMaskSet(8, 0);
+AI_PrioritySet(@o_aircraft AI_PriorityGet() + 1);
+GFX_Halo = GFX_Add(21);
+GFX_FlagSet(GFX_Halo, 4, 1);
+GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Seti(GFX_Halo, 21104, 2);
+GFX_Setf(GFX_Halo, 21006, 0);
+GFX_Setf(GFX_Halo, 21004, 10.0);
+GFX_Setf(GFX_Halo, 21002, 0.0);
+GFX_Setf(GFX_Halo, 21003, 0.0);
+GFX_Seti(GFX_Halo, 21100, 4);
+i_initial_bone_nb = des_i_numbones;
+i_sfx_bone_index = des_i_numbones;
+if (n_jump_net)
+{
+    if (2197 > 0)
+    {
+        i_flag_jump_mode = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        i_flag_jump_mode = 0;
+    }
+    if (i_flag_jump_mode)
+    {
+        n_net = n_jump_net;
+        des_perle = des_jump_perle;
+        OBJ_FlagsTypeSet(8, 0);
+        local_int_C = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+        if (local_int_C == -1)
+        {
+            local_int_C = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+            if (local_int_C != -1)
+            {
+                @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" o_targets[local_int_C] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_targets_offset[local_int_C] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+            }
+        }
+    }
+}
+if (2506 > 0)
+{
+    i_flag_beluga_mode = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2506);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_flag_beluga_mode = 0;
+}
+if (i_flag_beluga_mode)
+{
+    i_flag_jump_mode = 0;
+    des_eloigne_index = 90;
+    des_eloigne_nb = 6;
+    n_net = n_beluga_net;
+    des_perle = des_beluga_perle;
+    OBJ_FlagsTypeSet(8, 0);
+    local_int_C = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_C == -1)
+    {
+        local_int_C = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+        if (local_int_C != -1)
+        {
+            @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_targets[local_int_C] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[local_int_C] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (i_flag_beluga_mode)
+{
+    f_scale = 0.75;
+}
+else
+{
+    f_scale = 0.5;
+}
+OBJ_ZoomSet(f_scale);
+AI_CBAdd(OBJ_Me(), 2, "Domz_Sansue_Domz_Sansue_exec_afterrec");  // Domz_Sansue_Domz_Sansue_exec_afterrec = 0x72005213
+AI_TrackCurChangeNow("Domz_Sansue_Domz_Sansue_mode_apparition");  // Domz_Sansue_Domz_Sansue_mode_apparition = 0x7200529B

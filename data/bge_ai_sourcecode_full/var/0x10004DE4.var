@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_SecundoFX = "Cine_PNJ_Secundo_SFX.gao";  // flags 0x06E9; Cine_PNJ_Secundo_SFX.gao = 0xBF00396F
+object o_Secundo = "Cine_PNJ_Secundo.gao";  // Cine_PNJ_Secundo.gao = 0x3500BDC4

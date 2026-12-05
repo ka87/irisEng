@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+save int des_i_SPFlag_associe_vrai = 2594;  // flags 0x001A
+reinit private int des_i_look_interdit;  // flags 0x0027
+save reinit object des_o_actor_zone1 = "HLP_speaker_start.gao";  // flags 0x0038; HLP_speaker_start.gao = 0x020074BC
+saveal object des_ai_perso_localisation[5] = ("_PJ_Camera.gao", "_PJ_Camera.gao", nobody, nobody, nobody);  // flags 0x004A; _PJ_Camera.gao = 0x71003F56
+saveal reinit private int des_ai_son_associe[5] = (0, 1, 0, 0, 0);  // flags 0x0061
+saveal reinit private int des_i_ripley = 2;  // flags 0x0075
+int des_i_prio_des_textes = 4100;  // flags 0x0088
+save float des_af_volume_associe[5] = (1.0, 1.0, 0.0, 0.0, 0.0);  // flags 0x009E
+saveal object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // flags 0x00D2; _PJ_Aircraft.gao = 0x7100BBDC
+saveal reinit private int i_Sound_Localisation_type;  // flags 0x00E7
+reinit private optim text des_at_lignes_texte[5] = (text(1224838691, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0));  // flags 0x0127
+reinit optim int des_i_specialFlag_test2 = 2594;  // flags 0x012E
+int des_i_inventaire_interdit;

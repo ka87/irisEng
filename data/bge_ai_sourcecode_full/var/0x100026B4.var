@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2239;
+int des_i_cine_type = 6;  // flags 0x3E81
+object des_o_actor_capa1 = "WafWaf_Le_Chien.gao";  // flags 0xBB7E; WafWaf_Le_Chien.gao = 0x26000185
+int des_i_capa_test1 = 128;  // flags 0xBEAB
+object des_o_snd_micro = "WafWaf_Le_Chien.gao";  // flags 0xBC60; WafWaf_Le_Chien.gao = 0x26000185
+int des_i_cbit_test1 = 2048;  // flags 0x3EA6
+int des_i_cbit_etat1;  // flags 0xBEAE
+int des_i_SndMdf_Ambiance;  // flags 0x3EC5
+int des_i_msg_ID = 10;

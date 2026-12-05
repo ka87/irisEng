@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX_Setf(haloG, 21005, 1);
+GFX_Seti(haloG, 21100, 1);
+TIME_Wait(1);
+OBJ_Destroy();

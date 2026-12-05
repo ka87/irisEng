@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+if (ACT_ActionGet() == 4)
+{
+    OBJ_Move(cvector(0, 0, -f_vitesse * TIME_GetDt()));
+    tv_pos = OBJ_PosGet();
+    if (tv_pos.z <= 0.2)
+    {
+        ACT_ActionSet(6);
+        f_time = 0;
+        i_flag_ON = 0;
+    }
+}
+if (OBJ_FlagsControlGet() & 2097152)
+{
+    if (GFX_Halo)
+    {
+        GFX_Del(GFX_Halo);
+    }
+    OBJ_Destroy();
+}

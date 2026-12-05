@@ -1,0 +1,123 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_sight;
+vector tv_NMI_pos;
+vector tv_my_sight;
+vector tv_evil_sight;
+vector tv_ortho;
+int ti_nb_evil;
+int ti_decalage;
+object to_evil;
+int ti_ind;
+float taf_cos[30];
+int ti_decal;
+
+ti_decal = 0;
+if (!i_pas_chasse)
+{
+    tv_NMI_pos = @o_NMI OBJ_PosGet();
+    tv_my_sight = MATH_VecNormalize(OBJ_PosGet() - tv_NMI_pos);
+    ti_nb_evil = 0;
+    ti_decalage = 0;
+    for (ti_ind = 0; ti_ind < 30; ti_ind++)
+    {
+        to_evil = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_ind];  // GST_Fight_Manager.gao = 0x9E002FFA
+        if (to_evil && (to_evil != OBJ_Me() && (@to_evil AI_IsModel("<0x9E006367>") && !@to_evil OBJ_CapaTest(1))))
+        {
+            ti_nb_evil++;
+            tv_evil_sight = MATH_VecNormalize(@to_evil OBJ_PosGet() - tv_NMI_pos);
+            taf_cos[ti_ind] = MATH_VecDotProduct(tv_my_sight, tv_evil_sight);
+            if (taf_cos[ti_ind] > 0.707107)  // gold's constant; sqrt(1/2) rounded, not the nearest float
+            {
+                if (MATH_VecAngle(tv_my_sight, tv_evil_sight, cvector(0, 0, 1)) > 0)
+                {
+                    ti_decalage = 1;
+                }
+                else
+                {
+                    ti_decalage = -1;
+                }
+            }
+        }
+        else
+        {
+            taf_cos[ti_ind] = -1;
+        }
+    }
+    if (ti_decalage)
+    {
+        ti_decal = 1;
+        for (ti_ind = 0; ti_ind < 30; ti_ind++)
+        {
+            if (taf_cos[ti_ind] > 0.707107)  // gold's sqrt(1/2)
+            {
+                to_evil = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_ind];  // GST_Fight_Manager.gao = 0x9E002FFA
+                tv_evil_sight = @to_evil OBJ_PosGet() - tv_NMI_pos;
+                if (MATH_VecAngle(tv_my_sight, tv_evil_sight, cvector(0, 0, 1)) * ti_decalage < 0)
+                {
+                    break;
+                }
+            }
+        }
+        if (ti_ind >= 30)
+        {
+            i_decalage = ti_decalage;
+        }
+        else
+        {
+            i_decalage = 0;
+            ti_decal = 0;
+        }
+    }
+    else
+    {
+        i_decalage = 0;
+    }
+}
+if (i_pas_chasse)
+{
+    ti_decal = 1;
+    if (TIME_Elapsed(f_start_decalage, 0.4))
+    {
+        i_pas_chasse = 0;
+        f_time_last_move = TIME_Get();
+        i_decalage = 0;
+    }
+    tv_ortho.x = -v_sight.y;
+    tv_ortho.y = v_sight.x;
+    tv_ortho.z = 0;
+    if (i_decalage < 0)
+    {
+        v_traction -= tv_ortho * 3.0;
+    }
+    else
+    {
+        v_traction += tv_ortho * 3.0;
+    }
+}
+else
+{
+    if (TIME_Elapsed(f_time_last_move, f_delai_decalage) && ti_decal)
+    {
+        if (!i_pas_chasse)
+        {
+            i_pas_chasse = 1;
+            f_delai_decalage = 0;
+            f_start_decalage = TIME_Get();
+            tv_ortho.x = -v_sight.y;
+            tv_ortho.y = v_sight.x;
+            tv_ortho.z = 0;
+            if (i_decalage < 0)
+            {
+                v_traction -= tv_ortho;
+            }
+            else
+            {
+                v_traction += tv_ortho;
+            }
+            return;
+        }
+    }
+}

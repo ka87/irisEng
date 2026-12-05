@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_vitesse_aleatoire = 1;  // flags 0x5F74
+float des_f_MAT_speed_ON = 18.0;  // flags 0x066A
+object des_o_contenu = "OBJ_Bidon_mili+nutriles_generateur.gao";  // flags 0x6163; OBJ_Bidon_mili+nutriles_generateur.gao = 0xC10094F2
+saveal reinit float des_f_delai_OFF_max = 3.0;  // flags 0x0072
+saveal reinit object des_start_waypoint = "NET_cercueils_WP00.gao";  // flags 0x006A; NET_cercueils_WP00.gao = 0xC1001957
+float des_time = 25.0;  // flags 0x5F64
+object des_o_obj_get_mat = "DEC_1_6_cercueil_tapis.gao";  // flags 0x066A; DEC_1_6_cercueil_tapis.gao = 0x16002A40
+float des_f_delai_ON_min = 8.0;  // flags 0x5F66
+saveal reinit float des_f_delai_ON_max = 12.0;  // flags 0x006E
+float des_vitesse_caisse = 0.5;

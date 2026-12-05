@@ -1,0 +1,117 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+object to_main_actor;
+object to_obj;
+message m_msg;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+}
+if (des_SF_etape_3 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_etape_3);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    DBG_direct_Evil_HH = 1;
+}
+else
+{
+    if (des_SF_etape_2 > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_etape_2);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        DBG_direct_cristaux = 1;
+    }
+    else
+    {
+        if (des_SF_etape_1 > 0)
+        {
+            ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_etape_1);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_val = 0;
+        }
+        if (ti_val)
+        {
+            DBG_direct_multi_spectre = 1;
+        }
+    }
+}
+if (ti_val || @"_PJ_Sally.gao" COL_Pivot_BVCollide(des_zone_detection))  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_TrackChange(1, "Jade_Sister_JS_reflex");   // Jade_Sister_JS_reflex; Jade_Sister_JS_reflex = 0x9E006C78
+    AI_CBAdd("_PJ_Sally.gao", 2, "Jade_Sister_JS_exec_camera");   // Jade_Sister_JS_exec_camera; _PJ_Sally.gao = 0x71003F5A; Jade_Sister_JS_exec_camera = 0x72005F56
+    if (DBG_direct_Water_1)
+    {
+        AI_TrackCurChangeNow("Jade_Sister_JS_phase_Water_1");   // Jade_Sister_JS_phase_Water_1; Jade_Sister_JS_phase_Water_1 = 0x72006079
+    }
+    else
+    {
+        if (DBG_direct_LaserHH)
+        {
+            AI_TrackCurChangeNow("Jade_Sister_JS_phase_LaserHH");   // Jade_Sister_JS_phase_LaserHH; Jade_Sister_JS_phase_LaserHH = 0x9E006C31
+        }
+        else
+        {
+            if (DBG_direct_Teleport_1)
+            {
+                AI_TrackCurChangeNow("Jade_Sister_JS_phase_Water_1");   // Jade_Sister_JS_phase_Water_1; Jade_Sister_JS_phase_Water_1 = 0x72006079
+            }
+            else
+            {
+                if (DBG_direct_SpectresInv)
+                {
+                    AI_TrackCurChangeNow("Jade_Sister_JS_phase_SpectresInv");   // Jade_Sister_JS_phase_SpectresInv; Jade_Sister_JS_phase_SpectresInv = 0x72006010
+                }
+                else
+                {
+                    if (DBG_direct_Teleport_4)
+                    {
+                        AI_TrackCurChangeNow("Jade_Sister_JS_phase_Water_1");   // Jade_Sister_JS_phase_Water_1; Jade_Sister_JS_phase_Water_1 = 0x72006079
+                    }
+                    else
+                    {
+                        if (DBG_direct_Evil_HH)
+                        {
+                            AI_TrackCurChangeNow("Jade_Sister_JS_phase_CloneHH");   // Jade_Sister_JS_phase_CloneHH; Jade_Sister_JS_phase_CloneHH = 0x72005F1A
+                        }
+                        else
+                        {
+                            if (DBG_direct_cristaux)
+                            {
+                                AI_TrackCurChangeNow("Jade_Sister_JS_phase_Cristaux");   // Jade_Sister_JS_phase_Cristaux; Jade_Sister_JS_phase_Cristaux = 0x9E006C75
+                            }
+                            else
+                            {
+                                if (DBG_direct_multi_spectre)
+                                {
+                                    AI_TrackCurChangeNow("Jade_Sister_JS_phase_SpectresDeb");   // Jade_Sister_JS_phase_SpectresDeb; Jade_Sister_JS_phase_SpectresDeb = 0x72005F21
+                                }
+                                else
+                                {
+                                    AI_TrackCurChangeNow("Jade_Sister_JS_phase_Cine");   // Jade_Sister_JS_phase_Cine; Jade_Sister_JS_phase_Cine = 0x9E006D77
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

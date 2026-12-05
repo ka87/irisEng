@@ -1,0 +1,71 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_text;
+int ti_text;
+text txt;
+string txt_nom;
+float tf_TimeCur;
+float tf_sec;
+float tf_min;
+int tt;
+int ti_length;
+int ti_ind;
+int ti_ligne;
+
+if (TIME_Elapsed(f_change, 5.0))
+{
+    f_change = TIME_Get();
+    to_text = OBJ_Me();
+    for (ti_ligne = 0; ti_ligne < 2; ti_ligne++)
+    {
+        @"GST_Board_panel.gao" OBJ_TextSet(30, TEXT_Get(0xD0002C9E, 63));  // board_panel.gao; GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_TextDelete(30, @"GST_Board_panel.gao" OBJ_TextLength(30) - 1, 1);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_TextFloatInsert(30, -1, i_course + ti_ligne + 1, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        ti_length = @"GST_Board_panel.gao" OBJ_TextLength(30);  // GST_Board_panel.gao = 0x6C00AD97
+        for (ti_ind = ti_length; ti_ind < 10; ti_ind++)
+        {
+            @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, " ");  // GST_Board_panel.gao = 0x6C00AD97
+        }
+        tf_TimeCur = @"univers.oin" af_record_courses[i_course + ti_ligne];  // univers.oin = 0x71003FF9
+        tf_sec = tf_TimeCur - 0.5;
+        tt = tf_sec;
+        tf_sec = MATH_Modulo(tt, 60);
+        tf_min = 0;
+        if (tf_TimeCur >= 60)
+        {
+            tf_min = tf_TimeCur / 60;
+            tf_min -= 0.5;
+        }
+        @"GST_Board_panel.gao" OBJ_TextFloatInsert(30, -1, tf_min, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, ":");  // GST_Board_panel.gao = 0x6C00AD97
+        if (tf_sec < 10)
+        {
+            @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, "0");  // GST_Board_panel.gao = 0x6C00AD97
+        }
+        @"GST_Board_panel.gao" OBJ_TextFloatInsert(30, -1, tf_sec, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, ":");  // GST_Board_panel.gao = 0x6C00AD97
+        tf_TimeCur -= tt;
+        tf_TimeCur *= 100;
+        if (tf_TimeCur < 10)
+        {
+            @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, "0");  // GST_Board_panel.gao = 0x6C00AD97
+        }
+        @"GST_Board_panel.gao" OBJ_TextFloatInsert(30, -1, tf_TimeCur, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, "  ");  // GST_Board_panel.gao = 0x6C00AD97
+        if (@"univers.oin" af_record_courses_perso[i_course + ti_ligne] != @"univers.oin" af_record_courses[i_course + ti_ligne])
+        {
+            @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, TEXT_Get(0xD000309C, 7 + i_course + ti_ligne));  // GST_Board_panel.gao = 0x6C00AD97
+        }
+        else
+        {
+            @"GST_Board_panel.gao" OBJ_TextInsert(30, -1, "Jade");  // GST_Board_panel.gao = 0x6C00AD97
+        }
+        txt = TEXT_Get(1224801733, 136);
+        @"GST_Board_panel.gao" OBJ_Text2Text(30, 0, -1, txt);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_TextSet(30, "");  // GST_Board_panel.gao = 0x6C00AD97
+        OBJ_3DText(ao_line[1 + ti_ligne], txt);
+    }
+    i_course = MATH_Modulo(i_course + 2, 4);
+}

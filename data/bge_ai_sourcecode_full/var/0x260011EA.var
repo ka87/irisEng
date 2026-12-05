@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 1 4 2 5 3 6
+
+object o_perso;
+object o_snap_on;
+int i_bones_id;
+int i_ok_cb;  // flags 0x0002
+private float f_duree_blend;
+private float f_vitesse_blend;
+
+function track2 = "Foule_caisses_fc_init";  // Foule_caisses_fc_init = 0x260011E8

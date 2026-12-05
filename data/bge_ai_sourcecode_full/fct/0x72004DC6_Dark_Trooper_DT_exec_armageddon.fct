@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_indice;
+vector tv_pos;
+vector tv_armageddon_to_target;
+object to_col;
+object to_actor;
+
+if (!o_jetpack)
+{
+    i_flag_armageddon = 0;
+}
+if (i_flag_armageddon && !o_armageddon)
+{
+    i_flag_armageddon_txt = 1;
+    i_flag_armageddon = 0;
+    while (i_nb_txt)
+    {
+        i_nb_txt--;
+        ai_txt_index[i_nb_txt] = -1;
+        af_time_txt[i_nb_txt] = 0.0;
+        af_lifetime_txt[i_nb_txt] = 0.0;
+    }
+    if (o_jetpack)
+    {
+        if (i_nb_txt && ai_txt_index[i_nb_txt - 1] == 12)
+        {
+            af_time_txt[i_nb_txt - 1] = TIME_Get();
+        }
+        else
+        {
+            if (i_nb_txt < 10)
+            {
+                ai_txt_index[i_nb_txt] = 12;
+                af_time_txt[i_nb_txt] = TIME_Get();
+                af_lifetime_txt[i_nb_txt] = 2.0;
+                af_displaytime_txt[i_nb_txt] = 2.0;
+                i_nb_txt++;
+            }
+        }
+    }
+    tv_pos = OBJ_PosGet();
+    tv_pos -= OBJ_SightGet();
+    tv_pos += OBJ_BankingGet();
+    o_armageddon = @"DUP_Garde_Armageddon_.gao" OBJ_Duplicate(tv_pos);  // DUP_Garde_Armageddon_.gao = 0x72004E8B
+    COL_SpecificCrossableSet(-1);
+    to_col = COL_RayObject_Vector(OBJ_PosGet() + cvector(0.0, 0.0, 1.75), v_armageddon_pos - (OBJ_PosGet() + cvector(0.0, 0.0, 1.75)), -1, 2, 1, 1 + 0x80000000);
+    if (to_col && to_col != o_wanted_actor)
+    {
+        v_armageddon_pos = COL_RayObject_PosGet();
+        v_armageddon_pos += COL_RayObject_NormalGet();
+    }
+    @o_armageddon g_vector_24 = v_armageddon_pos;  // offset 36 on the Armageddon's own model, which a model-variable receiver cannot name
+    @o_armageddon g_vector_18 = v_event_pos;
+    OBJ_RegisterKill(o_armageddon, o_armageddon);
+}

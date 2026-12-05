@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+object to_perso;
+int ti_int;
+int ti_bw;
+
+current_pm_mode = 8;
+current_pm_priority = 40;
+old_pm_mode = current_pm_mode;
+f_fight_time_roulade = TIME_Get();
+f_roulade_oriente_speed = 15.0;
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+i_rnd_esquive_snd = 1 - i_rnd_esquive_snd;
+i_snd = SND_RequestPlayRandomFreq(65 + i_rnd_esquive_snd + (i_stealth_mode * 10), -1.0, 0.95, 1.05);
+SND_InstanceSetf(i_snd, 4114, 0.001);
+if (i_takeput_objet)
+{
+    ACT_ActionSet(157);
+    meta (!ACT_ActionFinished())
+    {
+        if (!TIME_Elapsed(f_fight_time_roulade, 0.2))
+        {
+            OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_fight_kick_axis, f_roulade_oriente_speed * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+        }
+        else
+        {
+            OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @"GST_Global.gao" v_joy_camera_normalized, 2.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+else
+{
+    ACT_ActionSet(158);
+    meta (!ACT_ActionFinished())
+    {
+        if (!TIME_Elapsed(f_fight_time_roulade, 0.2))
+        {
+            OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_fight_kick_axis, f_roulade_oriente_speed * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+        }
+        else
+        {
+            OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @"GST_Global.gao" v_joy_camera_normalized, 1.8 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));  // GST_Global.gao = 0x710047BC
+        }
+        to_perso = COL_BestWallGaoGet(OBJ_SightGet(), ti_int);
+        if (to_perso == o_action_collide)
+        {
+            tm_msg.msg_id = 75;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_int2 = 1;
+            @o_action_collide MSG_Send(tm_msg);
+        }
+    }
+}
+AI_TrackCurChangeNow("Sally_sa_2D");  // Sally_sa_2D = 0x71000CDB
+return;

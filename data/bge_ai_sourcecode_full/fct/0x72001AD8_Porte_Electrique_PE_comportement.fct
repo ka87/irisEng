@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_FlagsSet(8388608, 0);
+if (COL_CollideType(64))
+{
+    f_rebound_delay = TIME_Get() - f_time_ground_col;
+    f_time_ground_col = TIME_Get();
+}
+if (f_rebound_delay < 0.1 && f_Z_speed_sign != MATH_FloatSign(DYN_SpeedGetVector().z))
+{
+    DYN_ReboundSet(0);
+}
+f_Z_speed_sign = MATH_FloatSign(DYN_SpeedGetVector().z);
+if (@des_o_actor_capa OBJ_CapaTest(des_i_capa_test))
+{
+    DYN_ReboundSet(des_f_rebound);
+    DYN_TractionSet(des_f_traction * cvector(0, 0, 1));
+}
+else
+{
+    DYN_TractionSet(cvector(0, 0, 0));
+}

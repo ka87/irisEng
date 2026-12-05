@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_temps = TIME_Get();
+f_delai = MATH_RandFloat(des_f_frequence_min, des_f_frequence_max);
+des_f_angle_max *= 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+AI_TrackCurChange("Generateur_lanceur_gela_normal");  // Generateur_lanceur_gela_normal; Generateur_lanceur_gela_normal = 0x35009FB9

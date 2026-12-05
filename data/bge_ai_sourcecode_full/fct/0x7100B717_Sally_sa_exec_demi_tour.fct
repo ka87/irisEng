@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_reflex_action_courante == 26 || i_reflex_action_courante == 27)
+{
+    return;
+}
+if (@"GST_Global.gao" f_joy_norm < 0.6 || (!i_fight_on && !TIME_Elapsed(f_fight_time, 0.5)))  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+if (MATH_VecDotProduct(OBJ_SightGet(), @"GST_Global.gao" v_joy_camera_normalized) < -0.707107)  // gold's constant; -sqrt(1/2) rounded, not the nearest float
+{
+    if (i_joy_action_kit < 5 && f_reflex_speed_courant > 2.5)
+    {
+        i_demi_tour_anim = 79;
+        AI_TrackCurChangeNow("Sally_sa_exec_demi_tour_track");  // Sally_sa_exec_demi_tour_track = 0x26003C27
+    }
+    else
+    {
+        if (i_joy_action_list[10] >= 0)
+        {
+            if (i_joy_action_list[10] == 116)
+            {
+                if (MATH_VecDotProduct(OBJ_HorizonGet(), @"GST_Global.gao" v_joy_camera_normalized) > 0)
+                {
+                    i_demi_tour_anim = 117;
+                    AI_TrackCurChangeNow("Sally_sa_exec_demi_tour_track");
+                }
+            }
+            else
+            {
+                if (i_joy_action_list[10] == 20)
+                {
+                    if (MATH_VecDotProduct(OBJ_HorizonGet(), @"GST_Global.gao" v_joy_camera_normalized) > 0)
+                    {
+                        i_demi_tour_anim = 118;
+                        AI_TrackCurChangeNow("Sally_sa_exec_demi_tour_track");
+                    }
+                }
+            }
+            i_demi_tour_anim = i_joy_action_list[10];
+            AI_TrackCurChangeNow("Sally_sa_exec_demi_tour_track");
+        }
+    }
+}

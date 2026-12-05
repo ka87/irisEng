@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+network des_o_network_appel = "waylink_PNJ_Nautile01_wp02.gao";  // flags 0xFCFC; waylink_PNJ_Nautile01_wp02.gao = 0x750040F8
+float des_f_speedmax = 3.5;  // flags 0xFCFC
+object des_o_first_wp = "PNJ_Nautile01_wp02.gao";  // flags 0xFCFC; PNJ_Nautile01_wp02.gao = 0x750040F5
+network des_o_network = "waylink_PNJ_Nautile01_wp02.gao";  // flags 0xFCFC; waylink_PNJ_Nautile01_wp02.gao = 0x750040F8
+object des_o_first_wp_appel_fin = "PNJ_Nautile01_wp01.gao";  // flags 0xFCFC; PNJ_Nautile01_wp01.gao = 0x750040F4
+object des_o_first_wp_appel = "PNJ_Nautile01_wp02.gao";  // PNJ_Nautile01_wp02.gao = 0x750040F5

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_start_waypoint = "LD_F_NET_Caisse_00.gao";  // flags 0x06A7; LD_F_NET_Caisse_00.gao = 0x02006420
+float des_time = 15.0;
+float des_vitesse_caisse = 1.7999999523162842;
+object des_o_model[20] = ("LD_F_OBJ_caisse_magnetique.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_F_OBJ_caisse_magnetique.gao = 0x020063FE

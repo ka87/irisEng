@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_temp;
+object to_camera;
+
+tv_pos = @o_main_ar_G OBJ_PosGet();
+tv_pos += @o_main_ar_G OBJ_BankingGet() * 2.0;
+tv_pos += @o_main_ar_G OBJ_HorizonGet() * 0.5;
+to_camera = VIEW_GetObject(0);
+if (i_flag_mili_captured)
+{
+    if (OBJ_CapaTest(2))
+    {
+        tv_pos = MATH_VecBlend(@o_mili OBJ_PosGet(), tv_pos, 5.0 * TIME_GetDt());
+        @o_mili OBJ_PosSet(tv_pos);
+    }
+    else
+    {
+        @o_mili OBJ_PosSet(tv_pos);
+        @o_mili OBJ_BankingGeneralSet(@o_main_ar_G OBJ_SightGet(), @o_main_ar_G OBJ_HorizonGet());
+        tv_temp = @to_camera OBJ_PosGet() - tv_pos;
+        if (MATH_VecDotProduct(tv_temp, tv_temp) > 400.0)
+        {
+            @o_mili OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            @o_mili OBJ_FlagInvisibleSet(0);
+        }
+        if (GFX_Halo_Mili == -1)
+        {
+            GFX_Halo_Mili = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo_Mili, 4, 1);
+            GFX_MaterialSet(GFX_Halo_Mili, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Halo_Mili, 21100, 8);
+            GFX_Setf(GFX_Halo_Mili, 21002, 3.0);
+            GFX_Seti(GFX_Halo_Mili, 21103, 1);
+            GFX_Seti(GFX_Halo_Mili, 21102, 0);
+            GFX_Seti(GFX_Halo_Mili, 21101, 15239746);
+            GFX_Setf(GFX_Halo_Mili, 21005, 0.3);
+            f_halo_size = 0;
+        }
+        GFX_Setf(GFX_Halo_Mili, 21000, 2.0 + MATH_RandFloat(1.0, 2.0));
+        tv_pos += @o_main_ar_G OBJ_HorizonGet();
+        GFX_Setv(GFX_Halo_Mili, 21200, tv_pos);
+        if (GFX_Halo_Mili2 == -1)
+        {
+            GFX_Halo_Mili2 = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo_Mili2, 4, 1);
+            GFX_MaterialSet(GFX_Halo_Mili2, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Halo_Mili2, 21100, 8);
+            GFX_Setf(GFX_Halo_Mili2, 21002, 3.0);
+            GFX_Seti(GFX_Halo_Mili2, 21103, 1);
+            GFX_Seti(GFX_Halo_Mili2, 21102, 0);
+            GFX_Seti(GFX_Halo_Mili2, 21101, 16777215);
+            GFX_Setf(GFX_Halo_Mili2, 21005, 0.3);
+        }
+        GFX_Setf(GFX_Halo_Mili2, 21000, 1.75);
+        GFX_Setv(GFX_Halo_Mili2, 21200, tv_pos - (@o_main_ar_G OBJ_HorizonGet() * 0.7));
+    }
+}
+AI_Execute("Jade_Sister_JS_exec_GFX_Capture_Mili");   // Jade_Sister_JS_exec_GFX_Capture_Mili; Jade_Sister_JS_exec_GFX_Capture_Mili = 0x7200608A

@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    DYN_On();
+    DYN_FlagsSet(4 + 32768 + 16777216, 0);
+    DYN_GravitySet(cvector(0, 0, -40));
+    tv_pos = @o_plug OBJ_PosGet();
+    tv_pos += @o_plug OBJ_BankingGet() * 20;
+    DYN_Impulsion(tv_pos, 2);
+    DYN_FrictionSet(0.5);
+    f_time_change_mode = TIME_Get();
+    f_rot_speed_coef = 0;
+    i_flag_impact = 0;
+    if (i_flag_pod_reserved)
+    {
+        i_flag_pod_reserved = 0;
+        @o_target g_int_558--;
+        @o_target g_object_540[i_pod_index] = 0;
+    }
+    v_init_offset = cvector(0, 0, 0);
+    i_resistance = des_i_resistance;
+    f_delai = MATH_RandFloat(des_f_delai_min, des_f_delai_max);
+    if (!i_flag_do_snake)
+    {
+        i_flag_do_snake = 1;
+        AI_CBAdd(OBJ_Me(), 2, "Crochax_2_Cro_exec_do_snake");  // Crochax_2_Cro_exec_do_snake = 0x72001CCE
+    }
+    i_num_1st_bone = 0;
+}
+f_angle_sight += TIME_GetDt() * 6.283185;  // gold's constant; 2*pi rounded, not the nearest float
+if (f_angle_sight >= 6.283185)  // gold's 2*pi
+{
+    f_angle_sight -= 6.283185;  // gold's 2*pi
+}
+AI_Execute("Crochax_2_Cro_exec_s_b");  // Crochax_2_Cro_exec_s_b = 0x72001C59
+if (TIME_Elapsed(f_time_change_mode, f_delai))
+{
+    DYN_GravitySet(cvector(0, 0, 0));
+    AI_TrackCurChangeNow("Crochax_2_Cro_mode_balade");  // Crochax_2_Cro_mode_balade = 0x72001C44
+}
+DYN_FrictionSet(MATH_FloatBlend(DYN_FrictionGet(), 2, 0.5 * TIME_GetDt()));
+DYN_GravitySet(MATH_VecBlend(DYN_GravityVectorGet(), cvector(0, 0, 0), 0.5 * TIME_GetDt()));
+if (TIME_Elapsed(f_time_change_mode, 0.05))
+{
+    COL_ColSetActivationSet(1, 0);
+}

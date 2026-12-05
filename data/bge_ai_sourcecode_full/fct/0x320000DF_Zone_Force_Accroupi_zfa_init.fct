@@ -1,0 +1,5 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_TrackCurChangeNow("Zone_Force_Accroupi_zfa_go");  // Zone_Force_Accroupi_zfa_go = 0x320000E0

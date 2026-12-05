@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_Bt[2] = 7;
+i_Bt[0] = -1;
+i_Bt[3] = 7;
+i_Bt[1] = -1;
+if (!i_CanSel)
+{
+    return;
+}
+i_Bt[0] = 22;
+if (i_CurCase >= 4 && i_CurCase < 7)
+{
+    if (i_MenuHistNb == 1 && i_CurCase + 10000 == ai_MenuHist[0])
+    {
+        i_Bt[0] = -1;
+    }
+}

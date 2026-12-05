@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_unbreakable = 1;  // flags 0x06A8
+object des_o_transfert_PafUniv = "LD_CD_Transfo_Kickable_NEW.gao";  // LD_CD_Transfo_Kickable_NEW.gao = 0x02006BDB
+int des_i_nb_kick_for_break = -1;
+float des_i_distance_action = 1.5;
+int des_i_action = 22;
+float des_f_haut_regard = 0.20000000298023224;

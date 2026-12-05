@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+col = COLOR_Blend(c_col, 0, f_transparency_coef);
+MAT_MT_SetAlphaTresh(0, 0, MATH_FloatMin(f_transparency_coef1 * 500, 255));
+MAT_ConstantSet(col, 0);

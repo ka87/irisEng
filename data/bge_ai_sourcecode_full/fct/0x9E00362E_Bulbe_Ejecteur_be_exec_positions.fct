@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_comp;
+int ti_ind;
+
+if (i_b1_lvl)
+{
+    o_bulbe_haut = des_o_bulbe_1;
+    o_bulbe_bas = des_o_bulbe_2;
+}
+else
+{
+    o_bulbe_haut = des_o_bulbe_2;
+    o_bulbe_bas = des_o_bulbe_1;
+}
+o_acteur_declancheur = 0;
+i_other_side = 0;
+if (i_mode)
+{
+    return;
+}
+if (@"_PJ_Sally.gao" OBJ_HierarchyGet() == o_bulbe_haut && @o_bulbe_haut COL_ZDE_PivotCollide("_PJ_Sally.gao", 3))  // _PJ_Sally.gao = 0x71003F5A
+{
+    o_acteur_declancheur = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+}
+if (@"_PJ_Sally.gao" OBJ_HierarchyGet() == o_bulbe_bas && @o_bulbe_bas COL_ZDE_PivotCollide("_PJ_Sally.gao", 3))  // _PJ_Sally.gao = 0x71003F5A
+{
+    i_other_side = 1;
+}
+i_on_colmap = 0;
+ti_ind = 0;
+while (ti_ind < i_nb_special_actor + 5)
+{
+    if (ti_ind < 5)
+    {
+        to_comp = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        to_comp = des_ao_ejecteurs[ti_ind - 5];
+    }
+    if (to_comp)
+    {
+        if (@to_comp OBJ_HierarchyGet() == o_bulbe_haut && @o_bulbe_haut COL_ZDE_PivotCollide(to_comp, 3))
+        {
+            i_on_colmap = 1;
+            if (!i_other_side)
+            {
+                o_acteur_declancheur = to_comp;
+            }
+        }
+        if (@to_comp OBJ_HierarchyGet() == o_bulbe_bas && @o_bulbe_bas COL_ZDE_PivotCollide(to_comp, 3))
+        {
+            i_on_colmap = 1;
+            i_other_side = 1;
+        }
+    }
+    ti_ind++;
+}

@@ -1,0 +1,97 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (@"univers.oin" world_ID == 90 || @"univers.oin" world_ID == 150)  // univers.oin = 0x71003FF9
+{
+    if (57 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 57);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        if (2905 > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2905);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (!ti_sf)
+        {
+            if (3713 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3713);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            if (@"univers.oin" f_TempsDeJeuTotal - @"univers.oin" f_PALET_TimePerle1 > 600)  // univers.oin = 0x71003FF9
+            {
+                if (2839 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2839);  // univers.oin = 0x71003FF9
+                }
+                if (3714 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3714);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+    }
+}
+ti_note = i_SF_activation_de_lEmail[ti_loop][0];
+if (ti_note)
+{
+    if (700 + ti_loop > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 700 + ti_loop);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], i_SF_activation_de_lEmail[ti_loop][0], i_SF_activation_de_lEmail[ti_loop][1], i_SF_activation_de_lEmail[ti_loop][2], i_SF_activation_de_lEmail[ti_loop][3]))  // univers.oin = 0x71003FF9
+        {
+            if (i_SF_activation_delay[ti_loop])
+            {
+                if (i_SF_activation_delay[ti_loop] > 0)
+                {
+                    TIME_Wait(i_SF_activation_delay[ti_loop]);
+                }
+            }
+            else
+            {
+                TIME_Wait(2);
+            }
+            if (700 + ti_loop > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 700 + ti_loop);  // univers.oin = 0x71003FF9
+            }
+            for (ti_loop2 = @"univers.oin" i_NbMails; ti_loop2 > 0; ti_loop2--)  // univers.oin = 0x71003FF9
+            {
+                @"univers.oin" ai_Mail[ti_loop2] = @"univers.oin" ai_Mail[ti_loop2 - 1];  // univers.oin = 0x71003FF9
+            }
+            @"univers.oin" ai_Mail[0] = ti_loop;  // univers.oin = 0x71003FF9
+            @"univers.oin" i_NbMails++;  // univers.oin = 0x71003FF9
+            if (699 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 699);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+}
+ti_loop++;
+if (ti_loop >= 60)
+{
+    ti_loop = 0;
+}

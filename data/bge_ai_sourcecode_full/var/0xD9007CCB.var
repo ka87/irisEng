@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object object_a_activer[5] = ("EVT_active_zone_vala.gao", nobody, nobody, nobody, nobody);  // flags 0x3FC0; EVT_active_zone_vala.gao = 0xD9007CCD
+int SF_activation = 2008;

@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_r;
+int ti_b1;
+int ti_b2;
+int ti_b3;
+
+IO_SetControlSubmode(4);
+if (i_Mode != 12)
+{
+    i_Mode = 12;
+    return;
+}
+if (i_Exit)
+{
+    AI_Execute("INV_manager_INV_Exit");  // INV_manager_INV_Exit = 0x4900FF66
+    return;
+}
+ti_r = 0;
+if (i_MsgType == 3)
+{
+    ti_b1 = IO_ButtonJustPressed(1);
+    if (ti_b1)
+    {
+        ti_r = 1;
+        SND_Request(6, 2176);
+    }
+}
+else
+{
+    ti_b2 = IO_ButtonJustPressed(0);
+    if (ti_b2)
+    {
+        ti_r = 1;
+        if (i_MsgType == 1)
+        {
+            SND_Request(6, 2176);
+        }
+        else
+        {
+            SND_Request(7, 2176);
+        }
+    }
+}
+if (i_MsgType == 1 || i_MsgType == 3)
+{
+    ti_b3 = IO_ButtonJustPressed(3);
+    if (ti_b3)
+    {
+        ti_r = 2;
+        SND_Request(7, 2176);
+    }
+}
+if (ti_r || i_MsgType == 2 || (i_MsgFlags & 0x10000))
+{
+    if (ti_r != 0)
+    {
+        if (i_MsgPhotoTextStatus)
+        {
+            @o_PhotoText OBJ_TextReset();
+            @o_PhotoText OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            @o_PhotoText OBJ_TextSet(20, "");
+            @o_PhotoText OBJ_TextSet(21, "");
+        }
+    }
+    i_Mode = i_MsgModeBefore;
+    i_MsgResult = ti_r;
+    if (i_Mode == 0)
+    {
+        if (i_Obj3DType == 1)
+        {
+            @o_Jauge OBJ_FlagInvisibleSet(0);
+        }
+    }
+    AI_TrackCurChange(f_MsgFunctionBefore);
+}

@@ -1,0 +1,148 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_vec;
+message tm_msg;
+int ti_exit;
+int ti_nbr;
+object to_gao_list[20];
+object to_gao;
+
+i_fct_current_comport = 6;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    f_time_plante = TIME_Get();
+    i_paf_plante = 0;
+    COL_ColSetActivationSet(64, 0);
+    COL_ZonePosSet(6, cvector(0, 0, 1.25));
+    COL_ZoneSizeSet(6, cvector(2.5, 2.5, 2.5));
+    ti_nbr = COL_ZDE_ZDEListGet(to_gao_list[0], 6, 1, 32, 0, 0);
+    while (ti_nbr > 0)
+    {
+        to_gao = to_gao_list[ti_nbr - 1];
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 4;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = -OBJ_SightGet();
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = 20;
+        tm_msg.msg_float2 = 1000;
+        @to_gao MSG_Send(tm_msg);
+        ti_nbr--;
+    }
+    COL_ColSetActivationSet(0, 64);
+    i_fct_current_comport_old = i_fct_current_comport;
+    DYN_GravitySet(cvector(0, 0, 0));
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    ACT_ActionSet(3);
+    COL_ColSetActivationSet(1 + 2, 64 + 16);
+    i_FM_flag_dangereux = 1;
+    i_FM_flag_invulnerable = 1;
+    f_plante = TIME_Get();
+    i_snd_tremble = -1;
+    SND_RequestPlay(6, -1);
+    OBJ_HierarchySet(o_mur_plante);
+    if (@o_mur_plante OBJ_FlagsIdentityTest(32))
+    {
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 7;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = -OBJ_SightGet();
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = 20;
+        tm_msg.msg_float2 = 1000;
+        @o_mur_plante MSG_Send(tm_msg);
+    }
+    f_plante_delay = 3;
+    COL_ZoneSizeSet(1, cvector(1.9, 1.9, 1.9));
+}
+ti_exit = 0;
+if (@o_mur_plante OBJ_CapaTest(2))
+{
+    f_time_plante = TIME_Get();
+}
+if (f_bide_morph_target == 1.5)
+{
+    if (i_snd_tremble != -1)
+    {
+        SND_Destroy(i_snd_tremble);
+        i_snd_tremble = -1;
+    }
+    OBJ_HierarchyReset();
+    AI_TrackStop(0);
+    AI_TrackStop(1);
+    AI_TrackStop(4);
+    TIME_Wait(0.3);
+    SND_RequestPlayRandomFreq(10, -1, 0.9, 1.1);
+    AI_TrackChange(2, "Sparazit_spa_action_dead_eject");  // Sparazit_spa_action_dead_eject = 0x260027C4
+    returntrack;
+}
+else
+{
+    if (TIME_Elapsed(f_time_plante, f_plante_delay))
+    {
+        ti_exit = 1;
+    }
+}
+if (!COL_BVObjectObject(o_zone_de_combat_limite))
+{
+    ti_exit = 1;
+}
+if (@o_mur_plante OBJ_CapaTest(1))
+{
+    ti_exit = 0;
+}
+if (@o_mur_plante OBJ_CapaTest(4))
+{
+    ti_exit = 1;
+}
+if (!ti_exit)
+{
+    if (TIME_Elapsed(f_plante, 0.4))
+    {
+        COL_ColSetActivationSet(2, 64 + 1 + 16);
+    }
+    else
+    {
+        tv_vec = OBJ_BankingGet();
+        tv_vec = MATH_VecCrossProduct(v_axe_plante_dans_mur, cvector(0, 0, 1));
+        tv_vec = MATH_VecCrossProduct(v_axe_plante_dans_mur, tv_vec);
+        OBJ_SightGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_axe_plante_dans_mur, TIME_GetDt() * 12.0), MATH_VecBlendRotate(OBJ_BankingGet(), -tv_vec, TIME_GetDt() * 12.0));
+    }
+    if (ACT_ActionFinished())
+    {
+        ACT_ActionSet(11);
+    }
+    if (i_snd_tremble == -1)
+    {
+        i_snd_tremble = SND_Request(7, 402653184);
+        SND_PlayLooped(i_snd_tremble);
+    }
+}
+else
+{
+    if (i_snd_tremble != -1)
+    {
+        SND_Destroy(i_snd_tremble);
+        i_snd_tremble = -1;
+    }
+    OBJ_CapaSet(0, 1);
+    ACT_ActionSet(4);
+    meta (!ACT_ActionFinished())
+    {
+    }
+    DYN_FrictionVectorSet(cvector(1, 1, 0));
+    DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+    COL_ColMapActivationSet(-1, 0);
+    OBJ_HierarchyReset();
+    i_flag_no_wall = 1;
+    f_bide_morph_target = 0;
+    AI_TrackCurChangeNow("Sparazit_spa_action_paf_eject");  // Sparazit_spa_action_paf_eject = 0x7100F726
+}

@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_GFX_spark;
+
+if (COL_CollideType(64) && COL_NormalGet(64).z < 0.0)
+{
+    ti_GFX_spark = GFX_Add(9);
+    GFX_FlagSet(ti_GFX_spark, 0, 1);
+    GFX_FlagSet(ti_GFX_spark, 2, 1);
+    GFX_MaterialSet(ti_GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(ti_GFX_spark, 9000, 0.785398);  // gold's constant; pi/4 rounded, not the nearest float
+    GFX_Setf(ti_GFX_spark, 9003, 0.98);
+    GFX_Setf(ti_GFX_spark, 9004, 0.05);
+    GFX_Setf(ti_GFX_spark, 9005, 0.25);
+    GFX_Setf(ti_GFX_spark, 9006, 0.5);
+    GFX_Setf(ti_GFX_spark, 9007, 1.75);
+    GFX_Setf(ti_GFX_spark, 9008, 0.005);
+    GFX_Setf(ti_GFX_spark, 9009, 0.25);
+    GFX_Setf(ti_GFX_spark, 9010, 0.5);
+    GFX_Seti(ti_GFX_spark, 9100, 3);
+    GFX_Seti(ti_GFX_spark, 9101, 8576759);
+    GFX_Seti(ti_GFX_spark, 9102, 24);
+    GFX_Setv(ti_GFX_spark, 9202, cvector(0.0, 0.0, -2.0));
+    GFX_Setf(ti_GFX_spark, 9001, 2.0);
+    GFX_Setf(ti_GFX_spark, 9002, 8.0);
+    GFX_Setv(ti_GFX_spark, 9200, COL_CollidedPointGet(64));
+    GFX_Setv(ti_GFX_spark, 9201, -MATH_VecBlendRotate(OBJ_SightGet(), OBJ_BankingGet(), 0.33));
+}

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_cacher_groupe_de = "wp_grp_gardevolant.gao";  // wp_grp_gardevolant.gao = 0x59002F74
+int des_i_culldoor;

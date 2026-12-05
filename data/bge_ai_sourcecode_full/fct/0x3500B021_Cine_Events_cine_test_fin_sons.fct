@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_mus;
+int ti_amb;
+int ti_voix;
+
+ti_mus = SND_MdFGetStatus(des_i_SndMdf_Musique);
+ti_amb = SND_MdFGetStatus(des_i_SndMdf_Ambiance);
+ti_voix = SND_MdFGetStatus(des_i_SndMdf_Voix);
+if (!((ti_voix | ti_amb | ti_mus) & 4))
+{
+    if ((des_i_SndMdf_Musique >= 0) || (des_i_SndMdf_Ambiance >= 0) || (des_i_SndMdf_Voix >= 0))
+    {
+        f_temps_fondu_1010 = 1.0;
+        f_temps_fondu_1020 = 1.0;
+        f_temps_fondu_1040 = 1.0;
+        SND_TrackSeti(1010, 2, 0);
+        SND_TrackSeti(1020, 2, 0);
+        SND_TrackSeti(1040, 2, 0);
+    }
+    if (des_i_ripley == 1)
+    {
+        AI_TrackChange(2, f_track_init);
+    }
+    else
+    {
+        OBJ_Destroy();
+    }
+}

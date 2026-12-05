@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_canal;
+
+if (i_meurt)
+{
+    f_dest_morph = 5;
+}
+to_canal = ANI_CanalObjectGet(0);
+if (to_canal)
+{
+    f_morph = MATH_FloatBlend(f_morph, f_dest_morph, 6 * TIME_GetDt());
+    @to_canal OBJ_MorphProgSet(0, f_morph);
+}

@@ -1,0 +1,71 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+int ti_numgens;
+object o_test_gen;
+float tf_sin;
+
+object tao_gens[50];
+int flag;
+if (i_je_monte)
+{
+    return;
+}
+if (!i_retour)
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+}
+if (2718 > 0)
+{
+    flag = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    flag = 0;
+}
+tv_temp = OBJ_PosGet() - v_destpos;
+f_cur_speed = MATH_FloatBlend(f_cur_speed, f_dest_speed, f_inertie_speed * TIME_GetDt());
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), MATH_VecNormalize(tv_temp), 2 * TIME_GetDt());
+tv_temp2 = cvector(0, 0, 1);
+tf_sin = MATH_Sin(TIME_Get() * 2);
+if (flag)
+{
+    tf_sin = MATH_Sin(TIME_Get() * 4);
+    tf_sin *= 2;
+}
+else
+{
+    tf_sin = MATH_Sin(TIME_Get() * 2);
+}
+tv_temp2 += MATH_VecLocalToGlobal(cvector(tf_sin * 0.1, 0, 0));
+OBJ_BankingGeneralSet(tv_temp, tv_temp2);
+MATH_VecSetNorm(tv_temp, f_cur_speed * TIME_GetDt());
+tv_temp = OBJ_PosGet() - tv_temp;
+tv_temp.z = v_destpos.z + (2 * MATH_Sin(TIME_Get()));
+ti_numgens = COL_BVGetAllOverlaps(tao_gens[0], 2, 0, 1);
+while (ti_numgens)
+{
+    ti_numgens--;
+    o_test_gen = tao_gens[ti_numgens];
+    tv_temp1 = @o_test_gen BV_MaxGet();
+    tv_temp1 += @o_test_gen OBJ_PosGet();
+    if (tv_temp.z < tv_temp1.z)
+    {
+        tv_temp.z = tv_temp1.z;
+    }
+}
+f_last_z = MATH_FloatBlend(f_last_z, tv_temp.z, TIME_GetDt());
+tv_temp1 = OBJ_PosGet();
+tv_temp1.z = MATH_FloatBlend(tv_temp1.z, f_last_z, 2 * TIME_GetDt());
+tv_temp1.x = tv_temp.x;
+tv_temp1.y = tv_temp.y;
+OBJ_PosSet(tv_temp1);
+if (en_route)
+{
+    @"GST_Global.gao" o_micro = VIEW_GetObject(0);  // GST_Global.gao = 0x710047BC
+}

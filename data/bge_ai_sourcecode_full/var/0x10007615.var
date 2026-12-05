@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private object des_o_capa_actor = "WP_Detect_o_Flash.gao";  // flags 0x0005; WP_Detect_o_Flash.gao = 0x10006A6C
+reinit private int des_snap_sally_Z;
+save reinit float des_oscillation;  // flags 0x0032
+saveal float des_delai_activation = 1.0;
+reinit private object des_o_laser = "DUP_Gardien_Laser_Egouts_03_14.gao";  // flags 0x00A1; DUP_Gardien_Laser_Egouts_03_14.gao = 0x10006910
+reinit private float des_zoom = 0.07999999821186066;  // flags 0x00A7
+float des_oscillation_speed;

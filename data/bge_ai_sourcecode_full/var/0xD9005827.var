@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES-31_02_init_compagnion.gao";  // ES-31_02_init_compagnion.gao = 0xD900582B
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES-31_02_entree_Sally.gao";  // ES-31_02_entree_Sally.gao = 0xD9005829
+object des_targetdeplacement_sortie_ = "ES-31_02_sortie_Sally.gao";  // ES-31_02_sortie_Sally.gao = 0xD900582A
+object des_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+object des_pos_camera = "CAM_sortie_ES-31_02.gao";  // CAM_sortie_ES-31_02.gao = 0xD900582D
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+object des_pos_enterprise = "ES-31_init_enterprise_dock.gao";  // ES-31_init_enterprise_dock.gao = 0xD9005880
+float des_distance_je_rend_le_contr = 2.0;
+int des_numero_de_l_entree = 2;
+object des_pos_peyj = "ES-31_02_init_compagnion.gao";  // ES-31_02_init_compagnion.gao = 0xD900582B
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 2;
+object des_pos_aircraft = "ES-31_init_aircraft_dock.gao";  // ES-31_init_aircraft_dock.gao = 0xD9005822
+float des_distance_je_change_de_map = 3.0;
+int des_vers_map_numero = 32;

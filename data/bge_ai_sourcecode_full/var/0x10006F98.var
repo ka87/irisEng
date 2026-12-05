@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+text des_t_take = text(2650800130, 2);  // flags 0x4154
+int des_SF_active_on_destroy = 3311;  // flags 0x505C
+int i_use_event_track = 1;  // flags 0x2059
+int des_i_object = 2;
+float des_f_dist_action = 0.800000011920929;  // flags 0x4F54
+int des_SF_destroy_on_load = 3311;  // flags 0x444F
+object des_o_valide_take = "WP_Transfo_Kickable.gao";  // flags 0x2820; WP_Transfo_Kickable.gao = 0x10006FAB
+text des_t_put = text(2650800130, 7);  // flags 0x3252
+int des_SF_inverse_status = 1;

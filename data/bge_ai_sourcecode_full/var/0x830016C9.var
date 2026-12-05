@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "WP_Milli_ES_Sort.gao";  // WP_Milli_ES_Sort.gao = 0x830016D0
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "WP_Target_ES_Sort_Entr.gao";  // WP_Target_ES_Sort_Entr.gao = 0x830016CD
+object des_targetdeplacement_sortie_ = "WP_Target_ES_Sort_Sort.gao";  // WP_Target_ES_Sort_Sort.gao = 0x830016CC
+object des_pos_camera = "CAM_ES_Sort.gao";  // CAM_ES_Sort.gao = 0x830016CE
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 5;
+object des_pos_sally = "ES_sally_Sort_principal.gao";  // ES_sally_Sort_principal.gao = 0x830016CB
+object des_pos_peyj = "WP_Milli_ES_Sort.gao";  // WP_Milli_ES_Sort.gao = 0x830016D0
+int des_vers_entree_numero = 5;
+int des_vers_map_numero = 151;

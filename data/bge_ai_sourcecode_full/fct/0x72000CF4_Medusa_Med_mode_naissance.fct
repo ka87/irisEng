@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 1)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 1;
+    if (des_i_statique_init_pos)
+    {
+        COL_ColSetActivationSet(0, -1);
+        COL_ColMapActivationSet(0, -1);
+    }
+    else
+    {
+        DYN_On();
+        DYN_FlagsSet(4 + 4096 + 131072 + 33554432 + 16777216 + 32768, 0);
+        DYN_ApplyRecFactorSet(1);
+        DYN_SpeedLimitSet(40);
+        DYN_SlideSet(0.0);
+        if (!des_flying_saucer || i_flag_landing_done)
+        {
+            DYN_GravitySet(cvector(0, 0, -20));
+            DYN_FrictionVectorSet(cvector(8.0, 8.0, 0.0));
+            COL_CrossableSet(16 + 32, 64 + 1);
+        }
+        else
+        {
+            DYN_FrictionVectorSet(cvector(1.0, 1.0, 1.0));
+            COL_CrossableSet(16 + 32 + 64 + 1, 0);
+        }
+        COL_ColSetActivationSet(-1, 0);
+        COL_ColMapActivationSet(-1, 0);
+    }
+    AI_TrackChange(0, "Medusa_Med_exec_tag_off");  // Medusa_Med_exec_tag_off; Medusa_Med_exec_tag_off = 0x72000D32
+    AI_TrackChange(1, "Medusa_Med_reflex");  // Medusa_Med_reflex; Medusa_Med_reflex = 0x72000CF7
+    AI_TrackChange(4, "Medusa_Med_exec_tag_on");  // Medusa_Med_exec_tag_on; Medusa_Med_exec_tag_on = 0x72000D33
+    if (des_o_BV_zone)
+    {
+        f_time_start_mode = 0;
+    }
+    else
+    {
+        f_time_start_mode = TIME_Get();
+    }
+    f_delay = 0;
+    f_morph_factor = 1;
+}
+if (f_time_start_mode)
+{
+    if (des_i_saute_a_l_apparition)
+    {
+        OBJ_FlagInvisibleSet(1);
+        AI_TrackCurChangeNow("Medusa_Med_mode_apparition");  // Medusa_Med_mode_apparition = 0x7200128A
+    }
+    else
+    {
+        OBJ_FlagInvisibleSet(0);
+        AI_TrackCurChangeNow("Medusa_Med_mode_deplacement");  // Medusa_Med_mode_deplacement; Medusa_Med_mode_deplacement = 0x72000CF5
+    }
+}
+else
+{
+    if (des_o_BV_zone)
+    {
+        f_time_start_mode = TIME_Get();
+        if (!des_i_ouverte)
+        {
+        }
+        else
+        {
+            f_angle += TIME_GetDt() * 0.523599;  // gold's constant; pi/6 rounded, not the nearest float
+            if (f_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+            {
+                f_angle -= 6.283185;  // gold's 2*pi
+            }
+            f_morph_factor = MATH_FloatBlend(f_morph_factor, 0.25 + (MATH_AbsFloat(MATH_Sin(f_angle)) * 0.5), 8 * TIME_GetDt());
+            f_morph_progression += 4 / (f_morph_factor * 2) * TIME_GetDt();
+            if (f_morph_progression > 13.0)
+            {
+                i_sound_move = -1;
+                f_morph_progression = 7.0 + (f_morph_progression - 13.0);
+            }
+            if (f_dist_to_Sally < 64 && (f_morph_progression > 10 && i_sound_move == -1))
+            {
+                i_sound_move = SND_RequestPlay(MATH_RandInt(6, 8 + 1), -1);
+                SND_FreqSet(i_sound_move, 10000 * (2 - (f_morph_factor / 0.75)));
+            }
+        }
+    }
+}

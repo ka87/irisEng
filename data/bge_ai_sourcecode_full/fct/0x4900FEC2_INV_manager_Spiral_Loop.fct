@@ -1,0 +1,422 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_joy;
+vector v;
+int i;
+int j;
+int k;
+int c0;
+int c1;
+int validate;
+int sf;
+float angle;
+float oldangle;
+float norm;
+int i_codestring[7];
+color col;
+
+IO_SetControlSubmode(0);
+if (f_Timer > 0)
+{
+    f_Timer -= TIME_GetDt();
+    if (i_SpiralState == 3)
+    {
+        if (f_Timer < 0)
+        {
+            i_Locked = 0;
+            @o_PhotoText OBJ_TextEffectSeti(1, -1, 30);
+            i_AskExit = 1;
+        }
+        return;
+    }
+    if (f_Timer < 0)
+    {
+        f_Timer = 0;
+        @o_PhotoText OBJ_TextSet(30, "");
+    }
+    else
+    {
+        if (f_Timer < 1)
+        {
+            col = COLOR_Blend(0, 0xFFFFFFFF, f_Timer);
+            @o_PhotoText OBJ_TextEffectSeti(i_Effect, 200, col);
+            col = COLOR_Blend(0, 0xFF4F4F4F, f_Timer);
+            @o_PhotoText OBJ_TextEffectSeti(i_Effect, 201, col);
+        }
+    }
+}
+if (i_Exit)
+{
+    AI_Execute("INV_manager_Spiral_Exit");  // INV_manager_Spiral_Exit = 0x4900FEC4
+    return;
+}
+if (i_SpiralState == 2)
+{
+    if (i_SpiralMode == 0)
+    {
+        i_AskExit = 1;
+    }
+    else
+    {
+        AI_Execute("INV_manager_Spiral_Exit");  // INV_manager_Spiral_Exit = 0x4900FEC4
+    }
+    return;
+}
+if (IO_ButtonJustPressed(3))
+{
+    SND_Request(7, 128 + 2048);
+    i_SpiralState = 2;
+}
+if (f_RotateTime > 0)
+{
+    f_RotateTime -= TIME_GetDt() * 10;
+    if (f_RotateTime < 0)
+    {
+        f_RotateTime = 0;
+    }
+    AI_Execute("INV_manager_Spiral_DisplayCase");  // INV_manager_Spiral_DisplayCase = 0x4900FEC0
+}
+validate = 0;
+if (i_SpiralState == 0)
+{
+    if (IO_ButtonJustPressed(1))
+    {
+        SND_Request(7, 128 + 2048);
+        i = OBJ_TextLength(20);
+        if (i > 1)
+        {
+            OBJ_TextDelete(20, i - 1, -1);
+            AI_Execute("INV_manager_Spiral_DisplayCase");  // INV_manager_Spiral_DisplayCase = 0x4900FEC0
+        }
+    }
+}
+if (i_CanSel && i_SpiralState == 0)
+{
+    if (IO_ButtonJustPressed(0))
+    {
+        i_PrevLetter = MATH_Modulo(i_CurLetter + i_NbLetter - 11, i_NbLetter);
+        if (i_PrevLetter == 0)
+        {
+            SND_Request(7, 128 + 2048);
+            i = OBJ_TextLength(20);
+            if (i > 1)
+            {
+                OBJ_TextDelete(20, i - 1, -1);
+                AI_Execute("INV_manager_Spiral_DisplayCase");  // INV_manager_Spiral_DisplayCase = 0x4900FEC0
+            }
+        }
+        else
+        {
+            if (i_PrevLetter == 1)
+            {
+                validate = 1;
+            }
+            else
+            {
+                SND_Request(2, 128 + 2048);
+                if (i_PrevLetter >= 38)
+                {
+                    i_Code = ai_CodeNum[i_PrevLetter - 38];
+                    OBJ_TextSet(20, "");
+                    for (i = 0; i < 7; i++)
+                    {
+                        j = @"univers.oin" ai_codes[i_Code][i];  // univers.oin = 0x71003FF9
+                        if (j == 0)
+                        {
+                            OBJ_TextInsert(20, -1, ".");
+                            break;
+                        }
+                        OBJ_TextInsert(20, -1, " ");
+                        if (j <= 26)
+                        {
+                            OBJ_TextCharSet(20, i, j + 64);
+                        }
+                        else
+                        {
+                            if (j < 37)
+                            {
+                                OBJ_TextCharSet(20, i, j + 21);
+                            }
+                        }
+                        OBJ_TextSizeSet(20, 0, -1, cvector(-1, 0, 0));
+                    }
+                    i_Code = -1;
+                    AI_Execute("INV_manager_Spiral_DisplayCase");  // INV_manager_Spiral_DisplayCase = 0x4900FEC0
+                }
+                else
+                {
+                    i = OBJ_TextLength(20);
+                    OBJ_TextColorSet(20, i - 1, 1, 0xFFFFFFFF);
+                    if (i < 16)
+                    {
+                        if (i == 15)
+                        {
+                            OBJ_TextInsert(20, -1, ".");
+                        }
+                        else
+                        {
+                            OBJ_TextInsert(20, -1, " ");
+                        }
+                        AI_Execute("INV_manager_Spiral_DisplayCase");  // INV_manager_Spiral_DisplayCase = 0x4900FEC0
+                    }
+                }
+            }
+        }
+    }
+}
+if (validate)
+{
+    i_Code = -1;
+    if (i_CodeUsableFirst >= 0 && i_CodeUsableFirst <= i_CodeUsableLast && i_CodeUsableLast < 30)
+    {
+        j = OBJ_TextLength(20) - 1;
+        if (j < 7)
+        {
+            i = 0;
+            while (i < j)
+            {
+                i_codestring[i] = OBJ_TextCharGet(20, i);
+                if (i_codestring[i] > 64)
+                {
+                    i_codestring[i] = i_codestring[i] - 64;
+                }
+                else
+                {
+                    if (i_codestring[i] > 47)
+                    {
+                        i_codestring[i] = i_codestring[i] - 21;
+                    }
+                    else
+                    {
+                        i_codestring[i] = 37;
+                    }
+                }
+                i++;
+            }
+            i_codestring[i] = 0;
+            k = i_CodeUsableFirst;
+            while (k <= i_CodeUsableLast)
+            {
+                i = 0;
+                while (i < j)
+                {
+                    if (@"univers.oin" ai_codes[k][i] != i_codestring[i])  // univers.oin = 0x71003FF9
+                    {
+                        break;
+                    }
+                    i++;
+                }
+                if (i == j && @"univers.oin" ai_codes[k][i] == 0)  // univers.oin = 0x71003FF9
+                {
+                    if (ai_CodeSF[k] > 0)
+                    {
+                        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ai_CodeSF[k]);  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        sf = 0;
+                    }
+                    if (ai_CodeSF[k] == 0 || sf)
+                    {
+                        if (50 + k > 0)
+                        {
+                            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 50 + k);  // univers.oin = 0x71003FF9
+                        }
+                        i_Code = k;
+                    }
+                    break;
+                }
+                k++;
+            }
+        }
+    }
+    if (i_SpiralMode == 3)
+    {
+        i_Code = -1;
+        for (i = 0; i < 5; i++)
+        {
+            OBJ_TextSet(22, txt_Gen + (230 + i));
+            j = OBJ_TextLength(20) - 1;
+            if (j == OBJ_TextLength(22))
+            {
+                for (k = 0; k < j; k++)
+                {
+                    c0 = OBJ_TextCharGet(20, k) & 255;
+                    c1 = 155 - OBJ_TextCharGet(22, k) & 255;
+                    if (c0 != c1)
+                    {
+                        break;
+                    }
+                }
+                if (c0 == c1)
+                {
+                    i_Code = i;
+                    break;
+                }
+            }
+        }
+        OBJ_TextSet(22, "");
+        if (i_Code == 0)
+        {
+            @"univers.oin" mdisk_possessionflags |= 1 << 12;  // univers.oin = 0x71003FF9
+            if (2275 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2275);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            if (i_Code == 1)
+            {
+                @"univers.oin" mdisk_possessionflags |= 1 << 13;  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                if (i_Code == 2)
+                {
+                    for (i = 0; i < 12; i++)
+                    {
+                        @"univers.oin" Perso_ID_Energie_courante[i] = @"univers.oin" Perso_ID_Energie_max[i];  // univers.oin = 0x71003FF9
+                    }
+                }
+                else
+                {
+                    if (i_Code == 3)
+                    {
+                        @"univers.oin" mdisk_possessionflags |= 1 << 5;  // univers.oin = 0x71003FF9
+                        if (2286 > 0)
+                        {
+                            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2286);  // univers.oin = 0x71003FF9
+                        }
+                    }
+                    else
+                    {
+                        if (i_Code == 4)
+                        {
+                            @"univers.oin" f_sally_fric += 10000;  // univers.oin = 0x71003FF9
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (i_SpiralMode == 0 || i_SpiralMode == 3)
+    {
+        i_SpiralState = 3;
+        i_Locked = 1;
+        f_Timer = 2;
+        i_CodeUsableFirst = 10000;
+        if (i_Code == -1)
+        {
+            SND_Request(1, 128 + 2048);
+            @o_PhotoText OBJ_TextSet(30, txt_Gen + 139);
+        }
+        else
+        {
+            SND_Request(6, 128 + 2048);
+            SND_Request(14, 128 + 2048);
+            SND_Request(15, 128 + 2048);
+            @o_PhotoText OBJ_TextSet(30, txt_Gen + 140);
+        }
+        @o_PhotoText OBJ_TextFlagSet(30, 16 + 5);
+        @o_PhotoText OBJ_TextSizeSet(30, 0, -1, cvector(-1, 0, 0));
+        @o_PhotoText OBJ_TextPivotSet(30, cvector(0.5, 0.44, 0));
+        @o_PhotoText OBJ_TextEffectSeti(1, -1, 30);
+        i_Effect = @o_PhotoText OBJ_TextEffectAdd(6, 30, 0, -1);
+        @o_PhotoText OBJ_TextEffectSetf(i_Effect, 650, 0.008);
+        @o_PhotoText OBJ_TextEffectSetf(i_Effect, 651, 0.008);
+        @o_PhotoText OBJ_TextEffectSetf(i_Effect, 652, 1);
+    }
+    else
+    {
+        SND_Request(6, 128 + 2048);
+        i = 0;
+        j = OBJ_TextLength(20) - 1;
+        k = 0;
+        while (j)
+        {
+            k = k * 10 + (OBJ_TextCharGet(20, i) & 255 - 48);
+            i++;
+            j--;
+        }
+        if (i_SpiralMode == 1)
+        {
+            @"univers.oin" i_INV_LoadMapID = k;  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            if (i_SpiralMode == 2)
+            {
+                @"univers.oin" i_INV_LoadMapEntrance = k;  // univers.oin = 0x71003FF9
+            }
+        }
+        i_SpiralState = 2;
+    }
+}
+tv_joy = IO_JoyGetMove();
+norm = MATH_FloatMin(1, MATH_VecNorm(tv_joy));
+if (norm > 0.7)
+{
+    norm = norm - 0.5 * 2;
+    i_CanSel = 1;
+    @o_SelCursor OBJ_FlagInvisibleSet(0);
+    @o_Cursor OBJ_FlagInvisibleSet(0);
+    angle = MATH_VecAbsAngle(tv_joy, cvector(1, 0, 0));
+    if (tv_joy.y < 0)
+    {
+        angle = -angle;
+    }
+    v = cvector(MATH_Sin(angle), 0, -MATH_Cos(angle));
+    @o_Cursor OBJ_SightSet(v);
+    @o_Cursor g_color_4 = COLOR_Blend(0, 6834006, norm);
+    @o_SelCursor g_color_4 = COLOR_Blend(0, 5197647, norm);
+    i = OBJ_TextLength(20);
+    OBJ_TextColorSet(20, i - 1, 1, COLOR_Blend(0, 10461087, norm));
+    OBJ_TextColorSet(24, 0, -1, COLOR_Blend(0, 0xFFFFFFFF, norm));
+    OBJ_TextColorSet(25, 0, -1, 0);
+    oldangle = i_CurPos * 0.3927;
+    f_Var0 = angle - oldangle;
+    AI_Execute("INV_manager_ComputeModuloAngle");  // INV_manager_ComputeModuloAngle = 0x4900FDF4
+    if (MATH_AbsFloat(f_Res0) < 0.21)
+    {
+        return;
+    }
+    i = angle / 0.39;
+    i_CurPos = MATH_Modulo(i + 16, 16);
+    if (i_CurPos != i_CurCase)
+    {
+        SND_Request(5, 128 + 2048);
+        i = MATH_Modulo(i_CurCase - i_CurPos + 16, 16);
+        if (i > 8)
+        {
+            i = i - 16;
+        }
+        i_CurLetter = MATH_Modulo(i_CurLetter + i_NbLetter - i, i_NbLetter);
+        i_CurCase = i_CurPos;
+        if (i_SpiralState == 0)
+        {
+            f_RotateTime = 1.0;
+            f_RotateDepth = i * 0.03;
+        }
+    }
+}
+else
+{
+    i_CanSel = 0;
+    @o_Cursor OBJ_FlagInvisibleSet(1);
+    @o_SelCursor OBJ_FlagInvisibleSet(1);
+    i = OBJ_TextLength(20);
+    OBJ_TextColorSet(20, i - 1, 1, 0);
+    OBJ_TextColorSet(24, 0, -1, 0);
+    i = OBJ_TextLength(20);
+    if (i > 1)
+    {
+        OBJ_TextColorSet(25, 0, -1, 0xFFFFFFFF);
+    }
+    else
+    {
+        OBJ_TextColorSet(25, 0, -1, 0);
+    }
+}

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_BVObjectObject(o_caisse))
+{
+    SND_MdFStop(0);
+    i_play = 0;
+    AI_TrackCurChange("SND_Musique_0101_Smx_AttenteSF");  // SND_Musique_0101_Smx_AttenteSF = 0x26000AD1
+}
+else
+{
+    if (!i_play)
+    {
+        SND_MdFPlay(0);
+        i_play = 1;
+    }
+}

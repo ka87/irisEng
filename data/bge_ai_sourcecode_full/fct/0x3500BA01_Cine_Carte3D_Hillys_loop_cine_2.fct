@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+float blend;
+
+blend = 0;
+if (i_NoWork)
+{
+    if (!MSG_GetCount())
+    {
+        return;
+    }
+    i_NoWork = 0;
+    msg = MSG_Get();
+    MSG_Clear();
+    des_v_Center = msg.msg_vec1;
+    f_Time = msg.msg_float1;
+    f_TimeLeft = msg.msg_float1;
+    f_ZoomDiff = msg.msg_float2 - f_Zoom;
+}
+f_TimeLeft -= TIME_GetDt();
+if (f_TimeLeft <= 0)
+{
+    f_TimeLeft = 0;
+    i_NoWork = 1;
+}
+if (f_Time)
+{
+    blend = f_Time * f_Time * f_Time / 6;
+    blend = f_TimeLeft * TIME_GetDt() * (f_Time - f_TimeLeft) / blend;
+}
+else
+{
+    blend = 1;
+}
+v_Offset = OBJ_PosGet() - @des_o_centre_zoom OBJ_PosGet();
+v_Offset -= des_v_Center;
+v_Offset /= f_Zoom;
+f_Zoom += f_ZoomDiff * blend;
+v_Offset *= f_Zoom;
+v_Offset += des_v_Center;
+OBJ_PosSet(@des_o_centre_zoom OBJ_PosGet() + v_Offset);
+OBJ_ZoomSet(f_ZoomInit * f_Zoom);

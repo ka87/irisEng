@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_time_wait = TIME_Get();
+AI_TrackCurChangeNow("Video_Player_VP_go");  // Video_Player_VP_go = 0x26000D75

@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_hel;
+vector tv_sight_hel;
+vector tv_bank_hel;
+vector tv_horiz_hel;
+
+@o_helice OBJ_RotateLocalZ(TIME_GetDt());
+tv_pos_hel = OBJ_PosGet();
+tv_sight_hel = @o_helice OBJ_SightGet() * f_ratio;
+tv_bank_hel = @o_helice OBJ_BankingGet() * -0.3 * f_ratio;
+tv_horiz_hel = @o_helice OBJ_HorizonGet() * f_ratio;
+if (GFX_Halo_G == -1)
+{
+    GFX_Halo_G = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_G, 4, 1);
+    GFX_MaterialSet(GFX_Halo_G, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_G, 21000, 0.3 * f_ratio);
+    GFX_Setf(GFX_Halo_G, 21001, 0.8);
+    GFX_Setf(GFX_Halo_G, 21002, 0);
+    GFX_Setf(GFX_Halo_G, 21003, 5);
+    GFX_Seti(GFX_Halo_G, 21104, 1);
+    GFX_Seti(GFX_Halo_G, 21101, des_c_halo);
+}
+if (GFX_Halo_H == -1)
+{
+    GFX_Halo_H = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_H, 4, 1);
+    GFX_MaterialSet(GFX_Halo_H, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_H, 21000, 0.3 * f_ratio);
+    GFX_Setf(GFX_Halo_H, 21001, 0.8);
+    GFX_Setf(GFX_Halo_H, 21002, 0);
+    GFX_Setf(GFX_Halo_H, 21003, 5);
+    GFX_Seti(GFX_Halo_H, 21104, 1);
+    GFX_Seti(GFX_Halo_H, 21101, des_c_halo);
+}
+if (GFX_Halo_I == -1)
+{
+    GFX_Halo_I = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_I, 4, 1);
+    GFX_MaterialSet(GFX_Halo_I, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_I, 21000, 0.3 * f_ratio);
+    GFX_Setf(GFX_Halo_I, 21001, 0.8);
+    GFX_Setf(GFX_Halo_I, 21002, 0);
+    GFX_Setf(GFX_Halo_I, 21003, 5);
+    GFX_Seti(GFX_Halo_I, 21104, 1);
+    GFX_Seti(GFX_Halo_I, 21101, des_c_halo);
+}
+GFX_Setf(GFX_Halo_G, 21004, MATH_RandFloat(2.5, 6.0));
+GFX_Setv(GFX_Halo_G, 21200, tv_pos_hel + (tv_sight_hel * -0.12 + tv_bank_hel + (tv_horiz_hel * -0.8)));
+GFX_Setv(GFX_Halo_G, 21201, -@o_helice OBJ_BankingGet());
+GFX_Setf(GFX_Halo_H, 21004, MATH_RandFloat(2.5, 6.0));
+GFX_Setv(GFX_Halo_H, 21200, tv_pos_hel + (tv_sight_hel * 0.78 + tv_bank_hel + (tv_horiz_hel * 0.22)));
+GFX_Setv(GFX_Halo_H, 21201, -@o_helice OBJ_BankingGet());
+GFX_Setf(GFX_Halo_I, 21004, MATH_RandFloat(2.5, 6.0));
+GFX_Setv(GFX_Halo_I, 21200, tv_pos_hel + (tv_sight_hel * -0.57 + tv_bank_hel + (tv_horiz_hel * 0.52)));
+GFX_Setv(GFX_Halo_I, 21201, -@o_helice OBJ_BankingGet());

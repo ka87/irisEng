@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+int des_ai_SF_to_reset[30];
+
+function track2 = "Dialogue_Reset_All_SF_sfr_init";  // Dialogue_Reset_All_SF_sfr_init = 0x9E0035DD

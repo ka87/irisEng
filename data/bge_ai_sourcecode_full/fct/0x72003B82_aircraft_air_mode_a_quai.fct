@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_compagnon_a_terre;
+object to_compagnon;
+
+AI_Execute("aircraft_air_exec_dont_sink");  // aircraft_air_exec_dont_sink = 0x72005F36
+@"PJ_aircraft_col.gao" OBJ_PosSet(OBJ_PosGet());  // PJ_aircraft_col.gao = 0x72000622
+@"PJ_aircraft_col.gao" OBJ_BankingGeneralSet(@o_visual OBJ_SightGet(), @o_visual OBJ_BankingGet());  // PJ_aircraft_col.gao = 0x72000622
+if (OBJ_SqrDistHorz("_PJ_Sally.gao") > 10000 && (i_flag_debarquement_done && TIME_Elapsed(f_time_aircraft_vide, 1)))  // _PJ_Sally.gao = 0x71003F5A
+{
+    OBJ_CapaSet(0, 16);
+}
+else
+{
+    if (MATH_VecDotProduct(OBJ_SightGet(), @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet()) < 0)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        OBJ_CapaSet(16, 0);
+    }
+}
+if (@"_PJ_Sally.gao" OBJ_HierarchyGet() == "PJ_aircraft_col.gao")  // _PJ_Sally.gao = 0x71003F5A; PJ_aircraft_col.gao = 0x72000622
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    ti_flag_compagnon_a_terre = 0;
+    for (i_companion_id = 0; i_companion_id < 9; i_companion_id++)
+    {
+        if (@"univers.oin" Perso_ID_actor[i_companion_id] && @"univers.oin" Perso_ID_world_ID[i_companion_id] == @"univers.oin" world_ID)  // univers.oin = 0x71003FF9
+        {
+            to_compagnon = @"univers.oin" Perso_ID_actor[i_companion_id];
+            if (to_compagnon.des_flags & 268435456)
+            {
+                ti_flag_compagnon_a_terre = 1;
+                break;
+            }
+        }
+    }
+    if (!ti_flag_compagnon_a_terre)
+    {
+        AI_TrackChange(2, "aircraft_air_mode_embarquement_init");  // aircraft_air_mode_embarquement_init = 0x7100C4F6
+    }
+}
+else
+{
+    if (@"_PJ_Sally.gao" o_jump_on_actor == "PJ_aircraft_col.gao")  // _PJ_Sally.gao = 0x71003F5A; PJ_aircraft_col.gao = 0x72000622
+    {
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    }
+}
+AI_Execute("aircraft_air_exec_debarquement_autres");  // aircraft_air_exec_debarquement_autres = 0x7100D958
+AI_Execute("aircraft_air_exec_anti_traversing");  // aircraft_air_exec_anti_traversing = 0x72004D0B
+AI_Execute("aircraft_air_exec_landing_effect");  // aircraft_air_exec_landing_effect = 0x7100D954
+AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907
+@"PJ_aircraft_helice_G.gao" OBJ_PosSet(@o_helice_G OBJ_PosGet());  // PJ_aircraft_helice_G.gao = 0x72002A33
+@"PJ_aircraft_helice_G.gao" OBJ_BankingGeneralSet(@o_helice_G OBJ_SightGet(), @o_helice_G OBJ_BankingGet());  // PJ_aircraft_helice_G.gao = 0x72002A33
+@"PJ_aircraft_helice_D.gao" OBJ_PosSet(@o_helice_D OBJ_PosGet());  // PJ_aircraft_helice_D.gao = 0x72002A35
+@"PJ_aircraft_helice_D.gao" OBJ_BankingGeneralSet(@o_helice_D OBJ_SightGet(), @o_helice_D OBJ_BankingGet());  // PJ_aircraft_helice_D.gao = 0x72002A35

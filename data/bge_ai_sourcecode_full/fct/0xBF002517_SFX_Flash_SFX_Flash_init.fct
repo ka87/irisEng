@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_snap_actor)
+{
+    des_o_snap_actor = OBJ_Me();
+}
+AI_CBAdd(des_o_snap_actor, 2, "SFX_Flash_SFX_Flash_comportement");  // SFX_Flash_SFX_Flash_comportement = 0xBF002518
+AI_TrackCurStop();

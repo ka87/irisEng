@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti;
+
+if (des_i_specialflag1 > 0)
+{
+    ti = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag1);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti = 0;
+}
+if (ti)
+{
+    @"univers.oin" Planetes_CurRotation[des_i_numplanete] = des_f_specialtime1;  // univers.oin = 0x71003FF9
+    if (des_i_specialflag1 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag1);  // univers.oin = 0x71003FF9
+    }
+}
+if (des_i_specialflag2 > 0)
+{
+    ti = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag2);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti = 0;
+}
+if (ti)
+{
+    @"univers.oin" Planetes_CurRotation[des_i_numplanete] = des_f_specialtime2;  // univers.oin = 0x71003FF9
+    if (des_i_specialflag2 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag2);  // univers.oin = 0x71003FF9
+    }
+}
+if (des_i_specialflag3 > 0)
+{
+    ti = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag3);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti = 0;
+}
+if (ti)
+{
+    @"univers.oin" Planetes_CurRotation[des_i_numplanete] = des_f_specialtime3;  // univers.oin = 0x71003FF9
+    if (des_i_specialflag3 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag3);  // univers.oin = 0x71003FF9
+    }
+}
+if (des_i_specialflag4 > 0)
+{
+    ti = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag4);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti = 0;
+}
+if (ti)
+{
+    @"univers.oin" Planetes_CurRotation[des_i_numplanete] = des_f_specialtime4;  // univers.oin = 0x71003FF9
+    if (des_i_specialflag4 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialflag4);  // univers.oin = 0x71003FF9
+    }
+}
+if (des_o_cycle)
+{
+    @des_o_cycle g_vector_24 = des_v_center_world;
+}
+OBJ_Destroy();

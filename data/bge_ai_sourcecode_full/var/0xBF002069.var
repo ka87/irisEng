@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+color des_c_ripple = 0xFFCAB68A;  // flags 0x3F80
+float des_f_largeur_g = 0.07999999821186066;
+float des_f_freq_min = 0.05000000074505806;
+float des_f_freq_max = 0.05000000074505806;
+float des_f_gravity_min = 0.25;
+color des_c_goutte = 0x982B2413;
+float des_f_gravity_max = 1.25;
+float des_f_zsol = -1.7000000476837158;

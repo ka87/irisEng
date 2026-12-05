@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"univers.oin" i_engine_mode == 1)  // univers.oin = 0x71003FF9
+{
+    SAVE_Unvalidate();
+}
+if (4117 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 4117);
+}
+TIME_SpeedFactorSet(1);
+SND_Seti(10, 1);
+if (o_camera)
+{
+    VIEW_FocaleSet(0, 1.2);
+    @o_camera VIEW_AssignObject(0);
+}
+i_master_state = 0;
+i_master_ingame = 0;
+TXT = TEXT_Get(1224876423, 0);
+TXT2 = TEXT_Get(1224801733, 0);
+GFX_AddSorted(17, 128 + 1);
+GFX_FlagSet(128 + 1, 0, 1);
+GFX_FlagSet(128 + 1, 2, 1);
+OBJ_FlagInactiveSet(1);
+TIME_Wait(0.1);
+AI_TrackCurChangeNow("boule_boule_loop");  // boule_boule_loop = 0x3D001B65

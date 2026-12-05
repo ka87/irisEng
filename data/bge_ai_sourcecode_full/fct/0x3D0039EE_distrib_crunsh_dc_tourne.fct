@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+for (i = 0; i < 6; i++)
+{
+    if (des_ao_contenu[i])
+    {
+        @des_ao_contenu[i] OBJ_RotateGlobalZ(TIME_GetDt());
+    }
+}

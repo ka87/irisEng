@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_axis;
+vector tv_add;
+float tf_norm;
+vector tv_pos;
+
+if (@o_PF OBJ_CapaTest(256))
+{
+    return;
+}
+if (!COL_BVObjectObject(o_PF))
+{
+    return;
+}
+tv_add = cvector(0, 0, 0);
+tv_axis = @o_perso_a_blinder OBJ_PosGet() - OBJ_PosGet();
+if (@o_PF OBJ_HierarchyGet() == o_perso_a_blinder || MATH_VecDotProduct(OBJ_SightGet(), tv_axis) < 0)
+{
+    if (o_PF_limit)
+    {
+        tv_axis = @o_PF_limit OBJ_PosGet() - OBJ_PosGet();
+    }
+    tf_norm = MATH_VecDotProduct(OBJ_SightGet(), tv_axis);
+    if (tf_norm > -0.35)
+    {
+        tv_add = -OBJ_SightGet() * (0.37 + tf_norm);
+    }
+}
+else
+{
+    tf_norm = MATH_VecDotProduct(OBJ_SightGet(), tv_axis);
+    if (tf_norm < 0.35)
+    {
+        tv_add = OBJ_SightGet() * (0.37 - tf_norm);
+    }
+}
+if (!MATH_VecNull(tv_add))
+{
+    @o_perso_a_blinder DYN_FlagsSet(8388608, 0);
+    @o_perso_a_blinder OBJ_PosSet_Teleport(@o_perso_a_blinder OBJ_PosGet() + tv_add);
+    if (@o_perso_a_blinder OBJ_PosGet().z < OBJ_PosGet().z)
+    {
+        tv_pos = @o_perso_a_blinder OBJ_PosGet();
+        tv_pos.z = OBJ_PosGet().z;
+        @o_perso_a_blinder OBJ_PosSet_Teleport(tv_pos);
+    }
+}

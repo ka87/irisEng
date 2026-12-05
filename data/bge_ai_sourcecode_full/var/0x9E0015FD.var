@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 34 model variable(s)
+
+// declaration order: 34 28 25 6 19 33 10 15 2 12 26 29 22 17 30 27 13 7 8 23 31 1 5 3 24 4 11 20 14 21 16 32 18 9
+
+object o_vala_visee;  // flags 0x0008
+private int des_i_acteur_choix;  // flags 0x0009
+float des_f_vala_angle = 180.0;  // flags 0x0008
+float des_f_vala_distmax = 10.0;  // flags 0x0008
+float des_f_agit_distmax = 1.0;  // flags 0x0008
+float des_f_distmax_sally;  // flags 0x0008
+vector v_coup_cul_offset_sol;
+int Interdiction_pendant_fight;  // flags 0x000A
+int des_i_auto;  // flags 0x000A
+private int des_i_action_type;
+int des_i_action_type_peyj = 255;  // flags 0x0002
+int des_i_action_type_mili = 255;  // flags 0x0002
+int des_i_action_type_domz = 255;  // flags 0x0002
+int des_i_action_type_XB = 255;  // flags 0x0002
+float f_delai_attente_apres_action;
+private float des_f_vala_offset_cible;  // flags 0x0009
+private float des_f_vala_angle_belier = 20.0;  // flags 0x0009
+private float des_f_vala_dist_min = 3.0;  // flags 0x0009
+private message m_vala;  // flags 0x0009
+private int i_vala_fini;  // flags 0x000B
+private int i_vala_action_sent;  // flags 0x000B
+private vector v_vala_pos;  // flags 0x0009
+private float f_vala_prio;  // flags 0x0009
+private int ai_action[5];  // flags 0x0009
+private object o_compagnon_qui_agit;  // flags 0x0009
+int i_trigger_on;  // flags 0x000A
+private float f_start_action;
+object des_o_master;  // flags 0x0008
+float des_f_time_on = 0.5;  // flags 0x0008
+object des_o_target;  // flags 0x0008
+object des_o_transfert_PafUniv;  // flags 0x0008
+int SF_Init_Capa_Swich_Vrai;  // flags 0x0008
+private float f_time;
+private int des_i_carte_d_access;
+
+function track2 = "vala_et_faisca_vef_init";  // vala_et_faisca_vef_init = 0x9E001603

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+// Gutted in retail: seven declared locals, no statements. The names
+// and the declaration order are the remaster's and are not
+// recoverable -- only the 52 bytes they add up to are.
+vector tv_joy1_cam;
+vector tv_joy1;
+vector tv_joy2;
+object to_cheat_perso;
+int ti_pos;
+int ti_loop;
+int ti_mod;

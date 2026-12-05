@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+text des_t_take = text(2650800130, 2);
+int des_SF_active_on_destroy = 2013;
+int des_i_object = 2;
+int des_SF_destroy_on_load = 2013;
+object des_o_valide_take = "Detect_capa_interrupteur.gao";  // Detect_capa_interrupteur.gao = 0xC1009677
+text des_t_put = text(2650800130, 0);
+int des_autorise_optimisation_AI;

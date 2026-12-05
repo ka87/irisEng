@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 1)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 1;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    if (i_camera_mode == 0)
+    {
+        i_last_camera_mode = 2;
+    }
+    else
+    {
+        i_camera_mode = 2;
+    }
+    i_flag_gen_cam_allowed = 0;
+    i_flag_en_deplacement = 1;
+    f_accostage_blend_coef = 0.0;
+    DYN_FlagsSet(0, 33554432);
+    DYN_ReboundSet(0);
+    COL_ColSetActivationSet(1 + 16, 0);
+    if (@o_perso_accostage OBJ_FlagsIdentityTest(64))
+    {
+        local_object_0 = o_perso_accostage.des_object1;
+        if (local_object_0)
+        {
+            GRID_SetPosAll(0, @local_object_0 OBJ_PosGet());
+        }
+    }
+    v_accostage_sight = @o_perso_accostage OBJ_SightGet();
+    MATH_VecRound(v_accostage_sight, 0.2);
+    v_accostage_horizon = @o_perso_accostage OBJ_HorizonGet();
+    MATH_VecRound(v_accostage_horizon, 0.2);
+    v_accostage_pos = GRID_PosGet(@o_perso_accostage OBJ_PosGet());
+    v_accostage_pos -= MATH_FloatSign(MATH_VecDotProduct(v_accostage_pos - @o_perso_accostage OBJ_PosGet(), v_accostage_horizon)) * (v_accostage_horizon * 0.5);
+    OBJ_CapaSet(0, 8 + 32768);
+    if (i_snd_reactor != -1)
+    {
+        SND_Destroy(i_snd_reactor);
+        i_snd_reactor = -1;
+    }
+    if (i_snd_water != -1)
+    {
+        SND_Destroy(i_snd_water);
+        i_snd_water = -1;
+    }
+    OBJ_CapaSet(0, 128);
+}
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97

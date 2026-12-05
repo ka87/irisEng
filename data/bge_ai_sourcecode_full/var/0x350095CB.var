@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 5 6 3 4 7 1 2
+
+int des_i_specialFlag_vrai1 = -1;  // flags 0x0008
+int des_i_specialFlag_vrai2 = -1;  // flags 0x0008
+int des_i_specialFlag_faux1 = -1;  // flags 0x0008
+int des_i_specialFlag_faux2 = -1;  // flags 0x0008
+int des_i_nbre_conditions = 1;  // flags 0x0004
+float f_frequence_test = 1.0;  // flags 0x0008
+private float f_temps;
+
+function track2 = "Detect_o_SpecialFlags_dosf_init";  // Detect_o_SpecialFlags_dosf_init = 0x350095C9

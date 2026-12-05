@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 4 1 3 2 5
+
+int i_callback_methode;  // flags 0x0002
+object o_perso_a_blinder = "_PJ_Sally.gao";  // flags 0x0008; _PJ_Sally.gao = 0x71003F5A
+object o_PF;  // flags 0x0008
+object o_PF_limit;  // flags 0x0008
+private int i_cback;  // flags 0x0003
+
+function track2 = "blindage_PF_BPF_init";  // blindage_PF_BPF_init = 0x26003CFD

@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+object des_o_nutrille = "INV_Boule_Blups.gao";  // INV_Boule_Blups.gao = 0x8F002DD5
+int des_SF_somme[4][2] = (2258, 50, 2259, 100, 2260, 200, 2257, 0);
+float des_f_distance_talk = 1.2000000476837158;
+int ai_consequences[20][3] = (153, 2349, 2364, 179, 0, 0, 2258, 10156, 255, 2259, 10157, 255, 2260, 10158, 255, 2257, 10155, 255, 159, 0, 0, 180, 10181, 2349, 0, 2257, 154, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int Valide_Effet_1_Question;
+object des_o_cam_wp = "CAM_parle_bonto.gao";  // CAM_parle_bonto.gao = 0xC100CC14
+object des_o_coquilles = "PNJ_Coquilles.gao";  // PNJ_Coquilles.gao = 0x72001D3A
+text at_questionsReponses[20][2] = (text(3489673258, 21), text(3489673258, 22), text(3489673258, 98), text(3489673258, 99), text(3489673258, 26), text(4294967295, 0), text(3489673258, 27), text(4294967295, 0), text(3489673258, 28), text(4294967295, 0), text(3489673258, 25), text(4294967295, 0), text(3489673258, 30), text(3489673258, 31), text(3489673258, 104), text(3489673258, 105), text(3489673258, 23), text(3489673258, 24), text(3489673258, 23), text(3489673258, 130), text(3489673258, 23), text(3489673258, 129), text(3489673258, 23), text(3489673258, 128), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_SF_gameover = 2256;
+int des_i_animaux = 46;
+int des_i_SF_mdisk_recupere = 2359;
+int ai_conditions[20][4] = (10153, 12256, 0, 0, 998, 10179, 0, 0, 179, 12256, 998, 0, 179, 12256, 998, 0, 179, 12256, 998, 0, 159, 2256, 998, 0, 2256, 998, 10159, 0, 10998, 153, 0, 0, 2138, 153, 12359, 0, 2138, 2359, 10062, 0, 2138, 2359, 62, 12253, 2138, 2359, 62, 2253, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_consequences_plus[20][7] = (998, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0, 153, 255, 0, 0, 0, 0, 0, 153, 2359, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (153, 179, 156, 157, 158, 155, 159, 181, 154, 152, 151, 150, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_SF_mdisk = 154;
+int des_pari_difficulte[4][2] = (7, 50, 11, 65, 15, 90, 5, 40);
+object des_o_mdisk = "INV_OBJ17_AccesSpoon.gao";  // INV_OBJ17_AccesSpoon.gao = 0x4902571F
+text at_question_reponse_OK[2] = (text(3489673258, 29), text(1224838691, 0));

@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_coef;
+vector tv_wind;
+
+if (i_current_mode == 2)
+{
+    if (GFX_Plasma != -1)
+    {
+        GFX_Seti(GFX_Plasma, 13106, 5);
+        GFX_Plasma = -1;
+    }
+    v_last_pos = OBJ_PosGet();
+    return;
+}
+if (OBJ_FlagsStatusGet() & 4 || OBJ_FlagsControlGet() & (2097152 + 131072))
+{
+    if (GFX_Plasma != -1)
+    {
+        GFX_Seti(GFX_Plasma, 13106, 5);
+        GFX_Plasma = -1;
+    }
+    v_last_pos = OBJ_PosGet();
+    return;
+}
+if (GFX_Plasma == -1)
+{
+    GFX_Plasma = GFX_Add(13);
+    GFX_Seti(GFX_Plasma, 13100, 10);
+    GFX_Seti(GFX_Plasma, 13106, 50000000000);
+    GFX_MaterialSet(GFX_Plasma, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX_Plasma, 13101, 0);
+    GFX_Setf(GFX_Plasma, 13003, 0.15);
+    GFX_Setf(GFX_Plasma, 13004, 0.45);
+    GFX_Seti(GFX_Plasma, 13103, 0xFF000000);
+    GFX_Seti(GFX_Plasma, 13104, 0x80408080);
+    GFX_Seti(GFX_Plasma, 13105, 0);
+    GFX_Seti(GFX_Plasma, 13107, 0);
+    GFX_Setf(GFX_Plasma, 13000, 0.2);
+    GFX_Setf(GFX_Plasma, 13001, 0.8);
+    GFX_Setf(GFX_Plasma, 13002, 1.0);
+    GFX_Setf(GFX_Plasma, 13008, 0.01);
+    GFX_Setv(GFX_Plasma, 13203, cvector(0.5, 0.5, 0.005));
+    GFX_FlagSet(GFX_Plasma, 0, 1);
+    GFX_FlagSet(GFX_Plasma, 2, 1);
+    GFX_Setf(GFX_Plasma, 13012, 0.75);
+}
+GFX_Setv(GFX_Plasma, 13201, cvector(-1.0, -1.0, 0.0));
+GFX_Setv(GFX_Plasma, 13202, cvector(1.0, 1.0, 0.0));
+tv_wind = OBJ_PosGet() - v_last_pos / TIME_GetDt();
+tv_wind += cvector(0.0, 0.0, -0.75);
+GFX_Setv(GFX_Plasma, 13204, tv_wind);
+GFX_Setf(GFX_Plasma, 13009, 3.0);
+GFX_Setf(GFX_Plasma, 13010, 3.0);
+GFX_Setf(GFX_Plasma, 13005, 0.1);
+GFX_Setf(GFX_Plasma, 13006, 0.2);
+GFX_Setv(GFX_Plasma, 13200, OBJ_PosGet() - (OBJ_BankingGet() * 0.2));
+v_last_pos = OBJ_PosGet();

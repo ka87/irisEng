@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int i_Sally_Monte_dans_quel_vehic = 1536;  // flags 0x3D47
+object des_sally = "_PJ_Sally.gao";  // flags 0x3D47; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (3712, 13849, 13848, 13069, 13068, 13067, 12797, 10778, 12796, 12795, 10777, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3D8F
+object des_pos_militaire = "ES_14_enterprise_pos_HH.gao";  // flags 0x3D06; ES_14_enterprise_pos_HH.gao = 0xC1013DB5
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3E9C; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES_14_enterprise_entree_target.gao";  // flags 0x3EC2; ES_14_enterprise_entree_target.gao = 0xC1013DB2
+object des_targetdeplacement_sortie_ = "ES_14_enterprise_sortie_target.gao";  // flags 0x3EFF; ES_14_enterprise_sortie_target.gao = 0xC1013DB3
+object des_pos_camera = "CAM_vers_enterprise_ES.gao";  // flags 0x3E5D; CAM_vers_enterprise_ES.gao = 0xC1013DC0
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x3F41; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 14;  // flags 0x3E5C
+object des_pos_peyj = "ES_14_enterprise_pos_P.gao";  // flags 0x3E4D; ES_14_enterprise_pos_P.gao = 0xC1013DB4
+int des_vers_entree_numero = 14;  // flags 0x3E25
+int i_force_change_status = 1;
+int des_vers_map_numero = 90;

@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_coef;
+vector tv_wind;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+v_tuyere_pos = @o_fuselage OBJ_PosGet();
+v_tuyere_pos -= @o_fuselage OBJ_SightGet() * f_zoom;
+v_tuyere_pos -= @o_fuselage OBJ_BankingGet() * (f_zoom * 2.5);
+DBG_RenderVector(v_tuyere_pos, -@o_fuselage OBJ_BankingGet() * 1000.0, 65535);
+v_speed = (v_tuyere_pos - v_last_pos) / TIME_GetDt();
+f_speed = MATH_VecNorm(v_speed);
+v_last_pos = v_tuyere_pos;
+if (OBJ_CapaTest(2))
+{
+    if (GFX_Glow == -1)
+    {
+        GFX_Glow = GFX_Add(13);
+        GFX_Seti(GFX_Glow, 13100, 50);
+        GFX_Seti(GFX_Glow, 13106, 50000000000);
+        GFX_MaterialSet(GFX_Glow, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Glow, 13101, 8);
+        GFX_Seti(GFX_Glow, 13110, 9);
+        GFX_Seti(GFX_Glow, 13111, 10);
+        GFX_Seti(GFX_Glow, 13112, 8);
+        GFX_Setf(GFX_Glow, 13003, 0.15);
+        GFX_Setf(GFX_Glow, 13004, 0.45);
+        GFX_Seti(GFX_Glow, 13103, 0xFF000000);
+        GFX_Seti(GFX_Glow, 13104, 0x80302010);
+        GFX_Seti(GFX_Glow, 13105, 0);
+        GFX_Seti(GFX_Glow, 13107, 0);
+        GFX_Setf(GFX_Glow, 13000, -0.2);
+        GFX_Setf(GFX_Glow, 13001, -0.8);
+        GFX_Setf(GFX_Glow, 13002, 0.01);
+        GFX_Setf(GFX_Glow, 13008, 0.02);
+        GFX_Setv(GFX_Glow, 13203, cvector(0.02, 0.02, 0.02));
+        GFX_FlagSet(GFX_Glow, 0, 1);
+        GFX_FlagSet(GFX_Glow, 2, 1);
+        GFX_Setf(GFX_Glow, 13012, 0.75);
+    }
+    tv_point_A = -@o_fuselage OBJ_BankingGet() * 20.0;
+    tv_point_B = tv_point_A;
+    tv_point_A -= cvector(f_zoom, f_zoom, f_zoom);
+    tv_point_B += cvector(f_zoom, f_zoom, f_zoom);
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_Glow, 13201, tv_vol_min);
+    GFX_Setv(GFX_Glow, 13202, tv_vol_max);
+    tv_wind = v_speed * MATH_FloatMin(f_speed / 100.0, 1.0);
+    GFX_Setv(GFX_Glow, 13204, tv_wind);
+    GFX_Setf(GFX_Glow, 13009, 0.5 * f_zoom);
+    GFX_Setf(GFX_Glow, 13010, 2.0 * f_zoom);
+    GFX_Setf(GFX_Glow, 13005, 0.25 * f_zoom);
+    GFX_Setf(GFX_Glow, 13006, 0.75 * f_zoom);
+    tv_point_A = v_tuyere_pos;
+    tv_point_A += MATH_RandFloat(-0.25 * f_zoom, 0.25 * f_zoom) * OBJ_HorizonGet();
+    tv_point_A += MATH_RandFloat(-0.25 * f_zoom, 0.25 * f_zoom) * OBJ_SightGet();
+    GFX_Setv(GFX_Glow, 13200, tv_point_A - (tv_wind * TIME_GetDt()));
+}
+else
+{
+    if (GFX_Glow != -1)
+    {
+        GFX_Seti(GFX_Glow, 13106, 5);
+        GFX_Glow = -1;
+    }
+}

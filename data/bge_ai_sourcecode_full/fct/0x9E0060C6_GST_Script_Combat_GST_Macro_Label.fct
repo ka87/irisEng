@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_label;
+
+ti_label = Scr_ScriptParam[Scr_Indice][0];
+Scr_Labels[ti_label] = Scr_Indice + 1;
+Scr_Indice++;

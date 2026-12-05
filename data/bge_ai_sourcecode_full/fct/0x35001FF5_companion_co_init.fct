@@ -1,0 +1,200 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_marto;
+
+if (OBJ_FlagsIdentityTest(64))
+{
+    OBJ_Me().des_flags = OBJ_Me().des_flags | 1;
+    OBJ_Me().des_int2 = OBJ_Me().des_int2 & 0xFFFFFF00;
+}
+@"univers.oin" Perso_ID_actor[des_i_friend] = OBJ_Me();  // univers.oin = 0x71003FF9
+if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)
+{
+    if (@"univers.oin" Perso_ID_action[des_i_friend] != -1)
+    {
+        TIME_Wait(0.000001);
+    }
+}
+AI_CBAdd(OBJ_Me(), 3, "companion_co_exec_after_blend");  // companion_co_exec_after_blend = 0x9E003C61
+AI_CBAdd(OBJ_Me(), 2, "companion_co_exec_after_rec");  // companion_co_exec_after_rec = 0x9E0040D9
+COL_LODSet(1, 2);
+COL_PrioritySet(0);
+to_obj = ANI_CanalObjectGet(40);
+if (to_obj)
+{
+    @to_obj OBJ_RestoreInitMatrix();
+}
+if (o_cle)
+{
+    @o_cle OBJ_Destroy();
+    o_cle = 0;
+}
+f_scale_cle = 0;
+f_scale_lim = 0;
+to_marto = ANI_CanalObjectGet(51);
+if (to_marto)
+{
+    @to_marto OBJ_FlagInvisibleSet(1);
+}
+if (@"univers.oin" Perso_ID_passengers_list[10] & (1 << des_i_friend))
+{
+    @"univers.oin" Perso_ID_status[des_i_friend] = 2;
+    @"univers.oin" Perso_ID_world_ID[des_i_friend] = @"univers.oin" world_ID;
+}
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << des_i_friend))
+{
+    @"univers.oin" Perso_ID_status[des_i_friend] = 2;
+    @"univers.oin" Perso_ID_world_ID[des_i_friend] = @"univers.oin" world_ID;
+}
+if (des_o_leader)
+{
+    if (des_i_friend == 1)
+    {
+        ai_expr_bouche_blabla_liste[0] = 6;
+        ai_expr_bouche_blabla_liste[1] = 4;
+        ai_expr_bouche_blabla_liste[2] = 4;
+        ai_expr_bouche_blabla_liste[3] = 4;
+        ai_expr_bouche_blabla_liste[4] = 1;
+        ai_expr_bouche_blabla_liste[5] = 4;
+        ai_expr_bouche_blabla_liste[6] = 5;
+        ai_expr_bouche_blabla_liste[7] = 5;
+        ai_expr_bouche_blabla_liste[8] = 5;
+        ai_expr_bouche_blabla_liste[9] = 3;
+        ai_expr_bouche_blabla_liste[10] = 5;
+        ai_expr_bouche_blabla_liste[11] = 1;
+        ai_expr_bouche_blabla_liste[12] = 1;
+        ai_expr_bouche_blabla_liste[13] = 4;
+        ai_expr_bouche_blabla_liste[14] = 4;
+        ai_expr_bouche_blabla_liste[15] = 3;
+        ai_expr_bouche_blabla_liste[16] = 4;
+        ai_expr_bouche_blabla_liste[17] = 4;
+        ai_expr_bouche_blabla_liste[18] = 1;
+        ai_expr_bouche_blabla_liste[19] = 5;
+        ai_expr_bouche_blabla_liste[20] = 5;
+        ai_expr_bouche_blabla_liste[21] = 4;
+        ai_expr_bouche_blabla_liste[22] = 1;
+        ai_expr_bouche_blabla_liste[23] = 4;
+        ai_expr_bouche_blabla_liste[24] = 5;
+        ai_expr_bouche_blabla_liste[25] = 5;
+        ai_expr_bouche_blabla_liste[26] = 1;
+        ai_expr_bouche_blabla_liste[27] = 6;
+        ai_expr_bouche_blabla_liste[28] = 4;
+        ai_expr_bouche_blabla_liste[29] = 3;
+        ai_expr_bouche_blabla_liste[30] = 4;
+        ai_expr_bouche_blabla_liste[31] = 1;
+    }
+    else
+    {
+        ai_expr_bouche_blabla_liste[0] = 4;
+        ai_expr_bouche_blabla_liste[1] = 1;
+        ai_expr_bouche_blabla_liste[2] = 4;
+        ai_expr_bouche_blabla_liste[3] = 1;
+        ai_expr_bouche_blabla_liste[4] = 1;
+        ai_expr_bouche_blabla_liste[5] = 3;
+        ai_expr_bouche_blabla_liste[6] = 1;
+        ai_expr_bouche_blabla_liste[7] = 4;
+        ai_expr_bouche_blabla_liste[8] = 3;
+        ai_expr_bouche_blabla_liste[9] = 1;
+        ai_expr_bouche_blabla_liste[10] = 5;
+        ai_expr_bouche_blabla_liste[11] = 1;
+        ai_expr_bouche_blabla_liste[12] = 4;
+        ai_expr_bouche_blabla_liste[13] = 3;
+        ai_expr_bouche_blabla_liste[14] = 1;
+        ai_expr_bouche_blabla_liste[15] = 5;
+        ai_expr_bouche_blabla_liste[16] = 4;
+        ai_expr_bouche_blabla_liste[17] = 4;
+        ai_expr_bouche_blabla_liste[18] = 1;
+        ai_expr_bouche_blabla_liste[19] = 1;
+        ai_expr_bouche_blabla_liste[20] = 3;
+        ai_expr_bouche_blabla_liste[21] = 5;
+        ai_expr_bouche_blabla_liste[22] = 1;
+        ai_expr_bouche_blabla_liste[23] = 5;
+        ai_expr_bouche_blabla_liste[24] = 1;
+        ai_expr_bouche_blabla_liste[25] = 4;
+        ai_expr_bouche_blabla_liste[26] = 3;
+        ai_expr_bouche_blabla_liste[27] = 3;
+        ai_expr_bouche_blabla_liste[28] = 1;
+        ai_expr_bouche_blabla_liste[29] = 1;
+        ai_expr_bouche_blabla_liste[30] = 5;
+        ai_expr_bouche_blabla_liste[31] = 1;
+    }
+    f_expr_prog_current[0] = 2;
+    OBJ_FlagsControlSet(0, 134217728 + 268435456);
+    OBJ_CustomBitsSet(0, 65280);
+    COL_CrossableSet(128, 2);
+    OBJ_FlagsTypeSet(2 + 1, 0);
+    DYN_On();
+    DYN_FlagsSet(4 + 4096 + 131072, 0);
+    DYN_GravitySet(cvector(0, 0, -20));
+    DYN_SpeedLimitSet(des_f_speedmax);
+    DYN_FrictionVectorSet(cvector(0, 0, 0));
+    XMEN_OnOff(-1, 0);
+    v_way_destpos = OBJ_PosGet();
+    AI_Execute("companion_co_exec_set_friend_type");  // companion_co_exec_set_friend_type = 0x9E001B26
+    f_fight_delai_parle_Jade = 15;
+    f_fight_delai_baffe = 0.5;
+    f_time_regard_vague = TIME_Get();
+    f_time_recup_NRJ = TIME_Get();
+    f_time_se_plaint = TIME_Get();
+    f_time_morfle = TIME_Get();
+    f_time_paf_by_sally = TIME_Get();
+    f_dialog_time_start = TIME_Get();
+    f_time_init = TIME_Get();
+    f_rayonshield_delai = TIME_Get();
+    f_time_start_OT = TIME_Get() - 0.5;
+    f_time_last_fixe = TIME_Get() - 1;
+    f_time_attends_moi = TIME_Get() - 10;
+    i_texte_synchro_SAFight = 59 - 1;
+    COL_ColSetActivationSet(1 + 2, 8 + 4);
+    COL_ZonePosSet(0, cvector(0, 0, 0.45));
+    COL_ZoneSizeSet(0, cvector(0.45, 0, 0));
+    COL_ZonePosSet(6, cvector(0, 0, 0.5));
+    COL_ZoneSizeSet(6, cvector(1.0, 0, 0));
+    COL_ZoneSizeSet(1, cvector(0.9, 0, 0));
+    if (des_i_friend == 0)
+    {
+        OBJ_InfoPhotoParamSet(4, 49, 0, 0, 0.15, 1, 0.9, 0.5);
+    }
+    OBJ_Me().des_object1 = 0;
+    OBJ_Me().des_object2 = 0;
+    OBJ_Me().des_flags = 64;
+    o_blink_module_tete = ANI_CanalObjectGet(0);
+    o_module_PlugMainG = ANI_CanalObjectGet(40);
+    if (!o_module_PlugMainG)
+    {
+        o_module_PlugMainG = ANI_CanalObjectGet(3);
+    }
+    o_module_tete = ANI_CanalObjectGet(0);
+    v_xb_tete_sight = OBJ_SightGet();
+    ai_plug_indice[0] = 2;
+    ai_plug_indice[1] = 7;
+    ai_plug_indice[2] = 6;
+    ai_plug_indice[3] = 3;
+    ai_plug_indice[4] = 0;
+    o_module_mainG = ANI_CanalObjectGet(3);
+    o_module_mainD = ANI_CanalObjectGet(2);
+    o_module_bassin = ANI_CanalObjectGet(9);
+    o_module_sac = ANI_CanalObjectGet(1);
+    o_module_piedD = ANI_CanalObjectGet(6);
+    o_module_piedG = ANI_CanalObjectGet(7);
+    @"GST_Global.gao" o_actor_texte[des_i_friend] = des_o_acteur_text;  // GST_Global.gao = 0x710047BC
+    if (des_i_friend == 1 && o_module_PlugMainG)
+    {
+        o_shield = @"DUP_SFX_Sally_Shield.gao" OBJ_Duplicate(@o_module_PlugMainG OBJ_PosGet());  // DUP_SFX_Sally_Shield.gao = 0x260020F1
+        @o_shield COL_PrioritySet(1);
+        @o_shield OBJ_FlagsControlSet(0, 16777216);
+        @o_shield OBJ_FlagInvisibleSet(1);
+        @o_shield OBJ_HierarchySet(OBJ_Me());
+        @o_shield OBJ_CapaSet(1, 2 + 32);
+        @o_shield COL_ColMapActivationSet(0, -1);
+        @o_shield OBJ_ZoomSet(1.8);
+        i_fight_shield = 0;
+    }
+    COL_StartMatrixSet(OBJ_PosGet());
+    AI_TrackChange(0, "companion_co_tag_off");  // companion_co_tag_off = 0x71004B37
+    AI_TrackChange(4, "companion_co_tag_on");  // companion_co_tag_on = 0x71004B38
+    AI_TrackCurChangeNow("companion_co_init_select_mode");  // companion_co_init_select_mode = 0x6C00AB4C
+}

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_cur_scale = OBJ_ScaleGet();
+if (des_o_objet_scale)
+{
+    AI_TrackCurChangeNow("Object_Scalator_osc_scale_objet");  // Object_Scalator_osc_scale_objet = 0x3500BE30
+}
+else
+{
+    AI_TrackCurChangeNow("Object_Scalator_osc_wait");  // Object_Scalator_osc_wait = 0x3500BE11
+}

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+WOR_AmbiantColSet(0, i_backup_ambiant);
+WOR_Ambiant2ColSet(0, i_backup_ambiant2);
+LIGHT_RLIFactorSet(f_backup_RLI_Factor);
+LIGHT_RLIDestColorSet(c_backup_RLI_DestColor);

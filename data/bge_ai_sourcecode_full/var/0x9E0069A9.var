@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_reinit_if_secinvisible;  // flags 0x0080
+int des_SF_mort = 3711;  // flags 0x0710
+int des_death_mode = 1;  // flags 0x0080
+float des_f_taille = 1.0499999523162842;  // flags 0x0710
+object des_o_wp_bv_garde = "PNJ_GARDE_WP.gao";  // flags 0x0080; PNJ_GARDE_WP.gao = 0x9E0069A8
+object des_o_laser = "PNJ_GARDE_Laser.gao";  // flags 0x0710; PNJ_GARDE_Laser.gao = 0x9E0069B0
+object des_o_cinetexte = "TXT_Garde.gao";  // flags 0x0080; TXT_Garde.gao = 0x72004CD2
+object des_o_planton_wp[10] = ("PNJ_GARDE_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_GARDE_WP.gao = 0x9E0069A8

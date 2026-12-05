@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+float des_f_speedrotation = 1.0;
+float des_f_speedtrans = 0.25;
+float des_f_timeattend = 6.0;
+object des_o_objapparition = "PNJ_Cyclopeus02_WP_Chute.gao";  // PNJ_Cyclopeus02_WP_Chute.gao = 0x10000811
+float des_f_lenray = 12.0;
+float des_f_distfight = 10.0;
+float des_f_maxspeed = 2.0;
+object des_o_objectposinit = "PNJ_Cyclopeus_WP_Attente02.gao";  // PNJ_Cyclopeus_WP_Attente02.gao = 0x10000F91
+int SF_je_suis_mort = 2448;
+float des_f_distdetect = 10.0;
+object des_o_objlimit = "PNJ_Cyclopeus_WP_Limite.gao";  // PNJ_Cyclopeus_WP_Limite.gao = 0x10000821

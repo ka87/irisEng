@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 3 1 4 9 8 16 6 10 2 11 14 12 15 5 13 17 7
+
+object des_perso_a_suivre;  // flags 0x0008
+int des_bone_a_suivre;  // flags 0x0008
+object des_haloperie;
+int i_transit;  // flags 0x0002
+float des_f_vitesse;
+float des_f_amplitude = 0.009999999776482582;
+int des_suivre_taille;  // flags 0x000A
+private vector v_pos_start;
+private vector v_sight_start;
+private vector v_bank_start;
+private float f_zoom_start = 1.0;
+private float f_zoom_end;
+private float f_prev_amplitude;
+private float f_temps;
+private float f_angle;
+float des_f_dist_sound = 10.0;  // flags 0x0008
+private int i_SND_loop = -1;
+
+function track0 = "Perle_base_perl_init";  // Perle_base_perl_init = 0x3500DF57

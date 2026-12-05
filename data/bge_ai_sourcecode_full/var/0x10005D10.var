@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x05F0; _PJ_Sally.gao = 0x71003F5A
+int des_Carte_Etage = 4;  // flags 0x05F0
+int des_mode_checkpoint = 1;  // flags 0x05F0
+object des_pos_camera = "CAM_CP_22.gao";  // flags 0x05F0; CAM_CP_22.gao = 0x10006163
+int des_numero_de_l_entree = 22;
+object des_pos_sally = "ES_CP_22.gao";  // ES_CP_22.gao = 0x10005D12

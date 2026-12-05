@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_SF_desactivation = 2189;  // flags 0x0008
+color des_c_2nd_color = 0x33FFFFFF;  // flags 0x0008
+object des_mat_gao = "SFX_light&smoke.gao";  // flags 0x0008; SFX_light&smoke.gao = 0x62000F8F
+int des_mat_1 = 7;  // flags 0x0008
+int des_bone_index = 6;  // flags 0x0008
+object des_snap_actor = "PNJ_Garagiste_boy2.gao";  // flags 0x0002; PNJ_Garagiste_boy2.gao = 0xC100DB7D
+color des_c_1st_color = 0x90FFFFFF;

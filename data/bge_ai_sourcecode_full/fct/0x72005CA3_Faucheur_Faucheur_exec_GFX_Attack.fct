@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+float tf_rayon;
+float tf_halo_rayon;
+vector tv_pos;
+color tc_color;
+
+tf_rayon = 0.0;
+f_GFX_attack_coef -= 0.5 * TIME_GetDt();
+f_GFX_attack_coef = MATH_FloatLimit(f_GFX_attack_coef, 0.0, 1.0);
+if (f_GFX_attack_coef)
+{
+    if (GFX_Attack_Halo[0] == -1)
+    {
+        if (i_current_mode == 10)
+        {
+            tv_pos = COL_ZonePosGet(1);
+            tv_pos.z = OBJ_PosGet().z + 0.15;
+            tf_rayon = COL_ZoneSizeGet(1) + 1.0;
+        }
+        else
+        {
+            if (i_current_mode == 7)
+            {
+                tv_pos = COL_ZonePosGet(3);
+                tv_pos.z = OBJ_PosGet().z + 0.15;
+                tf_rayon = COL_ZoneSizeGet(3);
+            }
+        }
+    }
+    tc_color = COLOR_Blend(0, 0xFF20C020, f_GFX_attack_coef);
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        if (GFX_Attack_Halo[ti_i] == -1)
+        {
+            GFX_Attack_Halo[ti_i] = GFX_Add(21);
+            GFX_FlagSet(GFX_Attack_Halo[ti_i], 4, 1);
+            GFX_MaterialSet(GFX_Attack_Halo[ti_i], "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Attack_Halo[ti_i], 21104, 2);
+            GFX_Setf(GFX_Attack_Halo[ti_i], 21002, 0.0);
+            GFX_Setf(GFX_Attack_Halo[ti_i], 21003, 0.0);
+            GFX_Seti(GFX_Attack_Halo[ti_i], 21100, 4);
+            GFX_Setv(GFX_Attack_Halo[ti_i], 21200, tv_pos + (av_dir[ti_i] * tf_rayon));
+        }
+        GFX_Setf(GFX_Attack_Halo[ti_i], 21006, MATH_FloatBlend(0.0, 0.45, f_GFX_attack_coef));
+        GFX_Seti(GFX_Attack_Halo[ti_i], 21101, tc_color);
+        GFX_Setf(GFX_Attack_Halo[ti_i], 21004, MATH_RandFloat(4.0, 8.0));
+        GFX_Setf(GFX_Attack_Halo[ti_i], 21000, MATH_RandFloat(0.5, 0.8));
+        GFX_Setv(GFX_Attack_Halo[ti_i], 21201, cvector(0, 0, 1));
+    }
+}
+else
+{
+    if (GFX_Attack_Halo[0] != -1)
+    {
+        for (ti_i = 0; ti_i < 10; ti_i++)
+        {
+            GFX_Del(GFX_Attack_Halo[ti_i]);
+            GFX_Attack_Halo[ti_i] = -1;
+        }
+    }
+}

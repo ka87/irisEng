@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 3 1 2 4
+
+object ao_line[5];
+private int i_affiche;  // flags 0x0003
+private int i_course;
+private float f_change;
+
+function track2 = "GST_Affiche_Record_gar_init";  // GST_Affiche_Record_gar_init = 0x9E00776A

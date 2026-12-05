@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float f_Interval = 500.0;  // flags 0x7365
+object des_o_source_mat = "SFX_light&smoke.gao";  // flags 0x7561; SFX_light&smoke.gao = 0x62000F8F
+float BLMin = 2.0;  // flags 0x6566
+float SLMin = 1.0;  // flags 0x6E6F
+reinit float BLMax = 29.66976547241211;  // flags 0x00A0
+saveal reinit float SLMax = 10.374968528747559;  // flags 0x0066
+float f_Time = 0.5;  // flags 0x6F69
+color c_Color = 0xFF4F88DE;  // flags 0x5F65
+int i_Hide = 1;  // flags 0x6569
+reinit float Distance = 6.2698259353637695;
+float SWMin = 1.1809799671173096;  // flags 0x6665
+float BWMax = 5.318583965301514;  // flags 0x3F40
+float SWMax = 7.794867992401123;  // flags 0x5F65
+int i_Number = 20;  // flags 0x7478
+float LRatio = 3.835659980773926;

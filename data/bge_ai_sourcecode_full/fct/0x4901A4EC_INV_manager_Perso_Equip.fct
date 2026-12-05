@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_canal;
+object to_obj;
+int ti_id;
+
+if (i_Obj3DType == 1)
+{
+    if (i_Obj3DIndex == 8 || i_Obj3DIndex == 1 || i_Obj3DIndex == 0)
+    {
+        to_canal = @o_CurObject ANI_CanalObjectGet(40);
+    }
+    else
+    {
+        to_canal = 0;
+    }
+    ti_id = @"univers.oin" Perso_ID_equipement[i_Obj3DIndex][0];  // univers.oin = 0x71003FF9
+    if (to_canal && ti_id != -1)
+    {
+        to_obj = @"univers.oin" objet_liste_gao[ti_id];  // univers.oin = 0x71003FF9
+        if (to_obj)
+        {
+        @to_obj OBJ_FlagInvisibleSet(0);
+        @to_obj OBJ_PosSet_Teleport(@to_canal OBJ_PosGet());
+        @to_obj OBJ_BankingGeneralSet(@to_canal OBJ_SightGet(), @to_canal OBJ_BankingGet());
+        @to_obj OBJ_ZoomSet(1 / f_BVSize);
+        }
+    }
+}

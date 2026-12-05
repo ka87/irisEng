@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (o_le_loup == OBJ_Me())
+{
+    @o_safe OBJ_CapaSet(0, 32768);
+    OBJ_CustomBitsSet(0, 512);
+    f_time_changetarget = TIME_Get();
+    f_time_loup_init = f_time_changetarget;
+    o_perso_a_attraper = 0;
+    AI_TrackCurChangeNow("Gam_emploi_du_temps_edt_occupation_loup_poursuite");  // Gam_emploi_du_temps_edt_occupation_loup_poursuite = 0x2600004A
+}
+if (f_distance_trop_proche - 0.5 < MATH_VecDistance(OBJ_PosGet(), @o_le_loup OBJ_PosGet()) && TIME_Elapsed(f_time_safe, f_duree_safe))
+{
+    @o_safe OBJ_CapaSet(0, 32768);
+    OBJ_CustomBitsSet(0, 512);
+    o_safe_backup = o_safe;
+    AI_TrackCurChangeNow("Gam_emploi_du_temps_edt_occupation_loup_nargue");  // Gam_emploi_du_temps_edt_occupation_loup_nargue = 0x2600004D
+}
+else
+{
+    ACT_ActionSet(23);
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_le_loup OBJ_PosGet() - OBJ_PosGet(), TIME_GetDt() * 7), cvector(0, 0, 1));
+}

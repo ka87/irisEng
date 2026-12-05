@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int t_tag_type;
+
+if (tag_etage_force == -1 && COL_CollideType(64))
+{
+    if (COL_GMAT_FlagsGet(64) & 8388608)
+    {
+        OBJ_CapaSet(16384, 0);
+    }
+    else
+    {
+        OBJ_CapaSet(0, 16384);
+    }
+}
+if (tag_flag)
+{
+    tag_flag = 0;
+    GRID_ModeSet(tag_mode);
+    GRID_CurrentSet(tag_etage);
+    if (tag_type != -1)
+    {
+        if (tag_type & 4278190080)
+        {
+            t_tag_type = tag_type & 16777215;
+            GRID_TagVec(tag_vectorpos, t_tag_type, -tag_value, tag_vectorsight);
+        }
+        else
+        {
+            if (tag_type & 16711680)
+            {
+                GRID_TagDyn(tag_vectorpos, tag_2x2dyn_pos[0], tag_size, -tag_value);
+            }
+            else
+            {
+                if (tag_type & 65280)
+                {
+                    GRID_TagBox(tag_free_pos1, tag_free_pos2, -tag_value);
+                }
+                else
+                {
+                    GRID_Tag(tag_vectorpos, tag_type, -tag_value);
+                }
+            }
+        }
+    }
+    GRID_ModeSet(0);
+}
+GRID_CurrentSet(OBJ_CapaTest(16384));

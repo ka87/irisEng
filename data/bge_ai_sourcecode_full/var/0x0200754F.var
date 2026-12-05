@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_dialogue_on = 1;
+text at_questionsReponses[20][2] = (text(3489671930, 9), text(3489671930, 10), text(3489671930, 11), text(3489671930, 12), text(3489671930, 13), text(3489671930, 14), text(3489671930, 15), text(3489671930, 16), text(3489671930, 30), text(3489671930, 31), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x06A6
+object o_perso_a_regarder = "LD_C_Jeteparle_HH_contrebas.gao";  // LD_C_Jeteparle_HH_contrebas.gao = 0x0200754E
+int ai_conditions[20][4] = (12095, 0, 0, 0, 2095, 12096, 0, 0, 2096, 12097, 0, 0, 2097, 12255, 0, 0, 2255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (263, 265, 267, 269, 309, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+text at_question_reponse_OK[2] = (text(3489671930, 38), text(0, 0));

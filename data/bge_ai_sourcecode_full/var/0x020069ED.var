@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_objet_a_tester = "LD_FG_Transfo_Kickable_NEW.gao";  // flags 0x3FE6; LD_FG_Transfo_Kickable_NEW.gao = 0x02006BDF
+object des_o_acteur_a_flasher[5] = ("LD_H_PNJ_Garde.gao", "LD_H_PNJ_Garde01.gao", "LD_H_PNJ_Garde02.gao", nobody, nobody);  // LD_H_PNJ_Garde.gao = 0x02006488; LD_H_PNJ_Garde01.gao = 0x020062A9; LD_H_PNJ_Garde02.gao = 0x02006482
+int des_capa_a_tester = 256;
+int NePas_paffer_Jade_en_SAUTGW = 1;
+object des_o_objet_actif = "LD_FG_Transfo_Barriere_Invi.gao";  // LD_FG_Transfo_Barriere_Invi.gao = 0x02006A27
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 2.9800000190734863;

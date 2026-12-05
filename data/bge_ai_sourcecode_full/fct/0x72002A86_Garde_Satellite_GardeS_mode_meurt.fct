@@ -1,0 +1,159 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_traction;
+vector tv_pivot_pos;
+vector tv_collide_point;
+int ti_i;
+int ti_spark;
+float tf_dot_product;
+object to_obj;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    to_obj = ANI_CanalObjectGet(18);
+    @to_obj OBJ_RestoreInitMatrix();
+    for (ti_i = 0; ti_i < des_i_nb; ti_i++)
+    {
+        @des_o_obj[ti_i] OBJ_FlagInvisibleSet(1);
+    }
+    GFX_Del(GFX_smoke);
+    GFX_Del(GFX_smoke2);
+    GFX_Del(GFX_Halo);
+    GFX_Del(GFX_Halo_impact);
+    local_object_34 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_38.msg_id = 1;
+    local_message_38.msg_int1 = 22;
+    local_message_38.msg_float1 = 40;
+    local_message_38.msg_float2 = 1;
+    local_message_38.msg_vec1 = cvector(1, 0, 1);
+    @local_object_34 MSG_Send(local_message_38);
+    local_int_34 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_34 != -1)
+    {
+        @"GST_Global.gao" o_targets[local_int_34] = @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_targets_offset[local_int_34] = @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" i_targets_nb--;  // GST_Global.gao = 0x710047BC
+    }
+    local_int_34 = ARR_ObjSearch(@"GST_Global.gao" o_selected_target[0], 10, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_34 != -1)
+    {
+        @"GST_Global.gao" o_selected_target[local_int_34] = @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_selected_target_offset[local_int_34] = @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" i_selected_target_nb--;  // GST_Global.gao = 0x710047BC
+    }
+    f_time_change_mode = TIME_Get();
+    ti_spark = GFX_Add(9);
+    GFX_FlagSet(ti_spark, 0, 1);
+    GFX_FlagSet(ti_spark, 2, 1);
+    GFX_MaterialSet(ti_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(ti_spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+    GFX_Setf(ti_spark, 9001, 120);
+    GFX_Setf(ti_spark, 9002, 240);
+    GFX_Setf(ti_spark, 9003, 0.95);
+    GFX_Setf(ti_spark, 9004, 2);
+    GFX_Setf(ti_spark, 9005, 0.8);
+    GFX_Setf(ti_spark, 9006, 1.6);
+    GFX_Setf(ti_spark, 9007, 2);
+    GFX_Setf(ti_spark, 9008, 0.005);
+    GFX_Seti(ti_spark, 9100, 100);
+    GFX_Seti(ti_spark, 9102, 8);
+    GFX_Setv(ti_spark, 9200, OBJ_PosGet() - (OBJ_BankingGet() * 50));
+    GFX_Setv(ti_spark, 9201, -OBJ_BankingGet());
+    GFX_Setv(ti_spark, 9202, cvector(0, 0, 0));
+    DYN_FlagsSet(4 + 131072, 1835008);
+    DYN_ApplyRecFactorSet(0.9);
+    DYN_FrictionSet(0);
+    DYN_SpeedSetVector(MATH_VecNormalize(@des_o_attraction_center OBJ_PosGet() - OBJ_PosGet()) * 25);
+    COL_ColSetActivationSet(1, 2);
+    m_msg.msg_id = 79;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = OBJ_Me();
+    m_msg.msg_int1 = 4;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 0;
+    m_msg.msg_vec1 = cvector(1, 1, 0);
+    m_msg.msg_vec2 = cvector(0, 0, 0);
+    @o_main_actor MSG_Send(m_msg);
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        if (des_o_modules[ti_i])
+        {
+            m_msg.msg_id = 37;
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 7;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_float1 = 0;
+            m_msg.msg_float2 = 0;
+            m_msg.msg_vec1 = -OBJ_BankingGet();
+            m_msg.msg_vec2 = cvector(0, 0, 0);
+            @des_o_modules[ti_i] MSG_Send(m_msg);
+        }
+    }
+    f_rotation_speed_X = 0.2;
+    f_rotation_speed_Z = 0.3;
+}
+if (i_flag_force_beluga_strafe && TIME_Elapsed(f_time_change_mode, 5))
+{
+    f_time_send_joy_msg = TIME_Get();
+    i_flag_force_beluga_strafe = 0;
+    m_msg.msg_id = 79;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = 0;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 0;
+    m_msg.msg_vec1 = cvector(1, 1, 0);
+    m_msg.msg_vec2 = cvector(0, 0, 0);
+    @o_main_actor MSG_Send(m_msg);
+}
+tv_traction = @des_o_attraction_center OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetNormalize(tv_traction);
+DYN_TractionSet(tv_traction * 25);
+if (COL_CollideType(128))
+{
+    to_obj = COL_ObjectGet(128);
+    tv_collide_point = COL_CollidedPointGet(128);
+}
+else
+{
+    if (COL_CollideType(64))
+    {
+        to_obj = COL_ObjectGet(64);
+        tv_collide_point = COL_CollidedPointGet(64);
+    }
+    else
+    {
+        to_obj = 0;
+    }
+}
+if (to_obj)
+{
+    tv_pivot_pos = COL_ZonePosGet(0);
+    tf_dot_product = MATH_VecDotProduct(tv_collide_point - tv_pivot_pos, OBJ_BankingGet());
+    f_rotation_speed_X += tf_dot_product / 50;
+    tf_dot_product = MATH_VecDotProduct(tv_collide_point - tv_pivot_pos, OBJ_HorizonGet());
+    f_rotation_speed_Z += tf_dot_product / 50;
+}
+OBJ_RotateLocalX(f_rotation_speed_X * TIME_GetDt());
+OBJ_RotateLocalZ(f_rotation_speed_Z * TIME_GetDt());
+if (to_obj == des_o_wp)
+{
+    local_object_34 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_38.msg_id = 1;
+    local_message_38.msg_int1 = 22;
+    local_message_38.msg_float1 = 80;
+    local_message_38.msg_float2 = 1;
+    local_message_38.msg_vec1 = cvector(1, 0, 1);
+    @local_object_34 MSG_Send(local_message_38);
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}

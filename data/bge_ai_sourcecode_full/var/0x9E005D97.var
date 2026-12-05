@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private int des_i_special_flag = 2714;  // flags 0x0003
+float f_delai_enchaine[6] = (0.20000000298023224, 0.25, 0.4000000059604645, 0.5, 0.5, -1.0);  // flags 0x000C
+private object o_caisse_enchaine[6] = ("LD_OBJ_CaisseTNT_P2_0.gao", "LD_OBJ_CaisseTNT_P2_1.gao", "LD_OBJ_CaisseTNT_P2_2.gao", nobody, nobody, nobody);  // flags 0x0005; LD_OBJ_CaisseTNT_P2_0.gao = 0x9E005D90; LD_OBJ_CaisseTNT_P2_1.gao = 0x0200486B; LD_OBJ_CaisseTNT_P2_2.gao = 0x02004869
+int i_sfx_explode_type[6] = (20, 20, 20, 20, 20, 20);
+private float f_sfx_explode_size[6] = (1.0, 2.0, 3.0, 0.0, 0.0, 1.0);  // flags 0x000D
+int i_nb_caise_enchaine = 2;

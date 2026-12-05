@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_scale;
+float tf_dt;
+
+if (OBJ_FlagsIdentityTest(4))
+{
+    f_speed = DYN_SpeedGet();
+    if (!f_speed)
+    {
+        OBJ_Destroy();
+    }
+    DYN_Off();
+    i_SFX_baton_Halo1 = GFX_Add(21);
+    GFX_FlagSet(i_SFX_baton_Halo1, 4, 1);
+    GFX_MaterialSet(i_SFX_baton_Halo1, "SFX_light&smoke.gao", 7);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(i_SFX_baton_Halo1, 21002, 0.2);
+    f_size = 50.0;
+    des_c_halo = 4193494;
+    v_pos = OBJ_PosGet();
+    c_constante_new_2 = MAT_ConstantGet(2);
+    i_meta = 1;
+    meta (i_meta)
+    {
+        f_size += 300.0 * TIME_GetDt();
+        des_c_halo = COLOR_Blend(des_c_halo, 0, 2.0 * TIME_GetDt());
+        c_constante_new_2 = COLOR_Blend(c_constante_new_2, 1717986918, 3.0 * TIME_GetDt());
+        v_pos += cvector(0, 0, 100.0) * TIME_GetDt();
+        GFX_Setf(i_SFX_baton_Halo1, 21000, f_size);
+        GFX_Seti(i_SFX_baton_Halo1, 21101, des_c_halo);
+        GFX_Setv(i_SFX_baton_Halo1, 21200, v_pos);
+        tv_scale = OBJ_ScaleGet();
+        tf_dt = TIME_GetDt();
+        while (tf_dt > 0.0)
+        {
+            tv_scale.x *= 0.9;
+            tv_scale.y *= 0.9;
+            tv_scale.z *= 0.9;
+            tf_dt -= 0.16;
+        }
+        OBJ_ScaleSet(tv_scale);
+        if (MATH_VecNullToler(tv_scale, 0.5))
+        {
+            GFX_Del(i_SFX_baton_Halo1);
+            OBJ_Destroy();
+        }
+    }
+}
+else
+{
+    OBJ_Destroy();
+}

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object object_a_activer[5] = ("NET_HH_IA.gao", nobody, nobody, nobody, nobody);  // flags 0x0BD1; NET_HH_IA.gao = 0xC101425D
+int fait_l_inverse_aussi = 1;
+int SF_activation = 2503;
+int i_active_ou_desactive = 2;

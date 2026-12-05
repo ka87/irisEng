@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 2 12 14 4 5 15 17 19 20 11 21 18 8 7 9 13 10 6 22 1 16 3 23
+
+object Sale_petit_roumain_de_CB;
+float des_f_freq_min = 0.5;  // flags 0x0008
+float des_f_freq_max = 1.0;  // flags 0x0008
+color des_c_ripple = 0xFF909090;  // flags 0x0008
+int des_i_color_spark;  // flags 0x0002
+color des_c_spark = 0xFF909090;  // flags 0x0008
+float des_f_gravity_min = 0.5;  // flags 0x0008
+float des_f_gravity_max = 2.5;  // flags 0x0008
+float des_f_zsol;  // flags 0x0008
+float des_f_largeur_g = 0.05000000074505806;
+float des_f_longueur_g = 0.10000000149011612;
+color des_c_goutte = 0xFF19361D;  // flags 0x0008
+int des_i_ripple;  // flags 0x0002
+float des_f_minlife = 2.0;
+float des_f_maxlife = 4.0;
+private float f_next_freq;
+int i_cur_gouttes;  // flags 0x0008
+private float f_last_gen;  // flags 0x0009
+private vector av_pos_gouttes[50];  // flags 0x0009
+private float af_speed_gouttes[50];  // flags 0x0009
+private float af_vit_gouttes[50];
+private int ai_id_gouttes[50];  // flags 0x0009
+float f_coef_volume = 1.0;  // flags 0x000C
+
+function track0 = "SFX_GoutteO_g_init";  // SFX_GoutteO_g_init = 0x3D000587
+function track1 = "SFX_GoutteO_g_move";  // SFX_GoutteO_g_move = 0x3D00058F

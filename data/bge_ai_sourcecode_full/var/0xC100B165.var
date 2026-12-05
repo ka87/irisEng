@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_auto = 1;  // flags 0x7965
+float des_f_agit_distmax = 2.0;  // flags 0x6961
+float des_f_vala_angle = 90.0;  // flags 0x5F69
+int des_i_action_type_mili;  // flags 0x5F67
+object o_vala_visee = "ZONE_bullrush_WP01.gao";  // ZONE_bullrush_WP01.gao = 0xC100B15E

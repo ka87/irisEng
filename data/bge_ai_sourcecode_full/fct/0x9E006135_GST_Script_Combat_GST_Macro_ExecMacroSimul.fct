@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+int ti_control;
+object to_perso;
+int ti_termine[10];
+int ti_fin;
+int ti_indice_macro;
+int ti_action;
+
+if (!Scr_Actor_Nbr)
+{
+    Scr_Indice++;
+    return;
+}
+if (i_Macro_Ind[0] == -1)
+{
+    for (ti_loop = 0; ti_loop < Scr_Actor_Nbr; ti_loop++)
+    {
+        i_Macro_Ind[ti_loop] = Scr_Macro[Scr_ScriptParam[Scr_Indice][0]][0];
+    }
+}
+ti_fin = 0;
+for (ti_loop = 0; ti_loop < Scr_Actor_Nbr; ti_loop++)
+{
+    ti_termine[ti_loop] = 0;
+    if (i_Macro_Ind[ti_loop] >= Scr_Macro[Scr_ScriptParam[Scr_Indice][0]][1])
+    {
+        ti_termine[ti_loop] = 1;
+        ti_fin += ti_termine[ti_loop];
+        if (ti_fin == Scr_Actor_Nbr)
+        {
+            Scr_Indice++;
+            i_Macro_Ind[0] = -1;
+            return;
+        }
+    }
+    else
+    {
+        ti_indice_macro = i_Macro_Ind[ti_loop];
+        ti_action = Scr_ScriptFunction[ti_indice_macro];
+        if (ti_action == 2)
+        {
+            to_perso = Scr_Slot[ti_loop];
+            to_perso.des_int1 = Scr_ScriptParam[ti_indice_macro][0];
+            if (Scr_ScriptParam[Scr_Indice][1])
+            {
+                to_perso.des_float1 = ti_loop * Scr_ScriptParam[Scr_Indice][1];
+            }
+            to_perso = Scr_Slot[ti_loop];
+            if (to_perso.des_int1 == to_perso.des_int2 & to_perso.des_int1 || to_perso.des_int2 & 32768)
+            {
+                i_Macro_Ind[ti_loop]++;
+            }
+        }
+        else
+        {
+            if (ti_action == 4)
+            {
+                if (!Scr_TimeWait[ti_loop])
+                {
+                    Scr_TimeWait[ti_loop] = TIME_Get();
+                    Scr_ScriptParam[ti_indice_macro][2] = MATH_RandFloat(Scr_ScriptParam[ti_indice_macro][0] - Scr_ScriptParam[ti_indice_macro][1], Scr_ScriptParam[ti_indice_macro][0] + Scr_ScriptParam[ti_indice_macro][1]);
+                }
+                if (TIME_Elapsed(Scr_TimeWait[ti_loop], Scr_ScriptParam[ti_indice_macro][2]) || Scr_Slot[ti_loop].des_int2 & 32768)
+                {
+                    Scr_TimeWait[ti_loop] = 0;
+                    i_Macro_Ind[ti_loop]++;
+                }
+            }
+        }
+    }
+}

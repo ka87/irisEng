@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_auto = 1;  // flags 0x06AB
+float des_f_time_on = 10000000.0;  // flags 0x05FF
+float des_f_vala_angle = 90.0;

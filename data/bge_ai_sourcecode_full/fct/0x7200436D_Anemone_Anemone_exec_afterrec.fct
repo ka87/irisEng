@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_min_dist;
+vector tv_me_to_sally;
+vector tv_sally_pos;
+vector tv_pos;
+
+if (i_mode_sol_phase == 3)
+{
+    tv_sally_pos = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    tv_me_to_sally = tv_sally_pos - OBJ_PosGet();
+    tv_me_to_sally.z = 0;
+    tf_dist = MATH_VecNorm(tv_me_to_sally);
+    if (tf_dist)
+    {
+        tv_me_to_sally /= tf_dist;
+    }
+    tf_min_dist = (f_morph_coef * 0.5) + 2.5;
+    if (tf_dist < tf_min_dist)
+    {
+        tv_pos = OBJ_PosGet();
+        tv_pos += tv_me_to_sally * tf_min_dist;
+        tv_pos.z = tv_sally_pos.z;
+        @"_PJ_Sally.gao" OBJ_PosSet(tv_pos);  // _PJ_Sally.gao = 0x71003F5A
+    }
+}

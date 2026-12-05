@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x5F73
+saveal reinit private float des_f_aire_visibilite;  // flags 0x0065
+int des_i_specialFlag_test1 = 1100;  // flags 0x5F69
+int des_i_specialFlag_test2 = 2452;  // flags 0x6574
+int des_i_inventaire_interdit;

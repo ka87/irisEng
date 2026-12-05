@@ -1,0 +1,275 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_SF;
+text txt_Object;
+text txt_Icone;
+int t_vie_max;
+int t_shield_max;
+float tf_pos_x;
+vector tv_vct;
+int ti_ret;
+object to_obj;
+
+txt_Object = TEXT_Get(1224836977, 0);
+txt_ReportAnimals = TEXT_Get(1224837814, 0);
+@"univers.oin" INV_manager = "INV_manager.gao";  // univers.oin = 0x71003FF9; INV_manager.gao = 0x4900FDB4
+@"INV_reference_WP.gao" GRP_FlagInactiveSet(1);  // INV_reference_WP.gao = 0x620013B8
+@"INV_reference_WP.gao" GRP_FlagInvisibleSet(1);  // INV_reference_WP.gao = 0x620013B8
+ti_ind = 0;
+while (ti_ind < 50)
+{
+    @"univers.oin" objet_liste_gao[ti_ind] = objet_liste_gao[ti_ind];  // univers.oin = 0x71003FF9
+    OBJ_TextSet(0, TEXT_ToString(txt_Object + ti_ind));
+    Boutonces_Inv2Char[ti_ind] = OBJ_TextCharGet(0, 0);
+    ti_ind++;
+}
+OBJ_TextSet(0, "");
+OBJ_CustomBitsSet(0, -1);
+COL_CrossableSet(2 + 1 + 4096, 0);
+@"GST_Global.gao" o_board_panel = OBJ_Me();  // GST_Global.gao = 0x710047BC
+if (AI_MainActorGet(0) == @"univers.oin" Perso_ID_actor[8])  // univers.oin = 0x71003FF9
+{
+    i_MainActor_ID = 8;
+}
+else
+{
+    if (AI_MainActorGet(0) == @"univers.oin" Perso_ID_actor[10])  // univers.oin = 0x71003FF9
+    {
+        i_MainActor_ID = 10;
+    }
+    else
+    {
+        if (AI_MainActorGet(0) == @"univers.oin" Perso_ID_actor[9])  // univers.oin = 0x71003FF9
+        {
+            i_MainActor_ID = 9;
+        }
+    }
+}
+i_init_look = 0;
+i_init_inventaire = 0;
+i_init_enterprise = 0;
+i_objet_inventaire = @"univers.oin" Perso_ID_equipement[i_MainActor_ID][0];  // univers.oin = 0x71003FF9
+Boutonces_CurInv = -1;
+i_objet_inventaire_suiv = i_objet_inventaire;
+i_objet_inventaire_prec = i_objet_inventaire;
+i_swap_button_sens = 1;
+ti_ind = @"univers.oin" Perso_ID_Companion;  // univers.oin = 0x71003FF9
+if (1500 + ti_ind > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1500 + ti_ind);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_ind == -1 || !ti_SF || !@"univers.oin" Perso_ID_actor[ti_ind] || @"univers.oin" Perso_ID_world_ID[ti_ind] != @"univers.oin" world_ID || @"univers.oin" Perso_ID_status[ti_ind] == 2)  // univers.oin = 0x71003FF9
+{
+    AI_Execute("board_panel_bp_exec_button_valide_next_companion");  // board_panel_bp_exec_button_valide_next_companion = 0x9E0015DB
+}
+i_swap_button_sens = -1;
+f_look_time_flash = TIME_Get() - 10;
+f_fight_time_jauge_NMI = TIME_Get() - 10;
+i_nb_perle = @"univers.oin" i_Nb_Perles;  // univers.oin = 0x71003FF9
+i_commerce_tune_old = @"univers.oin" f_sally_fric;  // univers.oin = 0x71003FF9
+i_indice_texte_synchro = 52;
+f_time_init = TIME_Get();
+f_time_photo_prise = TIME_Get();
+f_time_superaction = 5;
+I_delai_superaction = 10;
+f_swap_button_time = TIME_Get();
+f_joje_fade_time[2] = TIME_Get() - 5;
+Interface_Time_fade_OFF_O = TIME_Get() - 5;
+Interface_Time_fade_OFF_T = Interface_Time_fade_OFF_O;
+Interface_Time_fade_OFF_X = Interface_Time_fade_OFF_O;
+AI_TrackCurChange("board_panel_bp_init_trame2");  // board_panel_bp_init_trame2 = 0x9E00062C
+txt_Icone = TEXT_Get(1224801733, 330);
+ti_ind = 0;
+while (ti_ind < 38)
+{
+    at_actions[ti_ind] = txt_Icone + ti_ind;
+    ti_ind++;
+}
+OBJ_TextSet(0, "");
+@"INTF_jade.gao" GFX_AddSorted(17, 27);  // INTF_jade.gao = 0xD9008A70
+GFX_Setf(27, 17000, 1.2);
+GFX_FlagSet(27, 0, 1);
+GFX_FlagSet(27, 2, 1);
+@"INTF_jade.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_jade.gao = 0xD9008A70
+@"INTF_jade.gao" OBJ_PosSet(cvector(0.125, -0.25, 0.045));  // INTF_jade.gao = 0xD9008A70
+@"INTF_jade.gao" OBJ_ZoomSet(0.055);  // INTF_jade.gao = 0xD9008A70
+@"INTF_jade.gao" OBJ_FlagInvisibleSet(0);  // INTF_jade.gao = 0xD9008A70
+@"INTF_jade.gao" OBJ_MorphFactorSet(0, 1.0);  // INTF_jade.gao = 0xD9008A70
+@"INTF_jade.gao" MAT_ConstantSet(0, 5);  // INTF_jade.gao = 0xD9008A70
+@"INTF_jade_life.gao" GFX_AddSorted(17, 26);  // INTF_jade_life.gao = 0xD9008A6F
+GFX_Setf(26, 17000, 1.2);
+GFX_FlagSet(26, 0, 1);
+GFX_FlagSet(26, 2, 1);
+@"INTF_jade_life.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_PosSet(cvector(0.125, -0.25, 0.045) + cvector(-0.0226, 0, 0.0332));  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_ZoomSet(0.055);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_FlagInvisibleSet(0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_MorphFactorSet(0, 1.0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_MorphFactorSet(1, 1.0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_MorphFactorSet(2, 1.0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_MorphProgSet(2, 0.0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_MorphFactorSet(3, 1.0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" MAT_MT_EnableLevel(0, 0, 1);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" MAT_MT_EnableLevel(1, 0, 1);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_jade_life.gao" OBJ_MorphProgSet(4, 0);  // INTF_jade_life.gao = 0xD9008A6F
+@"INTF_compagnon.gao" GFX_AddSorted(17, 29);  // INTF_compagnon.gao = 0xD9008A68
+GFX_Setf(29, 17000, 1.2);
+GFX_FlagSet(29, 0, 1);
+GFX_FlagSet(29, 2, 1);
+@"INTF_compagnon.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_compagnon.gao = 0xD9008A68
+@"INTF_compagnon.gao" OBJ_PosSet(cvector(-0.125, -0.25, 0.0751));  // INTF_compagnon.gao = 0xD9008A68
+@"INTF_compagnon.gao" OBJ_ZoomSet(0.055);  // INTF_compagnon.gao = 0xD9008A68
+@"INTF_compagnon.gao" OBJ_FlagInvisibleSet(1);  // INTF_compagnon.gao = 0xD9008A68
+@"INTF_compagnon.gao" OBJ_MorphFactorSet(0, 1.0);  // INTF_compagnon.gao = 0xD9008A68
+@"INTF_compagnon_life.gao" GFX_AddSorted(17, 28);  // INTF_compagnon_life.gao = 0xD9008A71
+GFX_Setf(28, 17000, 1.2);
+GFX_FlagSet(28, 0, 1);
+GFX_FlagSet(28, 2, 1);
+@"INTF_compagnon_life.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_PosSet(cvector(-0.125, -0.25, 0.0751) + cvector(0.0232, 0, 0.0031));  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_ZoomSet(0.055);  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_FlagInvisibleSet(1);  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_MorphFactorSet(0, 1.0);  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_MorphFactorSet(1, 1.0);  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_MorphFactorSet(2, 0.0);  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_MorphProgSet(2, 0.0);  // INTF_compagnon_life.gao = 0xD9008A71
+@"INTF_compagnon_life.gao" OBJ_MorphFactorSet(3, 1.0);  // INTF_compagnon_life.gao = 0xD9008A71
+ti_ret = @"INTF_Pognes.gao" GFX_AddSorted(17, 33);  // INTF_Pognes.gao = 0x9E0067BE
+GFX_Setf(33, 17000, 1.2);
+GFX_FlagSet(33, 0, 1);
+GFX_FlagSet(33, 2, 0);
+@"INTF_Pognes.gao" OBJ_BankingGeneralSet(cvector(1, 0, 0), cvector(0, 0, 1));  // INTF_Pognes.gao = 0x9E0067BE
+@"INTF_Pognes.gao" OBJ_PosSet(cvector(0.017, -0.25, 0.06));  // INTF_Pognes.gao = 0x9E0067BE
+@"INTF_Pognes.gao" OBJ_ZoomSet(0.025);  // INTF_Pognes.gao = 0x9E0067BE
+@"INTF_Pognes.gao" OBJ_FlagInvisibleSet(1);  // INTF_Pognes.gao = 0x9E0067BE
+@"INTF_Perles.gao" GFX_AddSorted(17, 34);  // INTF_Perles.gao = 0x9E0067BF
+GFX_Setf(34, 17000, 1.2);
+GFX_FlagSet(34, 0, 1);
+GFX_FlagSet(34, 2, 1);
+@"INTF_Perles.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_Perles.gao = 0x9E0067BF
+@"INTF_Perles.gao" OBJ_PosSet(cvector(0.015, -0.25, 0.06));  // INTF_Perles.gao = 0x9E0067BF
+@"INTF_Perles.gao" OBJ_ZoomSet(0.005);  // INTF_Perles.gao = 0x9E0067BF
+@"INTF_Perles.gao" OBJ_FlagInvisibleSet(1);  // INTF_Perles.gao = 0x9E0067BF
+@"INTF_PerleHalo.gao" GFX_AddSorted(17, 36);  // INTF_PerleHalo.gao = 0x9E0067C0
+GFX_Setf(36, 17000, 1.2);
+GFX_FlagSet(36, 0, 1);
+GFX_FlagSet(36, 2, 1);
+@"INTF_PerleHalo.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_PerleHalo.gao = 0x9E0067C0
+@"INTF_PerleHalo.gao" OBJ_PosSet(cvector(0.015, -0.25, 0.06));  // INTF_PerleHalo.gao = 0x9E0067C0
+@"INTF_PerleHalo.gao" OBJ_ZoomSet(0.005);  // INTF_PerleHalo.gao = 0x9E0067C0
+@"INTF_PerleHalo.gao" OBJ_FlagInvisibleSet(1);  // INTF_PerleHalo.gao = 0x9E0067C0
+@"INTF_boussole.gao" GFX_AddSorted(17, 32);  // INTF_boussole.gao = 0xD9008B46
+GFX_Setf(32, 17000, 1.2);
+GFX_FlagSet(32, 0, 1);
+GFX_FlagSet(32, 2, 1);
+@"INTF_boussole.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_boussole.gao = 0xD9008B46
+@"INTF_boussole.gao" OBJ_PosSet(cvector(0, -0.25, -0.07));  // INTF_boussole.gao = 0xD9008B46
+@"INTF_boussole.gao" OBJ_ZoomSet(0.055);  // INTF_boussole.gao = 0xD9008B46
+@"INTF_boussole.gao" OBJ_FlagInvisibleSet(1);  // INTF_boussole.gao = 0xD9008B46
+@"INTF_boussole.gao" OBJ_MorphProgSet(11, 1.3);  // INTF_boussole.gao = 0xD9008B46
+for (ti_ind = 0; ti_ind < 10; ti_ind++)
+{
+    @"INTF_boussole.gao" OBJ_MorphProgSet(ti_ind, 5);  // INTF_boussole.gao = 0xD9008B46
+}
+@"INTF_Boussole_TEXTE.gao" GFX_AddSorted(17, 30);  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+GFX_Setf(30, 17000, 1.2);
+GFX_FlagSet(30, 0, 1);
+GFX_FlagSet(30, 2, 1);
+@"INTF_Boussole_TEXTE.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+@"INTF_Boussole_TEXTE.gao" OBJ_PosSet(cvector(0, -0.25, -0.083));  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+@"INTF_Boussole_TEXTE.gao" OBJ_ZoomSet(0.055);  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+@"INTF_Boussole_TEXTE.gao" OBJ_FlagInvisibleSet(1);  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+@"INTF_curseur_photo_main.gao" GFX_AddSorted(17, 23);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+GFX_Setf(23, 17000, 1.2);
+GFX_FlagSet(23, 0, 1);
+GFX_FlagSet(23, 2, 1);
+@"INTF_curseur_photo_main.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(1, 0, 0));  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" OBJ_PosSet(cvector(0.0, -0.25, 0.0));  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" OBJ_ZoomSet(0.08);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" OBJ_MorphProgSet(0, 2.0);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" OBJ_MorphFactorSet(1, 1.5);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" OBJ_MorphProgSet(1, 0.0);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" MAT_ConstantSet(13491107, 2);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" MAT_MT_EnableLevel(1, 0, 0);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" MAT_MT_EnableLevel(1, 1, 0);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" MAT_MT_EnableLevel(4, 0, 1);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_curseur_photo_main.gao" OBJ_FlagInvisibleSet(1);  // INTF_curseur_photo_main.gao = 0xD9008C9C
+@"INTF_Cadre_Photo.gao" GFX_AddSorted(17, 60);  // INTF_Cadre_Photo.gao = 0xD9008C81
+GFX_Setf(60, 17000, 1.2);
+GFX_FlagSet(60, 0, 1);
+GFX_FlagSet(60, 2, 1);
+@"INTF_Cadre_Photo.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_PosSet(cvector(0, -0.25, 0));  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_ZoomSet(0.055);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_FlagInvisibleSet(1);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_MorphProgSet(0, 1);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_MorphProgSet(1, 1);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_MorphProgSet(2, 3.0);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" OBJ_MorphProgSet(3, 1.5);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(3, 0, 1);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(3, 1, 0);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(3, 2, 0);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(4, 0, 0);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_Cadre_Photo.gao" MAT_MT_EnableLevel(4, 1, 0);  // INTF_Cadre_Photo.gao = 0xD9008C81
+@"INTF_lock_viseur.gao" GFX_AddSorted(17, 22);  // INTF_lock_viseur.gao = 0xD9008D60
+GFX_Setf(22, 17000, 1.2);
+GFX_FlagSet(22, 0, 1);
+GFX_FlagSet(22, 2, 1);
+@"INTF_lock_viseur.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_lock_viseur.gao = 0xD9008D60
+@"INTF_lock_viseur.gao" OBJ_ZoomSet(0.1);  // INTF_lock_viseur.gao = 0xD9008D60
+@"INTF_lock_viseur.gao" OBJ_FlagInvisibleSet(1);  // INTF_lock_viseur.gao = 0xD9008D60
+@"INTF_lock_viseur_ext.gao" GFX_AddSorted(17, 21);  // INTF_lock_viseur_ext.gao = 0xD9008D77
+GFX_Setf(21, 17000, 1.2);
+GFX_FlagSet(21, 0, 1);
+GFX_FlagSet(21, 2, 1);
+@"INTF_lock_viseur_ext.gao" OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));  // INTF_lock_viseur_ext.gao = 0xD9008D77
+@"INTF_lock_viseur_ext.gao" OBJ_ZoomSet(0.1);  // INTF_lock_viseur_ext.gao = 0xD9008D77
+@"INTF_lock_viseur_ext.gao" OBJ_FlagInvisibleSet(0);  // INTF_lock_viseur_ext.gao = 0xD9008D77
+for (i_INTF_lock_target_nb = 0; i_INTF_lock_target_nb < 5; i_INTF_lock_target_nb++)
+{
+    to_obj = ao_INTF_lock_target[i_INTF_lock_target_nb];
+    @to_obj OBJ_MorphProgSet(0, 0);
+    @to_obj OBJ_FlagInvisibleSet(1);
+    @to_obj GFX_AddSorted(17, 11 + i_INTF_lock_target_nb);
+    GFX_Setf(11 + i_INTF_lock_target_nb, 17000, 1.2);
+    GFX_FlagSet(11 + i_INTF_lock_target_nb, 0, 1);
+    GFX_FlagSet(11 + i_INTF_lock_target_nb, 2, 1);
+    @to_obj OBJ_BankingGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+    @to_obj OBJ_ZoomSet(0.055);
+}
+if (@"univers.oin" Perso_ID_Companion != -1)  // univers.oin = 0x71003FF9
+{
+    f_life_comp = @"univers.oin" Perso_ID_Energie_courante[@"univers.oin" Perso_ID_Companion] / 20.0;  // univers.oin = 0x71003FF9
+    f_life_comp_max = @"univers.oin" Perso_ID_Energie_max[@"univers.oin" Perso_ID_Companion] / 20.0;  // univers.oin = 0x71003FF9
+}
+f_life_comp_time_cran_change = TIME_Get();
+f_life_comp_time_cran_on = TIME_Get();
+f_life_comp_life_blend_delai = 0.0;
+f_life_comp_time_cran_change = TIME_Get();
+i_life_comp_effect_finish = 1;
+f_life_main_delai_vis = TIME_Get();
+f_life_main = @"univers.oin" Perso_ID_Energie_courante[i_MainActor_ID] / 20.0;  // univers.oin = 0x71003FF9
+f_life_main_max = @"univers.oin" Perso_ID_Energie_max[i_MainActor_ID] / 20.0;  // univers.oin = 0x71003FF9
+f_life_main_time_cran_change = TIME_Get();
+f_life_main_time_cran_on = TIME_Get();
+f_life_main_life_blend_delai = 0.0;
+f_life_main_time_cran_change = TIME_Get();
+i_life_main_effect_finish = 1;
+f_life_comp_delai_vis = TIME_Get();
+f_life_time_bip = TIME_Get() - 20;
+i_life_min_nb_bip = 0;
+f_life_time_bip2 = TIME_Get() - 20;
+i_life_min_nb_bip2 = 0;
+v_size_effet_matrix = cvector(2.88, 0.96, 0.96);
+f_time_on_sort_de_linventaire = TIME_Get() - 3.0;
+f_time_INTF_on_sort_de_linven = TIME_Get() - 3.0;
+f_life_main_delai_ondule_vie = 0;
+f_life_comp_delai_ondule_vie = 0.785398;  // gold's constant; pi/4 rounded, not the nearest float
+f_INTF_time_08 = TIME_Get();

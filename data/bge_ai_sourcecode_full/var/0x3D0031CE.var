@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_type_speed = 1;
+float des_f_Y_min_offset = -2.0;  // flags 0x0BC9
+int des_i_v_hyllis = 1;
+float des_f_speed = 35.0;  // flags 0x4080
+vector des_v_friction = cvector(4.0, 4.0, 10.0);
+int i_water_z_categ0 = 14;
+int i_water_z_categ1 = 14;
+object des_o_bison_fute = "GST_BizonFute_Home.gao";  // GST_BizonFute_Home.gao = 0x3D001A40
+object des_police = "PNJ_Police_Home.gao";  // flags 0xD000; PNJ_Police_Home.gao = 0x72005405
+object des_vaisseau_police = "Vaisseau_Flic.gao";  // Vaisseau_Flic.gao = 0x3D001148
+object des_o_wp_of_net = "NET_limo_home14.gao";  // NET_limo_home14.gao = 0x3D0031C0
+int des_mode = 1;

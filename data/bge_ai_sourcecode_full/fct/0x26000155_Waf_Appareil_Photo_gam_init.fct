@@ -1,0 +1,89 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+object to_obj;
+
+SF_app_photo = 2730;
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+to_obj.des_int3 = 4 << 24 + 1;
+to_obj.des_flags |= 1 << 6;
+to_obj.des_float1 = 0;
+to_obj.des_float2 = 1;
+if (SF_app_photo > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_app_photo);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    if (o_perso_a_activer_si_jai_lapp)
+    {
+        @o_perso_a_activer_si_jai_lapp OBJ_FlagsControlSet(0, 2097152 + 4194304);
+    }
+    OBJ_Destroy();
+}
+AI_TrackChange(0, "Waf_Appareil_Photo_gam_tag_off");  // Waf_Appareil_Photo_gam_tag_off = 0x2600015B
+AI_TrackChange(1, "Waf_Appareil_Photo_gam_reflex");  // Waf_Appareil_Photo_gam_reflex = 0x26000159
+AI_TrackChange(4, "Waf_Appareil_Photo_gam_tag_on");  // Waf_Appareil_Photo_gam_tag_on = 0x2600015A
+AI_CBAdd(OBJ_Me(), 2, "Waf_Appareil_Photo_gam_after_rec");  // Waf_Appareil_Photo_gam_after_rec = 0x260005D3
+local_int_C = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_8 = 0; local_int_8 < @"INV_manager.gao" i_Animals_Nb; local_int_8++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_8] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_8 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 100 << 8 + 1;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+@o_app_photo OBJ_FlagInactiveSet(1);
+tag_change_type = 2;
+OBJ_FlagsIdentitySet(32768, 0);
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 8388608, 0);
+DYN_GravitySet(cvector(0, 0, -20));
+DYN_FrictionVectorSet(cvector(0, 0, 0));
+COL_CrossableSet(0, 128);
+COL_ColMapActivationSet(1, ~1);
+o_bones_app_photo = ANI_CanalObjectGet(10);
+f_dist_propose_attrape *= f_dist_propose_attrape;
+f_distance_fight *= f_distance_fight;
+o_le_loup = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+if (SF_joue > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_joue);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    OBJ_PosSet(@o_point_attente OBJ_PosGet());
+    i_joujou = 1;
+    i_r2_pressed = 0;
+    f_time_message_r2 = TIME_Get();
+    if (SF_attrape > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], SF_attrape);  // univers.oin = 0x71003FF9
+    }
+    AI_TrackCurChange("Waf_Appareil_Photo_gam_comportement_deplacements");  // Waf_Appareil_Photo_gam_comportement_deplacements = 0x26000156
+}
+else
+{
+    ACT_ActionSet(7);
+    AI_TrackCurChange("Waf_Appareil_Photo_gam_comportement_attente_SF");  // Waf_Appareil_Photo_gam_comportement_attente_SF = 0x26000225
+}

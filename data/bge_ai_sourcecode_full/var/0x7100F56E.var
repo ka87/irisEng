@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+// declaration order: 15 8 17 5 4 12 3 13 9 16 10 18 14 11 6 7 2 1
+
+int i_detection_type;  // flags 0x0002
+int i_bv_pivot;  // flags 0x0002
+object o_BV_a_qui;
+object acteur_a_detecter;
+int acteur_avec_CBit = 256;  // flags 0x0002
+int ne_fait_pas_l_activation;  // flags 0x0002
+int active_dans_bv = 1;  // flags 0x0002
+int ia_reinit1;  // flags 0x0002
+object object_a_activer1;
+int ia_reinit2;  // flags 0x0002
+object object_a_activer2;
+int ia_reinit3;  // flags 0x0002
+object object_a_activer3;
+int rend_invisible_aussi;  // flags 0x0002
+int ne_fait_qu_activer;  // flags 0x0002
+int se_desactive_apres;  // flags 0x0002
+private int a_active;  // flags 0x0003
+int i_joy_vibre;
+
+function track2 = "BV_Active_Desactive_BV_AD";  // BV_Active_Desactive_BV_AD = 0x7100F741

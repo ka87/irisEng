@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_near_current = MATH_FloatMin(f_near, f_near_current + (f_blend * f_near * TIME_GetDt()));
+f_far_current = MATH_FloatMin(f_far, f_far_current + (f_blend * f_far * TIME_GetDt()));
+LIGHT_NearFarSet(f_near_current, f_far_current);
+LIGHT_ColorSet(i_color);
+if (f_far_current == f_far)
+{
+    i_color = COLOR_Blend(i_color, 0, f_blend2 * TIME_GetDt());
+    LIGHT_ColorSet(i_color);
+    if (!i_color)
+    {
+        OBJ_FlagInvisibleSet(1);
+        OBJ_Destroy();
+    }
+}

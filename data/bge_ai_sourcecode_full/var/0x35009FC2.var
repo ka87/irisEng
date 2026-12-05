@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 1 4 5 3 2
+
+float f_duree_vie;
+float f_vitesse_dep = 6.0;
+float f_snd_blend = 0.5;
+private int i_snd;
+private float f_snd_vol = 1.0;
+
+function track2 = "Objet_genere_obge_init";  // Objet_genere_obge_init = 0x35009FC1

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_flag_move_done = 0;
+if (!o_afterblend_gao || (@o_afterblend_gao OBJ_FlagsControlGet() & (0x20000 | 0x200000)))
+{
+    AI_Execute("SFX_XMEN_SFX_XMEN_afterblend_move");  // SFX_XMEN_SFX_XMEN_afterblend_move = 0x7200555C
+}

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int type_de_fonctionnement = 1;
+int SF_qui_me_commande = 3727;
+object Capa_qui_me_commande1 = "OBJ_inter_portecode2.gao";  // OBJ_inter_portecode2.gao = 0xC1013E59
+float attente_sup_apres_mvt = 10000000.0;
+int i_nbr_track_ouverture = 2;
+int snd_le_son_douverture_boucle = 1;

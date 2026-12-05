@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("WP_Active.gao", "Mini_OBJ_inter_alpha2_entree_Alpha_Logo.gao", nobody, nobody, nobody);  // flags 0x41A0; WP_Active.gao = 0x85000E8D; Mini_OBJ_inter_alpha2_entree_Alpha_Logo.gao = 0x85001001
+int rend_invisible_aussi = 1;  // flags 0x4120
+int SF_activation = 3913;

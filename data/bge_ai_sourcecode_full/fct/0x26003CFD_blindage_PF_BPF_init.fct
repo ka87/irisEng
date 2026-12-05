@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(150);
+if (COL_BV_PivotCollide(o_perso_a_blinder))
+{
+    if (!i_cback)
+    {
+        i_cback = 1;
+        if (i_callback_methode)
+        {
+            AI_CBAdd(o_perso_a_blinder, 2, "blindage_PF_BPF_Check_Recal");  // blindage_PF_BPF_Check_Recal = 0x26003CFE
+        }
+        else
+        {
+            AI_TrackChange(3, "blindage_PF_BPF_Check_Recal");
+        }
+    }
+}
+else
+{
+    if (i_cback)
+    {
+        i_cback = 0;
+        if (i_callback_methode)
+        {
+            AI_CBDel(o_perso_a_blinder, 2, "blindage_PF_BPF_Check_Recal");
+        }
+        else
+        {
+            AI_TrackStop(3);
+        }
+    }
+}

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x0571
+int SF_qui_me_commande = 2042;
+object Capa_qui_me_commande1 = "LD_OBJ_BNK_Interrupteur_porte.gao";  // LD_OBJ_BNK_Interrupteur_porte.gao = 0xC1001D82

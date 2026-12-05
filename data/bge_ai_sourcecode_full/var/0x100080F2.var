@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_mode = 1;
+optim float des_f_trans_factor = 1.5;
+object des_o_actor_sight = "E_G_CAM_Ascenceur_TGT.gao";  // E_G_CAM_Ascenceur_TGT.gao = 0x10008139
+object des_o_actor_followed = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

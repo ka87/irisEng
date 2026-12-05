@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_time_cercle;
+
+haloG_size = MATH_FloatBlend(haloG_size, 1.0, 5.0 * TIME_GetDt());
+GFX_Setf(haloG, 21000, haloG_size);
+GFX_Setv(haloG, 21200, OBJ_PosGet());
+tf_time_cercle = (TIME_GetDt() * f_rot_speed) * i_rot_sens;
+v_rot_vector = MATH_VecRotate(v_rot_vector, cvector(0, 0, 1.0), tf_time_cercle);
+DBG_RenderVector(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.3), v_rot_vector, 255);  // _PJ_Sally.gao = 0x71003F5A
+f_angle_cercle += f_rot_speedREF;
+v_rot_vectorRef = MATH_VecRotate(v_rot_vector, OBJ_SightGet(), f_angle_cercle);
+DBG_RenderVector(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.3), v_rot_vectorRef, 65535);  // _PJ_Sally.gao = 0x71003F5A
+f_rayon_length = MATH_FloatBlend(f_rayon_length, f_rayon_length_max, 12.0 * TIME_GetDt());
+MATH_VecSetNorm(v_rot_vectorRef, f_rayon_length);
+OBJ_PosSet((@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.3)) + v_rot_vectorRef);  // _PJ_Sally.gao = 0x71003F5A
+if (OBJ_CapaTest(256))
+{
+    AI_TrackCurChangeNow("Sally_TeteChercheuses_stc_loop_end");  // Sally_TeteChercheuses_stc_loop_end = 0x26002A44
+}

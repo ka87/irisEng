@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_z_ground = "__ZZ.gao";  // flags 0x0735; __ZZ.gao = 0x260028FD
+object o_target = "WP_Gamin_Tentacule_Target2.gao";  // flags 0x0735; WP_Gamin_Tentacule_Target2.gao = 0x26002936
+int i_freq = 70;

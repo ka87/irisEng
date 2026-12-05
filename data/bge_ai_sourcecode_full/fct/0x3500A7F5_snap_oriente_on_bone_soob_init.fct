@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+if (i_transit)
+{
+    v_pos_start = OBJ_PosGet();
+    v_sight_start = OBJ_SightGet();
+    v_bank_start = OBJ_BankingGet();
+    f_temps = 0;
+    AI_TrackCurChangeNow("snap_oriente_on_bone_soob_transit");  // snap_oriente_on_bone_soob_transit = 0x3500A7F7
+    return;
+}
+if (OBJ_FlagsIdentityTest(0x8000))
+{
+    AI_TrackCurChangeNow("snap_oriente_on_bone_soob_msg");  // snap_oriente_on_bone_soob_msg = 0x3500A7F4
+}
+else
+{
+    AI_TrackCurStop();
+}

@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 11 2 6 12 3 4 16 1 7 8 9 15 17 14 10 5 13
+
+vector des_v_dest_pos;
+float des_f_hauteur_saut;
+vector des_v_gravity = cvector(0.0, 0.0, -5.0);
+float des_f_delay_fade = 3.0;
+object des_sfx_explode;
+object des_o_residu;
+int des_puissance = 1;  // flags 0x0002
+float des_f_halo_size = 2.0;
+color des_c_halo_color = 0xFF00FF00;
+private int GFX_Smoke = -1;
+private int GFX_Halo = -1;
+private int i_flag_paf_done;
+private float f_time_start;
+private float f_time_start_fade;
+private float f_time_change_dir;
+private float f_delai_change_dir;
+private message m_msg;
+
+function track0 = "Mollard_Mollard_init";  // Mollard_Mollard_init = 0x72003F41

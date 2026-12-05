@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float des_f_delai_fade_out;
+object des_perso_a_suivre = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+float des_f_delai_fade_in;
+float des_f_delai_OFF_min;
+float des_f_delai_OFF_max;
+float des_f_size = 500.0;
+int des_halo_mode = 1;
+float des_f_extraction = 10.0;
+float des_f_delai_ON_min;
+float des_f_freq = 4.0;
+float des_f_delai_ON_max;
+color des_c_color_ON_1 = 0x00EEC793;
+color des_c_color_ON_2 = 0x00A9DC6C;

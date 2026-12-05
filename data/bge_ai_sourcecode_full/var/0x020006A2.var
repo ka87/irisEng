@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_auto = 1;
+int des_i_vala_allowed = 1;
+int des_i_carte_d_access = 21;
+float des_f_vala_distmax = 6.0;
+float des_f_time_on = 1.5;
+int des_i_interdire_en_fight = 1;
+float des_f_agit_distmax = 0.800000011920929;
+float des_f_vala_angle = 90.0;
+int des_i_action_type_peyj = 13;
+int i_prio_action = 1;
+int des_i_action_type_mili = 13;
+object o_vala_visee = "OBJ_Z1_Interrupteur_L.gao";  // OBJ_Z1_Interrupteur_L.gao = 0x020006A4

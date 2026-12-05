@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+@o_pum OBJ_Destroy();
+if (2007 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2007);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (!ti_sf)
+{
+    return;
+}
+TIME_Wait(1);
+if (@"_PJ_Camera.gao" current_camera_mode == 3)  // _PJ_Camera.gao = 0x71003F56
+{
+    return;
+}
+@o_perle OBJ_CapaSet(0, 4);
+@o_perle OBJ_FlagInvisibleSet(0);
+@o_perle OBJ_FlagInactiveSet(0);
+@o_perle_init OBJ_FlagInvisibleSet(1);
+@o_perle_init OBJ_FlagInactiveSet(1);
+OBJ_FlagInactiveSet(1);

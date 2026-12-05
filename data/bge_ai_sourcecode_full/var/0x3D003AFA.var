@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+private object des_o_BV_zone = "EVT_Ouvre_Bouclier.gao";  // EVT_Ouvre_Bouclier.gao = 0x10004AE9
+private int i_sf_jamais_la = 2668;
+private float des_f_attack_speed = 12.0;
+private object des_o_COL_MODEL = "PNJ_Crochax_COL.gao";  // PNJ_Crochax_COL.gao = 0x3D003AE8
+private float des_angle_plug_axis = 0.800000011920929;
+private float f_energie_courante = 40.0;
+private int i_gen_materia;
+private float des_i_comportement_simplifie = 1.0;
+private int des_i_type = 2;
+private int des_SF_mort = 2893;
+private float f_energie_max = 40.0;
+private object des_o_wp_of_net = "NET_Crochax_0200.gao";  // NET_Crochax_0200.gao = 0x3D003AF3
+private object des_o_BV_detect_zone = "EVT_Ouvre_Bouclier.gao";  // EVT_Ouvre_Bouclier.gao = 0x10004AE9
+float des_f_taille = 0.6499999761581421;

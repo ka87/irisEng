@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+if (i_flash_on)
+{
+    if (TIME_Elapsed(f_flash_time, 0.300000012))
+    {
+        i_flash_on = 0;
+    }
+}
+else
+{
+    f_flash_time = TIME_Get();
+}

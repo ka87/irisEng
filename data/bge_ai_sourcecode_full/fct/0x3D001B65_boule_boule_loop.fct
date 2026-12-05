@@ -1,0 +1,273 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+float tf_size;
+int ti_val;
+int ti_unused;   // pool 20, declared and never read -- name and type not recoverable
+
+DBG_TraceInt(0);  // (open) reconstructed: empty in retail and shared by 9 ids, see the notes
+@o_micro SND_MicroPosSet();
+if (!i_master)
+{
+    IO_SetControlMode(128 + 1);
+    @o_micro OBJ_PosSet(MATH_VecBlend(@boule1 OBJ_PosGet(), @boule2 OBJ_PosGet(), 0.5));
+    if (Curent_level != Next_level)
+    {
+        to_gao = o_lv[Curent_level];
+        @to_gao OBJ_FlagInactiveSet(1);
+        Curent_level = Next_level;
+        to_gao = o_lv[Curent_level];
+        @to_gao EVT_ReinitAll();
+        @to_gao OBJ_FlagInactiveSet(0);
+        Life = MATH_FloatLimit(Life + 1, 0, 99);
+        if (Curent_level == 4 || !Curent_level)
+        {
+            i_zic_id = MATH_Modulo(i_zic_id + 1, 3);
+            @o_SND_stream SND_MdFPlay(i_zic_id);
+        }
+    }
+    if (IO_ButtonPressed(4) || IO_ButtonPressed(6))
+    {
+        Foun = 2;
+    }
+    else
+    {
+        Foun = 1;
+    }
+    if (IO_ButtonPressed(5) || IO_ButtonPressed(7))
+    {
+        Foun *= 1.5;
+    }
+    Founix = MATH_FloatBlend(Founix, Foun, 2 * TIME_GetDt());
+    TIME_SpeedFactorSet(fspeed * Founix);
+    if (OBJ_CapaTest(4))
+    {
+        if (@Jingle_speedup EVT_IsStopAll())
+        {
+            fspeed = MATH_FloatLimit(fspeed + 1, 0, 13);
+            @Jingle_speedup EVT_ReinitAll();
+            @Jingle_speedup OBJ_FlagInactiveSet(0);
+            OBJ_CapaSet(4, 0);
+        }
+    }
+    if (OBJ_CapaTest(1))
+    {
+        OBJ_CapaSet(1, 0);
+        IO_PifSet(6);
+        IO_PafSet(10, 250);
+        to_gao = o_lv[Curent_level];
+        @Jingle_PAF EVT_ReinitAll();
+        @Jingle_PAF OBJ_FlagInactiveSet(0);
+        @o_SND_stream SND_MdFPlay(6);
+        @to_gao EVT_PauseAll();
+        TIME_SpeedFactorSet(1);
+        Life--;
+        TIME_Wait(0.4);
+        Paf_Jingle = 1;
+    }
+    if (Paf_Jingle == 1)
+    {
+        if (@Jingle_PAF EVT_IsStopAll())
+        {
+            if (Life < 1)
+            {
+                @Jingle_Gameover EVT_ReinitAll();
+                @Jingle_Gameover OBJ_FlagInactiveSet(0);
+                ti_val = SCORE;
+                if (@"univers.oin" tmp_save_pour_pas_killer_les_[0] < ti_val)  // univers.oin = 0x71003FF9
+                {
+                    @"univers.oin" tmp_save_pour_pas_killer_les_[0] = ti_val;
+                }
+                Paf_Jingle = 2;
+            }
+            else
+            {
+                to_gao = o_lv[Curent_level];
+                @to_gao EVT_ReinitAll();
+                @to_gao OBJ_FlagInactiveSet(0);
+                @Jingle_PB EVT_ReinitAll();
+                @Jingle_PB OBJ_FlagInactiveSet(0);
+                TIME_SpeedFactorSet(fspeed);
+                Paf_Jingle = 0;
+            }
+        }
+    }
+    if (Paf_Jingle == 2)
+    {
+        if (@Jingle_Gameover EVT_IsStopAll())
+        {
+            SAVE_Validate();
+            WOR_Reinit();
+        }
+        else
+        {
+            TIME_Wait(0.1);
+        }
+    }
+    if (@o_lv[Curent_level] EVT_IsStopAll())
+    {
+        Next_level++;
+        if (!o_lv[Next_level])
+        {
+            Next_level = 0;
+            fspeed = MATH_FloatLimit(fspeed + 1, 0, 14);
+            TIME_SpeedFactorSet(fspeed);
+        }
+    }
+    if (!OBJ_CapaTest(2))
+    {
+        SCORE += fspeed * TIME_GetDt() * fspeed * 5;
+        if (IO_ButtonJustPressed(9))
+        {
+            WOR_Pause(0, -1);
+            TIME_SpeedFactorSet(1);
+            i_master = 1;
+            i_master_state = 0;
+            i_master_ingame = 1;
+        }
+    }
+    ti_val = SCORE;
+    OBJ_TextFloatSet(21, ti_val, 0);
+    ARRON = OBJ_TextLength(21);
+    OBJ_TextSet(21, "       ");
+    OBJ_TextFloatInsert(21, 8 - ARRON, ti_val, 0);
+    OBJ_Text2Text(21, 0, -1, TXT2 + 255);
+    OBJ_3DText(SCOREFOUNE, TEXT_ToString(TXT2 + 255));
+    ti_val = Life;
+    OBJ_TextSet(21, "#*");
+    OBJ_TextFloatInsert(21, -1, ti_val, 0);
+    OBJ_Text2Text(21, 0, -1, TXT2 + 255);
+    OBJ_3DText(SCOREVIE, TEXT_ToString(TXT2 + 255));
+    OBJ_TextSet(21, "");
+}
+else
+{
+    IO_SetControlMode(8);
+    @o_micro OBJ_PosSet(@o_camera OBJ_PosGet());
+    if (!i_master_state)
+    {
+        if (i_master_ingame)
+        {
+            OBJ_TextSet(1, TEXT_ToString(TXT + 27));
+            OBJ_TextPageSet(1, 0, -1, 1, -1);
+            OBJ_TextSetExt(1, 1441792 + 21, "", cvector(0.5, 0.36, 0));
+            OBJ_TextSet(2, TEXT_ToString(TXT + 28));
+            OBJ_TextPageSet(2, 0, -1, 2, -1);
+            OBJ_TextSetExt(2, 1441792 + 21, "", cvector(0.5, 0.47, 0));
+        }
+        else
+        {
+            OBJ_TextSet(1, TEXT_ToString(TXT));
+            OBJ_TextPageSet(1, 0, -1, 1, -1);
+            OBJ_TextSetExt(1, 1441792 + 21, "", cvector(0.5, 0.62, 0));
+            OBJ_TextSet(2, TEXT_ToString(TXT + 3));
+            OBJ_TextPageSet(2, 0, -1, 2, -1);
+            OBJ_TextSetExt(2, 1441792 + 21, "", cvector(0.5, 0.73, 0));
+        }
+        ti_val = @"univers.oin" tmp_save_pour_pas_killer_les_[0];
+        OBJ_TextSet(3, TEXT_ToString(TXT2 + 371));
+        OBJ_TextInsert(3, -1, " : ");
+        OBJ_TextFloatInsert(3, -1, ti_val, 0);
+        OBJ_TextPageSet(3, 0, -1, 2, -1);
+        OBJ_TextSetExt(3, 1441792 + 21, "", cvector(0.5, 0.84, 0));
+        i_master_state = 1;
+        i_joyzero = 2;
+    }
+    if (i_master_state == 1 || i_master_state == 2)
+    {
+        if (i_joyzero == 2)
+        {
+            tv_pos = OBJ_TextPivotGet(i_master_state);
+            tf_size = OBJ_TextSizeGet(i_master_state, 0, -1).x + 0.02;
+            tv_pos.x -= tf_size / 2;
+            OBJ_TextSet(10, "");
+            OBJ_TextSetExt(10, 18808854, "\\P16\\L\\b1315\\AM", tv_pos);
+            tv_pos.x += tf_size;
+            OBJ_TextSetExt(11, 18808852, "\\p16\\0", tv_pos);
+            i_joyzero = 1;
+        }
+        if (IO_ButtonJustPressed(0))
+        {
+            i_master_state *= 10;
+            if (i_master_ingame)
+            {
+                i_master_state += 20;
+            }
+            return;
+        }
+        tv_pos = IO_JoyGetMove();
+        if (MATH_AbsFloat(tv_pos.y) > 0.5)
+        {
+            if (!i_joyzero)
+            {
+                @o_SND_stream SND_MdFPlay(7);
+                i_master_state = 3 - i_master_state;
+                i_joyzero = 2;
+            }
+        }
+        else
+        {
+            i_joyzero = 0;
+        }
+    }
+    if (i_master_state == 10)
+    {
+        OBJ_TextReset();
+        @Bigintro_out EVT_ReinitAll();
+        @Bigintro_out OBJ_FlagInactiveSet(0);
+        @o_SND_stream SND_MdFStop(-1);
+        @o_SND_stream SND_MdFPlay(4);
+        TIME_Wait(0.1);
+        TIME_SpeedFactorSet(fspeed);
+        i_master = 0;
+        i_zic_id = -1;
+    }
+    if (i_master_state == 20)
+    {
+        @o_SND_stream SND_MdFStop(-1);
+        @o_SND_stream SND_MdFPlay(5);
+        OBJ_TextReset();
+        GFX_Del(10);
+        ti_val = GFX_AddSorted(11, 10);
+        GFX_FlagSet(ti_val, 0, 1);
+        GFX_FlagSet(ti_val, 2, 1);
+        GFX_MaterialSet(ti_val, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+        GFX_Seti(ti_val, 11100, 0);
+        GFX_Seti(ti_val, 11101, 0xFF000000);
+        GFX_Setf(ti_val, 11000, 0);
+        GFX_Setf(ti_val, 11001, 0.8);
+        GFX_Setf(ti_val, 11002, 1);
+        GFX_Setf(ti_val, 11003, 0);
+        GFX_Setf(ti_val, 11004, 0);
+        TIME_Wait(1);
+        @"univers.oin" load_world = 1;
+        @"univers.oin" world_ID = @"univers.oin" mdisk_retour_map;
+        @"univers.oin" world_entrance_ID = @"univers.oin" mdisk_retour_entree;
+        TIME_Wait(10);
+        stop;
+    }
+    if (i_master_state == 30)
+    {
+        OBJ_TextSet(0, "");
+        OBJ_TextSet(1, "");
+        OBJ_TextSet(2, "");
+        OBJ_TextSet(3, "");
+        OBJ_TextSet(10, "");
+        OBJ_TextSet(11, "");
+        i_master = 0;
+        TIME_SpeedFactorSet(fspeed);
+        WOR_UnPause(0, -1);
+    }
+    if (i_master_state == 40)
+    {
+        OBJ_TextReset();
+        WOR_UnPause(0, -1);
+        TIME_SpeedFactorSet(1);
+        @Jingle_startout EVT_ReinitAll();
+        @Jingle_startout OBJ_FlagInactiveSet(0);
+        TIME_Wait(0.2);
+        WOR_Reinit();
+    }
+}

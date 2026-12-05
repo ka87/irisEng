@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_me_to_target;
+vector tv_new_sight;
+vector tv_engine_force;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+}
+tv_me_to_target = @des_o_target OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetNormalize(tv_me_to_target);
+tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_me_to_target, des_f_rotation_speed * TIME_GetDt());
+OBJ_SightSet(tv_new_sight);
+tv_engine_force = OBJ_SightGet() * des_f_speed;
+DYN_TractionSet(tv_engine_force);
+if (COL_CollideType(128) || COL_CollideType(64))
+{
+    AI_TrackCurChangeNow("Missile_mis_explosion");  // Missile_mis_explosion = 0x720009F4
+}

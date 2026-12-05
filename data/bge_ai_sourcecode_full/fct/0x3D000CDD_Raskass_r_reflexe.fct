@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_obj1;
+float tf_norm;
+float tf_norm1;
+float tf_prout;
+vector tv_temp;
+vector tv_new;
+vector tv_temp1;
+vector tv_temp2;
+vector tv_temp3;
+
+if (!i_dans_la_place)
+{
+    return;
+}
+if (i_etat <= 3)
+{
+    if (MATH_VecNull(v_pos_to_go - OBJ_PosGet()))
+    {
+        return;
+    }
+    tv_temp = MATH_VecNormalize(v_pos_to_go - OBJ_PosGet());
+    tv_temp1 = tv_temp;
+    tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, f_inertie_rot * TIME_GetDt());
+    f_factor_sinus *= MATH_VecDotProduct(tv_temp1, OBJ_SightGet());
+    tf_prout = f_time_alea_init + TIME_Get();
+    tv_temp = MATH_VecRotate(tv_temp, cvector(0, 0, 1), f_factor_sinus * MATH_Sin(f_inertie_sinus * tf_prout));
+    tv_temp1 = MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), 4 * TIME_GetDt());
+    OBJ_SightGeneralSet(tv_temp, tv_temp1);
+    tv_temp3 = tv_temp1;
+    tv_temp1 = tv_temp * (f_vitesse * TIME_GetDt());
+    tv_temp1 += OBJ_PosGet();
+    if (f_water_Z < tv_temp1.z)
+    {
+        if (i_etat == 3)
+        {
+            f_time_change_etat = 0;
+        }
+        tv_temp.z = MATH_FloatBlend(tv_temp.z, 0, 4 * TIME_GetDt());
+        OBJ_SightGeneralSet(tv_temp, tv_temp3);
+        tv_temp1.z = f_water_Z;
+    }
+    OBJ_PosSet(tv_temp1);
+}
+AI_Execute("Raskass_r_trace");  // Raskass_r_trace = 0x3D000CE1

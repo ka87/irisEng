@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+// declaration order: 13 12 1 7 6 8 18 9 19 2 3 10 16 14 4 15 5 20 11 17
+
+object des_o_actor_material;
+int des_i_method;  // flags 0x0002
+int des_i_typeeffet;  // flags 0x0002
+int des_i_start_alphavalue = 255;
+int des_i_end_alphavalue;
+color des_c_start_color;
+color des_c_end_color;
+int des_i_No_Mat;
+int des_i_No_Layer;
+float des_f_duree = 1.0;
+float des_f_duree_Off = 2.0;
+int des_i_effetgeneral = 1;  // flags 0x0002
+int des_i_jemetue = 1;  // flags 0x0002
+private int i_valeur;
+private int i_sauve_valeur;
+private float f_coeff;
+private float f_temps;
+private float f_temps_Off;
+private color c_temp_color;
+private color c_sauve_color;
+
+function track2 = "Material_modificator_Matmod_init";  // Material_modificator_Matmod_init = 0x3500B7BF

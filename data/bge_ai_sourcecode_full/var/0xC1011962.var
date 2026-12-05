@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_start_waypoint = "NET_tapis3_WP00.gao";  // NET_tapis3_WP00.gao = 0xC100F97C
+float des_time = 20.0;  // flags 0x4090
+float des_vitesse_caisse = 4.5;

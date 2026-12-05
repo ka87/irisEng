@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_tmp;
+vector tv_temp;
+
+if (2721 > 0)
+{
+    ti_tmp = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2721);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_tmp = 0;
+}
+if (ti_tmp)
+{
+    OBJ_Destroy();
+    return;
+}
+o_aircraft = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+if (!o_aircraft)
+{
+    return;
+}
+f_last_z = OBJ_PosGet().z;
+OBJ_FlagInvisibleSet(1);
+if (2790 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2790);  // univers.oin = 0x71003FF9
+}
+if (i_idhaloL == -1)
+{
+    i_idhaloL = GFX_Add(21);
+    GFX_FlagSet(i_idhaloL, 4, 1);
+    GFX_MaterialSet(i_idhaloL, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(i_idhaloL, 21000, 10);
+    GFX_Setf(i_idhaloL, 21002, 1);
+    GFX_Seti(i_idhaloL, 21101, 28671);
+    GFX_Seti(i_idhaloL, 21103, 1);
+    i_idhaloR = GFX_Add(21);
+    GFX_FlagSet(i_idhaloR, 4, 1);
+    GFX_MaterialSet(i_idhaloR, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(i_idhaloR, 21000, 10);
+    GFX_Setf(i_idhaloR, 21002, 1);
+    GFX_Seti(i_idhaloR, 21101, 28671);
+    GFX_Seti(i_idhaloR, 21103, 1);
+}
+i_retour = 1;
+if (!@o_aircraft COL_BVObjectObject(des_o_bv_panne) && !@o_aircraft COL_BVObjectObject(des_o_bv_panne1))
+{
+    return;
+}
+OBJ_CapaSet(256, 0);
+AI_CBAdd(o_aircraft, 2, "depaneuse_dp_exec_afterrec");  // depaneuse_dp_exec_afterrec = 0x72004FBE
+i_replique = 20;
+if (3919 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3919);  // univers.oin = 0x71003FF9
+}
+i_retour = 0;
+TIME_Wait(5);
+if (2784 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2784);  // univers.oin = 0x71003FF9
+}
+OBJ_FlagInvisibleSet(0);
+o_next_wp = WAY_WPNearestOfOBJ(des_o_net, -1, 0, 0);
+o_end_wp = @o_aircraft WAY_WPNearestOfOBJ(des_o_net, -1, 0, 0);
+meta (!i_peut_y_aller)
+{
+}
+en_route = 1;
+i_sound = SND_Request(0, 402653184);
+SND_PlayLooped(i_sound);
+i_je_monte = 1;
+during (3)
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    tv_temp = OBJ_PosGet();
+    tv_temp.z += 25 * TIME_GetDt();
+    f_last_z = tv_temp.z;
+    OBJ_PosSet(tv_temp);
+}
+i_je_monte = 0;
+o_next_wp = des_o_first_wp;
+AI_TrackCurChangeNow("depaneuse_dp_toaircraft");  // depaneuse_dp_toaircraft = 0x3D0021B0

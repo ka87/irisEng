@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+int SL_triche_xb26_status = 2;  // flags 0x3D0C
+int des_triche_aircraft_status = 2;  // flags 0x3FCB
+int SL_triche_mili_status = 2;
+int SL_Use_SL = 1;  // flags 0x3D0C
+int SND_stereo_souffle;  // flags 0x3FCB
+int des_triche_xb26_status = 2;
+int i_PLAN_liste_des_SF[31] = (1379, 1380, 1381, 1382, 1383, 1384, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3FCB
+float SND_FX_Pourcentage = 0.6000000238418579;  // flags 0x4048
+int des_triche_ent_status = 3;
+int SL_triche_xb27_status = 2;  // flags 0x3FCB
+int SND_FX_Mode = 4;  // flags 0x4048
+int SL_triche_ent_status = 3;
+int des_triche_xb27_status = 2;  // flags 0x3FCB
+int SL_triche_domz_status = 2;  // flags 0x4048
+int SL_triche_peyj_status = 2;
+int SL_triche_xb25_status = 2;  // flags 0x3D0C
+object o_PLAN_liste_des_zones[31] = ("DEC_10_02_salle_atterissage.gao", "DEC_10_02_supportcrystal2.gao", "WP_CartePiece_7.gao", "WP_CartePiece_8.gao", "DEC_06_08_brume@58afb90.gao", "WP_CartePiece_10.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3FCB; DEC_10_02_salle_atterissage.gao = 0x43005568; DEC_10_02_supportcrystal2.gao = 0x43005590; WP_CartePiece_7.gao = 0x49027EFE; WP_CartePiece_8.gao = 0x49027EFF; DEC_06_08_brume@58afb90.gao = 0x430055A3; WP_CartePiece_10.gao = 0x49027F00
+int des_numero_de_l_entree = 2;
+int SL_triche_aircraft_status = 2;  // flags 0x3D0C
+int des_triche_domz_status = 2;  // flags 0x3FCB
+int des_triche_xb25_status = 2;

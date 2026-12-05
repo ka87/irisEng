@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+WOR_Ambiant2ColSet(0, c_ambiant_2);
+@o_secundo_gmat MAT_MT_SetLocalAlpha(0, 1, f_global_alpha);

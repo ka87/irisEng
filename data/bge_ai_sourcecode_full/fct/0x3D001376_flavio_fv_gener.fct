@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_obj1;
+message tm_msg;
+vector tv_temp;
+
+if (!i_num_objects)
+{
+    return;
+}
+to_obj = ANI_CanalObjectGet(2);
+to_obj1 = ao_all_objects[i_num_objects - 1];
+tv_temp = @to_obj OBJ_PosGet();
+tv_temp -= cvector(0, 0, 0.5);
+@to_obj1 OBJ_PosSet(tv_temp);
+@to_obj1 OBJ_FlagInactiveSet(0);
+@to_obj1 OBJ_CapaSet(0, 1);
+i_num_objects--;
+tm_msg.msg_id = 2;
+tm_msg.msg_vec1 = -@to_obj OBJ_SightGet() * 10;
+@to_obj1 MSG_Send(tm_msg);
+@to_obj1 OBJ_FlagInvisibleSet(1);
+AI_Execute("flavio_fv_exec_bubulles");  // flavio_fv_exec_bubulles = 0x7200499C

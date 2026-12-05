@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+vector tv_offset;
+
+current_pm_mode = 8;
+current_pm_priority = 40;
+@o_module_PlugMainG OBJ_RestoreInitMatrix();
+old_pm_mode = current_pm_mode;
+i_anim_attente = 176;
+if (o_objet_en_main_AP)
+{
+    i_app_photo_must_desapear = 1;
+}
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+tv_offset = @o_action_collide OBJ_PosGet() - OBJ_PosGet();
+if (MATH_VecDotProduct(OBJ_SightGet(), MATH_VecNormalize(tv_offset)) < -0.258819)  // gold's constant; -cos 75 degrees rounded, not the nearest float
+{
+    ACT_ActionSet(116);
+    meta (!ACT_ActionFinished())
+    {
+    }
+}
+ACT_ActionSet(153);
+meta (!ACT_ActionFinished())
+{
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_action_collide OBJ_PosGet() - OBJ_PosGet(), 8.0 * TIME_GetDt()), cvector(0, 0, 1.0));
+}
+o_objet_en_main = @o_take_put_on OBJ_Duplicate(OBJ_PosGet());
+@o_objet_en_main OBJ_FlagInactiveSet(1);
+i_takeput_blendversactor_mode = 0;
+f_takeput_scale_target = 1.0;
+f_takeput_scale = 0.0;
+ACT_ActionSet(71);
+meta (!ACT_ActionFinished())
+{
+}
+tm_msg.msg_id = 37;
+tm_msg.msg_sender = OBJ_Me();
+tm_msg.msg_gao = 0;
+tm_msg.msg_int1 = 1;
+tm_msg.msg_int2 = 0;
+tm_msg.msg_vec1 = OBJ_SightGet();
+tm_msg.msg_vec2 = OBJ_PosGet();
+tm_msg.msg_float1 = -1.0;
+tm_msg.msg_float2 = 1000.0;
+@o_action_collide MSG_Send(tm_msg);
+f_takeput_meta_time = TIME_Get();
+ACT_ActionSet(72);
+meta (!ACT_ActionFinished())
+{
+    if (TIME_Elapsed(f_takeput_meta_time, 0.35))
+    {
+        f_takeput_scale_target = 0.0;
+    }
+}
+if (o_objet_en_main)
+{
+    @o_objet_en_main OBJ_Destroy();
+    o_objet_en_main = 0;
+}
+ACT_ActionSet(155);
+meta (!ACT_ActionFinished())
+{
+}
+AI_TrackCurChangeNow(f_cur_root_function);
+return;

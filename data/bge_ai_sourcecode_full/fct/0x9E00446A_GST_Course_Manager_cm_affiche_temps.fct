@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+object to_obj;
+float ti_sec;
+float tf_time;
+float tf_time2;
+
+if (i_affiche)
+{
+    return;
+}
+else
+{
+    if (i_snap)
+    {
+        for (ti_ind = 0; ti_ind < 3; ti_ind++)
+        {
+            @o_vainqueurs[ti_ind] OBJ_PosSet(@o_podium[ti_ind] OBJ_PosGet());
+            @o_vainqueurs[ti_ind] OBJ_SightSet(@o_podium[ti_ind] OBJ_SightGet());
+        }
+    }
+}

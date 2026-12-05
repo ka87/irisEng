@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_detect_anim;  // flags 0x3F3E
+color des_color_1 = 0xFF4CD245;  // flags 0x3F34
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x3EC0; SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFFA8BE59;  // flags 0x3F15
+int des_i_detect_all = 1;  // flags 0x3EAB
+float des_f_maxlen = 30.0;  // flags 0x3E90
+int des_i_detect_meca;  // flags 0x3EBF
+int des_i_forcelum = 3;  // flags 0x3F32
+int des_i_detect_ai;  // flags 0x3F07
+float des_f_angletoler = 0.004999999888241291;
+int des_i_canreflect = 1;

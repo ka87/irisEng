@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_wp_cache = "WP_BVKnaki.gao";  // WP_BVKnaki.gao = 0x3D001293

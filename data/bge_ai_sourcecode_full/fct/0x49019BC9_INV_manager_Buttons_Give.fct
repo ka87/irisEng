@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_perso;
+
+i_Bt[2] = 7;
+i_Bt[0] = -1;
+i_Bt[3] = 7;
+i_Bt[1] = -1;
+if (i_CurCase < 3)
+{
+    ti_perso = MATH_Modulo(i_CurCase + i_PersoOffset, i_PersoNumber);
+    ti_perso = i_PersoId[ti_perso];
+    if (i_SelPerso == ti_perso)
+    {
+        if ((@"univers.oin" objet_status[i_SelObject] & 0x30000) && (@"univers.oin" objet_status[i_SelObject] & (1 << i_SelPerso)))  // univers.oin = 0x71003FF9
+        {
+            i_Bt[0] = 15;
+        }
+    }
+    else
+    {
+        if (ti_perso < 1000)
+        {
+            i_Bt[0] = 14;
+        }
+    }
+}

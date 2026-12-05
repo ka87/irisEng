@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object TAG_WP_extremite_1 = "F_OBJ_Z1_porte_Tag00.gao";  // flags 0x04FF; F_OBJ_Z1_porte_Tag00.gao = 0x10006C6D
+object TAG_WP_extremite_2 = "F_OBJ_Z1_porte_Tag01.gao";  // flags 0x04FF; F_OBJ_Z1_porte_Tag01.gao = 0x10006C69
+int SF_qui_me_commande = 3066;  // flags 0x04FF
+object Capa_qui_me_commande1 = "F_OBJ_Inter_Porte.gao";  // flags 0x04FF; F_OBJ_Inter_Porte.gao = 0x10006C68
+object o_BV_test_separation = "F_OBJ_Z1_porte_BV.gao";  // F_OBJ_Z1_porte_BV.gao = 0x02006BD0
+int snd_le_son_douverture_boucle = 1;

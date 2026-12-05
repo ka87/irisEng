@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+saveal reinit object des_o_projectile = "PNJ_Domz_Sansue_Projectile.gao";  // PNJ_Domz_Sansue_Projectile.gao = 0x720054E0
+object des_snd_bank = "GST_Meteor_Manager.gao";  // flags 0x6100; GST_Meteor_Manager.gao = 0x3D001B01
+object o_beluga_wp = "NET_Domz_Sansue3_38.gao";  // flags 0x6576; NET_Domz_Sansue3_38.gao = 0x720062B8
+object des_jump_perle = "PNJ_Domz_Sansue_Perle_2.gao";  // flags 0x3ECC; PNJ_Domz_Sansue_Perle_2.gao = 0x72005F54
+saveal network n_net = "waylink_NET_Domz_Sansue_01.gao";  // flags 0x00CC; waylink_NET_Domz_Sansue_01.gao = 0x72005248
+network n_beluga_net = "waylink_NET_Domz_Sansue3_30.gao";  // flags 0x6E61; waylink_NET_Domz_Sansue3_30.gao = 0x72005FD3
+object des_o_meteor = "WP_Meteor2.gao";  // flags 0x3E4D; WP_Meteor2.gao = 0x3D002D3B
+object o_projectiles = "DUP_Bs1_Missile.gao";  // flags 0x5F6F; DUP_Bs1_Missile.gao = 0x26004C75
+object des_o_plouf = "ExploCom_Morph01.gao";  // flags 0x6569; ExploCom_Morph01.gao = 0x3D002E22
+object des_spirale = "ENV_HIL_Spirale_domz_Exterieur.gao";  // flags 0x0080; ENV_HIL_Spirale_domz_Exterieur.gao = 0x3200018D
+network n_jump_net = "waylink_NET_Domz_Sansue2_01.gao";  // flags 0x6E61; waylink_NET_Domz_Sansue2_01.gao = 0x72005C18
+object des_iles[5] = ("DEC_4_0_mamago.gao", nobody, nobody, nobody, nobody);  // flags 0x7874; DEC_4_0_mamago.gao = 0xC100D8E8
+object des_o_paf = "SFX_Impact_Meteore03.gao";  // flags 0x5F6F; SFX_Impact_Meteore03.gao = 0x3D002D2F
+saveal reinit private object des_ring = "PNJ_Domz_Sansue_Ring.gao";  // flags 0x0065; PNJ_Domz_Sansue_Ring.gao = 0x72006007
+saveal private object des_aircraft[20] = ("PNJ_Aircraft_chalut_01.gao", "PNJ_Aircraft_chalut_02.gao", "PNJ_Aircraft_Gros_ilot_03.gao", "PNJ_Aircraft_chalut_detroit.gao", "PNJ_Aircraft_Gros_home_01.gao", "PNJ_Aircraft_Gros_home_02.gao", "PNJ_Aircraft_Moyen_home_01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x004D; PNJ_Aircraft_chalut_01.gao = 0x3D001A56; PNJ_Aircraft_chalut_02.gao = 0x3D001A6F; PNJ_Aircraft_Gros_ilot_03.gao = 0x3D001A8B; PNJ_Aircraft_chalut_detroit.gao = 0xC100D849; PNJ_Aircraft_Gros_home_01.gao = 0x3D001A38; PNJ_Aircraft_Gros_home_02.gao = 0x3D001A5B; PNJ_Aircraft_Moyen_home_01.gao = 0x3D001A51
+object des_perle = "PNJ_Domz_Sansue_Perle.gao";  // flags 0x5F74; PNJ_Domz_Sansue_Perle.gao = 0x72005544
+object des_o_laser = "DUP_Ent_laser.gao";  // flags 0x3F80; DUP_Ent_laser.gao = 0x72001ED3
+object des_beluga_perle = "PNJ_Domz_Sansue_Perle_3.gao";  // flags 0x5F6F; PNJ_Domz_Sansue_Perle_3.gao = 0x72006004
+object des_o_module_model = "PNJ_Domz_Sansue_Module.gao";  // flags 0x6469; PNJ_Domz_Sansue_Module.gao = 0x72005263
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72004D08

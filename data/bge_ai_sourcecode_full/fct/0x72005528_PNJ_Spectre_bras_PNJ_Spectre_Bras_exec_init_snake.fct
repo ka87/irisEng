@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bone;
+vector tv_temp;
+
+@ao_obj[0] OBJ_RestoreInitMatrix();
+for (ti_bone = 1; ti_bone < des_i_numbones; ti_bone++)
+{
+    tv_temp = @ao_obj[ti_bone] OBJ_PosGet() - @ao_obj[ti_bone - 1] OBJ_PosGet();
+    af_lenos[ti_bone] = MATH_VecNorm(tv_temp);
+}
+for (ti_bone = 1; ti_bone < des_i_numbones; ti_bone++)
+{
+    @ao_obj[ti_bone] OBJ_HierarchyReset();
+}

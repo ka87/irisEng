@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_zoom)
+{
+    i_zoom = 0;
+    return;
+}
+if (OBJ_SqrDist("_PJ_Sally.gao") < 36 && MATH_VecDotProduct(OBJ_SightGet(), MATH_VecNormalize(@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet())) > 0.173648)  // gold's constant; cos 80 degrees rounded, not the nearest float; _PJ_Sally.gao = 0x71003F5A
+{
+    des_o_acteur_suividesyeux = @"_PJ_Sally.gao" ANI_CanalObjectGet(0);  // _PJ_Sally.gao = 0x71003F5A
+}
+else
+{
+    des_o_acteur_suividesyeux = 0;
+}
+des_f_RT_vitesse_de_rotation = 0.15;
+des_v_hauteur_cible = cvector(0, 0, 0);
+des_i_RT_flags = 0x80000000;
+AI_Execute("Gam_emploi_du_temps_edt_exec_suivi_regard");  // Gam_emploi_du_temps_edt_exec_suivi_regard = 0x26000590

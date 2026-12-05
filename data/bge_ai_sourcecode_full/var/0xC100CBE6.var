@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private object o_active_a_la_fermeture0 = "LD_saut_enterprise_oups_COL.gao";  // flags 0x0005; LD_saut_enterprise_oups_COL.gao = 0xC100ADDD
+private object o_desactive_a_louverture0 = "LD_saut_enterprise_oups_COL.gao";  // flags 0x000B; LD_saut_enterprise_oups_COL.gao = 0xC100ADDD
+save private int interdire_separation_equipe;
+save private int SF_qui_me_commande = 2399;  // flags 0x0017
+save private object Capa_qui_me_commande1 = "OBJ_Interrupteur_grue2.gao";  // flags 0x001D; OBJ_Interrupteur_grue2.gao = 0xC100ADBC
+reinit private int ne_touche_pas_aux_colmaps = 1;  // flags 0x0023
+reinit private object o_active_a_louverture0 = "LD_saut_enterprise_COL.gao";  // flags 0x0029; LD_saut_enterprise_COL.gao = 0xC100ADDB
+reinit private object o_desactive_a_la_fermeture0 = "LD_saut_enterprise_COL.gao";  // flags 0x002F; LD_saut_enterprise_COL.gao = 0xC100ADDB
+int i_initmap_uniquement = 1;

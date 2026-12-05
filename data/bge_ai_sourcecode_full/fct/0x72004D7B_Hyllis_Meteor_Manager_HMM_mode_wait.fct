@@ -1,0 +1,112 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_val;
+float tf_dist;
+float tf_delay;
+float tf_focale;
+float tf_cos_focale;
+float tf_dot_product;
+vector tv_main_to_aircraft;
+vector tv_cam_to_aircraft;
+object to_camera;
+object to_obj;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    f_time_start_wait = TIME_Get();
+}
+o_main_actor = AI_MainActorGet(0);
+if (!o_main_actor)
+{
+    return;
+}
+if (2789 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (!ti_val)
+{
+    return;
+}
+if (des_gameplay_manager)
+{
+    ti_i = @des_gameplay_manager g_int_1A4;
+    to_obj = @des_gameplay_manager g_object_D0[ti_i];
+    if (@to_obj AI_IsModel("<0x72004C60>"))
+    {
+        return;
+    }
+}
+to_camera = VIEW_GetObject(0);
+if (MATH_RandFloat(0.0, 1.0) < 0.6)
+{
+    for (ti_i = 0; ti_i < 20; ti_i++)
+    {
+        if (des_aircraft[ti_i])
+        {
+            if (!(@des_aircraft[ti_i] OBJ_FlagsStatusGet() & 4) && !@des_aircraft[ti_i] OBJ_CapaTest(2048))
+            {
+                tv_main_to_aircraft = @des_aircraft[ti_i] OBJ_PosGet() - @o_main_actor OBJ_PosGet();
+                tv_main_to_aircraft.z = 0;
+                tf_dist = MATH_VecNorm(tv_main_to_aircraft);
+                tv_main_to_aircraft /= tf_dist;
+                tf_delay = tf_dist / 120;
+                if (tf_delay > 6 && tf_delay < 12)
+                {
+                    tv_cam_to_aircraft = @des_aircraft[ti_i] OBJ_PosGet() - @to_camera OBJ_PosGet();
+                    if (MATH_VecDotProduct(tv_cam_to_aircraft, @to_camera OBJ_SightGet()) > 0)
+                    {
+                        i_nb_meteor_aircraft = MATH_RandInt(2, 6);
+                        o_aircraft = des_aircraft[ti_i];
+                        AI_CBDel(OBJ_Me(), 2, "Hyllis_Meteor_Manager_HMM_mode_wait");  // Hyllis_Meteor_Manager_HMM_mode_wait = 0x72004D7B
+                        AI_CBAdd(o_aircraft, 2, "Hyllis_Meteor_Manager_HMM_mode_aircraft");  // Hyllis_Meteor_Manager_HMM_mode_aircraft = 0x72004D7C
+                        returntrack;
+                    }
+                }
+            }
+        }
+        else
+        {
+            break;
+        }
+    }
+}
+else
+{
+    tf_focale = VIEW_FocaleGet(0);
+    tf_cos_focale = MATH_Cos(tf_focale * 0.5);
+    for (ti_i = 0; ti_i < 20; ti_i++)
+    {
+        if (des_vaisseau[ti_i])
+        {
+            if (!(@des_vaisseau[ti_i] OBJ_FlagsStatusGet() & 4) && !@des_vaisseau[ti_i] OBJ_CapaTest(2048))
+            {
+                if (@o_main_actor OBJ_SqrDist(des_vaisseau[ti_i]) < 4000000)
+                {
+                    tv_cam_to_aircraft = @des_vaisseau[ti_i] OBJ_PosGet() - @to_camera OBJ_PosGet();
+                    MATH_VecSetNormalize(tv_cam_to_aircraft);
+                    tf_dot_product = MATH_VecDotProduct(tv_cam_to_aircraft, @to_camera OBJ_SightGet());
+                    if (tf_dot_product > tf_cos_focale)
+                    {
+                        o_aircraft = des_vaisseau[ti_i];
+                        AI_CBDel(OBJ_Me(), 2, "Hyllis_Meteor_Manager_HMM_mode_wait");  // Hyllis_Meteor_Manager_HMM_mode_wait = 0x72004D7B
+                        AI_CBAdd(o_aircraft, 2, "Hyllis_Meteor_Manager_HMM_mode_vaisseau");  // Hyllis_Meteor_Manager_HMM_mode_vaisseau = 0x72004D8C
+                        returntrack;
+                    }
+                }
+            }
+        }
+        else
+        {
+            break;
+        }
+    }
+}

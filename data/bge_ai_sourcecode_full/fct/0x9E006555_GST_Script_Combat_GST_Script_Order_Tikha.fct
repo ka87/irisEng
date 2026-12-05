@@ -1,0 +1,133 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+
+ti_ind = 0;
+Scr_Macro[100 - 100][0] = ti_ind;
+Scr_ScriptFunction[ti_ind] = 2;
+if (8 >= 100)
+{
+    Scr_ScriptFunction[ti_ind] = 10;
+    Scr_ScriptParam[ti_ind][0] = 8 - 100;
+    Scr_ScriptParam[ti_ind][1] = 0;
+    ti_ind++;
+}
+else
+{
+    Scr_ScriptParam[ti_ind][0] = 8;
+    ti_ind++;
+}
+Scr_ScriptFunction[ti_ind] = 2;
+if (16 >= 100)
+{
+    Scr_ScriptFunction[ti_ind] = 10;
+    Scr_ScriptParam[ti_ind][0] = 16 - 100;
+    Scr_ScriptParam[ti_ind][1] = 0;
+    ti_ind++;
+}
+else
+{
+    Scr_ScriptParam[ti_ind][0] = 16;
+    ti_ind++;
+}
+Scr_Macro[100 - 100][1] = ti_ind;
+Scr_Indice = ti_ind;
+i_label = 0;
+i_label++;
+Scr_Labels[i_label] = ti_ind;
+Scr_ScriptFunction[ti_ind] = 4;
+Scr_ScriptParam[ti_ind][0] = 2.0;
+Scr_ScriptParam[ti_ind][1] = 0.0;
+ti_ind++;
+Scr_Conditions[Scr_Condition_Nb] = 1;
+Scr_ConditionParam[Scr_Condition_Nb][0] = 5;
+Scr_ConditionParam[Scr_Condition_Nb][1] = 2;
+Scr_ConditionParam[Scr_Condition_Nb][2] = 3;
+Scr_ConditionOn[Scr_Condition_Nb] = 0;
+Scr_Condition_Nb++;
+Scr_ScriptFunction[ti_ind] = 8;
+Scr_ScriptParam[ti_ind][0] = Scr_Condition_Nb - 1;
+ti_ind++;
+Scr_Conditions[Scr_Condition_Nb] = 3;
+Scr_ConditionParam[Scr_Condition_Nb][0] = 0;
+Scr_ConditionParam[Scr_Condition_Nb][1] = 0;
+Scr_ConditionParam[Scr_Condition_Nb][2] = 0;
+Scr_ConditionOn[Scr_Condition_Nb] = 0;
+Scr_Condition_Nb++;
+Scr_ScriptFunction[ti_ind] = 8;
+Scr_ScriptParam[ti_ind][0] = Scr_Condition_Nb - 1;
+ti_ind++;
+i_label++;
+Scr_Labels[i_label] = ti_ind;
+Scr_ScriptFunction[ti_ind] = 1;
+Scr_ScriptParam[ti_ind][0] = 2;
+Scr_ScriptParam[ti_ind][1] = 7;
+ti_ind++;
+Scr_ScriptFunction[ti_ind] = 14;
+Scr_ScriptParam[ti_ind][0] = 10000 * 0 + 0.0;
+Scr_ScriptParam[ti_ind][1] = 0.0;
+Scr_ScriptParam[ti_ind][2] = 1.35;
+ti_ind++;
+Scr_ScriptFunction[ti_ind] = 2;
+if (100 >= 100)
+{
+    Scr_ScriptFunction[ti_ind] = 10;
+    Scr_ScriptParam[ti_ind][0] = 100 - 100;
+    Scr_ScriptParam[ti_ind][1] = 0;
+    ti_ind++;
+}
+else
+{
+    Scr_ScriptParam[ti_ind][0] = 100;
+    ti_ind++;
+}
+Scr_ScriptFunction[ti_ind] = 4;
+Scr_ScriptParam[ti_ind][0] = 1.35;
+Scr_ScriptParam[ti_ind][1] = 0.0;
+ti_ind++;
+Scr_ScriptFunction[ti_ind] = 6;
+Scr_ScriptParam[ti_ind][0] = 2;
+ti_ind++;
+i_label++;
+Scr_Labels[i_label] = ti_ind;
+Scr_ScriptFunction[ti_ind] = 12;
+Scr_ScriptParam[ti_ind][0] = 1 - 1;
+ti_ind++;
+Scr_Conditions[Scr_Condition_Nb] = 1;
+Scr_ConditionParam[Scr_Condition_Nb][0] = 5;
+Scr_ConditionParam[Scr_Condition_Nb][1] = 1;
+Scr_ConditionParam[Scr_Condition_Nb][2] = 20 - 1;
+Scr_ConditionOn[Scr_Condition_Nb] = 0;
+Scr_Condition_Nb++;
+Scr_ScriptFunction[ti_ind] = 8;
+Scr_ScriptParam[ti_ind][0] = Scr_Condition_Nb - 1;
+ti_ind++;
+i_label++;
+Scr_Labels[i_label] = ti_ind;
+Scr_ScriptFunction[ti_ind] = 1;
+Scr_ScriptParam[ti_ind][0] = 1;
+Scr_ScriptParam[ti_ind][1] = 7;
+ti_ind++;
+Scr_ScriptFunction[ti_ind] = 2;
+if (100 >= 100)
+{
+    Scr_ScriptFunction[ti_ind] = 10;
+    Scr_ScriptParam[ti_ind][0] = 100 - 100;
+    Scr_ScriptParam[ti_ind][1] = 0;
+    ti_ind++;
+}
+else
+{
+    Scr_ScriptParam[ti_ind][0] = 100;
+    ti_ind++;
+}
+Scr_ScriptFunction[ti_ind] = 4;
+Scr_ScriptParam[ti_ind][0] = 3.0;
+Scr_ScriptParam[ti_ind][1] = 0.0;
+ti_ind++;
+Scr_ScriptFunction[ti_ind] = 6;
+Scr_ScriptParam[ti_ind][0] = 4;
+ti_ind++;
+Scr_Labels[20 - 1] = ti_ind;

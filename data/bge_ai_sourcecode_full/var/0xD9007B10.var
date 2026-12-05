@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_SAVE_01_05_mil_init.gao";  // flags 0x06EB; ES_SAVE_01_05_mil_init.gao = 0xD9007B0F
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_play_snk_recup_disk = 1;  // flags 0xFF6B
+object des_mode_mdisk_regarde_la = "LD_LMDisk_Texte@bcdf860.gao";  // flags 0xFFA6; LD_LMDisk_Texte@bcdf860.gao = 0x02005CBC
+int des_Carte_Etage = 3;
+int des_entree_cine_auto;
+object des_pos_camera = "ES_SAVE_01_05_cam_init.gao";  // ES_SAVE_01_05_cam_init.gao = 0xD9007B0E
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 42;
+object des_pos_sally = "ES_SAVE_01_05.gao";  // ES_SAVE_01_05.gao = 0xD9007B0B
+object des_pos_peyj = "ES_SAVE_01_05_peyj_init.gao";  // ES_SAVE_01_05_peyj_init.gao = 0xD9007B0D
+int i_play_snk_insert_disk;
+int des_mode_mdisk = 1;
+object des_mode_mdisk_put_here = "ES_SAVE_01_05_mdisk_put.gao";  // ES_SAVE_01_05_mdisk_put.gao = 0xD9007B0C
+int des_sortie_cine_auto;

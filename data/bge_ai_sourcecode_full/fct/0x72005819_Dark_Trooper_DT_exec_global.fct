@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (f_dist_me_to_sally < @"GST_Global.gao" f_dist_mine)  // GST_Global.gao = 0x710047BC
+{
+    @"GST_Global.gao" f_dist_mine = f_dist_me_to_sally;
+}
+if (OBJ_CapaTest(256))
+{
+    @"GST_Global.gao" OBJ_CustomBitsSet(1024, 0);
+}
+else
+{
+    if (OBJ_CapaTest(2048))
+    {
+        @"GST_Global.gao" OBJ_CustomBitsSet(2048, 0);
+        if (@"GST_Global.gao" o_dernier_garde_en_alarme == o_me)
+        {
+            @"GST_Global.gao" o_dernier_garde_en_alarme = 0;
+        }
+        if (!@"GST_Global.gao" o_dernier_garde_en_recherche)
+        {
+            @"GST_Global.gao" o_dernier_garde_en_recherche = o_me;
+        }
+    }
+    else
+    {
+        if (@"GST_Global.gao" o_dernier_garde_en_alarme == o_me)
+        {
+            @"GST_Global.gao" o_dernier_garde_en_alarme = 0;
+        }
+        if (@"GST_Global.gao" o_dernier_garde_en_recherche == o_me)
+        {
+            @"GST_Global.gao" o_dernier_garde_en_recherche = 0;
+        }
+    }
+}

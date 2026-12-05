@@ -1,0 +1,89 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int k;
+
+i_sndGFX = i_GFX;
+if (OBJ_LodVisGet() == 0)
+{
+    return;
+}
+if (i_GFX == i_oldGFX)
+{
+    return;
+}
+if (i_oldGFX != -1)
+{
+    AI_Execute("mirror_mirror_lightning_off");  // mirror_mirror_lightning_off = 0x35009A5C
+}
+i_oldGFX = i_GFX;
+i_sndGFX = i_GFX;
+if (i_GFX & 16)
+{
+    i_ideclaire = GFX_Add(2);
+    GFX_FlagSet(i_ideclaire, 0, 1);
+    GFX_FlagSet(i_ideclaire, 2, 1);
+    GFX_MaterialSet(i_ideclaire, des_o_gaomat, des_i_submat);
+    GFX_Seti(i_ideclaire, 2100, 5);
+    GFX_Seti(i_ideclaire, 2101, 2);
+    GFX_Setf(i_ideclaire, 2000, des_f_epaisseur_faisceau);
+    GFX_Setf(i_ideclaire, 2001, des_f_radius);
+    if (des_i_orientation == 1)
+    {
+        GFX_Setv(i_ideclaire, 2202, cvector(1, 0, 0));
+    }
+}
+else
+{
+    i_ideclaire = -1;
+}
+i = 0;
+k = 1;
+while (i < 2)
+{
+    if (i_GFX & k)
+    {
+        i_idspark[i] = GFX_Add(9);
+        j = i_idspark[i];
+        GFX_FlagSet(j, 0, 1);
+        GFX_FlagSet(j, 2, 1);
+        GFX_MaterialSet(j, des_o_gaomat, 5);
+        GFX_Setv(j, 9202, cvector(0, 0, -10));
+        GFX_Seti(j, 9100, 30);
+        GFX_Seti(j, 9102, 1);
+        GFX_Setf(j, 9000, 0.8);
+        GFX_Setf(j, 9001, 10.0);
+        GFX_Setf(j, 9002, 20.0);
+        GFX_Setf(j, 9003, 0.7);
+        GFX_Setf(j, 9004, 1.0);
+        GFX_Setf(j, 9005, 0.1);
+        GFX_Setf(j, 9006, 0.6);
+        GFX_Setf(j, 9007, 1.5);
+        GFX_Setf(j, 9008, 0.02);
+    }
+    else
+    {
+        i_idspark[i] = -1;
+    }
+    k <<= 1;
+    if (des_i_halo && i_GFX & k)
+    {
+        i_idhalo[i] = GFX_Add(21);
+        j = i_idhalo[i];
+        GFX_FlagSet(j, 4, 1);
+        GFX_MaterialSet(j, des_o_gaomat, des_i_submat_halo);
+        GFX_Setf(j, 21000, 1.0);
+        GFX_Setf(j, 21002, 0.5);
+        GFX_Seti(j, 21101, 16777215);
+        GFX_Seti(j, 21103, 1);
+    }
+    else
+    {
+        i_idhalo[i] = -1;
+    }
+    k <<= 1;
+    i++;
+}

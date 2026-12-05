@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object o_lune = "ENV_HIL_03-Lune_LGT.gao";  // flags 0xFFFF; ENV_HIL_03-Lune_LGT.gao = 0x620009EA
+object o_soleil = "ENV_HIL_03-Soleil_LGT.gao";  // flags 0xFFFF; ENV_HIL_03-Soleil_LGT.gao = 0x62000994
+color c_col_spiral = 0x005FE0AF;  // flags 0xFFFF
+object o_trou = "ENV_HIL_Spirale_domz_Centre.gao";  // flags 0xFFFF; ENV_HIL_Spirale_domz_Centre.gao = 0x8F004622
+object o_plafond = "ENV_PlafondDomz.gao";  // flags 0xFFFF; ENV_PlafondDomz.gao = 0x3D002D3E
+float f_x = -150.0;  // flags 0xFFFF
+float f_y = -350.0;  // flags 0xFFFF
+object o_faisceau = "SFX_Cone_Faisceau.gao";  // flags 0xFFFF; SFX_Cone_Faisceau.gao = 0x3D003017
+private object o_position_spirale[10] = ("Cine_WP_position_spirale_intro.gao", "ENV_HIL_Spirale_position1.gao", "ENV_HIL_Spirale_position2.gao", "ENV_HIL_Spirale_position3.gao", "ENV_HIL_Spirale_position4.gao", nobody, nobody, nobody, nobody, nobody);  // Cine_WP_position_spirale_intro.gao = 0x3500BD5E; ENV_HIL_Spirale_position1.gao = 0x3200018F; ENV_HIL_Spirale_position2.gao = 0x32000190; ENV_HIL_Spirale_position3.gao = 0x32000191; ENV_HIL_Spirale_position4.gao = 0x32000192
+private float f_z = 700.0;  // flags 0x008D
+reinit private optim object o_eclaire = "SFX_EclairDomz1.gao";  // flags 0x012D; SFX_EclairDomz1.gao = 0x3D002D2C
+object o_lum_moi = "LUM_Spirale.gao";  // LUM_Spirale.gao = 0x3D002D2D

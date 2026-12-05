@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 256);
+if (des_i_specialFlag_vrai1 < 0 && des_i_specialFlag_vrai2 < 0 && des_i_specialFlag_faux1 < 0 && des_i_specialFlag_faux2 < 0)
+{
+    DBG_Error("(Detect-o-SpecialFlags) Aucun Special Flag à tester, ils sont tous < 0");
+}
+else
+{
+    f_temps = TIME_Get() - (2 * f_frequence_test);
+    AI_TrackCurChangeNow("Detect_o_SpecialFlags_dosf_tests");  // Detect_o_SpecialFlags_dosf_tests = 0x350095CA
+}

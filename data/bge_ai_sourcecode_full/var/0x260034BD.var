@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 4 3 2 1
+
+object o_actor = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_perso_id = 8;
+int i_etage_cote_vert;
+int i_etage_cote_nonvert = 1;
+
+function track2 = "Carte_changement_etage_cc_go";  // Carte_changement_etage_cc_go = 0x260034BC

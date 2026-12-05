@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int i_inveser_nuitjour = 1;
+optim float f_heure_finjour = 17.799999237060547;
+float f_far = 30.0;
+float f_heure_debjour = 6.199999809265137;

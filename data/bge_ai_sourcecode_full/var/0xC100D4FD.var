@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_enterobj = "CAM_ES_21_cratere_target.gao";  // flags 0xFFFF; CAM_ES_21_cratere_target.gao = 0xC100D4FA
+float des_f_focale = 1.600000023841858;  // flags 0xFFFF
+object des_o_actor_detected = "_PJ_Aircraft.gao";  // flags 0xFFFF; _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_visee_fromlautre = "CAM_ES_21_cratere.gao";  // flags 0xFFFF; CAM_ES_21_cratere.gao = 0xC100D4F9
+object des_o_visee_fromme = "CAM_ES_21_cratere_target.gao";  // flags 0xFFFF; CAM_ES_21_cratere_target.gao = 0xC100D4FA
+int des_i_sortie_sur_place = 1;

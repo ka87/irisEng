@@ -1,0 +1,131 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_flag_ok;
+object to_nearest_waypoint;
+object to_target_nearest_waypoint;
+float tf_dist;
+vector tv_link_dir;
+vector tv_link_horizon;
+
+if (!n_way_net)
+{
+    return;
+}
+if (i_current_mode == 2)
+{
+    while (i_next_waypoint_num)
+    {
+        ao_wp[i_next_waypoint_num - 1] = 0;
+        i_next_waypoint_num--;
+    }
+    return;
+}
+ti_flag_ok = 0;
+if (i_dest_etage != i_net_dest_etage)
+{
+    ti_flag_ok = 1;
+}
+else
+{
+    if (i_mon_etage != i_net_start_etage)
+    {
+        ti_flag_ok = 1;
+    }
+    else
+    {
+        if (MATH_VecNorm(v_last_move_dest_pos - v_move_dest_pos) > 2.0)
+        {
+            ti_flag_ok = 1;
+        }
+    }
+}
+if (ti_flag_ok)
+{
+    v_last_move_dest_pos = v_move_dest_pos;
+    if (o_sound_pos_wp)
+    {
+        @o_sound_pos_wp OBJ_PosSet_Teleport(v_last_move_dest_pos);
+    }
+    if (i_mon_etage)
+    {
+        to_nearest_waypoint = WAY_WPNearestOfOBJ(n_way_net, 16384, 0, 3);
+    }
+    else
+    {
+        to_nearest_waypoint = WAY_WPNearestOfOBJ(n_way_net, -1, 16384, 3);
+    }
+    if (i_dest_etage)
+    {
+        to_target_nearest_waypoint = @o_sound_pos_wp WAY_WPNearestOfOBJ(n_way_net, 16384, 0, 3);
+    }
+    else
+    {
+        to_target_nearest_waypoint = @o_sound_pos_wp WAY_WPNearestOfOBJ(n_way_net, -1, 16384, 3);
+    }
+    if (!to_nearest_waypoint || !to_target_nearest_waypoint)
+    {
+        i_next_waypoint_num = 0;
+        return;
+    }
+    ti_flag_ok = 1;
+    if (to_target_nearest_waypoint == ao_wp[0] && to_nearest_waypoint == o_net_start_wp)
+    {
+        ti_flag_ok = 0;
+    }
+    else
+    {
+        if (to_nearest_waypoint == to_target_nearest_waypoint)
+        {
+            ti_flag_ok = 0;
+        }
+    }
+    if (ti_flag_ok)
+    {
+        for (ti_i = 0; ti_i < 30; ti_i++)
+        {
+            ao_wp[ti_i] = 0;
+        }
+        i_next_waypoint_num = WAY_ShortWay(n_way_net, ao_wp[0], to_nearest_waypoint, to_target_nearest_waypoint);
+        if (i_next_waypoint_num > 1)
+        {
+            if (MATH_VecDotProduct(@ao_wp[i_next_waypoint_num - 1] OBJ_PosGet() - OBJ_PosGet(), @ao_wp[i_next_waypoint_num - 2] OBJ_PosGet() - OBJ_PosGet()) < 0)
+            {
+                ao_wp[i_next_waypoint_num - 1] = 0;
+                i_next_waypoint_num--;
+            }
+            i_net_start_etage = i_mon_etage;
+            i_net_dest_etage = i_dest_etage;
+            o_net_start_wp = to_nearest_waypoint;
+        }
+        else
+        {
+            i_next_waypoint_num--;
+            ao_wp[i_next_waypoint_num] = 0;
+        }
+    }
+}
+f_way_length = MATH_VecNorm(v_move_dest_pos - OBJ_PosGet());
+if (i_next_waypoint_num)
+{
+    if (OBJ_CapaTest(2048) && (i_next_waypoint_num == 1 && (i_mon_etage == i_dest_etage && f_way_length >= f_event_dist)))
+    {
+        ao_wp[i_next_waypoint_num - 1] = 0;
+        i_next_waypoint_num--;
+        return;
+    }
+    if (i_mon_etage == @ao_wp[i_next_waypoint_num - 1] OBJ_CapaGet() & 16384)
+    {
+        if (OBJ_SqrDistHorz(ao_wp[i_next_waypoint_num - 1]) < 1.0 || COL_Pivot_BVCollide(ao_wp[i_next_waypoint_num - 1]))
+        {
+            ao_wp[i_next_waypoint_num - 1] = 0;
+            i_next_waypoint_num--;
+        }
+    }
+}
+if (i_next_waypoint_num)
+{
+    f_way_length = MATH_VecNorm(@ao_wp[i_next_waypoint_num - 1] OBJ_PosGet() - OBJ_PosGet());
+}

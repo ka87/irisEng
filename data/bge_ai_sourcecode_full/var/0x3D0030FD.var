@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_fuite = "WP_Sauve.gao";  // flags 0x7475; WP_Sauve.gao = 0x3D003100
+float f_max_debat = 0.5;  // flags 0x2065
+float f_speed = 3.0;  // flags 0x72E9
+float f_dist = 5.0;

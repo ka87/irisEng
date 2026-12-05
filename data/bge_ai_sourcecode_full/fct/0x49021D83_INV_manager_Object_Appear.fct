@@ -1,0 +1,575 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int sound;
+int i;
+int flags;
+int temp;
+int char;
+int sf;
+int perle;
+vector v;
+vector w;
+color lcolor;
+float rand;
+float blend;
+int rank;
+int line;
+int column;
+int value;
+int gen;
+int end;
+int start;
+int length;
+int nb;
+int totallength;
+float curline;
+object camera;
+
+if (i_SubMode == 3)
+{
+    if (o_CurObject == 0)
+    {
+        return;
+    }
+    f_ObjSwap_Timer += TIME_GetDt() * 5;
+    if (f_ObjSwap_Timer > 1)
+    {
+        f_ObjSwap_Timer = 1;
+    }
+    if (i_ObjSwap_State == 0)
+    {
+        @o_CurObject OBJ_PosSet(v_ObjectPos + cvector(i_ObjSwap_Dir * f_ObjSwap_Timer * 20, 0, 0));
+        f_Zoom = 3 * (1 - f_ObjSwap_Timer) * (1 - f_ObjSwap_Timer);
+        if (f_ObjSwap_Timer == 1)
+        {
+            if (i_ObjectVisible)
+            {
+                f_ObjSwap_Timer = 0;
+                i_ObjSwap_State = 1;
+                i_ObjSwap_Dir = -i_ObjSwap_LastDir;
+            }
+            else
+            {
+                i_SubMode = 0;
+            }
+        }
+    }
+    else
+    {
+        @o_CurObject OBJ_PosSet(v_ObjectPos + cvector(i_ObjSwap_Dir * (1 - f_ObjSwap_Timer) * 20, 0, 0));
+        f_Zoom = 3 * f_ObjSwap_Timer * f_ObjSwap_Timer;
+        if (f_ObjSwap_Timer == 1)
+        {
+            if (!i_ObjectVisible)
+            {
+                f_ObjSwap_Timer = 0;
+                i_ObjSwap_State = 0;
+                i_ObjSwap_Dir = i_ObjSwap_LastDir;
+            }
+            else
+            {
+                i_SubMode = 0;
+            }
+        }
+    }
+    if (i_SubMode == 0 && i_SelObject == 45)
+    {
+        if (i_SndPhoto2 != -1)
+        {
+            SND_Destroy(i_SndPhoto2);
+            i_SndPhoto2 = -1;
+        }
+        @o_PhotoText OBJ_TextEffectSeti(1, -1, 7);
+        perle = @"univers.oin" objet_valeur1[45];  // univers.oin = 0x71003FF9
+        perle = @"univers.oin" ai_PerleOrder[perle] & 255;
+        if (3400 + perle > 0)
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3400 + perle);
+        }
+        else
+        {
+            sf = 0;
+        }
+        if (sf)
+        {
+            @o_PhotoText OBJ_TextFlagSet(7, 277);
+            i = @o_PhotoText OBJ_TextEffectAdd(15, 7, 0, -1);
+            @o_PhotoText OBJ_TextEffectSeti(i, 1, 1);
+            @o_PhotoText OBJ_TextEffectSetf(i, 1550, 0.1);
+        }
+        else
+        {
+            @o_PhotoText OBJ_TextFlagSet(7, 1301);
+        }
+    }
+    return;
+}
+if (i_ObjectAppear_CurLine == -2)
+{
+    if (i_SelObject == 45)
+    {
+        @"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+        @"INV_OBJ45_PerleHalo.gao" OBJ_MorphProgSet(0, 1);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+    }
+    else
+    {
+        if (i_SelObject == 23)
+        {
+            @o_CurObject MAT_MT_EnableLevel(1, 0, 0);
+        }
+    }
+    i_ObjectAppear_CurLine = -1;
+    f_ObjectAppear_YSpeed = 0;
+    o_ObjectAppear = 0;
+    if (o_CurObject != 0)
+    {
+        flags = 2048 + 32768;
+        flags |= 2;
+        if (@o_CurObject OBJ_FlagsIdentityGet() & 2)
+        {
+            for (i = 0; i < 20; i++)
+            {
+                camera = @o_CurObject ANI_CanalObjectGet(i);
+                if (camera)
+                {
+                    o_ObjectAppear = camera;
+                    local_int_70 = @"SFX_WPDisappear.gao" i_NbObject;  // SFX_WPDisappear.gao = 0x4902121E
+                    if (local_int_70 < 8)
+                    {
+                        @"SFX_WPDisappear.gao" ao_Object[local_int_70] = camera;  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" ai_Flags[local_int_70] = flags;  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Min[local_int_70] = -3;  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Max[local_int_70] = 3;  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Time1[local_int_70] = 0.5;  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Time2[local_int_70] = 1;  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_TimeCur[local_int_70] = 0.5 + 1;  // SFX_WPDisappear.gao = 0x4902121E
+                        if (1 == 0)
+                        {
+                            @"SFX_WPDisappear.gao" af_Scale[local_int_70] = 1;  // SFX_WPDisappear.gao = 0x4902121E
+                        }
+                        else
+                        {
+                            @"SFX_WPDisappear.gao" af_Scale[local_int_70] = 1;  // SFX_WPDisappear.gao = 0x4902121E
+                        }
+                        @"SFX_WPDisappear.gao" i_NbObject++;  // SFX_WPDisappear.gao = 0x4902121E
+                    }
+                    @camera OBJ_FlagInvisibleSet(1);
+                }
+            }
+        }
+        o_ObjectAppear = o_CurObject;
+        local_int_70 = @"SFX_WPDisappear.gao" i_NbObject;  // SFX_WPDisappear.gao = 0x4902121E
+        if (local_int_70 < 8)
+        {
+            @"SFX_WPDisappear.gao" ao_Object[local_int_70] = o_CurObject;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" ai_Flags[local_int_70] = flags;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Min[local_int_70] = -3;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Max[local_int_70] = 3;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Time1[local_int_70] = 0.5;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Time2[local_int_70] = 1;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_TimeCur[local_int_70] = 0.5 + 1;  // SFX_WPDisappear.gao = 0x4902121E
+            if (1 == 0)
+            {
+                @"SFX_WPDisappear.gao" af_Scale[local_int_70] = 1;  // SFX_WPDisappear.gao = 0x4902121E
+            }
+            else
+            {
+                @"SFX_WPDisappear.gao" af_Scale[local_int_70] = 1;  // SFX_WPDisappear.gao = 0x4902121E
+            }
+            @"SFX_WPDisappear.gao" i_NbObject++;  // SFX_WPDisappear.gao = 0x4902121E
+        }
+        @o_CurObject OBJ_FlagInvisibleSet(1);
+        @o_PhotoText OBJ_TextReset();
+        @o_PhotoText OBJ_TextFlagSet(20, 512 + 1024);
+        for (i = 0; i < 40; i++)
+        {
+            @o_PhotoText OBJ_TextFloatInsert(20, -1, MATH_RandInt(0, 10), 0);
+            @o_PhotoText OBJ_TextSizeSet(20, i, 1, cvector(0.02, 0.024, 0));
+            @o_PhotoText OBJ_TextPosSet(20, i, 1, cvector(i * 0.02, -0.012, 0));
+            lcolor = 16777215;
+            if (i < 10)
+            {
+                lcolor = COLOR_Blend(0, lcolor, i * 0.1);
+            }
+            else
+            {
+                if (i > 30)
+                {
+                    lcolor = COLOR_Blend(0, lcolor, 40 - i * 0.1);
+                }
+            }
+            @o_PhotoText OBJ_TextColorSet(20, i, 1, lcolor);
+        }
+        i_ObjectAppear_Laser = GFX_Add(2);
+        GFX_FlagSet(i_ObjectAppear_Laser, 0, 1);
+        GFX_FlagSet(i_ObjectAppear_Laser, 2, 1);
+        GFX_MaterialSet(i_ObjectAppear_Laser, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(i_ObjectAppear_Laser, 2100, 64);
+        GFX_Seti(i_ObjectAppear_Laser, 2101, 2);
+        GFX_Seti(i_ObjectAppear_Laser, 2102, 6920510);
+        GFX_Setf(i_ObjectAppear_Laser, 2000, 0.05);
+        GFX_Setf(i_ObjectAppear_Laser, 2001, 0);
+        camera = VIEW_GetObject(0);
+        v = @camera OBJ_PosGet() + (2 * @o_Camera OBJ_SightGet()) - (0.9 * @o_Camera OBJ_HorizonGet());
+        v.z += 100;
+        GFX_Setv(i_ObjectAppear_Laser, 2200, v);
+        v += 1.8 * @o_Camera OBJ_HorizonGet();
+        GFX_Setv(i_ObjectAppear_Laser, 2201, v);
+        if (i_SndProgress == -1)
+        {
+            i_SndProgress = SND_Request(3, 0);
+            SND_PlayLooped(i_SndProgress);
+        }
+    }
+    else
+    {
+        i_Locked = 0;
+    }
+    return;
+}
+if (o_CurObject == 0)
+{
+    i = -1;
+}
+else
+{
+    if (f_ObjectAppear_YSpeed == 0)
+    {
+        for (i = 0; i < @"SFX_WPDisappear.gao" i_NbObject; i++)  // SFX_WPDisappear.gao = 0x4902121E
+        {
+            if (@"SFX_WPDisappear.gao" ao_Object[i] == o_ObjectAppear)  // SFX_WPDisappear.gao = 0x4902121E
+            {
+                break;
+            }
+        }
+        if (i == @"SFX_WPDisappear.gao" i_NbObject)  // SFX_WPDisappear.gao = 0x4902121E
+        {
+            i = -1;
+        }
+        if (i == -1)
+        {
+            f_ObjectAppear_YSpeed = f_ObjectAppear_YDown - f_ObjectAppear_YUp / 2;
+            if (f_ObjectAppear_YSpeed == 0)
+            {
+                f_ObjectAppear_YSpeed = -1;
+            }
+            i = 0;
+            if (i_ObjectAppear_Laser != -1)
+            {
+                @o_PhotoText OBJ_TextSet(20, "");
+                GFX_Del(i_ObjectAppear_Laser);
+                i_ObjectAppear_Laser = -1;
+                GFX_Del(10);
+                temp = GFX_AddSorted(11, 10);
+                GFX_FlagSet(temp, 0, 1);
+                GFX_FlagSet(temp, 2, 1);
+                GFX_MaterialSet(temp, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+                GFX_Seti(temp, 11100, 0);
+                GFX_Seti(temp, 11101, 0xFFFFFFFF);
+                GFX_Setf(temp, 11000, 0);
+                GFX_Setf(temp, 11001, 0);
+                GFX_Setf(temp, 11002, 0.1);
+                GFX_Setf(temp, 11003, 0.3);
+                GFX_Setf(temp, 11004, 0);
+                SND_Request(14, 128 + 2048);
+                SND_Request(15, 128 + 2048);
+                if (i_SelObject == 45)
+                {
+                    i_SndPhoto1 = SND_Request(8, 0);
+                    SND_PlayLooped(i_SndPhoto1);
+                    SND_VolSet(i_SndPhoto1, 0.5 * (f_Zoom / 3));
+                    @"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                    @"INV_OBJ45_PerleHalo.gao" OBJ_MorphProgSet(0, 0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                }
+                else
+                {
+                    if (i_SelObject == 23)
+                    {
+                        @o_CurObject MAT_MT_EnableLevel(1, 0, 1);
+                    }
+                    else
+                    {
+                        if (i_SelObject == 28)
+                        {
+                            AI_Execute("Global_Library_Perso_TreatEquipement");  // Global_Library_Perso_TreatEquipement = 0x49018B8D
+                            @"univers.oin" Perso_ID_Energie_courante[i_SelPerso] = @"univers.oin" Perso_ID_Energie_max[i_SelPerso];
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (i_ObjectAppear_CurLine == 999)
+        {
+            i = -1;
+        }
+        f_ObjectAppear_YDown += TIME_GetDt() * f_ObjectAppear_YSpeed;
+    }
+}
+if (i == -1)
+{
+    if (i_SndPognes != -1)
+    {
+        SND_Destroy(i_SndPognes);
+        i_SndPognes = -1;
+    }
+    if (i_SndProgress != -1)
+    {
+        SND_Destroy(i_SndProgress);
+        i_SndProgress = -1;
+    }
+    i_SubMode = 0;
+    if (i_ModeEmpty_Flags & 268435456 && o_ModeEmpty_Obj)
+    {
+        i_Locked = 1;
+    }
+    else
+    {
+        i_Locked = 0;
+    }
+    i_ObjectAppear_CurLine = 1000;
+    for (i = 20; i < 31; i++)
+    {
+        @o_PhotoText OBJ_TextSet(i, "");
+    }
+    sound = -1;
+    if (i_SelObject == 0)
+    {
+        sound = 0;
+    }
+    else
+    {
+        if (i_SelObject != 45 && i_SelObject != 3)
+        {
+            sound = 10 + MATH_RandInt(0, 11);
+        }
+    }
+    if (sound != -1)
+    {
+        i_SecundoVoice = @o_PhotoText SND_Request(sound, 0);
+        SND_Play(i_SecundoVoice);
+        SND_VolSet(i_SecundoVoice, 0.8 * 0.15);
+    }
+    if (i_ObjInfo_PageState == 0)
+    {
+        OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) & ~1024);
+        @o_PhotoText OBJ_TextFlagSet(0, 21);
+        @o_PhotoText OBJ_TextPivotSet(0, cvector(0.5, 0.58, 0));
+        AI_Execute("INV_manager_Object_SetPage");  // INV_manager_Object_SetPage = 0x49018A1E
+        if (i_SelObject == 27)
+        {
+            AI_Execute("INV_manager_Object_ChargeurMDisk");  // INV_manager_Object_ChargeurMDisk = 0x49019F9A
+        }
+        else
+        {
+            if (i_SelObject == 45)
+            {
+                AI_Execute("INV_manager_Object_Perle");  // INV_manager_Object_Perle = 0x49022E0B
+            }
+        }
+    }
+    return;
+}
+if (f_ObjectAppear_YSpeed == 0)
+{
+    v = @o_CurObject OBJ_PosGet();
+    v.z = @"SFX_WPDisappear.gao" af_ZCur[i];  // SFX_WPDisappear.gao = 0x4902121E
+    v.y = VIEW_3dWorldTo2d(0, v).y - 0.01;
+    v.y = 0.5 + (v.y - 0.5 * 1.05);
+}
+else
+{
+    v.y = f_ObjectAppear_YDown;
+}
+v.y += 0.01;
+v.x = 0.1;
+v.z = 1;
+@o_PhotoText OBJ_TextPivotSet(20, v);
+if (i_ObjectAppear_Laser != -1)
+{
+    w = v;
+    w.z = 2;
+    w = VIEW_2dTo3d(0, w);
+    blend = w.z;
+    w = GFX_Getv(i_ObjectAppear_Laser, 2200);
+    w.z = blend;
+    GFX_Setv(i_ObjectAppear_Laser, 2200, w);
+    w = GFX_Getv(i_ObjectAppear_Laser, 2201);
+    w.z = blend;
+    GFX_Setv(i_ObjectAppear_Laser, 2201, w);
+}
+if (i_ObjectAppear_CurLine == -1)
+{
+    if (!(@"SFX_WPDisappear.gao" af_TimeCur[i] > @"SFX_WPDisappear.gao" af_Time2[i]))  // SFX_WPDisappear.gao = 0x4902121E
+    {
+        i_ObjectAppear_CurLine = 0;
+        i_ObjectAppear_PrevLine = -1;
+        f_ObjectAppear_YUp = v.y;
+        for (i = 0; i < 40; i++)
+        {
+            ai_ObjectAppear_Value[i] = 0;
+        }
+        @o_PhotoText OBJ_TextFlagSet(20, 512);
+        if (i_SndPognes == -1)
+        {
+            i_SndPognes = SND_Request(4, 0);
+            SND_PlayLooped(i_SndPognes);
+        }
+    }
+}
+else
+{
+    f_ObjectAppear_YDown = v.y;
+    curline = v.y - f_ObjectAppear_YUp * 40;
+    i_ObjectAppear_CurLine = curline;
+    if (f_ObjectAppear_YSpeed == 0 && i_ObjectAppear_CurLine != i_ObjectAppear_PrevLine)
+    {
+        i_ObjectAppear_PrevLine = i_ObjectAppear_CurLine;
+        for (i = 0; i < 10; i++)
+        {
+            rand = MATH_RandFloat(-1, 1);
+            column = 20 + (15 * (rand * rand * rand));
+            value = ai_ObjectAppear_Value[column];
+            if (value & 65535 == 0)
+            {
+                gen = 1;
+            }
+            else
+            {
+                if (value & 0xFFFF0000 != 0)
+                {
+                    gen = 0;
+                }
+                else
+                {
+                    end = value >> 8 & 255;
+                    if (end + 1 >= i_ObjectAppear_CurLine)
+                    {
+                        gen = 0;
+                    }
+                    else
+                    {
+                        gen = 2;
+                    }
+                }
+            }
+            if (gen)
+            {
+                start = i_ObjectAppear_CurLine;
+                end = start + MATH_RandInt(3, 8);
+                if (gen == 1)
+                {
+                    value = end << 8 + start;
+                }
+                else
+                {
+                    value |= end << 24 + (start << 16);
+                }
+                ai_ObjectAppear_Value[column] = value;
+            }
+        }
+        line = MATH_Modulo(i_ObjectAppear_CurLine, 10) + 21;
+        @o_PhotoText OBJ_TextPivotSet(line, cvector(0.1, f_ObjectAppear_YUp + (i_ObjectAppear_CurLine * 0.025), 0));
+        @o_PhotoText OBJ_TextSet(line, "");
+        @o_PhotoText OBJ_TextFlagSet(line, 512);
+        char = 0;
+        for (i = 0; i < 40; i++)
+        {
+            value = ai_ObjectAppear_Value[i];
+            if (value != 0)
+            {
+                if (value & 0xFFFF0000)
+                {
+                    value >>= 16;
+                }
+                start = value & 255;
+                end = value >> 8 & 255;
+                if (start <= i_ObjectAppear_CurLine && end > i_ObjectAppear_CurLine)
+                {
+                    @o_PhotoText OBJ_TextInsert(line, -1, " ");
+                    @o_PhotoText OBJ_TextCharSet(line, char, 48 + MATH_RandInt(0, 9));
+                    @o_PhotoText OBJ_TextSizeSet(line, char, 1, cvector(0.02, 0.024, 0));
+                    @o_PhotoText OBJ_TextPosSet(line, char, 1, cvector(i * 0.02, -0.01, 0));
+                    char++;
+                }
+            }
+        }
+    }
+    rank = i_ObjectAppear_CurLine;
+    totallength = 0;
+    while (rank >= 0)
+    {
+        if (i_ObjectAppear_CurLine - rank == 10)
+        {
+            break;
+        }
+        line = MATH_Modulo(rank, 10) + 21;
+        length = @o_PhotoText OBJ_TextLength(line);
+        totallength += length;
+        i = 0;
+        while (i < length)
+        {
+            v = @o_PhotoText OBJ_TextPosGetMin(line, i, 1);
+            column = v.x * 50;
+            value = ai_ObjectAppear_Value[column];
+            start = value & 255;
+            end = value >> 8 & 255;
+            nb = end - start;
+            blend = curline - rank;
+            blend /= nb;
+            blend = 1 - blend;
+            if (column < 10)
+            {
+                blend *= column * 0.1;
+            }
+            else
+            {
+                if (column > 30)
+                {
+                    blend *= 40 - column * 0.1;
+                }
+            }
+            if (blend < 0.02)
+            {
+                @o_PhotoText OBJ_TextDelete(line, i, 1);
+                length--;
+            }
+            else
+            {
+                if (MATH_RandFloat(0, 1) < 0.6)
+                {
+                    temp = @o_PhotoText OBJ_TextCharGet(line, i);
+                    temp++;
+                    if (temp > 57)
+                    {
+                        temp = 48;
+                    }
+                    @o_PhotoText OBJ_TextCharSet(line, i, temp);
+                }
+                lcolor = COLOR_Blend(0, 15062144, blend);
+                @o_PhotoText OBJ_TextColorSet(line, i, 1, lcolor);
+                i++;
+            }
+        }
+        rank--;
+    }
+    if (f_ObjectAppear_YSpeed != 0 && totallength == 0)
+    {
+        i_ObjectAppear_CurLine = 999;
+    }
+}
+for (i = 0; i < 40; i++)
+{
+    temp = MATH_RandInt(0, 40);
+    char = @o_PhotoText OBJ_TextCharGet(20, temp);
+    char++;
+    if (char > 57)
+    {
+        char = 48;
+    }
+    @o_PhotoText OBJ_TextCharSet(20, temp, char);
+}

@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_BV_PivotCollide(o_perso_detecter))
+{
+    OBJ_CapaSet(256, 0);
+    f_speed = MATH_FloatBlend(f_speed, f_vitesse_ralenti, f_blend_passage_ralenti * TIME_GetDt());
+    @"GST_Global.gao" f_game_speed = f_speed;  // GST_Global.gao = 0x710047BC
+    i_flag = 1;
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+    if (i_flag)
+    {
+        f_speed = MATH_FloatBlend(f_speed, 1, f_blend_retour_normale * TIME_GetDt());
+        if (f_speed > 0.98)
+        {
+            f_speed = 1;
+            i_flag = 0;
+        }
+        @"GST_Global.gao" f_game_speed = f_speed;  // GST_Global.gao = 0x710047BC
+    }
+}

@@ -1,0 +1,315 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float x;
+float blend;
+int i;
+int j;
+int sfmissionfinished;
+int animalfinished;
+text txt;
+vector pos;
+
+animalfinished = 0;
+if (i_SelMission == 4 && i_SelAnimalCollect == 7)
+{
+    i_SubMode = 1;
+    animalfinished = 1;
+    @o_Photo OBJ_FlagInvisibleSet(1);
+    @o_AnimauxSelecteur OBJ_FlagInvisibleSet(1);
+    @o_AnimauxIcone OBJ_FlagInvisibleSet(1);
+    OBJ_TextFlagSet(13, 20);
+    OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+}
+if (i_PhotoNumber > 0 && !animalfinished)
+{
+    if (i_SelMission == 4)
+    {
+        if (i_SelPhoto >= 1000)
+        {
+            i_SelPhoto = i_PhotoFirst + i_PhotoNumber - 1;
+            i_SelAnimal = @"univers.oin" ai_Photos[i_SelPhoto] & 255;  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            for (i_SelPhoto = 0; i_SelPhoto < 70; i_SelPhoto++)
+            {
+                if (@"univers.oin" ai_Photos[0 + i_SelPhoto] & 255 == i_SelAnimal)
+                {
+                    break;
+                }
+            }
+            if (i_SelPhoto == 70)
+            {
+                i_SelPhoto = -1;
+            }
+            else
+            {
+                i_SelPhoto += 0;
+            }
+        }
+    }
+    else
+    {
+        if (i_AnimalReward)
+        {
+            i_SelPhoto = 1000 + i_PhotoMaxNumber;
+        }
+        else
+        {
+            if (i_SelPhoto >= 1000)
+            {
+                i_SelPhoto = i_PhotoFirst;
+                for (i = 0; i < i_PhotoMaxNumber; i++)
+                {
+                    if (@"univers.oin" ai_Photos[i_SelPhoto + i])
+                    {
+                        i_SelPhoto += i;
+                        break;
+                    }
+                }
+            }
+            i_SelAnimal = @"univers.oin" ai_Photos[i_SelPhoto];
+        }
+    }
+}
+else
+{
+    i_SelPhoto = 1000;
+    i_SelAnimal = 0;
+    @o_Photo MAT_ConstantSet(0, 0);
+}
+@o_PhotoText OBJ_TextSet(0, "");
+@o_PhotoText OBJ_TextFlagSet(0, 0);
+if (i_SelMission == 4)
+{
+    if (!animalfinished)
+    {
+        for (i = 0; i < i_PhotoNumber; i++)
+        {
+            j = @"univers.oin" ai_Photos[i_PhotoFirst + i] & 255;
+            @o_PhotoText OBJ_TextInsert(0, -1, " ");
+            if (j == 61)
+            {
+                j = 65;
+            }
+            @o_PhotoText OBJ_TextCharSet(0, i, j + 31);
+            @o_AnimauxSelecteur OBJ_MorphProgSet(2 + i, 1);
+        }
+        while (i < i_PhotoMaxNumber)
+        {
+            @o_PhotoText OBJ_TextInsert(0, -1, "a");
+            @o_AnimauxSelecteur OBJ_MorphProgSet(2 + i, 0);
+            i++;
+        }
+    }
+}
+else
+{
+    for (i = 0; i < 8 - i_PhotoMaxNumber; i++)
+    {
+        @o_PhotoText OBJ_TextInsert(0, -1, "a");
+    }
+    j = i;
+    for (i = 0; i < i_PhotoMaxNumber; i++)
+    {
+        if (@"univers.oin" ai_Photos[i_PhotoFirst + i])
+        {
+            @o_PhotoText OBJ_TextInsert(0, -1, " ");
+            @o_PhotoText OBJ_TextCharSet(0, i + j, @"univers.oin" ai_Photos[i_PhotoFirst + i] + 100);
+            @o_AnimauxSelecteur OBJ_MorphProgSet(2 + i + j, 1);
+        }
+        else
+        {
+            @o_AnimauxSelecteur OBJ_MorphProgSet(2 + i + j, 0);
+            @o_PhotoText OBJ_TextInsert(0, -1, "a");
+        }
+        @o_PhotoText OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+    }
+}
+txt = txt_Gen + 136;
+@o_PhotoText OBJ_Text2Text(0, 0, -1, txt);
+OBJ_3DText(o_AnimauxIcone, txt);
+@o_AnimauxSelecteur OBJ_MorphProgSet(0, 8 - i_PhotoMaxNumber);
+@o_AnimauxSelecteur OBJ_MorphProgSet(1, 8 - i_PhotoMaxNumber);
+@o_AnimauxIcone OBJ_MorphProgSet(0, 8 - i_PhotoMaxNumber);
+pos = cvector(-0.7, -24.6, -10.95);
+pos.x += 0.7 * (8 - i_PhotoMaxNumber);
+@o_AnimauxIcone OBJ_PosSet(pos);
+@o_AnimauxSelecteur OBJ_PosSet(pos);
+@o_PhotoText OBJ_TextReset();
+i = 0;
+if (i_SelMission == 4)
+{
+    @o_PhotoText OBJ_TextSet(i, txt_ReportGen + 1);
+    if (!animalfinished)
+    {
+        @o_PhotoText OBJ_TextInsert(i, -1, txt_ReportGen + 4);
+        @o_PhotoText OBJ_TextFloatInsert(i, -1, i_SelAnimalCollect + 1, 0);
+    }
+    @o_PhotoText OBJ_TextToUpper(i, 0, -1);
+    @o_PhotoText OBJ_TextPageSet(i, 0, -1, 1, -1);
+    @o_PhotoText OBJ_TextInsert(i, -1, " \\p10\\\\a34\\");
+}
+else
+{
+    @o_PhotoText OBJ_TextSet(i, txt_ReportGen + 0);
+    @o_PhotoText OBJ_TextInsert(i, -1, " - ");
+    @o_PhotoText OBJ_TextInsert(i, -1, txt_ReportGen + (20 + i_SelAnimalCollect));
+    @o_PhotoText OBJ_TextToUpper(i, 0, -1);
+    @o_PhotoText OBJ_TextPageSet(i, 0, -1, 1, -1);
+    if (1583 + i_SelAnimalCollect > 0)
+    {
+        sfmissionfinished = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1583 + i_SelAnimalCollect);
+    }
+    else
+    {
+        sfmissionfinished = 0;
+    }
+    if (sfmissionfinished)
+    {
+        @o_PhotoText OBJ_TextInsert(i, -1, " \\p10\\(");
+    }
+    else
+    {
+        @o_PhotoText OBJ_TextInsert(i, -1, " \\p10\\ ");
+    }
+}
+@o_PhotoText OBJ_TextSetExt(i, 2031616 - 65536 + 22 + 16777216, "", av_PosAnimaux[i]);
+x = @o_PhotoText OBJ_TextSizeGet(i, 0, -1).x + 0.05;
+@o_CadreMission OBJ_MorphProgSet(0, x);
+i = @o_PhotoText OBJ_TextEffectAdd(3, i, 0, -1);
+@o_PhotoText OBJ_TextEffectSeti(i, 300, 0xFFFFFF00);
+@o_PhotoText OBJ_TextEffectSeti(i, 301, 0xFFFFFF00);
+@o_PhotoText OBJ_TextEffectSeti(i, 302, 0xFFFFFFFF);
+@o_PhotoText OBJ_TextEffectSeti(i, 303, 0xFFFFFFFF);
+if (animalfinished)
+{
+    if (i_AnimalReward)
+    {
+        @o_PhotoText OBJ_TextSetExt(3, 22 + 2031616 + 16777216, txt_Gen + 163, cvector(0.97, 0.84, 0));
+        i = 147;
+    }
+    else
+    {
+        i = 148;
+    }
+    @o_PhotoText OBJ_TextSetExt(1, 2031616 + 21 + 32 + 256, txt_ReportAnimals + i, cvector(0.5, 0.5, 0));
+    @o_PhotoText OBJ_TextFrameSet(1, 9, 32);
+    @o_PhotoText OBJ_TextFrameBorderSet(1, 0.01);
+    @o_PhotoText OBJ_TextFrameColorSet(1, 0xFFFFFFFF);
+    return;
+}
+if (i_SelMission == 4)
+{
+    if (i_PhotoNumber < i_PhotoMaxNumber)
+    {
+        if (ao_RewardObject[i_SelAnimalCollect])
+        {
+            o_RewardCurObject = ao_RewardObject[i_SelAnimalCollect];
+            @o_LightForObject LIGHT_ObjSet(o_RewardCurObject);
+            @o_LightForObject LIGHT_FlagSet(3, 1);
+            @o_RewardCurObject OBJ_FlagInvisibleSet(0);
+            @o_RewardCurObject OBJ_SightGeneralSet(cvector(0, -1, 0), cvector(0, 0, 1));
+            v_RewardRotateAxis = cvector(0, 0, 1);
+            f_RewardRotateSpeed = 0.01;
+            @o_RewardCurObject GFX_AddSorted(17, 48);
+            GFX_FlagSet(48, 0, 1);
+            GFX_FlagSet(48, 2, 0);
+            if (i_SelAnimalCollect == 0)
+            {
+                @o_RewardCurObject OBJ_MorphFactorSet(0, 1);
+                @o_RewardCurObject OBJ_ZoomSet(0.5);
+            }
+            else
+            {
+                if (i_SelAnimalCollect == 6)
+                {
+                    @o_RewardCurObject OBJ_ZoomSet(0.5);
+                    GFX_FlagSet(48, 2, 1);
+                }
+                else
+                {
+                    GFX_FlagSet(48, 2, 1);
+                    @"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                    @"INV_OBJ45_PerleHalo.gao" OBJ_MorphProgSet(0, 0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                    @"INV_OBJ45_PerleHalo.gao" GFX_AddSorted(17, 49);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                    GFX_FlagSet(49, 0, 1);
+                    GFX_FlagSet(49, 2, 1);
+                    @o_RewardCurObject OBJ_ZoomSet(0.4);
+                }
+            }
+            @o_RewardCurObject OBJ_PosSet(cvector(-0.327, -1, -0.167));
+        }
+    }
+}
+else
+{
+    pos = cvector(0.765, 0.705, 0);
+    pos.x = 0.5 + (0.034 * i_PhotoMaxNumber);
+    @o_PhotoText OBJ_TextSetExt(4, 1507328 + 20, txt_ReportGen + 7, pos);
+}
+if (!i_AnimalReward)
+{
+    pos = cvector(0, 0.705, 0);
+    pos.x = 0.37 - (0.0327 * i_PhotoMaxNumber);
+    @o_PhotoText OBJ_TextSetExt(2, 1507328 + 21, "\\P16\\L\\b1214\\AM", pos);
+}
+AI_Execute("INV_manager_Mission_DisplayAnimalName");  // INV_manager_Mission_DisplayAnimalName = 0x4901B97A
+OBJ_TextFlagSet(13, 20);
+OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+if (i_AnimalReward)
+{
+    @o_PhotoText OBJ_TextSetExt(3, 22 + 2031616 + 16777216, txt_Gen + 163, cvector(0.97, 0.84, 0));
+}
+if (i_SelMission == 4)
+{
+    if (i_PhotoNumber == i_PhotoMaxNumber)
+    {
+        if (i_SelAnimalCollect == 0)
+        {
+            push(2);
+            push(0);
+            AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+            if (2333 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2333);
+            }
+            if (122 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 122);
+            }
+        }
+        else
+        {
+            if (i_SelAnimalCollect == 6)
+            {
+                push(2);
+                push(27);
+                AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+            }
+            else
+            {
+                push(2);
+                push(45);
+                AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+                @"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                @"INV_OBJ45_PerleHalo.gao" OBJ_MorphProgSet(0, 0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+            }
+        }
+    }
+}
+else
+{
+    if (i_AnimalReward)
+    {
+        @o_PhotoText OBJ_TextSet(3, txt_ReportGen + 7);
+        @o_PhotoText OBJ_TextInsert(3, 0, "\\p16\\0 ");
+        @o_PhotoText OBJ_TextSizeSet(3, 0, -1, cvector(-1, 0, 0));
+    }
+    else
+    {
+        @o_PhotoText OBJ_TextColorSet(4, 0, -1, 0xFF4F4F4F);
+    }
+}

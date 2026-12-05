@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_transfert_auto;
+float des_f_radius = 1.0;
+int des_i_canreflect = 1;
+int des_i_type = 1;

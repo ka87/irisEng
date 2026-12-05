@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object o_BV = "SND_musique_mamag.gao";  // flags 0x0008; SND_musique_mamag.gao = 0x8700017E
+private float f_delay_add_min = 40.0;
+float f_delay_add_max = 50.0;  // flags 0x0008
+float f_delay_min = 200.0;
+float f_delay_max = 250.0;  // flags 0x0008
+int i_SF = 10001;  // flags 0x0008
+int i_rand_play;

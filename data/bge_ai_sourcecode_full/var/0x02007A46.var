@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 4132;
+object des_o_actor_zone1 = "EVT_Sally_squelette_First_time.gao";  // flags 0x4040; EVT_Sally_squelette_First_time.gao = 0x02007A49
+int des_i_specialFlag_test2 = 4132;

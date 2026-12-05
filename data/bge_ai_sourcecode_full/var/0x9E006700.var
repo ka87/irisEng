@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_fuite_WP = "FIGHT_Sarco_WP_XMEN.gao";  // flags 0x0008; FIGHT_Sarco_WP_XMEN.gao = 0x260032BB
+private float f_time_wait = 0.20000000298023224;
+private object o_debrit = "FIGHT_Sarco_Debrit1.gao";  // FIGHT_Sarco_Debrit1.gao = 0x9E0062B8
+object acteur_musique_fight;  // flags 0x0008
+object WP_pos_combat = "FIGHT_Sarco02_WP_Init.gao";  // FIGHT_Sarco02_WP_Init.gao = 0x9E0066FE
+object o_Monstro = "PNJ_Monstroplante.gao";  // flags 0x0008; PNJ_Monstroplante.gao = 0x260028C7
+object des_bras_gauche = "FIGHT_Spectre_Bras_G.gao";  // flags 0x0008; FIGHT_Spectre_Bras_G.gao = 0x72005539
+int Partie_perdue = 2;
+private object des_bras_droit = "FIGHT_Spectre_Bras_D.gao";  // FIGHT_Spectre_Bras_D.gao = 0x72005538
+int i_depart = 2;  // flags 0x0008
+int i_position_start = 2;  // flags 0x0008
+object WP_init_combat = "FIGHT_Sarco02_Pos.gao";  // FIGHT_Sarco02_Pos.gao = 0x9E00671E

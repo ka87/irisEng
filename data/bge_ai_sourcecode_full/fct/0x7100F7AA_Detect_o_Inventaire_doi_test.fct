@@ -1,0 +1,84 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nbr;
+int ti_nbr_test;
+
+if (TIME_Elapsed(f_time, f_frequence_du_test))
+{
+    f_time = TIME_Get();
+    ti_nbr_test = 0;
+    if (i_perso1 != -1)
+    {
+        ti_nbr = @"univers.oin" objet_inventaire[i_perso1][MATH_AbsInt(i_objet1)];  // univers.oin = 0x71003FF9
+        if (ti_nbr > 1)
+        {
+            ti_nbr = 1;
+        }
+        if (i_objet1 < 0)
+        {
+            ti_nbr_test += 1 - ti_nbr;
+        }
+        else
+        {
+            ti_nbr_test += ti_nbr;
+        }
+    }
+    if (i_perso2 != -1)
+    {
+        ti_nbr = @"univers.oin" objet_inventaire[i_perso2][MATH_AbsInt(i_objet2)];  // univers.oin = 0x71003FF9
+        if (ti_nbr > 1)
+        {
+            ti_nbr = 1;
+        }
+        if (i_objet2 < 0)
+        {
+            ti_nbr_test += 1 - ti_nbr;
+        }
+        else
+        {
+            ti_nbr_test += ti_nbr;
+        }
+    }
+    if (i_perso3 != -1)
+    {
+        ti_nbr = @"univers.oin" objet_inventaire[i_perso3][MATH_AbsInt(i_objet3)];  // univers.oin = 0x71003FF9
+        if (ti_nbr > 1)
+        {
+            ti_nbr = 1;
+        }
+        if (i_objet3 < 0)
+        {
+            ti_nbr_test += 1 - ti_nbr;
+        }
+        else
+        {
+            ti_nbr_test += ti_nbr;
+        }
+    }
+    if (i_perso4 != -1)
+    {
+        ti_nbr = @"univers.oin" objet_inventaire[i_perso4][MATH_AbsInt(i_objet4)];  // univers.oin = 0x71003FF9
+        if (ti_nbr > 1)
+        {
+            ti_nbr = 1;
+        }
+        if (i_objet4 < 0)
+        {
+            ti_nbr_test += 1 - ti_nbr;
+        }
+        else
+        {
+            ti_nbr_test += ti_nbr;
+        }
+    }
+    if (i_mode && ti_nbr_test == i_nbr || (!i_mode && ti_nbr_test))
+    {
+        OBJ_CapaSet(256, 0);
+    }
+    else
+    {
+        OBJ_CapaSet(0, 256);
+    }
+}

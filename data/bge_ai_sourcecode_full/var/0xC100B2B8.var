@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x3E66
+int des_i_look_interdit;  // flags 0x32C6
+object des_o_actor_zone1 = "EVT_active_vala_ter.gao";  // flags 0xC000; EVT_active_vala_ter.gao = 0xC100B2BB
+object des_o_actor_zone2 = "ZONE_sally_desactive_peyj.gao";  // flags 0x40A0; ZONE_sally_desactive_peyj.gao = 0xC100C0B1
+int des_i_ripley = 1;  // flags 0x3E99
+object des_o_actor_detec1 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3BA3; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_collision_type2;
+object des_o_actor_detec2 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int des_i_inventaire_interdit;

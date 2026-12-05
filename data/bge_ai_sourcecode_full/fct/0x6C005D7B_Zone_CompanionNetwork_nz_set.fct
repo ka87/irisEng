@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+object to_comp;
+
+if (des_i_companion == -1)
+{
+    for (ti_ind = 0; ti_ind < 5; ti_ind++)
+    {
+        to_comp = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+        if (to_comp)
+        {
+            if (COL_BV_PivotCollide(to_comp))
+            {
+                if (des_n_network_order)
+                {
+                    @to_comp g_network_14 = des_n_network_order;
+                }
+                i_annuler[ti_ind] = 1;
+            }
+            else
+            {
+                if (i_annuler[ti_ind])
+                {
+                    if (des_n_network_order)
+                    {
+                        @to_comp g_network_14 = 0;
+                    }
+                    i_annuler[ti_ind] = 0;
+                }
+            }
+        }
+    }
+}
+else
+{
+    to_comp = @"univers.oin" Perso_ID_actor[des_i_companion];
+    if (to_comp)
+    {
+        if (COL_BV_PivotCollide(to_comp))
+        {
+            if (des_n_network_order)
+            {
+                @to_comp g_network_14 = des_n_network_order;
+            }
+            i_annuler[des_i_companion] = 1;
+        }
+        else
+        {
+            if (i_annuler[des_i_companion])
+            {
+                if (des_n_network_order)
+                {
+                    @to_comp g_network_14 = 0;
+                }
+                i_annuler[des_i_companion] = 0;
+            }
+        }
+    }
+}

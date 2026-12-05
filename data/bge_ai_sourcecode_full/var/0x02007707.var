@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_actor_CapaSwitch = "Mini_EVT_porte_alpha2_sortie.gao";  // Mini_EVT_porte_alpha2_sortie.gao = 0x02007711
+int des_i_mode = 1;
+float des_f_trans_factor = 2.0;
+object des_o_actor_sight = "ES_225_5_vers_alpha2_sortie.gao";  // ES_225_5_vers_alpha2_sortie.gao = 0x02007718
+int des_i_user_to_mario;  // flags 0x32E0
+object des_o_actor_followed = "ES_225_5_vers_alpha2_sortie.gao";  // flags 0x3202; ES_225_5_vers_alpha2_sortie.gao = 0x02007718
+int des_i_can_look;  // flags 0x4103
+int des_i_test_ground;

@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+// declaration order: 6 5 2 8 9 3 4 14 1 10 15 7 13 11 16 12
+
+int des_SF_desactivation;
+object des_o_obj_list[20];
+float des_f_delai = 4.0;
+object des_o_wp[20];
+int des_i_SF[20];
+int des_i_nb_reactivations;
+int des_sort_du_FM;  // flags 0x0002
+int des_send_msg;  // flags 0x0002
+message des_msg;
+int des_i_mode;  // flags 0x0002
+int des_i_reactive;  // flags 0x0002
+private int i_obj_nb;
+private int ai_reactivation_nb[20];
+private int i_obj_nb_off;
+private int i_end;  // flags 0x0003
+private float af_time_dead[20];
+
+function track0 = "Reinitiatior_Reinitiator_init";  // Reinitiatior_Reinitiator_init = 0x1000389C

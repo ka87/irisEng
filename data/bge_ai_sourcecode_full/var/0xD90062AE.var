@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_delai = 1.0;
+int des_i_qui = -1;
+int des_i_nbWps = 5;
+object des_o_tabWps[5] = ("ZON_OT_hangar_WP00_0_1.gao", "ZON_OT_hangar_WP01_0_1.gao", "ZON_OT_hangar_WP02_0_1.gao", "ZON_OT_hangar_WP03_0_1.gao", "ZON_OT_hangar_WP04_0_1.gao");  // ZON_OT_hangar_WP00_0_1.gao = 0xD90062A9; ZON_OT_hangar_WP01_0_1.gao = 0xD90062AA; ZON_OT_hangar_WP02_0_1.gao = 0xD90062AB; ZON_OT_hangar_WP03_0_1.gao = 0xD90062AC; ZON_OT_hangar_WP04_0_1.gao = 0xD90062AD

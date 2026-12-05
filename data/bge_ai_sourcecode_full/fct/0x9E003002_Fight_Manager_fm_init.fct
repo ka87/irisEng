@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsControlSet(0, 0x8000000 | 0x10000000);
+i_fight_jusqua_mort = 0;
+AI_PrioritySet(130);
+AI_TrackCurChange("Fight_Manager_fm_mise_a_jour");  // Fight_Manager_fm_mise_a_jour = 0x9E003008

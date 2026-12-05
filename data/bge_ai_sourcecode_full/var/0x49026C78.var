@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+int des_i_MapNb = 1;  // flags 0x3F80
+int des_i_SFPiece = 1295;  // flags 0x3F80
+int des_i_CanPane = 1;  // flags 0x3F80
+vector des_v_Pos = cvector(-2.5999997, 20.0, -0.5999977);  // flags 0x3F80
+int des_ai_Note[32] = (16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F34
+int des_ai_PieceData[64] = (1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F80
+int des_i_FlechePiece[32] = (9, 13, 1, 10, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F80
+int des_i_NbNotes = 1;  // flags 0x3F80
+float des_f_Beta = 1.5700000524520874;  // flags 0x3F54
+int des_i_NbEtages = 1;  // flags 0x3F54
+object des_ao_Etage[8] = ("Carte3D6_EgoutAraignee_Etage0.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xBE06; Carte3D6_EgoutAraignee_Etage0.gao = 0x8F005ABB
+int des_i_FlecheGroup[32] = (30, 31, 30, 31, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBE08
+float des_f_Zoom = 0.0027000000700354576;  // flags 0xBE07
+float f_ZoomMaxX = 5096.0;  // flags 0x3E8F
+int des_i_FlecheEtage[32] = (0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBF70
+int des_i_NbPieces = 3;  // flags 0x3E85
+float f_ZoomMinX = 5065.0;  // flags 0x3F80
+float f_ZoomMaxZ = 8.800000190734863;  // flags 0xBE43
+float f_ZoomMinZ = 1.5;  // flags 0xBDF0
+int des_i_CarteNum = 12;  // flags 0xBE42
+int des_ai_MapIndex[16] = (120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F25
+object des_o_Spot = "Carte3D6_EgoutAraignee_WPSpot.gao";  // Carte3D6_EgoutAraignee_WPSpot.gao = 0x49026C75
+vector des_av_NotePos[32] = (cvector(4500.802, -76.19999, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_o_cacher_groupe_de)
+{
+    @des_o_cacher_groupe_de GRP_SectSetIsIn();
+}
+if (des_i_register)
+{
+    myID = GRP_SectRegister(OBJ_Me());
+}
+AI_TrackCurChangeNow("Activator_act_loop");  // Activator_act_loop = 0x5E000485

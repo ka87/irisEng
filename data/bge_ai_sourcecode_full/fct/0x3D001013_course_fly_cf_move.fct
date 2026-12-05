@@ -1,0 +1,290 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_wp_concurrent;
+object to_temp;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+int ti_choix;
+float tf_dot;
+float tf_norm;
+vector tv_speed;
+vector tv_new_banking;
+vector tv_banking;
+vector tv_zdm_pos;
+vector tv_wp_to_aircraft;
+vector tv_pos;
+int ti_mustspeed;
+int ti_GFX_spark;
+int ti_choixn;
+int ti_choixp;
+int ti_temp;
+int ti_halo;
+float tf_rotate;
+object ao_obj[100];
+
+if (TIME_Elapsed(f_time_choix, 5))
+{
+    f_time_choix = TIME_Get();
+    if (o_concurrent != AI_MainActorGet(0))
+    {
+        o_concurrent = AI_MainActorGet(0);
+    }
+    else
+    {
+        to_temp = AI_MainActorGet(0);
+        ti_choix = ARR_ObjNearestOfPoint(des_ao_concurrents[0], des_i_numconcurrents, @to_temp OBJ_PosGet());
+        o_concurrent = des_ao_concurrents[ti_choix];
+    }
+}
+tv_temp = @o_concurrent OBJ_PosGet() + (@o_concurrent OBJ_SightGet() * 20);
+v_pos_togo = tv_temp;
+ti_choix = ARR_ObjNearestOfPoint(o_all_way[0], i_num_way, v_pos_togo);
+i_cur_way = ti_choix;
+i_next_way = MATH_Modulo(i_cur_way + 1, i_num_way);
+i_prev_way = i_cur_way - 1;
+if (i_prev_way < 0)
+{
+    i_prev_way = i_num_way - 1;
+}
+tv_temp = @o_all_way[i_cur_way] OBJ_PosGet() - OBJ_PosGet();
+if (i_real_next == i_cur_way || MATH_VecNorm(tv_temp) > 3)
+{
+    tv_temp1 = @o_all_way[i_next_way] OBJ_PosGet() - OBJ_PosGet();
+    tv_temp2 = @o_all_way[i_prev_way] OBJ_PosGet() - OBJ_PosGet();
+    if (MATH_VecDotProduct(tv_temp, tv_temp1) < 0)
+    {
+        i_real_next = i_next_way;
+    }
+    else
+    {
+        i_real_next = i_prev_way;
+    }
+}
+ti_choix = ARR_ObjNearestOfPoint(o_all_way[0], i_num_way, OBJ_PosGet());
+ti_mustspeed = 0;
+tv_temp = @o_concurrent DYN_SpeedGetVector();
+tv_temp.z = 0;
+tf_norm = MATH_VecNorm(tv_temp);
+if (ti_choix != i_cur_way && ti_choix != i_real_next)
+{
+    ti_choixn = MATH_Modulo(ti_choix + 1, i_num_way);
+    ti_choixp = ti_choix - 1;
+    if (ti_choixp < 0)
+    {
+        ti_choixp = i_num_way - 1;
+    }
+    tv_temp = @o_all_way[ti_choixn] OBJ_PosGet() - @o_concurrent OBJ_PosGet();
+    tv_temp1 = @o_all_way[ti_choixp] OBJ_PosGet() - @o_concurrent OBJ_PosGet();
+    if (MATH_VecNorm(tv_temp) < MATH_VecNorm(tv_temp1))
+    {
+        to_temp = o_all_way[ti_choixn];
+    }
+    else
+    {
+        to_temp = o_all_way[ti_choixp];
+    }
+    v_pos_tochoose = @to_temp OBJ_PosGet();
+    ti_mustspeed = 1;
+    tf_norm *= 2;
+    if (tf_norm < 20)
+    {
+        tf_norm = 20;
+    }
+    if (tf_norm > 40)
+    {
+        tf_norm = 40;
+    }
+    f_time_choix = TIME_Get();
+}
+else
+{
+    v_pos_tochoose = v_pos_togo;
+    ti_mustspeed = 0;
+    tf_norm += MATH_VecNorm(v_pos_tochoose - OBJ_PosGet());
+}
+tv_temp = v_pos_tochoose - OBJ_PosGet();
+MATH_VecSetNormalize(tv_temp);
+v_speed_sight = MATH_VecBlendRotate(v_speed_sight, tv_temp, 2 * TIME_GetDt());
+f_blend_speed = MATH_FloatBlend(f_blend_speed, 1, TIME_GetDt());
+f_speed_norm = MATH_FloatBlend(f_speed_norm, tf_norm, f_blend_speed * TIME_GetDt());
+tv_temp = v_speed_sight * f_speed_norm;
+v_pos_tochoose = OBJ_PosGet() + tv_temp;
+i_real_next = i_real_next_choose;
+ti_choix = ARR_ObjNearestOfPoint(o_all_way[0], i_num_way, v_pos_tochoose);
+i_cur_way = ti_choix;
+i_next_way = MATH_Modulo(i_cur_way + 1, i_num_way);
+i_prev_way = i_cur_way - 1;
+if (i_prev_way < 0)
+{
+    i_prev_way = i_num_way - 1;
+}
+tv_temp = @o_all_way[i_cur_way] OBJ_PosGet() - OBJ_PosGet();
+if (i_real_next == i_cur_way || MATH_VecNorm(tv_temp) > 3)
+{
+    tv_temp1 = @o_all_way[i_next_way] OBJ_PosGet() - OBJ_PosGet();
+    tv_temp2 = @o_all_way[i_prev_way] OBJ_PosGet() - OBJ_PosGet();
+    if (MATH_VecDotProduct(tv_temp, tv_temp1) < 0)
+    {
+        i_real_next = i_next_way;
+    }
+    else
+    {
+        i_real_next = i_prev_way;
+    }
+}
+i_real_next_choose = i_real_next;
+tv_temp = @o_all_way[i_real_next] OBJ_PosGet();
+tv_temp -= @o_all_way[i_cur_way] OBJ_PosGet();
+MATH_VecSetNormalize(tv_temp);
+tv_temp1 = v_pos_tochoose - @o_all_way[i_cur_way] OBJ_PosGet();
+tf_dot = MATH_VecDotProduct(tv_temp, tv_temp1);
+tv_temp *= tf_dot;
+v_pos_tochoose = tv_temp + @o_all_way[i_cur_way] OBJ_PosGet();
+v_blend_sight = MATH_VecBlendRotate(v_blend_sight, v_speed_sight, TIME_GetDt());
+tv_wp_to_aircraft = v_blend_sight * 100;
+MATH_VecSetNormalize(tv_wp_to_aircraft);
+tv_wp_to_aircraft = MATH_VecBlendRotate(OBJ_SightGet(), tv_wp_to_aircraft, 2 * TIME_GetDt());
+tv_zdm_pos = OBJ_PosGet();
+tv_temp = v_grav_pos;
+v_grav_pos += v_grav_speed * des_f_air_friction * TIME_GetDt();
+v_grav_pos += cvector(0, 0, des_f_air_gravity) * TIME_GetDt();
+v_grav_pos = v_grav_pos - tv_zdm_pos;
+MATH_VecSetNorm(v_grav_pos, des_f_dist_centre_grav);
+v_grav_pos += tv_zdm_pos;
+v_grav_speed = (v_grav_pos - tv_temp) / TIME_GetDt();
+tv_new_banking = MATH_VecNormalize(tv_zdm_pos - v_grav_pos);
+tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 2 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_wp_to_aircraft, tv_new_banking);
+if (COL_BVObjectObject("_PJ_Camera.gao"))  // _PJ_Camera.gao = 0x71003F56
+{
+    v_pos_tochoose.z += 6;
+}
+tv_temp = DYN_SpeedGetVector();
+tv_temp = MATH_VecBlendRotate(tv_temp, v_pos_tochoose - OBJ_PosGet(), 8 * TIME_GetDt());
+DYN_SpeedSetVector(tv_temp);
+tv_temp = COL_CollidedPointGet(128);
+if (!MATH_VecNull(tv_temp))
+{
+    if (TIME_Elapsed(f_time_spark, 2))
+    {
+        f_time_spark = TIME_Get();
+        ti_GFX_spark = GFX_Add(9);
+        GFX_FlagSet(ti_GFX_spark, 0, 1);
+        GFX_FlagSet(ti_GFX_spark, 2, 1);
+        GFX_MaterialSet(ti_GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(ti_GFX_spark, 9000, 0.392699);  // gold's constant; pi/8 rounded, not the nearest float
+        GFX_Setf(ti_GFX_spark, 9003, 0.98);
+        GFX_Setf(ti_GFX_spark, 9004, 0.3);
+        GFX_Setf(ti_GFX_spark, 9005, 0.25);
+        GFX_Setf(ti_GFX_spark, 9006, 1);
+        GFX_Setf(ti_GFX_spark, 9007, 2.75);
+        GFX_Setf(ti_GFX_spark, 9008, 0.005);
+        GFX_Seti(ti_GFX_spark, 9100, 50);
+        GFX_Seti(ti_GFX_spark, 9101, 16777215);
+        GFX_Seti(ti_GFX_spark, 9102, 8);
+        GFX_Setv(ti_GFX_spark, 9202, cvector(0, 0, -20));
+        GFX_Setf(ti_GFX_spark, 9001, MATH_FloatMax(DYN_SpeedGet() * 0.6, 0.2));
+        GFX_Setf(ti_GFX_spark, 9002, MATH_FloatMax(DYN_SpeedGet() * 1.0, 0.3));
+        GFX_Setv(ti_GFX_spark, 9200, tv_temp);
+        if (DYN_SpeedGet())
+        {
+            tv_temp = MATH_VecNormalize(DYN_SpeedGetVector());
+            GFX_Setv(ti_GFX_spark, 9201, -tv_temp);
+        }
+        else
+        {
+            GFX_Setv(ti_GFX_spark, 9201, -OBJ_SightGet());
+        }
+    }
+}
+if (TIME_Elapsed(f_time_halo_bleu, 11))
+{
+    if (i_gfxhalo1 == -1)
+    {
+        i_gfxhalo1 = GFX_Add(21);
+        GFX_FlagSet(i_gfxhalo1, 4, 1);
+        GFX_MaterialSet(i_gfxhalo1, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(i_gfxhalo1, 21000, 2);
+        GFX_Setf(i_gfxhalo1, 21002, 0);
+        GFX_Setf(i_gfxhalo1, 21003, 5);
+        GFX_Setf(i_gfxhalo1, 21004, 10);
+        GFX_Setf(i_gfxhalo1, 21006, 0.2);
+        GFX_Seti(i_gfxhalo1, 21104, 5);
+        GFX_Seti(i_gfxhalo1, 21101, 16744576);
+        i_gfxhalo2 = GFX_Add(21);
+        GFX_FlagSet(i_gfxhalo2, 4, 1);
+        GFX_MaterialSet(i_gfxhalo2, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(i_gfxhalo2, 21000, 2);
+        GFX_Setf(i_gfxhalo2, 21002, 0);
+        GFX_Setf(i_gfxhalo2, 21003, 5);
+        GFX_Setf(i_gfxhalo2, 21004, 10);
+        GFX_Setf(i_gfxhalo2, 21006, 0.2);
+        GFX_Seti(i_gfxhalo2, 21104, 5);
+        GFX_Seti(i_gfxhalo2, 21101, 16744576);
+        i_gfxhalo3 = GFX_Add(21);
+        GFX_FlagSet(i_gfxhalo3, 4, 1);
+        GFX_MaterialSet(i_gfxhalo3, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(i_gfxhalo3, 21000, 2);
+        GFX_Setf(i_gfxhalo3, 21002, 0);
+        GFX_Setf(i_gfxhalo3, 21003, 5);
+        GFX_Setf(i_gfxhalo3, 21004, 10);
+        GFX_Setf(i_gfxhalo3, 21006, 0.2);
+        GFX_Seti(i_gfxhalo3, 21104, 5);
+        GFX_Seti(i_gfxhalo3, 21101, 16744576);
+    }
+}
+if (i_gfxhalo1 != -1)
+{
+    to_temp = ANI_CanalObjectGet(1);
+    tv_temp1 = OBJ_PosGet() + @to_temp MATH_VecLocalToGlobal(cvector(0, 0, -2.7));
+    tv_temp2 = @to_temp MATH_VecLocalToGlobal(cvector(-1.0, -1.0, -0.3));
+    MATH_VecSetNormalize(tv_temp2);
+    for (ti_temp = 0; ti_temp < 3; ti_temp++)
+    {
+        if (ti_temp == 0)
+        {
+            ti_halo = i_gfxhalo1;
+            tf_rotate = 6.283185 / 3 - 0.0;  // gold's constant; 2*pi rounded, not the nearest float
+        }
+        else
+        {
+            if (ti_temp == 1)
+            {
+                ti_halo = i_gfxhalo2;
+                tf_rotate = 6.283185 / 3;  // gold's 2*pi
+            }
+            else
+            {
+                ti_halo = i_gfxhalo3;
+            }
+        }
+        GFX_Setv(ti_halo, 21200, tv_temp1 + (tv_temp2 * 5.2));
+        GFX_Setv(ti_halo, 21201, tv_temp2);
+        tv_temp2 = MATH_VecRotate(tv_temp2, OBJ_BankingGet(), tf_rotate);
+    }
+}
+to_temp = ANI_CanalObjectGet(1);
+@to_temp OBJ_RotateLocalZ(5 * TIME_GetDt());
+to_temp = ANI_CanalObjectGet(2);
+v_blend_helice = MATH_VecBlendRotate(v_blend_helice, OBJ_BankingGet(), 4 * TIME_GetDt());
+@to_temp OBJ_BankingGeneralSet(@to_temp OBJ_SightGet(), v_blend_helice);
+@to_temp OBJ_RotateLocalZ(15 * TIME_GetDt());
+if (des_o_text_3D)
+{
+    tv_temp = @des_o_text_3D OBJ_SightGet();
+    tv_temp = MATH_VecRotate(tv_temp, OBJ_BankingGet(), -1.5 * TIME_GetDt());
+    MATH_VecSetNormalize(tv_temp);
+    @des_o_text_3D OBJ_BankingGeneralSet(tv_temp, OBJ_BankingGet());
+    @des_o_text_3D OBJ_PosSet(OBJ_PosGet() + (1.5 * OBJ_BankingGet()));
+    if (TIME_Elapsed(f_time_pub, f_time_change_text))
+    {
+        if (i_mode_col == 2)
+        {
+            blend_col = 0;
+            i_mode_col = 0;
+        }
+    }
+}

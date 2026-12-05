@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 4 3 1 2 5
+
+key v_video_file;
+float f_delai = 5.0;
+object o_camera;
+private float f_time_wait;
+private int VideoIsPlaying;

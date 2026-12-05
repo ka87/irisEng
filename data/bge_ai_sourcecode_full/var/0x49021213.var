@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 3 12 11 8 7 9 5 6 4 1 10 2
+
+int i_NbObject;
+int i_CurObj;
+object ao_Object[8];
+int ai_Flags[8];
+float af_Min[8];
+float af_Max[8];
+float af_Time1[8];
+float af_Time2[8];
+float af_TimeCur[8];
+float af_ZCur[8];
+float af_Scale[8];
+object obj;
+
+function track1 = "SFX_Disapear2_init";  // SFX_Disapear2_init = 0x4902121B

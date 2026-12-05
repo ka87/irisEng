@@ -1,0 +1,185 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_machin;
+vector tv_pos_center;
+message tm_msg;
+int ti_id_req;
+int ti_ind;
+int ti_ind2;
+object tao_actor[20];
+
+AI_Execute("board_panel_bp_exec_choix_perso_pointe");  // board_panel_bp_exec_choix_perso_pointe = 0x9E000AF5
+i_acteur_pointe_visible = 0;
+if (o_acteur_pointe_target)
+{
+    tv_pos_center = VIEW_3dWorldTo2d(0, @o_acteur_pointe_target OBJ_PosGet());
+    if (!(@o_acteur_pointe_target OBJ_FlagsStatusGet() & 4))
+    {
+        i_acteur_pointe_visible = 1;
+    }
+}
+if (IO_ButtonJustPressed(5) && (!IO_ButtonPressed(16) || !IO_ButtonPressed(64)))
+{
+    f_time_entre_look = TIME_Get();
+}
+if (!IO_ButtonPressed(5) && !IO_ButtonPressed(9))
+{
+    i_bip_off = 0;
+}
+if (IO_ButtonJustReleased(3))
+{
+    AI_Execute("board_panel_bp_exec_button_valide_friend");  // board_panel_bp_exec_button_valide_friend = 0x9E00084B
+    returntrack;
+}
+else
+{
+    if (IO_ButtonJustPressed(0))
+    {
+        AI_Execute("board_panel_bp_exec_button_valide_action_sally");  // board_panel_bp_exec_button_valide_action_sally = 0x9E0015BD
+        returntrack;
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(2))
+        {
+            AI_Execute("board_panel_bp_exec_button_valide_action_jump");  // board_panel_bp_exec_button_valide_action_jump = 0x9E000AFB
+            returntrack;
+        }
+        else
+        {
+            if (IO_ButtonJustPressed(1))
+            {
+                AI_Execute("board_panel_bp_exec_button_valide_use");  // board_panel_bp_exec_button_valide_use = 0x9E000851
+                returntrack;
+            }
+            else
+            {
+                if (IO_ButtonJustPressed(9) || OBJ_CapaTest(4096) || @"univers.oin" i_INV_OpenIt)  // univers.oin = 0x71003FF9
+                {
+                    if (!@"INV_manager.gao" i_OpeningMode || OBJ_CapaTest(4096))  // INV_manager.gao = 0x4900FDB4
+                    {
+                        if (!OBJ_CustomBitsTest(256) || @"INV_manager.gao" i_CineMode)  // INV_manager.gao = 0x4900FDB4
+                        {
+                            if (!OBJ_CapaTest(4096) && !@"univers.oin" i_INV_OpenIt)  // univers.oin = 0x71003FF9
+                            {
+                                if (699 > 0)
+                                {
+                                    ti_ind = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 699);  // univers.oin = 0x71003FF9
+                                }
+                                else
+                                {
+                                    ti_ind = 0;
+                                }
+                                if (ti_ind)
+                                {
+                                    @"INV_manager.gao" i_OpeningMode = 3;  // INV_manager.gao = 0x4900FDB4
+                                }
+                                else
+                                {
+                                    @"INV_manager.gao" i_OpeningMode = 0;  // INV_manager.gao = 0x4900FDB4
+                                }
+                            }
+                            @"univers.oin" i_INV_OpenIt = 0;  // univers.oin = 0x71003FF9
+                            if (!i_inv_in)
+                            {
+                                AI_Execute("board_panel_bp_inventaire_in");  // board_panel_bp_inventaire_in = 0x9E000855
+                            }
+                            returntrack;
+                        }
+                        else
+                        {
+                            if (!i_bip_off && !@"GST_Global.gao" o_acteur_cine_actif && !@"GST_Global.gao" OBJ_CustomBitsTest(16384))  // GST_Global.gao = 0x710047BC
+                            {
+                                local_int_A8 = SND_Request(3, 128);
+                                @"_PJ_Sally.gao" SND_Play(local_int_A8);  // _PJ_Sally.gao = 0x71003F5A
+                                i_bip_off = 1;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    if (IO_ButtonJustPressed(8))
+                    {
+                        if (!@"INV_manager.gao" i_OpeningMode)  // INV_manager.gao = 0x4900FDB4
+                        {
+                            if (!OBJ_CustomBitsTest(256))
+                            {
+                                if (699 > 0)
+                                {
+                                    ti_ind = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 699);  // univers.oin = 0x71003FF9
+                                }
+                                else
+                                {
+                                    ti_ind = 0;
+                                }
+                                if (ti_ind)
+                                {
+                                    @"INV_manager.gao" i_OpeningMode = 3;  // INV_manager.gao = 0x4900FDB4
+                                }
+                                else
+                                {
+                                    @"INV_manager.gao" i_OpeningMode = 6;  // INV_manager.gao = 0x4900FDB4
+                                }
+                                if (!i_inv_in)
+                                {
+                                    AI_Execute("board_panel_bp_inventaire_in");  // board_panel_bp_inventaire_in = 0x9E000855
+                                }
+                                returntrack;
+                            }
+                            else
+                            {
+                                if (!i_bip_off && !@"GST_Global.gao" o_acteur_cine_actif && !@"GST_Global.gao" OBJ_CustomBitsTest(16384))  // GST_Global.gao = 0x710047BC
+                                {
+                                    local_int_A8 = SND_Request(3, 128);
+                                    @"_PJ_Sally.gao" SND_Play(local_int_A8);  // _PJ_Sally.gao = 0x71003F5A
+                                    i_bip_off = 1;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if ((((!i_fuck_goyo_blindage && IO_ButtonPressed(5)) || (i_fuck_goyo_blindage && IO_ButtonJustPressed(5))) && !i_swap_button_used) || OBJ_CapaTest(1024))
+                        {
+                            if (!TIME_Elapsed(f_time_hors_mode_look, 0.2))
+                            {
+                                returntrack;
+                            }
+                            if (OBJ_CapaTest(1024))
+                            {
+                                i_fast_look = 0;
+                            }
+                            else
+                            {
+                                i_fast_look = 1;
+                            }
+                            i_look_mode_toggle = 0;
+                            if (!OBJ_CustomBitsTest(512))
+                            {
+                                OBJ_CapaSet(0, 1024);
+                                if (!i_inv_in)
+                                {
+                                    AI_Execute("board_panel_bp_exec_button_valide_look");  // board_panel_bp_exec_button_valide_look = 0x9E000857
+                                }
+                                returntrack;
+                            }
+                            else
+                            {
+                                if (!i_bip_off && !@"GST_Global.gao" o_acteur_cine_actif && !@"GST_Global.gao" OBJ_CustomBitsTest(16384))  // GST_Global.gao = 0x710047BC
+                                {
+                                    local_int_A8 = SND_Request(3, 128);
+                                    @"_PJ_Sally.gao" SND_Play(local_int_A8);  // _PJ_Sally.gao = 0x71003F5A
+                                    i_bip_off = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

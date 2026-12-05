@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float f_Time = 0.5;  // flags 0x615F
+saveal private color c_Color = 0xFFC3DDFB;  // flags 0x0059
+int i_Hide = 1;  // flags 0x7961
+float Distance = 5.0;  // flags 0x7478
+int i_Number = 24;

@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], SF_1, SF_2, SF_3, SF_4))  // univers.oin = 0x71003FF9
+{
+    if (!i_mdf_play)
+    {
+        SND_MdFPlay(0);
+        i_mdf_play = 1;
+    }
+}
+else
+{
+    if (i_mdf_play)
+    {
+        SND_MdFStop(0);
+        i_mdf_play = 0;
+    }
+}

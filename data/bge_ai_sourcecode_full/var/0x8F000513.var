@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_cacher_groupe_de = "SCT_1_Vis.gao";  // SCT_1_Vis.gao = 0x8F000505

@@ -1,0 +1,210 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_pos;
+vector tv_event_ant_pos;
+int ti_shield_on;
+int ti_action;
+int ti_rand;
+float tf_dot_product;
+
+if (i_current_mode != 9)
+{
+    i_current_mode = 9;
+    local_int_34 = o_me.des_flags;
+    local_int_34 &= ~536870912;
+    local_int_34 |= 0;
+    o_me.des_flags = local_int_34;
+    f_time_frappe = TIME_Get() - 2.6;
+    f_delay_between_HH_attack = MATH_RandFloat(3.0, 4.0);
+    i_mode_phase = 0;
+    ACT_ActionSet(15);
+}
+v_direction_regard = v_event_pos + cvector(0, 0, f_taille_ennemi);
+v_move_dest_pos = @o_wanted_actor OBJ_PosGet();
+tv_temp = @o_wanted_actor DYN_SpeedGetVector();
+tv_temp -= MATH_VecDotProduct(tv_temp, v_event_hor_dir) * v_event_hor_dir;
+tv_event_ant_pos = v_move_dest_pos;
+tv_event_ant_pos += tv_temp * 0.25;
+v_dest_sight = tv_event_ant_pos;
+v_dest_sight -= OBJ_PosGet();
+MATH_VecSetHorzNormalize(v_dest_sight);
+f_way_blendrotate = MATH_FloatMax(f_way_blendrotate, 0.18);
+v_dest_sight = MATH_VecBlend(OBJ_SightGet(), v_dest_sight, f_way_blendrotate * (TIME_GetDt() * 30));
+if (TIME_Elapsed(f_time_frappe, 2.5))
+{
+    ti_shield_on = 1;
+    @o_shield OBJ_CapaSet(2, 1);
+    @o_shield COL_ColMapActivationSet(-1, 0);
+    local_int_34 = o_me.des_flags;
+    local_int_34 &= ~0;
+    local_int_34 |= 0x80000000 + 1073741824;
+    o_me.des_flags = local_int_34;
+}
+else
+{
+    ti_shield_on = 0;
+    @o_shield OBJ_CapaSet(1, 2);
+    @o_shield COL_ColMapActivationSet(0, -1);
+    local_int_34 = o_me.des_flags;
+    local_int_34 &= ~(0x80000000 + 1073741824);
+    local_int_34 |= 0;
+    o_me.des_flags = local_int_34;
+}
+if (TIME_Elapsed(f_time_frappe, f_delay_between_HH_attack))
+{
+    if (i_mode_phase == 0)
+    {
+        tf_dot_product = MATH_VecDotProduct(tv_event_ant_pos - OBJ_PosGet(), OBJ_SightGet());
+        if (tf_dot_product > 3.0 || TIME_Elapsed(f_time_frappe, 2.0 * f_delay_between_HH_attack))
+        {
+            i_mode_phase = 1;
+            i_flag_test_hit = 1;
+            i_frame_paf_start = 18;
+            i_frame_paf_end = 1000;
+            i_flag_hit_tested = 0;
+            i_flag_hit_miss = 0;
+            ACT_ActionSet(19);
+        }
+        else
+        {
+            tv_pos = OBJ_PosGet();
+            tv_pos -= OBJ_SightGet();
+            if (!(GRID_CapaGet(tv_pos) & (64 + 32 + 16)))
+            {
+                ACT_ActionSet(23);
+            }
+            else
+            {
+                i_flag_cant_paf = 1;
+                i_frame_paf_start = 10;
+                i_frame_paf_end = 1000;
+                i_flag_hit_tested = 0;
+                i_mode_phase = 4;
+                ACT_ActionSet(30);
+                local_int_34 = o_me.des_flags;
+                local_int_34 &= ~(0x80000000 + 1073741824);
+                local_int_34 |= 0;
+                o_me.des_flags = local_int_34;
+            }
+        }
+    }
+    else
+    {
+        if (i_mode_phase == 1)
+        {
+            i_flag_test_hit = 1;
+            i_frame_paf_start = 18;
+            i_frame_paf_end = 1000;
+            i_flag_hit_tested = 0;
+            i_flag_hit_miss = 0;
+            if (TIME_Elapsed(f_time_paf_HH, 30))
+            {
+                local_int_34 = o_me.des_flags;
+                local_int_34 &= ~1073741824;
+                local_int_34 |= 0;
+                o_me.des_flags = local_int_34;
+            }
+            if (ACT_ActionFinished())
+            {
+                i_mode_phase = 2;
+                if (TIME_Elapsed(f_time_paf_HH, 30))
+                {
+                    local_int_34 = o_me.des_flags;
+                    local_int_34 &= ~0;
+                    local_int_34 |= 1073741824;
+                    o_me.des_flags = local_int_34;
+                }
+                ACT_ActionSet(20);
+            }
+        }
+        else
+        {
+            if (i_mode_phase == 2 && ACT_ActionFinished())
+            {
+                i_mode_phase = 0;
+                ACT_ActionSet(13);
+                f_time_frappe = TIME_Get();
+                f_delay_between_HH_attack = MATH_RandFloat(3.0, 4.0);
+            }
+            else
+            {
+                if (i_mode_phase == 4)
+                {
+                    i_flag_test_hit = 1;
+                    local_int_34 = o_me.des_flags;
+                    local_int_34 &= ~1073741824;
+                    local_int_34 |= 0;
+                    o_me.des_flags = local_int_34;
+                    if (ACT_ActionFinished())
+                    {
+                        i_mode_phase = 0;
+                        i_flag_cant_paf = 0;
+                        local_int_34 = o_me.des_flags;
+                        local_int_34 &= ~0;
+                        local_int_34 |= 1073741824;
+                        o_me.des_flags = local_int_34;
+                        ACT_ActionSet(15);
+                        f_time_frappe = TIME_Get() - 2.6;
+                        f_delay_between_HH_attack = MATH_RandFloat(3.0, 4.0);
+                    }
+                }
+            }
+        }
+    }
+}
+else
+{
+    if (o_wanted_actor == "_PJ_Sally.gao" || @o_wanted_actor OBJ_CustomBitsTest(512))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        AI_TrackCurChangeNow("Dark_Trooper_DT_mode_fight_bouclier");  // Dark_Trooper_DT_mode_fight_bouclier = 0x72004DFA
+    }
+    ti_action = ACT_ActionGet();
+    if (ti_shield_on)
+    {
+        tf_dot_product = MATH_VecDotProduct(tv_event_ant_pos - OBJ_PosGet(), OBJ_SightGet());
+        if (tf_dot_product < 3.0)
+        {
+            tv_pos = OBJ_PosGet();
+            tv_pos -= OBJ_SightGet();
+            if (!(GRID_CapaGet(tv_pos) & (64 + 32 + 16)))
+            {
+                ACT_ActionSet(23);
+            }
+        }
+        else
+        {
+            if (ACT_ActionFinished())
+            {
+                ti_rand = MATH_RandInt(1, 100);
+                if (ti_rand < 33)
+                {
+                    tv_pos = OBJ_PosGet();
+                    tv_pos += OBJ_HorizonGet();
+                    if (!(GRID_CapaGet(tv_pos) & (64 + 32 + 16)))
+                    {
+                        ACT_ActionSet(21);
+                    }
+                }
+                else
+                {
+                    if (ti_rand < 66)
+                    {
+                        tv_pos = OBJ_PosGet();
+                        tv_pos -= OBJ_HorizonGet();
+                        if (!(GRID_CapaGet(tv_pos) & (64 + 32 + 16)))
+                        {
+                            ACT_ActionSet(22);
+                        }
+                    }
+                    else
+                    {
+                        ACT_ActionSet(15);
+                    }
+                }
+            }
+        }
+    }
+}

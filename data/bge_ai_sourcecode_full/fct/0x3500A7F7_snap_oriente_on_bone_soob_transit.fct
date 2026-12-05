@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_dest;
+vector tv_sight_dest;
+vector tv_bank_dest;
+float tf_coeff;
+object to_module;
+
+f_temps += TIME_GetDt();
+tf_coeff = des_f_vitesse * f_temps;
+to_module = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+tv_pos_dest = @to_module OBJ_PosGet();
+tv_sight_dest = @to_module OBJ_SightGet();
+tv_bank_dest = @to_module OBJ_BankingGet();
+if (tf_coeff < 1.0)
+{
+    to_module = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+    tv_pos_dest = MATH_VecBlend(v_pos_start, tv_pos_dest, tf_coeff);
+    tv_sight_dest = MATH_VecBlend(v_sight_start, tv_sight_dest, tf_coeff);
+    tv_bank_dest = MATH_VecBlend(v_bank_start, tv_bank_dest, tf_coeff);
+}
+else
+{
+    i_transit = 0;
+    if (OBJ_FlagsIdentityTest(32768))
+    {
+        AI_TrackCurChangeNow("snap_oriente_on_bone_soob_msg");  // snap_oriente_on_bone_soob_msg = 0x3500A7F4
+    }
+    else
+    {
+        AI_TrackCurStop();
+    }
+}
+OBJ_PosSet(tv_pos_dest);
+OBJ_SightGeneralSet(tv_sight_dest, tv_bank_dest);

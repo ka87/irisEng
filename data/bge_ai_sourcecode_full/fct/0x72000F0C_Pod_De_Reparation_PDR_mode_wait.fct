@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_collide_object;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    COL_ColMapActivationSet(0, -1);
+    if (des_o_caisse)
+    {
+        OBJ_FlagInvisibleSet(1);
+        @des_o_caisse OBJ_PosSet(OBJ_PosGet());
+    }
+    f_time_change_mode = TIME_Get();
+}
+@"GST_Board_panel.gao" f_life_main_delai_vis = TIME_Get();  // GST_Board_panel.gao = 0x6C00AD97
+if (des_o_caisse)
+{
+    if (@des_o_caisse COL_CollideType(128))
+    {
+        to_collide_object = @des_o_caisse COL_ObjectGet(128);
+        if (des_o_aircraft == to_collide_object)
+        {
+            @des_o_caisse COL_ColMapActivationSet(0, -1);
+            @des_o_caisse OBJ_FlagInactiveSet(1);
+            @des_o_caisse OBJ_FlagInvisibleSet(1);
+            local_object_4 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+            local_message_8.msg_id = 1;
+            local_message_8.msg_int1 = 20;
+            local_message_8.msg_float1 = 5;
+            local_message_8.msg_float2 = 1;
+            local_message_8.msg_vec1 = cvector(1, 0, 1);
+            @local_object_4 MSG_Send(local_message_8);
+            if (@des_o_aircraft g_int_558 < 5)
+            {
+                OBJ_FlagInvisibleSet(0);
+                AI_CBAdd(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_reach");  // Pod_De_Reparation_PDR_mode_reach = 0x72000F19
+                AI_TrackCurStop();
+                returntrack;
+            }
+            OBJ_Destroy();
+        }
+    }
+}
+else
+{
+    if (@des_o_aircraft g_int_558 < 5)
+    {
+        AI_CBAdd(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_reach");
+        AI_TrackCurStop();
+        returntrack;
+    }
+    OBJ_Destroy();
+}

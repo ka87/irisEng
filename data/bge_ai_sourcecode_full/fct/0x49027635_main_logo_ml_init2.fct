@@ -1,0 +1,672 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_gfx;
+int ti_map;
+float tf_joy;
+float tf_x2;
+float tf_p;
+object to_inv;
+
+IO_SetControlSubmode(4);
+if (i_ModePause != 0)
+{
+    return;
+}
+if (i_CurrentState == 0)
+{
+    @o_MenuSel OBJ_MorphProgSet(1, 0);
+    @o_MenuSel OBJ_FlagInvisibleSet(0);
+    local_text_1C = TEXT_Get(1224801733, 0);
+    @texte OBJ_TextReset();
+    @texte OBJ_TextSetExt(0, 2031636, local_text_1C t+ 49, cvector(0.31, 0.608, 0));
+    @texte OBJ_TextSetExt(1, 2031636, local_text_1C t+ 51, cvector(0.550000012, 0.688000023, 0));
+    @texte OBJ_TextSetExt(2, 2031636, local_text_1C t+ 53, cvector(0.31, 0.75999999, 0));
+    @texte OBJ_TextSetExt(3, 2031636, local_text_1C t+ 75, cvector(0.550000012, 0.834999979, 0));
+    @texte OBJ_TextSetExt(4, 2031636, local_text_1C t+ 86, cvector(0.31, 0.899999976, 0));
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        @texte OBJ_TextPageSet(ti_i, 0, -1, 2, -1);
+        @texte OBJ_TextSizeSet(ti_i, 0, -1, cvector(-1, 0, 0));
+    }
+    local_vector_24 = @texte OBJ_TextPivotGet(0) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextSetExt(20, 18808854, "\P16\L\b1315\AM", local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(0, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextSetExt(21, 18808852, "\p16\0", local_vector_24);
+    // -- redraw, with 1 written in for f_time throughout this copy --
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(1 - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(1 - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(1 - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(1 - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(1 - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, 1);
+    if (1 == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    f_time = 1;
+    i_CurrentState = 1;
+    i_CurrentLine = 0;
+    i_WaitZeroJoy = 1;
+    return;
+}
+if (i_CurrentState == 1)
+{
+    f_time = f_time + (TIME_GetDt() * 8);
+    if (f_time > 6)
+    {
+        f_time = 6;
+    }
+    // -- redraw ------------------------------------------------
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(f_time - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, f_time);
+    if (f_time == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    if (f_time == 6)
+    {
+        i_CurrentState = 2;
+        f_Chrono = TIME_Get();
+    }
+}
+if (i_CurrentState == 2)
+{
+    tf_joy = IO_JoyGetMove().y;
+    if (i_WaitZeroJoy != 0)
+    {
+        if (MATH_AbsFloat(tf_joy) < 0.5)
+        {
+            i_WaitZeroJoy = 0;
+        }
+    }
+    else
+    {
+        ti_i = i_CurrentLine;
+        if (tf_joy > 0.699999988)
+        {
+            if (i_CurrentLine > 0)
+            {
+                i_CurrentLine = i_CurrentLine - 1;
+            }
+        }
+        if (tf_joy < -0.699999988)
+        {
+            if (i_CurrentLine < 4)
+            {
+                i_CurrentLine = i_CurrentLine + 1;
+            }
+        }
+        if (ti_i != i_CurrentLine)
+        {
+            SND_Request(5, 2176);
+            f_Chrono = TIME_Get();
+            i_WaitZeroJoy = 1;
+            @texte OBJ_TextPivotSet(20, cvector(0.5, 0.07 * i_CurrentLine + 0.649999976, 0));
+        }
+    }
+    // -- redraw, with 6 written in for f_time throughout this copy --
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(6 - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, 6);
+    if (6 == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    if (IO_ButtonJustPressed(0))
+    {
+        SND_Request(6, 2176);
+        i_CurrentState = (i_CurrentLine + 1) * 100;
+        i_StateQuit = 0;
+        if (i_CurrentState == 500)
+        {
+            i_CurrentState = 400;
+            i_StateQuit = 1;
+        }
+    }
+    if (IO_ButtonJustPressed(32))
+    {
+        SND_Request(6, 2176);
+        i_CurrentState = 100;
+    }
+    return;
+}
+if (i_CurrentState == 100)
+{
+    @sound SND_MdFStop(0);
+    to_inv = "INV_manager.gao";  // INV_manager.gao = 0x4900FDB4
+    ti_gfx = @to_inv GFX_AddSorted(19, 5);
+    GFX_MaterialSet(ti_gfx, to_inv, 1);
+    GFX_FlagSet(ti_gfx, 2, 1);
+    for (ti_map = 0; ti_map < 101; ti_map++)
+    {
+        if (@"univers.oin" i_indice_de_map[ti_map] == -1)  // univers.oin = 0x71003FF9
+        {
+            @to_inv OBJ_TextSet(30, TEXT_Get(637535806, ti_map));
+            @to_inv OBJ_TextToUpper(30, 0, -1);
+            @to_inv OBJ_TextPageSet(30, 0, -1, 1, -1);
+            @to_inv OBJ_TextSetExt(30, 1441813, "", cvector(0.5, 0.5, 0));
+            GFX_Seti(ti_gfx, 19100, 30);
+            @to_inv OBJ_TextSet(30, "");
+            break;
+        }
+    }
+    // MSVC folded this guard away and kept the body.
+    if (-1 != -2)
+    {
+        ti_gfx = @to_inv GFX_AddSorted(19, 6);
+        GFX_MaterialSet(ti_gfx, to_inv, 0);
+        GFX_FlagSet(ti_gfx, 2, 1);
+        @to_inv OBJ_TextSetExt(31, 1507328 + 21, TEXT_Get(1224883814, 17), cvector(0.5, 0.800000012, 0));
+        GFX_Seti(ti_gfx, 19100, 31);
+        @to_inv OBJ_TextSet(31, "");
+    }
+    GFX_Del(10);
+    ti_i = GFX_AddSorted(11, 10);
+    GFX_FlagSet(ti_i, 0, 1);
+    GFX_FlagSet(ti_i, 2, 1);
+    GFX_MaterialSet(ti_i, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_i, 11100, 0);
+    GFX_Seti(ti_i, 11101, 0xFF000000);
+    GFX_Setf(ti_i, 11000, 0);
+    GFX_Setf(ti_i, 11001, 0.200000003);
+    GFX_Setf(ti_i, 11002, 1);
+    GFX_Setf(ti_i, 11003, 0);
+    GFX_Setf(ti_i, 11004, 0);
+    TIME_Wait(0.400000006);
+    AI_TrackCurChangeNow("main_logo_ml_load");  // main_logo_ml_load = 0x3D003882
+    return;
+}
+if (i_CurrentState == 200)
+{
+    @texte OBJ_TextReset();
+    @"INV_manager.gao" OBJ_FlagInactiveSet(0);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" i_OpeningMode = 13;
+    i_CurrentState = 201;
+    return;
+}
+if (i_CurrentState == 201)
+{
+    if (@"INV_manager.gao" i_AskExit == 1)
+    {
+        @"INV_manager.gao" i_AskExit = 0;
+        @"INV_manager.gao" i_Exit = 1;
+        i_CurrentState = 202;
+    }
+    return;
+}
+if (i_CurrentState == 202)
+{
+    if (@"INV_manager.gao" i_Exit == 0)
+    {
+        SND_Request(7, 2176);
+        i_CurrentState = 0;
+        VIEW_FocaleSet(0, 1.200000048);
+        @o_EventCamera VIEW_AssignObject(0);
+    }
+    return;
+}
+if (i_CurrentState == 300)
+{
+    @texte OBJ_TextReset();
+    @"INV_manager.gao" OBJ_FlagInactiveSet(0);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" i_OpeningMode = 17;
+    i_CurrentState = 201;
+    return;
+}
+if (i_CurrentState == 400)
+{
+    f_time = 6;
+    i_CurrentState = 401;
+}
+if (i_CurrentState == 401)
+{
+    f_time = f_time - (TIME_GetDt() * 8);
+    if (f_time < 1)
+    {
+        f_time = 1;
+    }
+    // -- redraw ------------------------------------------------
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(f_time - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, f_time);
+    if (f_time == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    if (f_time == 1)
+    {
+        i_CurrentState = 402;
+    }
+}
+if (i_CurrentState == 402)
+{
+    @o_MenuSel OBJ_MorphProgSet(1, 1);
+    local_text_1C = TEXT_Get(1224801733, 0);
+    @texte OBJ_TextReset();
+    if (i_StateQuit == 0)
+    {
+        @texte OBJ_TextSetExt(1, 2031636, local_text_1C t+ 77, cvector(0.550000012, 0.688000023, 0));
+        @texte OBJ_TextSetExt(3, 2031636, local_text_1C t+ 76, cvector(0.31, 0.75999999, 0));
+    }
+    else
+    {
+        @texte OBJ_TextSetExt(1, 2031636, local_text_1C t+ 70, cvector(0.550000012, 0.688000023, 0));
+        @texte OBJ_TextSetExt(3, 2031636, local_text_1C t+ 69, cvector(0.31, 0.75999999, 0));
+    }
+    @texte OBJ_TextSetExt(20, 18808854, "\P16\L\b1315\AM", local_vector_24);
+    @texte OBJ_TextSetExt(21, 18808852, "\p16\0", local_vector_24);
+    i_CurrentState = 403;
+    i_CurrentLine = 1;
+    i_WaitZeroJoy = 1;
+    f_time = 1;
+}
+if (i_CurrentState == 403)
+{
+    f_time = f_time + (TIME_GetDt() * 8);
+    if (f_time > 2)
+    {
+        if (f_time < 5)
+        {
+            f_time = f_time + 3;
+        }
+    }
+    if (f_time > 6)
+    {
+        f_time = 6;
+    }
+    // -- redraw ------------------------------------------------
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(f_time - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, f_time);
+    if (f_time == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    if (f_time == 6)
+    {
+        i_CurrentState = 404;
+    }
+    f_Chrono = TIME_Get();
+}
+if (i_CurrentState == 404)
+{
+    // -- redraw, with 6 written in for f_time throughout this copy --
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(6 - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(6 - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, 6);
+    if (6 == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    tf_joy = IO_JoyGetMove().y;
+    if (i_WaitZeroJoy != 0)
+    {
+        if (MATH_AbsFloat(tf_joy) < 0.5)
+        {
+            i_WaitZeroJoy = 0;
+        }
+    }
+    else
+    {
+        ti_i = i_CurrentLine;
+        if (tf_joy > 0.699999988)
+        {
+            if (i_CurrentLine == 3)
+            {
+                i_CurrentLine = 1;
+            }
+        }
+        if (tf_joy < -0.699999988)
+        {
+            if (i_CurrentLine == 1)
+            {
+                i_CurrentLine = 3;
+            }
+        }
+        if (ti_i != i_CurrentLine)
+        {
+            SND_Request(5, 2176);
+            i_WaitZeroJoy = 1;
+            f_Chrono = TIME_Get();
+        }
+    }
+    if (IO_ButtonJustPressed(0))
+    {
+        if (i_CurrentLine == 3)
+        {
+            SND_Request(7, 2176);
+        }
+        else
+        {
+            SND_Request(6, 2176);
+        }
+        i_CurrentState = (i_CurrentLine + 5 - i_StateQuit) * 100;
+    }
+    if (IO_ButtonJustPressed(3))
+    {
+        SND_Request(7, 2176);
+        i_CurrentState = 900;
+    }
+    return;
+}
+if (i_CurrentState == 500)
+{
+    f_time = 6;
+    i_CurrentState = 901;
+}
+if (i_CurrentState == 600)
+{
+    i_ModePause = 5;
+    return;
+}
+if (i_CurrentState == 700)
+{
+    IO_DemoSeti(666);
+    return;
+}
+if (i_CurrentState == 800)
+{
+    to_inv = "INV_manager.gao";  // INV_manager.gao = 0x4900FDB4
+    ti_gfx = @to_inv GFX_AddSorted(19, 5);
+    GFX_MaterialSet(ti_gfx, to_inv, 1);
+    GFX_FlagSet(ti_gfx, 2, 1);
+    for (ti_map = 0; ti_map < 101; ti_map++)
+    {
+        if (@"univers.oin" i_indice_de_map[ti_map] == -1)  // univers.oin = 0x71003FF9
+        {
+            @to_inv OBJ_TextSet(30, TEXT_Get(637535806, ti_map));
+            @to_inv OBJ_TextToUpper(30, 0, -1);
+            @to_inv OBJ_TextPageSet(30, 0, -1, 1, -1);
+            @to_inv OBJ_TextSetExt(30, 1441813, "", cvector(0.5, 0.5, 0));
+            GFX_Seti(ti_gfx, 19100, 30);
+            @to_inv OBJ_TextSet(30, "");
+            break;
+        }
+    }
+    // MSVC folded this guard away and kept the body.
+    if (-1 != -2)
+    {
+        ti_gfx = @to_inv GFX_AddSorted(19, 6);
+        GFX_MaterialSet(ti_gfx, to_inv, 0);
+        GFX_FlagSet(ti_gfx, 2, 1);
+        @to_inv OBJ_TextSetExt(31, 1507328 + 21, TEXT_Get(1224883814, 17), cvector(0.5, 0.800000012, 0));
+        GFX_Seti(ti_gfx, 19100, 31);
+        @to_inv OBJ_TextSet(31, "");
+    }
+    GFX_Del(10);
+    ti_i = GFX_AddSorted(11, 10);
+    GFX_FlagSet(ti_i, 0, 1);
+    GFX_FlagSet(ti_i, 2, 1);
+    GFX_MaterialSet(ti_i, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_i, 11100, 0);
+    GFX_Seti(ti_i, 11101, 0xFF000000);
+    GFX_Setf(ti_i, 11000, 0);
+    GFX_Setf(ti_i, 11001, 0.200000003);
+    GFX_Setf(ti_i, 11002, 1);
+    GFX_Setf(ti_i, 11003, 0);
+    GFX_Setf(ti_i, 11004, 0);
+    TIME_Wait(0.400000006);
+    @"univers.oin" i_show_credits = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_INV_OptionsFlags = @"univers.oin" i_INV_OptionsFlags | 65536;
+    @"univers.oin" world_ID = 1003;
+    @"univers.oin" load_world = 1;
+    OBJ_Destroy();
+    return;
+}
+if (i_CurrentState == 900)
+{
+    f_time = 6;
+    i_CurrentState = 901;
+}
+if (i_CurrentState == 901)
+{
+    f_time = f_time - (TIME_GetDt() * 8);
+    if (f_time < 5)
+    {
+        if (f_time > 2)
+        {
+            f_time = f_time - 3;
+        }
+    }
+    if (f_time < 1)
+    {
+        f_time = 1;
+    }
+    // -- redraw ------------------------------------------------
+    if (@o_MenuSel OBJ_MorphProgGet(1) == 0)
+    {
+        tf_x2 = 0.55;
+    }
+    else
+    {
+        tf_x2 = 0.43;
+    }
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 4, 0), 1);
+    @texte OBJ_TextPivotSet(4, cvector(0.31 + tf_p, 0.812, 0));
+    tf_p = 1 - MATH_FloatMax(f_time - 5, 0);
+    @texte OBJ_TextPivotSet(3, cvector(tf_x2 + tf_p, 0.739, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 3, 0), 1);
+    @texte OBJ_TextPivotSet(2, cvector(0.31 + tf_p, 0.669, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 2, 0), 1);
+    @texte OBJ_TextPivotSet(0, cvector(0.31 + tf_p, 0.534, 0));
+    tf_p = 1 - MATH_FloatMin(MATH_FloatMax(f_time - 1, 0), 1);
+    @texte OBJ_TextPivotSet(1, cvector(tf_x2 + tf_p, 0.602, 0));
+    @o_MenuSel OBJ_MorphProgSet(0, f_time);
+    if (f_time == 6)
+    {
+        @texte OBJ_TextFlagSet(20, 22);
+        @texte OBJ_TextFlagSet(21, 20);
+    }
+    else
+    {
+        @texte OBJ_TextFlagSet(20, 1024);
+        @texte OBJ_TextFlagSet(21, 1024);
+    }
+    @texte OBJ_TextColorSet(0, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(1, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(2, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(3, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(4, 0, -1, 0x7F7F7F7F);
+    @texte OBJ_TextColorSet(i_CurrentLine, 0, -1, -1);
+    local_vector_24 = @texte OBJ_TextPivotGet(i_CurrentLine) v- cvector(0.02, 0, 0);
+    @texte OBJ_TextPivotSet(20, local_vector_24);
+    local_vector_24.x = @texte OBJ_TextSizeGet(i_CurrentLine, 0, -1).x + 0.04 + local_vector_24.x;
+    @texte OBJ_TextPivotSet(21, local_vector_24);
+    if (f_time == 1)
+    {
+        i_CurrentState = 0;
+    }
+}

@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+// declaration order: 20 3 24 18 4 5 15 25 16 21 7 9 10 1 14 23 8 17 28 11 12 29 22 6 26 2 19 27 13
+
+object des_o_target;  // flags 0x0008
+float des_f_life_time = 5.0;  // flags 0x0008
+int des_puissance = 1;  // flags 0x0002
+int des_i_point_de_vie = 40;  // flags 0x0008
+float des_f_traction = 60.0;  // flags 0x0008
+float des_f_init_speed;  // flags 0x0008
+float des_f_rot_coef_blend_speed = 2.0;  // flags 0x0008
+float des_f_rotation_speed = 4.0;  // flags 0x0008
+float des_f_rotation_speed_max = 10.0;  // flags 0x0008
+float des_f_friction;  // flags 0x0008
+float des_f_friction_max = 8.0;
+float des_f_friction_blend_speed = 4.0;
+vector des_v_gravity;  // flags 0x0008
+int des_explosion = 1;  // flags 0x0002
+int des_i_num_explosion = 20;  // flags 0x0008
+float des_f_explosion_size = 1.0;  // flags 0x0008
+float des_f_explosion_size_rand = 0.10000000149011612;  // flags 0x0008
+float des_f_explosion_speed = 1.0;  // flags 0x0008
+float des_f_explosion_detail = 1.0;  // flags 0x0008
+private int GFX_Halo = -1;
+private color c_color;
+private float f_time_start;
+private float f_time_start_fade;
+private float f_largeur_X_men = 1.0;
+private vector v_target_pos;
+private object o_collide_object;
+private message m_msg;
+private float f_time_disp;
+private float f_size_halo;
+
+function track1 = "Ent_missile_EM_init";  // Ent_missile_EM_init = 0x72001319

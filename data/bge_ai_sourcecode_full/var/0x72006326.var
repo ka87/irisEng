@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 1 8 9 4 2 6 7 5 3
+
+object des_cine_arac;
+object des_start_pos;
+private object o_enterprise;
+private object o_bouclier;
+private int GFX_Capture_Halo = -1;
+private int GFX_Capture_Sphere = -1;
+private int GFX_Capture_Line = -1;
+private int GFX_Capture_Lightning = -1;
+private vector v_last_enterprise_pos;
+
+function track0 = "SFX_Tractor_Beam_SFX_TB_init";  // SFX_Tractor_Beam_SFX_TB_init = 0x72006324

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+// declaration order: 1 2 10 5 6 3 7 8 9 4
+
+int des_i_Value;
+int des_i_Mission;
+int des_i_Type;  // flags 0x0002
+int des_i_Reinit;
+int des_i_Desactive;  // flags 0x0002
+object des_o_Object;
+int des_i_MaterialIndex;
+int des_i_MaterialLevel;
+int des_i_TestCulled;  // flags 0x0002
+private int i_Culled = 1;
+
+function track0 = "Photo_Displayer_init";  // Photo_Displayer_init = 0x4901A14F

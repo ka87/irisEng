@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_mode = 1;
+object des_o_actor_sight = "CAM_atterrissage_target.gao";  // flags 0x3DCC; CAM_atterrissage_target.gao = 0xC100CB67
+int des_i_cut_enter = 1;

@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 42 model variable(s)
+
+// declaration order: 29 38 33 35 39 32 10 1 26 40 36 14 2 11 41 15 6 22 7 18 16 19 8 37 42 9 27 20 34 23 17 3 24 12 28 21 30 31 13 4 25 5
+
+float des_f_time_transfert = 3.0;
+int des_SF_Side;
+int des_WP_1_entree = 1;  // flags 0x000A
+object o_wp_1;
+object o_wp_1_colmap;
+object o_wp_1_camera;  // flags 0x0008
+int des_wp_1_mode_sortie = 1;  // flags 0x0002
+object o_wp_1_sortie_sally;  // flags 0x0008
+object o_wp_1_attente[5];  // flags 0x0008
+object o_wp_1_sortie[5];  // flags 0x0008
+object o_ES;  // flags 0x0008
+object o_ForceVisible;
+object o_ForceInvVisible;
+int des_WP_2_entree = 1;  // flags 0x000A
+object o_wp_2;
+object o_wp_2_colmap;
+object o_wp_2_camera;  // flags 0x0008
+int des_wp_2_mode_sortie = 1;  // flags 0x0002
+object o_wp_2_sortie_sally;  // flags 0x0008
+object o_wp_2_attente[5];  // flags 0x0008
+object o_wp_2_sortie[5];  // flags 0x0008
+private int i_current_mode = -1;
+private int i_companion_id;
+private int i_mode_phase;
+private int i_transfered_actor_colset;
+private int ai_companion_status[5];
+private int i_flag_side;
+private int i_flag_je_desactive_la_camera;
+private int i_colset_state;
+private float f_time_phase;
+private vector v_dest_wp_pos;
+private vector v_init_sight;
+private vector v_init_banking;
+private vector v_offset;
+private object o_companion;
+private object o_start_wp;
+private object o_dest_wp;
+private object o_colmap_wp;
+private object o_wp_sortie;
+private object o_camera;
+private message m_msg;
+private int i_snd_loop = -1;
+
+function track0 = "Porte_Rotative_Porte_Rotative_init";  // Porte_Rotative_Porte_Rotative_init = 0x72004667

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_forcevisibleinit = "WP_A_Sally.gao";  // flags 0x3F80; WP_A_Sally.gao = 0x83000ADC
+object des_o_forcevisibleinit1 = "WP_D_Sally.gao";  // WP_D_Sally.gao = 0x83000B70

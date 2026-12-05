@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_GFX_Particules;
+vector tv_pos;
+
+if (des_grade)
+{
+    return;
+}
+if (!o_jetpack)
+{
+    return;
+}
+ti_GFX_Particules = GFX_Add(13);
+GFX_Seti(ti_GFX_Particules, 13106, 200);
+GFX_MaterialSet(ti_GFX_Particules, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+GFX_Seti(ti_GFX_Particules, 13100, 200);
+GFX_Seti(ti_GFX_Particules, 13101, 7);
+GFX_Seti(ti_GFX_Particules, 13103, 272891805);
+GFX_Seti(ti_GFX_Particules, 13104, 1078198173);
+GFX_Seti(ti_GFX_Particules, 13105, 4456349);
+GFX_Setf(ti_GFX_Particules, 13000, 0.05);
+GFX_Setf(ti_GFX_Particules, 13001, 0.15);
+GFX_Setf(ti_GFX_Particules, 13002, 0.0001);
+GFX_Setf(ti_GFX_Particules, 13003, 0.75);
+GFX_Setf(ti_GFX_Particules, 13004, 0.75);
+GFX_Setf(ti_GFX_Particules, 13005, 0.1);
+GFX_Setf(ti_GFX_Particules, 13006, 0.2);
+GFX_Setf(ti_GFX_Particules, 13007, 0.1);
+GFX_Setf(ti_GFX_Particules, 13008, 0.0001);
+GFX_Setf(ti_GFX_Particules, 13009, 0.1);
+GFX_Setf(ti_GFX_Particules, 13010, 3.0);
+GFX_Setf(ti_GFX_Particules, 13012, 0.5);
+GFX_Seti(ti_GFX_Particules, 13107, 0);
+GFX_Setv(ti_GFX_Particules, 13203, cvector(0.02, 0.02, 0.0));
+GFX_Setv(ti_GFX_Particules, 13204, cvector(0, 0, 0));
+GFX_Setv(ti_GFX_Particules, 13205, cvector(0, 0, 0));
+GFX_Setv(ti_GFX_Particules, 13206, cvector(0, 0, 0));
+GFX_FlagSet(ti_GFX_Particules, 0, 1);
+GFX_FlagSet(ti_GFX_Particules, 2, 1);
+GFX_Setv(ti_GFX_Particules, 13201, cvector(-1.0, -1.0, 0.0));
+GFX_Setv(ti_GFX_Particules, 13202, cvector(1.0, 1.0, 0.0));
+tv_pos = @o_jetpack OBJ_PosGet();
+tv_pos.z = OBJ_PosGet().z + 0.2;
+GFX_Setv(ti_GFX_Particules, 13200, tv_pos);

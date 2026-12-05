@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (o_snaped_actor)
+{
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_id = 67;
+    m_msg.msg_int1 = 0;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 0;
+    m_msg.msg_vec1 = cvector(0, 0, 0);
+    m_msg.msg_vec2 = cvector(0, 0, 0);
+    @o_snaped_actor MSG_Send(m_msg);
+    o_snaped_actor = 0;
+}
+SND_RequestPlay(1, -1);
+o_locked_actor = o_FM_enemy;
+o_snaped_actor = o_FM_enemy;
+m_msg.msg_id = 67;
+m_msg.msg_sender = OBJ_Me();
+m_msg.msg_gao = 0;
+if (des_i_comportement_simplifie)
+{
+    m_msg.msg_int1 = 1;
+}
+else
+{
+    m_msg.msg_int1 = 2;
+}
+m_msg.msg_int2 = 0;
+m_msg.msg_float1 = 0.0;
+if (i_faire_1ereCapture_dmg)
+{
+    m_msg.msg_float2 = 0.0;
+}
+else
+{
+    m_msg.msg_float2 = 666;
+    i_faire_1ereCapture_dmg = 1;
+}
+m_msg.msg_vec1 = v_hor_me_to_target;
+m_msg.msg_vec2 = cvector(0, 0, 0);
+@o_snaped_actor MSG_Send(m_msg);
+local_int_0 = OBJ_Me().des_flags;
+local_int_0 &= ~0;
+local_int_0 |= 268435456;
+OBJ_Me().des_flags = local_int_0;

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float f_force_hour;  // flags 0x6176
+int i_SF_a_Changer[20] = (2046, 2047, 120, 122, 2333, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_targetdeplacement_sortie_ = "ES_matrix_sortie_canaux.gao";  // flags 0x5F6F; ES_matrix_sortie_canaux.gao = 0xC1011520
+int des_je_fais_entree_de_map;  // flags 0x7065
+int des_entree_cine_auto;
+int des_vers_entree_numero = 6;  // flags 0x636E
+object des_o_perso_detect = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+float des_distance_je_change_de_map = 18.0;  // flags 0x5F66
+int des_vers_map_numero = 151;  // flags 0x695F
+int des_sortie_cine_auto;

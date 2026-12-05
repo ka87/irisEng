@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object acteur_a_detecter = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int ne_fait_qu_activer = 1;
+int se_desactive_apres = 1;  // flags 0x0002
+int i_bv_pivot = 1;  // flags 0x0002
+object object_a_activer1 = "ZONE_infiltration_militaire5_vala.gao";  // ZONE_infiltration_militaire5_vala.gao = 0xC100B517
+object object_a_activer2 = "ZONE_infiltration_retour.gao";  // ZONE_infiltration_retour.gao = 0xC100B3D9

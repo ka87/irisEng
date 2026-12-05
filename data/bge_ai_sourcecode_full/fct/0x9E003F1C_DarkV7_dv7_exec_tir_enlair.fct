@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_target;
+message tm_msg;
+object to_tete;
+float tf_dist;
+float tf_norm;
+float tf_speed;
+int i;
+
+i_init_missile = 1;
+to_tete = @o_NMI ANI_CanalObjectGet(1);
+tf_speed = 30;
+tv_pos = OBJ_PosGet();
+if (i_nb_salve == 1)
+{
+    v_pos_target[1] = @o_NMI OBJ_PosGet();
+}
+tv_target = (v_pos_target[1] - tv_pos) / i_Nb_Tir_Ds_SalveTirCont;
+tv_target = tv_pos + (tv_target * (i_Nb_Tir_Ds_SalveTirCont * 0.3 + (i_nb_salve * 1.0)));
+tv_target.z = v_pos_target[1].z;
+v_pos_target[0] = tv_target;
+o_shoot_missile_courant[0] = @o_TirLaser OBJ_Duplicate(tv_pos);
+// receiver's model is 0x720008BC; the notes name each of these
+@o_shoot_missile_courant[0] g_object_C4 = 0;
+@o_shoot_missile_courant[0] g_float_1C = tf_speed;
+@o_shoot_missile_courant[0] g_float_14 = 2;
+@o_shoot_missile_courant[0] g_float_18 = 0.15;
+@o_shoot_missile_courant[0] g_int_30 = 27;
+@o_shoot_missile_courant[0] g_int_64 = 4;
+@o_shoot_missile_courant[0] g_int_68 = 20;
+@o_shoot_missile_courant[0] g_float_20 = 4;
+@o_shoot_missile_courant[0] g_color_70 = 255;
+@o_shoot_missile_courant[0] g_int_78 = 0;
+@o_shoot_missile_courant[0] g_int_7C = 2;

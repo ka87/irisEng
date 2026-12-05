@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_temp;
+
+if (!canmove)
+{
+    return;
+}
+wp_current = des_ao_allpoints[i_cur_wp];
+if (i_idhalo == -1)
+{
+    i_idhalo = GFX_Add(21);
+    GFX_FlagSet(i_idhalo, 4, 1);
+    GFX_MaterialSet(i_idhalo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(i_idhalo, 21000, 0.4);
+    GFX_Setf(i_idhalo, 21002, 0.4);
+    GFX_Seti(i_idhalo, 21101, des_c_couleur);
+    GFX_Seti(i_idhalo, 21103, 1);
+}
+GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+delay = TIME_Get();
+time_att = MATH_RandFloat(0, 1);
+ti_temp = MATH_RandInt(0, des_i_num_points);
+if (ti_temp == i_cur_wp)
+{
+    i_cur_wp++;
+    if (i_cur_wp == des_i_num_points)
+    {
+        i_cur_wp = 0;
+    }
+}
+else
+{
+    i_cur_wp = ti_temp;
+}
+v_rand_pos.x = MATH_RandFloat(-0.3, 0.3);
+v_rand_pos.y = MATH_RandFloat(-0.3, 0.3);
+AI_TrackCurChangeNow("AR_luciole_luciole_move");  // AR_luciole_luciole_move = 0x3D000630

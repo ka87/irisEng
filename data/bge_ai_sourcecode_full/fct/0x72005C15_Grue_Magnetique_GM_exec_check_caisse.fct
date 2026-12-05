@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_flag_ok;
+object tao_obj[100];
+
+if (!o_caisse)
+{
+    ti_i = @o_waypoint_pop COL_BVGetAllOverlaps(tao_obj[0], 32, 0, 0);
+    while (ti_i)
+    {
+        ti_i--;
+        ti_flag_ok = 1;
+        if (!@tao_obj[ti_i] AI_IsModel("<0x720004C0>"))
+        {
+            ti_flag_ok = 0;
+        }
+        else
+        {
+            if (@tao_obj[ti_i] OBJ_FlagsControlGet() & 2097152)
+            {
+                ti_flag_ok = 0;
+            }
+            else
+            {
+                if (@tao_obj[ti_i] OBJ_CapaTest(256))
+                {
+                    ti_flag_ok = 0;
+                }
+            }
+        }
+        if (ti_flag_ok)
+        {
+            o_caisse = tao_obj[ti_i];
+        }
+    }
+    if (o_caisse)
+    {
+        i_flag_compute_new_caisse = 1;
+        f_caisse_offset = @o_caisse BV_MaxGet().z;
+        f_caisse_offset -= BV_MinGet().z;
+        if (des_mode)
+        {
+            f_caisse_offset += 2.0;
+        }
+        v_caisse_last_pos = @o_caisse OBJ_PosGet() + (@o_caisse OBJ_BankingGet() * f_caisse_offset);
+        v_caisse_last_speed = cvector(0, 0, 0);
+        i_current_mode = -1;
+        AI_CBAdd(o_caisse, 2, "Grue_Magnetique_GM_mode_go_pop");   // Grue_Magnetique_GM_mode_go_pop = 0x720004AB
+        AI_TrackCurStop();
+    }
+}

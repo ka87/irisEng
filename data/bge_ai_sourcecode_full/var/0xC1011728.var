@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int i_joy_vibre = 220;  // flags 0x40A0
+object acteur_a_detecter = "_PJ_Sally.gao";  // flags 0x4170; _PJ_Sally.gao = 0x71003F5A
+int ne_fait_qu_activer = 1;  // flags 0x4000
+object object_a_activer1 = "DEC_06_18_trouXP0_01.gao";  // DEC_06_18_trouXP0_01.gao = 0xC10116D0

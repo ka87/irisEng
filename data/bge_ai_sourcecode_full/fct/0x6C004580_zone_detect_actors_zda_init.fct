@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 256);
+if (i_type_de_test)
+{
+    AI_TrackCurChange("zone_detect_actors_zda_check_et");  // zone_detect_actors_zda_check_et = 0x6C004581
+}
+else
+{
+    AI_TrackCurChange("zone_detect_actors_zda_check_ou");  // zone_detect_actors_zda_check_ou = 0x260030A5
+}

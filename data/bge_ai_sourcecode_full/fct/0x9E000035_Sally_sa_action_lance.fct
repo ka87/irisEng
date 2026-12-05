@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+current_pm_mode = 10;
+current_pm_priority = 40;
+old_pm_mode = current_pm_mode;
+AI_Execute("Sally_sa_exec_lance");  // Sally_sa_exec_lance = 0x7100B7AB
+if (i_joy_action_kit < 5 || i_joy_action_kit > 6)
+{
+    ACT_ActionSet(125);
+}
+during (0.5)
+{
+    if (IO_ButtonPressed(0))
+    {
+        f_time_lance_un_frisbee = TIME_Get();
+        AI_TrackCurChangeNow(f_cur_root_function);
+        return;
+    }
+}
+f_time_lance_un_frisbee = TIME_Get();
+AI_TrackCurChangeNow(f_cur_root_function);
+return;

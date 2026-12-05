@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_laser = "DUP_DCA_Laser.gao";  // DUP_DCA_Laser.gao = 0x3D001271
+optim object o_gao_axis_paf = "OBJ_trukblokz_centre_de_monde.gao";  // OBJ_trukblokz_centre_de_monde.gao = 0x26003D87
+float des_f_dist_text2 = 2000.0;
+float des_f_dist = 2500.0;

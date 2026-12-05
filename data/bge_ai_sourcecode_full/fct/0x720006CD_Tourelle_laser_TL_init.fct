@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_rafale_duree;
+
+des_AB_delai = 1.5;
+des_BA_delai = 2.0;
+tf_rafale_duree = des_i_shot_nb * des_f_shoot_delay;
+if (tf_rafale_duree > des_f_rafale_delay_min)
+{
+    des_f_rafale_delay_min = tf_rafale_duree;
+}
+o_viseur = ANI_CanalObjectGet(1);
+o_bras = ANI_CanalObjectGet(2);
+o_canon = ANI_CanalObjectGet(3);
+f_scale = OBJ_ZoomGet();
+m_msg.msg_id = 1;
+m_msg.msg_gao = 0;
+m_msg.msg_float1 = 0;
+m_msg.msg_float2 = 0;
+m_msg.msg_int1 = -1;
+m_msg.msg_int2 = 0;
+m_msg.msg_vec1 = cvector(0, 0, 0);
+m_msg.msg_vec2 = cvector(0, 0, 0);
+f_laser_speed = @des_o_projectile g_float_1C;  // designer-set object, so by offset
+i_target_nb = ARR_ObjSearch(des_o_target[0], 10, 0);
+if (i_target_nb == -1)
+{
+    i_target_nb = 10;
+}
+i_shot_done_nb = 0;
+AI_CBAdd(OBJ_Me(), 2, "Tourelle_laser_TL_comportement");  // Tourelle_laser_TL_comportement = 0x720006CE
+AI_TrackCurStop();

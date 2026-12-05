@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object Perso_a_detecter_et_teleporte = "_PJ_Aircraft.gao";  // flags 0x0B43; _PJ_Aircraft.gao = 0x7100BBDC
+object Camera_pos_et_orientation = "WP_pos_init_cam_02.gao";  // flags 0x0B43; WP_pos_init_cam_02.gao = 0x750033E1
+object Sally_pos_et_orientation = "WP_pos_init_hover_02.gao";  // WP_pos_init_hover_02.gao = 0x750033E0

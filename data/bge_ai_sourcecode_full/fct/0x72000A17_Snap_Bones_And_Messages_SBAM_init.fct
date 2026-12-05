@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bone;
+object to_dup;
+object to_bone;
+
+OBJ_FlagsIdentitySet(32768, 0);
+AI_TrackChange(1, "Snap_Bones_And_Messages_SBAM_reflex");  // Snap_Bones_And_Messages_SBAM_reflex = 0x72000A18
+AI_CBAdd(OBJ_Me(), 2, "Snap_Bones_And_Messages_SBAM_afterrec");  // Snap_Bones_And_Messages_SBAM_afterrec = 0x72000A19
+COL_ZoneSizeSet(1, cvector(des_f_rayon, des_f_rayon, des_f_rayon));
+COL_ZonePosSet(1, cvector(0, 0, 0));
+COL_ColSetActivationSet(2, -1);
+if (des_dyn_on)
+{
+    DYN_On();
+    DYN_FlagsSet(32768 + 16777216, 0);
+}
+if (OBJ_FlagsIdentityTest(131072))
+{
+    AI_TrackCurStop();
+    returntrack;
+}
+for (ti_bone = des_i_1st_bone + 1; ti_bone < des_i_nb_bones; ti_bone++)
+{
+    to_bone = @des_o_target ANI_CanalObjectGet(ti_bone);
+    if (to_bone == 0)
+    {
+        DBG_TraceString("Pas de bone ici !!! Danger !!! Appelez Matthieu !!!");
+        DBG_TraceInt(ti_bone);
+        DBG_Error("Pas de bone ici !!! Danger !!! Appelez Matthieu !!!");
+    }
+    to_dup = OBJ_Duplicate(@to_bone OBJ_PosGet());
+    @to_dup o_bone = to_bone;
+}
+o_bone = @des_o_target ANI_CanalObjectGet(des_i_1st_bone);
+AI_TrackCurStop();

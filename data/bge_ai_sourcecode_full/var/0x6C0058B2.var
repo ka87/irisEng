@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+network des_n_network_order;  // flags 0x0008
+int des_i_companion;  // flags 0x000A
+private int i_annuler[5];  // flags 0x0009
+
+function track2 = "Zone_CompanionNetwork_nz_init";  // Zone_CompanionNetwork_nz_init = 0x9E003D76

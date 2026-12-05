@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (o_papa)
+{
+    if (!(@o_papa OBJ_FlagsStatusGet() & 1))
+    {
+        return;
+    }
+}
+
+i_indice = 0;
+f_current_nbr = i_nbr[i_indice];
+f_current_speedmax = f_speed_max[i_indice];
+i_indice = 1;
+
+halo = GFX_Add(21);
+GFX_FlagSet(halo, 4, 1);
+GFX_MaterialSet(halo, "SFX_light&smoke.gao", 28);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(halo, 21002, 3.0);
+GFX_Seti(halo, 21101, c_color1);
+GFX_Seti(halo, 21100, 16);
+GFX_Seti(halo, 21103, 1);
+
+AI_TrackCurChange("SFX_Sparkator_sp_go");  // SFX_Sparkator_sp_go = 0x26004CCF

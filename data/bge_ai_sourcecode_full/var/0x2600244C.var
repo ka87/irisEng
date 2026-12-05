@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 3 7 2 4 1 5 6
+
+float f_coef_opacite = 1.0;
+float f_noise = 1000.0;
+float old_factor;
+color old_color;
+int i_after = 1;  // flags 0x0002
+int haloG = -1;
+float haloG_size;
+
+function track2 = "SFX_Sally_AddAno_SFX_go";  // SFX_Sally_AddAno_SFX_go = 0x2600244F

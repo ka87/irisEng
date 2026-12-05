@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+f_sqr_hyllis_rayon = des_hyllis_rayon * des_hyllis_rayon;
+f_sqr_sellen_rayon = des_sellen_rayon * des_sellen_rayon;
+AI_CBAdd(o_enterprise, 2, "Space_limiter_SL_comportement");  // Space_limiter_SL_comportement; Space_limiter_SL_comportement = 0x720062C2
+AI_TrackCurStop();

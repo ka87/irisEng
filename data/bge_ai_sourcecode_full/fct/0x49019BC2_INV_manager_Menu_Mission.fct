@@ -1,0 +1,87 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int sf;
+int sfreport[5];
+int value[5];
+int nb;
+
+i_Menu[0] = 0;
+txt_Menu[0] = txt_Gen + 127;
+i_Menu[1] = 4;
+txt_Menu[1] = txt_Gen + 128;
+nb = 2;
+sfreport[0] = 2164;
+sfreport[1] = 2253;
+sfreport[2] = 1584;
+sfreport[3] = 2312;
+sfreport[4] = 2255;
+value[0] = 70;
+value[1] = 71;
+value[2] = 72;
+value[3] = 74;
+value[4] = 77;
+for (i = 0; i < 5; i++)
+{
+    if (sfreport[i] > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], sfreport[i]);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf)
+    {
+        i_Menu[2 + i] = value[i];
+        txt_Menu[2 + i] = txt_ReportGen + (20 + i);
+        nb++;
+    }
+    else
+    {
+        i_Menu[2 + i] = -1;
+    }
+}
+for (i = 0; i < nb; i++)
+{
+    OBJ_TextSet(20, txt_Menu[i]);
+    if (i == 0)
+    {
+        OBJ_TextInsert(20, 0, "\\p10\\!");
+    }
+    else
+    {
+        if (i == 1)
+        {
+            OBJ_TextInsert(20, 0, "\\p10\\\\a34\\");
+        }
+        else
+        {
+            if (1583 + (i - 2) > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1583 + (i - 2));  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                sf = 0;
+            }
+            if (sf)
+            {
+                OBJ_TextInsert(20, 0, "\\p10\\(");
+            }
+            else
+            {
+                OBJ_TextInsert(20, 0, "\\p10\\ ");
+            }
+        }
+    }
+    OBJ_Text2Text(20, 0, -1, txt_Gen + (255 + i));
+    txt_Menu[i] = txt_Gen + (255 + i);
+    OBJ_TextSet(20, "");
+}
+i_Number = 7;
+i_HasIcon = 1;
+fct_Menu = "INV_manager_Select_Menu_Mission";  // INV_manager_Select_Menu_Mission = 0x49018B76
+fct_Buttons = "INV_manager_Buttons_Mission";  // INV_manager_Buttons_Mission = 0x49018B7A

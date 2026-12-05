@@ -1,0 +1,151 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int k;
+int temp;
+int map;
+int letter;
+int local;
+int hour;
+object o_back;
+
+i = 12;
+if (i_CurSlot == -1)
+{
+    @o_CadreFile OBJ_MorphProgSet(0, 0);
+    @o_CadreFile OBJ_MorphProgSet(1, 1);
+    @o_PhotoText OBJ_TextSet(9, "");
+    @o_PhotoText OBJ_TextSet(10, "");
+    if (i_Mode == 13)
+    {
+        @o_PhotoText OBJ_TextSetExt(20, 2031616 + 1 + 8 + 16 + 32 + 256, txt_MemCard + 28, cvector(0.5, 0.5, 0));
+        for (i = 0; i < 5; i++)
+        {
+            @o_PhotoText OBJ_TextSet(i + 1, "");
+        }
+        @o_PhotoText OBJ_TextFlagSet(12, OBJ_TextFlagGet(i) | 1024);
+    }
+    return;
+}
+@o_CadreFile OBJ_MorphProgSet(1, 0);
+@o_CadreFile OBJ_MorphProgSet(0, i_CurSlot + 1);
+i = 12;
+if (SAVE_DataGet(i_CurSlot, 2) == 0)
+{
+    @o_PhotoText OBJ_TextSet(9, "");
+    @o_PhotoText OBJ_TextSet(10, "");
+    if (i_Mode == 13)
+    {
+        @o_PhotoText OBJ_TextFlagSet(i, OBJ_TextFlagGet(i) | 1024);
+    }
+    return;
+}
+@o_PhotoText OBJ_TextFlagSet(i, @o_PhotoText OBJ_TextFlagGet(i) & ~1024);
+i = 9;
+temp = SAVE_DataGet(i_CurSlot, 3);
+map = 0;
+for (k = 0; k < 100; k++)
+{
+    if (@"univers.oin" i_indice_de_map[k] == temp)  // univers.oin = 0x71003FF9
+    {
+        map = k;
+        break;
+    }
+}
+@o_PhotoText OBJ_TextSet(i, txt_RealMapName + map);
+@o_PhotoText OBJ_TextPageSet(i, 0, -1, 2, -1);
+@o_PhotoText OBJ_TextSizeSet(i, 0, -1, cvector(-1, 0, 0));
+i = 10;
+@o_PhotoText OBJ_TextSet(i, txt_Gen + 221);
+temp = SAVE_DataGet(i_CurSlot, 13);
+if (temp == 0)
+{
+    temp = 5 * 60 + 27 * 60 + 12;
+}
+j = MATH_Modulo(temp, 60);
+temp = temp - j / 60;
+local = MATH_Modulo(temp, 60);
+hour = temp - local / 60;
+@o_PhotoText OBJ_TextFloatInsert(i, -19, j, 0);
+if (j < 10)
+{
+    @o_PhotoText OBJ_TextInsert(i, -19, ":0");
+}
+else
+{
+    @o_PhotoText OBJ_TextInsert(i, -19, ":");
+}
+@o_PhotoText OBJ_TextFloatInsert(i, -19, local, 0);
+if (local < 10)
+{
+    @o_PhotoText OBJ_TextInsert(i, -19, ":0");
+}
+else
+{
+    @o_PhotoText OBJ_TextInsert(i, -19, ":");
+}
+@o_PhotoText OBJ_TextFloatInsert(i, -19, hour, 0);
+if (hour < 10)
+{
+    @o_PhotoText OBJ_TextInsert(i, -19, "0");
+}
+@o_PhotoText OBJ_TextInsert(i, -1, " \\n");
+@o_PhotoText OBJ_TextInsert(i, -1, txt_Gen + 84);
+@o_PhotoText OBJ_TextInsert(i, -1, " \\n");
+for (k = 0; k < 16; k++)
+{
+    temp = SAVE_DataGet(i_CurSlot, k + 100);
+    map = @o_PhotoText OBJ_TextLength(i);
+    @o_PhotoText OBJ_TextInsert(i, -1, " ");
+    if (temp < 26)
+    {
+        letter = temp + 65;
+        if (letter == 73)
+        {
+            letter = 43;
+        }
+        if (letter == 79)
+        {
+            letter = 92;
+        }
+    }
+    else
+    {
+        if (temp < 52)
+        {
+            letter = temp + 71;
+            if (letter == 108)
+            {
+                letter = 38;
+            }
+        }
+        else
+        {
+            if (temp < 62)
+            {
+                letter = temp - 4;
+                if (letter == 48)
+                {
+                    letter = 47;
+                }
+            }
+            else
+            {
+                if (temp == 62)
+                {
+                    letter = 63;
+                }
+                else
+                {
+                    letter = 33;
+                }
+            }
+        }
+    }
+    @o_PhotoText OBJ_TextCharSet(i, map, letter);
+}
+@o_PhotoText OBJ_TextSizeSet(i, 0, -1, cvector(-1, 0, 0));
+@o_PhotoText OBJ_TextAlign(i, 0, -1, 0);

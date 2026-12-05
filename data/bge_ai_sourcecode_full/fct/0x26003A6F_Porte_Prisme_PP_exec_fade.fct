@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_color_rouge = MATH_FloatBlend(f_color_rouge, f_color_rouge_tgt, f_color_speed * TIME_GetDt());
+f_color_vert = MATH_FloatBlend(f_color_vert, f_color_vert_tgt, f_color_speed * TIME_GetDt());
+f_color_bleu = MATH_FloatBlend(f_color_bleu, f_color_bleu_tgt, f_color_speed * TIME_GetDt());
+f_color_rouge_C = MATH_FloatBlend(f_color_rouge_C, f_color_rouge_tgt_C, f_color_speed_C * TIME_GetDt());
+f_color_vert_C = MATH_FloatBlend(f_color_vert_C, f_color_vert_tgt_C, f_color_speed_C * TIME_GetDt());
+f_color_bleu_C = MATH_FloatBlend(f_color_bleu_C, f_color_bleu_tgt_C, f_color_speed_C * TIME_GetDt());

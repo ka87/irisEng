@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 9 14 5 3 12 10 7 13 15 2 1 16 8 17 11 4 6
+
+float des_bras = 1.401298464324817e-45;  // flags 0x0002
+private object des_papa;
+private int GFX_Halo[5];
+private int GFX_Halo_Bras = -1;
+private int GFX_Part = -1;
+private int i_nb_rebond;
+private int i_global_tresh_alpha;
+private int i_flag_dyn_on;
+private float f_time_start;
+private float f_local_tresh_alpha = 255.0;
+private object o_bras;
+private object o_avant_bras;
+private object o_main;
+private object o_gmat_gao;
+private int des_i_numbones = 3;  // flags 0x0009
+private object ao_obj[3];
+private float af_lenos[3];
+
+function track0 = "PNJ_Spectre_bras_PNJ_Spectre_Bras_init";  // PNJ_Spectre_bras_PNJ_Spectre_Bras_init = 0x72005508

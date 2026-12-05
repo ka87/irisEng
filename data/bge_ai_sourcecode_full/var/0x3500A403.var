@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+private object des_o_Line[10] = ("Cine_Ecran_ligne01.gao", "Cine_Ecran_ligne02.gao", "Cine_Ecran_ligne03.gao", "Cine_Ecran_ligne04.gao", nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0005; Cine_Ecran_ligne01.gao = 0x3500A3FA; Cine_Ecran_ligne02.gao = 0x3500A3E9; Cine_Ecran_ligne03.gao = 0x3500A3EA; Cine_Ecran_ligne04.gao = 0x3500A3EB
+private float des_af_Time[50] = (0.0, 1.0, 1.100000023841858, 1.5, 1.600000023841858, 2.0, 2.0999999046325684, 4.0, -3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x000B
+reinit vector des_AxeDefilement = cvector(0.0, 0.0, 0.25);  // flags 0x0022
+reinit private int des_ai_Pos[50] = (32, 1001, 32, 1001, 32, 1001, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x002B
+save reinit private int des_i_NbLine = 4;
+saveal private key des_k_Text = "<unresolved:0x3500A3FE>";  // flags 0x0047
+int des_i_Text = 2;

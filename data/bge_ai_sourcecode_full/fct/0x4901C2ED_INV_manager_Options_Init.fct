@@ -1,0 +1,119 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int n;
+int helper;
+float f_TextPosY;
+vector pos;
+
+IO_SetControlSubmode(8);
+@o_CadreSound OBJ_MorphProgSet(12, 1);
+i_Mode = 17;
+i_MailCur = -1;
+i_SpiralState = -1;
+f_Timer = 10000;
+f_RepeatTime = 0;
+i_must_zero_joy = 1;
+i_Send_State = -1;
+j = 0;
+while (j < 16 - 1)
+{
+    if (ao_Case[j] != 0)
+    {
+        @ao_Case[j] OBJ_FlagInvisibleSet(1);
+    }
+    j++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+for (j = 2; j <= 12; j++)
+{
+    OBJ_TextFlagSet(j, OBJ_TextFlagGet(j) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+OBJ_TextFlagSet(13, 20);
+OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+push(0);
+push(-1);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+@o_PhotoText OBJ_TextReset();
+o_Camera = ao_Camera[7];
+@o_Camera VIEW_AssignObject(0);
+VIEW_FocaleSet(0, 1);
+f_OptionsSaveVol = @"univers.oin" f_volume_inventaire[0];  // univers.oin = 0x71003FF9
+i_OptionsSave = @"univers.oin" i_INV_OptionsFlags;  // univers.oin = 0x71003FF9
+i_OptionsSaveModeAudio = ConsoleSpecificOption(1);
+i_OptionsSaveModeVideo = ConsoleSpecificOption(16);
+i_OptionsSaveMouseSensitivity = @"univers.oin" tmp_save_pour_pas_killer_les_[2];  // univers.oin = 0x71003FF9
+for (i = 0; i < 10; i++)
+{
+    ai_Options[i] = 0;
+}
+n = 0;
+n = 1;
+if (i_ModeValue == 0)
+{
+    ai_Options[0] = 8;
+}
+i = ConsoleSpecificOption(4);
+if (i != -1)
+{
+    ai_Options[n] = 4;
+    n++;
+}
+ai_Options[n] = 5;
+n++;
+if (i_ModeValue == 0)
+{
+    ai_Options[n] = 1;
+    n++;
+    ai_Options[n] = 2;
+    n++;
+}
+if (i_ModeValue == 0)
+{
+    ai_Options[n] = 8;
+    n++;
+    ai_Options[5] = 102;
+}
+else
+{
+    ai_Options[4] = 102;
+}
+if (i_ModeValue == 0)
+{
+    i_OptionsCur = 0;
+}
+else
+{
+    i_OptionsCur = 1;
+}
+AI_Execute("INV_manager_Options_Display");  // INV_manager_Options_Display = 0x49028D88
+@o_PhotoText OBJ_TextSet(23, txt_Gen + 53);
+@o_PhotoText OBJ_TextPageSet(23, 0, -1, 1, -1);
+@o_PhotoText OBJ_TextSetExt(23, 1441792 + 22, "", cvector(0.95, 0.18, 0));
+f_TextPosY = @o_PhotoText OBJ_TextSizeGet(23, 0, -1).x + 0.03;
+@o_CadreSound OBJ_MorphProgSet(1, f_TextPosY);
+if (i_OptionsCur != -1)
+{
+    @o_CadreSound OBJ_MorphProgSet(0, i_OptionsCur + 1);
+    helper = 116;
+    if (ai_Options[i_OptionsCur] == 4 || ai_Options[i_OptionsCur] == 8)
+    {
+        helper = 115;
+    }
+    pos = @o_PhotoText OBJ_TextPivotGet(i_OptionsCur - i_OptionsFirst);
+    pos.x -= 0.05;
+    @o_PhotoText OBJ_TextSetExt(21, 1507328 + 22, txt_Gen + helper, pos);
+}
+AI_TrackCurChangeNow("INV_manager_Options_Loop");  // INV_manager_Options_Loop = 0x4901C2EC

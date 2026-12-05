@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_On();
+DYN_FlagsSet(4, 0);
+f_time = TIME_Get();
+OBJ_TextFloatSet(1, i_life, 0);
+OBJ_TextSizeSet(1, 0, -1, cvector(-1.0, 0, 0));
+AI_TrackCurChangeNow("SFX_JaugeEnnemi_jauge_comportement");  // SFX_JaugeEnnemi_jauge_comportement = 0x720005D4

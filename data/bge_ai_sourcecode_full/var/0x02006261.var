@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+int des_triche_aircraft_status = 2;  // flags 0xBE6A
+color WTR_water_color = 0x001D3625;  // flags 0x406B
+color WTR_sky_color = 0x000B425E;
+int des_SF_a_mettre_a_1[10] = (3349, 3350, 3359, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBE6A
+int i_PLAN_liste_des_SF[31] = (588, 589, 590, 591, 594, 592, 595, 596, 598, 599, 600, 601, 603, 602, 604, 605, 606, 607, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x406B
+float SND_FX_Pourcentage = 0.44999998807907104;
+float WTR_Tiling = 0.03999999910593033;  // flags 0x3FDC
+float WTR_Speed = 0.4000000059604645;  // flags 0x406B
+color i_Ambiant = 0xFF243945;
+color i_Ambiant2 = 0xFF243945;  // flags 0xBE6A
+color WTR_bottom_color = 0x00111B16;  // flags 0x406B
+float WTR_Waves_Height = 0.07999999821186066;
+float sfx_contrast = 0.5099999904632568;  // flags 0x3FDC
+float WTR_Water_Height = -1.5;  // flags 0x406B
+object o_PLAN_liste_des_zones[31] = ("DEC_0_MAP.gao", "WP_CartePiece_40.gao", "WP_CartePiece_41.gao", "LD_C_ZON_OT_ChangeStatus_HH.gao", "WP_CarteChangeEtage_42.gao", "WP_CarteChangeEtage_43.gao", "WP_CartePiece_46.gao", "WP_CartePiece_47.gao", "WP_CarteChangeEtage_49.gao", "WP_CartePiece_50.gao", "WP_CartePiece_51.gao", "WP_CartePiece_52.gao", "ES_CheckPoint_G.gao", "WP_CartePiece_53.gao", "WP_CarteChangeEtage_55.gao", "WP_CartePiece_56.gao", "WP_CarteChangeEtage_56.gao", "WP_CartePiece_58.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // DEC_0_MAP.gao = 0x020061D5; WP_CartePiece_40.gao = 0x49027547; WP_CartePiece_41.gao = 0x49027548; LD_C_ZON_OT_ChangeStatus_HH.gao = 0x02006991; WP_CarteChangeEtage_42.gao = 0x49027549; WP_CarteChangeEtage_43.gao = 0x4902754C; WP_CartePiece_46.gao = 0x4902754F; WP_CartePiece_47.gao = 0x49027550; WP_CarteChangeEtage_49.gao = 0x49027554; WP_CartePiece_50.gao = 0x49027557; WP_CartePiece_51.gao = 0x49027558; WP_CartePiece_52.gao = 0x49027559; ES_CheckPoint_G.gao = 0x0200651A; WP_CartePiece_53.gao = 0x4902755A; WP_CarteChangeEtage_55.gao = 0x4902755B; WP_CartePiece_56.gao = 0x4902755E; WP_CarteChangeEtage_56.gao = 0x49027560; WP_CartePiece_58.gao = 0x49027563
+int des_numero_de_l_entree = 24;  // flags 0x3FDC
+float sfx_Fog_near = 1.2000000476837158;  // flags 0x406B
+int des_triche_peyj_status = 2;
+float sfx_brightness = 0.49000000953674316;  // flags 0xBE6A
+float sfx_Fog_far = 8.0;  // flags 0x406B
+float WTR_Wave_dir = 0.20000000298023224;

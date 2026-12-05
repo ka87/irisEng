@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!o_actor_a_detecter)
+{
+    DBG_Error("Il faut un acteur: o_actor_a_detecter");
+}
+ai_compagnon_qui_agit[0] = i_Peyj_vala;
+ai_compagnon_qui_agit[1] = i_Mili_vala;
+ai_compagnon_qui_agit[2] = i_Domz_vala;
+ai_compagnon_qui_agit[3] = i_XB25_vala;
+ai_compagnon_qui_agit[4] = i_XB26_vala;
+i_replique_limite = MATH_RandInt(0, 5);
+if (i_cancel_vala)
+{
+    f_time_attente = -1;
+}
+AI_TrackCurChangeNow("Zone_OrdreVala_zov_init");  // Zone_OrdreVala_zov_init = 0x9E003DCD

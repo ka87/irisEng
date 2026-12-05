@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+float des_f_halo_radius = 10.0;  // flags 0x2210
+float des_f_angle = 130.0;  // flags 0xCCED
+vector des_v_gravity = cvector(0.0, 0.0, -5.0);  // flags 0x4455
+int des_i_nb = 20;  // flags 0xEFDD
+float des_f_life_time_min = 0.5;  // flags 0xA98A
+int des_halo = 1;  // flags 0xDDCD
+float des_f_life_time_max = 0.6000000238418579;  // flags 0x8BA7
+vector des_v_pos_alea_min = cvector(-0.4, 0.4, 0.0);  // flags 0xFFEE
+object des_o_actor_capa = "WP_signal01.gao";  // flags 0xBBCC; WP_signal01.gao = 0x59002304
+float des_f_friction = 0.949999988079071;
+float des_f_length_multiplifier = 3.0;  // flags 0xDDA9
+float des_f_speed_min = 30.0;  // flags 0xB8DD
+color des_c_color_1 = 0x0006E1FF;  // flags 0xB8ED
+float des_f_speed_max = 40.0;  // flags 0x2053
+color des_c_color_2 = 0x0006E1FF;  // flags 0xFEFF
+int des_axe = 2;  // flags 0xDEBC
+float des_f_epaisseur = 1.0;  // flags 0xEEEE
+float des_f_halo_extrude = 25.0;

@@ -1,0 +1,199 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+vector tv_offset;
+int ti_test;
+
+OBJ_Me().des_object2 = 0;
+current_pm_mode = 24;
+current_pm_priority = 40;
+@o_module_PlugMainG OBJ_RestoreInitMatrix();
+if (o_objet_en_main_AP)
+{
+    i_app_photo_must_desapear = 1;
+}
+i_abort_mdisk = 0;
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+if (@o_take_put_oriente OBJ_CustomBitsGet() != 203 << 8)
+{
+    tv_offset = @o_take_put_oriente OBJ_PosGet() - OBJ_PosGet();
+    if (MATH_VecDotProduct(OBJ_SightGet(), MATH_VecNormalize(tv_offset)) < -0.258819)  // gold's constant; -cos 75 degrees rounded, not the nearest float
+    {
+        ACT_ActionSet(116);
+        meta (!ACT_ActionFinished())
+        {
+        }
+    }
+}
+old_pm_mode = current_pm_mode;
+i_anim_attente = 176;
+f_takeput_scale_target = 1;
+if (i_PP_Action1)
+{
+    ACT_ActionSet(i_PP_Action1);
+    meta (!ACT_ActionFinished() && !i_abort_mdisk)
+    {
+        if (@o_take_put_oriente OBJ_CustomBitsGet() != 203 << 8)
+        {
+            OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_take_put_oriente OBJ_PosGet() - OBJ_PosGet(), 8 * TIME_GetDt()), cvector(0, 0, 1));
+        }
+        if (!i_abort_mdisk && i_abort_mdisk_flag && IO_ButtonJustPressed(0))
+        {
+            i_abort_mdisk = 1;
+        }
+    }
+    o_objet_en_main = @o_take_put_on OBJ_Duplicate(OBJ_PosGet());
+    if (@o_objet_en_main OBJ_FlagsIdentityTest(32) && @o_objet_en_main AI_IsModel("<0x9E001C44>"))
+    {
+        if (@o_objet_en_main g_int_0 == 2)
+        {
+            @o_objet_en_main OBJ_DrawMaskSet(8, 0);
+        }
+    }
+    @o_objet_en_main OBJ_FlagInactiveSet(1);
+    i_takeput_blendversactor_mode = 0;
+    f_takeput_scale = 0;
+}
+ACT_ActionSet(i_PP_Action2);
+meta (!ACT_ActionFinished() && !i_abort_mdisk)
+{
+    if (@o_take_put_oriente OBJ_CustomBitsGet() != 203 << 8)
+    {
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_take_put_oriente OBJ_PosGet() - OBJ_PosGet(), 8 * TIME_GetDt()), cvector(0, 0, 1));
+    }
+    if (!i_abort_mdisk && i_abort_mdisk_flag && IO_ButtonJustPressed(0))
+    {
+        i_abort_mdisk = 1;
+    }
+}
+f_time = TIME_Get();
+f_takeput_meta_time = -1;
+ACT_ActionSet(i_PP_Action3);
+meta (!ACT_ActionFinished())
+{
+    if (i_takeput)
+    {
+        if (f_takeput_meta_time == -1)
+        {
+            if (i_takeput_objet != -569)
+            {
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = 1;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = OBJ_SightGet();
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = -1;
+                tm_msg.msg_float2 = 1000;
+                @o_action_collide MSG_Send(tm_msg);
+                SND_RequestPlay(51, -1);
+            }
+            if (i_takeput_objet != 666)
+            {
+                o_objet_en_main = @o_take_put_on OBJ_Duplicate(@o_take_put_on OBJ_PosGet());
+                @o_objet_en_main OBJ_FlagInactiveSet(1);
+            }
+            f_takeput_scale = 1;
+            i_takeput_blendversactor_mode = 2;
+            f_takeput_meta_time = TIME_Get();
+        }
+        else
+        {
+            if (TIME_Elapsed(f_takeput_meta_time, 0.2))
+            {
+                if (TIME_Elapsed(f_takeput_meta_time, f_takeput_tempo))
+                {
+                    f_takeput_scale_target = 0;
+                }
+                else
+                {
+                    i_takeput_blendversactor_mode = 0;
+                }
+            }
+        }
+    }
+    else
+    {
+        if (!i_abort_mdisk && i_abort_mdisk_flag && IO_ButtonJustPressed(0))
+        {
+            i_abort_mdisk = 1;
+        }
+        if (f_takeput_meta_time == -1)
+        {
+            i_takeput_blendversactor_mode = 1;
+            f_takeput_meta_time = TIME_Get();
+        }
+        else
+        {
+            if (o_objet_en_main && (TIME_Elapsed(f_takeput_meta_time, 0.2) || i_abort_mdisk))
+            {
+                if (!i_take_put_posset)
+                {
+                    OBJ_Me().des_object2 = o_objet_en_main;
+                }
+                else
+                {
+                    @o_objet_en_main OBJ_Destroy();
+                    tm_msg.msg_id = 37;
+                    tm_msg.msg_sender = OBJ_Me();
+                    tm_msg.msg_gao = 0;
+                    tm_msg.msg_int1 = 1;
+                    tm_msg.msg_int2 = 0;
+                    tm_msg.msg_vec1 = OBJ_SightGet();
+                    tm_msg.msg_vec2 = OBJ_PosGet();
+                    tm_msg.msg_float1 = -2;
+                    tm_msg.msg_float2 = 1000;
+                    @o_action_collide MSG_Send(tm_msg);
+                }
+                o_objet_en_main = 0;
+            }
+        }
+    }
+}
+if (i_PP_Action4)
+{
+    if (o_objet_en_main)
+    {
+        @o_objet_en_main OBJ_Destroy();
+    }
+    o_objet_en_main = 0;
+    if ((i_takeput_objet >= 0 && i_takeput_objet < 50) || i_takeput_objet >= 1100)
+    {
+        if (i_takeput_objet == 28 || (i_takeput_objet == 14 || (i_takeput_objet == 21 || i_takeput_objet == 11)))
+        {
+            if (1100 + i_takeput_objet > 0)
+            {
+                ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 1100 + i_takeput_objet);  // univers.oin = 0x71003FF9
+            }
+        }
+        if (1100 + i_takeput_objet > 0)
+        {
+            ti_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1100 + i_takeput_objet);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_test = 0;
+        }
+        if (!ti_test || i_takeput_objet >= 1100)
+        {
+            @"INV_manager.gao" i_SelObject = i_takeput_objet;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" i_OpeningMode = 2;  // INV_manager.gao = 0x4900FDB4
+            @"GST_Board_panel.gao" OBJ_CapaSet(4096, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        }
+    }
+    if (i_PP_Action4 != 0xFFFFFFFF)
+    {
+        ACT_ActionSet(i_PP_Action4);
+        meta (!ACT_ActionFinished() && MATH_VecNullToler(IO_JoyGetMove(), 0.35))
+        {
+        }
+    }
+}
+AI_TrackCurChangeNow(f_cur_root_function);
+return;

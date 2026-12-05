@@ -1,0 +1,125 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int obj[50];
+int i;
+int j;
+int nombre;
+int status;
+int valid;
+int max;
+int grise;
+int numobj;
+int equip;
+
+if (i_SelPerso == -1 || i_SelPerso >= 12)
+{
+    return;
+}
+for (i = 0; i < 50; i++)
+{
+    obj[i] = 1;
+}
+if (i_SelPerso == 8)
+{
+    obj[5] = 0;
+    obj[0] = 0;
+    obj[45] = 0;
+    obj[34] = 0;
+    obj[27] = 0;
+    obj[4] = 0;
+    obj[10] = 0;
+}
+else
+{
+    if (i_SelPerso == 0)
+    {
+        obj[5] = 0;
+        obj[29] = 0;
+        obj[1] = 0;
+    }
+    else
+    {
+        if (i_SelPerso == 1)
+        {
+            obj[5] = 0;
+            obj[35] = 0;
+            obj[25] = 0;
+        }
+        else
+        {
+            if (i_SelPerso == 10)
+            {
+                obj[5] = 0;
+                obj[42] = 0;
+                obj[41] = 0;
+                obj[42] = 0;
+                obj[38] = 0;
+                obj[36] = 0;
+                obj[40] = 0;
+            }
+            else
+            {
+                if (i_SelPerso == 9)
+                {
+                    obj[5] = 0;
+                    obj[12] = 0;
+                    obj[43] = 0;
+                }
+            }
+        }
+    }
+}
+j = 0;
+max = @"univers.oin" Perso_ID_inventaire_max[i_SelPerso];  // univers.oin = 0x71003FF9
+if (i_Mode == 22)
+{
+    i_SubMode = 0;
+    for (i = 0; i < 50; i++)
+    {
+        numobj = ai_ObjectOrder[i];
+        if (numobj == -1)
+        {
+            break;
+        }
+        if (obj[numobj] && @"univers.oin" objet_inventaire[i_SelPerso][numobj])  // univers.oin = 0x71003FF9
+        {
+            i_SubMode += @"univers.oin" objet_inventaire[i_SelPerso][numobj];  // univers.oin = 0x71003FF9
+        }
+    }
+    return;
+}
+for (i = 0; i < 50; i++)
+{
+    numobj = ai_ObjectOrder[i];
+    if (numobj == -1)
+    {
+        break;
+    }
+    if (obj[numobj] && @"univers.oin" objet_inventaire[i_SelPerso][numobj])  // univers.oin = 0x71003FF9
+    {
+        txt_Menu[j] = txt_Object + numobj;
+        if (@"univers.oin" objet_inventaire[i_SelPerso][numobj] > 1)  // univers.oin = 0x71003FF9
+        {
+            OBJ_TextSet(20, txt_Menu[j]);
+            OBJ_TextFloatInsert(20, -1, @"univers.oin" objet_inventaire[i_SelPerso][numobj], 0);  // univers.oin = 0x71003FF9
+            OBJ_Text2Text(20, 0, -1, txt_Gen + (255 + j));
+            txt_Menu[j] = txt_Gen + (255 + j);
+            OBJ_TextSet(20, "");
+        }
+        i_Menu[j] = numobj;
+        j++;
+    }
+}
+i_Number = j;
+if (i_Number < 7)
+{
+    for (j = i_Number; j < 7; j++)
+    {
+        i_Menu[j] = -1;
+    }
+}
+i_HasIcon = 1;
+fct_Menu = "INV_manager_Select_Menu_Object";  // INV_manager_Select_Menu_Object = 0x4900FE47
+fct_Buttons = "INV_manager_Buttons_Object";  // INV_manager_Buttons_Object = 0x4900FECE

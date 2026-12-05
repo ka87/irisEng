@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 65535);
+if (des_i_ForceIfSF && des_i_SF)
+{
+    OBJ_CapaSet(256, 0);
+}
+if (des_o_acteur_teste)
+{
+    AI_TrackCurChangeNow("Detecteur_PAF_paf_detecte_ultra");  // Detecteur_PAF_paf_detecte_ultra = 0x35009598
+}
+else
+{
+    AI_TrackCurChangeNow("Detecteur_PAF_paf_detecte");  // Detecteur_PAF_paf_detecte = 0x350093F5
+}

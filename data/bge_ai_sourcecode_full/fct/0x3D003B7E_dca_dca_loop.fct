@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+if (i_idhalo == -1)
+{
+    i_idhalo = GFX_Add(21);
+    GFX_FlagSet(i_idhalo, 4, 1);
+    GFX_MaterialSet(i_idhalo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(i_idhalo, 21000, des_f_Radius);
+    GFX_Setf(i_idhalo, 21002, des_f_Offset);
+    GFX_Setf(i_idhalo, 21003, 5);
+    GFX_Setf(i_idhalo, 21004, des_f_Extrude);
+    GFX_Setf(i_idhalo, 21006, des_f_Angle);
+    GFX_Seti(i_idhalo, 21101, des_c_color);
+    GFX_Seti(i_idhalo, 21104, des_i_Number);
+    OBJ_FlagsControlSet(268435456, 0);
+    GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+    f_rand1 = MATH_RandFloat(0.4, 0.8);
+    f_rand2 = MATH_RandFloat(0.4, 0.8);
+}
+tv_temp = cvector(0, 0, 1);
+tv_temp.x = MATH_Sin(TIME_Get() * f_rand1);
+tv_temp.y = MATH_Sin(TIME_Get() * f_rand2);
+tv_temp.x *= 0.25;
+tv_temp.y *= 0.25;
+MATH_VecSetNormalize(tv_temp);
+GFX_Setv(i_idhalo, 21201, tv_temp);

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_overlap_actor;
+vector tv_offset;
+
+to_overlap_actor = pop();
+if (!DYN_SpeedGet())
+{
+    return;
+}
+tv_offset = @to_overlap_actor OBJ_PosGet() - OBJ_PosGet();
+tv_offset.z = 0;
+MATH_VecSetNorm(tv_offset, 1);
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_offset, 0.2 * (TIME_GetDt() * 30)), cvector(0, 0, 1.0));

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int i_mode_ON = 1;
+object o_object_to_inform = "LD_OBJ_passerelle_1.gao";  // flags 0x0B87; LD_OBJ_passerelle_1.gao = 0x9E005BF7
+object o_father_watch_child = "LD_OBJ_passerelle_1.gao";  // flags 0x0B68; LD_OBJ_passerelle_1.gao = 0x9E005BF7
+float f_largeur = 4.0;
+object o_snap[10] = ("LD_OBJ_passerelle_1_AideTir2.gao", "LD_OBJ_passerelle_1_AideTir1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_OBJ_passerelle_1_AideTir2.gao = 0x9E005BF9; LD_OBJ_passerelle_1_AideTir1.gao = 0x9E005C06
+int i_SF_inactive = 2717;  // flags 0x3F00
+object o_childs[10] = ("PNJ_Sparazite_01.gao", "PNJ_Sparazite_02.gao", "PNJ_Sparazite_05.gao", "PNJ_Sparazite_04.gao", "PNJ_Cine_Sparazite_01.gao", "PNJ_Cine_Sparazite_03.gao", nobody, nobody, nobody, nobody);  // PNJ_Sparazite_01.gao = 0x020012FD; PNJ_Sparazite_02.gao = 0x02001302; PNJ_Sparazite_05.gao = 0x02001348; PNJ_Sparazite_04.gao = 0x0200134D; PNJ_Cine_Sparazite_01.gao = 0x02002FCD; PNJ_Cine_Sparazite_03.gao = 0x02002FC8

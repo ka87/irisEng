@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private vector des_v_sight = cvector(0.0, 0.0, 1.5);
+int des_i_mode = 1;  // flags 0x0002
+object des_o_actor_sight = "LD_DEC_porte_secrete.gao";  // LD_DEC_porte_secrete.gao = 0xC100AAD6
+private int des_i_user_to_mario;
+int des_i_cut_enter = 1;  // flags 0x000A
+int des_i_test_ground;

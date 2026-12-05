@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_altitude;
+float tf_coef_altitude;
+vector tv_my_pos;
+vector tv_temp;
+
+tf_altitude = f_Z_max - OBJ_PosGet().z;
+if (f_Z_Offset > tf_altitude)
+{
+    tf_coef_altitude = 1 - (tf_altitude / f_Z_Offset);
+    tf_coef_altitude = MATH_FloatLimit(tf_coef_altitude, 0, 1.0);
+    f_coef_vertical_strafe = MATH_FloatMin(f_coef_vertical_strafe, f_coef_vertical_strafe * (1 - tf_coef_altitude));
+    tv_temp = MATH_VecBlendRotate(cvector(0, 0, 1), v_hor_sight, tf_coef_altitude);
+    if (v_new_sight.z > tv_temp.z)
+    {
+        v_new_sight = tv_temp;
+        if (i_flag_vrille_on)
+        {
+            v_new_banking = MATH_VecCrossProduct(v_new_sight, OBJ_HorizonGet());
+        }
+        else
+        {
+            v_new_banking = MATH_VecCrossProduct(v_new_sight, v_hor_horizon);
+            v_new_sight = MATH_VecCrossProduct(v_hor_horizon, v_new_banking);
+            v_new_sight = v_new_sight;
+        }
+    }
+}

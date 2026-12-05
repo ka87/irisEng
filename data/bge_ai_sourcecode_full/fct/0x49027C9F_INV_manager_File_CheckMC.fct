@@ -1,0 +1,351 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int i_message;
+vector v_pos;
+int button[8];
+
+if (i_CheckState == 1)
+{
+    i_message = 0;
+    MC_result = SAVE_GetCardStatus(MC_slot, MC_button[0]);
+    if (MC_result == 304)
+    {
+        i_message = 20;
+    }
+    else
+    {
+        if (MC_result == 2)
+        {
+            i_message = 41;
+        }
+        else
+        {
+            if (MC_result == 3)
+            {
+                i_message = 42;
+            }
+            else
+            {
+                if (MC_result == 4)
+                {
+                    i_message = 43;
+                }
+                else
+                {
+                    if (MC_result == 5)
+                    {
+                        i_message = 44;
+                    }
+                    else
+                    {
+                        if (MC_result == 7)
+                        {
+                            i_message = 45;
+                        }
+                        else
+                        {
+                            if (MC_result == 705)
+                            {
+                                i_message = 37;
+                            }
+                            else
+                            {
+                                if (MC_result == 704)
+                                {
+                                    i_message = 38;
+                                }
+                                else
+                                {
+                                    if (MC_result == 602)
+                                    {
+                                        i_message = 33;
+                                    }
+                                    else
+                                    {
+                                        if (MC_result == 405)
+                                        {
+                                            i_message = 29;
+                                        }
+                                        else
+                                        {
+                                            if (MC_result == 308)
+                                            {
+                                                if (MC_Overwrite)
+                                                {
+                                                    i_message = 52;
+                                                }
+                                                else
+                                                {
+                                                    i_message = 26;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                if (MC_result == 302)
+                                                {
+                                                    i_message = 24;
+                                                }
+                                                else
+                                                {
+                                                    if (MC_result == 301)
+                                                    {
+                                                        i_message = 23;
+                                                    }
+                                                    else
+                                                    {
+                                                        if (MC_result == 310)
+                                                        {
+                                                            i_message = 20;
+                                                            MC_button[0] = 3;
+                                                            MC_button[1] = 0;
+                                                            MC_button[3] = 6;
+                                                            MC_button[2] = 0;
+                                                            MC_button[0 + 4] = 24;
+                                                            MC_button[3 + 4] = 26;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (i_message == 38)
+    {
+        @o_PhotoText OBJ_TextSetExt(20, 2031616 + 25 + 32 + 256, txt_MemCard + i_message, cvector(0.5, 0.85, 0));
+        @o_PhotoText OBJ_TextFlagSet(11, 1024);
+        @o_PhotoText OBJ_TextFlagSet(12, 1024);
+        for (local_int_38 = 1; local_int_38 <= 5; local_int_38++)
+        {
+            @o_PhotoText OBJ_TextColorSet(local_int_38, 0, -1, 0xFF4F4F4F);
+        }
+        f_Timer = 1;
+        i_CheckState = 11;
+    }
+    else
+    {
+        @o_PhotoText OBJ_TextSet(20, txt_MemCard + i_message);
+        if (MC_button[0] || MC_button[1] || MC_button[2] || MC_button[3])
+        {
+            @o_PhotoText OBJ_TextInsert(20, -1, " \\n \\n");
+            if (MC_button[1])
+            {
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\2 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[1] - 1));
+            }
+            if (MC_button[0])
+            {
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\0 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[0] - 1));
+            }
+            if (MC_button[2])
+            {
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\1 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[2] - 1));
+            }
+            if (MC_button[3])
+            {
+                if (MC_button[3] == 7)
+                {
+                    @o_PhotoText OBJ_TextInsert(20, -1, " \\n");
+                }
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\3 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[3] - 1));
+            }
+        }
+        @o_PhotoText OBJ_TextSetExt(20, 1441792 + 524288 + 25 + 32 + 256, "", cvector(0.5, 0.85, 0));
+        @o_PhotoText OBJ_TextAlign(20, 0, -1, 1);
+        for (local_int_38 = 1; local_int_38 <= 5; local_int_38++)
+        {
+            @o_PhotoText OBJ_TextColorSet(local_int_38, 0, -1, 0xFF4F4F4F);
+        }
+        @o_PhotoText OBJ_TextFlagSet(11, 1024);
+        @o_PhotoText OBJ_TextFlagSet(12, 1024);
+        i_CheckState = 2;
+    }
+    return;
+}
+if (i_CheckState == 2)
+{
+    i = SAVE_GetCardStatus(MC_slot, button[0]);
+    if (i == 310)
+    {
+        MC_result = 310;
+        i_message = 20;
+        MC_button[0] = 3;
+        MC_button[1] = 0;
+        MC_button[3] = 6;
+        MC_button[2] = 0;
+        MC_button[0 + 4] = 24;
+        MC_button[3 + 4] = 26;
+        @o_PhotoText OBJ_TextSet(20, txt_MemCard + i_message);
+        if (MC_button[0] || MC_button[1] || MC_button[2] || MC_button[3])
+        {
+            @o_PhotoText OBJ_TextInsert(20, -1, " \\n \\n");
+            if (MC_button[1])
+            {
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\2 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[1] - 1));
+            }
+            if (MC_button[0])
+            {
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\0 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[0] - 1));
+            }
+            if (MC_button[2])
+            {
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\1 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[2] - 1));
+            }
+            if (MC_button[3])
+            {
+                if (MC_button[3] == 7)
+                {
+                    @o_PhotoText OBJ_TextInsert(20, -1, " \\n");
+                }
+                @o_PhotoText OBJ_TextInsert(20, -1, " \\p16\\3 ");
+                @o_PhotoText OBJ_TextInsert(20, -1, txt_MemCard + (10 + MC_button[3] - 1));
+            }
+        }
+        @o_PhotoText OBJ_TextSetExt(20, 1441792 + 524288 + 25 + 32 + 256, "", cvector(0.5, 0.85, 0));
+        @o_PhotoText OBJ_TextAlign(20, 0, -1, 1);
+        for (local_int_38 = 1; local_int_38 <= 5; local_int_38++)
+        {
+            @o_PhotoText OBJ_TextColorSet(local_int_38, 0, -1, 0xFF4F4F4F);
+        }
+        @o_PhotoText OBJ_TextFlagSet(11, 1024);
+        @o_PhotoText OBJ_TextFlagSet(12, 1024);
+    }
+    i_message = 0;
+    if (MC_button[0] && IO_ButtonJustPressed(0))
+    {
+        i_message = MC_button[0 + 4];
+    }
+    if (MC_button[1] && IO_ButtonJustPressed(2))
+    {
+        i_message = MC_button[1 + 4];
+    }
+    if (MC_button[2] && IO_ButtonJustPressed(1))
+    {
+        i_message = MC_button[2 + 4];
+    }
+    if (MC_button[3] && IO_ButtonJustPressed(3))
+    {
+        i_message = MC_button[3 + 4];
+    }
+    if (i_message)
+    {
+        i_CheckState = 0;
+        if (MC_result == 310)
+        {
+            if (i_message == 24)
+            {
+                i_Send_State = -10;
+            }
+            else
+            {
+                i_Send_State = 1000;
+                i_StateOnCancel = -4;
+                i_StateOnRetry = -10;
+            }
+            return;
+        }
+        else
+        {
+            if (MC_result == 308)
+            {
+                if (i_message == 26)
+                {
+                    i_Send_State++;
+                }
+            }
+            else
+            {
+                if (MC_result == 405)
+                {
+                    if (i_message == 26)
+                    {
+                        i_Send_State = 111;
+                    }
+                }
+            }
+        }
+        SAVE_SetCardStatus(MC_slot, i_message);
+        if (i_message == 5)
+        {
+            f_Timer = 0.5;
+            i_CheckState = 20;
+        }
+        else
+        {
+            if (i_message == 24)
+            {
+                i_CheckState = 10;
+            }
+        }
+    }
+}
+if (i_CheckState == 10)
+{
+    v_pos = @o_PhotoText OBJ_TextPivotGet(20);
+    v_pos.y += TIME_GetDt();
+    @o_PhotoText OBJ_TextPivotSet(20, v_pos);
+    if (v_pos.y > 1.5)
+    {
+        @o_PhotoText OBJ_TextSet(20, "");
+        i_CheckState = 0;
+    }
+}
+if (i_CheckState == 11)
+{
+    f_Timer -= TIME_GetDt();
+    if (f_Timer < 0)
+    {
+        SAVE_SetCardStatus(MC_slot, MC_button[0 + 4]);
+        i = 30;
+        @o_PhotoText OBJ_TextSetExt(20, 2031616 + 25 + 32 + 256, txt_MemCard + i, cvector(0.5, 0.85, 0));
+        @o_PhotoText OBJ_TextFlagSet(11, 1024);
+        @o_PhotoText OBJ_TextFlagSet(12, 1024);
+        for (local_int_38 = 1; local_int_38 <= 5; local_int_38++)
+        {
+            @o_PhotoText OBJ_TextColorSet(local_int_38, 0, -1, 0xFF4F4F4F);
+        }
+        i_CheckState = 0;
+    }
+}
+if (i_CheckState == 20)
+{
+    f_Timer -= TIME_GetDt();
+    if (f_Timer < 0)
+    {
+        i = SAVE_GetCardStatus(MC_slot, button[0]);
+        if (i != 310)
+        {
+            @o_PhotoText OBJ_TextSetExt(20, 2031616 + 25 + 32 + 256, txt_MemCard + 35, cvector(0.5, 0.85, 0));
+            @o_PhotoText OBJ_TextFlagSet(11, 1024);
+            @o_PhotoText OBJ_TextFlagSet(12, 1024);
+            for (local_int_38 = 1; local_int_38 <= 5; local_int_38++)
+            {
+                @o_PhotoText OBJ_TextColorSet(local_int_38, 0, -1, 0xFF4F4F4F);
+            }
+            if (i_Send_State == 4)
+            {
+                i_Send_State = 5;
+            }
+        }
+        else
+        {
+            i_Send_State = -10;
+        }
+        i_CheckState = 0;
+    }
+}

@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_mechants;
+
+i_mode_spara = 0;
+i_cur_evil = @"GST_Fight_Manager.gao" i_Evil_NbActor;  // GST_Fight_Manager.gao = 0x9E002FFA
+if (!i_cur_evil)
+{
+    AI_TrackCurChangeNow("cam_fight_manager_cfm_init");  // cam_fight_manager_cfm_init = 0x3D001CF8
+}
+to_obj = AI_MainActorGet(0);
+if (!COL_BVObjectObject(to_obj))
+{
+    return;
+}
+o_perso_qui_fight = @"_PJ_Camera.gao" o_perso_fight;  // _PJ_Camera.gao = 0x71003F56
+if (!o_perso_qui_fight)
+{
+    return;
+}
+if (i_plan_en_cours)
+{
+    return;
+}
+if (@"_PJ_Camera.gao" des_i_dynplan)  // _PJ_Camera.gao = 0x71003F56
+{
+    f_debut_plan_super = TIME_Get();
+    f_debut_plan_spec = TIME_Get();
+    return;
+}
+i_demarrage_plan = 0;
+i_cancel_plan = 0;
+AI_Execute("cam_fight_manager_cfm_exec_sally");  // cam_fight_manager_cfm_exec_sally = 0x3D001D01
+if (@o_perso_qui_fight AI_IsModel("<0x7100F6FC>") || @o_perso_qui_fight AI_IsModel("<0x3D0014BA>") || @o_perso_qui_fight AI_IsModel("<0x72000CF9>") || @o_perso_qui_fight AI_IsModel("<0x720002AE>") || @o_perso_qui_fight AI_IsModel("<0x9E006AFF>"))
+{
+    i_mode_spara = 1;
+    AI_Execute("cam_fight_manager_cfm_exec_uppercutPlus");  // cam_fight_manager_cfm_exec_uppercutPlus = 0x9E006FE1
+}
+else
+{
+    if (@o_perso_qui_fight AI_IsModel("<0x72000CF9>"))
+    {
+        AI_Execute("cam_fight_manager_cfm_exec_meduse");  // cam_fight_manager_cfm_exec_meduse = 0x3D001D10
+    }
+    else
+    {
+        if (@o_perso_qui_fight AI_IsModel("<0x720026B8>"))
+        {
+            AI_Execute("cam_fight_manager_cfm_exec_crochax");  // cam_fight_manager_cfm_exec_crochax = 0x3D001D12
+        }
+        else
+        {
+            if (@o_perso_qui_fight AI_IsModel("<0x9E003EF6>"))
+            {
+                AI_Execute("cam_fight_manager_cfm_exec_RV7");  // cam_fight_manager_cfm_exec_RV7 = 0x9E006532
+            }
+        }
+    }
+}
+if (i_demarrage_plan && !i_plan_en_cours)
+{
+    f_ancien_ralentit = @"GST_Global.gao" f_game_speed;  // GST_Global.gao = 0x710047BC
+    f_debut_plan = TIME_Get();
+    AI_TrackChange(1, "cam_fight_manager_cfm_make_plan");  // cam_fight_manager_cfm_make_plan = 0x3D001CFE
+}

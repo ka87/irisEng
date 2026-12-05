@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_destruction = 1047;  // flags 0x4000
+text TXT_encart = text(1912604245, 156);
+float f_delai_attente_autre_txt = 30.0;

@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_sight;
+vector tv_bank;
+float tf_t;
+object to_canal;
+
+f_temps += TIME_GetDt();
+tf_t = des_f_vitesse * f_temps;
+to_canal = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+tv_pos = @to_canal OBJ_PosGet();
+tv_sight = @to_canal OBJ_SightGet();
+tv_bank = @to_canal OBJ_BankingGet();
+if (tf_t < 1.0)
+{
+    to_canal = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+    tv_pos = MATH_VecBlend(v_pos_start, tv_pos, tf_t);
+    tv_sight = MATH_VecBlend(v_sight_start, tv_sight, tf_t);
+    tv_bank = MATH_VecBlend(v_bank_start, tv_bank, tf_t);
+}
+else
+{
+    i_transit = 0;
+    AI_TrackCurStop();
+}
+OBJ_PosSet(tv_pos);
+OBJ_SightGeneralSet(tv_sight, tv_bank);

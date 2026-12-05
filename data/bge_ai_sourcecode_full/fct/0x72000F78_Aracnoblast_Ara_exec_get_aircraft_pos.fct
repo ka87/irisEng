@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_aircraft_pos;
+object to_aircraft_nearest_wp;
+float tf_dist;
+int ti_i;
+
+tv_aircraft_pos = @des_o_aircraft OBJ_PosGet();
+to_aircraft_nearest_wp = @des_o_aircraft WAY_WPNearestOfOBJ(n_net, 128, 0, 0);
+i_aircraft_pos_wp_index = 0;
+i_aircraft_pos_wp_index = ARR_ObjSearch(ao_wp_tab[0], 60, to_aircraft_nearest_wp);
+tf_dist = @ao_wp_tab[i_aircraft_pos_wp_index] OBJ_SqrDistHorz(des_o_aircraft);
+v_aircraft_axe = @ao_wp_tab[i_aircraft_pos_wp_index] OBJ_SightGet();
+f_aircraft_to_wp_dist = MATH_VecDotProduct(@des_o_aircraft OBJ_PosGet() - @ao_wp_tab[i_aircraft_pos_wp_index] OBJ_PosGet(), v_aircraft_axe);
+while (i_aircraft_pos_wp_index && (tf_dist < 400 || f_aircraft_to_wp_dist < 0))
+{
+    i_aircraft_pos_wp_index--;
+    tf_dist = @ao_wp_tab[i_aircraft_pos_wp_index] OBJ_SqrDistHorz(des_o_aircraft);
+    v_aircraft_axe = @ao_wp_tab[i_aircraft_pos_wp_index] OBJ_SightGet();
+    f_aircraft_to_wp_dist = MATH_VecDotProduct(@des_o_aircraft OBJ_PosGet() - @ao_wp_tab[i_aircraft_pos_wp_index] OBJ_PosGet(), v_aircraft_axe);
+}
+if (i_my_pos_wp_index > i_aircraft_pos_wp_index)
+{
+    f_me_to_aircraft_net_dist = MATH_AbsFloat(MATH_VecDotProduct(tv_aircraft_pos - @ao_wp_tab[i_aircraft_pos_wp_index + 1] OBJ_PosGet(), v_aircraft_axe));
+    for (ti_i = i_aircraft_pos_wp_index + 1; ti_i < i_my_pos_wp_index; ti_i++)
+    {
+        f_me_to_aircraft_net_dist += MATH_VecNorm(@ao_wp_tab[ti_i] OBJ_PosGet() - @ao_wp_tab[ti_i + 1] OBJ_PosGet());
+    }
+    f_me_to_aircraft_net_dist += f_me_to_wp_dist;
+    f_me_to_aircraft_net_dist = -f_me_to_aircraft_net_dist;
+}
+else
+{
+    if (i_my_pos_wp_index < i_aircraft_pos_wp_index)
+    {
+        f_me_to_aircraft_net_dist = MATH_AbsFloat(MATH_VecDotProduct(@ao_wp_tab[i_my_pos_wp_index + 1] OBJ_PosGet() - OBJ_PosGet(), v_my_axe));
+        for (ti_i = i_my_pos_wp_index + 1; ti_i < i_aircraft_pos_wp_index; ti_i++)
+        {
+            f_me_to_aircraft_net_dist += MATH_VecNorm(@ao_wp_tab[ti_i] OBJ_PosGet() - @ao_wp_tab[ti_i + 1] OBJ_PosGet());
+        }
+        f_me_to_aircraft_net_dist += f_aircraft_to_wp_dist;
+    }
+    else
+    {
+        f_me_to_aircraft_net_dist = f_aircraft_to_wp_dist - f_me_to_wp_dist;
+    }
+}

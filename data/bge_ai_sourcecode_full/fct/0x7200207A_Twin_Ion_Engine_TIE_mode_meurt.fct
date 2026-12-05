@@ -1,0 +1,87 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_pos;
+vector tv_debris_friction;
+vector tv_debris_gravity;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    OBJ_CapaSet(2048, 0);
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_FrictionSet(2);
+    DYN_GravitySet(cvector(0, 0, -200));
+    local_object_3C = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_40.msg_id = 1;
+    local_message_40.msg_int1 = 20;
+    local_message_40.msg_float1 = 5;
+    local_message_40.msg_float2 = 1;
+    local_message_40.msg_vec1 = cvector(1, 0, 1);
+    @local_object_3C MSG_Send(local_message_40);
+    o_sfx_explode = local_object_3C;
+    OBJ_RegisterKill(o_sfx_explode, o_sfx_explode);
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_id = 43;
+    @des_o_dogfight_manager MSG_Send(m_msg);
+    f_coef_roulis = 0;
+}
+f_coef_roulis = MATH_FloatBlend(f_coef_roulis, 5, 4 * TIME_GetDt());
+tv_new_sight = MATH_VecBlend(OBJ_SightGet(), -cvector(0, 0, 1), 0.5 * TIME_GetDt());
+tv_new_banking = MATH_VecBlend(OBJ_BankingGet(), OBJ_HorizonGet(), f_coef_roulis * TIME_GetDt());
+OBJ_SightGeneralSet(tv_new_sight, tv_new_banking);
+if (o_sfx_explode)
+{
+    @o_sfx_explode OBJ_PosSet(OBJ_PosGet());
+}
+f_Z_min = WTR_GetDif(OBJ_PosGet()).z;
+if (f_Z_min == -1000000000.0)
+{
+    f_Z_min = 0.0;
+}
+if (OBJ_PosGet().z < f_Z_min || (COL_CollideType(64) || COL_CollideType(128)))
+{
+    local_object_3C = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_40.msg_id = 1;
+    local_message_40.msg_int1 = 20;
+    local_message_40.msg_float1 = 20;
+    local_message_40.msg_float2 = 1;
+    local_message_40.msg_vec1 = cvector(1, 0, 1);
+    @local_object_3C MSG_Send(local_message_40);
+    tv_pos = OBJ_PosGet();
+    tv_debris_friction = cvector(1, 1, 1);
+    tv_debris_gravity = cvector(0, 0, -80);
+    local_message_3C.msg_id = 10;
+    local_message_3C.msg_int1 = 5;
+    local_message_3C.msg_int2 = 4;
+    local_message_3C.msg_float1 = 0.5;
+    local_message_3C.msg_float2 = 160;
+    local_message_3C.msg_vec1 = cvector(0, 0, 1);
+    local_message_70.msg_id = 11;
+    local_message_70.msg_float1 = 50;
+    local_message_70.msg_float2 = 150;
+    local_message_70.msg_vec1 = tv_debris_friction;
+    local_message_70.msg_vec2 = tv_debris_gravity;
+    for (local_int_A4 = 0; local_int_A4 < 10; local_int_A4++)
+    {
+        local_object_A8 = @"SFX_fragment_carlingue.gao" OBJ_Duplicate(tv_pos);  // SFX_fragment_carlingue.gao = 0x720037D6
+        @local_object_A8 MSG_Send(local_message_3C);
+        @local_object_A8 MSG_Send(local_message_70);
+    }
+    GFX_Del(GFX_Halo_G);
+    GFX_Del(GFX_Halo_D);
+    OBJ_FlagInvisibleSet(1);
+    TIME_Wait(0.1);
+    if (des_mode)
+    {
+        OBJ_Reinit(1);
+    }
+    else
+    {
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        stop;
+    }
+}

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 3 4 2 1
+
+object des_o_actor_capa;  // flags 0x0008
+int des_i_SFlag;  // flags 0x0008
+float des_f_periode = 0.10000000149011612;
+private float f_temps;
+
+function track2 = "Detect_o_Capa_ChangeSF_docsf_init";  // Detect_o_Capa_ChangeSF_docsf_init = 0x3500AD39

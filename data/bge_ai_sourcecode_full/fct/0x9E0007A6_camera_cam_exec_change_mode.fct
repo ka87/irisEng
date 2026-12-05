@@ -1,0 +1,112 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_mode;
+int ti_flag_recal_cam;
+float tf_norm;
+vector tv_temp;
+vector tv_temp2;
+object to_obj;
+
+ti_mode = pop();
+if (ti_mode == 2)
+{
+    v_last = cvector(0, 0, 0);
+    DYN_FlagsSet(0, 268435456);
+    COL_ZoneSizeSet(0, cvector(1.0, 1.0, 1.0));
+    BV_MinSet(cvector(-1.2, -1.2, -1.2));
+    BV_MaxSet(cvector(1.2, 1.2, 1.2));
+    AI_Execute("camera_cam_exec_enterprise");  // camera_cam_exec_enterprise = 0x6C001AEA
+}
+else
+{
+    if (ti_mode == 0)
+    {
+        v_last = cvector(0, 0, 0);
+        AI_Execute("camera_cam_exec_mario");  // camera_cam_exec_mario = 0x71001089
+        COL_ZoneSizeSet(0, cvector(0.15, 0.15, 0.15));
+        BV_MinSet(cvector(-0.5, -0.5, -0.5));
+        BV_MaxSet(cvector(0.5, 0.5, 0.5));
+    }
+    else
+    {
+        if (ti_mode == 3)
+        {
+            v_last = cvector(0, 0, 0);
+            DYN_FlagsSet(0, 268435456);
+            AI_Execute("camera_cam_exec_cine");  // camera_cam_exec_cine = 0x35009614
+            COL_ZoneSizeSet(0, cvector(0.15, 0.15, 0.15));
+            BV_MinSet(cvector(-0.5, -0.5, -0.5));
+            BV_MaxSet(cvector(0.5, 0.5, 0.5));
+        }
+        else
+        {
+            if (ti_mode == 4)
+            {
+                AI_Execute("camera_cam_exec_mario");
+                COL_ZoneSizeSet(0, cvector(1.0, 1.0, 1.0));
+                BV_MinSet(cvector(-1.2, -1.2, -1.2));
+                BV_MaxSet(cvector(1.2, 1.2, 1.2));
+                ti_flag_recal_cam = 1;
+                to_obj = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+                if (!to_obj)
+                {
+                    ti_flag_recal_cam = 0;
+                }
+                else
+                {
+                    if (@to_obj g_float_6DC)
+                    {
+                        ti_flag_recal_cam = 0;
+                    }
+                    else
+                    {
+                        if (!@to_obj OBJ_CapaTest(8))
+                        {
+                            ti_flag_recal_cam = 0;
+                        }
+                        else
+                        {
+                            if (COL_CollideType(64) && COL_ObjectGet(64) != to_obj)
+                            {
+                                ti_flag_recal_cam = 0;
+                            }
+                            else
+                            {
+                                if (COL_CollideType(128) && COL_ObjectGet(128) != to_obj)
+                                {
+                                    ti_flag_recal_cam = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (f_mode_min_dist != -1.0)
+                {
+                    ti_flag_recal_cam = 0;
+                }
+                if (i_ctrl_cam)
+                {
+                    ti_flag_recal_cam = 0;
+                }
+                if (ti_flag_recal_cam)
+                {
+                    to_obj = @to_obj ANI_CanalObjectGet(0);
+                    tv_temp = OBJ_PosGet() - @to_obj OBJ_PosGet();
+                    tv_temp2 = tv_temp;
+                    tv_temp -= MATH_VecDotProduct(@to_obj OBJ_BankingGet(), tv_temp) * @to_obj OBJ_BankingGet();
+                    tf_norm = MATH_VecNorm(tv_temp);
+                    if (tf_norm && tf_norm < 8.0)
+                    {
+                        tv_temp /= tf_norm;
+                        tv_temp *= 8.0;
+                        tv_temp += MATH_VecDotProduct(tv_temp2, @to_obj OBJ_BankingGet()) * @to_obj OBJ_BankingGet();
+                        tv_temp += @to_obj OBJ_PosGet();
+                        OBJ_PosSet(tv_temp);
+                    }
+                }
+            }
+        }
+    }
+}

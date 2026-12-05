@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2165;
+optim int des_i_cine_type = 6;
+int des_i_SndMdf_Ambiance;
+int des_i_specialFlag_test1 = 2164;

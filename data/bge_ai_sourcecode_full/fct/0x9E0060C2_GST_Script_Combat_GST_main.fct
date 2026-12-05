@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (SF_END)
+{
+    if (SF_END > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_END);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        OBJ_FlagInactiveSet(1);
+    }
+}
+if (Script_nb_de_refresh && (Scr_nb_mort > Script_nb_de_refresh))
+{
+    OBJ_CapaSet(2, 0);
+}
+if (i_nb_NMI_restant_pour_activer != -1)
+{
+    if (i_choix_perso_done && (Scr_Actor_Nbr <= i_nb_NMI_restant_pour_activer))
+    {
+        if (o_chain_script)
+        {
+            @o_chain_script OBJ_FlagInactiveSet(0);
+        }
+        o_chain_script = 0;
+    }
+}
+if (Scr_Indice >= Scr_Labels[20 - 1])
+{
+    @"_PJ_Sally.gao" i_Fight_dymmy = 1;  // _PJ_Sally.gao = 0x71003F5A
+    OBJ_CapaSet(256, 0);
+    if (o_chain_script)
+    {
+        @o_chain_script OBJ_FlagInactiveSet(0);
+    }
+    OBJ_FlagInactiveSet(1);
+    return;
+}
+if (Scr_Indice < 50)
+{
+    AI_Execute(Scr_Function[Scr_ScriptFunction[Scr_Indice]]);
+}

@@ -1,0 +1,301 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_gaoinst;
+object to_gaomod;
+object to_obj;
+vector tv_temp;
+vector tv_pos;
+int ti_SF;
+int ti_SF1;
+int ti_change;
+
+v_pos_after_recal_old = v_pos_after_recal;
+v_pos_after_recal = OBJ_PosGet();
+if (OBJ_FlagsStatusGet() & 4)
+{
+    AI_Execute("companion_co_SFX_coup_de_cul");  // companion_co_SFX_coup_de_cul = 0x72004204
+}
+if (o_cle)
+{
+    if (OBJ_FlagsStatusGet() & 4 || !(OBJ_FlagsStatusGet() & 2))
+    {
+        @o_cle OBJ_FlagInvisibleSet(1);
+    }
+    else
+    {
+        @o_cle OBJ_FlagInvisibleSet(0);
+    }
+}
+if (o_cle)
+{
+    if (!i_cle_must_desapear && ACT_ActionGet() == 93)
+    {
+        f_scale_cle = 0.95;
+        if (ANI_CurrentFrameGet(0) > 85)
+        {
+            i_cle_must_desapear = 1;
+        }
+    }
+    if (!i_cle_must_desapear && ACT_ActionGet() == 135)
+    {
+        f_scale_cle = 0.85;
+        if (ANI_CurrentFrameGet(0) > 5)
+        {
+            i_cle_must_desapear = 1;
+        }
+    }
+}
+if (des_i_friend == 0)
+{
+    to_gaoinst = ANI_CanalObjectGet(0);
+    to_gaomod = ANI_ShapeObjectGet(0, -1);
+    if (!OBJ_CustomBitsTest(4096) && i_HDef)
+    {
+        if (!i_shape_trame_attente)
+        {
+            i_HDef = 0;
+            @to_gaomod OBJ_MorphCopy(to_gaoinst);
+            ANI_ShapeSelect(0, 1);
+            ANI_ShapeSelect(9, 1);
+            ANI_ShapeSelect(1, 2);
+            ANI_ShapeSelect(2, 1);
+            ANI_ShapeSelect(3, 1);
+            @to_gaoinst OBJ_MorphCopy(to_gaomod);
+        }
+        else
+        {
+            i_shape_trame_attente = 0;
+        }
+    }
+    else
+    {
+        if (OBJ_CustomBitsTest(4096) && !i_HDef)
+        {
+            i_HDef = 1;
+            @to_gaomod OBJ_MorphCopy(to_gaoinst);
+            ANI_ShapeSelect(0, 2);
+            ANI_ShapeSelect(9, 2);
+            ANI_ShapeSelect(1, 1);
+            ANI_ShapeSelect(2, 2);
+            ANI_ShapeSelect(3, 2);
+            @to_gaoinst OBJ_MorphCopy(to_gaomod);
+            i_shape_trame_attente = 1;
+        }
+    }
+}
+else
+{
+    if (des_i_friend == 1)
+    {
+        if (@"_PJ_Sally.gao" i_fight_on)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (!i_etat_marto)
+            {
+                i_etat_marto = 1;
+                to_obj = ANI_CanalObjectGet(51);
+                ANI_ShapeSelect(51, 1);
+                @to_obj OBJ_FlagInvisibleSet(0);
+            }
+            if (i_fight_shield)
+            {
+                if (i_etat_colmap != 2)
+                {
+                    i_etat_colmap = 2;
+                    COL_GeoColMapPosSet(0, cvector(-0.15, 0, 0.4));
+                }
+            }
+            else
+            {
+                if (i_etat_colmap != 1)
+                {
+                    i_etat_colmap = 1;
+                    COL_GeoColMapPosSet(0, cvector(-0.15, 0, 0.65));
+                }
+            }
+        }
+        else
+        {
+            if (i_etat_marto)
+            {
+                i_etat_marto = 0;
+                to_obj = ANI_CanalObjectGet(51);
+                ANI_ShapeSelect(51, 0);
+                @to_obj OBJ_FlagInvisibleSet(1);
+            }
+            if (i_etat_colmap)
+            {
+                i_etat_colmap = 0;
+                COL_GeoColMapPosSet(0, cvector(0, 0, 0.85));
+            }
+        }
+        if (3391 > 0)
+        {
+            if (3391 >= 10000)
+            {
+                ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3391 - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3391);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (2083 > 0)
+        {
+            ti_SF1 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF1 = 0;
+        }
+        if (ti_SF1 || ti_SF)
+        {
+            ti_SF = 0;
+        }
+        else
+        {
+            if (@"_PJ_Sally.gao" i_fight_on || co_current_mode == 10)  // _PJ_Sally.gao = 0x71003F5A
+            {
+                ti_SF = 0;
+            }
+            else
+            {
+                ti_SF = 1;
+            }
+        }
+        if (1501 > 0)
+        {
+            if (1501 >= 10000)
+            {
+                ti_SF1 = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501 - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_SF1 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1501);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            ti_SF1 = 0;
+        }
+        if (!ti_SF || !ti_SF1)
+        {
+            local_int_30 = OBJ_Me().des_flags;
+            local_int_30 &= ~64;
+            local_int_30 |= 0;
+            OBJ_Me().des_flags = local_int_30;
+            OBJ_Me().des_int3 = 0;
+        }
+        else
+        {
+            local_int_30 = OBJ_Me().des_flags;
+            local_int_30 &= ~0;
+            local_int_30 |= 64;
+            OBJ_Me().des_flags = local_int_30;
+            OBJ_Me().des_int3 = 67108910;
+        }
+        ti_change = 0;
+        if (ti_SF && !i_HDef)
+        {
+            ti_change = 1;
+            i_HDef = 1;
+            ANI_ShapeSelect(0, 2);
+            ANI_ShapeSelect(8, 1);
+            to_obj = ANI_CanalObjectGet(8);
+            @to_obj OBJ_FlagInvisibleSet(0);
+        }
+        else
+        {
+            if (!ti_SF && i_HDef)
+            {
+                ti_change = 1;
+                i_HDef = 0;
+                ANI_ShapeSelect(0, 1);
+                to_obj = ANI_CanalObjectGet(8);
+                @to_obj OBJ_FlagInvisibleSet(1);
+            }
+        }
+        if (ti_change)
+        {
+            LIGHT_AttenuationFactorSet(o_module_tete, f_lightUP_current);
+            LIGHT_AttenuationFactorSet(o_module_mainG, f_lightUP_current);
+            LIGHT_AttenuationFactorSet(o_module_mainD, f_lightUP_current);
+            LIGHT_AttenuationFactorSet(o_module_bassin, f_lightDN_current);
+            LIGHT_AttenuationFactorSet(o_module_sac, f_lightDN_current);
+            LIGHT_AttenuationFactorSet(o_module_piedD, f_lightDN_current);
+            LIGHT_AttenuationFactorSet(o_module_piedG, f_lightDN_current);
+        }
+    }
+}
+if (i_do_smoke)
+{
+    f_time_smoke = TIME_Get();
+    if (GFX_Smoke == -1)
+    {
+        f_gfx_rate = 0.05;
+        f_time_gaz_paf = TIME_Get() - 5;
+        GFX_Smoke = GFX_Add(13);
+        GFX_Seti(GFX_Smoke, 13100, 200);
+        GFX_Seti(GFX_Smoke, 13106, 100000000000);
+        GFX_MaterialSet(GFX_Smoke, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Smoke, 13101, 8);
+        GFX_Setf(GFX_Smoke, 13003, 1);
+        GFX_Setf(GFX_Smoke, 13004, 2);
+        GFX_Seti(GFX_Smoke, 13103, 0x2F00FF00);
+        GFX_Seti(GFX_Smoke, 13104, 0x4F00FF00);
+        GFX_Seti(GFX_Smoke, 13105, 0);
+        GFX_Seti(GFX_Smoke, 13107, 0);
+        GFX_Setf(GFX_Smoke, 13000, 0.1);
+        GFX_Setf(GFX_Smoke, 13001, 0.3);
+        GFX_Setf(GFX_Smoke, 13002, 0.01);
+        GFX_Setf(GFX_Smoke, 13005, 0.09);
+        GFX_Setf(GFX_Smoke, 13006, 0.15);
+        GFX_Setf(GFX_Smoke, 13008, 0.05);
+        GFX_Setf(GFX_Smoke, 13009, 0.5);
+        GFX_Setf(GFX_Smoke, 13010, 2);
+        GFX_Setv(GFX_Smoke, 13201, cvector(0.5, 0.5, 0.5));
+        GFX_Setv(GFX_Smoke, 13202, cvector(1, 1, 1));
+        GFX_Setv(GFX_Smoke, 13203, cvector(0.1, 0.1, 0));
+        GFX_Setv(GFX_Smoke, 13204, cvector(0, 0, 0));
+        GFX_FlagSet(GFX_Smoke, 0, 1);
+        GFX_FlagSet(GFX_Smoke, 2, 1);
+        GFX_Setf(GFX_Smoke, 13012, 0);
+    }
+    if (GFX_Smoke != -1)
+    {
+        GFX_Setf(GFX_Smoke, 13008, f_gfx_rate);
+        f_gfx_rate = MATH_FloatBlend(f_gfx_rate, 1, 0.05 * TIME_GetDt());
+        tv_temp.x = 0;
+        tv_temp.y = 0;
+        tv_temp.z = MATH_RandFloat(0.3, 1.2);
+        GFX_Setv(GFX_Smoke, 13200, OBJ_PosGet() + tv_temp);
+    }
+    if (TIME_Elapsed(f_time_gaz_paf, 4 / 4))
+    {
+        @"univers.oin" Perso_ID_Energie_courante[des_i_friend] -= 20;  // univers.oin = 0x71003FF9
+        f_time_gaz_paf = TIME_Get();
+    }
+}
+else
+{
+    if (TIME_Elapsed(f_time_smoke, 3))
+    {
+        if (GFX_smoke != -1)
+        {
+            GFX_Del(GFX_Smoke);
+            GFX_Smoke = -1;
+        }
+    }
+    else
+    {
+        if (GFX_Smoke != -1)
+        {
+            GFX_Setf(GFX_Smoke, 13008, 10000);
+        }
+    }
+}

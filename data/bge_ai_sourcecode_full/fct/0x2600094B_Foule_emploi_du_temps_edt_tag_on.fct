@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int t_tag_type;
+
+if (!tag_flag)
+{
+    tag_vectorpos = OBJ_PosGet();
+    if (GRID_IsIn(tag_vectorpos))
+    {
+        tag_size = tag_change_size;
+        tag_mode = tag_change_mode;
+        tag_type = tag_change_type;
+        tag_value = tag_change_value;
+        GRID_ModeSet(tag_mode);
+        if (tag_etage_force != -1)
+        {
+            tag_etage = tag_etage_force;
+        }
+        else
+        {
+            tag_etage = OBJ_CapaTest(16384);
+        }
+        GRID_CurrentSet(tag_etage);
+        if (tag_type != -1)
+        {
+            if (tag_type & 0xFF000000)
+            {
+                if (tag_type & 0x80000000)
+                {
+                    tag_vectorsight = OBJ_SightGet();
+                }
+                else
+                {
+                    tag_vectorsight = OBJ_HorizonGet();
+                }
+                t_tag_type = tag_type & ~0xFF000000;
+                tag_flag = GRID_TagVec(tag_vectorpos, t_tag_type, tag_value, tag_vectorsight);
+            }
+            else
+            {
+                if (tag_type & 0xFF0000)
+                {
+                    tag_flag = GRID_TagDyn(tag_vectorpos, tag_2x2dyn_pos[0], tag_size, tag_value);
+                }
+                else
+                {
+                    if (tag_type & 0xFF00)
+                    {
+                        tag_free_pos1 = tag_change_free_pos1;
+                        tag_free_pos2 = tag_change_free_pos2;
+                        tag_flag = GRID_TagBox(tag_free_pos1, tag_free_pos2, tag_value);
+                    }
+                    else
+                    {
+                        tag_flag = GRID_Tag(tag_vectorpos, tag_type, tag_value);
+                    }
+                }
+            }
+        }
+        GRID_ModeSet(0);
+    }
+}

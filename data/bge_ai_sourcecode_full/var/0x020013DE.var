@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_Colmap_Object = "PNJ_Anemon_Sol_COLmvt.gao";  // PNJ_Anemon_Sol_COLmvt.gao = 0x020013F3
+float des_f_longueur = 2.0;  // flags 0x06F1
+int des_SF_super_action = 2278;  // flags 0x06F1
+int des_i_mapetage = 1;
+float des_f_dist_super_action = 8.0;
+int des_SF_mort = 2185;  // flags 0x3F00
+int des_mode;

@@ -1,0 +1,282 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF_Activation_Encart;
+int ti_SF_Encart_Valide;
+int ti_ind_temp;
+object to_obj;
+int ti_SF;
+float tf_Delai_Avant_Mort_Mili;
+int ti_fade;
+
+DBG_EraseAllVectors();
+f_dist_mine = 100000000000000.0;
+f_crochax_DT = -1.0;
+if (i_map_just_reset)
+{
+    i_map_just_reset--;
+}
+AI_Execute("Global_glob_exec_flash");  // Global_glob_exec_flash = 0x9E000A32
+AI_Execute("Global_glob_exec_world_cycle");  // Global_glob_exec_world_cycle = 0x2600055D
+AI_Execute("Global_glob_exec_alarme");  // Global_glob_exec_alarme = 0x7100AE61
+AI_Execute("Global_glob_exec_event_sound");  // Global_glob_exec_event_sound = 0x7100BB90
+AI_Execute("Global_glob_exec_music_machine");  // Global_glob_exec_music_machine = 0x2600080E
+AI_Execute("Global_glob_exec_volumes_manager");  // Global_glob_exec_volumes_manager = 0x260032BF
+AI_Execute("Global_glob_exec_joy");  // Global_glob_exec_joy = 0x7100AE5F
+AI_Execute("Global_glob_exec_buttons");  // Global_glob_exec_buttons = 0x7100BA78
+if (i_Perso_ID_a_checker)
+{
+    AI_Execute("Global_Library_Perso_TreatEquipement");  // Global_Library_Perso_TreatEquipement = 0x49018B8D
+    i_Perso_ID_a_checker = 0;
+}
+AI_Execute("Global_glob_exec_hauteur_eau");  // Global_glob_exec_hauteur_eau = 0x7100BBE5
+AI_Execute("Global_glob_exec_game_speed");  // Global_glob_exec_game_speed = 0x260011F9
+if (1049 > 0)
+{
+    ti_SF_Encart_Valide = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1049);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF_Encart_Valide = 0;
+}
+if (!ti_SF_Encart_Valide)
+{
+    if (1048 > 0)
+    {
+        ti_SF_Activation_Encart = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1048);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF_Activation_Encart = 0;
+    }
+    if (ti_SF_Activation_Encart)
+    {
+        if (@"univers.oin" Perso_ID_Energie_courante[8] > 20)  // univers.oin = 0x71003FF9
+        {
+            if (1049 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1049);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    else
+    {
+        if (!@"GST_Fight_Manager.gao" i_Evil_NbActor && @"univers.oin" Perso_ID_Energie_courante[8] <= 20 && !@"_PJ_Sally.gao" i_fight_on)  // univers.oin = 0x71003FF9; GST_Fight_Manager.gao = 0x9E002FFA; _PJ_Sally.gao = 0x71003F5A
+        {
+            if (@"univers.oin" objet_inventaire[8][13] > 0 || @"univers.oin" objet_inventaire[8][23] > 0 || @"univers.oin" objet_inventaire[8][30] > 0)  // univers.oin = 0x71003FF9
+            {
+                if (1048 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1048);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+    }
+}
+if (1051 > 0)
+{
+    ti_SF_Encart_Valide = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1051);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF_Encart_Valide = 0;
+}
+if (!ti_SF_Encart_Valide)
+{
+    if (1050 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 1050);  // univers.oin = 0x71003FF9
+    }
+    if (!@"GST_Fight_Manager.gao" i_Evil_NbActor && @"univers.oin" Perso_ID_Energie_courante[0] <= 20 && (@"univers.oin" Perso_ID_status[0] == 0 && !@"_PJ_Sally.gao" i_fight_on) && @"univers.oin" world_ID != 55)  // univers.oin = 0x71003FF9; GST_Fight_Manager.gao = 0x9E002FFA; _PJ_Sally.gao = 0x71003F5A
+    {
+        if (@"univers.oin" objet_inventaire[8][13] > 0 || @"univers.oin" objet_inventaire[8][23] > 0 || @"univers.oin" objet_inventaire[8][30] > 0)  // univers.oin = 0x71003FF9
+        {
+            if (1050 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1050);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+}
+o_ambiance_acteur = 0;
+i_blabla_priorite = 0;
+o_acteur_cine_actif_back = o_acteur_cine_actif;
+o_acteur_cine_actif = 0;
+o_acteur_blabla_actif = 0;
+i_HlpTxt_Interdit_old = i_HlpTxt_Interdit;
+i_HlpTxt_Interdit = 0;
+if (TIME_Elapsed(f_time_active_avancement_jeu, 60))
+{
+    f_time_active_avancement_jeu = TIME_Get();
+    ti_ind_temp = 0;
+    while (ti_ind_temp < i_optim_nb_avancement)
+    {
+        to_obj = ao_optim_dialogue[ti_ind_temp];
+        @to_obj OBJ_FlagsControlSet(0, 2097152 + 4194304);
+        ti_ind_temp++;
+    }
+}
+if (i_mort_en_cours != i_mort_en_cours_old)
+{
+    SND_MdFPlay(0);
+    SND_MdFPlay(1);
+    @"univers.oin" i_sally_nbmorts++;  // univers.oin = 0x71003FF9
+    @"GST_Global.gao" f_joy_norm = 0;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" v_joy_camera = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" v_joy_camera_normalized = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+    f_vol_mort = 1.0;
+    SND_EnableMute(11, 1);
+    AI_TrackStop(1);
+    AI_TrackCurChangeNow("Global_glob_mort");  // Global_glob_mort = 0x26001A8D
+}
+i_mort_en_cours_old = i_mort_en_cours;
+i_nb_compagnon_en_suivi_old = i_nb_compagnon_en_suivi;
+i_nb_compagnon_en_suivi = 0;
+i_id_compagnon_en_suivi_old = i_id_compagnon_en_suivi;
+i_id_compagnon_en_suivi = 0;
+@"univers.oin" f_TempsDeJeuTotal += TIME_GetDt();  // univers.oin = 0x71003FF9
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (!ti_SF)
+{
+    if (4140 > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 4140);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        if (3800 > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3800);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF && @"univers.oin" world_ID == 92)  // univers.oin = 0x71003FF9
+        {
+            if (4140 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 4140);  // univers.oin = 0x71003FF9
+            }
+            ti_SF = 0;
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+}
+if (ti_SF)
+{
+    tf_Delai_Avant_Mort_Mili = @"univers.oin" f_Delai_Avant_Mort_Mili;  // univers.oin = 0x71003FF9
+    if (MATH_FloatNullEpsilon(tf_Delai_Avant_Mort_Mili))
+    {
+        if (f_time_reinit)
+        {
+            @"univers.oin" f_Delai_Avant_Mort_Mili = f_time_reinit;  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            if (2083 > 0)
+            {
+                ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_SF = 0;
+            }
+            if (ti_SF)
+            {
+                @"univers.oin" f_Delai_Avant_Mort_Mili = 180;  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                @"univers.oin" f_Delai_Avant_Mort_Mili = 90;  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    else
+    {
+        if (tf_Delai_Avant_Mort_Mili > 0)
+        {
+            if (!@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+            {
+                tf_Delai_Avant_Mort_Mili -= TIME_GetDt();
+            }
+            if (tf_Delai_Avant_Mort_Mili > 0)
+            {
+                @"univers.oin" f_Delai_Avant_Mort_Mili = tf_Delai_Avant_Mort_Mili;  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                @"univers.oin" f_Delai_Avant_Mort_Mili = 0;  // univers.oin = 0x71003FF9
+                if (5000 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+                {
+                    @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+                    @"GST_Global.gao" f_fade_delay = 0 + 1 + 10 + 0 + 0;  // GST_Global.gao = 0x710047BC
+                    @"GST_Global.gao" i_fade_priority = 5000;  // GST_Global.gao = 0x710047BC
+                    GFX_Del(10);
+                    ti_fade = GFX_AddSorted(11, 10);
+                    @"univers.oin" i_fade_fx = ti_fade;  // univers.oin = 0x71003FF9
+                    GFX_FlagSet(ti_fade, 0, 1);
+                    GFX_FlagSet(ti_fade, 2, 1);
+                    GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+                    GFX_Seti(ti_fade, 11100, 0);
+                    GFX_Seti(ti_fade, 11101, 0xFF000000);
+                    GFX_Setf(ti_fade, 11000, 0);
+                    GFX_Setf(ti_fade, 11001, 1);
+                    GFX_Setf(ti_fade, 11002, 10);
+                    GFX_Setf(ti_fade, 11003, 0);
+                    GFX_Setf(ti_fade, 11004, 0);
+                }
+                else
+                {
+                    ti_fade = -1;
+                }
+                during (1.0)
+                {
+                    @"_PJ_Camera_Target.gao" f_rot_local_y -= TIME_GetDt() * 0.25;  // _PJ_Camera_Target.gao = 0x35006499
+                    @"GST_Global.gao" f_game_speed = 0.25;  // GST_Global.gao = 0x710047BC
+                    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256 + 512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+                }
+                if (2083 > 0)
+                {
+                    local_int_1C = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    local_int_1C = 0;
+                }
+                if (local_int_1C && @"univers.oin" f_Delai_Avant_Mort_Mili < @"GST_Global.gao" f_time_reinit)  // univers.oin = 0x71003FF9
+                {
+                    @"univers.oin" f_Delai_Avant_Mort_Mili = @"GST_Global.gao" f_time_reinit;  // univers.oin = 0x71003FF9
+                }
+                WOR_Reinit();
+            }
+        }
+    }
+}
+else
+{
+    @"univers.oin" f_Delai_Avant_Mort_Mili = 0;  // univers.oin = 0x71003FF9
+}
+OBJ_CustomBitsSet(0, 512);
+i_mode_matrix_old = i_mode_matrix;
+i_mode_matrix = 0;
+OBJ_CustomBitsSet(0, 1024 + 2048);
+OBJ_CapaSet(0, 16);
+i_nb_materia_on = 0;
+i_disable_hysteresis = 0;

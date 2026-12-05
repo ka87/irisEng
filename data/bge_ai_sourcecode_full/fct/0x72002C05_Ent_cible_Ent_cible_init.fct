@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+if (des_SF_mort > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_Destroy();
+}
+OBJ_FlagsIdentitySet(32768, 0);
+if (des_lockable)
+{
+    OBJ_FlagsTypeSet(8, 0);
+    local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_4 == -1)
+    {
+        local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+        if (local_int_4 != -1)
+        {
+            @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_targets[local_int_4] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[local_int_4] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+AI_TrackCurChangeNow("Ent_cible_Ent_cible_mode_wait");   // Ent_cible_Ent_cible_mode_wait; Ent_cible_Ent_cible_mode_wait = 0x72002C07

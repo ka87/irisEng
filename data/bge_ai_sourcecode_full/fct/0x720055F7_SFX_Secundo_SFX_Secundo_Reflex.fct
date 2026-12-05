@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 49)
+    {
+        f_ext_light_factor = tm_msg.msg_float1;
+        f_ext_local_alpha = tm_msg.msg_float2;
+    }
+    tm_msg = MSG_Get();
+}
+i_flag_manager_done = 0;
+if (@"_PJ_Sally.gao" OBJ_FlagsControlGet() & (4194304 + 67108864))  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_Execute("SFX_Secundo_SFX_Secundo_Manager");  // SFX_Secundo_SFX_Secundo_Manager = 0x720054F5
+}

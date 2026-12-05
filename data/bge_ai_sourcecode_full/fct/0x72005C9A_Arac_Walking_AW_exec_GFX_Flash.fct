@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_camera;
+float tf_coef;
+vector tv_pos;
+
+if (TIME_Elapsed(f_time_flash, 1.0))
+{
+    f_time_flash = 0.0;
+    if (GFX_Flash != -1)
+    {
+        GFX_Del(GFX_Flash);
+        GFX_Flash = -1;
+    }
+}
+else
+{
+    if (f_time_flash)
+    {
+        tf_coef = TIME_Get() - f_time_flash / 1.0;
+        if (GFX_Flash == -1)
+        {
+            GFX_Flash = GFX_Add(18);
+            GFX_MaterialSet(GFX_Flash, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_FlagSet(GFX_Flash, 2, 1);
+            GFX_Setf(GFX_Flash, 18010, 3.0);
+            GFX_Setf(GFX_Flash, 18012, 10000.0);
+            GFX_Setf(GFX_Flash, 18000, 0.2);
+            GFX_Setf(GFX_Flash, 18001, 80.0);
+            GFX_Setf(GFX_Flash, 18002, 200.0);
+            GFX_Setf(GFX_Flash, 18003, 48.0);
+            GFX_Setf(GFX_Flash, 18004, 96.0);
+            GFX_Setf(GFX_Flash, 18005, 0.2);
+            GFX_Setf(GFX_Flash, 18006, 48.0);
+            GFX_Setf(GFX_Flash, 18007, 96.0);
+            GFX_Setf(GFX_Flash, 18008, 64.0);
+            GFX_Setf(GFX_Flash, 18009, 128.0);
+            GFX_Setf(GFX_Flash, 18011, 0.0);
+            GFX_Seti(GFX_Flash, 18101, 32);
+            GFX_Seti(GFX_Flash, 18103, 4);
+            GFX_Seti(GFX_Flash, 18100, 1);
+        }
+        tv_pos = OBJ_PosGet();
+        tv_pos -= OBJ_BankingGet() * 80.0;
+        to_camera = VIEW_GetObject(0);
+        GFX_Setv(GFX_Flash, 18200, tv_pos);
+        GFX_Setf(GFX_Flash, 18013, 10.0);
+        GFX_Seti(GFX_Flash, 18102, COLOR_Blend(0xFFFFFFFF, 0, tf_coef));
+    }
+}

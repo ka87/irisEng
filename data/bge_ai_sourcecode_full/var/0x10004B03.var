@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2726;  // flags 0xFFFF
+int des_i_look_interdit;  // flags 0xFFFF
+object des_o_actor_zone1 = "HLP_Pey_Animal_02_Pris.gao";  // flags 0xFF44; HLP_Pey_Animal_02_Pris.gao = 0x10004B05
+object des_o_actor_status1 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xFFFF; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_o_actor_zone2 = "HLP_Pey_Animal_02_Pris.gao";  // flags 0xFF00; HLP_Pey_Animal_02_Pris.gao = 0x10004B05
+object des_ai_perso_localisation[5] = ("_PJ_Peyj_le_petit_cochon.gao", "_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody);  // flags 0xFFFF; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+float des_f_duree_dialogues[5] = (1.5, 1.5, 0.0, 0.0, 0.0);  // flags 0xFF00
+int des_i_activity_test1 = 1;  // flags 0xFFFF
+object des_ao_acteur_dialog[5] = ("_PJ_Peyj_le_petit_cochon.gao", "_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody);  // flags 0xFF44; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_ai_son_associe[5] = (4, 0, 0, 0, 0);  // flags 0xFFFF
+object des_o_actor_detec2 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xFF00; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_specialFlag_test1 = 798;  // flags 0xFFCE
+text des_at_lignes_texte[5] = (text(3489673577, 4), text(3489673577, 5), text(0, 0), text(0, 0), text(0, 0));  // flags 0xFF00
+int des_i_specialFlag_test2 = 799;  // flags 0xFF00
+int des_i_inventaire_interdit;

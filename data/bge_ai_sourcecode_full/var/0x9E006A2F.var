@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+int SF_MORT = 2198;
+int des_i_etage = 3;
+float f_time_wait = 0.15000000596046448;
+float f_altitude_offset = 0.5;
+object o_debrit = "FIGHT_Spectre_Debrit.gao";  // FIGHT_Spectre_Debrit.gao = 0x9E006A2E
+int se_reactive_tant_que_pas_capa = 1;
+object WP_pos_combat = "FIGHT_Spectre_PeyjPos.gao";  // FIGHT_Spectre_PeyjPos.gao = 0x9E006A34
+object des_bras_gauche = "FIGHT_Spectre_Bras_G.gao";  // FIGHT_Spectre_Bras_G.gao = 0x9E006A3F
+object o_actor_capaswitch = "FIGHT_Spectre_Script2.gao";  // FIGHT_Spectre_Script2.gao = 0x9E006A4E
+int Partie_perdue = 2;
+float f_Compagnon_delai_attaque = 3.5;
+int i_jattaque_le_dernier_qui_mef;
+object des_bras_droit = "FIGHT_Spectre_Bras_D.gao";  // FIGHT_Spectre_Bras_D.gao = 0x9E006A3B
+int i_depart = 3;
+int i_position_start = 3;
+int i_ZDM_ON_OFF = 10;
+float f_dist_max = 2.0;
+int i_NMI = 2;

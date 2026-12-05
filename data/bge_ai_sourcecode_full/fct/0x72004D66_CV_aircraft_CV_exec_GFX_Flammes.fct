@@ -1,0 +1,103 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_index;
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+vector tv_wind;
+
+if (f_camera_dist > 1000000 || OBJ_FlagsStatusGet() & 4)
+{
+    if (GFX_Flammes != -1)
+    {
+        GFX_Seti(GFX_Flammes, 13106, 50);
+        GFX_Flammes = -1;
+    }
+    if (!OBJ_CapaTest(2048))
+    {
+        f_time_no_fire = TIME_Get();
+    }
+    return;
+}
+if (OBJ_CapaTest(2048) && OBJ_PosGet().z > f_water_Z - 5.0)
+{
+    if (f_camera_dist < 40000)
+    {
+        if (des_o_acteur_texte && @des_o_acteur_texte OBJ_CapaTest(256))
+        {
+            f_time_affiche_texte = TIME_Get();
+        }
+        if (des_o_acteur_texte && TIME_Elapsed(f_time_affiche_texte, 4.0))
+        {
+            ti_index = @des_o_bison_fute g_int_98;
+            ti_index = MATH_Modulo(ti_index + 1, des_SOS_nb);
+            @des_o_bison_fute g_int_98 = ti_index;
+            ti_index += des_SOS_index;
+            local_message_34.msg_id = 30;
+            local_message_34.msg_int1 = ti_index;
+            local_message_34.msg_int2 = 100;
+            local_message_34.msg_float1 = 2;
+            local_message_34.msg_vec1 = cvector(0, 0, 0);
+            local_message_34.msg_vec2 = cvector(0, 0, 0);
+            local_message_34.msg_sender = 0;
+            local_message_34.msg_gao = 0;
+            @des_o_acteur_texte MSG_Send(local_message_34);
+        }
+    }
+    if (GFX_Flammes == -1)
+    {
+        GFX_Flammes = GFX_Add(13);
+        if (i_flag_low_res)
+        {
+            GFX_Seti(GFX_Flammes, 13100, 10);
+            GFX_Setf(GFX_Flammes, 13008, 0.05);
+        }
+        else
+        {
+            GFX_Seti(GFX_Flammes, 13100, 50);
+            GFX_Setf(GFX_Flammes, 13008, 0.01);
+        }
+        GFX_Seti(GFX_Flammes, 13106, 50000000000);
+        GFX_MaterialSet(GFX_Flammes, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Flammes, 13101, 8);
+        GFX_Seti(GFX_Flammes, 13110, 9);
+        GFX_Seti(GFX_Flammes, 13111, 10);
+        GFX_Seti(GFX_Flammes, 13112, 8);
+        GFX_Setf(GFX_Flammes, 13003, 0.15);
+        GFX_Setf(GFX_Flammes, 13004, 0.45);
+        GFX_Seti(GFX_Flammes, 13105, 0);
+        GFX_Seti(GFX_Flammes, 13107, 1);
+        GFX_Setf(GFX_Flammes, 13000, -0.2);
+        GFX_Setf(GFX_Flammes, 13001, -0.8);
+        GFX_Setf(GFX_Flammes, 13002, 0.01);
+        GFX_Setf(GFX_Flammes, 13009, 10.0);
+        GFX_Setf(GFX_Flammes, 13010, 20.0);
+        GFX_Seti(GFX_Flammes, 13103, 0xFF000000);
+        GFX_Seti(GFX_Flammes, 13104, 0x800037B2);
+        GFX_Setv(GFX_Flammes, 13201, cvector(-1, -1, 0));
+        GFX_Setv(GFX_Flammes, 13202, cvector(1, 1, 0));
+        GFX_Setf(GFX_Flammes, 13005, 1.5);
+        GFX_Setf(GFX_Flammes, 13006, 3.0);
+        GFX_Setv(GFX_Flammes, 13203, cvector(0.15, 0.15, 0));
+        GFX_FlagSet(GFX_Flammes, 0, 1);
+        GFX_FlagSet(GFX_Flammes, 2, 1);
+        GFX_Setf(GFX_Flammes, 13012, 0.25);
+    }
+    tv_wind = DYN_SpeedGetVector() * 0.75;
+    tv_wind += cvector(MATH_RandFloat(-2, 2), MATH_RandFloat(-2, 2), MATH_RandFloat(10, 20));
+    GFX_Setv(GFX_Flammes, 13204, tv_wind);
+    tv_pos = OBJ_PosGet();
+    tv_pos += MATH_RandFloat(des_f_Y_min_offset * 0.75, des_f_Y_max_offset * 0.75) * OBJ_SightGet();
+    GFX_Setv(GFX_Flammes, 13200, tv_pos - (tv_wind * TIME_GetDt()));
+}
+else
+{
+    f_time_no_fire = TIME_Get();
+    if (GFX_Flammes != -1)
+    {
+        GFX_Seti(GFX_Flammes, 13106, 50);
+        GFX_Flammes = -1;
+    }
+}

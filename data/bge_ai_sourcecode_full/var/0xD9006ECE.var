@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x7461
+int type_de_fonctionnement = 1;  // flags 0x6961
+object Capa_qui_me_commande1 = "WP_detect_CapaPorte.gao";  // flags 0x615F; WP_detect_CapaPorte.gao = 0x3D004331
+int i_nbr_track_ouverture = 2;  // flags 0x6564
+int snd_le_son_douverture_boucle = 1;

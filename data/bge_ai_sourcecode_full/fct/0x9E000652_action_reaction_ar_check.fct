@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_indice_track;
+int ti_type;
+int ti_action;
+int ti_se_temp;
+int ti_snd_req;
+
+if (OBJ_CapaTest(1))
+{
+    stop;
+}
+m_msg = MSG_Get();
+if (m_msg.msg_id == 10)
+{
+    ti_type = 0;
+    ti_action = des_i_action;
+    if (des_i_action == 22)
+    {
+        ti_action = 21;
+        ti_type = 1;
+    }
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_id = ti_action;
+    m_msg.msg_int1 = ti_type;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_float1 = 0;
+    m_msg.msg_float2 = 0;
+    m_msg.msg_vec1 = cvector(0, 0, 0);
+    m_msg.msg_vec2 = cvector(0, 0, 0);
+    @o_activateur MSG_Send(m_msg);
+}
+else
+{
+    if (m_msg.msg_id == 37)
+    {
+        if (i_insensible_a_la_SA && m_msg.msg_gao == OBJ_Me())
+        {
+            return;
+        }
+        if (m_msg.msg_sender == o_activateur)
+        {
+            if (des_o_transfert_PafUniv)
+            {
+                @des_o_transfert_PafUniv MSG_Send(m_msg);
+            }
+            ti_snd_req = SND_RequestPlay(MATH_RandInt(0, 2), -1);
+            if (des_f_coef_volume)
+            {
+                SND_VolSet(ti_snd_req, SND_VolGet(ti_snd_req) * des_f_coef_volume);
+            }
+            SND_RequestPlay(2, -1);
+            if (OBJ_FlagsIdentityTest(33554432))
+            {
+                EVT_StopAll();
+                if (!des_i_evt_cycle)
+                {
+                    ti_indice_track = i_nb_kick * 3;
+                }
+                else
+                {
+                    ti_indice_track = 0;
+                }
+                EVT_Play(ti_indice_track);
+                EVT_Play(ti_indice_track + 1);
+                EVT_Play(ti_indice_track + 2);
+            }
+            OBJ_CapaSet(4, 0);
+            OBJ_CapaSet(2, 0);
+            if (des_i_nb_kick_for_break != -1)
+            {
+                i_nb_kick++;
+            }
+            if (!des_o_transfert_PafUniv && (des_i_unbreakable || des_mode_info))
+            {
+                AI_Execute("action_reaction_ar_exec_send_info");  // action_reaction_ar_exec_send_info = 0x72000A9A
+            }
+        }
+        else
+        {
+            if (des_transfer_all_paf && des_o_transfert_PafUniv)
+            {
+                @des_o_transfert_PafUniv MSG_Send(m_msg);
+            }
+        }
+    }
+    else
+    {
+        OBJ_CapaSet(0, 4);
+    }
+}

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_auto = 1;
+float des_f_vala_distmax = 20.0;
+float des_f_agit_distmax = 10.0;
+int des_i_action_type_mili;
+float des_f_distmax_sally = 20.0;
+object o_vala_visee = "LD_cage_nazh.gao";  // LD_cage_nazh.gao = 0xC100BE63

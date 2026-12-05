@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 7 4 8 5 3 9 1 2 6
+
+object o_zic_stealth;
+object o_txt_garde;
+object o_cine;
+object o_matrix;
+object o_grand_saut;
+float f_faderM;
+float f_faderM_C;
+float f_faderB;
+float f_faderB_C;
+
+function track2 = "SND_Map_Matrix_mm_go";  // SND_Map_Matrix_mm_go = 0x260035A9

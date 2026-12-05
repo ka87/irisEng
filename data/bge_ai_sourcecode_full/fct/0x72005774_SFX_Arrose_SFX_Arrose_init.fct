@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+if (des_SF_desactivation)
+{
+    if (des_SF_desactivation > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_desactivation);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        OBJ_Destroy();
+    }
+}
+if (OBJ_FlagsIdentityTest(33554432))
+{
+    EVT_PlayAll();
+}
+if (!des_snap_actor)
+{
+    des_snap_actor = OBJ_Me();
+}
+if (des_bone_index != -1)
+{
+    o_bone = @des_snap_actor ANI_CanalObjectGet(des_bone_index);
+}
+else
+{
+    o_bone = des_snap_actor;
+}
+AI_CBAdd(des_snap_actor, 3, "SFX_Arrose_SFX_Arrose_comportement");  // SFX_Arrose_SFX_Arrose_comportement = 0x72005776
+AI_TrackCurChangeNow("SFX_Arrose_SFX_Arrose_reflex");  // SFX_Arrose_SFX_Arrose_reflex = 0x72005775

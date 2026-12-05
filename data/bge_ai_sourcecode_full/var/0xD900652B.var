@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private vector des_v_sight = cvector(0.0, 0.0, 3.0);  // flags 0x0069
+int des_i_mode = 1;
+float des_f_idealdist = 8.0;  // flags 0x5F69
+float des_f_trans_factor = 2.0;
+object des_o_actor_sight = "CAM_AC_abordage_0_1_TGT.gao";  // CAM_AC_abordage_0_1_TGT.gao = 0x100080B6
+saveal reinit private int des_i_axis_sens = 10;  // flags 0x0073
+int des_i_user_to_mario;
+object des_o_actor_followed = "CAM_AC_abordage_0_1_TGT.gao";  // flags 0x5F6F; CAM_AC_abordage_0_1_TGT.gao = 0x100080B6
+int des_i_cut_enter = 1;  // flags 0x0919
+int des_i_user_cut = 1;

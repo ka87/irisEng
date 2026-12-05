@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_bouffable;  // flags 0x206E
+int des_i_type_magnet = -1;  // flags 0x6867
+int des_i_poussable = 1;  // flags 0x6570
+int des_i_force_necessaire = 2;  // flags 0x6769
+int SV_objet_position_ID = 2;  // flags 0x706F
+object des_tagoff_si_capaswich = "SFX_Caisse01_elec01.gao";  // flags 0x2074; SFX_Caisse01_elec01.gao = 0x2000007B
+int des_i_mur_case_jaune;

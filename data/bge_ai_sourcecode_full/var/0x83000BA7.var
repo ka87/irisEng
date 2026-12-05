@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_ronde_wp = "Unnamed10.gao";  // flags 0x4153; Unnamed10.gao = 0x83000FF2
+object des_o_alarme = "LD_Detect_Sally_Alarm.gao";  // flags 0x2074; LD_Detect_Sally_Alarm.gao = 0x83000C0C
+int des_SF_mort = 3180;  // flags 0x2045
+object des_o_wp_bv_garde = "ZON_BV_Garde10.gao";  // flags 0x4E45; ZON_BV_Garde10.gao = 0x83000BAC
+object des_o_laser = "DUP_Gardien_Laser@b968818.gao";  // flags 0x4441; DUP_Gardien_Laser@b968818.gao = 0x83000FCB
+object des_o_cinetexte = "TXT_Garde.gao";  // TXT_Garde.gao = 0x72004CD2

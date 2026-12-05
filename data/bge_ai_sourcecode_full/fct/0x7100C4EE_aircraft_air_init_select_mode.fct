@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+old_aircraft_status = @"univers.oin" Perso_ID_status[10];  // univers.oin = 0x71003FF9
+f_engine_rotspeed = 0;
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))
+{
+    o_enterprise = @"univers.oin" Perso_ID_actor[9];
+    if (o_enterprise == 0 || @o_enterprise OBJ_FlagsControlGet() & 4194304)
+    {
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        stop;
+    }
+    else
+    {
+        SDW_Activate(0);
+        @"PJ_aircraft_col.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_col.gao = 0x72000622
+        @"PJ_aircraft_col.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_col.gao = 0x72000622
+        COL_ColSetActivationSet(0, -1);
+        COL_ColMapActivationSet(0, -1);
+        XMEN_OnOff(1000, 0);
+        @"univers.oin" Perso_ID_status[10] = 0;
+        AI_TrackCurChangeNow("aircraft_air_mode_docked_init");  // aircraft_air_mode_docked_init = 0x72004566
+    }
+}
+else
+{
+    if (@"univers.oin" Perso_ID_status[10] == 1)
+    {
+        AI_TrackCurChangeNow("aircraft_air_mode_deplacement_init");  // aircraft_air_mode_deplacement_init = 0x7100BBCB
+    }
+    else
+    {
+        if (@"univers.oin" Perso_ID_status[10] == 0)
+        {
+            if (@"univers.oin" Perso_ID_world_ID[10] == @"univers.oin" world_ID)
+            {
+                AI_TrackCurChangeNow("aircraft_air_mode_off_init");  // aircraft_air_mode_off_init = 0x7200085B
+            }
+            else
+            {
+                OBJ_FlagsControlSet(2097152 + 4194304, 0);
+            }
+        }
+        else
+        {
+            if (@"univers.oin" Perso_ID_status[10] == 2)
+            {
+                OBJ_FlagsControlSet(2097152 + 4194304, 0);
+            }
+        }
+    }
+}

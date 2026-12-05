@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@o_perso_a_tester OBJ_FlagsStatusGet() & 1)
+{
+    AI_TrackCurChangeNow("Snd_mdf_ActivDesactiv_sma_actif");   // Snd_mdf_ActivDesactiv_sma_actif = 0x260003A4
+}
+else
+{
+    AI_TrackCurChangeNow("Snd_mdf_ActivDesactiv_sma_inactif");   // Snd_mdf_ActivDesactiv_sma_inactif = 0x260003A5
+}

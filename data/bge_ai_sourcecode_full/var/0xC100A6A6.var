@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_auto = 1;  // flags 0xFC00
+float des_f_agit_distmax = 3.0;  // flags 0xFC00
+int des_i_action_type_peyj = 11;  // flags 0xFC00
+int des_i_action_type_mili = 2;  // flags 0xFC00
+int SF_Init_Capa_Swich_Vrai = 2177;  // flags 0xFC00
+object o_vala_visee = "ZONE_vala_coupcul_inter1.gao";  // ZONE_vala_coupcul_inter1.gao = 0xC100A6A9

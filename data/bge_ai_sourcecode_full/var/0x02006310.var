@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object acteur_musique_fight = "_PJ_Sally.gao";  // flags 0xFCFC; _PJ_Sally.gao = 0x71003F5A
+object des_wp_of_net = "LD_A_PNJ_NET00.gao";  // flags 0xFCFC; LD_A_PNJ_NET00.gao = 0x02007588
+object des_o_alarme = "LD_A_detect_alarme_switch.gao";  // flags 0xFCFC; LD_A_detect_alarme_switch.gao = 0x020062DF
+int des_SF_mort = 3109;  // flags 0xFCFC
+object des_o_zone_safe[10] = ("LD_A_ZON_BV_Safe_Fight.gao", "LD_A_ZON_BV_Safe_grille.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFCFC; LD_A_ZON_BV_Safe_Fight.gao = 0x0200636C; LD_A_ZON_BV_Safe_grille.gao = 0x02006505
+object des_BV_sourdine = "LD_A_ZON_BV_Safe_grille.gao";  // flags 0xFCFC; LD_A_ZON_BV_Safe_grille.gao = 0x02006505
+int des_death_mode = 1;  // flags 0xFCFC
+float des_f_taille = 1.0499999523162842;  // flags 0xFCFC
+object des_o_wp_bv_garde = "LD_A_ZON_Gardes.gao";  // flags 0xFCFC; LD_A_ZON_Gardes.gao = 0x0200626D
+object des_o_laser = "DUP_Gardien_Laser.gao";  // flags 0xFCFC; DUP_Gardien_Laser.gao = 0x02006270
+object des_o_cinetexte = "TXT_Garde.gao";  // flags 0xFCFC; TXT_Garde.gao = 0x72004CD2
+int tag_etage_force;  // flags 0xFCFC
+object des_o_planton_wp[10] = ("LD_A_PNJ_Garde04_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_A_PNJ_Garde04_WP.gao = 0x02006315

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CustomBitsSet(0, 256);
+OBJ_CapaSet(0, 1);
+o_me.des_int2 = i_flag_current;
+if (!(o_me.des_flags & 131072))
+{
+    DBG_RenderVector(OBJ_PosGet(), cvector(0, 0, 2), 65280);
+}

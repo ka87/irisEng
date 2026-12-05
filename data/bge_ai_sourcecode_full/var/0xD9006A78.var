@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+float des_f_distance_talk = 3.0;  // flags 0xFCFC
+int ai_consequences[20][3] = (2349, 255, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int i_comportement = 1;  // flags 0xFCFC
+float des_f_dist_buy = 0.8999999761581421;  // flags 0xFCFC
+int Valide_Effet_1_Question;  // flags 0xFCFC
+float f_dist_regarde_sally = 5.0;  // flags 0xFCFC
+object des_o_ma_BV = "PNJ_vendeur_legumes_6_1_BV.gao";  // flags 0xFCFC; PNJ_vendeur_legumes_6_1_BV.gao = 0x260015AB
+int des_i_art_prix_vente[10] = (300, 150, 1500, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int i_active_la_rotationtete = 1;  // flags 0xFCFC
+int des_i_art_type[10] = (23, 30, 28, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+float des_f_delai_remplacement = 0.5;  // flags 0xFCFC
+text at_questionsReponses[20][2] = (text(3489673258, 107), text(3489673258, 108), text(3489673258, 109), text(3489673258, 110), text(3489673258, 111), text(3489673258, 112), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0xFCFC
+int des_i_art_SF[10] = (0, 0, 3850, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int des_i_animaux = 46;  // flags 0xFCFC
+object o_pos_acheteur[5] = ("Net_Pass_Bio01.gao", "Net_Pass_Bio02.gao", "Net_Pass_Bio03.gao", nobody, nobody);  // flags 0xFCFC; Net_Pass_Bio01.gao = 0x26000A57; Net_Pass_Bio02.gao = 0x26000A58; Net_Pass_Bio03.gao = 0x26000A59
+int des_i_art_qte[10] = (50000, 50000, 1, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int ai_conditions[20][4] = (10998, 0, 0, 0, 998, 0, 0, 0, 2138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int ai_grisage[20] = (183, 185, 187, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int i_ne_tourne_que_la_tete = 1;  // flags 0xFCFC
+object des_o_art_wp[10] = ("LD_ART_kbups_6_1.gao", "LD_ART_stark_6_1.gao", "OBJ_APNouri.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFC7E; LD_ART_kbups_6_1.gao = 0xD9006A88; LD_ART_stark_6_1.gao = 0xD9006BC1; OBJ_APNouri.gao = 0x3D008CFD
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

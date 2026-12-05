@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+color WTR_water_color = 0x00134D42;
+float SND_FX_Doppler = 0.4000000059604645;
+int SND_stereo_souffle;
+color WTR_sky_color = 0x00103040;
+int des_triche_xb26_status = 2;
+int i_PLAN_liste_des_SF[31] = (1390, 1391, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float SND_FX_Pourcentage = 0.4000000059604645;
+float WTR_Tiling = 0.10000000149011612;
+float WTR_Speed = 0.019999999552965164;
+int SND_FX_Mode = 6;
+color i_Ambiant = 0x00FFF1EF;
+color i_Ambiant2 = 0x00C8B8C0;
+color WTR_bottom_color = 0x000A151B;
+float WTR_Waves_Height = 0.10000000149011612;
+int des_triche_xb27_status = 2;
+float WTR_Water_Height = -1.0;
+int des_triche_domz_status = 2;
+int des_triche_xb25_status = 2;

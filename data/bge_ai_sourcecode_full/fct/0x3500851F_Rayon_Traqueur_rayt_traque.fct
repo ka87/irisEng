@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float f_temp;
+message tm_capture;
+
+if (i_destruction)
+{
+    if (o_sphere_instance && @o_sphere_instance AI_IsModel("<0x35008534>"))
+    {
+        @o_sphere_instance g_int_0 = 1;
+    }
+    AI_TrackCurChangeNow("Rayon_Traqueur_rayt_fin");  // Rayon_Traqueur_rayt_fin = 0x04000745
+}
+if (i_destruction_sphere && (o_sphere_instance && @o_sphere_instance AI_IsModel("<0x35008534>")))
+{
+    @o_sphere_instance g_int_0 = 1;
+    o_sphere_instance = 0;
+    i_destruction_sphere = 0;
+}
+else
+{
+    if (i_creation_sphere && !o_sphere_instance)
+    {
+        i_creation_sphere = 0;
+        o_sphere_instance = @o_sphere_base OBJ_Duplicate(v_depart_rayon);
+        if (o_sphere_instance)
+        {
+            @o_sphere_instance OBJ_SightSet(v_visee);
+            @o_sphere_instance OBJ_ScaleSet(cvector(0.001, 0.001, 0.001));
+            f_distance_parcourue_par_la_s = 0;
+        }
+    }
+    if (o_sphere_instance && @o_sphere_instance AI_IsModel("<0x35008534>"))
+    {
+        f_distance_parcourue_par_la_s += f_vitesse_sphere * TIME_GetDt();
+        if (f_distance_parcourue_par_la_s > f_dist)
+        {
+            f_distance_parcourue_par_la_s = f_dist;
+            if (@o_acteur_traque AI_IsModel("<0x71000CDD>"))
+            {
+                tm_capture.msg_id = 32;
+                @"_PJ_Sally.gao" MSG_Send(tm_capture);  // _PJ_Sally.gao = 0x71003F5A
+            }
+            i_destruction = 1;
+        }
+        @o_sphere_instance OBJ_PosSet(v_depart_rayon + (f_distance_parcourue_par_la_s * v_visee));
+        @o_sphere_instance OBJ_SightSet(v_visee);
+        f_temp = (f_distance_parcourue_par_la_s * f_taille_max_sphere) / f_dist;
+        @o_sphere_instance OBJ_ScaleSet(cvector(1, 1, 1) * f_temp);
+    }
+}
+OBJ_ScaleSet(cvector(1, f_dist, 1));

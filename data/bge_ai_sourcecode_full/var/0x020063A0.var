@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_objet_a_tester = "LD_C_detect_alarme_switch.gao";  // flags 0xFFFF; LD_C_detect_alarme_switch.gao = 0x020063C0
+object des_o_acteur_a_flasher[5] = ("LD_C_PNJ_Garde01.gao", "LD_C_PNJ_Garde02.gao", "LD_C_PNJ_Garde03.gao", nobody, nobody);  // flags 0xFFFF; LD_C_PNJ_Garde01.gao = 0x0200628D; LD_C_PNJ_Garde02.gao = 0x020063A8; LD_C_PNJ_Garde03.gao = 0x020063AD
+int des_capa_a_tester = 256;  // flags 0xFFFF
+int des_mode_test3;  // flags 0xFFFF
+object des_o_perso_localisation = "LD_C_OBJ_Barriere_Alarme.gao";  // flags 0xFFFF; LD_C_OBJ_Barriere_Alarme.gao = 0x020063A3
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0xFFFF
+int des_puissance = 3;  // flags 0xFFFF
+float des_f_largeur = 2.9800000190734863;

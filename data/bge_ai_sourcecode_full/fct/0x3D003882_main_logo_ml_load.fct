@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_univoptions;
+
+@"univers.oin" i_special_init = 0;  // univers.oin = 0x71003FF9
+SAVE_NewGame();
+@"univers.oin" i_INV_OptionsFlags |= 0x10000;
+@"univers.oin" load_world = 1;
+@"univers.oin" i_force_newgame_reinit = 1;
+ti_univoptions = @"univers.oin" i_INV_OptionsFlags;
+AI_ReinitUniv();
+@"univers.oin" i_INV_OptionsFlags = ti_univoptions;
+OBJ_Destroy();

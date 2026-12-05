@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ok;
+
+ti_ok = 0;
+while (!ti_ok)
+{
+    if (sens)
+    {
+        etage_next = etage_courant + 1;
+        if (etage_next == 5 || !liste_ordonne_des_etages[etage_next])
+        {
+            sens = 1 - sens;
+        }
+        else
+        {
+            ti_ok = 1;
+        }
+    }
+    else
+    {
+        etage_next = etage_courant - 1;
+        if (etage_next < 0 || !liste_ordonne_des_etages[etage_next])
+        {
+            sens = 1 - sens;
+        }
+        else
+        {
+            ti_ok = 1;
+        }
+    }
+}

@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+if (o_acteur_pointe && (i_acteur_pointe_visible != 0))
+{
+    if (i_acteur_pointe_button == 0)
+    {
+        o_contextuel_object = o_acteur_pointe;
+        i_contextuel_prio = i_acteur_pointe_prio;
+        o_contextuel_target = o_acteur_pointe_target;
+        return;
+    }
+    if (i_acteur_pointe_button == 1)
+    {
+        ti_i = 0;
+        while (ti_i < i_current_nb_of_object)
+        {
+            if ((ao_listoftargets[ti_i] == o_acteur_pointe_target) && !ai_listofbutton[ti_i])
+            {
+                break;
+            }
+            ti_i++;
+        }
+        if (ti_i < i_current_nb_of_object)
+        {
+            o_contextuel_object = o_acteur_pointe;
+            i_contextuel_prio = ai_listofpriority[ti_i];
+            o_contextuel_target = ao_listoftargets[ti_i];
+            return;
+        }
+    }
+}
+o_contextuel_object = 0;
+i_contextuel_prio = -1;

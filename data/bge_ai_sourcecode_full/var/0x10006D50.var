@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+int des_i_auto = 1;  // flags 0x3D41
+int des_i_etage = 1;  // flags 0x3D41
+int des_i_vala_allowed = 1;  // flags 0x3D3F
+int des_i_carte_d_access = 21;  // flags 0x3D49
+float des_f_vala_distmax = 20.0;  // flags 0x3D35
+int des_i_sally_text_index = 24;  // flags 0x3D41
+float des_f_time_on = 0.10000000149011612;  // flags 0x3D41
+int des_sound_mode = 1;  // flags 0x3D41
+int Interdiction_pendant_fight = 1;  // flags 0x3D41
+float des_delay_sans_son = 1.0;  // flags 0x3D41
+object des_o_target = "C_D_LD_DEC_Ascenceur_Inter.gao";  // flags 0x3D41; C_D_LD_DEC_Ascenceur_Inter.gao = 0x10006D53
+int des_i_SF_mecanisme_en_fonctio = 3308;  // flags 0x3D41
+float des_f_vala_angle = 60.0;  // flags 0x3D41
+int des_i_action_type_peyj = 13;  // flags 0x3D41
+int des_i_action_type_mili = 13;  // flags 0x3D34
+float f_delai_attente_apres_action = 3.0;  // flags 0x3D41
+int i_valide_courant_aussi = 1;  // flags 0x3D41
+object des_o_ascenseur = "DEC_Ascenceur_00.gao";  // flags 0x3D33; DEC_Ascenceur_00.gao = 0x10006D3A
+object o_vala_visee = "C_D_LD_DEC_Ascenceur_Inter.gao";  // C_D_LD_DEC_Ascenceur_Inter.gao = 0x10006D53

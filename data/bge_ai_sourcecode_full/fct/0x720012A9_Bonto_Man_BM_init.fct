@@ -1,0 +1,122 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_pos;
+
+if (des_i_animaux != -1)
+{
+    OBJ_InfoPhotoParamSet(4, des_i_animaux, 0, 0, 0.15, 1, 0.9, 0.5);
+    OBJ_Me().des_flags = 1 << 6;
+    local_int_14 = 0;
+    if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+    {
+        for (local_int_10 = 0; local_int_10 < @"INV_manager.gao" i_Animals_Nb; local_int_10++)  // INV_manager.gao = 0x4900FDB4
+        {
+            if (@"INV_manager.gao" ao_Animals[local_int_10] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+            {
+                break;
+            }
+        }
+        if (local_int_10 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 512 + des_i_animaux;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+        }
+    }
+}
+ai_expr_bouche_blabla_liste[0] = 6;
+ai_expr_bouche_blabla_liste[1] = 4;
+ai_expr_bouche_blabla_liste[2] = 4;
+ai_expr_bouche_blabla_liste[3] = 4;
+ai_expr_bouche_blabla_liste[4] = 1;
+ai_expr_bouche_blabla_liste[5] = 4;
+ai_expr_bouche_blabla_liste[6] = 5;
+ai_expr_bouche_blabla_liste[7] = 5;
+ai_expr_bouche_blabla_liste[8] = 5;
+ai_expr_bouche_blabla_liste[9] = 3;
+ai_expr_bouche_blabla_liste[10] = 5;
+ai_expr_bouche_blabla_liste[11] = 1;
+ai_expr_bouche_blabla_liste[12] = 1;
+ai_expr_bouche_blabla_liste[13] = 4;
+ai_expr_bouche_blabla_liste[14] = 4;
+ai_expr_bouche_blabla_liste[15] = 3;
+ai_expr_bouche_blabla_liste[16] = 4;
+ai_expr_bouche_blabla_liste[17] = 4;
+ai_expr_bouche_blabla_liste[18] = 1;
+ai_expr_bouche_blabla_liste[19] = 5;
+ai_expr_bouche_blabla_liste[20] = 5;
+ai_expr_bouche_blabla_liste[21] = 4;
+ai_expr_bouche_blabla_liste[22] = 1;
+ai_expr_bouche_blabla_liste[23] = 4;
+ai_expr_bouche_blabla_liste[24] = 5;
+ai_expr_bouche_blabla_liste[25] = 5;
+ai_expr_bouche_blabla_liste[26] = 1;
+ai_expr_bouche_blabla_liste[27] = 6;
+ai_expr_bouche_blabla_liste[28] = 4;
+ai_expr_bouche_blabla_liste[29] = 3;
+ai_expr_bouche_blabla_liste[30] = 4;
+ai_expr_bouche_blabla_liste[31] = 1;
+OBJ_FlagsIdentitySet(32768, 0);
+if (des_o_cam_wp)
+{
+    AI_PrioritySet(255);
+}
+tv_pos = OBJ_PosGet();
+tv_pos += OBJ_SightGet() * 0.45;
+tv_pos -= OBJ_HorizonGet() * 0.1;
+@des_o_coquilles OBJ_PosSet(tv_pos);
+@des_o_coquilles OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+@des_o_coquilles ACT_ActionSet(0);
+if (!ACT_ActionFinished() || @des_o_coquilles OBJ_FlagsStatusGet() & 4)
+{
+    returntrack;
+}
+for (ti_i = 0; ti_i < 3; ti_i++)
+{
+    ao_coquille[ti_i] = @des_o_coquilles ANI_CanalObjectGet(ti_i + 1);
+    av_pos[ti_i] = @ao_coquille[ti_i] OBJ_PosGet() + cvector(0, 0, 0.025);
+}
+o_tete = ANI_CanalObjectGet(0);
+i_objet_pos_index = 1;
+des_o_nutrille = @des_o_nutrille OBJ_Duplicate(OBJ_PosGet());
+@des_o_nutrille OBJ_ZoomSet(0.5);
+o_object = des_o_nutrille;
+if (des_o_mdisk)
+{
+    @des_o_mdisk OBJ_FlagInvisibleSet(1);
+}
+o_fake_object = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+ai_anim_tr[0][0] = 0;
+ai_anim_tr[0][1] = 2;
+ai_anim_tr[0][2] = 1;
+ai_anim_tr[1][0] = 1;
+ai_anim_tr[1][1] = 0;
+ai_anim_tr[1][2] = 2;
+ai_anim_tr[2][0] = 2;
+ai_anim_tr[2][1] = 1;
+ai_anim_tr[2][2] = 0;
+ai_anim_tr[3][0] = 0;
+ai_anim_tr[3][1] = 1;
+ai_anim_tr[3][2] = 2;
+ai_anim_tr[4][0] = 2;
+ai_anim_tr[4][1] = 1;
+ai_anim_tr[4][2] = 0;
+if (@"univers.oin" Planetes_CurDay >= @"univers.oin" i_BONTO_day + 2)  // univers.oin = 0x71003FF9
+{
+    if (des_SF_trop_perdu > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_SF_trop_perdu);  // univers.oin = 0x71003FF9
+    }
+    if (des_i_SF_gameover > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_gameover);  // univers.oin = 0x71003FF9
+    }
+}
+des_f_angle_talk = MATH_Cos(des_f_angle_talk * 0.017453);  // gold's constant; pi/180 rounded, not the nearest float
+OBJ_CapaSet(512, 1024);
+AI_CBAdd(OBJ_Me(), 3, "Bonto_Man_BM_exec_after_blend");  // Bonto_Man_BM_exec_after_blend = 0x720017F1
+AI_CBAdd(OBJ_Me(), 2, "Bonto_Man_BM_exec_cam_look");  // Bonto_Man_BM_exec_cam_look = 0xBF00212E
+AI_TrackCurChangeNow("Bonto_Man_BM_mode_attente");  // Bonto_Man_BM_mode_attente = 0x720012AA

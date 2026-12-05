@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float des_f_halo_impact_extraction = 1.0;  // flags 0x6F72
+float des_f_speedrotation = 1.7999999523162842;  // flags 0xFFFF
+int i_random_rotation;  // flags 0x5F6F
+float des_f_lenray = 4.0;  // flags 0x7463
+saveal reinit private int des_i_point_de_vie = 30;  // flags 0x00FF
+int des_puissance = 2;  // flags 0x5F65
+float des_f_halo_impact_size_min;  // flags 0xFF00
+float des_f_halo_impact_size_max = 0.5;  // flags 0x5F6F
+float des_f_largeur = 0.5;  // flags 0x656D
+int des_bullrush_allowed;

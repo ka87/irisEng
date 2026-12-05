@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+// declaration order: 6 15 11 19 1 2 3 4 7 9 13 16 17 5 8 12 10 14 20 18
+
+float af_heure_deb[4];
+float af_heure_fin[4];
+int ai_indice[4];
+float af_duree[4];
+int ai_nb_min[4];
+int ai_nb_max[4];
+float af_pause_min[4];
+float af_pause_max[4];
+int ai_nb_bis_min[4];
+int ai_nb_bis_max[4];
+float af_pause_bis_min[4];
+float af_pause_bis_max[4];
+private int i_ind_snd;
+private float f_time_crt;
+private float f_time_boucle_1;
+private float f_time_pause_1;
+private float f_time_boucle_2;
+private float f_time_pause_2;
+private float f_time_total;
+private int i_SND;
+
+function track2 = "Grillon_Cigales_gc_init";  // Grillon_Cigales_gc_init = 0x9E005B47

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_bone_a_suivre = 4;
+object des_perso_a_suivre = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+vector des_v_offset = cvector(-0.01, 0.02, 0.0);

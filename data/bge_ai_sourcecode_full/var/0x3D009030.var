@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3855;  // flags 0x06AC
+object des_o_actor_zone1 = "EVT_FermeGrille.gao";  // flags 0x40A0; EVT_FermeGrille.gao = 0x3D00902F
+object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC

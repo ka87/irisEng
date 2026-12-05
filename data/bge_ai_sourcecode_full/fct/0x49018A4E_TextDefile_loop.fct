@@ -1,0 +1,114 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i_NewIndex;
+int i_NewPos;
+float f_TimeStart;
+float f_TimeEnd;
+float f_Ratio;
+float f_Min;
+float f_Max;
+float f;
+int i;
+int i_First;
+int i_Last;
+vector v;
+
+f_Time += TIME_GetDt();
+i_NewIndex = i_Index;
+i_NewPos = i_Pos;
+while (des_af_Time[i_NewIndex] < f_Time)
+{
+    if (des_af_Time[i_NewIndex] < 0)
+    {
+        i_Last = MATH_AbsFloat(des_af_Time[i_NewIndex]);
+        if (i_Last & 2)
+        {
+            i = 0;
+            while (i < des_i_NbLine)
+            {
+                OBJ_3DTextExt(des_o_Line[i], "", -1);
+                @des_o_Line[i] OBJ_FlagInvisibleSet(1);
+                i++;
+            }
+        }
+        if (i_Last & 1)
+        {
+            AI_TrackCurChange("TextDefile_init");   // TextDefile_init = 0x49018A4D
+            AI_TrackCurStop();
+            return;
+        }
+    }
+    i_NewPos = des_ai_Pos[i_NewIndex];
+    i_NewIndex++;
+}
+if (i_NewPos == -1)
+{
+    f_TimeEnd = des_af_Time[i_NewIndex];
+    f_TimeStart = des_af_Time[i_NewIndex - 1];
+    f_Ratio = (f_Time - f_TimeStart) / (f_TimeEnd - f_TimeStart);
+    i_NewPos = i_Pos + ((des_ai_Pos[i_NewIndex] - i_Pos) * f_Ratio);
+}
+else
+{
+    if (i_NewPos > 1000)
+    {
+        i_NewPos -= 1000;
+        if (i_NewPos & 1)
+        {
+            i_Line = MATH_Modulo(i_Line + 1, des_i_NbLine);
+            i_TextLine++;
+            txt_Text = TEXT_Get(des_k_Text, des_i_Text + i_TextLine);
+            OBJ_3DTextExt(des_o_Line[i_Line], "", 0);
+        }
+        if (i_NewPos & 2)
+        {
+            i = 0;
+            while (i < des_i_NbLine)
+            {
+                @des_o_Line[i] OBJ_PosSet(@des_o_Line[i] OBJ_PosGet() + des_AxeDefilement);
+                i++;
+            }
+        }
+        if (i_NewPos & 4)
+        {
+            v = @des_o_Line[0] OBJ_PosGet();
+            f_Min = MATH_VecDotProduct(des_AxeDefilement, v);
+            f_Max = f_Min;
+            i_First = 0;
+            i_Last = 0;
+            i = 1;
+            while (i < des_i_NbLine)
+            {
+                v = @des_o_Line[i] OBJ_PosGet();
+                f = MATH_VecDotProduct(des_AxeDefilement, v);
+                if (f < f_Min)
+                {
+                    f_Min = f;
+                    i_Last = i;
+                }
+                if (f > f_Max)
+                {
+                    f_Max = f;
+                    i_First = i;
+                }
+                i++;
+            }
+            @des_o_Line[i_First] OBJ_PosSet(@des_o_Line[i_Last] OBJ_PosGet() - des_AxeDefilement);
+        }
+        i_Index = i_NewIndex;
+        i_Pos = 0;
+        i_NewPos = 0;
+    }
+    else
+    {
+        if (i_NewIndex == i_Index || i_NewPos == i_Pos)
+        {
+            return;
+        }
+        i_Index = i_NewIndex;
+        i_Pos = i_NewPos;
+    }
+}
+OBJ_3DTextExt(des_o_Line[i_Line], txt_Text, i_NewPos);

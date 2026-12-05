@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+
+v_last_speed = DYN_SpeedGetVector();
+if (OBJ_SqrDist("_PJ_Camera.gao") < 400)  // _PJ_Camera.gao = 0x71003F56
+{
+    ANI_ShapeSelect(0, i_type_meduse - 1);
+}
+else
+{
+    ANI_ShapeSelect(0, i_type_meduse);
+}
+o_visual = ANI_CanalObjectGet(0);
+@o_visual OBJ_MorphProgSet(0, f_morph_progression);
+@o_visual OBJ_MorphFactorSet(0, f_morph_factor);
+if (f_time_zoom)
+{
+    if (TIME_Elapsed(f_time_zoom, 0.35))
+    {
+        @o_visual OBJ_ZoomSet(f_scale);
+        f_time_zoom = 0;
+    }
+    else
+    {
+        tf_coef = (TIME_Get() - f_time_zoom) / 0.35;
+        tf_coef = MATH_Sin(tf_coef * 3.141593);  // gold's constant; pi rounded, not the nearest float
+        @o_visual OBJ_ZoomSet(f_scale + (tf_coef * 0.5));
+    }
+}

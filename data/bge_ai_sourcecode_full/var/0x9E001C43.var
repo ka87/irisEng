@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 58 model variable(s)
+
+// declaration order: 15 31 22 55 19 52 44 28 10 6 39 32 7 53 50 40 8 14 24 25 29 41 33 35 1 16 56 45 20 26 42 11 36 34 12 2 3 57 13 37 58 47 17 23 21 46 54 51 18 43 48 4 30 49 5 9 38 27
+
+int des_i_object;  // flags 0x0002
+object des_o_valide_take;  // flags 0x0008
+int i_valide_take_alim = 1;  // flags 0x000A
+float des_f_dist_target = 2.0;
+float des_f_dist_action = 1.0;  // flags 0x0008
+private float des_f_dist_action2;
+int des_i_sf_valide_take;
+int des_destroy_after_put;  // flags 0x0002
+int des_i_saute_dans_linventaire = 1;  // flags 0x0002
+text des_t_take;
+text des_t_put;
+int des_i_choix;  // flags 0x0002
+int des_i_auto_selection = 1;  // flags 0x0002
+int des_autorise_optimisation_AI = 1;  // flags 0x0002
+float f_offset_z_max;
+private int i_prio_add;
+int i_orientation_du_take;  // flags 0x0002
+float des_f_angle_action;  // flags 0x0008
+float f_rotation_speed;  // flags 0x0008
+int des_i_interdire_en_fight = 1;  // flags 0x000A
+int des_halo;  // flags 0x0002
+int des_halo_extrude_axe = 1;  // flags 0x0002
+int des_halo_extrude_sens = 1;  // flags 0x0002
+float des_halo_radius = 0.3499999940395355;
+float des_halo_extrude = 20.0;
+float des_halo_angle = 1.5;
+int des_halo_number = 1;
+color des_halo_couleur = 0x0000FF00;
+vector des_v_halo_offset = cvector(0.0, -0.03, 0.05);
+int des_SF_destroy_on_load;  // flags 0x0008
+int des_SF_inverse_status;  // flags 0x000A
+int des_SF_active_on_destroy;  // flags 0x0008
+int des_generer_un_magnet = 1;  // flags 0x000A
+object des_extra_magnet;  // flags 0x0008
+float des_f_life_time;  // flags 0x0008
+private int i_bit;
+private int i_activation = 2;
+private float f_time_start;
+int i_use_event_track;  // flags 0x0002
+int i_use_event_on_reset;  // flags 0x0002
+private int i_force_use;  // flags 0x0003
+private int i_plus_de_place;  // flags 0x0003
+private float f_time_place;
+private int i_swap_force;  // flags 0x0003
+private int GFX_Halo = -1;
+private float f_angle_halo;
+private int i_idhalo = -1;
+vector des_v_halo_pos = cvector(0.055, 0.0, 0.035);
+private int i_colhalo;
+private float f_timehalo;
+private int i_senshalo;
+private int i_gen_halo_simple;  // flags 0x0003
+private int spark = -1;
+private int halo = -1;
+private int halob = -1;
+private int haloc = -1;
+private float t_time_spark;
+private float t_delay_spark;
+
+function track2 = "get_object_go_init";  // get_object_go_init = 0x9E001C42

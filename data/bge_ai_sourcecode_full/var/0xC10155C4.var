@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_cine_type = 7;
+int des_i_look_EJECT = 1;
+object des_o_actor_capa1 = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_i_blocage_joy = 1;
+object des_o_actor_zone1 = "HLP_peut_atterrir_evt.gao";  // HLP_peut_atterrir_evt.gao = 0xC10155C7
+object des_o_actor_zone2 = "ZONE_anti_evt.gao";  // ZONE_anti_evt.gao = 0xC1015D04
+int des_i_ripley = 2;
+object des_o_actor_detec1 = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_i_collision_type2;
+object des_o_actor_detec2 = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_i_specialFlag_test1 = 3682;
+int des_i_specialFlag_test2 = 4097;

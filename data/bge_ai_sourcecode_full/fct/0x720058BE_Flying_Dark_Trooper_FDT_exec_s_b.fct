@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+vector tv_last_grav_pos;
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+if (i_current_mode == 0)
+{
+    tv_new_sight = MATH_VecNormalize(@to_main_actor OBJ_PosGet() - OBJ_PosGet());
+}
+else
+{
+    if (i_current_mode == 1)
+    {
+        tv_new_sight = OBJ_SightGet();
+    }
+    else
+    {
+        tv_new_sight = v_traction;
+    }
+}
+v_grav_pos.z += OBJ_PosGet().z - v_last_pos.z;
+tv_last_grav_pos = v_grav_pos;
+if (i_current_mode == 2)
+{
+    v_grav_pos += cvector(0.0, 0.0, -20.0 * TIME_GetDt());
+    v_grav_pos += v_grav_speed * (0.9 * TIME_GetDt());
+}
+else
+{
+    v_grav_pos += cvector(0.0, 0.0, -3.0 * TIME_GetDt());
+    v_grav_pos += v_grav_speed * (0.95 * TIME_GetDt());
+}
+v_grav_pos -= OBJ_PosGet();
+OBJ_BankingGeneralSet(tv_new_sight, -v_grav_pos);
+v_grav_pos = OBJ_PosGet() - (OBJ_BankingGet() * (5.0 * f_zoom));
+v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+v_last_pos = OBJ_PosGet();

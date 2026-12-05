@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 1 5 6 7 8 2 4 3 9
+
+object des_o_inter;
+object des_o_pag;
+object des_o_pag1;
+object des_o_pag2;
+object des_o_pag3;
+int des_i_etage;
+private vector v_speed;
+private float f_time_pag;
+private int i_idhalo = -1;
+
+function track0 = "AR_bouledesuie_AR_init";  // AR_bouledesuie_AR_init = 0x4902714B

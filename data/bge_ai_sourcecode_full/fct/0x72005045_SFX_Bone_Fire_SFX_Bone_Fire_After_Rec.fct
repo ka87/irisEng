@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_flag_fire_done = 0;
+if (@des_o_snap_actor OBJ_FlagsStatusGet() & 4)
+{
+    AI_Execute("SFX_Bone_Fire_SFX_Bone_Fire_After_Blend");  // SFX_Bone_Fire_SFX_Bone_Fire_After_Blend = 0x72005046
+}
+else
+{
+    if (@des_o_snap_actor OBJ_FlagsControlGet() & 0x200000)
+    {
+        AI_Execute("SFX_Bone_Fire_SFX_Bone_Fire_After_Blend");  // SFX_Bone_Fire_SFX_Bone_Fire_After_Blend = 0x72005046
+    }
+    else
+    {
+        if (!@des_o_snap_actor OBJ_FlagsIdentityTest(2))
+        {
+            AI_Execute("SFX_Bone_Fire_SFX_Bone_Fire_After_Blend");  // SFX_Bone_Fire_SFX_Bone_Fire_After_Blend = 0x72005046
+        }
+    }
+}

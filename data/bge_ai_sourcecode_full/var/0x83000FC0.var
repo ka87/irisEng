@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float des_f_spy_left = -0.20000000298023224;  // flags 0x6F72
+float des_f_spy_right = 0.4000000059604645;  // flags 0x0008
+float des_f_spy_up = 0.20000000298023224;  // flags 0x5F69
+save reinit private vector des_v_sight = cvector(0.0, 0.2, 0.0);
+private int des_i_mode = 1;  // flags 0x0009
+float des_i_spycam = 1.0;  // flags 0x646C
+float des_f_trans_factor = 2.0;  // flags 0x0008
+int des_i_cut_enter = 1;  // flags 0x5F69
+int des_i_cut_leave = 1;  // flags 0x695F
+float des_f_spy_down = -0.5;

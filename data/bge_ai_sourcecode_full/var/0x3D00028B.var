@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0xC035; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ZON_S05_OT_paserelle_compagnon_00.gao";  // flags 0x4196; ZON_S05_OT_paserelle_compagnon_00.gao = 0xD9005A2C
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_Carte_Etage = 3;  // flags 0xC035
+int des_mode_checkpoint = 1;  // flags 0x4196
+object des_pos_camera = "CAM_Sattr_entree_D1S5.gao";  // CAM_Sattr_entree_D1S5.gao = 0xD9005560
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x40FE; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 10;  // flags 0x4196
+object des_pos_peyj = "ZON_S05_OT_paserelle_compagnon_00.gao";  // ZON_S05_OT_paserelle_compagnon_00.gao = 0xD9005A2C

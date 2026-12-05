@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_SF_a_mettre_a_1[10] = (2178, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F7B
+int des_triche_mili_status = 2;  // flags 0x3F7A
+int i_PLAN_liste_des_SF[31] = (1369, 1370, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F7B
+int SND_FX_Mode = 2;  // flags 0x3F7A
+color i_Ambiant = 0xFF131C3C;  // flags 0x3F7B
+color i_Ambiant2 = 0xFF697B95;  // flags 0x3F7B
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // flags 0x3F7A; GST_MAP_MANAGER.gao = 0xC1009CDC
+object o_PLAN_liste_des_zones[31] = ("ES_153_2_entree_sortie.gao", "WP_CartePiece_11.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F7A; ES_153_2_entree_sortie.gao = 0xC1009CE0; WP_CartePiece_11.gao = 0x49026C82
+int des_numero_de_l_entree = 2;

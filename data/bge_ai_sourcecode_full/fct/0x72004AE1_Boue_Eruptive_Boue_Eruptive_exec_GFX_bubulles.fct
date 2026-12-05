@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_GFX_Boom;
+vector tv_pos;
+
+ti_GFX_Boom = GFX_Add(13);
+GFX_Seti(ti_GFX_Boom, 13100, 20);
+GFX_Seti(ti_GFX_Boom, 13106, 20);
+GFX_MaterialSet(ti_GFX_Boom, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Seti(ti_GFX_Boom, 13101, 6);
+GFX_Seti(ti_GFX_Boom, 13103, des_c_color_1);
+GFX_Seti(ti_GFX_Boom, 13104, des_c_color_2);
+GFX_Setf(ti_GFX_Boom, 13005, 0.2);
+GFX_Setf(ti_GFX_Boom, 13006, 0.8);
+GFX_Seti(ti_GFX_Boom, 13105, 0);
+GFX_Seti(ti_GFX_Boom, 13107, 0);
+GFX_Setf(ti_GFX_Boom, 13000, 0.2);
+GFX_Setf(ti_GFX_Boom, 13001, 0.4);
+GFX_Setf(ti_GFX_Boom, 13002, 0.001);
+GFX_Setf(ti_GFX_Boom, 13003, 0.5);
+GFX_Setf(ti_GFX_Boom, 13004, 0.5);
+GFX_Setf(ti_GFX_Boom, 13007, 4);
+GFX_Setf(ti_GFX_Boom, 13008, 0.004);
+GFX_Setf(ti_GFX_Boom, 13009, 10);
+GFX_Setf(ti_GFX_Boom, 13010, 20);
+GFX_FlagSet(ti_GFX_Boom, 0, 1);
+GFX_FlagSet(ti_GFX_Boom, 2, 1);
+GFX_Setf(ti_GFX_Boom, 13012, 0);
+tv_pos = @o_aircraft OBJ_PosGet();
+tv_pos += cvector(MATH_RandFloat(-5, 5), MATH_RandFloat(-5, 5), 0);
+tv_pos.z = OBJ_PosGet().z + 0.2;
+GFX_Setv(ti_GFX_Boom, 13200, tv_pos);
+GFX_Setv(ti_GFX_Boom, 13201, cvector(-1, -1, 2));
+GFX_Setv(ti_GFX_Boom, 13202, cvector(1, 1, 2));
+GFX_Setv(ti_GFX_Boom, 13203, cvector(0.01, 0.01, 0.01));
+GFX_Setv(ti_GFX_Boom, 13204, cvector(0, 0, 5));
+GFX_Setv(ti_GFX_Boom, 13205, cvector(0, 0, 0));
+GFX_Setv(ti_GFX_Boom, 13206, cvector(0, 0, 0));

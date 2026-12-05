@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_unused;
+
+ti_i = 0;
+while (ti_i < 6)
+{
+    if (IO_ButtonPressed(ti_i))
+    {
+        f_button_time[ti_i] = TIME_GetDt() + f_button_time[ti_i];
+        i_button_SpecialLongPress[ti_i] = f_button_time[ti_i] > 0.2;
+    }
+    else
+    {
+        if (f_button_time[ti_i] > 0.0)
+        {
+            if (f_button_time[ti_i] < 0.2)
+            {
+                i_button_SpecialJustPressed[ti_i] = 1;
+            }
+            else
+            {
+                i_button_SpecialJustPressed[ti_i] = 0;
+            }
+        }
+        else
+        {
+            i_button_SpecialJustPressed[ti_i] = 0;
+        }
+        i_button_SpecialLongPress[ti_i] = 0;
+        f_button_time[ti_i] = 0;
+    }
+    ti_i++;
+}

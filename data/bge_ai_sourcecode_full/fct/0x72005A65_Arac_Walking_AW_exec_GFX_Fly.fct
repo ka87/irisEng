@@ -1,0 +1,139 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_indice_max;
+vector tv_pos_A;
+vector tv_pos_B;
+vector tv_temp;
+vector tv_temp2;
+vector tv_sound_pos;
+float tf_cos;
+float tf_dot_product;
+float tf_Z_dist;
+float tf_dist;
+color tc_color;
+
+if (i_current_mode == 2)
+{
+    if (f_time_start_blend[0] && !TIME_Elapsed(f_time_start_blend[0], 1.0) || (i_mode_phase != 4 && i_mode_phase != 6))
+    {
+        for (ti_i = 0; ti_i < 10; ti_i++)
+        {
+            if (GFX_Line[ti_i] != -1)
+            {
+                GFX_Del(GFX_Line[ti_i]);
+                GFX_Line[ti_i] = -1;
+            }
+        }
+        f_GFX_angle = 0.0;
+        if (i_snd_lightning != -1)
+        {
+            SND_Destroy(i_snd_lightning);
+            i_snd_lightning = -1;
+        }
+        return;
+    }
+    if (f_GFX_angle < 10.0)
+    {
+        f_GFX_angle += MATH_FloatMin(10.0 - f_GFX_angle, 5.0 * TIME_GetDt());
+    }
+    tc_color = 0xFFFF8080;
+    ti_indice_max = f_GFX_angle;
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        if (ti_i <= ti_indice_max)
+        {
+            tv_pos_A = @des_pieds[0] OBJ_PosGet();
+            tv_pos_A -= @des_pieds[0] OBJ_BankingGet() * (230.0 - (ti_i * 20.0));
+            tv_pos_B = @des_pieds[2] OBJ_PosGet();
+            tv_pos_B -= @des_pieds[2] OBJ_BankingGet() * (230.0 - (ti_i * 20.0));
+            if (!ti_i)
+            {
+                tv_temp = tv_pos_B - tv_pos_A;
+                tf_dist = MATH_VecNorm(tv_temp);
+                tv_temp /= tf_dist;
+                tf_dot_product = MATH_VecDotProduct(@o_main_actor OBJ_PosGet() - tv_pos_A, tv_temp);
+                if (tf_dot_product < 0.0)
+                {
+                    tv_sound_pos = tv_pos_A;
+                }
+                else
+                {
+                    if (tf_dot_product > tf_dist)
+                    {
+                        tv_sound_pos = tv_pos_B;
+                    }
+                    else
+                    {
+                        tv_sound_pos = tv_pos_A;
+                        tv_sound_pos += tf_dot_product * tv_temp;
+                        tf_dot_product = -MATH_VecDotProduct(@o_main_actor OBJ_PosGet() - tv_pos_A, OBJ_BankingGet());
+                        if (tf_dot_product > 0.0 && tf_dot_product < ti_indice_max * 20.0)
+                        {
+                            tf_dot_product = MATH_VecDotProduct(@o_main_actor OBJ_PosGet() - tv_pos_A, @o_bouclier OBJ_SightGet());
+                            if (MATH_AbsFloat(tf_dot_product) < 10.0)
+                            {
+                                tc_color = 0xFF0000FF;
+                                m_msg.msg_id = 37;
+                                m_msg.msg_sender = OBJ_Me();
+                                m_msg.msg_gao = 0;
+                                m_msg.msg_int1 = 4;
+                                m_msg.msg_int2 = 0;
+                                m_msg.msg_vec1 = MATH_FloatSign(tf_dot_product) * @o_bouclier OBJ_SightGet();
+                                m_msg.msg_vec2 = OBJ_PosGet();
+                                m_msg.msg_float1 = 20;
+                                m_msg.msg_float2 = 1000;
+                                @o_main_actor MSG_Send(m_msg);
+                            }
+                        }
+                    }
+                }
+                tv_sound_pos += MATH_VecDotProduct(@o_main_actor OBJ_PosGet() - tv_sound_pos, OBJ_BankingGet()) * OBJ_BankingGet();
+                tv_temp = @o_main_actor OBJ_PosGet() - tv_sound_pos;
+                DBG_RenderVector(tv_sound_pos, tv_temp, 255);
+                tf_dist = MATH_VecDotProduct(tv_temp, tv_temp);
+                if (tf_dist < 40000.0)
+                {
+                    if (i_snd_lightning == -1)
+                    {
+                        i_snd_lightning = SND_Request(8, 402653184);
+                        SND_PlayLooped(i_snd_lightning);
+                    }
+                    SND_InstPosUpdate(i_snd_lightning, tv_sound_pos);
+                }
+                else
+                {
+                    if (i_snd_lightning != -1)
+                    {
+                        SND_Destroy(i_snd_lightning);
+                        i_snd_lightning = -1;
+                    }
+                }
+            }
+            if (GFX_Line[ti_i] == -1)
+            {
+                GFX_Line[ti_i] = GFX_Add(2);
+                GFX_FlagSet(GFX_Line[ti_i], 0, 1);
+                GFX_FlagSet(GFX_Line[ti_i], 2, 1);
+                GFX_MaterialSet(GFX_Line[ti_i], "SFX_light&smoke.gao", 4);  // SFX_light&smoke.gao = 0x62000F8F
+                GFX_Seti(GFX_Line[ti_i], 2101, 2);
+                GFX_Setf(GFX_Line[ti_i], 2000, 6.0);
+                GFX_Setf(GFX_Line[ti_i], 2001, 20.0);
+                GFX_Seti(GFX_Line[ti_i], 2100, 20);
+            }
+            GFX_Seti(GFX_Line[ti_i], 2102, tc_color);
+            GFX_Setv(GFX_Line[ti_i], 2200, tv_pos_A);
+            GFX_Setv(GFX_Line[ti_i], 2201, tv_pos_B);
+        }
+        else
+        {
+            if (GFX_Line[ti_i] != -1)
+            {
+                GFX_Del(GFX_Line[ti_i]);
+                GFX_Line[ti_i] = -1;
+            }
+        }
+    }
+}

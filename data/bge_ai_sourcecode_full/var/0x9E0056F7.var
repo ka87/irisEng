@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+network des_n_network_order = "waylink_WP_Net_peyj_13.gao";  // flags 0x3E4C; waylink_WP_Net_peyj_13.gao = 0x9E0056F2
+int des_i_companion = -1;

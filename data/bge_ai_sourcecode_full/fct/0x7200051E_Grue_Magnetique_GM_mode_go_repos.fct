@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+float tf_dist;
+float tf_delay;
+float tf_coef;
+
+if (i_current_mode != 2)
+{
+    i_current_mode = 2;
+    SND_Stop(i_sound_nutrille);
+    v_interception_dir = @o_waypoint_repos OBJ_PosGet() - OBJ_PosGet();
+    f_interception_delai = MATH_VecNorm(v_interception_dir);
+    if (f_interception_delai)
+    {
+        v_interception_dir /= f_interception_delai;
+    }
+    f_interception_delai /= des_grue_speed;
+    f_time_compute = TIME_Get();
+    v_axe_last_pos = OBJ_PosGet();
+    i_orientation_mode = -1;
+    f_blend_speed = 0.0;
+    f_time_push = 0.0;
+}
+if (OBJ_FlagsControlGet() & 131072)
+{
+    f_time_start_wait += TIME_GetDt();
+    f_time_compute += TIME_GetDt();
+    if (f_time_move)
+    {
+        f_time_move += TIME_GetDt();
+    }
+    if (f_time_push)
+    {
+        f_time_push += TIME_GetDt();
+    }
+    return;
+}
+AI_Execute("Grue_Magnetique_GM_exec_check_caisse");   // Grue_Magnetique_GM_exec_check_caisse = 0x72005C15
+tf_delay = TIME_Get() - f_time_compute;
+tf_delay = f_interception_delai - tf_delay;
+if (tf_delay > TIME_GetDt())
+{
+    v_axe_last_pos += v_interception_dir * (des_grue_speed * TIME_GetDt());
+    tv_pos = v_axe_last_pos;
+    if (f_interception_delai > 0.5)
+    {
+        tf_coef = (TIME_Get() - f_time_compute) / f_interception_delai;
+        tf_coef *= 3.141593;   // gold's constant; pi rounded, not the nearest float
+        tf_coef = MATH_Sin(tf_coef);
+        tv_pos += cvector(0.0, 0.0, tf_coef);
+    }
+    OBJ_PosSet(tv_pos);
+}
+else
+{
+    tv_pos = @o_waypoint_repos OBJ_PosGet();
+    OBJ_PosSet(tv_pos);
+}
+AI_Execute("Grue_Magnetique_GM_exec_caisse_lourde");   // Grue_Magnetique_GM_exec_caisse_lourde = 0x72004DC4

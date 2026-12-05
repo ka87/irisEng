@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_objet_etage;
+int ti_int;
+int ti_flag_status;
+int ti_deplacement;
+
+id_colmap_a_activer = 0;
+DYN_On();
+if (perso_col_map)
+{
+    @perso_col_map DYN_On();
+}
+ti_deplacement = 0;
+if (@"univers.oin" world_entrance_ID == numero_de_l_entree_pour_depla)  // univers.oin = 0x71003FF9
+{
+    ti_deplacement = 1;
+}
+if (SF_etage_0ou1)
+{
+    if (SF_etage_0ou1 > 0)
+    {
+        ti_flag_status = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_etage_0ou1);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_flag_status = 0;
+    }
+    if (ti_flag_status)
+    {
+        etage_courant = 1;
+        OBJ_CapaSet(0, 32768);
+    }
+    else
+    {
+        etage_courant = 0;
+        OBJ_CapaSet(32768, 0);
+    }
+}
+if (i_snd_a_larret)
+{
+    i_snd_req_a_larret = SND_Request(i_snd_a_larret, 402653184);
+}
+if (ascenseur_avec_porte)
+{
+    ti_int = 0;
+    while (liste_ordonne_des_etages[ti_int])
+    {
+        @liste_ordonne_des_etages[ti_int] OBJ_CustomBitsSet(256 + 1024 + 4096 + 16384, 512 + 2048 + 8192 + 32768);
+        if (ti_int == etage_courant && !ti_deplacement)
+        {
+            @liste_ordonne_des_etages[ti_int] OBJ_CapaSet(256, 0);
+        }
+        else
+        {
+            @liste_ordonne_des_etages[ti_int] OBJ_CapaSet(0, 256);
+        }
+        ti_int++;
+    }
+}
+if (!ti_deplacement)
+{
+    to_objet_etage = liste_ordonne_des_etages[etage_courant];
+    OBJ_PosSet(@to_objet_etage OBJ_PosGet());
+    AI_TrackCurChange("ascenseur_as_arret");  // ascenseur_as_arret = 0x7100BD36
+}
+else
+{
+    etage_next = etage_courant;
+    AI_TrackCurChange("ascenseur_as_move");  // ascenseur_as_move = 0x7100BD37
+}

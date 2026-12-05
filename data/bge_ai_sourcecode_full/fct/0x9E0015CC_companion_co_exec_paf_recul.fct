@@ -1,0 +1,78 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_force_recul;
+float tf_puissance;
+int ti_paf_type;
+
+if (!i_paf_tousse)
+{
+    ti_paf_type = m_paf_message.msg_int1 & 7;
+}
+else
+{
+    ti_paf_type = m_paf_message.msg_int1 & 1536;
+}
+tv_force_recul = m_paf_message.msg_vec1;
+tv_force_recul.z = 0;
+if (MATH_VecNullEpsilon(tv_force_recul))
+{
+    tv_force_recul = OBJ_SightGet();
+}
+if (o_slave_ObjInHand)
+{
+    @o_slave_ObjInHand OBJ_Destroy();
+    o_slave_ObjInHand = 0;
+    o_module_PlugMainG = 0;
+}
+if (MATH_VecNull(tv_force_recul))
+{
+    tv_force_recul = -OBJ_SightGet();
+}
+if (ti_paf_type > 4 || @"univers.oin" Perso_ID_Energie_courante[des_i_friend] <= i_fight_force_du_coup)  // univers.oin = 0x71003FF9
+{
+    OBJ_BankingGeneralSet(-tv_force_recul, cvector(0, 0, 1.0));
+    if (!i_paf_tousse)
+    {
+        ACT_ActionSet(131);
+    }
+    else
+    {
+        ACT_ActionSet(133);
+    }
+}
+else
+{
+    if (MATH_VecDotProduct(tv_force_recul, OBJ_SightGet()) > 0.0)
+    {
+        OBJ_BankingGeneralSet(tv_force_recul, cvector(0, 0, 1.0));
+        if (!i_paf_tousse)
+        {
+            ACT_ActionSet(119);
+        }
+        else
+        {
+            ACT_ActionSet(133);
+        }
+    }
+    else
+    {
+        OBJ_BankingGeneralSet(-tv_force_recul, cvector(0, 0, 1.0));
+        if (!i_paf_tousse)
+        {
+            ACT_ActionSet(111);
+        }
+        else
+        {
+            ACT_ActionSet(133);
+        }
+    }
+}
+tf_puissance = m_paf_message.msg_int1 & 7;
+tf_puissance *= 3.0;
+tf_puissance += 3.0;
+MATH_VecSetNorm(tv_force_recul, tf_puissance);
+DYN_TractionSet(cvector(0, 0, 0));
+DYN_FrictionVectorSet(cvector(5.0, 5.0, 0));
+DYN_SpeedSetVector(tv_force_recul);

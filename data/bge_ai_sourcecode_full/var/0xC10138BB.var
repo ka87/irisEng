@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0xFC00
+int des_i_SPFlag_associe_vrai = 2445;  // flags 0xFC34
+int des_i_HlpTxt_Interdit = 1;  // flags 0xFC44
+int des_i_SndMdf_Voix;  // flags 0xFCFC
+object des_o_actor_capa1 = "OBJ_porte_inter_multi.gao";  // flags 0xFC38; OBJ_porte_inter_multi.gao = 0xC10138B5
+object des_o_snd_micro = "CAM_descente_canon.gao";  // flags 0xFC5C; CAM_descente_canon.gao = 0xC1013FDF
+int des_i_blocage_joy = 1;  // flags 0xFC94
+float des_f_Fadergroup = 1.0;  // flags 0xFC44
+int des_i_ripley = 2;

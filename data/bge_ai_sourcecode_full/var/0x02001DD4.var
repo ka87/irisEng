@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_hideWPs[2] = ("ZON_Hide_Companions.gao", "WP_Hide_Companions.gao");  // ZON_Hide_Companions.gao = 0x02001DD2; WP_Hide_Companions.gao = 0x02001DD3
+int des_i_companion = -1;

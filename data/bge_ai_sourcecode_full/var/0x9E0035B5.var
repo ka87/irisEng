@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 3 5 9 4 2 8 6 7 1
+
+int des_SF_Indice_1er_Journal;  // flags 0x0008
+int prix_abonnement = 50;  // flags 0x0008
+int des_i_code;  // flags 0x0002
+float des_i_distance = 2.0;
+int des_SF_valide;  // flags 0x0008
+float angle_de_proposition = 180.0;
+float f_offset_Z_regard;
+object o_other_capa;
+private int i_pas_tout_le_temps;
+
+function track2 = "Lecteur_Code_lc_init";  // Lecteur_Code_lc_init = 0x9E0035BF

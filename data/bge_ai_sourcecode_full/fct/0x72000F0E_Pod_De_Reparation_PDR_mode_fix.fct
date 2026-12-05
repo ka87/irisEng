@@ -1,0 +1,115 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_start_pos;
+vector tv_dest_pos;
+vector tv_me_to_target;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+float tf_coef;
+float tf_energie;
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    f_time_change_mode = TIME_Get();
+}
+@"GST_Board_panel.gao" f_life_main_delai_vis = TIME_Get();  // GST_Board_panel.gao = 0x6C00AD97
+if (!i_flag_ES)
+{
+    if (@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+    {
+        i_flag_ES = 1;
+    }
+}
+tv_dest_pos = @o_plug OBJ_PosGet();
+if (i_pod_index > 1 && @"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))  // univers.oin = 0x71003FF9
+{
+    tv_dest_pos += @o_plug OBJ_BankingGet() * 1.5;
+}
+else
+{
+    tv_dest_pos += @o_plug OBJ_BankingGet() * 0.5;
+}
+OBJ_PosSet(tv_dest_pos);
+tv_new_sight = @o_plug OBJ_SightGet();
+tv_new_banking = @o_plug OBJ_BankingGet();
+OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+if (TIME_Elapsed(f_time_spark, f_delay))
+{
+    f_delay = MATH_RandFloat(0.8, 1.5);
+    if (GFX_spark != -1)
+    {
+        GFX_Del(GFX_spark);
+        GFX_spark = -1;
+    }
+    if (TIME_Elapsed(f_time_change_mode, 3))
+    {
+        if (2721 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2721);  // univers.oin = 0x71003FF9
+        }
+        AI_CBDel(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_fix");  // Pod_De_Reparation_PDR_mode_fix = 0x72000F0E
+        AI_CBAdd(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_unplug");  // Pod_De_Reparation_PDR_mode_unplug = 0x72000F0F
+        return;
+    }
+    if (GFX_spark == -1)
+    {
+        f_time_spark = TIME_Get();
+        if (to_main_actor != @"univers.oin" Perso_ID_actor[9])  // univers.oin = 0x71003FF9
+        {
+            GFX_spark = GFX_Add(13);
+            GFX_Seti(GFX_spark, 13100, 200);
+            GFX_Seti(GFX_spark, 13106, 200);
+            GFX_MaterialSet(GFX_spark, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_spark, 13101, 0);
+            GFX_Seti(GFX_spark, 13103, 0xFFFF4040);
+            GFX_Seti(GFX_spark, 13104, 0xFFFF8080);
+            GFX_Seti(GFX_spark, 13105, 0);
+            GFX_Seti(GFX_spark, 13107, 0);
+            GFX_Setf(GFX_spark, 13000, 0.01);
+            GFX_Setf(GFX_spark, 13001, 0.05);
+            GFX_Setf(GFX_spark, 13002, 0.5);
+            GFX_Setf(GFX_spark, 13003, 0.25);
+            GFX_Setf(GFX_spark, 13004, 0.75);
+            GFX_Setf(GFX_spark, 13005, 0.1);
+            GFX_Setf(GFX_spark, 13006, 0.2);
+            GFX_Setf(GFX_spark, 13007, -20);
+            GFX_Setf(GFX_spark, 13008, 0.0001);
+            GFX_Setf(GFX_spark, 13009, 1);
+            GFX_Setf(GFX_spark, 13010, 15);
+            GFX_Setv(GFX_spark, 13203, cvector(0.01, 0.01, 0.01));
+            GFX_Setv(GFX_spark, 13205, cvector(0, 0, 0));
+            GFX_Setv(GFX_spark, 13206, cvector(0.001, 0.001, 0.001));
+            GFX_FlagSet(GFX_spark, 0, 1);
+            GFX_FlagSet(GFX_spark, 2, 1);
+            GFX_Setf(GFX_spark, 13012, 0);
+        }
+    }
+}
+if (GFX_spark != -1)
+{
+    tv_point_A = OBJ_BankingGet() * 2;
+    tv_point_A += OBJ_HorizonGet() * 2;
+    tv_point_A += OBJ_SightGet() * 2;
+    tv_point_B = OBJ_BankingGet() * 2;
+    tv_point_B -= OBJ_HorizonGet() * 2;
+    tv_point_B -= OBJ_SightGet() * 2;
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_spark, 13201, tv_vol_min);
+    GFX_Setv(GFX_spark, 13202, tv_vol_max);
+    tv_point_A = @"_PJ_Aircraft.gao" DYN_SpeedGetVector() * 0.75;  // _PJ_Aircraft.gao = 0x7100BBDC
+    tv_point_B = OBJ_PosGet();
+    tv_point_B -= OBJ_BankingGet() * 0.5;
+    tv_point_B -= tv_point_A * TIME_GetDt();
+    GFX_Setv(GFX_spark, 13200, tv_point_B);
+    GFX_Setv(GFX_spark, 13204, tv_point_A);
+}

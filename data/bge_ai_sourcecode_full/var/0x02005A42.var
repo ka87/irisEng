@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_MAT_speed_ON = 18.0;  // flags 0x0B93
+object des_o_contenu = "LD_G_OBJ_Bidon.gao";  // LD_G_OBJ_Bidon.gao = 0x02005A41
+float des_f_delai_OFF_max = 3.0;
+object des_start_waypoint = "LD_G_NET_Caisses00.gao";  // LD_G_NET_Caisses00.gao = 0x02005A48
+float des_time = 15.0;
+float des_f_delai_ON_min = 8.0;
+float des_f_delai_ON_max = 12.0;
+float des_vitesse_caisse = 1.0;

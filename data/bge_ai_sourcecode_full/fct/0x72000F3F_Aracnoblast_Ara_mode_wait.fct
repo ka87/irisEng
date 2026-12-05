@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+vector tv_new_sight;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    ACT_ActionSet(2);
+    o_next_wp = WAY_WPNearestOfOBJ(n_balade_net, 128, 0, 0);
+}
+if (OBJ_SqrDistHorz(o_next_wp) < 2500)
+{
+    o_next_wp = WAY_NetNextWP(n_balade_net, o_next_wp, 3, 0);
+}
+tv_new_sight = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetHorzNormalize(tv_new_sight);
+tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, 1.5 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_new_sight, cvector(0, 0, 1));
+if (2197 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val && @des_o_aircraft COL_Pivot_BVCollide(des_o_wp_detection))
+{
+    AI_TrackCurChangeNow("Aracnoblast_Ara_mode_climb");  // Aracnoblast_Ara_mode_climb = 0x72001233
+}

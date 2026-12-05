@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fade;
+
+if (i_current_mode != 5)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 5;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    i_flag_gen_cam_allowed = 0;
+    i_flag_en_deplacement = 1;
+    @"GST_Global.gao" i_mort_en_cours = 10;  // GST_Global.gao = 0x710047BC
+    if (!@"GST_Global.gao" i_map_virtuelle)  // GST_Global.gao = 0x710047BC
+    {
+        if (5000 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+        {
+            @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_fade_delay = 0 + 0.8 + 10 + 0 + 0;  // the five GFX_Setf 11000..11004 phase durations, summed; GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" i_fade_priority = 5000;  // GST_Global.gao = 0x710047BC
+            GFX_Del(10);
+            ti_fade = GFX_AddSorted(11, 10);
+            @"univers.oin" i_fade_fx = ti_fade;  // univers.oin = 0x71003FF9
+            GFX_FlagSet(ti_fade, 0, 1);
+            GFX_FlagSet(ti_fade, 2, 1);
+            GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+            GFX_Seti(ti_fade, 11100, 0);
+            GFX_Seti(ti_fade, 11101, 0xFF000000);
+            GFX_Setf(ti_fade, 11000, 0);
+            GFX_Setf(ti_fade, 11001, 0.8);
+            GFX_Setf(ti_fade, 11002, 10);
+            GFX_Setf(ti_fade, 11003, 0);
+            GFX_Setf(ti_fade, 11004, 0);
+        }
+        else
+        {
+            ti_fade = -1;
+        }
+    }
+    DYN_TractionSet(cvector(0, 0, 0));
+    f_time_start_mode = TIME_Get();
+    OBJ_CapaSet(0, 128);
+}

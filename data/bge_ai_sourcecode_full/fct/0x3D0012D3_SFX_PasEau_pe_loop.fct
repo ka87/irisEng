@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_test_obj = AI_MainActorGet(0);
+if (o_test_obj)
+{
+    AI_Execute("SFX_PasEau_pe_exec_test");  // SFX_PasEau_pe_exec_test = 0x3D0012D9
+}
+o_test_obj = AI_MainActorGet(1);
+if (o_test_obj)
+{
+    AI_Execute("SFX_PasEau_pe_exec_test");  // SFX_PasEau_pe_exec_test = 0x3D0012D9
+}

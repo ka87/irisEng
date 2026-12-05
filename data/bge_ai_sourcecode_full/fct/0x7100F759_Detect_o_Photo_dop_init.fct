@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag;
+
+i_mask = 0;
+if (i_Photo1_ID != -1)
+{
+    i_mask |= 1 << i_Photo1_ID;
+}
+if (i_Photo2_ID != -1)
+{
+    i_mask |= 1 << i_Photo2_ID;
+}
+if (i_Photo3_ID != -1)
+{
+    i_mask |= 1 << i_Photo3_ID;
+}
+if (i_Photo4_ID != -1)
+{
+    i_mask |= 1 << i_Photo4_ID;
+}
+if (!i_mask)
+{
+    OBJ_Destroy();
+}
+if (SF_a_passer_a_vrai > 0)
+{
+    ti_flag = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_a_passer_a_vrai);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_flag = 0;
+}
+if (ti_flag)
+{
+    OBJ_Destroy();
+}
+f_time = TIME_Get();
+AI_TrackCurChange("Detect_o_Photo_dop_test");  // Detect_o_Photo_dop_test = 0x7100F75A

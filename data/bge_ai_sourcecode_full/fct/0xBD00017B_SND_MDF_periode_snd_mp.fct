@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_jour;
+int i;
+
+if (@"univers.oin" Planetes_CurHour > f_heure_debjour && @"univers.oin" Planetes_CurHour < f_heure_finjour)  // univers.oin = 0x71003FF9
+{
+    ti_jour = 1 - i_inveser_nuitjour;
+}
+else
+{
+    ti_jour = i_inveser_nuitjour;
+}
+if (ti_jour)
+{
+    if (OBJ_SqrDist("_PJ_Sally.gao") < f_far)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (!i_playing)
+        {
+            SND_MdFPlay(0);
+        }
+        i_playing = 1;
+    }
+    else
+    {
+        if (i_playing)
+        {
+            SND_MdFStop(0);
+        }
+        i_playing = 0;
+    }
+}
+else
+{
+    if (!ti_jour && i_playing)
+    {
+        SND_MdFStop(0);
+        i_playing = 0;
+    }
+}

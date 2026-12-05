@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x656C; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_8_POSHH.gao";  // flags 0x4113; ES_8_POSHH.gao = 0x02005611
+int i_play_snk_recup_disk = 1;  // flags 0x5F66
+object des_mode_mdisk_regarde_la = "LD_LMDisk_Texte@5e8dd20.gao";  // flags 0x6269; LD_LMDisk_Texte@5e8dd20.gao = 0x3D005378
+object des_pos_target = "LD_LMDisk_MangeCD@5e8c5c0.gao";  // LD_LMDisk_MangeCD@5e8c5c0.gao = 0x3D005375
+int des_Carte_Etage = 4;  // flags 0x6D5F
+int des_entree_cine_auto;  // flags 0x4060
+object des_pos_camera = "ES_SAVE_01_01_cam_init@5ee0f0c.gao";  // flags 0x5F63; ES_SAVE_01_01_cam_init@5ee0f0c.gao = 0x3D00537C
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x656C; _PJ_Militaire.gao = 0x7100596B
+saveal reinit int des_numero_de_l_entree = 42;  // flags 0x0060
+object des_pos_sally = "ES_SAVE_01_01@5ee026c.gao";  // flags 0x7600; ES_SAVE_01_01@5ee026c.gao = 0x3D00537B
+save reinit private int i_play_snk_insert_disk;
+int des_mode_mdisk = 1;  // flags 0x5F66
+object des_mode_mdisk_put_here = "ES_SAVE_01_01_mdisk_put@5ee209c.gao";  // flags 0x6500; ES_SAVE_01_01_mdisk_put@5ee209c.gao = 0x3D00537D
+int des_sortie_cine_auto;

@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_temp;
+
+OBJ_FlagInvisibleSet(0);
+ACT_ActionSet(1);
+tv_temp = OBJ_PosInitGet() - OBJ_PosGet();
+tf_temp = MATH_VecNorm(tv_temp);
+MATH_VecSetNormalize(tv_temp);
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 5 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_temp, cvector(0, 0, 1));
+if (tf_temp < 0.5)
+{
+    AI_TrackCurChangeNow("AR_ratblanc_rb_loop");   // AR_ratblanc_rb_loop = 0x3D001668
+}
+AI_Execute("AR_ratblanc_rb_exec_detect");   // AR_ratblanc_rb_exec_detect = 0x3D001677
+if (i_detect)
+{
+    AI_TrackCurChangeNow("AR_ratblanc_rb_retraite");   // AR_ratblanc_rb_retraite = 0x3D00166D
+}

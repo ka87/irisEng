@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_C_01_01.gao";  // flags 0x6F72; SND_Ambiance_C_01_01.gao = 0xB3000296
+object des_sally = "_PJ_Sally.gao";  // flags 0x6100; _PJ_Sally.gao = 0x71003F5A
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x5F66; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_sortie_ = "ES_5_out.gao";  // flags 0x676E; ES_5_out.gao = 0x200075B6
+int des_Carte_Etage = 2;  // flags 0x0080
+int des_entree_cine_auto;  // flags 0x735F
+int des_i_SF_a_Changer[20] = (12630, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x6F69
+int SF_validation = 10042;  // flags 0x5F69
+object des_pos_camera = "CAM_ES_5.gao";  // flags 0x6564; CAM_ES_5.gao = 0x020001DD
+int des_numero_de_l_entree = 5;  // flags 0x0080
+object des_pos_peyj = "ES_5_in.gao";  // flags 0x635F; ES_5_in.gao = 0x0200014D
+save reinit private int des_vers_entree_numero = 5;
+float des_distance_je_change_de_map = 4.0;  // flags 0x5F69
+int des_vers_map_numero = 54;  // flags 0x6974
+int des_sortie_cine_auto;

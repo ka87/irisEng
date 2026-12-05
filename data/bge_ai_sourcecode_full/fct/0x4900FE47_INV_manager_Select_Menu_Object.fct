@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+// pool 8, and the code reads neither: both are declared and never used.
+int ti_unused1;
+int ti_unused2;
+
+i_SelObject = i_Menu[i_MenuSel];
+if (i_SelObject == -1)
+{
+    return;
+}
+if (i_SelObject > 1000)
+{
+    i_SelObject = i_SelObject - 1000;
+}
+if (i_MenuAction == 21)
+{
+    i_Mode = 4;
+    i_SubMode = 0;
+    f_Timer = 1;
+    i_NoteLocked = 0;
+    if (i_NoteLocked == 0)
+    {
+        i_NoteCur = -1;
+        i_NoteModif = 0;
+        i_NoteLock = 1;
+        f_NoteTime = 10000;
+        AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+    }
+    i_ObjectGivenMenu = i_MenuSel;
+    i_ObjectGivenCase = i_CurCase;
+    i_ObjectGivenPerso = i_SelPerso;
+}
+else
+{
+    if (i_MenuAction == 16)
+    {
+        ai_MenuHist[i_MenuHistNb] = i_MenuSel;
+        i_MenuHistNb++;
+        AI_Execute("INV_manager_Object_Init");  // INV_manager_Object_Init = 0x490188A7
+        return;
+    }
+}

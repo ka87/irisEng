@@ -1,0 +1,124 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int pro;
+
+if (des_i_sf_modifier_vrai)
+{
+    if (des_i_sf_modifier_vrai > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_modifier_vrai);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+        MAT_ProSeti(pro, 10, 1);
+        MATM_MT_EnableLevel(des_i_mat, des_i_SubMatLevel + 1, des_i_SubMat, 1);
+        AI_TrackCurStop();
+        return;
+    }
+}
+if (des_i_sf_jesuisla)
+{
+    if (des_f_init_la)
+    {
+        if (TIME_Elapsed(des_f_duree_here, des_f_init_la))
+        {
+            pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+            MAT_ProSeti(pro, 10, 1);
+            MATM_MT_EnableLevel(des_i_mat, des_i_SubMatLevel + 1, des_i_SubMat, 1);
+            SND_MdFStop(0);
+            TIME_Wait(2);
+            if (des_i_sf_modifier_vrai > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_modifier_vrai);  // univers.oin = 0x71003FF9
+            }
+            if (des_o_snd_stop)
+            {
+                @des_o_snd_stop SND_MdFPlay(0);
+            }
+            AI_TrackCurStop();
+        }
+        return;
+    }
+    else
+    {
+        des_f_init_la = TIME_Get();
+        if (des_i_sf_jesuisla > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (!ti_sf)
+        {
+            pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+            MAT_ProSeti(pro, 10, 1);
+            MATM_MT_EnableLevel(des_i_mat, des_i_SubMatLevel + 1, des_i_SubMat, 1);
+            return;
+        }
+        else
+        {
+            pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+            MAT_ProSeti(pro, 10, 2);
+            MATM_MT_EnableLevel(des_i_mat, des_i_SubMatLevel + 1, des_i_SubMat, 0);
+            if (des_o_snd_stop)
+            {
+                @des_o_snd_stop SND_MdFStop(0);
+            }
+            TIME_Wait(0.1);
+            SND_MdFPlay(0);
+            return;
+        }
+    }
+}
+else
+{
+    TIME_Wait(0.01);
+    if (des_o_Interrupteur == 0)
+    {
+        AI_TrackCurStop();
+    }
+    pro = MAT_ProGet(des_i_SubMat, des_i_SubMatLevel);
+    if (!pro)
+    {
+        AI_TrackCurStop();
+    }
+    if (des_i_StopAtEnd)
+    {
+        MAT_ProSeti(pro, 1, 1);
+    }
+    ti_sf = 0;
+    if (des_i_sf_on_off)
+    {
+        if (des_i_sf_on_off > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_on_off);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+    }
+    i_Play = @des_o_Interrupteur OBJ_CapaTest(256);
+    if (i_Play || ti_sf)
+    {
+        MAT_ProSeti(pro, 10, 2);
+        OBJ_FlagInvisibleSet(0);
+        OBJ_CapaSet(2, 0);
+    }
+    else
+    {
+        MAT_ProSeti(pro, 10, 1);
+        OBJ_FlagInvisibleSet(1);
+    }
+    AI_TrackCurChange("mpegplayer_loop");  // mpegplayer_loop; mpegplayer_loop = 0x4901BEE4
+}

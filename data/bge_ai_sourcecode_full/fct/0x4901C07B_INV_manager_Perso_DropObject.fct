@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_status;
+int ti_equip;
+int ti_offset;
+int ti_give;
+int ti_unused;      // pool 20, four locals used
+
+ti_status = @"univers.oin" objet_status[i_SelObject];  // univers.oin = 0x71003FF9
+ti_equip = (ti_status & (7 << 24)) >> 24;
+ti_offset = 0;
+if (i_SelPerso == 10 || i_SelPerso == 9)
+{
+    ti_offset = 6;
+}
+ti_give = ti_offset + 178;
+@"univers.oin" objet_inventaire[i_SelPerso][i_SelObject]--;  // univers.oin = 0x71003FF9
+f_Timer = 1;
+i_SubMode = 2;
+push(ti_give);
+AI_Execute("INV_manager_Perso_GiveToNote");  // INV_manager_Perso_GiveToNote = 0x49019BCB

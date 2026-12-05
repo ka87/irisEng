@@ -1,0 +1,128 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_actor;
+object to_obj;
+vector tv_offset;
+message tm_msg;
+int ti_int;
+int ti_sf;
+int ti_flag;
+
+co_current_mode = 12;
+if (i_interdit_action_old == -1)
+{
+    i_interdit_action_old = i_interdit_action;
+}
+i_interdit_action = 2 + 4 + 1 + 8;
+if (2199 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2199);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (o_cle && (des_i_friend == 0 && ti_sf))
+{
+    f_scale_lim = 1.0;
+}
+COL_ColSetActivationSet(1, 8);
+COL_ZonePosSet(0, cvector(0, 0, 0.45));
+COL_ZoneSizeSet(0, cvector(0.45, 0, 0));
+ti_flag = OBJ_Me().des_flags;
+ti_flag &= ~268435456;
+OBJ_Me().des_flags = ti_flag;
+DYN_GravitySet(cvector(0, 0, -20.0));
+OBJ_CapaSet(512, 0);
+i_fight_action = 0;
+i_fight_pos_ok = 1;
+f_fight_time_pos = TIME_Get();
+meta (!ACT_ActionFinished())
+{
+    AI_Execute("companion_co_exec_test_rayjump");  // companion_co_exec_test_rayjump = 0x9E00156B
+    if (DYN_SpeedGet() > 0.5)
+    {
+        if (COL_CollideType(128))
+        {
+            to_actor = COL_BestWallGaoGet(DYN_SpeedGetVector(), ti_int);
+            if (to_actor && @to_actor OBJ_FlagsIdentityTest(32))
+            {
+                tv_offset = MATH_VecNormalize(@to_actor OBJ_PosGet() - OBJ_PosGet());
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = 2;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = tv_offset;
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = 0;
+                tm_msg.msg_float2 = 1000.0;
+                @to_actor MSG_Send(tm_msg);
+            }
+        }
+    }
+}
+if (o_fight_enemy)
+{
+    if (ACT_ActionGet() != 98)
+    {
+        ACT_ActionSet(110);
+        meta (ACT_ActionIsTransition())
+        {
+        }
+    }
+    else
+    {
+        ACT_ActionSet(93);
+    }
+    OBJ_CapaSet(0, 512);
+    MSG_Clear();
+    if (am_recieved[0].msg_id != 6)
+    {
+        am_recieved[0].msg_id = 0;
+    }
+}
+else
+{
+    OBJ_CapaSet(0, 512);
+    MSG_Clear();
+    if (am_recieved[0].msg_id != 6)
+    {
+        am_recieved[0].msg_id = 0;
+    }
+    if (i_slave_paf_cancel_vala)
+    {
+        to_actor = OBJ_Me();
+        local_message_54.msg_id = 6;
+        local_message_54.msg_int1 = 0;
+        local_message_54.msg_int2 = 0;
+        local_message_54.msg_float1 = 0;
+        local_message_54.msg_float2 = 100.0;
+        local_message_54.msg_vec1 = cvector(0, 0, 0);
+        local_message_54.msg_vec2 = cvector(0, 0, 0);
+        local_message_54.msg_sender = OBJ_Me();
+        local_message_54.msg_gao = 0;
+        @to_actor MSG_Send(local_message_54);
+    }
+}
+i_interdit_action = i_interdit_action_old;
+i_interdit_action_old = -1;
+if (!i_fight_au_sol_fin || co_old_mode == 10)
+{
+    i_fight_pos = 2;
+    i_fight_pos_ok = 1;
+    i_fight_action = 0;
+    i_fight_action_ok = 0;
+    i_fight_contourne = 0;
+    co_current_mode = 8;
+    co_old_mode = co_current_mode;
+    AI_TrackChange(2, "companion_co_action_fight");  // companion_co_action_fight = 0x9E0015B3
+}
+else
+{
+    co_current_mode = co_old_mode;
+    co_old_mode = co_current_mode;
+    AI_TrackCurChangeNow(co_current_function);
+}

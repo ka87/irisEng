@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+if (i_snd_marche != -1)
+{
+    SND_Destroy(i_snd_marche);
+}
+i_snd_marche = -1;
+SND_RequestPlayRandomFreq(4, -1, 0.95, 1.05);
+ti_GFX_Boom = GFX_Add(13);
+GFX_Seti(ti_GFX_Boom, 13100, 50);
+GFX_Seti(ti_GFX_Boom, 13106, 50);
+GFX_MaterialSet(ti_GFX_Boom, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+GFX_Seti(ti_GFX_Boom, 13101, 7);
+GFX_Seti(ti_GFX_Boom, 13103, 543602397);
+GFX_Seti(ti_GFX_Boom, 13104, 812037853);
+GFX_Seti(ti_GFX_Boom, 13105, 6731485);
+GFX_Setf(ti_GFX_Boom, 13005, 0.2);
+GFX_Setf(ti_GFX_Boom, 13006, 0.5);
+GFX_Seti(ti_GFX_Boom, 13107, 0);
+GFX_Setf(ti_GFX_Boom, 13000, 0.5);
+GFX_Setf(ti_GFX_Boom, 13001, 1.0);
+GFX_Setf(ti_GFX_Boom, 13002, 0.001);
+GFX_Setf(ti_GFX_Boom, 13003, 0.5);
+GFX_Setf(ti_GFX_Boom, 13004, 1.5);
+GFX_Setf(ti_GFX_Boom, 13007, 1.0);
+GFX_Setf(ti_GFX_Boom, 13009, 2.5);
+GFX_Setf(ti_GFX_Boom, 13010, 5.0);
+GFX_FlagSet(ti_GFX_Boom, 0, 1);
+GFX_FlagSet(ti_GFX_Boom, 2, 1);
+GFX_Setf(ti_GFX_Boom, 13012, 0.75);
+GFX_Setv(ti_GFX_Boom, 13201, cvector(-1.0, -1.0, -0.5));
+GFX_Setv(ti_GFX_Boom, 13202, cvector(1.0, 1.0, 1.0));
+GFX_Setv(ti_GFX_Boom, 13203, cvector(0.03, 0.03, 0.03));
+GFX_Setv(ti_GFX_Boom, 13205, cvector(0, 0, 0));
+GFX_Setv(ti_GFX_Boom, 13206, cvector(0, 0, 0));
+GFX_Setv(ti_GFX_Boom, 13200, OBJ_PosGet());
+GFX_Setv(ti_GFX_Boom, 13204, cvector(0, 0, 0));
+GFX_Setf(ti_GFX_Boom, 13008, 0.001);
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(1);
+for (local_int_4 = 0; local_int_4 < @"INV_manager.gao" i_Animals_Nb; local_int_4++)  // INV_manager.gao = 0x4900FDB4
+{
+    if (@"INV_manager.gao" ao_Animals[local_int_4] == OBJ_Me())
+    {
+        @"INV_manager.gao" i_Animals_Nb--;
+        @"INV_manager.gao" ao_Animals[local_int_4] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];
+        @"INV_manager.gao" ai_AnimalsData[local_int_4] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];
+        break;
+    }
+}
+OBJ_Destroy();

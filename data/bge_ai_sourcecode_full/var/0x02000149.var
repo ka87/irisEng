@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int SF_etage_0ou1 = 2014;  // flags 0x2074
+float speed = 1.350000023841858;  // flags 0x7475
+object liste_ordonne_des_etages[5] = ("OBJ_Asc_PlateForme_etage0.gao", "OBJ_Asc_PlateForme_etage1.gao", nobody, nobody, nobody);  // flags 0x2072; OBJ_Asc_PlateForme_etage0.gao = 0x020001D0; OBJ_Asc_PlateForme_etage1.gao = 0x020001D8
+int sens;  // flags 0xE973
+object perso_col_map = "OBJ_Asc_Door_COL.gao";  // OBJ_Asc_Door_COL.gao = 0x020001C3

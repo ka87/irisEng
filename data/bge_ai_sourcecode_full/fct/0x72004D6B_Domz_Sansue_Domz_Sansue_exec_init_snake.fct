@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+float tf_module_size;
+vector tv_temp;
+
+tf_module_size = f_scale;
+for (i = 0; i < des_i_numbones; i++)
+{
+    if (i >= des_i_zoom_1st_bone)
+    {
+        tf_module_size *= 1.0 - des_f_zoom_coef;
+    }
+    af_zoom[i] = tf_module_size;
+    af_lenos[i] = des_f_dist * tf_module_size;
+    if (i)
+    {
+        ao_obj[i] = @des_o_module_model OBJ_Duplicate(@ao_obj[i - 1] OBJ_PosGet() - (OBJ_SightGet() * af_lenos[i]));
+    }
+    else
+    {
+        ao_obj[i] = @des_o_module_model OBJ_Duplicate(OBJ_PosGet());
+    }
+    @ao_obj[i] OBJ_ZoomSet(tf_module_size);
+    if (i_flag_beluga_mode)
+    {
+        af_zoom[i] *= 3.0;
+        af_lenos[i] *= 3.0;
+        tv_temp = @ao_obj[i] OBJ_ScaleGet();
+        tv_temp.y *= 3.0;
+        tv_temp.z *= 1.5;
+        @ao_obj[i] OBJ_ScaleSet(tv_temp);
+    }
+    @ao_obj[i] OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+    @ao_obj[i] OBJ_FlagsIdentitySet(32768, 0);
+    @ao_obj[i] OBJ_FlagsTypeSet(2, 1);
+    @ao_obj[i] OBJ_MorphFactorSet(0, 1);
+    if (i == des_i_numbones - 1 && i_flag_beluga_mode)
+    {
+        @ao_obj[i] XMEN_OnOff(0, 1);
+        @ao_obj[i] XMEN_SetSize(0, 0, 20.0);
+        @ao_obj[i] OBJ_MorphProgSet(0, 1);
+    }
+    else
+    {
+        @ao_obj[i] XMEN_OnOff(0, 0);
+        @ao_obj[i] OBJ_MorphProgSet(0, 0);
+    }
+    if (i_flag_jump_mode || i_flag_beluga_mode)
+    {
+        OBJ_FlagsTypeSet(8, 0);
+        local_int_14 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, ao_obj[i]);  // GST_Global.gao = 0x710047BC
+        if (local_int_14 == -1)
+        {
+            local_int_14 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+            if (local_int_14 != -1)
+            {
+                @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" o_targets[local_int_14] = ao_obj[i];  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_targets_offset[local_int_14] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+            }
+        }
+    }
+}

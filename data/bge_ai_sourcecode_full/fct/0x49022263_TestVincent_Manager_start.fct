@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int diff;
+
+f_time_replique = TIME_Get();
+@o_Palet OBJ_FlagInactiveSet(0);
+@o_Palet g_int_28 = 0;
+@o_Palet g_int_2C = 0;
+diff = @"univers.oin" Planetes_CurDay - @"univers.oin" i_PALET_LastDay;  // univers.oin = 0x71003FF9
+@"univers.oin" i_PALET_LastDay = @"univers.oin" Planetes_CurDay;
+if (diff > 2)
+{
+    if (@"univers.oin" i_PALET_fric >= 800)
+    {
+        @"univers.oin" i_PALET_fric -= (diff - 2) * 100;
+        if (@"univers.oin" i_PALET_fric < 500)
+        {
+            @"univers.oin" i_PALET_fric = 500;
+        }
+    }
+    else
+    {
+        if (@"univers.oin" i_PALET_fric <= 200)
+        {
+            @"univers.oin" i_PALET_fric += (diff - 2) * 100;
+            if (@"univers.oin" i_PALET_fric > 500)
+            {
+                @"univers.oin" i_PALET_fric = 500;
+            }
+        }
+    }
+}
+@o_Palet OBJ_CapaSet(0, 256);
+AI_Execute("TestVincent_Manager_update_sfandgrisage");  // TestVincent_Manager_update_sfandgrisage = 0x49022267
+AI_TrackCurChange("TestVincent_Manager_loop");  // TestVincent_Manager_loop = 0x49022256

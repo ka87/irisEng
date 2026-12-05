@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+old_factor = LIGHT_RLIFactorGet();
+old_color = LIGHT_RLIDestColorGet();
+LIGHT_RLIFactorSet(1);
+if (!o_trou)
+{
+    LIGHT_RLIDestColorSet(COLOR_Blend(0, 0xFFFFFFFF, f_transparency_coef));
+}
+else
+{
+    LIGHT_RLIDestColorSet(COLOR_Blend(0, 0xFFFFFFFF, f_transparency_coef));
+}
+if (o_eclaire)
+{
+    if (OBJ_CapaTest(8))
+    {
+        @o_eclaire OBJ_CustomBitsSet(256, 0);
+    }
+    else
+    {
+        @o_eclaire OBJ_CustomBitsSet(0, 256);
+    }
+}

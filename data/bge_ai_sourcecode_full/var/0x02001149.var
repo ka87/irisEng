@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+private int des_triche_xb26_status = 2;  // flags 0x0005
+private int des_SF_a_mettre_a_1[10] = (2199, 2717, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x000B
+save int des_triche_mili_status = 2;  // flags 0x0014
+save int i_PLAN_liste_des_SF[31] = (1332, 1333, 1324, 1334, 1335, 1336, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x001E
+reinit float SND_FX_Pourcentage = 0.44999998807907104;  // flags 0x0024
+reinit int SND_FX_Mode = 6;  // flags 0x002A
+save reinit color i_Ambiant = 0x00383324;  // flags 0x0036
+save reinit color i_Ambiant2 = 0x00645430;  // flags 0x003C
+object des_triche_peyj_position = "ES_4_out.gao";  // flags 0x0084; ES_4_out.gao = 0x02001173
+int des_triche_xb27_status = 2;  // flags 0x008A
+saveal float sfx_contrast = 0.550000011920929;  // flags 0x00CA
+private optim object o_PLAN_liste_des_zones[31] = ("ZONE_carte_1332.gao", "ZONE_carte_1333.gao", "ZONE_carte_1324.gao", "ZONE_carte_1334.gao", "ZONE_carte_1335.gao", "ZONE_carte_1336.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0107; ZONE_carte_1332.gao = 0xC100D525; ZONE_carte_1333.gao = 0xC100D526; ZONE_carte_1324.gao = 0xC100D527; ZONE_carte_1334.gao = 0x02005BD3; ZONE_carte_1335.gao = 0xC100D528; ZONE_carte_1336.gao = 0xC100D529
+private optim int des_numero_de_l_entree = 4;  // flags 0x010D
+save optim float sfx_Fog_near = 1.2000000476837158;  // flags 0x0116
+save reinit optim int des_triche_xb25_status = 2;  // flags 0x0132
+save reinit optim float sfx_brightness = 0.5299999713897705;  // flags 0x013A
+float sfx_Fog_far = 5.0;

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_cam_pos;
+
+if (i_snd_loop2 == -1)
+{
+    i_snd_loop2 = SND_Request(1, 402653184);
+    @"_PJ_Sally.gao" SND_PlayLooped(i_snd_loop2);  // _PJ_Sally.gao = 0x71003F5A
+}
+@"univers.oin" i_no_secto = 1;  // univers.oin = 0x71003FF9
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+if (!MATH_VecNull(v_MemoJade))
+{
+    @"_PJ_Sally.gao" OBJ_PosSet_Teleport(v_MemoJade);  // _PJ_Sally.gao = 0x71003F5A
+}
+tv_cam_pos = @o_bras OBJ_PosGet() + @o_bras MATH_VecLocalToGlobal(cvector(0.2, 0, -0.7) * f_ratio);
+@"_PJ_Camera.gao" OBJ_CapaSet(1, 0);  // _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera_Derriere.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" OBJ_PosSet(tv_cam_pos);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" OBJ_SightGeneralSet(-@o_bras OBJ_SightGet(), cvector(0, 0, 1));  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+@"_PJ_Camera_Derriere.gao" VIEW_AssignObject(0);  // _PJ_Camera_Derriere.gao = 0x5E005FA2

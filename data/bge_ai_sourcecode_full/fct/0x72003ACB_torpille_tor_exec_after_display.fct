@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_visuel == 1)
+{
+    @o_visuel MAT_ConstantSet(c_color_pointe, 1);
+}
+else
+{
+    if (des_visuel == 2)
+    {
+        @o_visuel MAT_ConstantSet(c_color_pointe, 2);
+        @o_visuel MAT_ConstantSet(c_color_oeil, 3);
+    }
+    else
+    {
+        MAT_ConstantSet(c_color_pointe, 2);
+    }
+}

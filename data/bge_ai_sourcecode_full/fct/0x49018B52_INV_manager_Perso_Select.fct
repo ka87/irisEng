@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+if (i_CurCase == -1)
+{
+    if (i_SelPerso == -1)
+    {
+        i_SelPerso = 8;
+    }
+    i = 0;
+    while (i < i_PersoNumber)
+    {
+        if (i_PersoId[i] == i_SelPerso)
+        {
+            break;
+        }
+        i++;
+    }
+    if (i != i_PersoNumber)
+    {
+        i_CurCase = i - i_PersoOffset;
+        if (i_CurCase < 0 || i_CurCase > 2)
+        {
+            i_CurCase = -1;
+        }
+    }
+}
+else
+{
+    i = MATH_Modulo(i_CurCase + i_PersoOffset, i_PersoNumber);
+    if (i < 0 || i >= i_PersoNumber)
+    {
+        return;
+    }
+    if (i_SelPerso == i_PersoId[i] && (ai_MenuHist[0] == i_SelPerso && i_MenuHistNb == 1))
+    {
+        return;
+    }
+    if (i_PersoId[i] >= 1000)
+    {
+        @o_Jauge OBJ_FlagInvisibleSet(1);
+        i_MsgNote = 134;
+        i_MsgType = 0;
+        AI_Execute("INV_manager_Message");  // INV_manager_Message = 0x4901AD19
+        return;
+    }
+    i_SelPerso = i_PersoId[i];
+}
+if (!i_NoteLocked)
+{
+    if (-1 != -2)
+    {
+        i_NoteCur = -1;
+        i_NoteModif = 0;
+        i_NoteLock = 0;
+        f_NoteTime = 0.0;
+        AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+    }
+}
+i_Bt[0] = -1;
+push(1);
+push(i_SelPerso);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+AI_Execute("INV_manager_Menu_Equip");  // INV_manager_Menu_Equip = 0x49019BBA
+fct_Menu = "INV_manager_Select_Menu_Equip";  // INV_manager_Select_Menu_Equip = 0x49019BBC
+fct_Buttons = "INV_manager_Buttons_Equip";  // INV_manager_Buttons_Equip = 0x49019BBF
+i_MenuFirst = 0;
+i_MenuHistNb = 1;
+ai_MenuHist[0] = i_SelPerso;
+c_CaseColor = ac_Color[1];
+AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3

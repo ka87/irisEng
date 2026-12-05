@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+private object o_mdf_son1 = "SND_Ambiance_int.gao";  // flags 0x0005; SND_Ambiance_int.gao = 0x610064B6
+private object o_mdf_son2 = "SND_Musique_int.gao";  // flags 0x000B; SND_Musique_int.gao = 0x870012EC
+save private int des_entree_cine_auto;
+save int des_je_fais_aussi_sortie_de_m;  // flags 0x0018
+save int des_mode_checkpoint = 1;  // flags 0x001E
+reinit object des_pos_camera = "ES_10_CheckPoint_POSCAM.gao";  // flags 0x0024; ES_10_CheckPoint_POSCAM.gao = 0x02002FC3
+reinit float des_distance_je_rend_le_contr = 20.0;  // flags 0x002A
+save reinit int des_numero_de_l_entree = 10;
+save reinit object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0036; _PJ_Aircraft.gao = 0x7100BBDC
+save reinit int des_vers_entree_numero = 3;  // flags 0x003E
+saveal float des_distance_je_change_de_map = 10.0;  // flags 0x0044
+saveal int des_vers_map_numero = 121;  // flags 0x004A
+int des_sortie_cine_auto;

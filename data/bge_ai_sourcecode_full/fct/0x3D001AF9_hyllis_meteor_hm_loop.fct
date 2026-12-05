@@ -1,0 +1,141 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_main;
+object to_camera;
+object to_obj1;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+vector tv_pos;
+int i;
+int ti_snd;
+vector tv_speed;
+float tf_norm;
+float tf_rot_speed;
+float tf_coef;
+
+to_main = AI_MainActorGet(0);
+to_camera = VIEW_GetObject(0);
+tf_rot_speed = @to_main g_float_118;
+if (TIME_Elapsed(f_time_gener, f_rand_gener) && @to_main OBJ_CapaTest(8192))
+{
+    f_rand_gener = MATH_RandInt(1, 3);
+    if (i_max_meteor)
+    {
+        i_max_meteor--;
+        f_time_gener = TIME_Get();
+        if (i_nummeteor != 20)
+        {
+            to_obj = @des_o_meteor OBJ_Duplicate(OBJ_PosGet());
+            @to_obj OBJ_CapaSet(256, 0);
+            tv_temp = @to_main DYN_SpeedGetVector();
+            tv_temp.z = 0;
+            tv_temp = MATH_VecRotate(tv_temp, cvector(0, 0, 1), MATH_RandFloat(-0.8, 0.8));
+            tv_temp *= 2.3;
+            tf_norm = MATH_VecNorm(tv_temp);
+            if (tf_norm)
+            {
+                if (tf_norm < 100 || MATH_VecDotProduct(tv_temp, @to_camera OBJ_SightGet()) < 0)
+                {
+                    tv_temp = @to_camera OBJ_SightGet();
+                    tv_temp *= 150;
+                }
+                else
+                {
+                    if (i_jai_le_saut)
+                    {
+                        tv_temp2 = tv_temp / tf_norm;
+                        tv_temp2 = MATH_VecCrossProduct(tv_temp2, cvector(0, 0, 1));
+                        tv_temp2 *= MATH_RandFloat(0, 50);
+                        if (MATH_VecDotProduct(@to_camera OBJ_SightGet(), tv_temp2) < 0)
+                        {
+                            tv_temp2 *= -1;
+                        }
+                        tv_temp += tv_temp2;
+                    }
+                }
+            }
+            tv_temp += @to_main OBJ_PosGet();
+            tv_temp += cvector(0, 0, 200);
+            @to_obj OBJ_PosSet(tv_temp);
+            tv_temp.x = MATH_RandFloat(-50, 50);
+            tv_temp.y = MATH_RandFloat(-50, 50);
+            tv_temp.z = -150;
+            v_speed[i_nummeteor] = tv_temp;
+            o_lst_meteor[i_nummeteor] = to_obj;
+            i_snd_loop[i_nummeteor] = SND_Request(0, 402653184 + 4096);
+            f_freq_loop = SND_FreqGet(i_snd_loop[i_nummeteor]);
+            @to_obj SND_PlayLooped(i_snd_loop[i_nummeteor]);
+            i_nummeteor++;
+        }
+    }
+}
+for (i = 0; i < i_nummeteor; i++)
+{
+    to_obj = o_lst_meteor[i];
+    if (!@to_obj OBJ_CapaTest(2048))
+    {
+        tv_speed = v_speed[i] * TIME_GetDt();
+        tv_pos = @to_obj OBJ_PosGet() + tv_speed;
+        @to_obj OBJ_PosSet(tv_pos);
+        if (tv_pos.z < 5)
+        {
+            @to_obj OBJ_CapaSet(0, 256);
+            @to_obj OBJ_CapaSet(2048, 0);
+            tv_pos.z = 0;
+            to_obj1 = @des_o_paf OBJ_Duplicate(tv_pos);
+            ti_snd = SND_Request(1, 402653184 + 128);
+            SND_FreqSet(ti_snd, SND_FreqGet(ti_snd) * MATH_RandFloat(0.95, 1.05));
+            SND_Play(ti_snd);
+            SND_Destroy(i_snd_loop[i]);
+            i_snd_loop[i] = -1;
+            @to_obj1 g_object_C = OBJ_Me();
+            to_obj1 = @des_o_plouf OBJ_Duplicate(tv_pos);
+            @to_obj1 OBJ_MorphProgSet(0, 1);
+            @to_obj1 OBJ_ZoomSet(MATH_RandInt(2, 4));
+            tv_pos.z = -1;
+            @to_obj1 OBJ_PosSet(tv_pos);
+            to_obj1 = @des_o_plouf OBJ_Duplicate(tv_pos);
+            @to_obj1 OBJ_MorphProgSet(0, 1);
+            @to_obj1 OBJ_ZoomSet(MATH_RandInt(1, 3));
+            tv_pos.z = -1;
+            @to_obj1 OBJ_PosSet(tv_pos);
+            tv_pos.z = 5;
+            @to_obj OBJ_PosSet(tv_pos);
+        }
+    }
+    else
+    {
+        if (@to_obj OBJ_CapaTest(4096))
+        {
+            if (i_snd_loop[i] != -1)
+            {
+                SND_Destroy(i_snd_loop[i]);
+                i_snd_loop[i] = -1;
+            }
+            @to_obj OBJ_Destroy();
+            o_lst_meteor[i] = o_lst_meteor[i_nummeteor - 1];
+            v_speed[i] = v_speed[i_nummeteor - 1];
+            i_snd_loop[i] = i_snd_loop[i_nummeteor - 1];
+            i_nummeteor--;
+            i--;
+        }
+    }
+}
+if (!i_max_meteor && !i_nummeteor)
+{
+    if (2789 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+    }
+    @des_o_env OBJ_CapaSet(16, 0);
+    TIME_Wait(10);
+    if (2718 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+    }
+    OBJ_Destroy();
+}

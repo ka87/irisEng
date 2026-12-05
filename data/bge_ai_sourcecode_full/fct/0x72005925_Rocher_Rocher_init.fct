@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsIdentitySet(32768, 0);
+AI_TrackCurChangeNow("Rocher_Rocher_reflex");  // Rocher_Rocher_reflex = 0x72005924

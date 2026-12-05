@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+OBJ_CapaSet(0, 256);
+SND_Stop(i_snd_loop);
+i_snd_loop = -1;
+if (i_snd_col != -1)
+{
+    ti_i = @"_PJ_Aircraft.gao" COL_GMAT_SoundGet(i_snd_col);  // _PJ_Aircraft.gao = 0x7100BBDC
+}
+else
+{
+    ti_i = 1;
+}
+if (ti_i != 1 && ti_i != 2)
+{
+    ti_i = SND_Request(1, 402653184 + 128);
+}
+else
+{
+    ti_i = SND_Request(0, 402653184 + 128);
+}
+@"_PJ_Aircraft.gao" SND_Play(ti_i);  // _PJ_Aircraft.gao = 0x7100BBDC
+m_msg.msg_id = 89;
+m_msg.msg_sender = OBJ_Me();
+m_msg.msg_gao = o_sender;
+m_msg.msg_int1 = 0;
+m_msg.msg_int2 = 0;
+m_msg.msg_float1 = 0;
+m_msg.msg_float2 = 0;
+m_msg.msg_vec1 = v_offset;
+m_msg.msg_vec2 = cvector(0, 0, 0);
+@"_PJ_Aircraft.gao" MSG_Send(m_msg);  // _PJ_Aircraft.gao = 0x7100BBDC
+COL_ColSetActivationSet(0, -1);
+DYN_TractionSet(cvector(0, 0, 0));
+DYN_SpeedSetVector(cvector(0, 0, 0));
+f_time_disp = TIME_Get();
+f_size_halo = 2;
+meta (!TIME_Elapsed(f_time_disp, 2))
+{
+    f_largeur_X_men = MATH_FloatBlend(f_largeur_X_men, 0, 4 * TIME_GetDt());
+    XMEN_SetSize(0, -1, f_largeur_X_men);
+    f_size_halo = MATH_FloatMax(f_size_halo - (TIME_GetDt() * 2.4), 0);
+    GFX_Setf(GFX_Halo, 21000, f_size_halo);
+}
+OBJ_FlagsControlSet(0, 268435456);
+TIME_Wait(0.1);
+OBJ_Destroy();

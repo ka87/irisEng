@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_mode_test;
+float des_f_activation_delay = 0.10000000149011612;  // flags 0x0ADB
+object des_o_objet_a_tester = "S4_LD_OBJ_Inter_Barriere.gao";  // S4_LD_OBJ_Inter_Barriere.gao = 0x020066DF
+int des_capa_a_tester = 256;
+object des_o_objet_actif = "S4_LD_OBJ_Barriere.gao";  // S4_LD_OBJ_Barriere.gao = 0x020066E3
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 3.0;

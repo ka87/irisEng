@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object a_activer_a_louverture1 = "PNJ_rat_armoire_D1S3.gao";  // flags 0x6574; PNJ_rat_armoire_D1S3.gao = 0xD90053E9
+int switch_SF_reste_ouverte = 2048;  // flags 0x7020
+object a_activer_a_louverture2 = "LD_G_OBJ_Perle_Get@be47ac8.gao";  // flags 0x5F6F; LD_G_OBJ_Perle_Get@be47ac8.gao = 0x02007997
+object a_activer_a_louverture3 = "CAM_Armoire_ouverture.gao";  // flags 0x7075; CAM_Armoire_ouverture.gao = 0x02007999
+object switch_condition_ouverture = "OBJ_MachineBoules02_switch_01_03.gao";  // OBJ_MachineBoules02_switch_01_03.gao = 0xD900593D

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_BV_zone = "ZONE_Fight_Spider.gao";  // flags 0x0BBB; ZONE_Fight_Spider.gao = 0x10002283
+int des_sort_du_FM;
+int des_SF_teleporte_on_WP = 1004;
+int des_i_etage = 1;
+object des_o_wp_attente = "ZONE_Depart_Spider_06.gao";  // ZONE_Depart_Spider_06.gao = 0x10003B13
+int des_SF_activation = 2310;  // flags 0x3500
+int des_i_max_attaque_nb = 4;
+int des_SF_mort = 2307;
+float des_f_jump_delai = 3.0;

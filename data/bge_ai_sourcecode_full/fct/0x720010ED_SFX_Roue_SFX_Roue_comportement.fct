@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_deplacement;
+float tf_dist_deplacement;
+
+o_father = OBJ_HierarchyGet();
+tv_deplacement = OBJ_PosGet() - v_last_pos;
+if (!des_axe_father)
+{
+    tf_dist_deplacement = MATH_VecDotProduct(@o_father OBJ_HorizonGet(), tv_deplacement);
+}
+else
+{
+    if (des_axe_father == 1)
+    {
+        tf_dist_deplacement = MATH_VecDotProduct(@o_father OBJ_SightGet(), tv_deplacement);
+    }
+    else
+    {
+        tf_dist_deplacement = MATH_VecDotProduct(@o_father OBJ_BankingGet(), tv_deplacement);
+    }
+}
+tf_dist_deplacement *= des_sens;
+if (!des_axe)
+{
+    OBJ_RotateLocalX(tf_dist_deplacement / des_f_rayon);
+}
+else
+{
+    if (des_axe == 1)
+    {
+        OBJ_RotateLocalY(tf_dist_deplacement / des_f_rayon);
+    }
+    else
+    {
+        OBJ_RotateLocalZ(tf_dist_deplacement / des_f_rayon);
+    }
+}
+v_last_pos = OBJ_PosGet();

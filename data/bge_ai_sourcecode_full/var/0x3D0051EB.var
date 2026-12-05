@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3780;  // flags 0x6974
+int des_i_Flag_debut = 1;  // flags 0x6F69
+object des_o_actor_zone1 = "HLP_PhareDetruit.gao";  // flags 0x6E65; HLP_PhareDetruit.gao = 0x3D0051EA
+float des_f_tempo = 1.0;  // flags 0x636E
+saveal reinit private object des_ai_perso_localisation[5] = ("_PJ_Aircraft.gao", "_PJ_Aircraft.gao", nobody, nobody, nobody);  // flags 0x00FF; _PJ_Aircraft.gao = 0x7100BBDC
+float des_f_aire_visibilite = 1.0;  // flags 0x6574
+int des_ai_son_associe[5] = (32, 33, 0, 0, 0);  // flags 0x7874
+object des_o_actor_visible1 = "DEC_04_00_phare_detruit.gao";  // flags 0x7463; DEC_04_00_phare_detruit.gao = 0x3D004F4A
+int des_i_specialFlag_test1 = 2452;  // flags 0x6574
+text des_at_lignes_texte[5] = (text(3489673298, 17), text(3489673298, 18), text(0, 0), text(0, 0), text(0, 0));

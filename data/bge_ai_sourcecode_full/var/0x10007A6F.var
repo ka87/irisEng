@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object o_PF = "G_LD_MAP_plot01.gao";  // G_LD_MAP_plot01.gao = 0x100069F8

@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float norm;
+float choose;
+float choosebest;
+float dot;
+int i;
+int test;
+vector v0;
+
+choosebest = 10000;
+Palet_choosen = -1;
+for (i = 0; i < i_PaletNb; i++)
+{
+    if (i != i_PaletSel[i_Player])
+    {
+        test = 0;
+        if (i_Player == 0 && (av_Pos[i].y - v_Offset.y) < -0.32)
+        {
+            test = 1;
+        }
+        if (i_Player == 1 && (av_Pos[i].y - v_Offset.y) > 0.32)
+        {
+            test = 1;
+        }
+        if (test)
+        {
+            v0 = @ao_Palet[i] OBJ_PosGet() - v_ChoosePos[i_Player];
+            norm = MATH_VecNorm(v0);
+            dot = MATH_VecDotProduct(v0, v_Orient[i_Player]) / norm;
+            if (dot > 0.9)
+            {
+                choose = (1 - dot) * norm;
+                if (choose < choosebest)
+                {
+                    Palet_choosen = i;
+                    choosebest = choose;
+                }
+            }
+        }
+    }
+}

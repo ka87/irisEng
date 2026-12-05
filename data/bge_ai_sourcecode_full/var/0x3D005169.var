@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+vector v_offset_water = cvector(0.0, 0.0, 2.0);
+int des_i_reward_force;  // flags 0x061A
+float des_f_dist_centre_grav = 20.0;
+vector des_v_offset_reward = cvector(0.0, 0.0, 4.0);
+int des_i_sf_je_suis_la = 2189;  // flags 0x0663
+int des_i_settings = 2;

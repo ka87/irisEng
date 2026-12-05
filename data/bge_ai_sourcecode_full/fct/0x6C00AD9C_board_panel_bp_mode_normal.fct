@@ -1,0 +1,107 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp3;
+float tf_norm;
+float tf_z;
+
+i_current_mode = 1;
+if (@"GST_Global.gao" OBJ_CustomBitsTest(512) && !mode_matrix_on)  // GST_Global.gao = 0x710047BC
+{
+    mode_matrix_on = 1;
+    IO_JoyFreeze(1);
+    @"GST_Global.gao" f_game_speed = 0.1;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_mode_matrix_aborted = 0;  // GST_Global.gao = 0x710047BC
+    i_snd_matrix = @"_PJ_Sally.gao" SND_Request(70, 402653184);  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" SND_PlayLooped(i_snd_matrix);  // _PJ_Sally.gao = 0x71003F5A
+    mode_matrix_f_start = TIME_Get();
+    @"GST_Global.gao" o_mode_uppercuted_acteur = @"GST_Global.gao" o_mode_matrix_acteur;  // GST_Global.gao = 0x710047BC
+    to_obj = @"GST_Global.gao" o_mode_uppercuted_acteur;  // GST_Global.gao = 0x710047BC
+    mode_matrix_v_sight_viseur = @to_obj OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    MATH_VecSetHorzNormalize(mode_matrix_v_sight_viseur);
+    mode_matrix_v_pos_viseur = @"_PJ_Camera.gao" OBJ_PosGet() + @"_PJ_Camera.gao" OBJ_SightGet();  // _PJ_Camera.gao = 0x71003F56
+    f_matrix_duree = 0;
+    f_matrix_joy = 0;
+    i_cpt = 0;
+    return;
+}
+if (mode_matrix_on == 1 && f_matrix_duree <= 2.5)
+{
+    @"GST_Global.gao" f_game_speed = 0.1;  // GST_Global.gao = 0x710047BC
+    if (f_matrix_duree > 0.6)
+    {
+        IO_JoyFreeze(0);
+    }
+    else
+    {
+        IO_JoyFreeze(1);
+    }
+    if (i_cpt > 0)
+    {
+        f_matrix_duree += TIME_GetDt() / @"GST_Global.gao" f_old_game_speed;  // GST_Global.gao = 0x710047BC
+    }
+    i_cpt++;
+}
+else
+{
+    if (mode_matrix_on == 1)
+    {
+        mode_matrix_on = 2;
+        IO_JoyFreeze(0);
+        SND_Destroy(i_snd_matrix);
+        i_snd_matrix = -1;
+    }
+}
+if (mode_matrix_on)
+{
+    @"ENV_Effet_Matrix.gao" OBJ_FlagInvisibleSet(0);  // ENV_Effet_Matrix.gao = 0x9E006256
+    @"ENV_Effet_Matrix.gao" OBJ_PosSet(@"_PJ_Camera.gao" OBJ_PosGet() + (@"_PJ_Camera.gao" MATH_VecLocalToGlobal(mode_matrix_v_sight_viseur) * 0.1));  // ENV_Effet_Matrix.gao = 0x9E006256; _PJ_Camera.gao = 0x71003F56
+    @"ENV_Effet_Matrix.gao" OBJ_BankingGeneralSet(-@"_PJ_Camera.gao" OBJ_SightGet(), @"_PJ_Camera.gao" OBJ_BankingGet());  // ENV_Effet_Matrix.gao = 0x9E006256; _PJ_Camera.gao = 0x71003F56
+    v_size_effet_matrix /= 10.0 * TIME_GetDt() / @"GST_Global.gao" f_old_game_speed + 1.0;  // GST_Global.gao = 0x710047BC
+    if (MATH_VecDotProduct(v_size_effet_matrix, v_size_effet_matrix) < 0.0099)
+    {
+        v_size_effet_matrix = cvector(0.09, 0.03, 0.03);
+    }
+    @"ENV_Effet_Matrix.gao" OBJ_ScaleSet(v_size_effet_matrix);  // ENV_Effet_Matrix.gao = 0x9E006256
+}
+else
+{
+    if (MATH_VecDotProduct(v_size_effet_matrix, v_size_effet_matrix) < 4.0)
+    {
+        v_size_effet_matrix *= 30.0 * TIME_GetDt() / @"GST_Global.gao" f_old_game_speed + 1.0;  // GST_Global.gao = 0x710047BC
+        @"ENV_Effet_Matrix.gao" OBJ_ScaleSet(v_size_effet_matrix);  // ENV_Effet_Matrix.gao = 0x9E006256
+    }
+    else
+    {
+        @"ENV_Effet_Matrix.gao" OBJ_FlagInvisibleSet(1);  // ENV_Effet_Matrix.gao = 0x9E006256
+        v_size_effet_matrix = cvector(2.88, 0.96, 0.96);
+    }
+}
+if (o_acteur_pointe_target)
+{
+    i_ind_pointeur = 0;
+    if (i_current_nb_of_object < 2)
+    {
+        i_action_selected = 0;
+    }
+    AI_Execute("board_panel_bp_exec_affiche_contextuel");  // board_panel_bp_exec_affiche_contextuel = 0x9E000AF8
+}
+else
+{
+    if (i_ind_pointeur != -1)
+    {
+        i_ind_pointeur = -1;
+        o_contextuel_object = 0;
+        i_contextuel_prio = -1;
+    }
+}
+if (@"_PJ_Sally.gao" i_fight_on)  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"GST_Global.gao" MAT_MT_SetLocalAlpha(29, 0, 255);  // GST_Global.gao = 0x710047BC
+}
+AI_Execute("board_panel_bp_exec_sprite_boutons_on");  // board_panel_bp_exec_sprite_boutons_on = 0x9E000016
+i_old_mode = i_current_mode;

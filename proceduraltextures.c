@@ -754,7 +754,7 @@ int TEXPRO_l_PlasmaUpdate(tTexProceduralStruct* procedural)
 
     plasma = (tTexProcPlasma*)procedural->proceduralTexPtr;
     rotated = plasma->values[0];
-    memcpy(plasma->values, &plasma->values[1], sizeof(plasma->values) - 4); // egyel odébbtoljuk az egészet
+    memmove(plasma->values, &plasma->values[1], sizeof(plasma->values) - 4); // egyel odébbtoljuk az egészet
     phaseX = sin(plasma->f1 * 0.017453292);
     // preserved: a logical and where the two terms beside it are channel masks
     plasma->values[255] = (rotated & 0xFF000000) + ((uint16_t)rotated << 8) + ((rotated >> 16) && 0xff);

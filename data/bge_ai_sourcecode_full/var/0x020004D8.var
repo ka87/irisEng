@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+int des_triche_aircraft_status = 1;  // flags 0x0002
+private float SND_FX_Doppler = 0.30000001192092896;  // flags 0x0005
+int SND_stereo_souffle;  // flags 0x0008
+private object des_acteur_eau = "DEC_3_2_Water.gao";  // flags 0x000B; DEC_3_2_Water.gao = 0x02000450
+int des_SF_a_mettre_a_1[10] = (42, 1695, 89, 1016, 1026, 2233, 0, 0, 0, 0);  // flags 0x000E
+save private int SND_FX_Feedback = 16;
+save int des_triche_mili_status = 2;  // flags 0x0014
+save private int i_PLAN_liste_des_SF[31] = (1282, 1283, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0017
+save float SND_FX_Pourcentage = 0.4000000059604645;  // flags 0x001A
+save private int SND_FX_Mode = 8;  // flags 0x001D
+color i_Ambiant = 0xFF163B43;
+int SND_FX_Delay = 350;
+object o_PLAN_liste_des_zones[31] = ("EVT_Start.gao", "ZON_carte_1283.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // EVT_Start.gao = 0x02000B70; ZON_carte_1283.gao = 0x0200356A
+int des_numero_de_l_entree = 23;
+int des_triche_aircraft_passenger = 258;
+int des_triche_peyj_status = 2;

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+i_dans_la_place = 0;
+tv_temp = OBJ_PosGet() + (OBJ_SightGet() * 20);
+tv_temp.z = -200;
+tv_temp -= OBJ_PosGet();
+MATH_VecSetNormalize(tv_temp);
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, TIME_GetDt() * 8);
+OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));
+OBJ_Move(OBJ_SightGet() * (f_vitesse * TIME_GetDt()));
+tv_temp = OBJ_PosGet();
+if (tv_temp.z < -80)
+{
+    AI_TrackCurChangeNow("Raskass_r_init");  // Raskass_r_init = 0x3D000CD0
+}

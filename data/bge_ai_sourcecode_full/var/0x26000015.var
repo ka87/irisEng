@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 3 1 2
+
+int i_numero_note_a_gerer[50];
+int i_SF_activation_de_la_note[50][4];
+int i_SF_desactivation_de_la_note[50][4];
+
+function track2 = "detect_o_notes_don_test";  // detect_o_notes_don_test = 0x26000014

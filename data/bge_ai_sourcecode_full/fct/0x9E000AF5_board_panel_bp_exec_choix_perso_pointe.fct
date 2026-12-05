@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_prio_max;
+int ti_ind_possible;
+
+if (!i_current_nb_of_target)
+{
+    i_acteur_pointe_new = 1;
+    o_acteur_pointe_target = 0;
+    o_acteur_pointe = 0;
+    i_acteur_pointe_prio = -1;
+    f_acteur_pointe_offset = 0;
+    i_acteur_pointe_button = -1;
+    return;
+}
+if (o_acteur_pointe_target)
+{
+    ti_ind = 0;
+    while (ti_ind < i_current_nb_of_target)
+    {
+        if (ao_targets[ti_ind] == o_acteur_pointe_target)
+        {
+            break;
+        }
+        ti_ind++;
+    }
+    if (ti_ind == i_current_nb_of_target)
+    {
+        o_acteur_pointe_target = ao_targets[0];
+        f_acteur_pointe_offset = af_targetsoffsets[0];
+        i_acteur_pointe_new = 1;
+    }
+}
+else
+{
+    o_acteur_pointe_target = ao_targets[0];
+    f_acteur_pointe_offset = af_targetsoffsets[0];
+    i_acteur_pointe_new = 1;
+}
+ti_ind = 0;
+ti_ind_possible = -1;
+ti_prio_max = -1;
+while (ti_ind < i_current_nb_of_object)
+{
+    if (ao_listoftargets[ti_ind] == o_acteur_pointe_target)
+    {
+        if (ai_listofpriority[ti_ind] > ti_prio_max)
+        {
+            ti_ind_possible = ti_ind;
+            ti_prio_max = ai_listofpriority[ti_ind];
+        }
+    }
+    ti_ind++;
+}
+ti_ind = ti_ind_possible;
+if (ti_ind == -1)
+{
+    if (ti_ind_possible != -1)
+    {
+        o_acteur_pointe = ao_listofobjects[ti_ind_possible];
+        i_acteur_pointe_prio = ai_listofpriority[ti_ind_possible];
+        i_acteur_pointe_button = ai_listofbutton[ti_ind_possible];
+        i_acteur_pointe_text = ai_action[ti_ind_possible];
+        i_time_refresh_color[0] = 1;
+        i_time_refresh_color[1] = 1;
+        i_time_refresh_color[2] = 1;
+        f_time_refresh_color[0] = TIME_Get();
+        f_time_refresh_color[1] = TIME_Get();
+        f_time_refresh_color[2] = TIME_Get();
+    }
+    else
+    {
+        o_acteur_pointe = 0;
+        i_acteur_pointe_prio = -1;
+        i_acteur_pointe_button = -1;
+        return;
+    }
+}
+else
+{
+    o_acteur_pointe = ao_listofobjects[ti_ind];
+    i_acteur_pointe_prio = ai_listofpriority[ti_ind];
+    i_acteur_pointe_button = ai_listofbutton[ti_ind];
+    i_acteur_pointe_text = ai_action[ti_ind];
+}

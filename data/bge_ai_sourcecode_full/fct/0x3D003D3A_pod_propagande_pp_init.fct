@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+type47 pro;
+int ti_sf;
+
+SND_MdFStop(0);
+SND_MdFStop(1);
+SND_MdFStop(2);
+SND_MdFStop(3);
+TIME_Wait(0.4);
+i_play_rank = 0;
+if (57 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 57);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    i_play_rank = 3;
+}
+else
+{
+    if (2033 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2033);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        i_play_rank = 2;
+    }
+}
+i_play = 1;
+if (i_canaux)
+{
+    if (@"univers.oin" world_ID != 150 || MATH_RandInt(0, 2) == 0)  // univers.oin = 0x71003FF9
+    {
+        i_play = 1;
+    }
+    else
+    {
+        SND_MdFStop(i_play_rank);
+        SND_MdFPlay(1);
+    }
+}
+else
+{
+    SND_MdFPlay(i_play_rank);
+}
+pro = MAT_ProGet(1, 0);
+MAT_ProSeti(pro, 1, 1);
+f_time0 = TIME_Get();
+AI_TrackCurChangeNow("pod_propagande_pp_loop");  // pod_propagande_pp_loop = 0x3D003B24

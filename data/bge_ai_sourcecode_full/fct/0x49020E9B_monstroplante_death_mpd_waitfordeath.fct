@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_i;
+
+if (!(OBJ_CapaGet() & 1))
+{
+    return;
+}
+to_obj = ANI_CanalObjectGet(0);
+if (to_obj)
+{
+    @to_obj AI_CBAdd(OBJ_Me(), 0, "monstroplante_death_mpd_beforedisplay");  // monstroplante_death_mpd_beforedisplay = 0x49020BEC
+    @to_obj AI_CBAdd(OBJ_Me(), 1, "monstroplante_death_mpd_afterdisplay");  // monstroplante_death_mpd_afterdisplay = 0x49020BED
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        @to_obj OBJ_MorphProgSet(ti_i, 0);
+    }
+}
+for (ti_i = 0; ti_i < 20; ti_i++)
+{
+    ao_ExplodeCircle[ti_i] = 0;
+}
+i_CutCam = 0;
+f_Time = 0;
+AI_TrackCurChange("monstroplante_death_mpd_loop");  // monstroplante_death_mpd_loop = 0x49020BEE

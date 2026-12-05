@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector v;
+
+i_Pos = 0;
+f_Time = 0;
+i_TextLine = 0;
+i_LastLine = des_i_NbLine - 1;
+txt_Text = TEXT_Get(des_k_Text, des_i_Text);
+v = @des_o_Line[0] OBJ_PosGet();
+i = 1;
+while (i < des_i_NbLine)
+{
+    @des_o_Line[i] OBJ_PosSet(v - (i * des_AxeDefilement));
+    OBJ_3DTextExt(des_o_Line[i], "", -1);
+    @des_o_Line[i] OBJ_FlagInvisibleSet(0);
+    i++;
+}
+OBJ_3DTextExt(des_o_Line[0], "", -1);
+@des_o_Line[0] OBJ_FlagInvisibleSet(0);
+AI_TrackCurChange("TextDefile_loop");   // TextDefile_loop = 0x49018A4E

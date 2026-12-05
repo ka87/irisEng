@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+saveal int Je_Suis_1_Entree_Radar = 1;  // flags 0x00DE
+saveal reinit object des_sally = "_PJ_Sally.gao";  // flags 0x00E4; _PJ_Sally.gao = 0x71003F5A
+saveal reinit int i_SF_a_Changer[20] = (2425, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00EA
+saveal reinit private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x00FD; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+private optim object des_targetdeplacement_entree_ = "ES_170_1_In_satellite.gao";  // flags 0x0103; ES_170_1_In_satellite.gao = 0xC1011B54
+save optim object des_targetdeplacement_sortie_ = "ES_170_1_Out_satellite.gao";  // flags 0x0116; ES_170_1_Out_satellite.gao = 0xC1011B55
+save optim object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x011C; _PJ_Enterprise.gao = 0x71003F3E
+reinit optim text Nom_De_L_Entree_Radar = text(3489673253, 15);  // flags 0x0122
+save reinit private optim int SF_validation = 13769;  // flags 0x0135
+save reinit private optim object des_pos_camera = "CAM_ES_sat.gao";  // flags 0x013B; CAM_ES_sat.gao = 0xC1013AE1
+saveal private optim object des_militaire = "_PJ_Militaire.gao";  // flags 0x0141; _PJ_Militaire.gao = 0x7100596B
+saveal optim object des_pos_enterprise = "ES_170_1_satellite.gao";  // flags 0x0154; ES_170_1_satellite.gao = 0xC1011B53
+saveal optim float des_distance_je_rend_le_contr = 100.0;  // flags 0x015A
+saveal reinit private optim int des_numero_de_l_entree = 1;  // flags 0x016D
+saveal reinit private optim object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0173; _PJ_Aircraft.gao = 0x7100BBDC
+optim int des_vers_entree_numero = 1;  // flags 0x0186
+optim object des_o_perso_detect = "_PJ_Enterprise.gao";  // flags 0x018C; _PJ_Enterprise.gao = 0x71003F3E
+reinit optim float des_distance_je_change_de_map = 120.0;  // flags 0x01A0
+int des_vers_map_numero = 170;

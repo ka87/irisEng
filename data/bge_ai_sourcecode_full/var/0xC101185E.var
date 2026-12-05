@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private color des_color_1 = 0xFFCBF8F6;  // flags 0x0065
+color des_color_2 = 0xFFCBF8F6;  // flags 0x0716
+float des_size_min = 0.10000000149011612;  // flags 0x7275
+saveal reinit float des_Z_sol = -1.0;  // flags 0x0072
+float des_size_max = 0.30000001192092896;  // flags 0x0080
+float des_X = 2.0;  // flags 0x615F
+float des_Y = 3.0;  // flags 0x0080
+float des_speed_min = 5.0;  // flags 0x7463
+save reinit private float des_f_gravity = -15.0;
+object des_o_BV = "DEC_06_18_toitXP_tuyautoit_vitreBV.gao";  // DEC_06_18_toitXP_tuyautoit_vitreBV.gao = 0xC1011861

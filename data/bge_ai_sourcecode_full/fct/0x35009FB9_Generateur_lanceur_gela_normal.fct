@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_objet_genere;
+
+if (TIME_Elapsed(f_temps, f_delai))
+{
+    f_temps = TIME_Get();
+    f_delai = MATH_RandFloat(des_f_frequence_min, des_f_frequence_max);
+    if (i_indice < 5 && des_o_objet_lance[i_indice])
+    {
+        to_objet_genere = @des_o_objet_lance[i_indice] OBJ_Duplicate(OBJ_PosGet());
+        @to_objet_genere OBJ_SightSet(OBJ_SightGet());
+        @to_objet_genere OBJ_RotateLocalZ(MATH_RandFloat(-des_f_angle_max, des_f_angle_max));
+        @to_objet_genere OBJ_RotateLocalX(MATH_RandFloat(-des_f_angle_max, des_f_angle_max));
+        i_indice++;
+    }
+    else
+    {
+        f_delai = 0;
+        i_indice = 0;
+    }
+}

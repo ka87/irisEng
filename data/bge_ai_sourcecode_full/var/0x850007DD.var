@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private int des_i_SPFlag_associe_vrai = 3913;  // flags 0x0005
+private int des_i_Flag_debut = 1;  // flags 0x000B
+save private object des_o_actor_zone1 = "HLP_Fin01_02.gao";  // HLP_Fin01_02.gao = 0x850007DC
+save private object des_ai_perso_localisation[5] = ("_PJ_Militaire.gao", "_PJ_Sally.gao", nobody, nobody, nobody);  // flags 0x0017; _PJ_Militaire.gao = 0x7100596B; _PJ_Sally.gao = 0x71003F5A
+save private int des_ai_son_associe[5] = (7, 8, 0, 0, 0);  // flags 0x001D
+text des_at_lignes_texte[5] = (text(3489678214, 2), text(3489678214, 3), text(0, 0), text(0, 0), text(0, 0));

@@ -1,0 +1,80 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 70 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 1 5 41 58 27 63 64 30 28 44 11 16 31 45 20 34 57 49 65 68 21 66 69 22 17 23 59 42 2 50 55 24 6 70 67 32 35 33 12 60 13 43 46 18 25 7 61 51 36 47 3 4 8 52 53 14 19 9 37 38 10 29 26 15 39 48 62 54 56 40
+
+int des_i_cine_independante;  // flags 0x000A
+int des_i_cine_type;  // flags 0x000A
+int des_i_actor_type1;  // flags 0x0002
+object des_o_actor_detec1 = 1;  // flags 0x0008
+object des_o_actor_zone1;  // flags 0x0008
+int des_i_collision_type2 = 1;  // flags 0x0002
+object des_o_actor_detec2;  // flags 0x0008
+object des_o_actor_zone2;  // flags 0x0008
+object des_o_actor_status1;  // flags 0x0008
+int des_i_activity_test1;  // flags 0x0002
+object des_o_actor_capa1;  // flags 0x0008
+int des_i_capa_test1 = 256;  // flags 0x0002
+int des_i_capa_etat1 = 1;  // flags 0x0002
+object des_o_actor_cbit1;  // flags 0x0008
+int des_i_cbit_test1 = 256;  // flags 0x0002
+int des_i_cbit_etat1 = 1;  // flags 0x0002
+object des_o_actor_visible1;  // flags 0x0008
+float des_f_aire_visibilite = 1.401298464324817e-45;  // flags 0x0002
+int des_i_specialFlag_test1;  // flags 0x0008
+int des_i_specialFlag_test2;  // flags 0x0008
+object des_o_acteur_msg;  // flags 0x0008
+int des_i_msg_ID = 37;  // flags 0x000A
+int des_i_msg_INT1 = 7;  // flags 0x000A
+object des_o_actor_desstruct;  // flags 0x0008
+int des_i_desstruct_flag = 1;
+int des_i_desstruct_num = 2;
+int des_i_desstruct_int;
+float des_f_tempo;  // flags 0x0008
+int des_i_SPFlag_associe_vrai;  // flags 0x0008
+int des_i_SPFlag_associe_faux;  // flags 0x0008
+int des_i_ripley;  // flags 0x0002
+int des_i_blocage_joy;  // flags 0x0002
+int des_i_look_interdit = 1;  // flags 0x0002
+int des_i_inventaire_interdit = 1;  // flags 0x0006
+private object ao_objets_collisions[10];
+private int i_ready = 1;  // flags 0x0009
+private int i_tests_a_reussir;  // flags 0x0009
+private float f_temps_ecoule;  // flags 0x0009
+private int i_playing;  // flags 0x000B
+private function f_track_init;
+float des_f_duree_totale;
+int des_i_SPFlag_GoPhase2;  // flags 0x0008
+int des_i_SPFlag_GoPhase3;  // flags 0x0008
+int des_i_SPFlag_TestPhase2;  // flags 0x0008
+int des_i_SPFlag_TestPhase3;
+int des_i_look_EJECT;  // flags 0x0002
+private float f_appui_skip;  // flags 0x0009
+object des_o_actor_detec_exit1;  // flags 0x0008
+object des_o_actor_zone_exit1;  // flags 0x0008
+int des_i_collision_type_exit1 = 1;  // flags 0x0002
+object des_o_actor_status_exit1;  // flags 0x0008
+int des_i_activity_exit1;  // flags 0x0002
+object des_o_actor_capa_exit1;  // flags 0x0008
+int des_i_capa_exit1 = 256;  // flags 0x0002
+int des_i_SPFlag_test_exit1;
+private int i_tests_a_reussir_exit;  // flags 0x0009
+object des_o_snd_micro;  // flags 0x0008
+int des_i_HlpTxt_Interdit;  // flags 0x000A
+int des_i_SndMdf_Musique = -10;  // flags 0x0008
+int des_i_SndMdf_Ambiance = -10;  // flags 0x0008
+int des_i_SndMdf_Voix = -10;  // flags 0x0008
+private float f_temps_fondu_1010 = 1.0;
+private float f_temps_fondu_1020 = 1.0;
+private float f_temps_fondu_1040 = 1.0;
+float des_f_Fadergroup;  // flags 0x0008
+private float f_temps_Fadergroup;
+private int i_enLecture = 1;  // flags 0x0003
+private float f_timecode;
+private int i_sf_fade;
+float f_first_delay;  // flags 0x0008
+
+function track2 = "Cine_Events_cine_firstinit";  // Cine_Events_cine_firstinit = 0x26004C6C

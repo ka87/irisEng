@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+message tm_msg;
+
+if (!i_inventaire_done)
+{
+    TIME_Wait(1.0);
+    @"univers.oin" objet_valeur1[45] = des_Perle_ID;  // univers.oin = 0x71003FF9
+    tm_msg.msg_id = 62;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = 0;
+    tm_msg.msg_int1 = 45;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_float1 = 0;
+    tm_msg.msg_float2 = 0;
+    tm_msg.msg_vec1 = cvector(0, 0, 0);
+    tm_msg.msg_vec2 = cvector(0, 0, 0);
+    @"GST_Global.gao" MSG_Send(tm_msg);  // GST_Global.gao = 0x710047BC
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(0, 256);  // GST_Board_panel.gao = 0x6C00AD97
+    i_inventaire_done = 1;
+}
+if (!des_f_mode_z)
+{
+    during (1.0)
+    {
+        to_obj = AI_MainActorGet(0);
+        OBJ_PosSet(@to_obj OBJ_PosGet());
+    }
+}
+if (des_o_plug_to)
+{
+    @des_o_plug_to OBJ_CapaSet(256, 0);
+}
+GFX_Del(i_idhalo);
+if (i_SND_loop != -1)
+{
+    SND_Destroy(i_SND_loop);
+    i_SND_loop = -1;
+}
+OBJ_Destroy();

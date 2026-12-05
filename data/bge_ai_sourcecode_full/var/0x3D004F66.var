@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_jesuisla_desactive = "Passants_00_sAdo2.gao";  // Passants_00_sAdo2.gao = 0x26000F15
+text at_questionsReponses[20][2] = (text(3489673258, 270), text(3489673258, 271), text(3489673258, 272), text(3489673258, 273), text(3489673258, 364), text(3489673258, 365), text(3489673258, 366), text(3489673258, 367), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_animaux = 46;
+object des_o_jesuisla_active = "OBJ_Pancarte_Fixe.gao";  // OBJ_Pancarte_Fixe.gao = 0x3D004FCF
+int ai_conditions[20][4] = (2033, 0, 0, 0, 57, 0, 0, 0, 2033, 10057, 0, 0, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (515, 516, 1532, 1533, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));
+int des_i_sf_jesuis_la = 2033;

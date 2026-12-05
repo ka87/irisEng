@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    OBJ_FlagInvisibleSet(1);
+    if (i_snd_motor_loop != -1)
+    {
+        SND_Destroy(i_snd_motor_loop);
+        i_snd_motor_loop = -1;
+    }
+    if (i_snd_sirene_loop != -1)
+    {
+        SND_Destroy(i_snd_sirene_loop);
+        i_snd_sirene_loop = -1;
+    }
+    if (i_snd_psss_loop != -1)
+    {
+        SND_Destroy(i_snd_psss_loop);
+        i_snd_psss_loop = -1;
+    }
+}
+AI_Execute("Pompier_Pompier_exec_get_aircraft");  // Pompier_Pompier_exec_get_aircraft = 0x72004DE4
+if (o_aircraft)
+{
+    AI_TrackCurChangeNow("Pompier_Pompier_mode_hyllis");  // Pompier_Pompier_mode_hyllis = 0x72004DDE
+}

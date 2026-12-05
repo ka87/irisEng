@@ -1,0 +1,128 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 119 model variable(s)
+
+// declaration order: 112 29 61 7 71 81 20 72 100 30 89 113 47 101 62 37 114 63 96 73 31 90 91 21 82 74 102 22 23 83 38 75 103 92 3 97 104 76 64 77 39 48 65 24 8 93 41 115 98 9 94 40 54 42 66 84 10 67 43 32 15 49 95 50 105 4 33 44 11 16 99 25 85 78 116 55 86 56 87 34 45 17 106 1 79 2 88 51 26 5 52 57 117 18 118 12 27 28 68 119 69 19 107 46 58 53 108 109 70 110 80 59 60 35 13 36 6 111 14
+
+int i_perso_foule_id;  // flags 0x0008
+object o_caisse_a_livrer;  // flags 0x0008
+object o_a_porter;  // flags 0x0008
+float f_scale_coef = 1.0;  // flags 0x0008
+float f_speed_coef = 64.0;  // flags 0x0008
+float f_ma_vitesse = 1.0;  // flags 0x0008
+int I_Speak;  // flags 0x000A
+network n_occupation_network;  // flags 0x0008
+float f_occupation_hour[30];
+int i_occupation_type[30];
+object o_occupation_pos[30];
+int i_occupation_capa_zero[30];
+int i_occupation_flags[30];
+private int i_occupation_indice = -1;
+private int i_occupation_courante;
+private int i_occupation_courante_old;
+private object o_nearest;
+private object o_nearest_old;
+private object o_occupation_dest;
+private object o_occupation_source;
+private object o_occupation_from;
+private int i_occup_cherche_nouvelle_dest;
+private object o_occupation_network_list[50];
+private int i_occupation_nbr_de_wp;
+private object o_occupation_wp_intermediaire;
+private int i_occupation_capa;
+private int i_occupation_capa_old;
+private object ao_occup_random[50];  // flags 0x0009
+private int i_occup_random;  // flags 0x0009
+private object ao_occup_garde_random[10];  // flags 0x0009
+private int i_occup_garde_random;  // flags 0x0009
+private vector v_target_in_bv;
+private int i_occupation_flagz;
+private float f_edt_hour;
+private float f_old_curent_hour;
+private int i_force_next_edt;
+private object o_ma_caisse;  // flags 0x0009
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;  // flags 0x0009
+int des_i_type_acteur;  // flags 0x0002
+private object des_o_acteur_suividesyeux;
+private vector des_v_hauteur_cible = cvector(0.0, 0.0, 1.5);
+private int des_i_RT_flags;
+private float des_f_RT_vitesse_de_rotation = 0.15000000596046448;
+private object o_old_capa_wp;
+private int i_old_capa;
+float f_time_use_grid;
+private float f_time_keep_anim;
+int i_force_next;  // flags 0x0002
+float f_time_last_occupation;
+int i_interdit_pendant_mili_malad = 1;  // flags 0x0002
+float des_f_distance_talk = 2.0;
+float des_f_angle_talk = 180.0;
+int ai_conditions[20][4];
+text at_questionsReponses[20][2];  // flags 0x0008
+int ai_consequences[20][3];  // flags 0x0008
+int ai_consequences_plus[20][7];  // flags 0x0008
+int ai_grisage[20];  // flags 0x0008
+text at_question_reponse_OK[2];
+int i_dialogue_on;  // flags 0x0002
+private message m_dialogue;
+int Valide_Effet_1_Question = 1;  // flags 0x000A
+private object o_papa;
+private int i_talk_propose;  // flags 0x0003
+private float f_time_fin_talk;
+private float f_time_blabla;
+private object o_blabla;
+private int i_blabla_status;
+private function f_blabla_track;
+private float f_time_fin_blabla;
+private float f_time_duree_blabla;
+private int i_cache;  // flags 0x0003
+private int i_flag_livrer;  // flags 0x0003
+private int i_flag_recupcaisse;  // flags 0x0003
+private float f_time_message;
+float goyo;
+private int i_zoom;  // flags 0x0003
+private int i_cutinit = 1;
+private object to_network_list[50];
+int des_i_animaux = -1;
+int des_i_etage;
+private float f_current_hour;
+private float f_auto_bouge;
+int des_i_sf_jesuisla;
+private float f_offset_bassin;
+
+function track0 = "Foule_emploi_du_temps_edt_init";  // Foule_emploi_du_temps_edt_init = 0x26000957

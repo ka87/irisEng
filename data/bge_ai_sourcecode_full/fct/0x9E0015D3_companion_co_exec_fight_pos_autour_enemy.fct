@@ -1,0 +1,148 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_vct_normal;
+vector tv_ES;
+vector tv_vct_target;
+vector tv_EC;
+vector tv_enemy_pos;
+vector tv_EM;
+vector tv_vct;
+vector tv_ES_normal;
+
+DBG_Error("OULA Ca EXISTE ENCORE CA!! Steph");
+i_fight_action_ok = 0;
+if (!o_fight_enemy)
+{
+    return;
+}
+tv_enemy_pos = @o_fight_enemy OBJ_PosGet();
+if (i_fight_pos == 4)
+{
+    tv_ES = cvector(0, 1, 0);
+    tv_ES_normal = cvector(1, 0, 0);
+}
+else
+{
+    tv_ES = -@o_fight_enemy OBJ_SightGet();
+    tv_ES.z = 0;
+    tv_ES = MATH_VecNormalize(tv_ES);
+    tv_ES_normal.x = -tv_ES.y;
+    tv_ES_normal.y = tv_ES.x;
+    tv_ES_normal.z = 0;
+}
+if (i_fight_pos_calc)
+{
+    tv_EM = tv_enemy_pos - OBJ_PosGet();
+    tv_EM.z = 0;
+    tv_EM = -MATH_VecNormalize(tv_EM);
+    f_fight_distance = MATH_RandFloat(f_fight_dist_min, f_fight_dist_max);
+    if (i_fight_pos == 0)
+    {
+        f_fight_angle_cos = MATH_RandFloat(f_fight_angle_max, 0.707107);  // gold's constant; sqrt(1/2) rounded, not the nearest float
+        f_fight_angle_sin = MATH_FloatSign(MATH_RandFloat(-1, 1)) * MATH_FloatSqrt(1 - (f_fight_angle_cos * f_fight_angle_cos));
+        tv_EC = f_fight_angle_cos * tv_ES;
+        tv_EC += f_fight_angle_sin * tv_ES_normal;
+        tv_EC = MATH_VecNormalize(tv_EC);
+        if (MATH_VecDotProduct(tv_ES, tv_EC) > 0.766044)  // gold's constant; cos 40 degrees rounded, not the nearest float
+        {
+            return;
+        }
+    }
+    else
+    {
+        if (i_fight_pos == 4)
+        {
+            f_fight_angle_cos = MATH_RandFloat(f_fight_angle_max, 1);
+            f_fight_angle_sin = MATH_FloatSign(MATH_RandFloat(-1, 1)) * MATH_FloatSqrt(1 - (f_fight_angle_cos * f_fight_angle_cos));
+            tv_EC = f_fight_angle_cos * tv_ES;
+            tv_EC += f_fight_angle_sin * tv_ES_normal;
+            MATH_VecSetNorm(tv_EC, f_fight_distance);
+            if (GRID_CapaGet(tv_enemy_pos + tv_EC) & (32 + 192))
+            {
+                return;
+            }
+        }
+    }
+    f_fight_change_pos_time = TIME_Get();
+    i_way_force_recompute = 1;
+    i_fight_pos_calc = 0;
+}
+else
+{
+    if (i_fight_pos == 0 || i_fight_pos == 4)
+    {
+        if (TIME_Elapsed(f_fight_change_pos_time, 7))
+        {
+            i_fight_pos_calc = 1;
+        }
+    }
+}
+tv_EC = f_fight_angle_cos * tv_ES;
+tv_EC += f_fight_angle_sin * tv_ES_normal;
+MATH_VecSetNorm(tv_EC, f_fight_distance);
+v_way_currentpos = OBJ_PosGet();
+tv_vct = OBJ_PosGet() - tv_enemy_pos;
+tv_vct.z = 0;
+tv_vct_target = -tv_EC;
+tv_vct_target.z = 0;
+tv_vct_normal = MATH_VecCrossProduct(tv_vct, tv_vct_target);
+if (f_fight_distance > 3)
+{
+    tv_vct_normal = MATH_VecRotate(tv_vct, tv_vct_normal, 0.766044);  // gold's cos 40 degrees
+}
+else
+{
+    tv_vct_normal = tv_vct_normal;
+}
+MATH_VecSetNorm(tv_vct_normal, MATH_FloatBlend(MATH_VecNorm(tv_vct), f_fight_distance, 0.4));
+if (MATH_VecDotProduct(MATH_VecCrossProduct(tv_vct, tv_vct_normal), MATH_VecCrossProduct(tv_vct_normal, -tv_EC)) > 0)
+{
+    v_way_destpos = tv_enemy_pos + tv_vct_normal;
+}
+else
+{
+    v_way_destpos = tv_enemy_pos - tv_EC;
+}
+v_way_sight = tv_EC;
+i_way_moving = 1;
+i_way_etage_dest = OBJ_CapaGet() & 16384;
+AI_Execute("companion_co_exec_deplacements");  // companion_co_exec_deplacements = 0x71004B4A
+if (i_way_destpos_error)
+{
+    v_way_currentpos = OBJ_PosGet();
+    v_way_destpos = tv_enemy_pos - tv_EC;
+    i_way_etage_dest = OBJ_CapaGet() & 16384;
+    i_way_moving = 1;
+    i_way_algo_limitdestpos = 15;
+    AI_Execute("companion_co_exec_deplacements");  // companion_co_exec_deplacements = 0x71004B4A
+    if (!i_way_moving && TIME_Elapsed(f_time_echec, 1.0))
+    {
+        i_way_moving = 1;
+        i_way_algo_limitdestpos = 100000000000000.0;
+        AI_Execute("companion_co_exec_deplacements");  // companion_co_exec_deplacements = 0x71004B4A
+        if (!i_way_moving)
+        {
+            f_time_echec = TIME_Get();
+        }
+    }
+}
+if (MATH_VecNorm(tv_enemy_pos - tv_EC - OBJ_PosGet()) > f_fight_toler_min && i_way_moving)
+{
+    if (i_way_moving)
+    {
+        OBJ_BankingGeneralSet(v_way_sight, cvector(0, 0, 1));
+    }
+    i_fight_action_ok = 0;
+    ACT_ActionSet(123);
+}
+else
+{
+    i_fight_action_ok = 1;
+    f_fight_time_action = TIME_Get();
+    tv_vct = tv_enemy_pos - OBJ_PosGet();
+    MATH_VecSetHorzNormalize(tv_vct);
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_vct, 6 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 8 * TIME_GetDt()));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+}

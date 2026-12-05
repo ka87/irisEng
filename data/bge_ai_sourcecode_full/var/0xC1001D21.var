@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_qui_me_commande = 1003;  // flags 0x0BB7
+object Capa_qui_me_commande1 = "OBJ_Interrupteur2.gao";  // flags 0x3F80; OBJ_Interrupteur2.gao = 0xC10013FE
+object o_BV_test_separation = "ZONE_separation_equipe.gao";  // ZONE_separation_equipe.gao = 0xC100B562

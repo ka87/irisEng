@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_n;
+
+ti_n = @"GST_Global.gao" i_optim_nb_avancement;  // GST_Global.gao = 0x710047BC
+@"GST_Global.gao" ao_optim_dialogue[ti_n] = OBJ_Me();
+@"GST_Global.gao" i_optim_nb_avancement++;
+AI_TrackCurChange("Dialogue_Reset_All_SF_sfr_reset");  // Dialogue_Reset_All_SF_sfr_reset = 0x9E0035DE
+OBJ_FlagsControlSet(0x200000 | 0x400000, 0);

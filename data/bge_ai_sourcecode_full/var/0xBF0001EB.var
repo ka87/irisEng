@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_decoupage = 6;  // flags 0x3E00
+int des_lightning_mode = 1;  // flags 0x3E80
+float des_f_rayon = 0.4000000059604645;  // flags 0x3EC0
+float des_f_freq = 0.25;  // flags 0x3F00
+color des_c_color_ON_1 = 0x00FFFFE3;  // flags 0x3F20
+color des_c_color_ON_2 = 0x008AFF49;  // flags 0x3F40
+object des_o_wp_dest = "Cine_SFX_EclairJP_1.gao";  // Cine_SFX_EclairJP_1.gao = 0xBF0001F3

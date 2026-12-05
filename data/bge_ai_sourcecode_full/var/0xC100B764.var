@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_temporaire = 1;  // flags 0x735F
+int des_i_blocage_joy = 1;
+object des_o_actor_zone1 = "TEMP_HLP_apres_egout.gao";  // flags 0x6570; TEMP_HLP_apres_egout.gao = 0xC100B767
+int des_i_specialFlag_test1 = 1567;  // flags 0x6572
+text des_at_lignes_texte[5] = (text(3238042719, 6), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

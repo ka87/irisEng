@@ -1,0 +1,103 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_gao;
+vector tv_axis;
+message tm_msg;
+
+if (OBJ_FlagsControlGet() & 131072)
+{
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+}
+else
+{
+    if (GFX_Halo == -1)
+    {
+        GFX_Halo = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo, 4, 1);
+        GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_Halo, 21002, 0);
+        GFX_Seti(GFX_Halo, 21101, 224);
+        GFX_Setf(GFX_Halo, 21000, 0.3);
+        GFX_Setf(GFX_Halo, 21006, 0.0);
+        GFX_Seti(GFX_Halo, 21104, 2);
+        GFX_Setf(GFX_Halo, 21004, 5.0);
+        GFX_Setv(GFX_Halo, 21200, OBJ_PosGet() + cvector(0.0, 0.0, 0.15));
+        GFX_Setv(GFX_Halo, 21201, cvector(0, 0, 1));
+    }
+}
+COL_ColMapActivationSet(-1, 0);
+if (@"_PJ_Sally.gao" ACT_ActionGet() == 158 && !@"_PJ_Sally.gao" ACT_ActionItemGet() && @"_PJ_Sally.gao" ANI_CurrentFrameGet(0) < 26)  // _PJ_Sally.gao = 0x71003F5A
+{
+    COL_ColMapActivationSet(0, -1);
+}
+to_gao = COL_ObjectGet(128);
+if (!to_gao)
+{
+    to_gao = COL_ObjectGet(64);
+}
+if (!to_gao)
+{
+    tm_msg = MSG_Get();
+    while (tm_msg.msg_id)
+    {
+        if (tm_msg.msg_int1 & 7)
+        {
+            to_gao = tm_msg.msg_sender;
+        }
+        tm_msg = MSG_Get();
+    }
+}
+if (to_gao && to_gao != "_PJ_Camera.gao")  // _PJ_Camera.gao = 0x71003F56
+{
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+    if (TIME_Elapsed(@"_PJ_Sally.gao" f_paf_time, 1.0))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        tv_axis = @to_gao OBJ_PosGet() - OBJ_PosGet();
+        tv_axis.z = 0;
+        if (MATH_VecNull(tv_axis))
+        {
+            tv_axis = -@to_gao OBJ_SightGet();
+        }
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 4;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = tv_axis;
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = 20;
+        tm_msg.msg_float2 = 1000;
+        @to_gao MSG_Send(tm_msg);
+    }
+    IO_PafSet(200, 8);
+    IO_PifSet(4);
+    local_object_44 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_48.msg_id = 1;
+    local_message_48.msg_int1 = 20;
+    local_message_48.msg_float1 = 2;
+    local_message_48.msg_float2 = 1;
+    local_message_48.msg_vec1 = cvector(1, 0, 1);
+    @local_object_44 MSG_Send(local_message_48);
+    if (i_SF_detruite)
+    {
+        if (i_SF_detruite > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], i_SF_detruite);  // univers.oin = 0x71003FF9
+        }
+    }
+    AI_Execute("Mine_Terrestre_MT_exec_TagOFF");  // Mine_Terrestre_MT_exec_TagOFF = 0x2600369A
+    COL_ColMapActivationSet(0, -1);
+    OBJ_FlagInvisibleSet(1);
+    TIME_Wait(5.0);
+    OBJ_Destroy();
+}

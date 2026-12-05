@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_mblur;
+float tf_rem;
+int ti_SF;   // declared, never read -- gold shows only the pool
+
+// both DBG_* calls below are stripped from the release build: gold keeps only
+// the OBJ_PosGet() and cvector() side effects, so the distance operand and the
+// colour literal of each are not recoverable -- see the notes.
+DBG_RenderCircle(OBJ_PosGet(), f_far_dist, cvector(0, 0, 1), 255);
+DBG_RenderCircle(OBJ_PosGet(), f_near_dist, cvector(0, 0, 1), 65535);
+
+if (!i_cancel)
+{
+    if (COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (o_cine && @"GST_Global.gao" o_acteur_cine_actif == o_cine)  // GST_Global.gao = 0x710047BC
+        {
+            i_cancel = 1;
+        }
+        tf_dist = MATH_VecNorm(@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+        if (tf_dist < f_far_dist)
+        {
+            if (tf_dist < f_near_dist)
+            {
+                f_value = 1;
+            }
+            else
+            {
+                f_value = 1 - ((tf_dist - f_near_dist) / (f_far_dist - f_near_dist));
+            }
+            i_enable = 1;
+            tf_mblur = MATH_FloatBlend(0, f_MotionBlurMax, f_value);
+            tf_rem = MATH_FloatBlend(0, f_RemamenceMax, f_value);
+            GSP_Set_After_Effct(1, 1, tf_mblur, tf_mblur);
+            GSP_Set_After_Effct(7, 1, tf_rem, tf_rem);
+        }
+    }
+    else
+    {
+        if (i_enable)
+        {
+            i_enable = 0;
+            GSP_Set_After_Effct(1, 0, 0, 0);
+            GSP_Set_After_Effct(7, 0, 0, 0);
+        }
+    }
+}
+
+if (i_enable && i_cancel)
+{
+    if (f_time_wait)
+    {
+        TIME_Wait(f_time_wait);
+        f_time_wait = 0;
+    }
+    f_value = MATH_FloatMax(0, f_value - (TIME_GetDt() * 0.3));
+    DBG_TraceFloat(f_value);
+    if (!f_value)
+    {
+        i_enable = 0;
+        GSP_Set_After_Effct(1, 0, 0, 0);
+        GSP_Set_After_Effct(7, 0, 0, 0);
+        OBJ_Destroy();
+    }
+    else
+    {
+        tf_mblur = MATH_FloatBlend(0, f_MotionBlurMax, f_value);
+        tf_rem = MATH_FloatBlend(0, f_RemamenceMax, f_value);
+        GSP_Set_After_Effct(1, 1, tf_mblur, tf_mblur);
+        GSP_Set_After_Effct(7, 1, tf_rem, tf_rem);
+    }
+}

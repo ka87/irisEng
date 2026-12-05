@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private int des_i_auto = 1;  // flags 0x0005
+private int des_i_vala_allowed = 1;  // flags 0x000B
+save private float des_f_time_on = 2.0;
+save private float des_f_vala_angle = 90.0;  // flags 0x0017
+save private int des_i_action_type_peyj = 13;  // flags 0x001D
+reinit private int des_i_action_type_mili = 13;  // flags 0x0023
+object o_vala_visee = "LD_OBJ_BNK_Interrupteur1_porte arche_D1S5.gao";  // LD_OBJ_BNK_Interrupteur1_porte arche_D1S5.gao = 0xD90055A6

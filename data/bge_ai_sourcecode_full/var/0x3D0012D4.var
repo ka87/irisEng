@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 5 1 6 3 4 2
+
+float des_f_hauteur_eau;
+color des_c_color = 0x00FFFFFF;
+color des_c_color_plouf = 0x00FFFFFF;
+int des_i_plouf = 1;  // flags 0x0002
+private object o_test_obj;
+private float f_time_sparks;
+
+function track0 = "SFX_PasEau_pe_init";  // SFX_PasEau_pe_init = 0x3D0012D2

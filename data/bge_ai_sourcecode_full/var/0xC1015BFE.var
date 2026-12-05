@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_Peyj_vala = 1;  // flags 0x0002
+int i_mode_de_deplacement = 1;  // flags 0x0002
+int i_sedesactive_apres_ordre = 1;
+int i_Mili_vala = 1;
+object o_actor_a_detecter = "_PJ_Sally.gao";  // flags 0x0002; _PJ_Sally.gao = 0x71003F5A
+object o_destinationVala[5] = ("ES_2_posP.gao", "OBJ_inter_ascenseur_WP01.gao", nobody, nobody, nobody);  // ES_2_posP.gao = 0xC1013919; OBJ_inter_ascenseur_WP01.gao = 0xC101391C

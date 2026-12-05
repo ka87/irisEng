@@ -1,0 +1,113 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+if (des_bateau)
+{
+    return;
+}
+if (f_camera_dist > 1000000 || OBJ_FlagsStatusGet() & 4)
+{
+    if (GFX_Halo_G != -1)
+    {
+        GFX_Del(GFX_Halo_G);
+        GFX_Halo_G = -1;
+    }
+    if (GFX_Halo_D != -1)
+    {
+        GFX_Del(GFX_Halo_D);
+        GFX_Halo_D = -1;
+    }
+    return;
+}
+if (f_speed_target < DYN_SpeedGet() * 0.9)
+{
+    c_phares = COLOR_Blend(c_phares, 0xFF0000FF, 6 * TIME_GetDt());
+}
+else
+{
+    c_phares = COLOR_Blend(c_phares, 1073741888, 6 * TIME_GetDt());
+}
+if (GFX_Halo_G == -1)
+{
+    GFX_Halo_G = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_G, 4, 1);
+    GFX_MaterialSet(GFX_Halo_G, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_G, 21002, 0.4);
+    GFX_Seti(GFX_Halo_G, 21103, 1);
+    GFX_Setf(GFX_Halo_G, 21000, 5);
+}
+GFX_Seti(GFX_Halo_G, 21101, c_phares);
+tv_pos = OBJ_PosGet();
+if (!des_type)
+{
+    tv_pos -= OBJ_SightGet() * 5;
+    tv_pos += OBJ_BankingGet() * 2;
+    tv_pos -= OBJ_HorizonGet() * 2;
+}
+else
+{
+    if (des_type == 1)
+    {
+        tv_pos -= OBJ_SightGet() * 7;
+        tv_pos += OBJ_BankingGet() * 3;
+        tv_pos -= OBJ_HorizonGet() * 3;
+    }
+    else
+    {
+        if (des_type == 2)
+        {
+            tv_pos -= OBJ_SightGet() * 10;
+            tv_pos += OBJ_BankingGet() * 5;
+            tv_pos -= OBJ_HorizonGet() * 4;
+        }
+        else
+        {
+            if (des_type == 3)
+            {
+                tv_pos -= OBJ_SightGet() * 12;
+                tv_pos += OBJ_BankingGet() * 6;
+                tv_pos -= OBJ_HorizonGet() * 5;
+            }
+        }
+    }
+}
+GFX_Setv(GFX_Halo_G, 21200, tv_pos);
+if (GFX_Halo_D == -1)
+{
+    GFX_Halo_D = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_D, 4, 1);
+    GFX_MaterialSet(GFX_Halo_D, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_D, 21002, 0.4);
+    GFX_Seti(GFX_Halo_D, 21103, 1);
+    GFX_Setf(GFX_Halo_D, 21000, 5);
+}
+GFX_Seti(GFX_Halo_D, 21101, c_phares);
+if (!des_type)
+{
+    tv_pos += OBJ_HorizonGet() * 4;
+}
+else
+{
+    if (des_type == 1)
+    {
+        tv_pos += OBJ_HorizonGet() * 6;
+    }
+    else
+    {
+        if (des_type == 2)
+        {
+            tv_pos += OBJ_HorizonGet() * 8;
+        }
+        else
+        {
+            if (des_type == 3)
+            {
+                tv_pos += OBJ_HorizonGet() * 10;
+            }
+        }
+    }
+}
+GFX_Setv(GFX_Halo_D, 21200, tv_pos);

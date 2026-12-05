@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+c_constant_backup = MAT_ConstantGet(des_i_submat);
+MAT_ConstantSet(c_couleur_courante, des_i_submat);

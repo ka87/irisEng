@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float f_snd_freq;
+
+c_constant_backup = MAT_ConstantGet(0);
+AI_CBAdd(OBJ_Me(), 0, "Morph_random_mr_exec_before_display");   // Morph_random_mr_exec_before_display = 0x72005DEE
+AI_CBAdd(OBJ_Me(), 1, "Morph_random_mr_exec_after_display");   // Morph_random_mr_exec_after_display = 0x72005DEF
+i_snd = SND_Request(0, 0);
+if (i_snd != -1)
+{
+    f_snd_freq = SND_FreqGet(i_snd);
+    f_snd_freq = MATH_RandInt(f_snd_freq * 0.95, f_snd_freq * 1.05);
+    SND_FreqSet(i_snd, f_snd_freq);
+    DBG_TraceInt(SND_FreqGet(i_snd));
+}
+AI_TrackCurChangeNow("Morph_random_mr_wait");   // Morph_random_mr_wait = 0x9E006A9A

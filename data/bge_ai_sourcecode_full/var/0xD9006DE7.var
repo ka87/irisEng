@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_o_BV_zone = "ZON_crochax_attaque_5_1.gao";  // flags 0xBF57; ZON_crochax_attaque_5_1.gao = 0xD9006DDC
+float des_f_attack_speed = 15.0;  // flags 0xBF36
+object des_o_detected_actor;  // flags 0xBF36
+object des_o_COL_MODEL = "PNJ_Crochax_COL.gao";  // flags 0xBF55; PNJ_Crochax_COL.gao = 0x7200483B
+int des_fast_1st_attack = 1;  // flags 0x3EA3
+float des_angle_plug_axis = -0.30000001192092896;  // flags 0x3F21
+int des_i_mapetage = 1;  // flags 0x3F49
+float des_f_base_speed = 3.0;  // flags 0x3F2A
+float des_i_comportement_simplifie = 1.0;  // flags 0x3F7F
+int i_faire_1ereCapture_dmg;  // flags 0x3F7F
+int des_SF_mort = 2190;  // flags 0x3F7F
+int des_mode;  // flags 0x3F7F
+object des_o_wp_of_net = "NET_crochax0_5_1_WP0.gao";  // NET_crochax0_5_1_WP0.gao = 0xD9006DDD

@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_action_last_num;
+int ti_fric_restant;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    i_move_nb = 0;
+    ti_fric_restant = @"univers.oin" i_BONTO_fric - (des_SF_somme[i_indice_pari][1] * 2);  // univers.oin = 0x71003FF9
+    ACT_ActionSet(2);
+}
+@"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+DBG_TraceInt(0);  // (open) reconstructed: empty in retail and shared by 9 ids, see the notes
+if (ACT_ActionGet() == 2)
+{
+    if (!ANI_IsInBlend() && @des_o_coquilles ACT_ActionGet() != 6)
+    {
+        @des_o_coquilles ACT_ActionSet(6);
+        for (ti_i = 0; ti_i < 3; ti_i++)
+        {
+            @ao_coquille[ti_i] OBJ_PosSet_Teleport(@ao_coquille[ti_i] OBJ_PosGet());
+        }
+    }
+    if (ACT_ActionFinished())
+    {
+        ACT_ActionSet(3);
+    }
+}
+if (ACT_ActionFinished() && @des_o_coquilles ACT_ActionFinished())
+{
+    @o_object OBJ_FlagInvisibleSet(1);
+    i_object_last_pos_index = i_objet_pos_index;
+    if (i_move_nb < des_pari_difficulte[i_indice_pari][0])
+    {
+        if (!i_move_nb || i_move_nb == des_pari_difficulte[i_indice_pari][0] - 1)
+        {
+            i_action_num = MATH_RandInt(0, 2);
+            i_action_num += 10;
+        }
+        else
+        {
+            ti_action_last_num = i_action_num;
+            while (ti_action_last_num == i_action_num)
+            {
+                i_action_num = MATH_RandInt(0, 5);
+                i_action_num += 10;
+            }
+        }
+        i_objet_pos_index = ai_anim_tr[i_action_num - 10][i_objet_pos_index];
+        ACT_ActionSet(i_action_num);
+        ACT_ActionFrequencySet(i_action_num, des_pari_difficulte[i_indice_pari][1]);
+        @des_o_coquilles ACT_ActionSet(i_action_num);
+        @des_o_coquilles ACT_ActionFrequencySet(i_action_num, des_pari_difficulte[i_indice_pari][1]);
+        for (ti_i = 0; ti_i < 3; ti_i++)
+        {
+            @ao_coquille[ti_i] OBJ_PosSet_Teleport(@ao_coquille[ti_i] OBJ_PosGet());
+        }
+        i_move_nb++;
+        o_sally_look_old_actor = o_sally_look_actor;
+        o_sally_look_actor = ao_coquille[MATH_RandInt(0, 3)];
+    }
+    else
+    {
+        AI_TrackCurChangeNow("Bonto_Man_BM_mode_propose");  // Bonto_Man_BM_mode_propose = 0x720012B3
+    }
+}

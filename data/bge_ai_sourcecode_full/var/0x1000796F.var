@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object des_o_BV_tolerance = "D_PNJ_Cyclope_Tolerance_BV.gao";  // flags 0x4154; D_PNJ_Cyclope_Tolerance_BV.gao = 0x10007065
+float des_f_speedrotation = 1.0;  // flags 0x505C
+float des_f_speedtrans = 1.0;  // flags 0x2059
+float des_f_timeattend = 5.0;
+object des_o_objapparition = "D_PNJ_Cyclope_App_WP_00.gao";  // flags 0x4F54; D_PNJ_Cyclope_App_WP_00.gao = 0x10006BB9
+int des_shield = 1;  // flags 0x444F
+float des_f_distfight = 8.0;  // flags 0x2820
+float des_f_maxspeed = 2.0;  // flags 0x3252
+object des_o_objectposinit = "D_PNJ_Cyclope_Att_WP_00.gao";  // flags 0x505C; D_PNJ_Cyclope_Att_WP_00.gao = 0x10006BBB
+object o_shield_gao = "DUP_SFX_Garde_Shield_.gao";  // flags 0x6172; DUP_SFX_Garde_Shield_.gao = 0x72004F91
+object des_o_objlimit = "D_ZONE_Combat_Cyclope.gao";  // D_ZONE_Combat_Cyclope.gao = 0x10006BB8

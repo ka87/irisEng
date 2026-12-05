@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_i_detect_anim;  // flags 0x06E3
+color des_color_1 = 0xFF4CD245;  // flags 0x0634
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFFA8BE59;  // flags 0x4080
+int des_i_detect_all = 1;
+int des_i_numdest = 8;  // flags 0x0634
+float des_f_maxlen = 30.0;
+int des_i_detect_meca;
+int des_i_forcelum = 3;
+int des_i_detect_ai;
+int des_i_generator = 1;
+float des_f_angletoler = 0.004999999888241291;
+int des_i_canreflect = 1;
+object des_ao_dest[20] = ("LD_mirroir2.gao", "LD_mirroir3.gao", "LD_mirroir4.gao", "LD_mirroir5.gao", "LD_mirroir6.gao", "LD_mirroir7.gao", "LD_mirroir1bis.gao", "LD_mirroir1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_mirroir2.gao = 0xC100AF2F; LD_mirroir3.gao = 0xC100AF27; LD_mirroir4.gao = 0xC100AF3F; LD_mirroir5.gao = 0xC100AF47; LD_mirroir6.gao = 0xC100AF09; LD_mirroir7.gao = 0xC100AF37; LD_mirroir1bis.gao = 0xC100AFA6; LD_mirroir1.gao = 0xC100AF01

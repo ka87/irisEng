@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_A;
+message t_mes;
+
+if (@"_PJ_Sally.gao" current_pm_mode != 6 || !o_push_anck)  // _PJ_Sally.gao = 0x71003F5A
+{
+    o_push_anck = 0;
+    AI_TrackCurChange("companion_co_action_normal");  // companion_co_action_normal = 0x35001FF6
+    return;
+}
+OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @o_push_anck OBJ_SightGet(), 0.4), cvector(0, 0, 1.0));
+if (MATH_FloatNullToler(MATH_VecDotProduct(OBJ_SightGet(), @o_push_anck OBJ_SightGet()) - 1.0, 0.05))
+{
+    if (!COL_CollideType(128))
+    {
+        DYN_TractionSet(20.0 * OBJ_SightGet());
+        return;
+    }
+    v_way_destpos.z = OBJ_PosGet().z;
+    ACT_ActionSet(100);
+    meta (!ACT_ActionFinished())
+    {
+        OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @o_push_anck OBJ_SightGet(), 0.4), cvector(0, 0, 1.0));
+        tv_pos_A = @o_push_anck OBJ_PosGet();
+        tv_pos_A.z = v_way_destpos.z;
+        tv_pos_A = MATH_ProjPointLine(OBJ_PosGet(), tv_pos_A, v_way_destpos);
+        OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), tv_pos_A, 0.2));
+    }
+    DYN_TractionSet(cvector(0, 0, 0));
+    if (MATH_VecDotProduct(OBJ_SightGet(), @"_PJ_Sally.gao" OBJ_SightGet()) > 0.984808)  // gold's constant; cos 10 degrees rounded, not the nearest float; _PJ_Sally.gao = 0x71003F5A
+    {
+        DYN_FrictionVectorSet(cvector(2.0, 2.0, 0));
+        i_push_ok = 1;
+        f_time = TIME_Get() - 6.0;
+        t_mes.msg_id = 1;
+        t_mes.msg_sender = OBJ_Me();
+        t_mes.msg_float1 = 1.0;
+        t_mes.msg_vec1 = OBJ_SightGet();
+        @o_push_object MSG_Send(t_mes);
+        AI_TrackCurChange("companion_co_action_push");  // companion_co_action_push = 0x9E00156A
+    }
+    else
+    {
+        i_push_ok = 0;
+        meta (!ACT_ActionFinished())
+        {
+        }
+        ACT_ActionSet(0);
+        meta (ACT_ActionIsTransition())
+        {
+        }
+        o_push_anck = 0;
+        v_way_destpos = cvector(0, 0, 0);
+        v_way_currentpos = cvector(0, 0, 0);
+        i_way_force_recompute = 1;
+        AI_TrackCurChange("companion_co_action_normal");
+    }
+}
+DYN_TractionSet(cvector(0, 0, 0));
+DYN_SpeedSetVector(cvector(0, 0, 0));
+return;

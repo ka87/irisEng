@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+
+v_lastpos = @des_o_followed OBJ_PosGet();
+tv_temp = v_lastpos;
+tv_temp1 = OBJ_PosGet();
+tv_temp.z = tv_temp1.z;
+OBJ_PosSet(tv_temp);
+AI_TrackCurChangeNow("move_with_me_move_with_me_loop");  // move_with_me_move_with_me_loop = 0x5B000387

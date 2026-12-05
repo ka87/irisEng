@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dt;
+
+if (o_snap_on)
+{
+    if (f_duree_blend)
+    {
+        tf_dt = TIME_GetDt();
+        f_duree_blend = MATH_FloatMax(f_duree_blend - tf_dt, 0);
+        OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), @o_snap_on OBJ_PosGet(), f_vitesse_blend * tf_dt));
+        OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @o_snap_on OBJ_SightGet(), f_vitesse_blend * tf_dt), MATH_VecBlend(OBJ_BankingGet(), @o_snap_on OBJ_BankingGet(), f_vitesse_blend * tf_dt));
+    }
+    else
+    {
+        OBJ_PosSet(@o_snap_on OBJ_PosGet());
+        OBJ_BankingGeneralSet(@o_snap_on OBJ_SightGet(), @o_snap_on OBJ_BankingGet());
+    }
+}

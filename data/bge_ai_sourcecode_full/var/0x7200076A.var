@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 18 21 12 19 13 22 1 3 20 16 2 14 4 17 9 10 8 6 7 5 15 23 11
+
+object des_o_model;  // flags 0x0008
+object des_o_trigger;  // flags 0x0008
+object des_o_target;  // flags 0x0008
+int des_mode;  // flags 0x0002
+int des_detection_mort = 1;  // flags 0x0002
+int des_delai_mode;  // flags 0x0002
+float des_f_time_min = 3.0;  // flags 0x0008
+float des_f_time_max = 5.0;  // flags 0x0008
+int des_i_torpedo_nb = 1;  // flags 0x0008
+int des_i_torpedo_max_nb = 5;  // flags 0x0008
+int des_i_torpedo_inc_nb;  // flags 0x0008
+float des_f_base_speed;  // flags 0x0008
+float des_f_base_rot_speed;  // flags 0x0008
+float des_f_max_speed;  // flags 0x0008
+float des_f_max_rot_speed;  // flags 0x0008
+float des_f_speed_inc = 10.0;  // flags 0x0008
+float des_f_rot_speed_inc = 1.0;  // flags 0x0008
+object des_o_wp;  // flags 0x0008
+private int i_nb_torpille;
+private float f_time_last_launch;
+private float f_delay_next_launch;
+private object ao_projectiles[10];  // flags 0x0009
+private message m_msg;
+
+function track2 = "Torpedo_Launcher_TorL_init";  // Torpedo_Launcher_TorL_init = 0x72000768

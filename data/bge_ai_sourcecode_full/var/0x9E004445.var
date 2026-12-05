@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_vala_a_commander = "OBJ_5_1_VALA_degage_grille2@530e4a0.gao";  // flags 0xFC00; OBJ_5_1_VALA_degage_grille2@530e4a0.gao = 0x9E00444A
+int SF_consequences = 2549;  // flags 0xFC00
+int Case_libre = 1;  // flags 0xFC00
+float f_delai_renvoi_message = 1000.0;  // flags 0xFC00
+int SF_aTester[4] = (2196, 12549, 0, 0);  // flags 0xFC00
+object o_trigger_precedent[5] = ("OBJ_5_1_trigger_degage_grille@530b97c.gao", "OBJ_5_1_trigger_degage_grille2@530de24.gao", nobody, nobody, nobody);  // OBJ_5_1_trigger_degage_grille@530b97c.gao = 0x9E004444; OBJ_5_1_trigger_degage_grille2@530de24.gao = 0x9E004447

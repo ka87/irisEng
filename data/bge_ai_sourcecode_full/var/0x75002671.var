@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_mode_test;  // flags 0x06BD
+float des_dist_sound_off = 150.0;
+int des_capa_a_tester = 256;
+float des_f_intensite_max = 1.0;
+int des_i_point_de_vie = 1;
+int des_mode_test3;
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+float des_f_largeur = 0.5;

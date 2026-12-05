@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_sally_text_index = 22;
+int des_i_interdire_en_fight = 1;
+int i_interdire_si_comp_KO = 1;  // flags 0xFFFF
+int des_SF_on_off = 2748;  // flags 0xFFFF
+int des_i_SF_allow_special_text = 12709;  // flags 0xFFFF
+int des_i_SF_mecanisme_en_fonctio = 2709;  // flags 0xFFFF
+float des_f_vala_angle = 90.0;  // flags 0xFFFF
+int i_prio_action = 1;  // flags 0xFFFF
+object o_acteur_capa = "LD_DEC_Bouclier_Base_Cine.gao";  // flags 0x3B2D; LD_DEC_Bouclier_Base_Cine.gao = 0x10004AE8
+float des_f_offset_vala = 0.30000001192092896;  // flags 0xBBDE
+int i_valide_courant_aussi = 1;  // flags 0x3D23
+object o_vala_visee = "PNJ_Vendeur_bouclier_ART2.gao";  // PNJ_Vendeur_bouclier_ART2.gao = 0x020045BA

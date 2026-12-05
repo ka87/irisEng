@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private int des_i_cine_independante = 1;
+private int des_i_SPFlag_associe_vrai = 3875;
+private int des_i_look_interdit;
+private object des_o_actor_zone1 = "HLP_entree_araignee.gao";  // HLP_entree_araignee.gao = 0xC1014725
+private float des_f_tempo = 5.0;
+private object des_o_actor_detec1 = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+private int des_i_specialFlag_test1 = 3957;
+private int des_i_specialFlag_test2 = 3875;
+int des_i_inventaire_interdit;

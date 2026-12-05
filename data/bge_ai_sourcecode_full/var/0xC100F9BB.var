@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_delai_before_pop = 1.0;  // flags 0x4140
+object o_waypoint_pop = "C_OBJ_grue3_drop_WP.gao";  // C_OBJ_grue3_drop_WP.gao = 0xC100F9C2
+object o_waypoint_repos = "C_OBJ_grue3_repos_WP.gao";  // C_OBJ_grue3_repos_WP.gao = 0xC100F9C1
+object o_waypoint_push = "C_OBJ_grue3_lache_WP.gao";  // C_OBJ_grue3_lache_WP.gao = 0xC100F9C3

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+c_saverli = LIGHT_RLIDestColorGet();
+f_savefactor = LIGHT_RLIFactorGet();
+LIGHT_RLIDestColorSet(0xFFFFFF);
+if (i_phase != 9)
+{
+    f_factor = MATH_FloatBlend(f_factor, 1, 0.5 * TIME_GetDt());
+    f_factor = MATH_FloatMin(f_factor, 1);
+}
+else
+{
+    f_prog += 10.0 * TIME_GetDt();
+    f_factor = MATH_Sin(f_prog) * 0.5 + 0.5;
+}
+LIGHT_RLIFactorSet(f_factor);

@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float f;
+float choosebest;
+int i;
+int test;
+
+choosebest = 10000;
+Palet_choosen = -1;
+for (i = 0; i < i_PaletNb; i++)
+{
+    if (i != i_PaletOldSel[i_Player])
+    {
+        test = 0;
+        if (i_Player == 0 && (av_Pos[i].y - v_Offset.y) < -0.32)
+        {
+            test = 1;
+        }
+        if (i_Player == 1 && (av_Pos[i].y - v_Offset.y) > 0.32)
+        {
+            test = 1;
+        }
+        if (test)
+        {
+            f = MATH_VecDistance(v_ChoosePos[i_Player], av_Pos[i]);
+            if (f < choosebest)
+            {
+                choosebest = f;
+                Palet_choosen = i;
+            }
+        }
+    }
+}

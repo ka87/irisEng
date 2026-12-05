@@ -1,0 +1,121 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_axe;
+int ti_exit;
+message tm_msg;
+int ti_nbr_of_paf;
+
+object tao_overlap_actor[30];
+object to_PAF;
+
+if (i_init)
+{
+    i_init = 0;
+    DYN_SpeedSetVector(OBJ_SightGet() * 15);
+    f_time_colset = TIME_Get();
+    if (i_stop_orientation)
+    {
+        DYN_TractionSet(OBJ_SightGet() * 40);
+    }
+}
+haloG_size = MATH_FloatBlend(haloG_size, 2, 10 * TIME_GetDt());
+GFX_Setf(haloG, 21000, haloG_size);
+GFX_Setv(haloG, 21200, OBJ_PosGet());
+ti_exit = 0;
+if (ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, o_FM) == -1)  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    o_target = 0;
+}
+if (TIME_Elapsed(f_time_colset, 4.0))
+{
+    o_target = 0;
+}
+if (o_target)
+{
+    tv_axe = @o_target OBJ_PosGet() - OBJ_PosGet();
+    if (!i_stop_orientation && !MATH_VecNull(tv_axe))
+    {
+        MATH_VecSetNormalize(tv_axe);
+        if (TIME_Elapsed(f_time_colset, 1.5) && OBJ_SqrDist(o_target) < 4.0)
+        {
+            i_stop_orientation = 1;
+        }
+        if (!MATH_VecNull(DYN_SpeedGetVector()))
+        {
+            if (MATH_VecDotProduct(MATH_VecNormalize(DYN_SpeedGetVector()), tv_axe) > 0.965926)  // gold's constant; cos 15 degrees rounded, not the nearest float
+            {
+                i_stop_orientation = 1;
+            }
+        }
+        DYN_TractionSet(tv_axe * 40);
+    }
+    ti_nbr_of_paf = COL_ZDE_ZDEListGet(tao_overlap_actor[0], 6, 1, 2, 0, 1);
+    if (ti_nbr_of_paf)
+    {
+        v_normal = MATH_VecNormalize(-DYN_SpeedGetVector());
+        o_perso = tao_overlap_actor[0];
+        ti_exit = 1;
+    }
+    else
+    {
+        to_PAF = COL_RayObject_Vector(OBJ_PosGet(), DYN_SpeedGetVector() * TIME_GetDt(), -1, 0, 0, 1);
+        if (to_PAF)
+        {
+            v_normal = COL_RayObject_NormalGet();
+            o_perso = to_PAF;
+            ti_exit = 1;
+        }
+    }
+}
+else
+{
+    COL_ColSetActivationSet(0, -1);
+    OBJ_DrawMaskSet(0, 8);
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    AI_TrackChange(2, "Sally_TeteChercheuses_stc_end");  // Sally_TeteChercheuses_stc_end = 0x26002A39
+    AI_CBDel(OBJ_Me(), 0, "Sally_TeteChercheuses_stc_go");  // Sally_TeteChercheuses_stc_go = 0x26002A2A
+}
+if (ti_exit)
+{
+    GFX_spark = GFX_Add(9);
+    GFX_FlagSet(GFX_spark, 0, 1);
+    GFX_FlagSet(GFX_spark, 2, 1);
+    GFX_MaterialSet(GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+    GFX_Setf(GFX_spark, 9003, 0.9);
+    GFX_Setf(GFX_spark, 9004, 0.2);
+    GFX_Setf(GFX_spark, 9005, 0.4);
+    GFX_Setf(GFX_spark, 9006, 0.8);
+    GFX_Setf(GFX_spark, 9007, 2);
+    GFX_Setf(GFX_spark, 9008, 0.0);
+    GFX_Seti(GFX_spark, 9100, 10);
+    GFX_Seti(GFX_spark, 9102, 8);
+    GFX_Setv(GFX_spark, 9202, cvector(0, 0, -1));
+    GFX_Seti(GFX_spark, 9101, 0xFFC280BE);
+    GFX_Setf(GFX_spark, 9001, 8);
+    GFX_Setf(GFX_spark, 9002, 15.0);
+    GFX_Setv(GFX_spark, 9200, OBJ_PosGet());
+    GFX_Setv(GFX_spark, 9201, v_normal);
+    if (ARR_ObjSearch(@"univers.oin" Perso_ID_actor[0], 12, o_perso) == -1)  // univers.oin = 0x71003FF9
+    {
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 4;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = DYN_SpeedGetVector();
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = 20;
+        tm_msg.msg_float2 = 1000;
+        @o_perso MSG_Send(tm_msg);
+    }
+    COL_ColSetActivationSet(0, -1);
+    OBJ_DrawMaskSet(0, 8);
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    AI_TrackChange(2, "Sally_TeteChercheuses_stc_end");  // Sally_TeteChercheuses_stc_end = 0x26002A39
+    AI_CBDel(OBJ_Me(), 0, "Sally_TeteChercheuses_stc_go");  // Sally_TeteChercheuses_stc_go = 0x26002A2A
+}

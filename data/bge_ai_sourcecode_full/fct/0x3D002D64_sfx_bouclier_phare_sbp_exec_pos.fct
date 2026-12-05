@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_out;
+vector tv_sight;
+float tf_prog;
+int ti_i;
+int ti_unused;
+
+tf_prog = OBJ_MorphProgGet(0);
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    tv_sight = OBJ_SightGet();
+    tv_sight = MATH_VecRotate(tv_sight, cvector(0, 0, 1.0), (1.0471975 * ti_i) + 0.5);  // gold's constant; pi/3 rounded, not the nearest float
+    tv_out = tv_sight * 14.0;
+    tv_out += tv_sight * ((tf_prog - 1.0) * 30.0);
+    tv_out = tv_out + (tv_sight * ((tf_prog - 1.0) * 5.0));
+    des_v_pos[ti_i] = OBJ_PosGet() + tv_out;
+    des_v_pos[ti_i].z = OBJ_PosGet().z - 2.0;
+}

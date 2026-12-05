@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_banking;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+}
+if (DYN_SpeedGet())
+{
+    tv_new_banking = MATH_VecCrossProduct(DYN_SpeedGetVector(), cvector(0, 0, 1));
+    if (MATH_VecNull(tv_new_banking))
+    {
+        tv_new_banking = cvector(0, 0, 1);
+    }
+    else
+    {
+        tv_new_banking = MATH_VecCrossProduct(tv_new_banking, DYN_SpeedGetVector());
+        MATH_VecSetNormalize(tv_new_banking);
+    }
+    tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 12 * TIME_GetDt());
+    OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+}
+if (COL_CollideType(128) || COL_CollideType(64))
+{
+    if (COL_CollideType(64))
+    {
+        o_hit_object = COL_ObjectGet(64);
+    }
+    else
+    {
+        o_hit_object = COL_ObjectGet(128);
+    }
+    AI_TrackCurChangeNow("Missile_mis_comportement_sol");  // Missile_mis_comportement_sol = 0x72000A50
+}

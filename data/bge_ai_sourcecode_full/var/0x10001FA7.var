@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+vector des_v_sight_screen = cvector(0.0, -5.0, 0.0);  // flags 0xFC3A
+object des_o_actor_detected = "_PJ_Enterprise.gao";  // flags 0xFCF8; _PJ_Enterprise.gao = 0x71003F3E
+int des_i_mode = 1;  // flags 0xFCF2
+float des_f_trans_factor = 10.0;  // flags 0xFC4C
+object des_o_actor_sight = "ES_3_home_enterprise_In.gao";  // flags 0xFC54; ES_3_home_enterprise_In.gao = 0x10001F9C
+object des_o_actor_followed = "ES_3_home_enterprise_In.gao";  // ES_3_home_enterprise_In.gao = 0x10001F9C

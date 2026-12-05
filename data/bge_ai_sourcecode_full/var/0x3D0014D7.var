@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+// declaration order: 2 19 21 1 14 6 4 16 5 15 7 3 8 10 11 20 17 22 9 12 13 18
+
+int des_i_special_flag;
+private float f_time_start_explode;
+int i_nb_caise_enchaine;
+int i_numero_caisse_explose_chang;  // flags 0x0008
+int i_ligh_on_explode;  // flags 0x0002
+object o_caisse_enchaine[6];
+float f_delai_enchaine[6] = (0.4000000059604645, 0.6499999761581421, 0.8999999761581421, 1.0, 1.100000023841858, 0.0);
+int i_light[6];
+float f_light_rayon[6];
+object o_fragment;
+object o_debrit[6];
+private int GFX_spark[6] = (-1, -1, -1, -1, -1, -1);
+private int GFX_Halo[6] = (-1, -1, -1, -1, -1, -1);
+private int i_expose_enchaine[6];
+private object o_hierarchy[6][2];
+private int i_track_played_fusee;  // flags 0x0003
+private int SND_spark[6] = (-1, -1, -1, -1, -1, -1);
+private float f_time_pet;
+private float f_delai_pet = 0.20000000298023224;
+int i_sfx_explode_type[6] = (20, 20, 36, 20, 20, 20);
+float f_sfx_explode_size[6] = (1.0, 2.0, 1.0, 0.0, 0.0, 1.0);
+object o_paf_qui;
+
+function track0 = "caisse_explo_ce_init";  // caisse_explo_ce_init = 0x9E005DD6

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_player_cine = "CINE_APPARITION_SPARAZITES_EVENTS.gao";  // CINE_APPARITION_SPARAZITES_EVENTS.gao = 0x3500ADEF
+optim object des_o_acteur_detecte = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int des_i_Sflag_VRAI = 2536;
+int des_i_num_SNDmodifier = 1;

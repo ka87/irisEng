@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float des_X = 4.0;  // flags 0x6562
+float des_Y = 4.0;  // flags 0x3F80
+int des_volume = 1;  // flags 0x7079
+float des_f_ON_speed_min = 15.0;  // flags 0x6564
+float des_f_ON_speed_max = 20.0;  // flags 0x0080
+float des_f_ON_size_min = 1.0;  // flags 0x725F
+float des_f_ON_size_max = 4.0;  // flags 0x3F80
+object des_o_BV = "SFX_flamme_incinerateur.gao";  // flags 0x7079; SFX_flamme_incinerateur.gao = 0x1F001A25
+float des_f_wind;  // flags 0x6563
+float des_f_wind_current_speed_coef;

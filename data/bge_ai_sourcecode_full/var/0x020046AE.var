@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private object des_sally = "_PJ_Sally.gao";  // flags 0x0065; _PJ_Sally.gao = 0x71003F5A
+saveal reinit private object des_pos_militaire = "ES_Checkpoint_grille_POS.gao";  // flags 0x0065; ES_Checkpoint_grille_POS.gao = 0x020046B1
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x5F69; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_Carte_Etage = 1;  // flags 0x636F
+int des_je_fais_aussi_sortie_de_m;
+int des_mode_checkpoint = 1;  // flags 0x6775
+object des_pos_camera = "ES_Checkpoint_grille_POSCAM.gao";  // flags 0x7269; ES_Checkpoint_grille_POSCAM.gao = 0x02005C1D
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x6D6C; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 20;  // flags 0x5F67
+object des_pos_peyj = "ES_Checkpoint_grille_POS.gao";  // ES_Checkpoint_grille_POS.gao = 0x020046B1

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (f_alarme_timer_start == 0)
+{
+    f_alarme_timer_start = TIME_Get();
+    OBJ_CustomBitsSet(0x100, 0);
+}
+else
+{
+    if (OBJ_CustomBitsTest(0x100))
+    {
+        if (TIME_Elapsed(f_alarme_timer_start, f_alarme_timer_autooff))
+        {
+            OBJ_CustomBitsSet(0, 0x100);
+        }
+    }
+}

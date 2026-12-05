@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsTypeSet(2, 0);
+des_f_dist_propose_kick *= des_f_dist_propose_kick;
+AI_TrackChange(1, "Barrique_Barrique_mode_balance");  // Barrique_Barrique_mode_balance = 0x72004BC6
+AI_TrackCurChangeNow("Barrique_Barrique_reflex");  // Barrique_Barrique_reflex = 0x72004BC7

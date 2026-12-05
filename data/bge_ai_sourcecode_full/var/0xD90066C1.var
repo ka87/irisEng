@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int SF_qui_me_commande = 2207;
+optim object Capa_qui_me_commande1 = "LD_OBJ_passe_medusaP1_5_1.gao";  // LD_OBJ_passe_medusaP1_5_1.gao = 0xD9006573
+object o_BV_test_separation = "DEC_5_01_vers_medusa01.gao";  // DEC_5_01_vers_medusa01.gao = 0x160032EE
+float attente_sup_apres_mvt = 1.0;

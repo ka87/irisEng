@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float f_delay = 0.10000000149011612;  // flags 0x3EFF
+float f_delay_add_min = 0.20000000298023224;  // flags 0x3F32
+float f_delay_add_max = 0.20000000298023224;  // flags 0x3F00
+int i_SF_Stop = 3681;  // flags 0x3E9A
+float f_delay_max = 40.0;  // flags 0x3F32
+int i_SF = 3680;  // flags 0x3E9A
+int i_rand_play;  // flags 0x3EFF
+float f_delay_init_min = 0.20000000298023224;
+float f_delay_init_max = 0.20000000298023224;

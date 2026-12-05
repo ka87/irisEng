@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+color c_Color;
+float a;
+float f_Norm;
+
+f_Norm = pop();
+a = MATH_AbsFloat(MATH_Sin(TIME_Get() * 6.0)) / 2.0 + 0.5;
+if (i_CanSel && i_CurPos == 12)
+{
+    c_Color = COLOR_Blend(c_CaseColor, 16777215, f_Norm);
+}
+else
+{
+    i = i_MenuFirst + 7;
+    if (i < i_Number && i_Menu[i] != -1)
+    {
+        c_Color = COLOR_Blend(0, c_CaseColor, a);
+    }
+    else
+    {
+        c_Color = c_CaseColor;
+    }
+}
+@o_ButtonNext g_color_4 = c_Color;
+if (i_CanSel && i_CurPos == 4)
+{
+    c_Color = COLOR_Blend(c_CaseColor, 16777215, f_Norm);
+}
+else
+{
+    if (i_MenuFirst != 0 && i_Menu[0] != -1)
+    {
+        c_Color = COLOR_Blend(0, c_CaseColor, a);
+    }
+    else
+    {
+        c_Color = c_CaseColor;
+    }
+}
+@o_ButtonPrevious g_color_4 = c_Color;
+if (i_CanSel && i_CurPos == 8)
+{
+    c_Color = COLOR_Blend(ac_Color[1], 16777215, f_Norm);
+}
+else
+{
+    if (i_PersoNextBlink)
+    {
+        c_Color = COLOR_Blend(0, ac_Color[1], a);
+    }
+    else
+    {
+        c_Color = c_CaseColor;
+    }
+}
+@o_ButtonNextPerso g_color_4 = c_Color;

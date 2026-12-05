@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 40 model variable(s)
+
+// declaration order: 35 23 36 20 7 37 15 1 2 16 17 24 9 21 3 22 10 26 28 11 14 29 12 38 25 30 40 27 18 4 34 39 19 31 13 5 8 32 33 6
+
+int des_mode;  // flags 0x0002
+int des_Perle_ID = 2;
+int des_i_prix_vente;
+object des_o_crochax;  // flags 0x0008
+private int des_i_special_flag;
+int des_i_SF_jesuisla;
+object des_o_plug_to;
+vector des_v_offset_plug = cvector(0.0, 0.0, 1.0);
+int peut_prendre;  // flags 0x000A
+int des_i_interdire_en_fight = 1;  // flags 0x0002
+float des_f_dist_attrape = 25.0;
+float des_f_dist_prendre = 4.0;
+float des_f_dist_z = 4.0;
+float des_f_size = 2.0;
+float des_f_mode_z;
+object peut_prendre_si_capa;
+float des_f_zoom_normal = 1.0;
+float des_f_angle_prendre;
+float f_dist_sound = 10.0;  // flags 0x0008
+private int i_SND_loop = -1;
+int des_i_dummyspoon;
+private float f_time_capture;
+private object o_afterrec_gao;
+private int i_idhalo = -1;
+private int i_mort;
+private object o_plug_to;
+private int i_plug_to;
+private vector v_plug_offset;
+private int GFX_Flash = -1;
+private int gotoz;
+private int i_gen_halos = 1;
+private int i_inventaire_done;
+private int i_capa_passe;
+private float f_GS_indice_blend;
+int i_GS_init = 1;
+vector v_GS_axis_D;
+private int i_last_thune;
+private int i_bip;
+private float f_time_decompte;
+private int i_snd_loop;
+
+function track0 = "perle_perle_init";  // perle_perle_init = 0x72004B07

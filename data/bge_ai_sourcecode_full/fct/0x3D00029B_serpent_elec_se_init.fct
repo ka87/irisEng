@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+des_f_dist_att *= des_f_dist_att;
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+to_obj.des_flags |= 1 << 6;
+to_obj.des_int3 = 0;
+to_obj.des_float1 = 0;
+to_obj.des_float2 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 18;  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+}
+f_angle = MATH_RandFloat(0.0, 6.283185);   // gold's constant; 2*pi rounded, not the nearest float
+c_color = MAT_ConstantGet(0xA90012A5);
+if (des_f_speed_factor)
+{
+    f_alea = 0.7;
+}
+else
+{
+    f_alea = MATH_RandFloat(0.5, 1.5);
+}
+time_ripple = TIME_Get();
+o_next_wp = WAY_WPNearestOfOBJ(des_o_net, -1, 0, 0);
+v_pos_to_go = @o_next_wp OBJ_PosGet();
+AI_TrackCurChangeNow("serpent_elec_se_balade");  // serpent_elec_se_balade = 0x3D0002A5

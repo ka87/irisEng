@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_focale = 1.600000023841858;  // flags 0xFC84
+object des_o_actor_CapaSwitch = "_PJ_Aircraft.gao";  // flags 0xFC84; _PJ_Aircraft.gao = 0x7100BBDC
+int des_i_mode = 2;  // flags 0xFC84
+float des_f_idealdist = 10.0;  // flags 0xFC84
+float des_f_trans_factor = 0.5;  // flags 0xFC8C
+int des_i_cut_enter = 1;

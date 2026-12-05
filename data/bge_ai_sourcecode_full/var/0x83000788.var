@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit int type_de_fonctionnement = 1;  // flags 0x0074
+object TAG_WP_extremite_1 = "WP_Tag_Porte03.gao";  // WP_Tag_Porte03.gao = 0x830010C9
+object TAG_WP_extremite_2 = "WP_Tag_Porte03_B.gao";  // flags 0x5F69; WP_Tag_Porte03_B.gao = 0x830010CA
+private object Capa_qui_me_commande1 = "OBJ_Interrupteur_porte_perle.gao";  // OBJ_Interrupteur_porte_perle.gao = 0x0200762E
+int i_nbr_track_ouverture = 1;

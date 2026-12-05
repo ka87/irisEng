@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_perso_camera;
+float tf_angle;
+float tf_percent;
+vector tv_vect;
+
+local_int_18 = AI_PriorityGet();
+if (local_int_18 != 50)
+{
+    DBG_Error("Cet acteur n'a pas sa bonne prioritée d'AI");
+}
+if (des_numero_de_l_entree == @"univers.oin" world_entrance_ID)  // univers.oin = 0x71003FF9
+{
+    tf_angle = @"univers.oin" world_entrance_angle;  // univers.oin = 0x71003FF9
+    tf_percent = @"univers.oin" world_entrance_percent;  // univers.oin = 0x71003FF9
+    tv_vect = MATH_VecRotate(cvector(1, 0, 0), cvector(0, 0, 1), tf_angle);
+    MATH_VecSetNorm(tv_vect, tf_percent * des_diametre_surface);
+    tv_vect.z = OBJ_PosGet().z;
+    @des_perso_enterprise OBJ_PosSet(tv_vect);
+    @des_perso_enterprise OBJ_BankingSet(cvector(0, 0, 1));
+    @des_perso_enterprise OBJ_RotateLocalX(0.017453 * 80);  // gold's constant; pi/180 rounded, not the nearest float
+    @"_PJ_Camera.gao" OBJ_PosSet(@des_perso_enterprise OBJ_PosGet() + (@des_perso_enterprise OBJ_SightGet() * 20));  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera_Target.gao" OBJ_PosSet(@des_perso_enterprise OBJ_PosGet());  // _PJ_Camera_Target.gao = 0x35006499
+}
+TIME_Wait(2.5);
+AI_TrackCurChange("ES_ciel_esc_exit_the_map");  // ES_ciel_esc_exit_the_map = 0x7100BD16

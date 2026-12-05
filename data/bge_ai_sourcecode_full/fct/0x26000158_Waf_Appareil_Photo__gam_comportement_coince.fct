@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_dot1;
+float tf_dot2;
+vector tv_axe;
+int ti_anim;
+
+DBG_RenderVector(OBJ_PosGet(), v_fuite_axe1, 8323327);
+DBG_RenderVector(OBJ_PosGet(), v_fuite_axe2, 16777215);
+tf_dist = OBJ_SqrDist(o_le_loup);
+if (tf_dist < 49)
+{
+    tv_axe = MATH_VecNormalize(@o_le_loup OBJ_PosGet() - OBJ_PosGet());
+    tf_dot1 = MATH_VecDotProduct(tv_axe, v_fuite_axe1);
+    tf_dot2 = MATH_VecDotProduct(tv_axe, v_fuite_axe2);
+    if (tf_dot1 < tf_dot2)
+    {
+        tv_axe = v_fuite_axe1;
+        ti_anim = 5;
+    }
+    else
+    {
+        tv_axe = v_fuite_axe2;
+        ti_anim = 4;
+    }
+    OBJ_SightSet(tv_axe);
+    ACT_ActionSet(ti_anim);
+    meta (!ACT_ActionFinished())
+    {
+    }
+    AI_TrackCurChange("Waf_Appareil_Photo_gam_comportement_deplacements");  // Waf_Appareil_Photo_gam_comportement_deplacements = 0x26000156
+    return;
+}
+else
+{
+    if (tf_dist > 8.5 * 8.5)
+    {
+        AI_TrackCurChange("Waf_Appareil_Photo_gam_comportement_deplacements");  // Waf_Appareil_Photo_gam_comportement_deplacements = 0x26000156
+        return;
+    }
+    else
+    {
+        v_way_sight = MATH_VecBlendRotate(OBJ_SightGet(), @o_le_loup OBJ_PosGet() - OBJ_PosGet(), 6 * TIME_GetDt());
+        ACT_ActionSet(3);
+        OBJ_BankingGeneralSet(v_way_sight, cvector(0, 0, 1));
+    }
+}

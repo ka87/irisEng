@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_o_acteur_suividesyeux = des_o_perso_suivi_defaut;
+if (des_o_pupille_acteur)
+{
+    local_object_0 = ANI_CanalObjectGet(10);
+    local_object_4 = ANI_CanalObjectGet(11);
+    v_pupilleG = @local_object_0 OBJ_SightGet();
+    v_pupilleD = @local_object_4 OBJ_SightGet();
+}
+AI_TrackCurChangeNow("Perso_SuitDuRegard_PSR_Attend");   // Perso_SuitDuRegard_PSR_Attend = 0x3500A2E9

@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_col_pos;
+vector tv_col_normale;
+vector tv_pos;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_new_wind;
+float tf_rand;
+float tf_coef;
+float tf_dot_product;
+
+BV_MinSet(cvector(-10, -10, -10));
+BV_MaxSet(cvector(10, 10, 10));
+f_time_last_shoot = TIME_Get();
+AI_PrioritySet(255);
+v_paf_dir = OBJ_SightGet();
+GFX_Particules = GFX_Add(13);
+GFX_Seti(GFX_Particules, 13100, 400);
+GFX_Seti(GFX_Particules, 13106, 10000000);
+GFX_MaterialSet(GFX_Particules, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+GFX_Seti(GFX_Particules, 13101, 8);
+GFX_Seti(GFX_Particules, 13110, 9);
+GFX_Seti(GFX_Particules, 13111, 10);
+GFX_Seti(GFX_Particules, 13112, 8);
+GFX_Setv(GFX_Particules, 13200, OBJ_PosGet());
+GFX_Seti(GFX_Particules, 13103, des_c_part_1);
+GFX_Seti(GFX_Particules, 13104, des_c_part_2);
+GFX_Seti(GFX_Particules, 13105, 0);
+GFX_Seti(GFX_Particules, 13107, 0);
+GFX_Setf(GFX_Particules, 13000, -0.4 * des_f_size);
+GFX_Setf(GFX_Particules, 13001, -0.8 * des_f_size);
+GFX_Setf(GFX_Particules, 13002, 0.01);
+GFX_Setf(GFX_Particules, 13003, 0.5);
+GFX_Setf(GFX_Particules, 13004, 0.75);
+GFX_Setf(GFX_Particules, 13005, 0.25 * des_f_size);
+GFX_Setf(GFX_Particules, 13006, 0.35 * des_f_size);
+GFX_Setf(GFX_Particules, 13007, 0);
+GFX_Setf(GFX_Particules, 13008, 0.003);
+GFX_Setf(GFX_Particules, 13009, 6 * des_f_size);
+GFX_Setf(GFX_Particules, 13010, 6 * des_f_size);
+GFX_Setv(GFX_Particules, 13203, cvector(0.2, 0.2, 0.2));
+v_GFX_Particules_wind = OBJ_SightGet() * (des_f_laser_speed * 0.65);
+GFX_Setv(GFX_Particules, 13204, v_GFX_Particules_wind);
+GFX_Setv(GFX_Particules, 13205, cvector(0, 0, 0));
+GFX_Setv(GFX_Particules, 13206, cvector(0, 0, 0));
+GFX_FlagSet(GFX_Particules, 0, 1);
+GFX_FlagSet(GFX_Particules, 2, 1);
+GFX_Setf(GFX_Particules, 13012, 0.75);
+GFX_Setv(GFX_Particules, 13201, cvector(-1, -1, -1));
+GFX_Setv(GFX_Particules, 13202, cvector(1, 1, 1));
+SND_RequestPlay(0, -1);
+i_snd_req = SND_Request(1, 402653184);
+SND_FreqSet(i_snd_req, SND_FreqGet(i_snd_req) * MATH_RandFloat(0.9, 1.1));
+SND_PlayLooped(i_snd_req);
+i_flag_1st_trame = 1;
+AI_CBAdd(OBJ_Me(), 2, "Big_Snake_Projectile_BSP_comportement");  // Big_Snake_Projectile_BSP_comportement = 0x720041CD; Big_Snake_Projectile_BSP_comportement = 0x720041CD
+DYN_On();
+DYN_FlagsSet(4 + 32768 + 16777216, 0);
+DYN_FrictionSet(0);
+DYN_SpeedSetVector(OBJ_SightGet() * des_f_laser_speed);
+COL_CrossableSet(1 + 64, 0);
+AI_TrackCurStop();

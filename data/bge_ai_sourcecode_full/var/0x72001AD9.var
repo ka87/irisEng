@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 6 2 3 7 4 1 8 5 9
+
+object des_o_actor_capa;  // flags 0x0008
+int des_i_capa_test = 256;  // flags 0x0002
+float des_f_traction;
+float des_f_friction;
+float des_f_gravity;
+float des_f_rebound;
+private float f_rebound_delay;
+private float f_time_ground_col;
+private float f_Z_speed_sign;
+
+function track0 = "Porte_Electrique_PE_init";  // Porte_Electrique_PE_init = 0x72001AD7

@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+save optim float des_f_epaisseur_faisceau = 0.800000011920929;  // flags 0x0112
+save optim int des_i_decors = 1;  // flags 0x0118
+save optim object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x011E; SFX_light&smoke.gao = 0x62000F8F
+reinit optim float des_i_samples = 1.0;  // flags 0x0124
+reinit optim int des_i_submat = 4;  // flags 0x012A
+save reinit optim int des_i_forcechaleur = 2;
+save reinit optim int des_i_numdest = 1;  // flags 0x0136
+saveal private optim float des_f_radius = 0.5;  // flags 0x0143
+saveal private optim int des_i_forcelum = 2;  // flags 0x0149
+saveal private optim int des_i_forceinerte = 2;  // flags 0x014F
+saveal private optim int des_i_generator = 1;  // flags 0x01D3
+saveal private optim int des_i_specialflag = 2020;  // flags 0x01D9
+saveal private optim vector des_v_offset_rayon = cvector(0.0, 0.0, -0.5);  // flags 0x01DF
+saveal reinit private optim int des_i_canreflect = 1;  // flags 0x01E5
+saveal reinit private optim int des_i_alone = 2;  // flags 0x01EB
+saveal reinit private optim int des_i_type = 1;  // flags 0x01FF
+int des_i_forceelec = 2;  // flags 0x0217
+object des_ao_dest[20] = ("OBJ_Generateur_Droite_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0244; OBJ_Generateur_Droite_WP.gao = 0x100006CD
+int des_i_spark = 3;

@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int ti_pro;
+
+i_PhotoFirst = 85;
+for (i_PhotoNumber = 0; i_PhotoNumber < 5; i_PhotoNumber++)
+{
+    if (@"univers.oin" ai_Photos[85 + i_PhotoNumber] == 0)  // univers.oin = 0x71003FF9
+    {
+        break;
+    }
+}
+if (i_PhotoNumber == 0)
+{
+    @o_Photo MAT_ConstantSet(0, 0);
+    @o_PhotoText OBJ_TextSet(2, "");
+    @o_PhotoText OBJ_TextSetExt(1, 65536 + 131072, txt_Gen t+ 218, cvector(0, 0, 0));
+    @o_PhotoText OBJ_TextFlagSet(4, 1044);
+    return;
+}
+if (i_SelPhoto < i_PhotoFirst || i_SelPhoto >= i_PhotoFirst + i_PhotoNumber)
+{
+    i_SelPhoto = i_PhotoFirst + i_PhotoNumber - 1;
+}
+i_Send_State = 3;
+@o_Photo MAT_ConstantSet(0, 0);
+ti_pro = @o_Photo MAT_ProGet(0, 0);
+MAT_ProSeti(ti_pro, 0, i_SelPhoto);
+MAT_ProSeti(ti_pro, 1, 0);
+@o_PhotoText OBJ_TextEffectSeti(1, -1, 2);
+@o_PhotoText OBJ_TextSet(2, "");
+if (i_PhotoNumber > 1)
+{
+    @o_PhotoText OBJ_TextSetExt(2, 2031616 + 16777216 + 21, txt_Gen t+ 216, cvector(0.5, 0.8, 0));
+}
+i = 1;
+@o_PhotoText OBJ_TextSet(i, txt_Gen t+ 217);
+@o_PhotoText OBJ_TextFloatInsert(i, -11, i_SelPhoto - i_PhotoFirst + 1, 0);
+@o_PhotoText OBJ_TextFloatInsert(i, -1, i_PhotoNumber, 0);
+@o_PhotoText OBJ_TextToUpper(i, 0, -1);
+@o_PhotoText OBJ_TextPageSet(i, 0, -1, 1, -1);
+@o_PhotoText OBJ_TextSetExt(i, 1441792 + 21, "", av_PosPhotos[i]);

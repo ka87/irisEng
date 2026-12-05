@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object des_o_wp_detection = "WP_Net_Arach_44.gao";  // WP_Net_Arach_44.gao = 0x72000F46
+object des_o_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_network_root = "WP_Net_Arach_30.gao";  // WP_Net_Arach_30.gao = 0xC1009BD4
+int des_SF_jump = 2627;
+float des_f_interception_traction = 40.0;
+object des_o_sfx_tir = "SFX_arac_laser.gao";  // SFX_arac_laser.gao = 0x72001D27
+object des_o_balade_wp = "NET_spider_attente_WP01.gao";  // NET_spider_attente_WP01.gao = 0xC1009B72
+object des_o_climb_wp = "NET_spider_arrive_WP05.gao";  // NET_spider_arrive_WP05.gao = 0xC1009B7B
+float des_f_dist_min = 150.0;
+float des_f_dist_max = 250.0;
+float des_f_interception_friction = 10.0;

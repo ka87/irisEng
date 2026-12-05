@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int effect;
+vector joy;
+
+if (IO_ButtonJustPressed(3))
+{
+    f_Timer = 1;
+    for (i = 3; i < 5; i++)
+    {
+        @des_o_Texte OBJ_TextFlagSet(i, @des_o_Texte OBJ_TextFlagGet(i) & ~1024);
+        effect = @des_o_Texte OBJ_TextEffectAdd(4, i, 0, -1);
+        @des_o_Texte OBJ_TextEffectSeti(effect, 400, 0xFF000000);
+        @des_o_Texte OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);
+        @des_o_Texte OBJ_TextEffectSetf(effect, 450, 0.1);
+        @des_o_Texte OBJ_TextEffectSetf(effect, 451, 0.1);
+    }
+    effect = @des_o_Texte OBJ_TextEffectAdd(4, 5, 0, -1);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 400, 0xFFFFFFFF);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 401, 0xFF000000);
+    @des_o_Texte OBJ_TextEffectSetf(effect, 450, 0.1);
+    @"INV_manager.gao" SND_Request(7, 128 + 2048);  // INV_manager.gao = 0x4900FDB4
+    AI_TrackCurChangeNow("MDiskAnimaux_Loop_Desc2Grid");  // MDiskAnimaux_Loop_Desc2Grid = 0x4901F725
+}
+joy = IO_JoyGetMove();
+if (MATH_AbsFloat(joy.x) > 0.5)
+{
+    animal_new += MATH_FloatSign(joy.x);
+    if (animal_new == 0)
+    {
+        animal_new = 56;
+    }
+    else
+    {
+        if (animal_new == 57)
+        {
+            animal_new = 1;
+        }
+    }
+    f_Timer = 1;
+    @"INV_manager.gao" SND_Request(0, 128 + 2048);  // INV_manager.gao = 0x4900FDB4
+    AI_TrackCurChange("MDiskAnimaux_Loop_Desc2Desc");  // MDiskAnimaux_Loop_Desc2Desc = 0x4901F793
+}

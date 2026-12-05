@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_je_fais_entree_de_map;  // flags 0x5256
+int des_Carte_Etage = 4;  // flags 0x6920
+int des_vers_entree_numero = 8;  // flags 0x2065
+int des_vers_map_numero = 62;

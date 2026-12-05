@@ -1,0 +1,189 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+float tf_coef;
+float tf_coef2;
+float tf_coef3;
+vector tv_dest_pos;
+vector tv_temp;
+vector tv_pos_A;
+vector tv_pos_B;
+object to_camera;
+object to_main_actor;
+
+if (i_current_mode != 2)
+{
+    i_current_mode = 2;
+    v_traction = OBJ_SightGet();
+    v_grav_pos = OBJ_PosGet();
+    v_grav_pos -= OBJ_BankingGet() * (5.0 * f_zoom);
+    v_last_pos = OBJ_PosGet();
+    v_grav_speed = OBJ_SightGet() * 5.0;
+    o_pilote = 0;
+    if (des_cine_pilote)
+    {
+        @des_cine_pilote OBJ_FlagInvisibleSet(1);
+        @des_cine_pilote OBJ_FlagInactiveSet(1);
+    }
+    if (des_pilote)
+    {
+        @des_pilote OBJ_FlagInvisibleSet(1);
+        @des_pilote OBJ_FlagInactiveSet(1);
+    }
+    f_time_phase = TIME_Get();
+    i_mode_phase = 0;
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        tv_temp = MATH_VecNormalize(MATH_VecCrossProduct(m_msg.msg_vec1, cvector(0, 0, 1)));
+        if (MATH_VecDotProduct(v_grav_speed, tv_temp) > 0.0)
+        {
+            v_grav_speed -= tv_temp * 100.0;
+        }
+        else
+        {
+            v_grav_speed += tv_temp * 100.0;
+        }
+    }
+    m_msg = MSG_Get();
+}
+to_main_actor = AI_MainActorGet(0);
+to_camera = "_PJ_Camera.gao";  // _PJ_Camera.gao = 0x71003F56
+tv_temp = @to_main_actor OBJ_PosGet();
+v_ref_pos.x = MATH_FloatBlend(v_ref_pos.x, tv_temp.x, 2.0 * TIME_GetDt());
+v_ref_pos.y = MATH_FloatBlend(v_ref_pos.y, tv_temp.y, 2.0 * TIME_GetDt());
+v_ref_pos.z = MATH_FloatBlend(v_ref_pos.z, tv_temp.z, 12.0 * TIME_GetDt());
+tv_temp = @to_camera OBJ_SightGet();
+MATH_VecSetHorzNormalize(tv_temp);
+v_link_dir = MATH_VecBlendRotate(v_link_dir, tv_temp, 2.0 * TIME_GetDt());
+if (!i_mode_phase)
+{
+    tv_temp = f_sally_speed * MATH_VecNormalize(MATH_VecCrossProduct(v_link_dir, cvector(0, 0, 1)));
+    tv_pos_A = v_ref_pos;
+    tv_pos_A -= v_link_dir * 10.0;
+    tv_pos_A += tv_temp * (5.0 * 2.0);
+    tv_pos_B = v_ref_pos;
+    tv_pos_B += v_link_dir * 500.0;
+    tv_pos_B += tv_temp * (100.0 * 2.0);
+    if (!f_delai_phase)
+    {
+        f_delai_phase = MATH_VecNorm(tv_pos_B - tv_pos_A);
+        f_delai_phase /= 200.0;
+    }
+    tf_coef = (TIME_Get() - f_time_phase) / f_delai_phase;
+    tf_coef = MATH_FloatMin(tf_coef, 1.0);
+    tv_dest_pos = MATH_VecBlend(tv_pos_A, tv_pos_B, tf_coef);
+    tf_coef2 = tf_coef * tf_coef;
+    tv_dest_pos.z = v_ref_pos.z;
+    tv_dest_pos.z += tf_coef2 * 60.0;
+    tv_dest_pos.z += 6.0;
+    if (tf_coef == 1.0)
+    {
+        i_mode_phase++;
+        f_time_phase = TIME_Get();
+        f_delai_phase = 0.0;
+    }
+    f_time_shoot = TIME_Get();
+}
+else
+{
+    if (i_mode_phase == 1)
+    {
+        if (!f_delai_phase)
+        {
+            f_delai_phase = 100.0 * 3.141593;  // gold's constant; pi rounded, not the nearest float
+            f_delai_phase /= 200.0;
+        }
+        tf_coef = (TIME_Get() - f_time_phase) / f_delai_phase;
+        tf_coef = MATH_FloatMin(tf_coef, 1.0);
+        tv_temp = f_sally_speed * MATH_VecNormalize(MATH_VecCrossProduct(v_link_dir, cvector(0, 0, 1)));
+        tv_pos_A = v_ref_pos;
+        tv_pos_A += v_link_dir * 500.0;
+        tv_pos_B = tv_pos_A;
+        tv_pos_A += tv_temp * (100.0 * 2.0);
+        tv_temp = (tv_pos_B - tv_pos_A) * 0.5;
+        tv_temp += tv_pos_A;
+        tv_pos_A -= tv_temp;
+        tv_dest_pos = MATH_VecRotate(tv_pos_A, cvector(0, 0, 1), tf_coef * (f_sally_speed * 3.141593));  // gold's pi
+        tv_dest_pos += tv_temp;
+        tv_dest_pos.z = v_ref_pos.z;
+        tv_dest_pos.z += 60.0;
+        tv_dest_pos.z += 6.0;
+        if (tf_coef == 1.0)
+        {
+            i_mode_phase++;
+            f_time_phase = TIME_Get();
+            f_delai_phase = 0.0;
+        }
+    }
+    else
+    {
+        if (i_mode_phase == 2)
+        {
+            tv_pos_A = v_ref_pos;
+            tv_pos_A += v_link_dir * 500.0;
+            tv_pos_B = v_ref_pos;
+            tv_pos_B -= v_link_dir * 10.0;
+            if (!f_delai_phase)
+            {
+                f_delai_phase = MATH_VecNorm(tv_pos_B - tv_pos_A);
+                f_delai_phase /= 200.0;
+            }
+            tf_coef = (TIME_Get() - f_time_phase) / f_delai_phase;
+            tf_coef = MATH_FloatMin(tf_coef, 1.0);
+            tv_dest_pos = MATH_VecBlend(tv_pos_A, tv_pos_B, tf_coef);
+            tf_coef2 = 2.0 * tf_coef - (tf_coef * tf_coef);
+            tf_coef2 = 1.0 - tf_coef2;
+            tv_dest_pos.z = v_ref_pos.z;
+            tv_dest_pos.z += tf_coef2 * 60.0;
+            tv_dest_pos.z += 6.0;
+            if (tf_coef == 1.0)
+            {
+                i_mode_phase++;
+                f_time_phase = TIME_Get();
+                f_delai_phase = 0.0;
+            }
+        }
+        else
+        {
+            if (i_mode_phase == 3)
+            {
+                if (!f_delai_phase)
+                {
+                    f_delai_phase = 5.0 * 3.141593;  // gold's pi
+                    f_delai_phase /= 200.0;
+                }
+                tf_coef = (TIME_Get() - f_time_phase) / f_delai_phase;
+                tf_coef = MATH_FloatMin(tf_coef, 1.0);
+                tv_temp = f_sally_speed * MATH_VecNormalize(MATH_VecCrossProduct(v_link_dir, cvector(0, 0, 1)));
+                tv_pos_A = v_ref_pos;
+                tv_pos_A -= v_link_dir * 10.0;
+                tv_pos_B = tv_pos_A;
+                tv_pos_B += tv_temp * (5.0 * 2.0);
+                tv_temp = (tv_pos_B - tv_pos_A) * 0.5;
+                tv_temp += tv_pos_A;
+                tv_pos_A -= tv_temp;
+                tv_dest_pos = MATH_VecRotate(tv_pos_A, cvector(0, 0, 1), tf_coef * (f_sally_speed * 3.141593));  // gold's pi
+                tv_dest_pos += tv_temp;
+                tv_dest_pos.z = v_ref_pos.z;
+                tv_dest_pos.z += 6.0;
+                if (tf_coef == 1.0)
+                {
+                    i_mode_phase = 0;
+                    f_time_phase = TIME_Get();
+                    f_delai_phase = 0.0;
+                }
+            }
+        }
+    }
+}
+v_traction = tv_dest_pos - OBJ_PosGet();
+f_speed = MATH_VecNorm(v_traction);
+v_traction /= f_speed;
+OBJ_PosSet(tv_dest_pos);
+AI_Execute("Flying_Dark_Trooper_FDT_exec_s_b");  // Flying_Dark_Trooper_FDT_exec_s_b = 0x720058BE

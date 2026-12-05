@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int des_torpille_collision;
+int des_mine_mode;  // flags 0x07FE
+float des_f_mine_time = 6.0;
+int des_ground_collision;  // flags 0x4080
+float des_f_speed = 150.0;
+int des_i_point_de_vie = 30;
+float des_f_gravity = -300.0;
+float des_f_archimede = 200.0;
+object des_o_target = 1;  // flags 0xD000
+int des_puissance = 2;
+float des_f_rotation_speed = 35.0;
+int des_mode = 1;

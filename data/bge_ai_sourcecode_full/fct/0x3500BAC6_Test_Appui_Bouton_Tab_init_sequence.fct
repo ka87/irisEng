@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (IO_ButtonJustPressed(des_ai_sequence_boutons[i_bouton_seq]))
+{
+    i_bouton_seq++;
+    f_temps_ecoule = TIME_Get();
+    AI_TrackCurChangeNow("Test_Appui_Bouton_Tab_loop_sequence");  // Test_Appui_Bouton_Tab_loop_sequence = 0x3500BAC4
+}

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float f_angle = 30.0;  // flags 0xB4B6
+vector v_direction = cvector(2.0, 2.0, 10.0);  // flags 0x34E3
+float f_speed_min = 20.0;
+object o_MDF = "LD_cheminee2.gao";  // flags 0x3F66; LD_cheminee2.gao = 0xC100E538
+float f_speed_max = 20.0;
+vector v_gravity = cvector(0.0, 0.0, -2.0);

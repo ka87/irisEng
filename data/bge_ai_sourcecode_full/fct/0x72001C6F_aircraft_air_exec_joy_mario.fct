@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef_braquage;
+float tf_dot_product;
+float tf_coef;
+int ti_force_rotation;
+
+ti_force_rotation = 0;
+if (i_flag_dont_turn)
+{
+    return;
+}
+tf_dot_product = 0.0;
+if (i_X_angle_sign == -1 || (IO_ButtonPressed(6) && !TIME_Elapsed(f_time_last_jump, 0.4)))
+{
+    ti_force_rotation = 1;
+}
+if (!i_flag_ES && (!i_flag_mode_cine && (!des_i_mode && (!pri_f_joy_norm && f_throttle))))
+{
+    ti_force_rotation = 1;
+}
+if (ti_force_rotation || !MATH_VecNull(pri_v_joy_dir))
+{
+    if (!ti_force_rotation)
+    {
+        if (!des_i_mode)
+        {
+            pri_v_joy_dir -= MATH_VecDotProduct(v_normale_sol, pri_v_joy_dir) * v_normale_sol;
+            MATH_VecSetNormalize(pri_v_joy_dir);
+            tf_dot_product = MATH_VecDotProduct(@o_visual OBJ_SightGet(), pri_v_joy_dir);
+            tf_dot_product = 1.0 - 0.34202 - MATH_FloatMax(tf_dot_product - 0.34202, 0.0);  // gold's constant; cos 70 degrees rounded, not the nearest float
+            tf_dot_product /= 1.0 - 0.34202;  // gold's cos 70 degrees
+            tf_dot_product *= MATH_FloatSign(MATH_VecDotProduct(OBJ_HorizonGet(), pri_v_joy_dir)) * pri_f_joy_norm;
+        }
+        else
+        {
+            tf_dot_product = MATH_VecDotProduct(OBJ_SightGet(), pri_v_joy_dir);
+            tf_dot_product = 1.0 - MATH_FloatMax(tf_dot_product, 0.0);
+            if (des_i_mode == 4)
+            {
+                tf_dot_product = MATH_FloatMax(tf_dot_product, f_min_rotation_factor);
+            }
+            tf_dot_product *= MATH_FloatSign(MATH_VecDotProduct(OBJ_HorizonGet(), pri_v_joy_dir));
+        }
+    }
+    if (des_i_mode)
+    {
+        tf_coef_braquage = f_coef_braquage;
+    }
+    else
+    {
+        if (i_flag_mode_cine)
+        {
+            tf_coef_braquage = 10.0;
+        }
+        else
+        {
+            if (i_flag_freine)
+            {
+                tf_coef_braquage = 7.0;
+            }
+            else
+            {
+                if (i_flag_dash && @"univers.oin" world_ID == 90)  // univers.oin = 0x71003FF9
+                {
+                    tf_coef_braquage = f_coef_braquage * 0.2;
+                }
+                else
+                {
+                    tf_coef_braquage = f_coef_braquage;
+                }
+            }
+        }
+    }
+    if (des_i_mode)
+    {
+        f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, tf_dot_product * tf_coef_braquage, 12.0 * TIME_GetDt());
+    }
+    else
+    {
+        tf_coef = 6.0 / f_DT_modifier;
+        f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, tf_dot_product * tf_coef_braquage, tf_coef * TIME_GetDt());
+    }
+    v_joy_last_dir = pri_v_joy_dir;
+}
+else
+{
+    f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, 0.0, 3.0 * TIME_GetDt());
+}

@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+// declaration order: 3 12 6 21 1 16 4 7 2 9 17 22 8 10 14 11 5 19 15 20 13 18
+
+object o_vala_a_commander;
+int i_companion;  // flags 0x0002
+int i_vala_action;  // flags 0x0002
+int SF_aTester[4];
+object Acteur_aTesterDansLaBV;
+object Acteur_aLaBV;
+object Acteur2_aTesterDansLaBV;
+object Acteur2_aLaBV;
+object Acteur_aTester;
+int Capa_aTester = 256;  // flags 0x0002
+int Case_libre;  // flags 0x0002
+object o_trigger_precedent[5];
+int i_triger_capa[5];  // flags 0x0008
+int SF_inactif;  // flags 0x0008
+int SF_consequences;  // flags 0x0008
+object o_texte_actor;  // flags 0x0008
+int i_text_index;  // flags 0x0008
+float f_delai_renvoi_message = 4.0;
+int i_reactive_vala_texte;  // flags 0x0002
+private float f_time_validate;
+private int i_first_time = 1;  // flags 0x0003
+private int i_blok = 1;  // flags 0x0003
+
+function track2 = "Trigger_Companion_tc_init";  // Trigger_Companion_tc_init = 0x9E0040FD

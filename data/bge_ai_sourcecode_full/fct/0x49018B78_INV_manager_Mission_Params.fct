@@ -1,0 +1,264 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int sf;
+
+if (i_SelMission < 0 || i_SelMission >= 15)
+{
+    return;
+}
+i_AnimalReward = 0;
+i_SelAnimal = 0;
+i_SelAnimalCollect = 0;
+i_SelAnimalRecompense = 0;
+if (i_SelMission != 0 && i_SelMission != 4)
+{
+    i_SelMission = 1;
+}
+if (i_SelMission == 4)
+{
+    for (i_PhotoNumber = 0; i_PhotoNumber < 70; i_PhotoNumber++)
+    {
+        if (@"univers.oin" ai_Photos[0 + i_PhotoNumber] == 0)  // univers.oin = 0x71003FF9
+        {
+            break;
+        }
+    }
+    i_SelAnimalCollect = 0;
+    i_PhotoFirst = 0;
+    i_PhotoMaxNumber = 8;
+    while (i_PhotoNumber > 8)
+    {
+        i_PhotoNumber -= 8;
+        i_PhotoFirst += 8;
+        i_SelAnimalCollect++;
+    }
+    if (i_PhotoNumber == 8)
+    {
+        if (2352 + i_SelAnimalCollect > 0)
+        {
+            local_int_4 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2352 + i_SelAnimalCollect);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            local_int_4 = 0;
+        }
+        if (local_int_4)
+        {
+            i_PhotoNumber = 0;
+            i_PhotoFirst += 8;
+            i_SelAnimalCollect++;
+        }
+        else
+        {
+            if (2352 + i_SelAnimalCollect > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2352 + i_SelAnimalCollect);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    if (i_SelAnimalCollect == 0)
+    {
+        if (i_PhotoNumber == 1)
+        {
+            if (798 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 798);  // univers.oin = 0x71003FF9
+            }
+        }
+        else
+        {
+            if (i_PhotoNumber == 3)
+            {
+                if (799 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 799);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+        if (i_SelPhoto >= i_PhotoFirst && i_SelPhoto < i_PhotoFirst + i_PhotoNumber)
+        {
+            if (2709 > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2709);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                sf = 0;
+            }
+            if (!sf)
+            {
+                i_SelAnimal = @"univers.oin" ai_Photos[i_SelPhoto] & 255;  // univers.oin = 0x71003FF9
+                i_SelAnimalRecompense = @"univers.oin" ai_AnimauxData[i_SelAnimal];  // univers.oin = 0x71003FF9
+                if (@"univers.oin" f_sally_fric + i_SelAnimalRecompense >= 350)  // univers.oin = 0x71003FF9
+                {
+                    if (o_ModeEmpty_Obj != 0)
+                    {
+                        i_AnimalReward = 2;
+                    }
+                }
+            }
+        }
+    }
+    if (i_PhotoNumber == i_PhotoMaxNumber)
+    {
+        i_AnimalReward = 1;
+    }
+}
+else
+{
+    if (i_SelMission == 1)
+    {
+        if (i_SelPhoto == 70)
+        {
+            i_SelAnimalCollect = 0;
+            i_PhotoFirst = 70;
+            i_PhotoMaxNumber = 1;
+        }
+        else
+        {
+            if (i_SelPhoto == 71)
+            {
+                i_SelAnimalCollect = 1;
+                i_PhotoFirst = 70 + 1;
+                i_PhotoMaxNumber = 1;
+            }
+            else
+            {
+                if (i_SelPhoto < 74)
+                {
+                    i_SelAnimalCollect = 2;
+                    i_PhotoFirst = 70 + 2;
+                    i_PhotoMaxNumber = 2;
+                }
+                else
+                {
+                    if (i_SelPhoto < 77)
+                    {
+                        i_SelAnimalCollect = 3;
+                        i_PhotoFirst = 70 + 4;
+                        i_PhotoMaxNumber = 3;
+                    }
+                    else
+                    {
+                        i_SelAnimalCollect = 4;
+                        i_PhotoFirst = 70 + 7;
+                        i_PhotoMaxNumber = 1;
+                    }
+                }
+            }
+        }
+        i_PhotoNumber = 0;
+        for (local_int_8 = 0; local_int_8 < i_PhotoMaxNumber; local_int_8++)
+        {
+            if (@"univers.oin" ai_Photos[i_PhotoFirst + local_int_8])  // univers.oin = 0x71003FF9
+            {
+                i_PhotoNumber++;
+            }
+        }
+        if (1583 + i_SelAnimalCollect > 0)
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1583 + i_SelAnimalCollect);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            sf = 0;
+        }
+        if (sf == 0 && i_PhotoNumber == i_PhotoMaxNumber)
+        {
+            i_AnimalReward = 1;
+        }
+    }
+    else
+    {
+        if (i_SelMission == 1)
+        {
+            i_PhotoFirst = 70;
+            i_PhotoMaxNumber = 15;
+            i_PhotoNumber = 0;
+            for (local_int_4 = 0; local_int_4 < 15; local_int_4++)
+            {
+                if (@"univers.oin" ai_Photos[70 + local_int_4])  // univers.oin = 0x71003FF9
+                {
+                    i_PhotoNumber++;
+                }
+            }
+        }
+        else
+        {
+            if (i_SelMission == 4)
+            {
+                i_PhotoFirst = 0;
+                i_PhotoMaxNumber = 70;
+                for (i_PhotoNumber = 0; i_PhotoNumber < 70; i_PhotoNumber++)
+                {
+                    if (@"univers.oin" ai_Photos[0 + i_PhotoNumber] == 0)  // univers.oin = 0x71003FF9
+                    {
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                if (i_SelMission == 0)
+                {
+                    i_PhotoFirst = 85;
+                    i_PhotoMaxNumber = 5;
+                    for (i_PhotoNumber = 0; i_PhotoNumber < 5; i_PhotoNumber++)
+                    {
+                        if (@"univers.oin" ai_Photos[85 + i_PhotoNumber] == 0)  // univers.oin = 0x71003FF9
+                        {
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    i_PhotoFirst = 0;
+                    i_PhotoNumber = 0;
+                    i_PhotoMaxNumber = 0;
+                }
+            }
+        }
+        i_PhotoMaxNumber = i_PhotoNumber;
+    }
+}
+if (i_SelPhoto < i_PhotoFirst || i_SelPhoto >= i_PhotoFirst + i_PhotoNumber)
+{
+    i_SelPhoto = i_PhotoFirst;
+}
+if (i_SelMission == 0)
+{
+    return;
+}
+if (i_SelMission == 1)
+{
+    local_int_4 = @"univers.oin" ai_Photos[i_SelPhoto];  // univers.oin = 0x71003FF9
+    if (local_int_4 == 1)
+    {
+        i_SubMode = 1;
+    }
+    else
+    {
+        i_SubMode = 0;
+        for (local_int_C = 0; local_int_C < 2; local_int_C++)
+        {
+            local_int_8 = local_int_4 & 31;
+            local_int_4 >>= 8;
+            if (local_int_8 == 30 || local_int_8 == 31)
+            {
+                i_SubMode += local_int_8;
+            }
+        }
+    }
+    if (i_SubMode)
+    {
+        i_SelMission = 2;
+    }
+}
+if (i_SelMission == 4 && i_PhotoFirst + i_PhotoNumber > 0)
+{
+    i_SelAnimal = @"univers.oin" ai_Photos[i_SelPhoto] & 255;  // univers.oin = 0x71003FF9
+    i_SelAnimalRecompense = @"univers.oin" ai_AnimauxData[i_SelAnimal];  // univers.oin = 0x71003FF9
+}

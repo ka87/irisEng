@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+COL_ColSetActivationSet(0, -1);
+if (2650 > 0)
+{
+    if (2650 >= 10000)
+    {
+        i_start = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2650 - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        i_start = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2650);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    i_start = 0;
+}
+if (!i_start)
+{
+    return;
+}
+if (SF_je_suis_mort > 0)
+{
+    if (SF_je_suis_mort >= 10000)
+    {
+        i_start = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_je_suis_mort - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        i_start = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_je_suis_mort);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    i_start = 0;
+}
+if (i_start)
+{
+    OBJ_Destroy();
+}
+f_fight_distance *= f_fight_distance;
+f_distance_react *= f_distance_react;
+i_FM = 1;
+i_FM_flag_invulnerable = 1;
+i_FM_flag_non_selectionnable = 1;
+n_list_of_pos = @o_objet_network WAY_NetOfObj();
+i_low_indice_max = WAY_NetFill(n_list_of_pos, o_objet_network, o_low[0]);
+f_time_generate = TIME_Get();
+f_delay_generate = 2;
+OBJ_CapaSet(0, 32);
+OBJ_CapaSet(0, 256);
+OBJ_CapaSet(0, 512);
+if (2652 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2652);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i = 0;
+}
+if (i)
+{
+    i_generate = 1;
+    i_phase = 5;
+    i_low_indice_max = WAY_NetFill(n_list_of_pos_bas, o_objet_network_bas, o_low[0]);
+    OBJ_CapaSet(32, 0);
+    meta (OBJ_CapaTest(32))
+    {
+    }
+}
+else
+{
+    i_phase = -1;
+}
+AI_TrackChange(1, "Monstroplante_mon_reflex");  // Monstroplante_mon_reflex = 0x26002880
+AI_TrackCurChangeNow("Monstroplante_mon_play");  // Monstroplante_mon_play = 0x2600287F

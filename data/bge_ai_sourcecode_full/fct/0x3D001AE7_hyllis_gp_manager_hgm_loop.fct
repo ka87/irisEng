@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int ti_curzone;
+int ti_att;
+object to_obj;
+object to_obj1;
+
+if (2718 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i = 0;
+}
+if (i)
+{
+    return;
+}
+ti_att = @"univers.oin" i_Hyllis_Attaques;  // univers.oin = 0x71003FF9
+if (ti_att == 3 && @"univers.oin" Perso_ID_actor[9] != AI_MainActorGet(0))  // univers.oin = 0x71003FF9
+{
+    return;
+}
+ti_curzone = -1;
+to_obj = AI_MainActorGet(0);
+for (i = 0; i < des_i_numzones; i++)
+{
+    if (@to_obj COL_BVObjectObject(des_ao_allzones[i]))
+    {
+        ti_curzone = i;
+        break;
+    }
+}
+if (ti_curzone == -1)
+{
+    return;
+}
+ti_att = @"univers.oin" i_Hyllis_Attaques;  // univers.oin = 0x71003FF9
+i_last_gp = ti_att;
+@des_ao_allgp[ti_att] OBJ_FlagInactiveSet(0);
+if (!i_with_time)
+{
+    @"univers.oin" i_Hyllis_Attaques++;  // univers.oin = 0x71003FF9
+}
+TIME_Wait(1);
+AI_TrackCurChangeNow("hyllis_gp_manager_hgm_attend");  // hyllis_gp_manager_hgm_attend = 0x3D002E66

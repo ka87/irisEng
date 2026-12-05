@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_paf;  // flags 0x43E6
+float des_f_inertie = 10.0;
+float des_point_de_vie = 10.0;
+float des_f_distance = 0.949999988079071;  // flags 0x1F6D
+object des_o_point_A = "DD_OBJ_SearchLight_WP_00.gao";  // flags 0xFC46; DD_OBJ_SearchLight_WP_00.gao = 0x10006E78
+color des_Halo_color = 0x0093C140;  // flags 0xFC38
+object des_o_point_B = "DD_OBJ_SearchLight_WP_01.gao";  // flags 0xFCAA; DD_OBJ_SearchLight_WP_01.gao = 0x10006E79
+int des_mode = 1;

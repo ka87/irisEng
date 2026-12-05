@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object o_desactive = "DEC_06_18_chotube4_Zone.gao";  // DEC_06_18_chotube4_Zone.gao = 0x26003611

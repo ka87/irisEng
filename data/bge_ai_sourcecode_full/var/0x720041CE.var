@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+// declaration order: 19 3 6 1 10 2 16 14 17 18 21 8 9 7 4 13 15 22 11 12 5 20
+
+float des_f_laser_speed = 10.0;  // flags 0x0008
+float des_f_rebound_speed_min = 1.5;
+float des_f_rebound_speed_max = 15.0;
+float des_f_laser_life_time = 10.0;  // flags 0x0008
+float des_f_size = 1.0;
+float des_f_delay_before_ray = 0.10000000149011612;
+float des_f_delay_paf;
+color des_c_part_1 = 0x10408010;
+color des_c_part_2 = 0x40408000;
+int des_puissance = 1;  // flags 0x0002
+int des_gazeux_aussi;  // flags 0x0002
+int des_f_point_de_vie = 10;  // flags 0x0008
+private int i_flag_1st_trame;
+private float f_time_last_shoot;
+private float f_time_impact;
+private vector v_GFX_Particules_wind;
+private vector v_paf_dir;
+private object objet_touche;
+private message m_msg;
+private int i_snd_req;
+private int GFX_Halo = -1;
+private int GFX_Particules = -1;
+
+function track0 = "Big_Snake_Projectile_BSP_init";  // Big_Snake_Projectile_BSP_init = 0x720041CC

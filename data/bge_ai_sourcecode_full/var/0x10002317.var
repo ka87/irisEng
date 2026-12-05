@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 35 model variable(s)
+
+int des_triche_aircraft_status = 1;
+int SL_triche_mili_status = 2;
+saveal reinit int SL_triche_aircraft_passengers = 258;  // flags 0x006E
+color WTR_water_color = 0x00144D42;
+int SL_Use_SL = 1;
+float sfx_SC_Intensity = 0.03999999910593033;
+float SND_FX_Doppler = 0.15000000596046448;
+saveal reinit int SND_stereo_souffle;  // flags 0x0078
+color WTR_sky_color = 0x00103040;
+object des_acteur_eau = "DEC_Water.gao";  // DEC_Water.gao = 0x10002338
+int des_SF_a_mettre_a_1[10] = (1501, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int SND_FX_Feedback = 16;
+int i_PLAN_liste_des_SF[31] = (1260, 1261, 1262, 1262, 1263, 1263, 1264, 1265, 1266, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x6F6C
+float SND_FX_Pourcentage = 0.6000000238418579;
+int des_triche_ent_status = 3;
+float sfx_SC_spectre = 0.4000000059604645;
+int SND_FX_Mode = 8;
+color i_Ambiant = 0xFF1D3943;  // flags 0x6E61
+color i_Ambiant2 = 0xFF273C47;
+int i_disable_throttle_toggle = 1;
+object des_triche_aircraft_dock = "ES_MDisk_Dock_03_11.gao";  // ES_MDisk_Dock_03_11.gao = 0x10004739
+int WTR_activation = 1;
+color WTR_bottom_color = 0x0009151B;  // flags 0x6168
+int SL_triche_domz_status = 2;
+int SND_FX_Delay = 320;
+int SL_triche_peyj_status = 2;
+object o_PLAN_liste_des_zones[31] = ("DEC_3_11_route.gao", "WP_CarteChangeEtage_1-1-0.gao", "WP_CarteChangePiece_3.gao", "WP_CarteChangePiece_3_4.gao", "WP_CarteChangePiece_3_4.gao", "WP_carteChangePiece_4.gao", "WP_CarteChangePiece_5.gao", "ZONE_OT_2H.gao", "MAP_Sortie.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // DEC_3_11_route.gao = 0xDF000DDB; WP_CarteChangeEtage_1-1-0.gao = 0x490266D9; WP_CarteChangePiece_3.gao = 0x490266DC; WP_CarteChangePiece_3_4.gao = 0x490266DD; WP_carteChangePiece_4.gao = 0x490266DE; WP_CarteChangePiece_5.gao = 0x490266DF; ZONE_OT_2H.gao = 0x10003BD5; MAP_Sortie.gao = 0x10003EBD
+saveal reinit int des_numero_de_l_entree = 2;  // flags 0x0078
+int SL_triche_aircraft_status = 1;
+int sfx_SC = 1;
+int des_triche_aircraft_passenger = 258;
+float sfx_Fog_near = 0.6700000166893005;
+int des_triche_peyj_status = 2;  // flags 0x6F69
+float sfx_brightness = 0.5899999737739563;
+float sfx_Fog_far = 2.815000057220459;

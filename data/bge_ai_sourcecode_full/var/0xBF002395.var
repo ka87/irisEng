@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_wp_2_sortie_sally = "Cine__AFX_Manadger.gao";  // flags 0x6527; Cine__AFX_Manadger.gao = 0xBF00236F
+int des_WP_2_entree;  // flags 0x554F
+int des_GFX;  // flags 0x20E9
+float des_f_time_transfert = 5.0;  // flags 0x656C
+object o_wp_1 = "Cine_IA_ascenseur.gao";  // flags 0x6769; Cine_IA_ascenseur.gao = 0xBF002392
+object o_wp_2 = "Cine__AFX_Manadger.gao";  // Cine__AFX_Manadger.gao = 0xBF00236F

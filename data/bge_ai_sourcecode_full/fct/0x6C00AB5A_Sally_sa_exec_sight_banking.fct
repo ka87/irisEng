@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_angle;
+float tf_angleZ;
+vector tv_new_banking;
+vector tv_normal_horizon;
+float t_dt;
+float tf_speed;
+vector tv_SpeedVector;
+float tf_SpeedVector_Norm;
+
+f_sight_speedup = MATH_FloatBlend(f_sight_speedup, 3.0, 5.0 * TIME_GetDt());
+if (i_d2_use_joy_sight && !ACT_CustomBitTest(128))
+{
+    t_dt = TIME_GetDt() * 30;
+    tv_SpeedVector = DYN_SpeedGetVector();
+    tv_SpeedVector.z = 0;
+    tf_SpeedVector_Norm = MATH_VecNorm(tv_SpeedVector);
+    if (MATH_VecNull(v_joy_vector_blend))
+    {
+        tf_angle = 0;
+    }
+    else
+    {
+        tf_angle = MATH_VecAngle(OBJ_SightGet(), v_joy_vector_blend, cvector(0, 0, 1));
+    }
+    f_rot_coef = MATH_FloatBlend(f_rot_coef, 1.0, 5.0 * TIME_GetDt());
+    if (i_sally_arret != 1)
+    {
+        OBJ_SightGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_joy_vector_blend, f_sight_speedup * MATH_FloatLimit(tf_SpeedVector_Norm, 3.0, 4.5) * 0.03 * t_dt), OBJ_BankingGet());
+    }
+    else
+    {
+        tf_angleZ = MATH_FloatMin(@"GST_Global.gao" f_joy_norm / 3.5, MATH_AbsFloat(tf_angle)) * MATH_FloatSign(tf_angle);  // GST_Global.gao = 0x710047BC
+        tf_angleZ *= 0.9;
+        OBJ_RotateLocalZ(tf_angleZ * (TIME_GetDt() * 30.0 * f_rot_coef));
+    }
+    if (tf_SpeedVector_Norm > 2.5)
+    {
+        tf_speed = tf_SpeedVector_Norm / 27.5;
+        tf_angle = MATH_FloatLimit(tf_angle * tf_speed / 0.785398, -tf_speed, tf_speed);  // gold's constant; pi/4 rounded, not the nearest float
+        tv_normal_horizon = OBJ_HorizonGet() * MATH_FloatSign(tf_angle);
+        tv_normal_horizon.z = 0;
+        tv_new_banking = MATH_VecBlendRotate(cvector(0, 0, 1), tv_normal_horizon, MATH_AbsFloat(tf_angle));
+        OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 0.125 * t_dt));
+    }
+    else
+    {
+        OBJ_BankingGeneralSet(OBJ_SightGet(), MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), 0.25 * t_dt));
+    }
+}

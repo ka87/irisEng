@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x3DC8; _PJ_Sally.gao = 0x71003F5A
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xBE0B; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_interdire_en_fight;  // flags 0xBE51
+object des_pos_target = "FIGHT_Sarko_Dest2.gao";  // flags 0xBDE0; FIGHT_Sarko_Dest2.gao = 0x9E006307
+int des_entree_cine_auto;  // flags 0xBC2E
+int des_mode_checkpoint = 1;  // flags 0x3E11
+object des_pos_camera = "CAM_CP.gao";  // flags 0x3E6B; CAM_CP.gao = 0x3D002DEF
+int des_numero_de_l_entree = 101;  // flags 0xBE6B
+object des_pos_sally = "ES_CheckPointHaut.gao";  // flags 0x3E56; ES_CheckPointHaut.gao = 0x3D002D6C
+object des_pos_peyj = "WP_Gamin_Tentacule_Target.gao";  // flags 0x3E87; WP_Gamin_Tentacule_Target.gao = 0x26002914
+int i_lance_checkpoint_meme_en_fi = 1;

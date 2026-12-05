@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_light_near = 2.0;
+int des_halo_mode = 1;
+float des_f_extraction = 0.05000000074505806;
+float des_f_freq = 1.0;
+float des_f_light_far = 3.0;
+color des_c_color_ON_1 = 0x00000028;
+color des_c_color_ON_2 = 0x000014FF;

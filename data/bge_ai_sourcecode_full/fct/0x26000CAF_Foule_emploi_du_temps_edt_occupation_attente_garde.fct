@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bad;
+int ti_ok;
+object to_perso;
+
+ACT_ActionSet(0);
+if (@o_old_capa_wp OBJ_CapaTest(32768))
+{
+    @o_old_capa_wp OBJ_CapaSet(0, -1);
+    during (8)
+    {
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_old_capa_wp OBJ_SightGet(), 3 * TIME_GetDt()), cvector(0, 0, 1));
+    }
+    i_occup_cherche_nouvelle_dest = 1;
+    ti_bad = ARR_ObjSearch(ao_occup_garde_random[0], i_occup_garde_random, o_occupation_dest);
+    ti_ok = MATH_RandInt(0, i_occup_garde_random);
+    to_perso = ao_occup_garde_random[ti_ok];
+    while (ti_ok == ti_bad || (@to_perso OBJ_CapaTest(8192) && @to_perso OBJ_CapaGet()))
+    {
+        ti_ok = MATH_RandInt(0, i_occup_garde_random);
+        to_perso = ao_occup_garde_random[ti_ok];
+    }
+    o_nearest = ao_occup_garde_random[ti_ok];
+    o_nearest = ao_occup_garde_random[ti_ok];
+}
+else
+{
+    @o_old_capa_wp OBJ_CapaSet(0, -1);
+    meta (1)
+    {
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_old_capa_wp OBJ_SightGet(), 3 * TIME_GetDt()), cvector(0, 0, 1));
+    }
+}

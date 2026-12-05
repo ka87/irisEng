@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_sally_invisible;
+
+if (!OBJ_FlagsIdentityTest(131072))
+{
+    ti_flag_sally_invisible = 0;
+    if (@"_PJ_Sally.gao" OBJ_FlagsControlGet() & (2097152 + 131072))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        ti_flag_sally_invisible = 1;
+    }
+    else
+    {
+        if (@"_PJ_Sally.gao" OBJ_FlagsStatusGet() & 4)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            ti_flag_sally_invisible = 1;
+        }
+    }
+    if (ti_flag_sally_invisible)
+    {
+        AI_Execute("SFX_Secundo_SFX_Secundo_Manager");  // SFX_Secundo_SFX_Secundo_Manager = 0x720054F5
+    }
+    returntrack;
+}
+i_flag_move_done = 0;
+if (f_time_death && TIME_Elapsed(f_time_death, 0.5))
+{
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+    AI_CBDel("_PJ_Sally.gao", 2, "SFX_Secundo_SFX_Secundo_exec_afterrec");  // SFX_Secundo_SFX_Secundo_exec_afterrec = 0x720054F7; _PJ_Sally.gao = 0x71003F5A
+    AI_CBDel("_PJ_Sally.gao", 3, "SFX_Secundo_SFX_Secundo_exec_afterblend");  // SFX_Secundo_SFX_Secundo_exec_afterblend = 0x720054EF; _PJ_Sally.gao = 0x71003F5A
+    AI_TrackChange(0, "SFX_Secundo_SFX_Secundo_Destroy");  // SFX_Secundo_SFX_Secundo_Destroy = 0x2600345C
+    returntrack;
+}
+if (@"_PJ_Sally.gao" OBJ_FlagsControlGet() & (2097152 + 131072))  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_Execute("SFX_Secundo_SFX_Secundo_exec_afterblend");
+    if (!f_time_death && OBJ_SqrDistHorz("_PJ_Sally.gao") < 1.0)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        f_time_death = TIME_Get();
+    }
+}

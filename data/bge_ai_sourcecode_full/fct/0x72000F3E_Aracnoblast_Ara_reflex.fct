@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sound_instance;
+
+if (i_flag_play_paf_sound)
+{
+    ti_sound_instance = SND_Request(7, 402653184 + 128);
+    @des_o_aircraft SND_Play(ti_sound_instance);
+}
+i_flag_play_paf_sound = 0;
+if (ACT_ActionGet() == 1 && !ACT_ActionIsTransition() || i_current_mode == 3)
+{
+    DYN_FrictionSet(0);
+}
+else
+{
+    DYN_FrictionSet(des_f_interception_friction);
+}
+v_me_to_aircraft = @des_o_aircraft OBJ_PosGet() - OBJ_PosGet();
+v_me_to_aircraft.z = 0;
+AI_Execute("Aracnoblast_Ara_exec_get_my_pos");  // Aracnoblast_Ara_exec_get_my_pos = 0x72000F7A
+AI_Execute("Aracnoblast_Ara_exec_get_aircraft_pos");  // Aracnoblast_Ara_exec_get_aircraft_pos = 0x72000F78

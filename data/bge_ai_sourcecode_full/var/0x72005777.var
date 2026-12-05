@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+// declaration order: 1 25 18 26 10 15 19 21 24 27 11 13 5 7 28 29 4 8 14 16 6 22 17 20 23 9 12 2 3
+
+int des_SF_desactivation;
+object des_snap_actor;
+int des_bone_index = -1;
+object des_o_BV;
+object des_mat_gao;
+int des_mat_1;
+int des_mat_2 = -1;
+int des_mat_3 = -1;
+int des_mat_4 = -1;
+int des_particules_buffer = 100;
+float des_f_time_phase_1 = 2.0;
+float des_f_time_phase_2 = 0.5;
+vector des_v_friction;
+float des_f_gravity = -1.5;
+float des_f_wind;
+color des_c_1st_color = 0x20C09090;
+color des_c_2nd_color = 0x40C09090;
+color des_c_3rd_color;
+float des_f_growing_speed_min = 0.15000000596046448;
+float des_f_growing_speed_max = 0.30000001192092896;
+float des_f_growing_speed_friction = 0.0010000000474974513;
+float des_f_time_random = 0.5;
+float des_f_gen_rate_ON = 0.029999999329447746;
+float des_f_ON_size_min = 0.07999999821186066;
+float des_f_ON_size_max = 0.1599999964237213;
+float des_f_ON_speed_min = 2.0;
+float des_f_ON_speed_max = 3.0;
+private int GFX = -1;
+private object o_bone;
+
+function track0 = "SFX_Arrose_SFX_Arrose_init";  // SFX_Arrose_SFX_Arrose_init = 0x72005774

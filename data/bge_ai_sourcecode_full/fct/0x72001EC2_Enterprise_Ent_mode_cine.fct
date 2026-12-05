@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 0;
+    DYN_Off();
+    COL_ColSetActivationSet(0, 1 + 16);
+    COL_ColMapActivationSet(0, -1);
+    i_flag_disable_cam = 1;
+    @"GST_Global.gao" v_reticule_visee = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+    for (local_int_0 = 0; local_int_0 < @"GST_Global.gao" i_selected_target_nb; local_int_0++)
+    {
+        @"GST_Global.gao" o_selected_target[local_int_0] = 0;
+    }
+    @"GST_Global.gao" i_selected_target_nb = 0;
+    @"GST_Global.gao" i_reticule_on = 0;
+    @o_visual OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+    if (@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(256))  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    {
+        @"GST_Board_panel.gao" OBJ_CapaSet(1024, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    }
+}
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+if (@"univers.oin" world_ID == 170)  // univers.oin = 0x71003FF9
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+}
+if (f_Z_ground != -100000000000000.0)
+{
+    f_engine_traction = OBJ_PosGet().z - f_Z_ground;
+    f_engine_traction = MATH_FloatMin(f_engine_traction, 10);
+    f_engine_traction /= 10;
+    f_speed_max = 1;
+}
+else
+{
+    f_engine_traction = 2;
+    f_speed_max = 1;
+}
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))
+{
+    v_last_speed = cvector(0, 0, -2.5);
+}
+else
+{
+    v_last_speed = cvector(0, 0, -1.5);
+}

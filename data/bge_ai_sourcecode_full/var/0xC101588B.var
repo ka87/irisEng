@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object switch_condition_ouverture = "OBJ_06_02_armoire_Mdisk12_code.gao";  // OBJ_06_02_armoire_Mdisk12_code.gao = 0xC1015893

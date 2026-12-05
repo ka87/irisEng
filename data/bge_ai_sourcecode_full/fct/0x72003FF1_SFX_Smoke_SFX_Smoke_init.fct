@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (des_i_sf_jesuisla)
+{
+    if (des_i_sf_jesuisla > 0)
+    {
+        if (des_i_sf_jesuisla >= 10000)
+        {
+            ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (!ti_sf)
+    {
+        OBJ_Destroy();
+    }
+}
+o_me = OBJ_Me();
+if (des_o_BV == 0)
+{
+    des_o_BV = o_me;
+}
+if (des_mat_gao == 0)
+{
+    des_mat_gao = o_me;
+}
+AI_TrackCurChangeNow("SFX_Smoke_SFX_Smoke_comportement");  // SFX_Smoke_SFX_Smoke_comportement = 0x72003FEB

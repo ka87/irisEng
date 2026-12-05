@@ -1,0 +1,96 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 87 model variable(s)
+
+// declaration order: 74 15 54 55 60 61 79 32 80 86 69 49 23 81 50 42 4 33 37 20 16 21 5 27 51 43 6 17 28 62 7 8 70 9 29 82 75 63 34 64 44 18 87 83 71 10 11 19 65 56 22 38 76 57 1 45 52 12 66 53 84 85 72 24 13 2 30 35 14 77 25 26 46 78 67 58 39 47 73 3 68 31 40 59 41 48 36
+
+int des_i_type;  // flags 0x0002
+int des_i_decors;  // flags 0x0002
+int des_i_generator;  // flags 0x0002
+int des_i_specialflag;
+vector des_v_offset_rayon;  // flags 0x0008
+object des_o_Wall_GAO;
+object des_o_follow_dest;
+int des_i_orientation;  // flags 0x0002
+int des_i_sf_peut_exploser;
+float des_f_sf_time = 1.0;
+int des_puissance = 4;  // flags 0x0002
+int des_i_forcelum = 1;  // flags 0x0002
+int des_i_forcechaleur = 1;  // flags 0x0002
+int des_i_forceelec = 1;  // flags 0x0002
+int des_i_forceinerte = 1;  // flags 0x0002
+int des_i_force_axe_recul;  // flags 0x0002
+float des_f_epaisseur_faisceau = 0.699999988079071;
+float des_f_maxlen = 100.0;
+float des_f_radius = 0.30000001192092896;
+float des_i_samples = 3.0;
+object des_o_gaomat;  // flags 0x0008
+int des_i_submat = 3;  // flags 0x0008
+int des_i_submat_halo;
+int des_i_detect_all;  // flags 0x0002
+int des_i_detect_ai = 1;  // flags 0x0002
+int des_i_detect_meca = 1;  // flags 0x0002
+int des_i_detect_anim = 1;  // flags 0x0002
+float f_first_wait = 0.10000000149011612;  // flags 0x0008
+int des_i_move;  // flags 0x0002
+float des_f_angletoler = 0.003000000026077032;
+float des_f_step = 0.5;
+object des_o_linked;
+int des_i_backface = 1;  // flags 0x0002
+int des_i_transfert_auto = 1;  // flags 0x0002
+int des_i_numdest;  // flags 0x0008
+object des_ao_dest[20];  // flags 0x0008
+float des_af_angletoler[20];
+int des_i_canreflect;  // flags 0x0002
+object des_o_const_gao;  // flags 0x0008
+object des_o_const_gao1;  // flags 0x0008
+color des_c_const_base;
+color des_c_const_allum;
+int des_i_halo = 1;  // flags 0x0006
+int des_i_spark;  // flags 0x0002
+int des_i_alone;  // flags 0x0002
+vector des_v_offset;
+color des_color_1 = 0xFFF4D5AD;
+color des_color_2 = 0xFFF4D5AD;
+int des_mouvement;  // flags 0x0002
+float des_f_amplitude = 1.0;
+private vector v_init_pos;
+private color c_current_color;
+private int i_GFX;
+private int i_oldGFX;
+private int i_baseGFX;
+private int i_islighted;
+private int i_ideclaire;
+private vector v_entering;
+private message msg;
+private int i_idspark[2];
+private int i_idhalo[2];
+private vector v_destpos;
+private vector v_dir;
+private int detruit_moi;
+private int i_request_play = -1;  // flags 0x0009
+private object o_snd_cur_target;  // flags 0x0009
+private object o_snd_old_target;  // flags 0x0009
+private int i_snd_cur_mat = -1;  // flags 0x0009
+private float f_paf_time;  // flags 0x0009
+private int i_do_not_destroy_sound;  // flags 0x000B
+float f_snd_dist_nosound = 13.0;  // flags 0x0008
+int f_freq_additionnelle_pour_dep;  // flags 0x0008
+private int i_snd_flag;  // flags 0x0003
+private int i_snd_lumiere_loop = -1;
+private int i_snd_prisme_loop = -1;
+private int i_flag_ON;
+private int i_flag_1st_trame = 10;
+private int i_sndGFX = -1;
+float i_coef_de_best_sight = 150.0;
+private int i_paf_one_time;
+private float f_ray_lenght = 100000000376832.0;
+private int GFX_Halo = -1;
+private float GFX_Halo_Size = -1.0;
+float t_time_spark;
+float t_delay_spark;
+int spark;
+int i_je_paf_le_milit = 1;  // flags 0x000A
+
+function track0 = "mirror_mirror_init";  // mirror_mirror_init = 0x5B0002AE

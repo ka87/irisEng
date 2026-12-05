@@ -1,0 +1,126 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_camera;
+
+if (@"univers.oin" o_course_manager)  // univers.oin = 0x71003FF9
+{
+    v_speed.x = 0.0;
+    v_speed.y = 0.0;
+    DYN_SpeedSetVector(v_speed);
+    f_speed = DYN_SpeedGet();
+    if (i_camera_mode == 0)
+    {
+        i_last_camera_mode = 0;
+    }
+    else
+    {
+        i_camera_mode = 0;
+    }
+    f_time_start_course = TIME_Get();
+    if (f_cam_courrse_start_time == -100000000000000.0)
+    {
+        f_cam_courrse_start_time = TIME_Get();
+    }
+    if (des_i_mode)
+    {
+        if (TIME_Elapsed(f_time_vroom, f_delai_vroom))
+        {
+            f_time_vroom = TIME_Get();
+            if (i_flag_vroom)
+            {
+                i_flag_vroom = 0;
+                f_delai_vroom = 0.2;
+            }
+            else
+            {
+                i_flag_vroom = 1;
+                f_delai_vroom = MATH_RandFloat(0.1, des_f_temps_accel_max);
+            }
+        }
+        return;
+    }
+}
+if (!des_i_mode)
+{
+    if (!i_flag_ES && !i_flag_courant_ok)
+    {
+        pri_f_joy_norm = 0;
+        pri_v_joy_dir = cvector(0, 0, 0);
+        return;
+    }
+    if (i_flag_mode_cine)
+    {
+        if (o_next_wp)
+        {
+            pri_v_joy_dir = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+            pri_v_joy_dir.z = 0;
+            pri_f_joy_norm = MATH_VecNorm(pri_v_joy_dir);
+            if (pri_f_joy_norm)
+            {
+                pri_v_joy_dir /= pri_f_joy_norm;
+            }
+            pri_f_joy_norm = MATH_FloatMin(pri_f_joy_norm, 1.0);
+        }
+        else
+        {
+            pri_f_joy_norm = 0;
+            pri_v_joy_dir = cvector(0, 0, 0);
+        }
+    }
+    else
+    {
+        if (@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128) || i_flag_vue_interne)  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        {
+            pri_v_joy_dir = IO_JoyGetMove();
+            if (!MATH_VecNull(pri_v_joy_dir))
+            {
+                pri_f_joy_norm = MATH_VecNorm(pri_v_joy_dir);
+                pri_f_joy_norm = MATH_FloatMin(pri_f_joy_norm, 1);
+                MATH_VecSetNormalize(pri_v_joy_dir);
+            }
+            else
+            {
+                pri_f_joy_norm = 0;
+                pri_v_joy_dir = cvector(0, 0, 0);
+            }
+        }
+        else
+        {
+            pri_f_joy_norm = @"GST_Global.gao" f_joy_norm;  // GST_Global.gao = 0x710047BC
+            if (pri_f_joy_norm)
+            {
+                pri_f_joy_norm = MATH_FloatMin(pri_f_joy_norm, 1.0);
+                pri_f_joy_norm = pri_f_joy_norm - 0.35 / (1.0 - 0.35);
+                pri_v_joy_dir = @"GST_Global.gao" v_joy_camera;
+                MATH_VecSetNormalize(pri_v_joy_dir);
+            }
+            else
+            {
+                pri_v_joy_dir = cvector(0, 0, 0);
+            }
+        }
+    }
+    return;
+}
+if (des_i_mode == 1)
+{
+    AI_Execute("aircraft_air_exec_pilote_auto");  // aircraft_air_exec_pilote_auto = 0x5E0062CF
+    return;
+}
+if (des_i_mode == 2)
+{
+    AI_Execute("aircraft_air_exec_pilote_course");  // aircraft_air_exec_pilote_course = 0x5E0062D0
+    return;
+}
+if (des_i_mode == 3)
+{
+    AI_Execute("aircraft_air_exec_pilote_poursuite");  // aircraft_air_exec_pilote_poursuite = 0x72000673
+    return;
+}
+if (des_i_mode == 4)
+{
+    AI_Execute("aircraft_air_exec_pilote_poursuite2");  // aircraft_air_exec_pilote_poursuite2 = 0x720007EC
+    return;
+}

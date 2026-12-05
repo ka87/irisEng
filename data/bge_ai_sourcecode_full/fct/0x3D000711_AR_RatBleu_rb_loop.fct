@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+int act;
+
+act = ACT_ActionGet();
+tv_temp = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+if (MATH_VecNorm(tv_temp) < i_distance)
+{
+    if (act != 5)
+    {
+        ACT_ActionSet(5);
+    }
+    else
+    {
+        if (ACT_ActionFinished())
+        {
+            OBJ_FlagInvisibleSet(1);
+        }
+    }
+    time_anim = TIME_Get();
+}
+if (TIME_Elapsed(time_anim, 2 * alea))
+{
+    OBJ_FlagInvisibleSet(0);
+    time_anim = TIME_Get();
+    if (act == 5)
+    {
+        ACT_ActionSet(6);
+    }
+    else
+    {
+        ACT_ActionSet(MATH_RandInt(2, 4));
+    }
+}

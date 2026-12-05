@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int i_MapEtage = 1;
+network des_network = "waylink_NET_Mouette01.gao";  // flags 0x0C21; waylink_NET_Mouette01.gao = 0x3D000A00
+float des_f_speed = 40.0;

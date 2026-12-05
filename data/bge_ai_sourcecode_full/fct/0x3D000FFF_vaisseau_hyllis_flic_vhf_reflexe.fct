@@ -1,0 +1,85 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_speed;
+vector tv_temp;
+vector tv_new_banking;
+vector tv_banking;
+vector tv_zdm_pos;
+vector tv_wp_to_aircraft;
+object to_obj;
+message msg;
+float tf_norm;
+
+if (!i_can_move)
+{
+    return;
+}
+msg = MSG_Get();
+if (msg.msg_id == 37)
+{
+    to_obj = msg.msg_sender;
+    if (to_obj && @to_obj AI_IsModel("<0x720008BD>"))
+    {
+        f_time_last_paf = TIME_Get();
+        i_nb_vu++;
+        i_je_me_barre = 0;
+        i_numpaf++;
+        i_mode_attaque++;
+    }
+}
+to_obj = ANI_CanalObjectGet(0);
+@to_obj OBJ_RotateLocalZ(15 * TIME_GetDt());
+tv_wp_to_aircraft = MATH_VecNormalize(v_pos_togo - OBJ_PosGet());
+tv_wp_to_aircraft = MATH_VecBlendRotate(OBJ_SightGet(), tv_wp_to_aircraft, 3 * TIME_GetDt());
+tv_zdm_pos = OBJ_PosGet();
+tv_temp = v_grav_pos;
+v_grav_pos += v_grav_speed * des_f_air_friction * TIME_GetDt();
+v_grav_pos += cvector(0, 0, des_f_air_gravity) * TIME_GetDt();
+v_grav_pos = v_grav_pos - tv_zdm_pos;
+MATH_VecSetNorm(v_grav_pos, des_f_dist_centre_grav);
+v_grav_pos += tv_zdm_pos;
+v_grav_speed = (v_grav_pos - tv_temp) / TIME_GetDt();
+tv_new_banking = MATH_VecNormalize(tv_zdm_pos - v_grav_pos);
+tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 3 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_wp_to_aircraft, tv_new_banking);
+to_obj = AI_MainActorGet(0);
+tv_temp = OBJ_PosGet() - @to_obj OBJ_PosGet();
+tf_norm = MATH_VecNorm(tv_temp);
+MATH_VecSetNormalize(tv_temp);
+if (tf_norm < 100 && MATH_VecDotProduct(tv_temp, @to_obj OBJ_SightGet()) > 0.4)
+{
+    i_devant = 1;
+    f_temps_devant += TIME_GetDt();
+}
+else
+{
+    i_devant = 0;
+    f_temps_devant = 0;
+}
+if (!i_je_me_barre && TIME_Elapsed(f_time_last_paf, 40))
+{
+    f_time_last_paf = TIME_Get();
+    i_je_me_barre = 1;
+    f_temps_part = TIME_Get();
+    f_time_vu = TIME_Get();
+}
+if (i_devant && !i_je_me_barre)
+{
+    if (f_temps_devant > 3)
+    {
+        tf_norm = MATH_FloatMin(250, @"univers.oin" f_sally_fric);  // univers.oin = 0x71003FF9
+        @"INV_manager.gao" i_Fric2Add = -MATH_FloatMin(@"univers.oin" f_sally_fric, 100.0);  // INV_manager.gao = 0x4900FDB4; univers.oin = 0x71003FF9
+        @"INV_manager.gao" i_FricWithPerso = 12;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_PogneAppearTimeInit = 1;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_PogneAppearTimeFixed = 0.2;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" f_PogneDelay = 0.2;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_OpeningMode = 19;  // INV_manager.gao = 0x4900FDB4
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(0, 256);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_CapaSet(4096, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        i_je_me_barre = 1;
+        f_temps_part = TIME_Get();
+        f_time_vu = TIME_Get();
+    }
+}

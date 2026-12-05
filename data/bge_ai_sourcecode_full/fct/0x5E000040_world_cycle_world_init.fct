@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (2718 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+if (2789 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+}
+if (des_o_moon_light && des_o_moon)
+{
+    v_rel_lune_lgt = @des_o_moon_light OBJ_PosGet() - @des_o_moon OBJ_PosGet();
+    v_rel_lune_lgt = @des_o_moon MATH_VecGlobalToLocal(v_rel_lune_lgt);
+}
+if (des_o_desactivate)
+{
+    @des_o_desactivate OBJ_FlagInactiveSet(1);
+}
+if (des_standard_world_cycle)
+{
+    if (des_copy_all_but_colors)
+    {
+        des_i_numplanete = @des_standard_world_cycle des_i_numplanete;
+        des_o_teleport = @des_standard_world_cycle des_o_teleport;
+        des_o_env = @des_standard_world_cycle des_o_env;
+        des_o_sun = @des_standard_world_cycle des_o_sun;
+        des_o_moon = @des_standard_world_cycle des_o_moon;
+        des_o_moon_light = @des_standard_world_cycle des_o_moon_light;
+        des_o_moon_rayon = @des_standard_world_cycle des_o_moon_rayon;
+        des_o_fog = @des_standard_world_cycle des_o_fog;
+        des_o_sky = @des_standard_world_cycle des_o_sky;
+        des_v_center_world = @des_standard_world_cycle des_v_center_world;
+        des_f_distance = @des_standard_world_cycle des_f_distance;
+        des_f_Z_jour = @des_standard_world_cycle des_f_Z_jour;
+        des_f_Z_lever = @des_standard_world_cycle des_f_Z_lever;
+        des_f_Z_aurore = @des_standard_world_cycle des_f_Z_aurore;
+        des_f_Z_nuit = @des_standard_world_cycle des_f_Z_nuit;
+    }
+    @des_standard_world_cycle OBJ_FlagInactiveSet(1);
+}
+@des_o_env OBJ_RotateLocalZ(@"univers.oin" Planetes_CurRotation[des_i_numplanete]);  // univers.oin = 0x71003FF9
+v_normvais = @des_o_teleport OBJ_PosGet() + des_v_center_world;
+f_firstnorm = MATH_VecNorm(v_normvais);
+AI_TrackCurChangeNow("world_cycle_world_cycle");  // world_cycle_world_cycle = 0x5E000004

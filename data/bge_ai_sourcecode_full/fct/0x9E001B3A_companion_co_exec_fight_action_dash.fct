@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_dash_dest_pos = @o_fight_enemy OBJ_PosGet();
+if (OBJ_FlagsIdentityTest(64))
+{
+    OBJ_Me().des_int2 = (OBJ_Me().des_int2 & 0xFFFFFF00) + (10 & 255);
+}
+v_dash_traction = v_dash_dest_pos - OBJ_PosGet();
+f_time_col_bullrush = 0;
+v_dash_traction.z = 0;
+DYN_FrictionVectorSet(cvector(10.0, 5.0, 0));
+MATH_VecSetNorm(v_dash_traction, 6.0 * 5.0);
+v_dash_BV_Min = BV_MinGet();
+v_dash_BV_Max = BV_MaxGet();
+i_dash_init = 1;
+f_time_delai = TIME_Get();
+if (AI_TrackCurGetNum() != 2)
+{
+    AI_TrackChange(2, "companion_co_action_BullRush");  // companion_co_action_BullRush = 0x9E001B2F
+}
+else
+{
+    AI_TrackCurChangeNow("companion_co_action_BullRush");  // companion_co_action_BullRush = 0x9E001B2F
+}
+returntrack;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3397;  // flags 0x7400
+int des_i_cine_type = 7;  // flags 0x6961
+int des_i_HlpTxt_Interdit = 1;  // flags 0x5F69
+saveal reinit private int des_i_SndMdf_Voix;  // flags 0x0065
+object des_o_actor_zone1 = "CINE_MONTRE_MILI_EVENT.gao";  // CINE_MONTRE_MILI_EVENT.gao = 0xBF003D5B

@@ -1,0 +1,87 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_comp_indice;
+
+if (i_current_mode != 2)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 2;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    OBJ_CapaSet(16, 0);
+    @o_perso_accostage COL_ColMapActivationSet(0, -1);
+    if (o_colmap_sup)
+    {
+        @o_colmap_sup COL_ColMapActivationSet(0, -1);
+    }
+    DYN_FlagsSet(0, 33554432);
+    DYN_ReboundSet(0);
+    COL_ColMapActivationSet(0, -1);
+    COL_ColSetActivationSet(0, 1 + 16 + 2);
+    @"PJ_aircraft_col.gao" OBJ_FlagInactiveSet(0);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_col.gao" COL_ColMapActivationSet(-1, 0);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_helice_G.gao" OBJ_FlagInactiveSet(0);  // PJ_aircraft_helice_G.gao = 0x72002A33
+    @"PJ_aircraft_helice_G.gao" COL_ColMapActivationSet(-1, 0);  // PJ_aircraft_helice_G.gao = 0x72002A33
+    @"PJ_aircraft_helice_D.gao" OBJ_FlagInactiveSet(0);  // PJ_aircraft_helice_D.gao = 0x72002A35
+    @"PJ_aircraft_helice_D.gao" COL_ColMapActivationSet(-1, 0);  // PJ_aircraft_helice_D.gao = 0x72002A35
+    @"_PJ_Sally.gao" OBJ_FlagInactiveSet(0);  // _PJ_Sally.gao = 0x71003F5A
+    @"univers.oin" Perso_ID_status[8] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_passengers_list[10] &= ~(1 << 8);
+    @"_PJ_Sally.gao" OBJ_PosSet(OBJ_PosGet() + (OBJ_SightGet() * 1.3 + cvector(0, 0, 0.5)));  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" COL_StartMatrixSet(@"_PJ_Sally.gao" OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" COL_StartMatrixSet(@"_PJ_Sally.gao" OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" OBJ_SightSet(-OBJ_SightGet());  // _PJ_Sally.gao = 0x71003F5A
+    if (@"_PJ_Sally.gao" OBJ_HierarchyGet())  // _PJ_Sally.gao = 0x71003F5A
+    {
+        @"_PJ_Sally.gao" OBJ_HierarchyReset();  // _PJ_Sally.gao = 0x71003F5A
+    }
+    @"_PJ_Sally.gao" f_joy_norm = 1;  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Camera.gao" current_camera_mode = 0;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" o_followed_actor = "_PJ_Sally.gao";  // _PJ_Camera.gao = 0x71003F56; _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Camera_Target.gao" o_followed_actor1 = "_PJ_Sally.gao";  // _PJ_Camera_Target.gao = 0x35006499; _PJ_Sally.gao = 0x71003F5A
+    i_flag_gen_cam_allowed = 1;
+    i_flag_en_deplacement = 0;
+    if (o_wp_target)
+    {
+        @o_wp_target OBJ_PosSet(OBJ_PosGet() - (OBJ_SightGet() * 5));
+    }
+    else
+    {
+        o_wp_target = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet() - (OBJ_SightGet() * 5));  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+    }
+    for (ti_comp_indice = 0; ti_comp_indice < 5; ti_comp_indice++)
+    {
+        if (!(@"univers.oin" Perso_ID_passengers_list[10] & (1 << ti_comp_indice)))
+        {
+            if ((@"univers.oin" Perso_ID_world_ID[ti_comp_indice] == @"univers.oin" world_ID && @"univers.oin" Perso_ID_status[ti_comp_indice] == 4) || @"univers.oin" Perso_ID_status[ti_comp_indice] == 0)
+            {
+                o_companion = @"univers.oin" Perso_ID_actor[ti_comp_indice];
+                if (o_companion)
+                {
+                    local_message_4.msg_id = 6;
+                    local_message_4.msg_int1 = 1;
+                    local_message_4.msg_int2 = 0;
+                    local_message_4.msg_float1 = 3;
+                    local_message_4.msg_float2 = 1000;
+                    local_message_4.msg_vec1 = @o_wp_target OBJ_PosGet();
+                    local_message_4.msg_vec2 = cvector(0, 0, 0);
+                    local_message_4.msg_sender = OBJ_Me();
+                    local_message_4.msg_gao = o_wp_target;
+                    @o_companion MSG_Send(local_message_4);
+                }
+            }
+        }
+    }
+    @"GST_Global.gao" o_joy_acteur = o_wp_target;  // GST_Global.gao = 0x710047BC
+    i_disable_save_ON = 1;
+    @"INV_manager.gao" i_SaveDisable = 1;  // INV_manager.gao = 0x4900FDB4
+    @"GST_Global.gao" i_CheckpointDesable = 1;
+    i_flag_phare_allume = 0;
+    i_flag_perso_on_aircraft = 0;
+    nbr_of_actor_on_air = 0;
+    i_flag_debarquement_done = 0;
+    OBJ_CapaSet(0, 128);
+}
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(4096, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97

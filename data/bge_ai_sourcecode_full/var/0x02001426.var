@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+private int des_triche_aircraft_status = 1;  // flags 0x0005
+private color WTR_water_color = 0x00124D42;  // flags 0x000B
+save int SND_stereo_souffle;  // flags 0x0012
+save color WTR_sky_color = 0x00103040;  // flags 0x0018
+save int des_triche_xb26_status = 2;  // flags 0x001E
+reinit int des_SF_a_mettre_a_1[10] = (42, 92, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0024
+reinit private int SND_FX_Feedback = 16;  // flags 0x002D
+save reinit private int i_PLAN_liste_des_SF[31] = (1267, 1268, 1269, 1270, 1271, 1274, 1275, 1272, 1273, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0039
+saveal private float SND_FX_Pourcentage = 0.6399999856948853;  // flags 0x004B
+saveal reinit private int SND_FX_Mode = 8;  // flags 0x0061
+saveal reinit color i_Ambiant = 0xFF184B5A;  // flags 0x006E
+saveal reinit color i_Ambiant2 = 0xFF1B5768;  // flags 0x0074
+int i_disable_throttle_toggle = 1;  // flags 0x0080
+int WTR_activation = 1;  // flags 0x0086
+color WTR_bottom_color = 0x000A151B;  // flags 0x008C
+save int des_triche_xb27_status = 2;  // flags 0x009A
+reinit int SND_FX_Delay = 320;  // flags 0x00A0
+reinit object o_PLAN_liste_des_zones[31] = ("SCT_Porte_1_2.gao", "WP_CarteChangePiece_9.gao", "WP_CarteChangeEtage_9-0-1.gao", "WP_CarteChangePiece_11.gao", "WP_CarteChangeEtage_11-0-1.gao", "WP_CarteChangeEtage_11-0-1.gao", "WP_CarteChangePiece_16.gao", "WP_CarteChangePiece_13.gao", "DEC_3_12_ZSecret.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x00AC; SCT_Porte_1_2.gao = 0x8F002629; WP_CarteChangePiece_9.gao = 0x490266E2; WP_CarteChangeEtage_9-0-1.gao = 0x490266E3; WP_CarteChangePiece_11.gao = 0x02003408; WP_CarteChangeEtage_11-0-1.gao = 0x490266E6; WP_CarteChangePiece_16.gao = 0x0200340C; WP_CarteChangePiece_13.gao = 0x02003409; DEC_3_12_ZSecret.gao = 0xDF000CCA
+save reinit int des_numero_de_l_entree = 3;  // flags 0x00B6
+save reinit int des_triche_aircraft_passenger = 258;  // flags 0x00BC
+saveal private float sfx_Fog_near = 0.4000000059604645;  // flags 0x00CF
+saveal private int des_triche_peyj_status = 2;  // flags 0x00D5
+int des_triche_xb25_status = 2;

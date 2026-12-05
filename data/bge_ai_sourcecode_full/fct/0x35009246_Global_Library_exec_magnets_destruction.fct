@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_index = 0;
+while (i_index < i_nombre_magnets)
+{
+    @ao_magnets[i_index] OBJ_Destroy();
+    i_index++;
+}

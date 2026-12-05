@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+v_last_pos = OBJ_PosGet();
+AI_CBAdd(OBJ_Me(), 2, "SFX_Comete_SFX_Comete_comp");  // SFX_Comete_SFX_Comete_comp = 0x720046D6
+if (OBJ_FlagsIdentityTest(0x4000))
+{
+    AI_CBAdd(OBJ_Me(), 0, "SFX_Comete_SFX_BeforeD");  // SFX_Comete_SFX_BeforeD = 0x3500BCCD
+    AI_CBAdd(OBJ_Me(), 1, "SFX_Comete_SFX_AfterD");  // SFX_Comete_SFX_AfterD = 0x3500BCCC
+}
+AI_TrackCurStop();

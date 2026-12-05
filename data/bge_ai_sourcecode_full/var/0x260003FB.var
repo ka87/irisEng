@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 5 8 2 3 4 6 7 1
+
+float f_delai_min = 1.0;
+float f_delai_max = 3.0;
+int i_sound_min;
+int i_sound_max = 2;
+float i_sound_vol_min;
+float i_sound_vol_max;
+int i_col_bv;  // flags 0x0002
+object o_acteur_actif;
+
+function track2 = "SND_RandomPlay_SRP_go";  // SND_RandomPlay_SRP_go = 0x260003FA

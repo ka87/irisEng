@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 3 7 6 8 4 5 1 2
+
+object acteur_a_detecter;
+int SF_activation;
+int fait_l_inverse_aussi;  // flags 0x0002
+int i_active_ou_desactive = 1;  // flags 0x0002
+object object_a_activer[5];
+int rend_invisible_aussi;  // flags 0x0002
+private int i_done_off;  // flags 0x0003
+private int i_done_on;  // flags 0x0003
+
+function track2 = "Capa_SF_Active_Desactive_csad_detect";  // Capa_SF_Active_Desactive_csad_detect = 0x9E0040DE

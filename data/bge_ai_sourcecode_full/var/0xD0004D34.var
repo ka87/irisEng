@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_actor_capa1 = "_PJ_Camera_Speciale.gao";  // flags 0xFFFF; _PJ_Camera_Speciale.gao = 0x9E0007E2
+int des_i_capa_test1 = 128;  // flags 0xFFFF
+object des_o_actor_zone1 = "WP_active_SF.gao";  // flags 0xFFFF; WP_active_SF.gao = 0xD0004D33
+float des_f_aire_visibilite = 1.0;  // flags 0xFFFF
+int des_i_ripley = 2;  // flags 0xFFFF
+object des_o_actor_visible1 = "WP_test.gao";  // flags 0xFFFF; WP_test.gao = 0xD0004D37
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

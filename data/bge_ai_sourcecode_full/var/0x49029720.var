@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_etage_cote_nonvert = 3;  // flags 0x4120
+int i_etage_cote_vert = 4;

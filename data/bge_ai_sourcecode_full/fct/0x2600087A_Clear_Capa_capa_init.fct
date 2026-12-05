@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(i_AI_prio);
+f_time = TIME_Get() - f_capa_duree;
+if ((@"univers.oin" world_ID == 180 || @"univers.oin" world_ID == 192) && !des_f_halo_size)  // univers.oin = 0x71003FF9
+{
+    des_f_halo_size = 2.0;
+}
+AI_TrackCurChange("Clear_Capa_capa_go");  // Clear_Capa_capa_go = 0x26000879

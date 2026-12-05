@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_n;
+color tc_col;
+int ti_i;
+int ti_unused;      // the chunk's pool is 16 bytes and only three locals are
+                    // used; the fourth is declared and never read
+
+ti_n = 7;
+f_EffectValue -= TIME_GetDt() * 10;
+if (f_EffectValue < 0)
+{
+    f_EffectValue = 0;
+}
+tc_col = COLOR_Blend(0xFFFFFFFF, 0, f_EffectValue);
+ti_i = 0;
+while (ti_i < ti_n)
+{
+    OBJ_TextColorSet(ti_i + 6, 0, -1, tc_col);
+    ti_i++;
+}

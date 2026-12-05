@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_course_num = 2;  // flags 0x40A0
+object des_target_ES = "ESS_14_in.gao";  // ESS_14_in.gao = 0x3D00432E
+object des_perle = "OBJ_perle_recompense_3.gao";  // OBJ_perle_recompense_3.gao = 0x72005DFF

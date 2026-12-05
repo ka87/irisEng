@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_mode = 2;  // flags 0x3EC8
+int des_i_cut_always = 1;  // flags 0x3EFE
+float des_f_idealdist = 7.0;  // flags 0x3EFE
+int des_i_user_to_mario;  // flags 0x3EFE
+object des_o_actor_followed = "_PJ_Sally.gao";  // flags 0x3EFE; _PJ_Sally.gao = 0x71003F5A
+int des_i_cut_enter = 1;
+int des_i_user_cut = 1;

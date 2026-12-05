@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_o_BV_zone = "ZON_PNJ_Vorax.gao";  // ZON_PNJ_Vorax.gao = 0x0200795A
+int des_i_sf_present = 2253;
+float des_f_attack_speed = 12.0;
+object des_o_COL_MODEL = "PNJ_Crochax_COL.gao";  // PNJ_Crochax_COL.gao = 0x72004837
+float des_angle_plug_axis = 0.800000011920929;
+int des_i_mapetage = 2;
+float f_energie_courante = 40.0;
+int des_difficulte = 1;
+int des_SF_mort = 2419;
+float f_energie_max = 40.0;
+object des_o_wp_of_net = "NET_Crochax_03.gao";  // NET_Crochax_03.gao = 0x3D000274
+object des_o_BV_detect_zone = "CAM_Fight_Crochax.gao";  // CAM_Fight_Crochax.gao = 0x3D00025F
+float des_f_taille = 0.4000000059604645;

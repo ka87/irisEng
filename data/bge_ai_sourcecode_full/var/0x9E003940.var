@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 4 1 3 2
+
+int des_i_force_paf = 1;  // flags 0x000A
+int des_i_compagnon;  // flags 0x000A
+int des_i_Indice_texte;  // flags 0x0008
+private object o_acteur_text;
+
+function track2 = "Detect_o_PAF_dop_init";  // Detect_o_PAF_dop_init = 0x9E00393F

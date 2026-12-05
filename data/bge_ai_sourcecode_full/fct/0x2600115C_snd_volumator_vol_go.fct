@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_perso;
+float tf_speed;
+float tf_voladd;
+
+to_perso = AI_MainActorGet(0);
+if (OBJ_SqrDist(to_perso) < f_dist_max)
+{
+    if (i_req_snd == -1)
+    {
+        SND_MdFPlay(0);
+        i_req_snd = SND_MdFInstanceGet(0);
+    }
+    tf_speed = @to_perso DYN_SpeedGet();
+    if (f_speed_min < tf_speed)
+    {
+        tf_voladd = (tf_speed - f_speed_min) * f_vol_speed_coef;
+    }
+    else
+    {
+        tf_voladd = 0;
+    }
+    SND_VolSet(i_req_snd, f_vol_min + tf_voladd);
+}
+else
+{
+    if (i_req_snd != -1)
+    {
+        SND_MdFStop(0);
+        i_req_snd = -1;
+    }
+}

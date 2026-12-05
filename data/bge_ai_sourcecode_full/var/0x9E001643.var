@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 72 model variable(s)
+
+// declaration order: 3 25 14 35 40 41 70 58 26 60 66 48 31 32 38 67 6 7 71 59 49 15 42 68 21 33 4 27 50 61 44 36 62 51 28 16 17 45 63 1 11 8 46 9 22 64 52 10 18 53 43 12 5 19 54 69 29 34 23 55 72 37 47 20 65 56 57 13 39 2 30 24
+
+int des_i_on;  // flags 0x000A
+float des_f_time_on;  // flags 0x0008
+int des_i_carte_d_access;  // flags 0x000A
+int des_SF_on_off;  // flags 0x0008
+object des_o_target;
+int des_generer_un_magnet = 1;  // flags 0x000A
+int i_change_item;  // flags 0x0002
+object o_acteur_capa;
+int i_capa_a_changer = 256;  // flags 0x0002
+object des_o_actor_who_allow_it;  // flags 0x0008
+int i_valide_courant_aussi;  // flags 0x0002
+int des_i_SF_mecanisme_en_fonctio;  // flags 0x0008
+int des_i_interdire_en_fight;  // flags 0x000A
+int i_interdire_si_comp_KO;  // flags 0x000A
+int des_i_SF_acces_a_l_inter;  // flags 0x0008
+object des_o_ascenseur;  // flags 0x0008
+int des_i_etage;  // flags 0x0008
+int des_i_vala_allowed;  // flags 0x0002
+object o_vala_visee;  // flags 0x0008
+private int des_i_acteur_choix;  // flags 0x0009
+float des_f_vala_angle = 180.0;  // flags 0x0008
+float des_f_vala_distmax = 10.0;  // flags 0x0008
+float des_f_agit_distmax = 1.0;  // flags 0x0008
+float des_f_distmax_sally;  // flags 0x0008
+vector v_coup_cul_offset_sol;
+int Interdiction_pendant_fight;  // flags 0x000A
+int des_i_auto;  // flags 0x000A
+private int des_i_action_type;
+int des_i_action_type_peyj = 255;  // flags 0x0002
+int des_i_action_type_mili = 255;  // flags 0x0002
+int des_i_action_type_domz = 255;  // flags 0x0002
+int des_i_action_type_XB = 255;  // flags 0x0002
+float f_delai_attente_apres_action;
+private float des_f_vala_offset_cible;  // flags 0x0009
+private float des_f_vala_angle_belier = 20.0;  // flags 0x0009
+private float des_f_vala_dist_min = 3.0;  // flags 0x0009
+private message m_vala;  // flags 0x0009
+private int i_vala_fini;  // flags 0x000B
+private int i_vala_action_sent;  // flags 0x000B
+private vector v_vala_pos;  // flags 0x0009
+private float f_vala_prio;  // flags 0x0009
+private int ai_action[5];  // flags 0x0009
+private object o_compagnon_qui_agit;  // flags 0x0009
+int i_trigger_on;  // flags 0x000A
+private float f_start_action;
+float des_f_offset_vala = 0.10000000149011612;
+int i_prio_action;  // flags 0x0002
+private object o_magnet;  // flags 0x0009
+private int i_actif;  // flags 0x000B
+private float f_time_actif;  // flags 0x0009
+float des_f_flash_time = 1.0;  // flags 0x0008
+int des_i_flash_nb = 3;  // flags 0x0008
+int des_enterprise_target;  // flags 0x0002
+private color c_base_constante;  // flags 0x0009
+private color c_off_constante;  // flags 0x0009
+private float f_time_flash;  // flags 0x0009
+int des_sound_mode;  // flags 0x000A
+float des_delay_sans_son;
+float des_sound_frequence_countdown = 1.0;
+private float f_time_sound;  // flags 0x0009
+private float f_sound_delay;  // flags 0x0009
+private int i_sound_pulse;
+int des_i_SF_allow_special_text;  // flags 0x0008
+int des_i_sally_text_index = -1;  // flags 0x0008
+int des_i_peyj_text_index = -1;  // flags 0x0008
+int des_i_militaire_text_index = -1;  // flags 0x0008
+private float f_time_last_info;
+int TXT_X2Inter_QdCompagnonAbsent;  // flags 0x0008
+private message m_msg;
+private int i_index_message;
+float offset_z_regard;
+private int i_flag_bip;
+
+function track2 = "Switch_s1_init";  // Switch_s1_init = 0x9E001644

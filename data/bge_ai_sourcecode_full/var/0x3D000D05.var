@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_numzones = 3;  // flags 0x4316
+object des_o_allzones[20] = ("Zone_Raskass_Cite.gao", "Zone_Raskass_Ilot.gao", "Zone_Raskass_Entrepot.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Zone_Raskass_Cite.gao = 0x3D000D14; Zone_Raskass_Ilot.gao = 0x3D000D15; Zone_Raskass_Entrepot.gao = 0x3D000D16

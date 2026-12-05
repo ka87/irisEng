@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_BV_x;
+float tf_BV_y;
+
+if (i_current_mode != 0)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 0;
+    if (o_perso_accostage && @o_perso_accostage OBJ_FlagsIdentityTest(64))
+    {
+        local_object_8 = o_perso_accostage.des_object1;
+        if (local_object_8)
+        {
+            GRID_SetPosAll(0, @local_object_8 OBJ_PosGet());
+        }
+    }
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    i_flag_gen_cam_allowed = 1;
+    i_flag_en_deplacement = 0;
+    i_phase_companion = 0;
+    o_companion = 0;
+    DYN_FlagsSet(0, 33554432);
+    DYN_ReboundSet(0);
+    if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+    {
+        if (i_flag_debarquement_done && OBJ_SqrDist("_PJ_Sally.gao") > 100)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            f_trappe_angle = 0;
+            OBJ_CapaSet(0, 16);
+            @o_trappe OBJ_RestoreInitMatrix();
+            @o_interieur OBJ_FlagInvisibleSet(1);
+            @o_trappe_interieur OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            f_trappe_angle = 1.0;
+            OBJ_CapaSet(16, 0);
+            local_vector_8 = MATH_VecBlend(@o_visual OBJ_SightGet(), -@o_visual OBJ_BankingGet(), 0.7);
+            local_vector_14 = MATH_VecBlend(@o_visual OBJ_BankingGet(), @o_visual OBJ_SightGet(), 0.7);
+            @o_trappe OBJ_RestoreInitMatrix();
+            @o_trappe OBJ_BankingGeneralSet(local_vector_8, local_vector_14);
+            @o_trappe OBJ_PosSet(@o_trappe OBJ_PosGet() + (@o_trappe OBJ_BankingGet() * 1.4));
+            @o_interieur OBJ_FlagInvisibleSet(0);
+            @o_trappe_interieur OBJ_FlagInvisibleSet(0);
+        }
+    }
+    i_flag_phare_allume = 0;
+    if (GFX_Airtrace != -1)
+    {
+        GFX_Del(GFX_Airtrace);
+        GFX_Airtrace = -1;
+    }
+    if (!o_wp_target)
+    {
+        o_wp_target = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet() - (OBJ_SightGet() * 5));  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+    }
+    tf_BV_x = 3 + MATH_AbsFloat(MATH_VecDotProduct(OBJ_HorizonGet(), cvector(0, 1, 0)));
+    tf_BV_y = 3 + MATH_AbsFloat(MATH_VecDotProduct(OBJ_HorizonGet(), cvector(1, 0, 0)));
+    BV_MinSet(cvector(-tf_BV_x, -tf_BV_y, -1));
+    BV_MaxSet(cvector(tf_BV_x, tf_BV_y, 5));
+    OBJ_CapaSet(0, 128);
+}

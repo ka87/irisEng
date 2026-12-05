@@ -1,0 +1,109 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int fade;
+int effect;
+vector joy;
+
+joy = IO_JoyGetMove();
+if (IO_ButtonJustPressed(3))
+{
+    @"INV_manager.gao" SND_Request(7, 128 + 2048);  // INV_manager.gao = 0x4900FDB4
+    GFX_Del(10);
+    fade = GFX_AddSorted(11, 10);
+    GFX_FlagSet(fade, 0, 1);
+    GFX_FlagSet(fade, 2, 1);
+    GFX_MaterialSet(fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(fade, 11100, 0);
+    GFX_Seti(fade, 11101, 0xFF000000);
+    GFX_Setf(fade, 11000, 0);
+    GFX_Setf(fade, 11001, 0.4);
+    GFX_Setf(fade, 11002, 1);
+    GFX_Setf(fade, 11003, 0);
+    GFX_Setf(fade, 11004, 0);
+    TIME_Wait(0.4);
+    @"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" world_ID = @"univers.oin" mdisk_retour_map;  // univers.oin = 0x71003FF9
+    @"univers.oin" world_entrance_ID = @"univers.oin" mdisk_retour_entree;  // univers.oin = 0x71003FF9
+    stop;
+}
+if (animal_new != -1 && IO_ButtonJustPressed(0))
+{
+    f_Timer = 1;
+    for (i = 3; i < 5; i++)
+    {
+        effect = @des_o_Texte OBJ_TextEffectAdd(4, i, 0, -1);
+        @des_o_Texte OBJ_TextEffectSeti(effect, 400, 0xFFFFFFFF);
+        @des_o_Texte OBJ_TextEffectSeti(effect, 401, 0xFF000000);
+        @des_o_Texte OBJ_TextEffectSetf(effect, 450, 0.1);
+    }
+    @des_o_Texte OBJ_TextFlagSet(5, @des_o_Texte OBJ_TextFlagGet(i) & ~1024);  // i is 5 on loop exit
+    effect = @des_o_Texte OBJ_TextEffectAdd(4, 5, 0, -1);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 400, 0xFF000000);
+    @des_o_Texte OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);
+    @des_o_Texte OBJ_TextEffectSetf(effect, 450, 0.1);
+    @des_o_Texte OBJ_TextEffectSetf(effect, 451, 0.1);
+    @"INV_manager.gao" SND_Request(7, 128 + 2048);  // INV_manager.gao = 0x4900FDB4
+    AI_Execute("MDiskAnimaux_Display_Desc");  // MDiskAnimaux_Display_Desc = 0x4901F79A
+    AI_TrackCurChangeNow("MDiskAnimaux_Loop_Grid2Desc");  // MDiskAnimaux_Loop_Grid2Desc = 0x4901F721
+}
+if (MATH_AbsFloat(joy.x) > 0.5)
+{
+    joy_TimerX -= TIME_GetDt();
+    if (joy_TimerX < 0)
+    {
+        @"INV_manager.gao" SND_Request(5, 128 + 2048);  // INV_manager.gao = 0x4900FDB4
+        cursor_X += MATH_FloatSign(joy.x);
+        joy_TimerX = 0.2;
+    }
+}
+else
+{
+    joy_TimerX = 0;
+}
+if (MATH_AbsFloat(joy.y) > 0.5)
+{
+    joy_TimerY -= TIME_GetDt();
+    if (joy_TimerY < 0)
+    {
+        @"INV_manager.gao" SND_Request(5, 128 + 2048);  // INV_manager.gao = 0x4900FDB4
+        cursor_Y -= MATH_FloatSign(joy.y);
+        joy_TimerY = 0.2;
+    }
+}
+else
+{
+    joy_TimerY = 0;
+}
+if (cursor_Y < 0)
+{
+    cursor_Y = 0;
+}
+if (cursor_Y > 6)
+{
+    cursor_Y = 6;
+}
+if (cursor_X < 0)
+{
+    cursor_X = 0;
+}
+if (cursor_X > 7)
+{
+    cursor_X = 7;
+}
+cursor_transX += cursor_X - cursor_transX * 0.2;
+cursor_transY += cursor_Y - cursor_transY * 0.2;
+@des_o_Pelloch OBJ_MorphFactorSet(0, cursor_transX);
+@des_o_Pelloch OBJ_MorphFactorSet(1, cursor_transY);
+if (MATH_VecDistance(cvector(cursor_X, cursor_Y, 0), cvector(cursor_transX, cursor_transY, 0)) < 0.05)
+{
+    animal_new = cursor_Y * 8 + cursor_X;
+    animal_new = des_ai_AnimalsOrder[animal_new];
+}
+else
+{
+    animal_new = -1;
+}
+AI_Execute("MDiskAnimaux_Display_name");  // MDiskAnimaux_Display_name = 0x4901F71F

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_objet_a_tester = "G_OBJ_INTER01.gao";  // G_OBJ_INTER01.gao = 0x10006A1C
+int des_capa_a_tester = 256;
+float des_f_sound_delay = 1.0;
+int des_f_sound_rayon = 10;

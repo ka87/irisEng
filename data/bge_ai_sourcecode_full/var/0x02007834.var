@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private int des_i_look_EJECT = 1;  // flags 0x0065
+object des_o_actor_capa1 = "LD_B_OBJ_Inter_Barriere.gao";  // LD_B_OBJ_Inter_Barriere.gao = 0x02006302
+int des_i_blocage_joy = 1;  // flags 0x6F73
+int des_i_cbit_etat1;  // flags 0x4000
+int des_i_activity_test1 = 1;

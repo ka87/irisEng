@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+i_mort = 1;
+during (4)
+{
+    tv_temp = OBJ_SightGet();
+    tv_temp.z -= 5;
+    MATH_VecSetNorm(tv_temp, 3 * f_inertie_move * TIME_GetDt());
+    OBJ_PosSet(OBJ_PosGet() + tv_temp);
+}
+for (local_int_C = 0; local_int_C < @"INV_manager.gao" i_Animals_Nb; local_int_C++)  // INV_manager.gao = 0x4900FDB4
+{
+    if (@"INV_manager.gao" ao_Animals[local_int_C] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" i_Animals_Nb--;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ao_Animals[local_int_C] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[local_int_C] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+        break;
+    }
+}
+OBJ_Destroy();

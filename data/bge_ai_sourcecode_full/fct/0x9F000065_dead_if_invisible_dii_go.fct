@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!(OBJ_FlagsStatusGet() & 2))
+{
+    OBJ_Destroy();
+}
+OBJ_RotateLocal(cvector(0.1, MATH_RandFloat(0.05, 0.2), 0.2));
+OBJ_ScaleSet(cvector(2, 2, 2) + (OBJ_SightGet() * 1.5));

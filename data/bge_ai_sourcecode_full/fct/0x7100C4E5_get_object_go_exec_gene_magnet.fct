@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_init;
+vector tv_pos_magnet;
+vector tv_magnets_pos;
+vector tv_min;
+vector tv_max;
+vector tv_1;
+vector tv_2;
+object o_magnet;
+
+tv_pos_init = OBJ_PosGet();
+tv_magnets_pos = cvector(0, 0.3, 0);
+tv_pos_magnet = tv_pos_init + MATH_VecLocalToGlobal(tv_magnets_pos);
+o_magnet = @"DUP_Magnet_de_base.gao" OBJ_Duplicate(tv_pos_magnet);  // DUP_Magnet_de_base.gao = 0x3500923D
+@o_magnet OBJ_SightSet(-OBJ_SightGet());
+@o_magnet OBJ_HierarchySet(OBJ_Me());
+tv_1 = 0.5 * cvector(0, -1, 0) - (0.5 * cvector(1, 0, 0) + (1.5 * cvector(0, 0, 1)));
+tv_2 = 0.5 * cvector(0, 1, 0) + (0.5 * cvector(1, 0, 0) + (0.5 * cvector(0, 0, 1)));
+tv_1 += 0.45 * OBJ_SightGet();
+tv_2 += 0.45 * OBJ_SightGet();
+tv_min.x = MATH_FloatMin(tv_1.x, tv_2.x);
+tv_min.y = MATH_FloatMin(tv_1.y, tv_2.y);
+tv_min.z = MATH_FloatMin(tv_1.z, tv_2.z);
+tv_max.x = MATH_FloatMax(tv_1.x, tv_2.x);
+tv_max.y = MATH_FloatMax(tv_1.y, tv_2.y);
+tv_max.z = MATH_FloatMax(tv_1.z, tv_2.z);
+@o_magnet BV_MinSet(tv_min);
+@o_magnet BV_MaxSet(tv_max);

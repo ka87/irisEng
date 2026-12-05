@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+private object des_sally = "_PJ_Sally.gao";  // flags 0x0005; _PJ_Sally.gao = 0x71003F5A
+private object des_pos_militaire = "ES-32_02_init_compagnon.gao";  // flags 0x000B; ES-32_02_init_compagnon.gao = 0xD9005843
+save private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+save private object des_targetdeplacement_entree_ = "ES-32_02_entree_Sally.gao";  // flags 0x0017; ES-32_02_entree_Sally.gao = 0xD9005842
+save private object des_targetdeplacement_sortie_ = "ES-32_02_sortie_Sally.gao";  // flags 0x001D; ES-32_02_sortie_Sally.gao = 0xD9005844
+reinit private object des_pos_camera = "CAM_ES_1.gao";  // flags 0x0023; CAM_ES_1.gao = 0xC10093A8
+reinit private object des_militaire = "_PJ_Militaire.gao";  // flags 0x0029; _PJ_Militaire.gao = 0x7100596B
+reinit private float des_distance_je_rend_le_contr = 5.0;  // flags 0x002F
+save reinit int des_numero_de_l_entree = 2;  // flags 0x003E
+private object des_pos_peyj = "ES-32_02_init_compagnon.gao";  // flags 0x0081; ES-32_02_init_compagnon.gao = 0xD9005843
+private int des_vers_entree_numero = 2;  // flags 0x0087
+private float des_distance_je_change_de_map = 2.0;  // flags 0x008D
+int des_vers_map_numero = 31;

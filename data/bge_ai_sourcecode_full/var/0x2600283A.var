@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_etage = 1;
+int des_i_rouge = 1;
+object o_colmap_testi = "DUP_Testimen_Colmap_Triangle.gao";  // DUP_Testimen_Colmap_Triangle.gao = 0x260031BF

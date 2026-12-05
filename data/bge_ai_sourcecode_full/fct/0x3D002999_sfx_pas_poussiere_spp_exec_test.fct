@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_id;
+object to_dup;
+
+i_ready = 0;
+if (des_i_on_bv && COL_BVObjectObject(o_test_obj))
+{
+    i_ready = 1;
+}
+ti_id = @o_test_obj COL_GMAT_SoundGet(64);
+if (des_i_on_cbc && !ti_id)
+{
+    i_ready = 1;
+}
+if (des_i_on_terre && ti_id == 5)
+{
+    i_ready = 1;
+}
+if (i_ready && TIME_Elapsed(f_time_gen, 0.5))
+{
+    if (@o_test_obj DYN_SpeedGet() > 2)
+    {
+        f_time_gen = TIME_Get();
+        to_dup = OBJ_Duplicate(OBJ_PosGet());
+        @to_dup g_int_14 = 1;
+        @to_dup g_int_20 = i_actor;
+    }
+}

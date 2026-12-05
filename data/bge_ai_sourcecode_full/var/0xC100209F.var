@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+save float des_f_idealzangle = 0.699999988079071;  // flags 0x0014
+save int des_i_calc_vis = 1;  // flags 0x001A
+reinit private vector des_v_sight = cvector(0.0, 0.0, 0.01);  // flags 0x0025
+save reinit int des_i_mode = 1;  // flags 0x0032
+saveal float des_f_idealdist = 7.0;  // flags 0x0040
+saveal object des_o_actor_sight = "CAM_SurGrilleTgt.gao";  // flags 0x0046; CAM_SurGrilleTgt.gao = 0x3D0044AA
+saveal int des_i_axis_sens;  // flags 0x005A
+saveal reinit int des_i_user_to_mario;  // flags 0x006A
+saveal reinit int des_i_cut_enter = 1;
+saveal reinit int des_i_user_ctrl = 1;  // flags 0x0076
+int des_i_user_cut = 1;

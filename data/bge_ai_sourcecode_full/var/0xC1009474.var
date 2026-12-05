@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int active_dans_bv;  // flags 0x3F00
+object acteur_a_detecter = "_PJ_Sally.gao";  // flags 0x3F00; _PJ_Sally.gao = 0x71003F5A
+object object_a_activer1 = "Aircraft_arrivee2_WP.gao";  // Aircraft_arrivee2_WP.gao = 0xC1002130

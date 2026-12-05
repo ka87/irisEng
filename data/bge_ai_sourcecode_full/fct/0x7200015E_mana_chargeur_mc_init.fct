@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_Destroy();
+i_snd_req_mana = SND_Request(0, 402653184);
+SND_PlayLooped(i_snd_req_mana);
+AI_TrackCurChangeNow("mana_chargeur_mc_comportement");  // mana_chargeur_mc_comportement = 0x7200015B

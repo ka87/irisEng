@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_mode = 1;
+object des_o_actor_sight = "F_CAM_TGT.gao";  // flags 0x0B8C; F_CAM_TGT.gao = 0x10007A02
+int des_i_cut_enter = 1;  // flags 0x0B8C
+int des_i_cut_leave = 1;

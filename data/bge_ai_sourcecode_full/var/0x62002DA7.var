@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+vector des_v_center_world = cvector(0.0, 30000.0, 0.0);
+object des_o_cycle = "ENV_HIL_01-Cycle.gao";  // ENV_HIL_01-Cycle.gao = 0x5E000054

@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_inst;
+
+if (COL_BV_PivotCollide(des_o_test_actor))
+{
+    if (des_delai_activation)
+    {
+        TIME_Wait(des_delai_activation);
+    }
+    else
+    {
+        f_delay = MATH_RandFloat(0.2, 0.6);
+        TIME_Wait(f_delay);
+    }
+    i_flag_initialisation = 1;
+    if (des_SF_done > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_done);  // univers.oin = 0x71003FF9
+    }
+    ti_inst = SND_RequestPlay(0, -1);
+    SND_FreqSet(ti_inst, SND_FreqGet(ti_inst) * MATH_RandFloat(0.8, 1));
+    AI_CBAdd(OBJ_Me(), 2, "Arac_missile_Arac_Missile_mode_deplacement");  // Arac_missile_Arac_Missile_mode_deplacement = 0x72003979
+    BV_MinSet(cvector(-des_f_speed, -des_f_speed, -des_f_speed));
+    BV_MaxSet(cvector(des_f_speed, des_f_speed, des_f_speed));
+    AI_TrackCurStop();
+}

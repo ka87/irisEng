@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+FFR = OBJ_PosGet();
+FX4_Ht = 0;
+FX4_Rd = 0.5;
+AI_Execute("SFX_explosion_sfx_effect4");  // SFX_explosion_sfx_effect4 = 0x7100F3AF
+FX4_Ht = 0.5;
+FX4_Rd = 1.5;
+AI_Execute("SFX_explosion_sfx_effect4");
+FX4_Ht = 1.0;
+FX4_Rd = 1.0;
+AI_Execute("SFX_explosion_sfx_effect4");
+AI_Execute("SFX_explosion_sfx_effect9");  // SFX_explosion_sfx_effect9 = 0x7100F3B4
+TIME_Wait(0.02);
+GFX_Seti(i_GFX, 18102, table_color[3]);
+TIME_Wait(0.02);
+GFX_Seti(i_GFX, 18102, table_color[4]);
+TIME_Wait(0.02);
+GFX_Del(i_GFX);
+FX4_Ht = 1.5;
+FX4_Rd = 0.5;
+AI_Execute("SFX_explosion_sfx_effect4");
+AI_Execute("SFX_explosion_sfx_effect9");
+TIME_Wait(0.02);
+GFX_Seti(i_GFX, 18102, table_color[3]);
+TIME_Wait(0.02);
+GFX_Seti(i_GFX, 18102, table_color[4]);
+TIME_Wait(0.02);
+GFX_Del(i_GFX);
+OBJ_Destroy();

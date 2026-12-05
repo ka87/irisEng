@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int Script_nb_de_refresh = 10;
+int i_script_indice = 10;
+object Actors[30] = ("FIGHT_Spectre_1.gao", "FIGHT_Spectre_2.gao", "FIGHT_Spectre_3.gao", "FIGHT_Spectre_4.gao", "FIGHT_Spectre_5.gao", "FIGHT_Spectre_6.gao", "FIGHT_Spectre_1bis.gao", "FIGHT_Spectre_2bis.gao", "FIGHT_Spectre_3bis.gao", "FIGHT_Spectre_4bis.gao", "FIGHT_Spectre_5bis.gao", "FIGHT_Spectre_6bis.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // FIGHT_Spectre_1.gao = 0x72005ED3; FIGHT_Spectre_2.gao = 0x72005ED8; FIGHT_Spectre_3.gao = 0x72005EDD; FIGHT_Spectre_4.gao = 0x72005F01; FIGHT_Spectre_5.gao = 0x72005F08; FIGHT_Spectre_6.gao = 0x72005F0E; FIGHT_Spectre_1bis.gao = 0x9E006BEB; FIGHT_Spectre_2bis.gao = 0x9E006BF0; FIGHT_Spectre_3bis.gao = 0x9E006BF5; FIGHT_Spectre_4bis.gao = 0x9E006BDC; FIGHT_Spectre_5bis.gao = 0x9E006BE1; FIGHT_Spectre_6bis.gao = 0x9E006BE6

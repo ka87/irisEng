@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object ao_obj[40] = ("OBJ_Cable_Alim_B01.gao", "OBJ_Cable_Alim_B02.gao", "OBJ_Cable_Alim_B03.gao", "OBJ_Cable_Alim_B04.gao", "OBJ_Cable_Alim_B05.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x7472; OBJ_Cable_Alim_B01.gao = 0xA9001DC9; OBJ_Cable_Alim_B02.gao = 0xA9001DCA; OBJ_Cable_Alim_B03.gao = 0xA9001DCB; OBJ_Cable_Alim_B04.gao = 0xA9001DCC; OBJ_Cable_Alim_B05.gao = 0xA9001DCD
+float des_f_inertie = 0.4000000059604645;  // flags 0x6E6F
+object des_o_followed = "OBJ_Cable_Alim_Snake.gao";  // flags 0x62E9; OBJ_Cable_Alim_Snake.gao = 0xA9001DEB
+int des_i_numbones = 5;

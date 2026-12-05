@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_dest_bone_num != -1)
+{
+    o_bone = @des_dest_actor ANI_CanalObjectGet(des_dest_bone_num);
+    if (o_bone == nobody)
+    {
+        o_bone = des_dest_actor;
+    }
+}
+else
+{
+    o_bone = des_dest_actor;
+}
+if (@des_dest_actor OBJ_FlagsIdentityTest(0x20))
+{
+    o_afterrec_gao = des_dest_actor;
+    AI_CBAdd(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_move");  // SFX_XMEN_SFX_XMEN_afterrec_move = 0x7200555B
+    if (@des_dest_actor OBJ_FlagsIdentityTest(2))
+    {
+        o_afterblend_gao = des_dest_actor;
+        AI_CBAdd(o_afterblend_gao, 3, "SFX_XMEN_SFX_XMEN_afterblend_move");  // SFX_XMEN_SFX_XMEN_afterblend_move = 0x7200555C
+    }
+}
+else
+{
+    o_afterrec_gao = OBJ_Me();
+    AI_CBAdd(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_move");  // SFX_XMEN_SFX_XMEN_afterrec_move = 0x7200555B
+}

@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+int ti_instance;
+
+tf_dist = OBJ_SqrDist("_PJ_Sally.gao");  // _PJ_Sally.gao = 0x71003F5A
+if (f_play_dist > tf_dist)
+{
+    if (!SND_TrackStatusGet(i_play_track))
+    {
+        SND_MdFPlay(-1);
+    }
+    ti_instance = SND_MdFInstanceGet(0);
+    if (SND_IsPlaying(ti_instance))
+    {
+        if (o_bv_volume && @o_detected_actor COL_Pivot_BVCollide(o_bv_volume))
+        {
+            SND_VolSet(ti_instance, f_vol_low);
+        }
+        else
+        {
+            if (o_bv_volume)
+            {
+                SND_VolSet(ti_instance, f_vol_high);
+            }
+        }
+    }
+}
+else
+{
+    if (f_stop_dist < tf_dist)
+    {
+        SND_MdFStop(-1);
+    }
+}

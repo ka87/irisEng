@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+co_current_mode = 11;
+i_interdit_action = 1 + 2 + 4 + 8;
+if (m_cine_message.msg_id == 46)
+{
+    f_time_regardeVide = 0;
+    f_time_regardeSally = 0;
+    des_o_acteur_suividesyeux = m_cine_message.msg_sender;
+    if (m_cine_message.msg_float1)
+    {
+        f_cine_vitesse_rotation_tete = m_cine_message.msg_float1;
+    }
+    else
+    {
+        f_cine_vitesse_rotation_tete = 1.0;
+        des_f_RT_vitesse_de_rotation = 1.0;
+    }
+}
+des_f_RT_vitesse_de_rotation = MATH_FloatBlend(des_f_RT_vitesse_de_rotation, f_cine_vitesse_rotation_tete, 6.0 * TIME_GetDt());
+co_old_mode = co_current_mode;
+if (des_i_friend == 1)
+{
+    to_obj = ANI_CanalObjectGet(51);
+    @to_obj OBJ_FlagInvisibleSet(1);
+}
+if (OBJ_CapaTest(64))
+{
+    if (!i_fight_shield)
+    {
+        i_fight_shield = 1;
+        @o_shield OBJ_CapaSet(2, 1);
+        @o_shield COL_ColMapActivationSet(-1, 0);
+        OBJ_CapaSet(32, 0);
+    }
+}
+else
+{
+    if (i_fight_shield)
+    {
+        i_fight_shield = 0;
+        @o_shield OBJ_CapaSet(1, 2);
+        @o_shield COL_ColMapActivationSet(0, -1);
+        OBJ_CapaSet(0, 32);
+    }
+}

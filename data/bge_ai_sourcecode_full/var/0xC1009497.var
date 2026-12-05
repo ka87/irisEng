@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 34 model variable(s)
+
+int SL_triche_xb26_status = 2;
+int des_triche_aircraft_status = 1;
+int SL_triche_mili_status = 3;
+int SL_triche_aircraft_passengers = 257;
+int SL_Use_SL = 1;
+int des_triche_xb26_status = 2;
+object des_acteur_eau = "DEC_eau.gao";  // DEC_eau.gao = 0x62001C6B
+int des_triche_mili_status = 3;
+int i_PLAN_liste_des_SF[31] = (1315, 1316, 1317, 1318, 1319, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float SND_FX_Pourcentage = 0.4000000059604645;
+float WTR_Tiling = 0.03999999910593033;
+float WTR_Speed = 0.20000000298023224;
+object SL_triche_aircraft_dock = "Accostage_triche_WP.gao";  // Accostage_triche_WP.gao = 0xC1009639
+int SL_triche_xb27_status = 2;
+int sfx_WR = 1;
+int SND_FX_Mode = 8;
+float WTR_Choppy = 0.4000000059604645;
+object des_triche_aircraft_dock = "Accostage_triche_WP.gao";  // Accostage_triche_WP.gao = 0xC1009639
+int WTR_activation = 1;
+float WTR_Waves_Height = 0.15000000596046448;
+int des_triche_xb27_status = 2;
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // GST_MAP_MANAGER.gao = 0xC1009496
+object des_acteur_ciel = "ENV_HIL_03-Ciel.gao";  // ENV_HIL_03-Ciel.gao = 0x62000977
+int SL_triche_domz_status = 3;
+float WTR_Wave_Prop = 1.5;
+int SL_triche_xb25_status = 2;
+object o_PLAN_liste_des_zones[31] = ("ZONE_carte_1315.gao", "ZONE_carte_1316.gao", "ZONE_carte_1317.gao", "ZONE_carte_1318.gao", "ZONE_carte_1319.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ZONE_carte_1315.gao = 0xC100D51D; ZONE_carte_1316.gao = 0xC100D51E; ZONE_carte_1317.gao = 0xC100D51F; ZONE_carte_1318.gao = 0xC100D520; ZONE_carte_1319.gao = 0xC100D521
+int des_numero_de_l_entree = 6;
+int SL_triche_aircraft_status = 1;
+int des_triche_aircraft_passenger = 257;
+int des_triche_peyj_status = 3;
+int des_triche_domz_status = 3;
+int des_triche_xb25_status = 2;
+float WTR_Wave_dir = 0.10000000149011612;

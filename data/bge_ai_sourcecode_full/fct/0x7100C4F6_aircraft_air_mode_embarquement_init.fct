@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_comp_indice;
+
+if (i_current_mode != 4)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 4;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    if (i_camera_mode == 0)
+    {
+        i_last_camera_mode = 2;
+    }
+    else
+    {
+        i_camera_mode = 2;
+    }
+    i_flag_gen_cam_allowed = 1;
+    i_flag_en_deplacement = 0;
+    if (o_wp_target)
+    {
+        @o_wp_target OBJ_PosSet(OBJ_PosGet() + (OBJ_SightGet() * 3));
+    }
+    else
+    {
+        o_wp_target = @"DUP_WP_simple_de_base.gao" OBJ_Duplicate(OBJ_PosGet() + (OBJ_SightGet() * 3));  // DUP_WP_simple_de_base.gao = 0x7100BEC4
+    }
+    @"GST_Global.gao" o_joy_acteur = o_wp_target;  // GST_Global.gao = 0x710047BC
+    o_companion = 0;
+    i_phase_companion = 0;
+    i_flag_perso_on_aircraft = 0;
+    @"INV_manager.gao" i_SaveDisable = 1;  // INV_manager.gao = 0x4900FDB4
+    @"GST_Global.gao" i_CheckpointDesable = 1;  // GST_Global.gao = 0x710047BC
+    OBJ_CapaSet(0, 128);
+}
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(4096, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+if (@"univers.oin" Perso_ID_passengers_list[10] & 256)  // univers.oin = 0x71003FF9
+{
+    if (i_flag_en_panne || i_reflex_prio_contextuel == 1001)
+    {
+        AI_TrackCurChangeNow("aircraft_air_mode_debarquement_init");  // aircraft_air_mode_debarquement_init = 0x7100D956
+    }
+    else
+    {
+        if (ti_comp_indice == 0 && 1001 > @"GST_Board_panel.gao" i_sally_priority)  // GST_Board_panel.gao = 0x6C00AD97
+        {
+            @"GST_Board_panel.gao" o_sally_contextuel = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_sally_priority = 1001;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_sally_action = 2;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" v_sally_offset = cvector(0, 0, 0);  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+        }
+    }
+}

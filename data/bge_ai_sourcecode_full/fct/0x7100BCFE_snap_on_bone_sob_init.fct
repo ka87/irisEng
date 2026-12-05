@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_module;
+
+to_module = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+OBJ_PosSet(@to_module OBJ_PosGet() + @to_module MATH_VecLocalToGlobal(des_v_offset));

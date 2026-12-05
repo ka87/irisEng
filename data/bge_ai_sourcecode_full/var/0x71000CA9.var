@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+float f_anglerot = 0.019999999552965164;  // flags 0x0008
+
+function track2 = "turn_turn_go";  // turn_turn_go = 0x71000CA8

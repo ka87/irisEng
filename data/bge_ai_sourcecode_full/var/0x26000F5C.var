@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float f_scale_coef = 1.2000000476837158;
+int des_i_etage = 100;
+int I_Speak = 1;
+text at_questionsReponses[20][2] = (text(3489673258, 284), text(3489673258, 285), text(3489673258, 286), text(3489673258, 287), text(3489673258, 378), text(3489673258, 379), text(3489673258, 380), text(3489673258, 381), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int i_occupation_type[30] = (3, 7, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 53;
+int ai_conditions[20][4] = (12033, 0, 0, 0, 2033, 0, 0, 0, 2178, 12033, 0, 0, 2033, 2178, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (522, 523, 1539, 1540, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0604
+network n_occupation_network = "waylink_NET_Simple_DEB.gao";  // flags 0x0604; waylink_NET_Simple_DEB.gao = 0x26000EC7
+int des_i_type_acteur = 1;
+object o_occupation_pos[30] = ("NET_Simple_DEB.gao", "NET_Simple_FIN.gao", "NET_Simple_DEB.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x40A0; NET_Simple_DEB.gao = 0x26000EC2; NET_Simple_FIN.gao = 0x26000EC3
+float f_occupation_hour[30] = (7.0, 22.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_last_grav_pos;
+
+if (i_flag_already_dead)
+{
+    return;
+}
+v_grav_pos.z += OBJ_PosGet().z - v_last_pos.z;
+tv_last_grav_pos = v_grav_pos;
+v_grav_pos += cvector(0.0, 0.0, -10.0 * TIME_GetDt());
+v_grav_pos += v_grav_speed * (0.9 * TIME_GetDt());
+v_grav_pos -= OBJ_PosGet();
+MATH_VecSetNormalize(v_grav_pos);
+OBJ_SightGeneralSet(OBJ_SightGet(), -v_grav_pos);
+v_grav_pos = OBJ_PosGet() - (OBJ_BankingGet() * 10.0);
+v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+v_last_pos = OBJ_PosGet();

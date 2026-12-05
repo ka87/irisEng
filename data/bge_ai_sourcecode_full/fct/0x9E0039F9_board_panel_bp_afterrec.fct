@@ -1,0 +1,90 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_cam;
+object to_obj1;
+vector tv_banking;
+vector tv_pos;
+vector tv_pos_center;
+
+if (i_unpause)
+{
+    WOR_UnPause(WOR_CurIndexGet(), -1);
+    i_unpause = 0;
+}
+if (i_pause)
+{
+    WOR_Pause(WOR_CurIndexGet(), -1);
+    i_pause = 0;
+}
+if (i_look_aircraft || i_look_aircraft_photo)
+{
+    if (!i_look_aircraft_photo)
+    {
+        to_obj = AI_MainActorGet(0);
+        to_obj1 = @to_obj ANI_CanalObjectGet(0);
+        if (!to_obj1)
+        {
+            to_obj1 = to_obj;
+        }
+        @"_PJ_Camera_Speciale.gao" OBJ_PosSet(@to_obj1 OBJ_PosGet() + ((1.5 * @to_obj1 OBJ_SightGet()) + cvector(0, 0, 3.0)));  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        @"_PJ_Camera_Speciale.gao" OBJ_SightGeneralSet(@to_obj1 OBJ_SightGet(), @to_obj1 OBJ_BankingGet());  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    }
+    else
+    {
+        to_obj = AI_MainActorGet(0);
+        to_obj1 = @to_obj ANI_CanalObjectGet(0);
+        if (!to_obj1)
+        {
+            to_obj1 = to_obj;
+        }
+        @"_PJ_Camera_Speciale.gao" OBJ_PosSet(@to_obj1 OBJ_PosGet() + ((1.5 * @to_obj1 OBJ_SightGet()) + cvector(0, 0, 3.0)));  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        tv_banking = @"_PJ_Camera_Speciale.gao" OBJ_BankingGet();  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        tv_banking -= MATH_VecDotProduct(@to_obj1 OBJ_HorizonGet(), tv_banking) * @to_obj1 OBJ_HorizonGet();
+        @"_PJ_Camera_Speciale.gao" OBJ_BankingGeneralSet(@to_obj1 OBJ_SightGet(), tv_banking);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    }
+}
+if (i_look_enterprise || i_look_enterprise_photo)
+{
+    to_obj = AI_MainActorGet(0);
+    to_obj1 = @to_obj ANI_CanalObjectGet(0);
+    @"_PJ_Camera_Speciale.gao" OBJ_PosSet(@to_obj OBJ_PosGet() + ((1.5 * @to_obj OBJ_SightGet()) + cvector(0, 0, 3.0)));  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    @"_PJ_Camera_Speciale.gao" OBJ_SightGeneralSet(@to_obj1 OBJ_SightGet(), @to_obj1 OBJ_BankingGet());  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+}
+if (i_commercer_tune_deja_affiche && !i_commercer_perle_deja_affich)
+{
+    @"INTF_Pognes.gao" OBJ_RotateLocalZ(2.0 * TIME_GetDt());  // INTF_Pognes.gao = 0x9E0067BE
+    @"INTF_Pognes.gao" OBJ_ZoomSet(MATH_FloatBlend(@"INTF_Pognes.gao" OBJ_ZoomGet(), 0.25, 6.0 * TIME_GetDt()));  // INTF_Pognes.gao = 0x9E0067BE
+}
+else
+{
+    if (@"INTF_Pognes.gao" OBJ_ZoomGet() > 0.025 && !i_commercer_perle_deja_affich)  // INTF_Pognes.gao = 0x9E0067BE
+    {
+        @"INTF_Pognes.gao" OBJ_ZoomSet(MATH_FloatBlend(@"INTF_Pognes.gao" OBJ_ZoomGet(), 0.0, 8.0 * TIME_GetDt()));  // INTF_Pognes.gao = 0x9E0067BE
+    }
+    else
+    {
+        @"INTF_Pognes.gao" OBJ_FlagInvisibleSet(1);  // INTF_Pognes.gao = 0x9E0067BE
+    }
+}
+if (i_commercer_perle_deja_affich)
+{
+    @"INTF_Perles.gao" OBJ_RotateLocalZ(2.0 * TIME_GetDt());  // INTF_Perles.gao = 0x9E0067BF
+    @"INTF_Perles.gao" OBJ_ZoomSet(MATH_FloatBlend(@"INTF_Perles.gao" OBJ_ZoomGet(), 0.055, 6.0 * TIME_GetDt()));  // INTF_Perles.gao = 0x9E0067BF
+    @"INTF_PerleHalo.gao" OBJ_ZoomSet(MATH_FloatBlend(@"INTF_PerleHalo.gao" OBJ_ZoomGet(), 0.055, 6.0 * TIME_GetDt()));  // INTF_PerleHalo.gao = 0x9E0067C0
+}
+else
+{
+    if (@"INTF_Perles.gao" OBJ_ZoomGet() > 0.005)  // INTF_Perles.gao = 0x9E0067BF
+    {
+        @"INTF_Perles.gao" OBJ_ZoomSet(MATH_FloatBlend(@"INTF_Perles.gao" OBJ_ZoomGet(), 0.0, 8.0 * TIME_GetDt()));  // INTF_Perles.gao = 0x9E0067BF
+        @"INTF_PerleHalo.gao" OBJ_ZoomSet(MATH_FloatBlend(@"INTF_PerleHalo.gao" OBJ_ZoomGet(), 0.0, 8.0 * TIME_GetDt()));  // INTF_PerleHalo.gao = 0x9E0067C0
+    }
+    else
+    {
+        @"INTF_Perles.gao" OBJ_FlagInvisibleSet(1);  // INTF_Perles.gao = 0x9E0067BF
+        @"INTF_PerleHalo.gao" OBJ_FlagInvisibleSet(1);  // INTF_PerleHalo.gao = 0x9E0067C0
+    }
+}

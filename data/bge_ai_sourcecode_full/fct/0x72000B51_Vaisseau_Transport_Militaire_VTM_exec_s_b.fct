@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dot_result;
+vector tv_last_sight;
+vector tv_last_banking;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_temp;
+
+if (i_flag_on_ground && !i_flag_decollage)
+{
+    return;
+}
+tv_last_sight = OBJ_SightGet();
+if (@o_next_wp OBJ_CapaTest(256))
+{
+    tv_new_sight = @o_next_wp OBJ_SightGet();
+}
+else
+{
+    if (i_flag_decollage)
+    {
+        tv_new_sight = OBJ_SightGet();
+    }
+    else
+    {
+        tv_new_sight = v_normalized_hor_speed;
+    }
+}
+tv_temp = v_grav_pos;
+v_grav_pos = v_grav_pos + (v_grav_speed * 0.9 * TIME_GetDt());
+v_grav_pos += cvector(0, 0, -5) * TIME_GetDt();
+v_grav_pos = v_grav_pos - OBJ_PosGet();
+MATH_VecSetNorm(v_grav_pos, 10);
+v_grav_pos += OBJ_PosGet();
+v_grav_speed = (v_grav_pos - tv_temp) / TIME_GetDt();
+if (!i_flag_decollage)
+{
+    tf_dot_result = MATH_VecDotProduct(OBJ_HorizonGet(), tv_new_sight);
+    f_rotation_coef = MATH_FloatBlend(f_rotation_coef, tf_dot_result * 3, 5 * TIME_GetDt());
+    tv_new_sight = MATH_VecRotate(tv_last_sight, cvector(0, 0, 1), f_rotation_coef * TIME_GetDt());
+}
+OBJ_BankingGeneralSet(tv_new_sight, cvector(0, 0, 1));
+tv_last_sight = @o_corps OBJ_SightGet();
+tv_last_banking = @o_corps OBJ_BankingGet();
+if (i_flag_position_ok)
+{
+    tv_new_banking = MATH_VecBlend(tv_last_banking, cvector(0, 0, 1), 8.0 * TIME_GetDt());
+}
+else
+{
+    tv_new_banking = MATH_VecNormalize(OBJ_PosGet() - v_grav_pos);
+    tv_new_banking = MATH_VecBlend(tv_last_banking, tv_new_banking, 8 * TIME_GetDt());
+}
+@o_corps OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+if (!des_patrouilleur)
+{
+    tv_last_sight = @o_corps OBJ_SightGet();
+    tv_last_sight.z = 0;
+    tv_new_banking = @o_corps OBJ_BankingGet();
+    @o_motor_1 OBJ_SightGeneralSet(@o_motor_1 OBJ_SightGet(), tv_new_banking);
+    @o_motor_2 OBJ_SightGeneralSet(@o_motor_2 OBJ_SightGet(), tv_new_banking);
+}

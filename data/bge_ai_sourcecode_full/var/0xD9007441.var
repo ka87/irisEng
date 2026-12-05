@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.20000000298023224;
+int des_i_detect_anim;
+float des_f_step = 0.15000000596046448;
+object des_o_linked = "LD_OBJ_miroir00_pilier.gao";  // LD_OBJ_miroir00_pilier.gao = 0xD9007370
+int des_i_transfert_auto;
+color des_color_1 = 0xFF69B493;
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+float f_first_wait;
+color des_color_2 = 0xFF69B493;
+float des_i_samples = 1.0;
+int des_i_detect_all = 1;
+int des_i_move = 2;
+int des_i_numdest = 3;
+float des_f_radius;
+int des_i_detect_meca;
+int des_i_forceinerte;
+int des_i_detect_ai;
+object des_o_Wall_GAO = "DEC_10_02_salle_gen.gao";  // DEC_10_02_salle_gen.gao = 0x43005567
+float des_f_angletoler = -1.0;
+int des_i_canreflect = 1;
+float i_coef_de_best_sight;
+float des_af_angletoler[20] = (0.00019999999494757503, 0.0005000000237487257, 0.0005000000237487257, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+object des_o_follow_dest = "CAM_miroir00_WP_cible.gao";  // CAM_miroir00_WP_cible.gao = 0xD9007551
+object des_ao_dest[20] = ("LD_OBJ_prisminit.gao", "LD_OBJ_miroir01.gao", "LD_OBJ_miroir01_targetsnap.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_OBJ_prisminit.gao = 0xC1013A07; LD_OBJ_miroir01.gao = 0xD9007433; LD_OBJ_miroir01_targetsnap.gao = 0xC1014FF0

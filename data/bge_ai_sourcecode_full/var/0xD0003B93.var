@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_etage = 1;
+text at_questionsReponses[20][2] = (text(3489673258, 160), text(3489673258, 161), text(3489673258, 162), text(3489673258, 163), text(3489673258, 164), text(3489673258, 165), text(3489673258, 166), text(3489673258, 167), text(3489673258, 168), text(3489673258, 169), text(3489673258, 170), text(3489673258, 171), text(3489673258, 172), text(3489673258, 173), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_animaux = 46;
+object o_perso_a_regarder = "Cine_Carte3D_centre.gao";  // Cine_Carte3D_centre.gao = 0x3500BA02
+int ai_conditions[20][4] = (12033, 0, 0, 0, 12033, 0, 0, 0, 12033, 0, 0, 0, 2033, 10917, 0, 0, 2033, 10917, 0, 0, 917, 0, 0, 0, 917, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (1473, 1475, 1477, 1479, 1481, 1483, 1485, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

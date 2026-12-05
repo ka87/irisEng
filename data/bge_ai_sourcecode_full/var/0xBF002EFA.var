@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_Main = "Cine_Jade_MainD.gao";  // Cine_Jade_MainD.gao = 0x3500BE1D
+object o_Cine = "CINE_SAC_SECUNDO_2_EVENTS.gao";  // CINE_SAC_SECUNDO_2_EVENTS.gao = 0x3500D44B

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_n;
+
+if (f_every == -1)
+{
+    ti_n = @"GST_Global.gao" i_optim_nb_avancement;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" ao_optim_dialogue[ti_n] = OBJ_Me();
+    @"GST_Global.gao" i_optim_nb_avancement++;
+    AI_TrackCurChange("Detect_o_4SpecialFlags_D4sf_wait");  // Detect_o_4SpecialFlags_D4sf_wait = 0x7100E395
+    OBJ_FlagsControlSet(0x200000 | 0x400000, 0);
+}
+else
+{
+    f_time = TIME_Get() - (f_every + f_every);
+    AI_TrackCurChangeNow("Detect_o_4SpecialFlags_D4sf_go");  // Detect_o_4SpecialFlags_D4sf_go = 0x7100E396
+}

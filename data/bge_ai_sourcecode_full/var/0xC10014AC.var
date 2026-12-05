@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int SV_objet_orientation_ID = 3;  // flags 0x0B99
+float des_f_rotation_speed = 3.0;

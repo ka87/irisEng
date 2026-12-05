@@ -1,0 +1,106 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_offset_leader;
+float tf_speed;
+float tf_modifier;
+int ti_SF;
+int ti_attente;
+
+f_scale_cle = 0.8;
+i_cle_must_desapear = 1;
+i_fight_retour_vers_Sally = 0;
+if (ANI_IsInBlend() && !ACT_ActionFinished())
+{
+    return;
+}
+if (ACT_CustomBitTest(32) && !ACT_ActionFinished())
+{
+    return;
+}
+tv_offset_leader = @des_o_leader OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetHorzNormalize(tv_offset_leader);
+i_stop = 1;
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    ACT_ActionSet(121);
+    return;
+}
+if (des_i_friend == 1)
+{
+    if (44 > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 44);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+}
+else
+{
+    ti_SF = 0;
+}
+if (@"GST_Global.gao" i_ambiance_courante || ti_SF)  // GST_Global.gao = 0x710047BC
+{
+    ACT_ActionSet(5);
+    return;
+}
+if (MATH_VecDotProduct(tv_offset_leader, OBJ_SightGet()) > -0.258819)  // gold's constant; -sin 15 degrees rounded, not the nearest float
+{
+    f_time_delai = TIME_Get();
+}
+else
+{
+    if (TIME_Elapsed(f_time_delai, 1.5) && des_i_friend < 2)
+    {
+        f_time_delai = TIME_Get();
+        if (ACT_ActionGet() == 34)
+        {
+            return;
+        }
+        v_way_sight = cvector(0, 0, 0);
+        ACT_ActionSet(34);
+        return;
+    }
+}
+f_time_last_wait = TIME_Get();
+if (!@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(256) || MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_SightGet(), OBJ_SightGet()) >= 0)  // _PJ_Camera_Speciale.gao = 0x9E0007E2; _PJ_Sally.gao = 0x71003F5A
+{
+    ACT_ActionSet(0);
+    if (des_i_friend < 2 && TIME_Elapsed(f_time_regard_vague, f_time_regarde_delai))
+    {
+        f_time_regard_vague = TIME_Get();
+        if (f_time_regardeVide < 0)
+        {
+            f_time_regardeVide = 0;
+            f_time_regarde_delai = MATH_RandFloat(4, 10);
+        }
+        else
+        {
+            if (!f_time_regardeVide)
+            {
+                f_time_regardeVide = MATH_RandFloat(10, 20);
+                f_time_regarde_delai = 0;
+            }
+        }
+    }
+}
+else
+{
+    if (ACT_ActionGet() != 13 && MATH_RandInt(0, 101) > 95)
+    {
+        ACT_ActionSet(13);
+        f_time_regardeVide = 0;
+    }
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_offset_leader, 10 * TIME_GetDt()), cvector(0, 0, 1));
+}

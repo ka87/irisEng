@@ -1,0 +1,71 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_explode_point;
+vector tv_hit_direction;
+int ti_i;
+int ti_object_nb;
+float tf_taille;
+object to_hit_objet[10];
+
+tv_explode_point = OBJ_PosGet();
+if (des_explosion)
+{
+    if (des_f_explosion_size_rand)
+    {
+        tf_taille = des_f_explosion_size * MATH_RandFloat(1 - des_f_explosion_size_rand, 1 + des_f_explosion_size_rand);
+    }
+    else
+    {
+        tf_taille = 1;
+    }
+    local_object_50 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_54.msg_id = 1;
+    local_message_54.msg_int1 = des_i_num_explosion;
+    local_message_54.msg_float1 = tf_taille;
+    local_message_54.msg_float2 = des_f_explosion_speed;
+    local_message_54.msg_vec1 = cvector(des_f_explosion_detail, 0, 1);
+    @local_object_50 MSG_Send(local_message_54);
+}
+ti_object_nb = COL_ZDE_ZDEListGet(to_hit_objet[0], 6, 1, 32 + 32768, 0, 0);
+for (ti_i = 0; ti_i < MATH_FloatMin(ti_object_nb, 10); ti_i++)
+{
+    if (o_collide_object != to_hit_objet[ti_i])
+    {
+        tv_hit_direction = @to_hit_objet[ti_i] OBJ_PosGet() - OBJ_PosGet();
+        MATH_VecSetNormalize(tv_hit_direction);
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = 0;
+        m_msg.msg_int1 = des_puissance + 96;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_vec1 = tv_hit_direction;
+        m_msg.msg_vec2 = OBJ_PosGet();
+        m_msg.msg_float1 = des_i_point_de_vie;
+        m_msg.msg_float2 = 1000;
+        @to_hit_objet[ti_i] MSG_Send(m_msg);
+    }
+}
+if (des_o_target)
+{
+    m_msg.msg_id = 77;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_int1 = 0;
+    @des_o_target MSG_Send(m_msg);
+}
+AI_TrackStop(1);
+COL_ColSetActivationSet(0, -1);
+DYN_TractionSet(cvector(0, 0, 0));
+DYN_SpeedSetVector(cvector(0, 0, 0));
+f_time_disp = TIME_Get();
+f_size_halo = 2;
+meta (!TIME_Elapsed(f_time_disp, 2))
+{
+    f_largeur_X_men = MATH_FloatBlend(f_largeur_X_men, 0, 4 * TIME_GetDt());
+    XMEN_SetSize(0, -1, f_largeur_X_men);
+    f_size_halo = MATH_FloatMax(f_size_halo - (TIME_GetDt() * 2.4), 0);
+    GFX_Setf(GFX_Halo, 21000, f_size_halo);
+}
+OBJ_FlagsControlSet(0, 268435456);
+OBJ_Destroy();

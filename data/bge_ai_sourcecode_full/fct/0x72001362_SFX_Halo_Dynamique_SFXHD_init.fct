@@ -1,0 +1,78 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (des_f_size_init)
+{
+    f_size = des_f_size_init;
+}
+else
+{
+    f_size = des_f_size;
+}
+if (des_i_SF_je_suis_la)
+{
+    if (des_i_SF_je_suis_la > 0)
+    {
+        if (des_i_SF_je_suis_la >= 10000)
+        {
+            ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_je_suis_la - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_je_suis_la);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (!ti_sf)
+    {
+        OBJ_Destroy();
+    }
+}
+if (!des_o_actor_capa)
+{
+    des_o_actor_capa = OBJ_Me();
+}
+i_flag_ON = 1;
+f_time = 0.0;
+f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+c_current_color = des_c_color_OFF;
+if (des_c_color_OFF)
+{
+    if (des_i_halo_type == 4)
+    {
+        GFX_Halo = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo, 4, 1);
+        GFX_MaterialSet(GFX_Halo, des_o_gmat_gao, des_i_gmat_nb);
+        GFX_Setf(GFX_Halo, 21000, des_f_size);
+        GFX_Seti(GFX_Halo, 21101, des_c_color_ON_1);
+        GFX_Setf(GFX_Halo, 21002, des_f_extraction);
+        GFX_Setf(GFX_Halo, 21003, 5.0);
+        GFX_Setf(GFX_Halo, 21004, des_f_longueur_rays);
+        GFX_Setf(GFX_Halo, 21006, des_f_angle_rays);
+        GFX_Seti(GFX_Halo, 21104, des_i_nombre_rays);
+        GFX_Setv(GFX_Halo, 21201, OBJ_SightGet());
+    }
+    else
+    {
+        GFX_Halo = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo, 4, 1);
+        GFX_MaterialSet(GFX_Halo, des_o_gmat_gao, des_i_gmat_nb);
+        GFX_Setf(GFX_Halo, 21002, des_f_extraction);
+        GFX_Seti(GFX_Halo, 21103, 1);
+        GFX_Setf(GFX_Halo, 21000, des_f_size / 5.0);
+    }
+}
+if (des_i_halo_type == 4)
+{
+    AI_TrackCurChangeNow("SFX_Halo_Dynamique_SFXHD_halo_rays");  // SFX_Halo_Dynamique_SFXHD_halo_rays = 0x3500B276
+}
+else
+{
+    AI_TrackCurChangeNow("SFX_Halo_Dynamique_SFXHD_halo_simple");  // SFX_Halo_Dynamique_SFXHD_halo_simple = 0x72001361
+}

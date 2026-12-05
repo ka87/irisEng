@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_cacher_groupe_de = "wp_grp8.gao";  // wp_grp8.gao = 0x5900279E
+int des_i_culldoor;  // flags 0x4120
+object des_ao_virer_les_secteurs[40] = ("wp_sct1.gao", "wp_sct10.gao", "wp_sct11.gao", "wp_sct12.gao", "wp_sct13.gao", "wp_sct14.gao", "wp_sct15.gao", "wp_sct16.gao", "wp_sct16plus.gao", "wp_sct17.gao", "wp_sct18.gao", "wp_sct19.gao", "wp_sct2.gao", "wp_sct20.gao", "wp_sct21.gao", "wp_sct3.gao", "wp_sct4.gao", "wp_sct5_.gao", "wp_sct6plus__.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // wp_sct1.gao = 0x59002780; wp_sct10.gao = 0x59002789; wp_sct11.gao = 0x5900278A; wp_sct12.gao = 0x5900278B; wp_sct13.gao = 0x5900278C; wp_sct14.gao = 0x5900278D; wp_sct15.gao = 0x5900278E; wp_sct16.gao = 0x5900278F; wp_sct16plus.gao = 0x59002790; wp_sct17.gao = 0x59002791; wp_sct18.gao = 0x59002792; wp_sct19.gao = 0x59002793; wp_sct2.gao = 0x59002781; wp_sct20.gao = 0x59002794; wp_sct21.gao = 0x59002795; wp_sct3.gao = 0x59002782; wp_sct4.gao = 0x59002783; wp_sct5_.gao = 0x590027E9; wp_sct6plus__.gao = 0x590027E4

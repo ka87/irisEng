@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float f_dist_Fight_off = 9.0;  // flags 0x0080
+float f_dist_Fight_on = 16.0;  // flags 0x0B3E
+int i_nbr_de_cristal = 6;  // flags 0x0080
+object o_visuels[8] = ("Mat_Cristal_04b.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0B3E; Mat_Cristal_04b.gao = 0x260038E1
+object o_zone_chute_materia = "Mat_Cristal_03_tgt.gao";  // flags 0x0080; Mat_Cristal_03_tgt.gao = 0x260038BF
+int SF_Destruction = 1077;

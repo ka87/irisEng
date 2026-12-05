@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_btn;
+
+if (!i_Allocated)
+{
+    return;
+}
+DBG_TraceInt(0);  // (open) reconstructed: empty in retail and shared by 9 ids, see the notes
+if (i_Technology == 3)
+{
+    if (!i_Locked)
+    {
+        ti_btn = IO_ButtonJustPressed(8);
+        if (ti_btn)
+        {
+            if (i_AskExit == 0)
+            {
+                if (i_Exit == 0)
+                {
+                    if (i_Mode == 6)
+                    {
+                        i_AskExit = 1;
+                        return;
+                    }
+                    if (i_Mode != 0)
+                    {
+                        if (i_Mode != 17)
+                        {
+                            if (i_Mode != 19)
+                            {
+                                if (i_Mode != 1)
+                                {
+                                    i_Mode = 6;
+                                }
+                            }
+                        }
+                        return;
+                    }
+                    i_CurCase = 5;
+                    AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+                    return;
+                }
+            }
+        }
+    }
+}
+if (i_NoteLocked != 0)
+{
+    if (f_NoteTimeLeft < 0)
+    {
+        i_NoteLocked = 0;
+        if (i_NoteNext != -2)
+        {
+            i_NoteCur = i_NoteNext;
+            i_NoteModif = 0;
+            i_NoteLock = 0;
+            f_NoteTime = 0;
+            AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+        }
+    }
+    else
+    {
+        f_NoteTimeLeft -= TIME_GetDt();
+    }
+}
+AI_Execute("INV_manager_Update_UpLeft");  // INV_manager_Update_UpLeft = 0x490186A8
+AI_Execute("INV_manager_Move_3DObject");  // INV_manager_Move_3DObject = 0x4900FEC6

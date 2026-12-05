@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_activer_si_ouvert = "Magnet_LecteurCode.gao";  // flags 0x756F; Magnet_LecteurCode.gao = 0x26003C80
+object a_activer_a_louverture1 = "DEC_00_01_ecran_WP.gao";  // flags 0x6C20; DEC_00_01_ecran_WP.gao = 0xD90057F7
+int switch_SF_reste_ouverte = 2084;  // flags 0x6974
+object a_activer_a_louverture2 = "DEC_00_01_ecran_INFO.gao";  // flags 0x7561; DEC_00_01_ecran_INFO.gao = 0xD9006CE9
+object switch_condition_ouverture = "LD_OBJ_tablo_shoes_0_1_switch.gao";  // LD_OBJ_tablo_shoes_0_1_switch.gao = 0xD9005D5F

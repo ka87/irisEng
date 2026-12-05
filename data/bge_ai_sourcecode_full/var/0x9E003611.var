@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 32 model variable(s)
+
+// declaration order: 24 19 29 32 10 22 25 27 21 28 13 2 4 20 5 23 26 11 15 30 8 17 18 16 12 9 1 14 31 3 6 7
+
+int SF_actif_CoupCul = -1;  // flags 0x0008
+int des_i_go = 1;  // flags 0x000A
+object des_o_bulbe_1;  // flags 0x0008
+object des_o_bulbe_2;  // flags 0x0008
+float des_f_offset = 0.30000001192092896;  // flags 0x0008
+float des_f_dist = 1.7999999523162842;  // flags 0x0008
+object des_o_dest_bulbe_1;  // flags 0x0008
+object des_o_dest_bulbe_2;  // flags 0x0008
+object des_ao_ejecteurs[2];  // flags 0x0008
+object des_o_aiguille;
+float des_f_aiguille_angle = 90.0;
+object o_colmap_anti_saut_b1;
+object o_colmap_anti_saut_b2;
+private int i_mode;  // flags 0x0009
+private int i_ejection;  // flags 0x000B
+private int i_b1_lvl;  // flags 0x0009
+private int i_b2_lvl;  // flags 0x0009
+private int i_nb_special_actor;  // flags 0x0009
+private int i_other_side;  // flags 0x000B
+private object o_acteur_declancheur;  // flags 0x0009
+private object o_bulbe_haut;  // flags 0x0009
+private object o_bulbe_bas;  // flags 0x0009
+private vector v_pos_1_lim_max;  // flags 0x0009
+private vector v_pos_1_lim_min;  // flags 0x0009
+private vector v_pos_2_lim_max;  // flags 0x0009
+private vector v_pos_2_lim_min;  // flags 0x0009
+private float f_aiguille_angle;
+private int i_init_inverse = 1;  // flags 0x0003
+private int i_SND;
+private int i_on_colmap;  // flags 0x0003
+private int i_tag_1;  // flags 0x0003
+private int i_tag_2;  // flags 0x0003
+
+function track0 = "Bulbe_Ejecteur_be_reflex";  // Bulbe_Ejecteur_be_reflex = 0x9E00361C
+function track2 = "Bulbe_Ejecteur_be_init";  // Bulbe_Ejecteur_be_init = 0x9E003617

@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+vector tv_offset;
+
+current_pm_mode = 8;
+current_pm_priority = 40;
+old_pm_mode = current_pm_mode;
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+tv_offset = v_kick_oriente - OBJ_PosGet();
+if (MATH_VecDotProduct(OBJ_SightGet(), MATH_VecNormalize(tv_offset)) < -0.258819)  // gold's constant; -sin 15 degrees rounded, not the nearest float
+{
+    ACT_ActionSet(116);
+    meta (!ACT_ActionFinished())
+    {
+    }
+}
+ACT_ActionSet(18);
+meta (!ACT_ActionFinished())
+{
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), MATH_VecNormalize(v_kick_oriente - OBJ_PosGet()), 9.0 * TIME_GetDt()), cvector(0, 0, 1.0));
+}
+tm_msg.msg_id = 37;
+tm_msg.msg_sender = OBJ_Me();
+tm_msg.msg_gao = 0;
+tm_msg.msg_int1 = 1;
+tm_msg.msg_int2 = 0;
+tm_msg.msg_vec1 = OBJ_SightGet();
+tm_msg.msg_vec2 = OBJ_PosGet();
+tm_msg.msg_float1 = i_takeput_objet;
+tm_msg.msg_float2 = 1000.0;
+@o_take_put_on MSG_Send(tm_msg);
+ACT_ActionSet(19);
+meta (!ACT_ActionFinished())
+{
+}
+AI_TrackCurChangeNow(f_cur_root_function);
+return;

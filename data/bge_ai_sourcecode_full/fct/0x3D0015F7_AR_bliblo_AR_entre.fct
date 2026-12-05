@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+during (0.4)
+{
+    v_offset_pos = MATH_VecBlend(v_offset_pos, cvector(0, 0, 0), 8 * TIME_GetDt());
+    OBJ_PosSet(v_pos_base + v_offset_pos);
+}
+mode = mode + 1;
+if (mode == 2)
+{
+    mode = 0;
+}
+if (mode == 0)
+{
+    OBJ_PosSet(v_pos_init);
+}
+else
+{
+    OBJ_PosSet(@des_o_other_pos OBJ_PosGet());
+}
+v_pos_base = OBJ_PosGet();
+AI_TrackCurChangeNow("AR_bliblo_AR_sort");  // AR_bliblo_AR_sort = 0x3D0015FB

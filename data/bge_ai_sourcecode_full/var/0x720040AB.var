@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 31 model variable(s)
+
+// declaration order: 24 22 4 9 17 18 25 23 30 1 6 27 28 7 2 13 14 26 29 12 8 19 20 5 15 11 31 3 21 10 16
+
+int des_stealth_mode;  // flags 0x0002
+int des_global_RLI = 1;  // flags 0x0002
+int des_paf_sensitive = 1;  // flags 0x0002
+float des_f_transition_delay = 2.0;
+float des_f_light_ON_vib;
+float des_f_light_trans_vib = 0.20000000298023224;
+float des_f_OFF_delay = 4.0;
+color des_RLI_ON;
+color des_RLI_OFF = 0xFFFFFFFF;
+object des_o_halo_simple[10];
+object des_o_dyn_lights[20];
+color des_c_dyn_lights[20];
+object des_o_capa_switch[20];
+color c_ambiant_on;
+color c_ambiant2_on;
+object des_sound_location;
+private float f_angle;
+private float f_time_activation;
+private float f_time_flash;
+private int ai_backup_color[10];
+private int i_nb_halo_simple;
+private int i_flag_ON;
+private int i_flag_set_light;
+private int i_flash_nb;
+private message m_msg;
+private color c_ambiant_off;
+private color c_ambiant2_off;
+private int i_backup_ambiant;
+private int i_backup_ambiant2;
+private float f_backup_RLI_Factor;
+private color c_backup_RLI_DestColor;
+
+function track0 = "RLI_Variator_RLI_Variator_init";  // RLI_Variator_RLI_Variator_init = 0x720040A9

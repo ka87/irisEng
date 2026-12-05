@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x078F
+object Capa_qui_me_commande1 = "WP_Shuttle_etage1.gao";  // flags 0x4220; WP_Shuttle_etage1.gao = 0x0200060A
+object o_BV_test_separation = "OBJ_grille_metro02_WP_separation.gao";  // OBJ_grille_metro02_WP_separation.gao = 0x02007704

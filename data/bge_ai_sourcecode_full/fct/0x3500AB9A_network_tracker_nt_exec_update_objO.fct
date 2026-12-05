@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_OA;
+vector tv_OB;
+
+i_indice_A = i_indice_O - 1;
+i_indice_B = i_indice_O + 1;
+if (i_indice_A < 0)
+{
+    if (des_i_loopnet)
+    {
+        i_indice_A += i_nbWP;
+    }
+    else
+    {
+        i_indice_A = 0;
+        i_indice_O = 1;
+        i_indice_B = 2;
+    }
+}
+if (i_indice_B > i_nbWP - 1)
+{
+    if (des_i_loopnet)
+    {
+        i_indice_B -= i_nbWP;
+    }
+    else
+    {
+        i_indice_B = i_nbWP - 1;
+        i_indice_O = i_indice_B - 1;
+        i_indice_A = i_indice_O - 1;
+    }
+}
+tv_OA = @ao_WP[i_indice_A] OBJ_PosGet() - @ao_WP[i_indice_O] OBJ_PosGet();
+tv_OB = @ao_WP[i_indice_B] OBJ_PosGet() - @ao_WP[i_indice_O] OBJ_PosGet();
+f_norm_OA = MATH_VecNorm(tv_OA);
+f_norm_OB = MATH_VecNorm(tv_OB);
+v_u = MATH_VecNormalize(tv_OA);
+v_v = MATH_VecNormalize(tv_OB);
+f_rO = @ao_WP[i_indice_O] BV_SizeGet();
+v_A = @ao_WP[i_indice_A] OBJ_PosGet();
+v_B = @ao_WP[i_indice_B] OBJ_PosGet();
+v_O = @ao_WP[i_indice_O] OBJ_PosGet();
+v_Obis = MATH_ProjPointParabol(v_O, v_A, v_B, v_O, f_rO);
+v_Ha = v_u * f_rO + @ao_WP[i_indice_O] OBJ_PosGet();
+v_Hb = v_v * f_rO + @ao_WP[i_indice_O] OBJ_PosGet();

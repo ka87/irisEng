@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float des_f_epaisseur_faisceau = 2.0;  // flags 0x656C
+saveal reinit private int des_i_decors = 1;  // flags 0x0065
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x5F69; SFX_light&smoke.gao = 0x62000F8F
+int des_i_numdest = 7;  // flags 0x6964
+reinit float des_f_radius = 2.0;  // flags 0x0022
+int des_i_generator = 1;  // flags 0x745F
+int des_i_canreflect = 1;  // flags 0xBE39
+int des_i_type = 1;  // flags 0x5F69
+object des_ao_dest[20] = ("Recepteur1_WP.gao", "Recepteur2_WP.gao", "Recepteur3_WP.gao", "Recepteur4_WP.gao", "Recepteur_1_tuyau_WP00.gao", "Recepteur_1_tuyau_WP01.gao", "Recepteur_1_tuyau_WP02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x695F; Recepteur1_WP.gao = 0xC1009E3D; Recepteur2_WP.gao = 0xC1009E47; Recepteur3_WP.gao = 0xC1009E48; Recepteur4_WP.gao = 0xC1009E49; Recepteur_1_tuyau_WP00.gao = 0xC100A14E; Recepteur_1_tuyau_WP01.gao = 0xC100A151; Recepteur_1_tuyau_WP02.gao = 0xC100A154
+int des_i_spark = 3;

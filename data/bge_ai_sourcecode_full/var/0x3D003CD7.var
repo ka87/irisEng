@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2590;
+object des_o_actor_zone1 = "HLP_RappelPhoto1.gao";  // HLP_RappelPhoto1.gao = 0x3D003CD9
+float des_f_tempo = 0.5;
+object des_ai_perso_localisation[5] = ("Gam_Joueur_Pablo.gao", nobody, nobody, nobody, nobody);  // Gam_Joueur_Pablo.gao = 0x26000219
+float des_f_duree_dialogues[5] = (2.0, 0.0, 0.0, 0.0, 0.0);
+object des_ao_acteur_dialog[5] = ("Gam_Joueur_Pablo.gao", nobody, nobody, nobody, nobody);  // flags 0x6969; Gam_Joueur_Pablo.gao = 0x26000219
+int des_ai_son_associe[5] = (65, 0, 0, 0, 0);  // flags 0x6B6A
+text des_at_lignes_texte[5] = (text(3489673577, 60), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

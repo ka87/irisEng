@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 1 5 4 3 2 6
+
+int des_i_Mode;  // flags 0x0002
+key des_txt_File;
+int des_i_IndexOrCode;
+int des_i_Wait = 1;
+int des_i_Restart;
+object des_mamago;
+
+function track0 = "Letters_init";  // Letters_init = 0x4901880D

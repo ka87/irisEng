@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_objet_actif = "A_OBJ_Barriere_Alarme2@6d83d64.gao";  // A_OBJ_Barriere_Alarme2@6d83d64.gao = 0x02005620
+int des_mode_test3;
+float des_f_largeur = 6.0;

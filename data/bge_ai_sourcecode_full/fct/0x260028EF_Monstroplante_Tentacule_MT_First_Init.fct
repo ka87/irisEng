@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message m_msg;
+vector tv_axe;
+
+OBJ_PosSet(OBJ_PosInitGet() + cvector(0, 0, -5.0));
+OBJ_FlagInvisibleSet(0);
+i_idhalo = GFX_Add(21);
+GFX_FlagSet(i_idhalo, 4, 1);
+GFX_MaterialSet(i_idhalo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(i_idhalo, 21000, 1.0);
+GFX_Setf(i_idhalo, 21002, 1.0);
+GFX_Setf(i_idhalo, 21003, 15.0);
+GFX_Setf(i_idhalo, 21004, 5.0);
+GFX_Setf(i_idhalo, 21006, 0.3);
+GFX_Seti(i_idhalo, 21101, 0xFF9FAF7F);
+GFX_Seti(i_idhalo, 21104, 2);
+GFX_Setv(i_idhalo, 21200, OBJ_PosInitGet() + cvector(0.0, 0.0, 1.2));
+GFX_Setv(i_idhalo, 21201, -OBJ_BankingGet());
+if (OBJ_CapaTest(8))
+{
+    GFX_Setf(i_idhalo, 21000, 1.0);
+}
+else
+{
+    during (1.0)
+    {
+        f_rayon_halo = MATH_FloatBlend(f_rayon_halo, 1.0, 4.0 * TIME_GetDt());
+        GFX_Setf(i_idhalo, 21000, f_rayon_halo);
+    }
+}
+o_queue = ANI_CanalObjectGet(10);
+AI_CBAdd(OBJ_Me(), 2, "Monstroplante_Tentacule_MT_do_snake");  // Monstroplante_Tentacule_MT_do_snake = 0x260028E0
+if (OBJ_CapaTest(256))
+{
+    i_flag_snap = 1;
+    if (o_snap_actor == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+    {
+        i_sally = 1;
+        tv_axe = @o_camera OBJ_SightGet();
+        MATH_VecSetHorzNormalize(tv_axe);
+        @o_camera OBJ_PosSet(OBJ_PosGet() - (tv_axe * 8.0) + cvector(0, 0, 2.0));
+        @o_camera OBJ_SightSet(OBJ_PosGet() + cvector(0, 0, 2.0) - @o_camera OBJ_PosGet());
+    }
+    else
+    {
+        i_peyj = 1;
+    }
+    f_time_snap = TIME_Get();
+    m_msg.msg_id = 67;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    if (i_peyj)
+    {
+        m_msg.msg_int1 = 1;
+        m_msg.msg_float1 = -1.0;
+    }
+    else
+    {
+        m_msg.msg_int1 = -1;
+        m_msg.msg_float1 = 0.0;
+    }
+    m_msg.msg_int2 = 0;
+    m_msg.msg_float2 = 0.0;
+    m_msg.msg_vec1 = -OBJ_SightGet();
+    m_msg.msg_vec2 = cvector(0, 0, 0);
+    @o_snap_actor MSG_Send(m_msg);
+}
+else
+{
+    if (o_snap_actor)
+    {
+        i_flag_snap = 1;
+        i_gamin = 1;
+        @o_snap_actor OBJ_FlagInvisibleSet(0);
+        @o_snap_actor OBJ_FlagInactiveSet(0);
+        @o_snap_actor OBJ_CapaSet(1, 0);
+    }
+}
+AI_Execute("Monstroplante_Tentacule_MT_init_snake");  // Monstroplante_Tentacule_MT_init_snake = 0x260028DF
+AI_TrackCurChangeNow("Monstroplante_Tentacule_MT_init");  // Monstroplante_Tentacule_MT_init = 0x2600288C

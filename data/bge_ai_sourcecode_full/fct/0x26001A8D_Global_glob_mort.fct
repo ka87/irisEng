@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+IO_JoyFreeze(0xFFFFFFFF - 1);
+f_vol_mort = MATH_FloatBlend(f_vol_mort, 0, 0.100000001);
+SND_SetUpMute(11, 1, f_vol_mort);

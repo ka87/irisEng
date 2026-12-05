@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_actor_capa = "SFX_lgt_astro_01.gao";  // SFX_lgt_astro_01.gao = 0x1F000166
+private int des_halo_mode = 2;
+float des_f_extraction = 0.10000000149011612;  // flags 0x0002
+private float des_f_freq = 1.0;
+color des_c_color_ON_1 = 0x00FF6C54;
+color des_c_color_ON_2 = 0x00503C00;

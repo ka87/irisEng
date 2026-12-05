@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+if (to_main_actor != o_main_actor)
+{
+    if (o_main_actor)
+    {
+        AI_CBDel(o_main_actor, 2, "zone_pafeur_zone_pafeur_exec_after_rec");  // zone_pafeur_zone_pafeur_exec_after_rec = 0x720058EE
+    }
+    o_main_actor = to_main_actor;
+    AI_CBAdd(o_main_actor, 2, "zone_pafeur_zone_pafeur_exec_after_rec");  // zone_pafeur_zone_pafeur_exec_after_rec = 0x720058EE
+}

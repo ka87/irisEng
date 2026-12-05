@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 41 model variable(s)
+
+saveal int des_i_MapNb = 6;  // flags 0x004C
+saveal int ai_CompState[12] = (29201, 17, 17, 17, 17, 17, 17, 17, 553489, 17, 684561, 17);  // flags 0x0052
+saveal int des_ai_PearlSF[40] = (0, 0, 0, 0, 0, 1021, 1026, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0058
+reinit int des_i_SFPiece = 1375;  // flags 0x00A6
+reinit vector v_Offset = cvector(-1.6, -26.099989, 0.0);  // flags 0x00AC
+save reinit int des_i_NbConsole = 3;  // flags 0x00B2
+save reinit int des_i_CanPane = 1;  // flags 0x00B8
+save reinit vector des_v_Pos = cvector(6.2999997, 20.0, -2.4000993);  // flags 0x00BE
+saveal reinit optim int des_ai_Note[32] = (36, 26, 27, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0164
+saveal reinit optim vector des_av_AnimalPos[80] = (cvector(-600.0, 3400.0, 0.0), cvector(-3018.0, -725.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x016A
+saveal reinit optim int i_Edit_CurPage = 1;
+saveal reinit optim int des_ai_PieceData[64] = (4, 4, 4, 4, 255, 2, 2, 2, 2, 2, 2, 2, 255, 3, 2, 255, 255, 3, 3, 4, 4, 3, 3, 3, 3, 3, 4, 3, 3, 4, 3, 3, 3, 3, 3, 0, 0, 3, 3, 4, 4, 4, 4, 4, 4, 4, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0176
+saveal reinit optim vector des_av_PearlPos[40] = (cvector(0.0, 2537.8005, 0.0), cvector(-1350.0, 3500.0, 0.0), cvector(3900.0, -2200.0, 0.0), cvector(-157.90002, 4489.6035, 15.6), cvector(8652.0, 4757.0, 0.0), cvector(622.57, 5227.0, 0.0), cvector(622.57, 5227.0, 0.0), cvector(-3018.0, -725.0, 0.0), cvector(-2135.0, 1955.0, 0.0), cvector(-2525.0, -1758.0, 0.0), cvector(-3018.0, -725.0, 0.0), cvector(-3018.0, -725.0, 0.0), cvector(-3018.0, -725.0, 0.0), cvector(-3018.0, -725.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x017C
+optim vector v_exec_3DPos = cvector(-27.711056, 26.592197, 8.546017);  // flags 0x0182
+save optim int des_i_FlechePiece[32] = (1, 5, 13, 13, 14, 5, 13, 17, 15, 15, 5, 12, 17, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0194
+save optim int des_i_NbNotes = 4;  // flags 0x019A
+reinit optim float des_f_Beta = 1.570796012878418;  // flags 0x01AC
+saveal optim int des_i_NbEtages = 5;  // flags 0x01CA
+object des_ao_Etage[8] = ("Carte3D_3_SatLune_Etage0.gao", "Carte3D_3_SatLune_Etage1.gao", "Carte3D_3_SatLune_Etage2.gao", "Carte3D_3_SatLune_Etage3.gao", "Carte3D_3_SatLune_Etage4.gao", nobody, nobody, nobody);  // flags 0x0234; Carte3D_3_SatLune_Etage0.gao = 0x8F006043; Carte3D_3_SatLune_Etage1.gao = 0x8F0065D0; Carte3D_3_SatLune_Etage2.gao = 0x8F005FF2; Carte3D_3_SatLune_Etage3.gao = 0x8F006042; Carte3D_3_SatLune_Etage4.gao = 0x8F005FF4
+int des_i_FlecheGroup[32] = (30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x023A
+int des_ai_Pearl[40] = (3, 12, 33, 35, 37, 46, 47, 50, 18, 27, 51, 52, 53, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0449
+int i_SpotIndex = 4;  // flags 0x0482
+vector des_av_ConsolePos[10] = (cvector(-220.19992, -23.100002, 4.0), cvector(-460.39984, -7.2000003, 4.0), cvector(24.700008, -2.8999994, 1.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x04A3
+float des_f_Zoom = 0.023000000044703484;  // flags 0x04A9
+float f_ZoomMaxX = 5125.0;  // flags 0x051A
+int des_i_FlecheEtage[32] = (4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0559
+int des_i_NbPieces = 17;  // flags 0x055F
+vector des_av_MapOffset[16] = (cvector(0.0, 0.0, 0.0), cvector(-144.28, 0.0, 0.0), cvector(17.580004, -323.93997, 0.0), cvector(11.739938, -355.18008, 0.0), cvector(-43.800034, -25.049995, 0.0), cvector(-13.600025, -18.549992, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x0569
+int des_ai_MapRotation[16] = (0, 0, 2, 2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0);  // flags 0x066F
+float f_ZoomMinX = 5092.0;  // flags 0x06A0
+int i_exec_State = -2112956908;  // flags 0x078C
+float f_ZoomScale = 1.0;  // flags 0x0792
+float f_ZoomMaxZ = 11.0;  // flags 0x07B6
+float f_ZoomMinZ = 2.0;  // flags 0x088A
+int i_Edit_Page2_CurLine = 2;  // flags 0x0890
+int des_i_CarteNum = 6;  // flags 0x0896
+int des_ai_MapIndex[16] = (180, 192, 170, 173, 181, 182, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x089C
+object des_o_Spot = "Carte3D_3_SatLune_WPSpot.gao";  // flags 0x08A2; Carte3D_3_SatLune_WPSpot.gao = 0x49027EFB
+int des_ai_Animal[80] = (10, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x08F6
+vector des_av_NotePos[32] = (cvector(0.0, 2.4, 2.0), cvector(44.29998, 30.900003, 0.0), cvector(-472.80008, -11.100001, 4.0), cvector(64.9, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x0926
+int i_Edit_Page1_CurLine = 6;

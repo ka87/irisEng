@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+
+if (!des_shield)
+{
+    return;
+}
+if (OBJ_CapaTest(256))
+{
+    i_jauge_shield_on = 0;
+    i_jauge_shield_on_visuel = 0;
+}
+else
+{
+    if (TIME_Elapsed(f_time_shield, f_duree_fenetre_sans_shield))
+    {
+        i_jauge_shield_on_visuel = 1;
+        i_jauge_shield_on = 1;
+    }
+    else
+    {
+        if (TIME_Elapsed(f_time_shield, f_duree_fenetre_sans_shield - 0.4))
+        {
+            i_jauge_shield_on_visuel = 1;
+            i_jauge_shield_on = 0;
+        }
+        else
+        {
+            i_jauge_shield_on_visuel = 0;
+            i_jauge_shield_on = 0;
+        }
+    }
+}
+if (i_jauge_shield_on_visuel)
+{
+    if (o_bastonperso)
+    {
+        tv_point_A = @o_bastonperso OBJ_PosGet() - OBJ_PosGet();
+        tv_point_A.z = 0;
+        MATH_VecSetNorm(tv_point_A, 0.6);
+        @o_shield OBJ_PosSet(OBJ_PosGet() + tv_point_A);
+        tv_point_A = MATH_VecRotate(tv_point_A, @o_tete OBJ_BankingGet(), 1.570796);   // gold's constant; pi/2 rounded, not the nearest float
+        @o_shield OBJ_BankingGeneralSet(tv_point_A, cvector(0, 0, 1));
+        @o_shield OBJ_CapaSet(2, 0);
+    }
+}
+else
+{
+    @o_shield OBJ_CapaSet(1, 0);
+}

@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+float des_f_fade_length = 2.0;
+object des_sally = "_PJ_Sally.gao";  // flags 0x073E; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (2742, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_pos_militaire = "WP_Pos_Compagnon_2.gao";  // flags 0xBF87; WP_Pos_Compagnon_2.gao = 0x10003015
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x4025; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES_Ellipse_Phare00_Dn.gao";  // flags 0x0760; ES_Ellipse_Phare00_Dn.gao = 0x10001F43
+object des_targetdeplacement_sortie_ = "ES_Ellipse_Phare00_Up.gao";  // flags 0xBF87; ES_Ellipse_Phare00_Up.gao = 0x10001F42
+int des_vers_map_numero_bis = 35;  // flags 0x4025
+vector des_offset_militaire = cvector(0.0, 1.0, 0.0);  // flags 0x0797
+int des_i_SF_sortie_bis = 2452;  // flags 0x3F44
+int des_Carte_Etage = 2;  // flags 0x4025
+object des_pos_camera = "CAM_Debut_Escalier_Phare.gao";  // flags 0x0797; CAM_Debut_Escalier_Phare.gao = 0x10001F64
+object des_militaire = "_PJ_Militaire.gao";  // flags 0xBF87; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 11;  // flags 0x3F44
+object des_pos_peyj = "WP_Pos_Compagnon.gao";  // flags 0x0797; WP_Pos_Compagnon.gao = 0x10003014
+int des_vers_entree_numero = 12;  // flags 0x3F44
+int i_Collision_Pivot = 1;  // flags 0x4025
+int des_vers_map_numero = 33;

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_laser_life_time = 0.10000000149011612;
+float des_f_delay_before_ray;  // flags 0x3FC0
+float des_f_rebound_speed_max = 8.0;  // flags 0x41F0
+int des_f_point_de_vie = 20;
+float des_f_size = 0.4000000059604645;
+float des_f_delay_paf = 1.0;
+int des_puissance = 4;
+float des_f_laser_speed = 8.0;

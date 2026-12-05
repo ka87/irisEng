@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_allowed;
+
+if (!(@"_PJ_Sally.gao" OBJ_FlagsStatusGet() & 1))  // _PJ_Sally.gao = 0x71003F5A
+{
+    ti_allowed = 0;
+}
+else
+{
+    if (@"_PJ_Sally.gao" current_pm_mode == 20 >> 8 || @"_PJ_Sally.gao" current_pm_priority < 20 & 255)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        ti_allowed = 1;
+    }
+    else
+    {
+        ti_allowed = 0;
+    }
+}
+if (ti_allowed && @o_BP g_float_18C < 500)  // g_float_18C is i_sally_priority
+{
+    @o_BP g_object_184 = OBJ_Me();  // g_object_184 is o_sally_contextuel
+    @o_BP g_float_18C = 500;
+    @o_BP g_int_19C = 4;  // g_int_19C is i_sally_action
+    @o_BP g_vector_190 = cvector(0, 0, 1.2);  // g_vector_190 is v_sally_offset
+    @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+}

@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_start_waypoint = "NET_Sac_Tuyau_00.gao";  // NET_Sac_Tuyau_00.gao = 0x02001A08

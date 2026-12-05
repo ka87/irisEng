@@ -1,0 +1,103 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_me_to_vaisseau;
+vector tv_hor_horizon;
+float tf_dist;
+float tf_dot_product;
+float tf_banking_coef;
+int ti_num;
+object to_next;
+object tao_obj[100];
+
+f_rot_blend_speed = MATH_FloatBlend(f_rot_blend_speed, 1, 0.5 * TIME_GetDt());
+tv_new_sight = v_postogo - OBJ_PosGet();
+tf_dist = MATH_VecNorm(tv_new_sight);
+if (!o_leader && tf_dist < 100)
+{
+    f_rot_blend_speed = 0;
+    to_next = WAY_NetNextWP(des_o_network, o_next_wp, 1, 0);
+    if (!to_next)
+    {
+        to_next = WAY_RootGet(des_o_network);
+        v_postogo = @to_next OBJ_PosGet();
+        OBJ_PosSet(v_postogo);
+        COL_StartMatrixSet(v_postogo);
+        OBJ_SightGeneralSet(@to_next OBJ_SightGet(), @to_next OBJ_BankingGet());
+        to_next = WAY_NetNextWP(des_o_network, to_next, 1, 0);
+    }
+    tv_new_sight = @to_next OBJ_PosGet() - OBJ_PosGet();
+    if (MATH_VecDotProduct(tv_new_sight, OBJ_SightGet()) < 0)
+    {
+        to_next = WAY_NetNextWP(des_o_network, o_next_wp, 3, 0);
+    }
+    o_next_wp = to_next;
+    v_postogo = @o_next_wp BV_RandomPosGet(0);
+    v_postogo.z = (f_rank_z * des_i_id) + @o_next_wp OBJ_PosGet().z;
+    tv_new_sight = v_postogo - OBJ_PosGet();
+    tf_dist = MATH_VecNorm(tv_new_sight);
+}
+tv_new_sight /= tf_dist;
+ti_num = COL_BVGetAllOverlaps(tao_obj[0], 32, 0, 0);
+if (ti_num >= 100)
+{
+    DBG_BreakPoint();  // the guard is invisible in gold: the _C is an empty stub
+}
+while (ti_num)
+{
+    ti_num--;
+    if (@tao_obj[ti_num] AI_IsModel("<0x3D000E47>"))
+    {
+        tv_me_to_vaisseau = @tao_obj[ti_num] OBJ_PosGet() - OBJ_PosGet();
+        tf_dist = MATH_VecNorm(tv_me_to_vaisseau);
+        if (tf_dist && tf_dist < 200)
+        {
+            tv_me_to_vaisseau /= tf_dist;
+            tf_dot_product = MATH_VecDotProduct(tv_new_sight, tv_me_to_vaisseau);
+            if (tf_dot_product > 0)
+            {
+                f_rot_blend_speed = MATH_FloatBlend(f_rot_blend_speed, 2, 2 * TIME_GetDt());
+                tv_new_sight = v_postogo;
+                if (tv_me_to_vaisseau.z > 0)
+                {
+                    tv_new_sight.z = @tao_obj[ti_num] OBJ_PosGet().z - 200;
+                }
+                else
+                {
+                    tv_new_sight.z += @tao_obj[ti_num] OBJ_PosGet().z + 200;
+                }
+                tv_new_sight -= OBJ_PosGet();
+                MATH_VecSetNormalize(tv_new_sight);
+            }
+        }
+    }
+}
+tv_hor_horizon = OBJ_SightGet();
+MATH_VecSetHorzNormalize(tv_hor_horizon);
+tv_hor_horizon = MATH_VecCrossProduct(cvector(0, 0, 1), tv_hor_horizon);
+if (MATH_VecDotProduct(OBJ_SightGet(), tv_new_sight) < 0)
+{
+    if (MATH_VecDotProduct(tv_new_sight, tv_hor_horizon) > 0)
+    {
+        tv_new_sight = tv_hor_horizon;
+    }
+    else
+    {
+        tv_new_sight = -tv_hor_horizon;
+    }
+}
+tf_dot_product = MATH_VecDotProduct(tv_new_sight, tv_hor_horizon);
+f_banking_coef = MATH_FloatBlend(f_banking_coef, tf_dot_product * 0.5, TIME_GetDt());
+tv_new_sight = MATH_VecBlend(OBJ_SightGet(), tv_new_sight, f_rot_blend_speed * TIME_GetDt());
+tf_banking_coef = f_banking_coef;
+f_blend_paf = MATH_FloatBlend(f_blend_paf, 0, TIME_GetDt());
+if (!MATH_FloatNullEpsilon(f_blend_paf))
+{
+    tf_banking_coef += f_blend_paf * 0.25 * MATH_Sin(TIME_Get() * 10.0);
+}
+tv_new_banking = MATH_VecBlend(cvector(0, 0, 1), MATH_FloatSign(tf_banking_coef) * tv_hor_horizon, MATH_AbsFloat(tf_banking_coef));
+OBJ_SightGeneralSet(tv_new_sight, tv_new_banking);
+DYN_SpeedSetVector(OBJ_SightGet() * f_speed);

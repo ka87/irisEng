@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_time;
+float tf_az;
+int i;
+
+TIME_Wait(0.1);
+tf_time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (des_f_heure_eteind < tf_time && des_f_heure_allume > tf_time)
+{
+    for (i = 0; i < des_i_numid; i++)
+    {
+        ai_allume[i] = 0;
+        MAT_MT_EnableLevel(des_ai_id[i], 0, 1);
+        MAT_MT_EnableLevel(des_ai_id[i], 1, 0);
+    }
+}
+else
+{
+    if (des_f_heure_allume < tf_time || des_f_heure_eteind > tf_time)
+    {
+        for (i = 0; i < des_i_numid; i++)
+        {
+            ai_allume[i] = 1;
+            MAT_MT_EnableLevel(des_ai_id[i], 1, 1);
+            MAT_MT_EnableLevel(des_ai_id[i], 0, 0);
+        }
+    }
+}
+tf_az = 0;
+for (i = 0; i < des_i_numid; i++)
+{
+    af_desync[i] = tf_az;
+    tf_az++;
+    MATH_RandFloat(0, 2);
+}
+for (i = 0; i < des_i_numclign; i++)
+{
+    af_clignote[i] = MATH_RandFloat(-1, 1);
+}
+AI_TrackCurChangeNow("eclairage_materiaux_am_loop");  // eclairage_materiaux_am_loop = 0x3D0032A0

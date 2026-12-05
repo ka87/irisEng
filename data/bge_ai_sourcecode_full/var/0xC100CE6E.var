@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_Salle_Peyj.gao";  // flags 0x3F00; SND_Ambiance_Salle_Peyj.gao = 0x87000F38
+object des_sally = "_PJ_Sally.gao";  // flags 0x3F00; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_borne_pos_M.gao";  // flags 0x3F80; ES_borne_pos_M.gao = 0xC100CBC7
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3F80; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_Carte_Etage = 2;  // flags 0x3F80
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x3F80; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 42;  // flags 0x3F80
+object des_pos_sally = "ES_Mdisk_153_SallyPos@4952c48.gao";  // flags 0x3F80; ES_Mdisk_153_SallyPos@4952c48.gao = 0xC100CE72
+object des_pos_peyj = "ES_borne_pos_P.gao";  // flags 0x3E89; ES_borne_pos_P.gao = 0xC100CBC8
+int des_mode_mdisk = 1;
+object des_mode_mdisk_put_here = "ES_Mdisk_disk@4952c94.gao";  // ES_Mdisk_disk@4952c94.gao = 0xC100CE73

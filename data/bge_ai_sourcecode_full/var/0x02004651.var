@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_qui_me_commande = 2743;  // flags 0xFC7E
+object Capa_qui_me_commande1 = "LD_Porte_1er_etage_sdb_INTER.gao";  // flags 0xFC7E; LD_Porte_1er_etage_sdb_INTER.gao = 0x0200465C
+int i_nbr_track_ouverture = 2;

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_corps;
+
+v_old_pos = OBJ_PosGet();
+if (des_i_morphing)
+{
+    to_corps = ANI_CanalObjectGet(0);
+    if (to_corps)
+    {
+        @to_corps OBJ_MorphProgSet(0, 0);
+        @to_corps OBJ_MorphFactorSet(0, 1);
+        @to_corps OBJ_MorphProgSet(1, 0);
+        @to_corps OBJ_MorphFactorSet(1, 1);
+    }
+}
+AI_TrackCurChangeNow("Scarabee_cine_sca_oriente");  // Scarabee_cine_sca_oriente = 0x3500BE47
