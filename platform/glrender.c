@@ -5387,6 +5387,7 @@ static int GL_l_i_WaterStrip(unsigned int columns, int rows)
 void GL_PrepareWaterRendering(void)
 {
     unsigned int bottom;
+    GLint        backToViewport[4] = { 0, 0, 0, 0 };
 
     /* Asked once a frame, and the answer is what the rest of the
        frame goes by. Cleared first so a frame that gets no further
@@ -5403,6 +5404,7 @@ void GL_PrepareWaterRendering(void)
        drawn over this where there is anything to reflect, and until
        that pass exists this is the whole of what the surface samples.
        A8R8G8B8, so red is the second byte down. */
+    GLFN_glGetIntegerv(GL_VIEWPORT, backToViewport);
     GLFN_glBindFramebuffer(GL_FRAMEBUFFER, gl_waterFbo);
     GLFN_glViewport(0, 0, GL_WATER_SIZE, GL_WATER_SIZE);
     GL_l_SetColorMask(1, 1, 1, 1);
@@ -5422,8 +5424,18 @@ void GL_PrepareWaterRendering(void)
 
     /* Back where the world is drawn. The scene target is bound rather
        than the window, because that is what the frame is being built
-       in -- the after-effects read it afterwards. */
+       in -- the after-effects read it afterwards.
+     *
+       And back to the rectangle as well, which binding does not do.
+       The clear above needs the water's own square, and leaving it
+       there drew the start of the world into a 512 by 512 corner of
+       the screen: the objects were in the right place for a viewport
+       nobody wanted, so they came out small and down in the left-hand
+       corner while the rest of the frame, drawn after the projection
+       was next set, was fine. */
     GL_l_BindScene();
+    GLFN_glViewport(backToViewport[0], backToViewport[1],
+                    backToViewport[2], backToViewport[3]);
     gl_waterOn = 1;
 }
 

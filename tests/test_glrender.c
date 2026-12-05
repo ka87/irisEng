@@ -5941,6 +5941,42 @@ static void glr_WaterDraw(void)
     glr_Read();
 }
 
+static void caseWaterPrepareKeepsViewport(void)
+{
+    GLint before[4] = { 0, 0, 0, 0 };
+    GLint after[4]  = { 0, 0, 0, 0 };
+
+    printf("-- preparing the water leaves the viewport where it found it\n");
+
+    glr_Reset();
+    glr_IdentityMatrices();
+    glr_Begin();
+    glr_WaterFixture(0x20, 0x40, 0x60, 0xFF, 0x20406080, 0.0f);
+
+    /* Not the whole target, and not the water's square either, so a
+       rectangle that comes back as the one or the other is caught. */
+    GLFN_glViewport(3, 5, 64, 32);
+    GLFN_glGetIntegerv(GL_VIEWPORT, before);
+
+    GL_PrepareWaterRendering();
+
+    GLFN_glGetIntegerv(GL_VIEWPORT, after);
+    okEq(after[0], before[0], "the x it was given");
+    okEq(after[1], before[1], "the y it was given");
+    okEq(after[2], before[2], "the width it was given");
+    okEq(after[3], before[3], "the height it was given");
+
+    /* The clear itself still happened in the water's own square: a
+       prepare that put the rectangle back by not setting it at all
+       would pass the four above and leave the target unwritten. */
+    {
+        int rgba[4];
+
+        glr_AeAt(gl_waterFbo, 8, 8, rgba);
+        okEq(rgba[0], 0x40, "and the target was still cleared");
+    }
+}
+
 static void caseWaterReflectionCleared(void)
 {
     int rgba[4];
@@ -7106,6 +7142,7 @@ int main(void)
     caseUVNormalUnitLength();
     caseUVNormalLeavesSpritesAlone();
     caseCulling();
+    caseWaterPrepareKeepsViewport();
     caseWaterReflectionCleared();
     caseWaterBlend();
     caseWaterIgnoresTheEngineView();
