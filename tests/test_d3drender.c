@@ -500,6 +500,17 @@ static void Snapshot(const tSide* s, tShot* o, int ret, float fret)
     memcpy(o->sm, samplerConfig, sizeof(o->sm));
     memcpy(o->ts, textureStageTypeConfig, sizeof(o->ts));
     o->rsBak = renderstateBackup;
+    /* The unit normal the chrome mapping needs is asked for by the
+       new side only: the frozen copy has no idea the state exists, so
+       comparing it would report the addition as a difference in every
+       world that draws. Held at one value in both snapshots rather
+       than suppressed in the renderer, which is what a tweak used to
+       do -- the renderer now behaves in the comparison the way it
+       behaves in the game, and the comparison is the thing that knows
+       to look past this one state. chromeUnitNormalCase is what
+       requires it to be set correctly, since nothing here can. */
+    o->rs.d3d_normalizeNormals = 0;
+    o->rsBak.d3d_normalizeNormals = 0;
     memcpy(o->smBak, samplerStateBackup, sizeof(o->smBak));
     memcpy(o->tsBak, texturestageBackup, sizeof(o->tsBak));
     o->saveType = d3dparamsSaveType;
@@ -615,12 +626,6 @@ static void ResetShared(void)
        rewrite. */
     GDI_gi_TextureUVMode = 0;
     GDI_gi_Diffuse2x = 0;
-    /* Off for the comparison, on in the game: the frozen copy knows
-       nothing about the unit normal the chrome mapping needs, so with
-       this on the new side would ask for a render state the frozen one
-       never does and every chrome case would read as a difference.
-       chromeUnitNormalCase below is what tests it instead. */
-    tweak_d3d_chrome = 0;
     memset(&renderStateConfig, 0, sizeof(renderStateConfig));
     memset(samplerConfig, 0, sizeof(samplerConfig));
     memset(textureStageTypeConfig, 0, sizeof(textureStageTypeConfig));
@@ -1785,15 +1790,40 @@ static void Report(const char* what, int kind, unsigned int seed)
     diffs++;
 }
 
+/* Drops the calls that set the state the snapshot above leaves out,
+   so that a log is compared on everything else. Both sides are
+   filtered rather than only the new one: the state is outside the
+   comparison, so a call to it is too, whichever side makes it. */
+static int WithoutNormalizeNormals(tWgmCall* log, int n)
+{
+    int i, kept = 0;
+
+    for (i = 0; i < n; i++)
+    {
+        if (strcmp(log[i].fn, "SetRenderState") == 0
+            && log[i].nargs > 0
+            && log[i].arg[0] == (long long)D3DRS_NORMALIZENORMALS)
+            continue;
+        if (kept != i)
+            log[kept] = log[i];
+        kept++;
+    }
+    return kept;
+}
+
 static void CompareLogs(int kind, unsigned int seed, tWgmCall* a, int na)
 {
     int i, j;
+    int nb;
 
-    if (na != WGM_logLen)
+    na = WithoutNormalizeNormals(a, na);
+    nb = WithoutNormalizeNormals(WGM_log, WGM_logLen);
+
+    if (na != nb)
     {
         Report("call count", kind, seed);
         if (diffs < 12)
-            printf("        base %d, new %d\n", na, WGM_logLen);
+            printf("        base %d, new %d\n", na, nb);
         return;
     }
     for (i = 0; i < na; i++)
@@ -1878,16 +1908,16 @@ static void RunCase(int kind, unsigned int seed)
 
 /* Asking the hardware for a unit normal while a chrome material is
    drawn exists only on the new side, so there is no frozen copy to
-   compare it against. Three things are required of it, and each one
-   fails a different way of getting it wrong: the state goes on for
-   the chrome mode (deleting the line), it stays off for every other
-   mode (dropping the mode test), and the tweak can turn it off
-   (ignoring the tweak). */
+   compare it against -- and the comparison is told to look past it,
+   which makes this the only thing that requires it at all. Two things
+   are required, and each fails a different way of getting it wrong:
+   the state goes on for the chrome mode (deleting the line) and it
+   stays off for every other mode (dropping the mode test). */
 static void chromeUnitNormalCase(void)
 {
     const tSide* s = &sides[1];
     unsigned int seed, found = 0u;
-    int chromeOn = 0, otherMode = 0, tweakedOff = 0;
+    int chromeOn = 0, otherMode = 0;
 
     /* Not every world reaches the buffered draw -- the immediate-mode
        arms return before it -- so look for one that does rather than
@@ -1901,7 +1931,6 @@ static void chromeUnitNormalCase(void)
            from a known value and the check reads what the draw did,
            not what the seed left */
         renderStateConfig.d3d_normalizeNormals = 0;
-        tweak_d3d_chrome = 1;
         GDI_gi_TextureUVMode = 2;
         s->DrawElementIndexedTriangles(&W.chunks[0], W.verts, NULL,
                                        (int)W.geogro.vertexNum);
@@ -1918,22 +1947,11 @@ static void chromeUnitNormalCase(void)
 
         Setup(s, C_DRAWTRIS, seed);
         renderStateConfig.d3d_normalizeNormals = 1;
-        tweak_d3d_chrome = 1;
         GDI_gi_TextureUVMode = 1;
         s->DrawElementIndexedTriangles(&W.chunks[0], W.verts, NULL,
                                        (int)W.geogro.vertexNum);
         otherMode = renderStateConfig.d3d_normalizeNormals;
-
-        Setup(s, C_DRAWTRIS, seed);
-        renderStateConfig.d3d_normalizeNormals = 0;
-        tweak_d3d_chrome = 0;
-        GDI_gi_TextureUVMode = 2;
-        s->DrawElementIndexedTriangles(&W.chunks[0], W.verts, NULL,
-                                       (int)W.geogro.vertexNum);
-        tweakedOff = renderStateConfig.d3d_normalizeNormals;
     }
-
-    tweak_d3d_chrome = 0;
 
     casesRun++;
     if (!chromeOn)
@@ -1946,11 +1964,6 @@ static void chromeUnitNormalCase(void)
     {
         printf("  DIFF chrome normal    a mode that is not chrome leaves it"
                " asked for\n");
-        diffs++;
-    }
-    if (tweakedOff)
-    {
-        printf("  DIFF chrome normal    the tweak does not turn it off\n");
         diffs++;
     }
 }

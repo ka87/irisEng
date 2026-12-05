@@ -15,7 +15,6 @@
 
 int tweak_ae_no;
 int tweak_ae_view;
-int tweak_d3d_chrome = 1;
 int tweak_ae_nobands = 0;
 float tweak_mipmaplodbias = -0.60000002f;
 int tweak_perf;
@@ -70,11 +69,6 @@ struct sTweakElem tweaks[] = {
     /* The overlay's list of which after-effects are running: 1 puts it
        up and leaves it up, 0 takes it down. */
     {"ae_view", 0, &tweak_ae_view},
-    /* Whether the Direct3D renderer asks the hardware for a unit
-       normal while it draws a chrome-mapped material: 1 as it should,
-       0 as it was. Kept only because the differential needs it off to
-       compare against a frozen copy that knows nothing about it. */
-    {"d3d_chrome", 0, &tweak_d3d_chrome},
     /* The pool panel: 1 puts it up and leaves it up, 0 takes it
        down. It reads the allocator's own accounting half a second at a
        time rather than every frame, so what it shows is a sample and

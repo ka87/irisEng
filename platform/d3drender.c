@@ -3738,10 +3738,9 @@ int D3D_l_DrawElementIndexedTriangles(struct sGeoTriangleChunks* triangleChunks,
        and only this mode needs it; the other renderer does the same
        thing per pixel in its shader. Both ways of drawing generate the
        coordinate in hardware, so this sits above the branch. */
-    if (tweak_d3d_chrome)
-        D3D_RenderStateSet(&renderStateConfig.d3d_normalizeNormals,
-                           D3DRS_NORMALIZENORMALS,
-                           GDI_gi_TextureUVMode == 2);
+    D3D_RenderStateSet(&renderStateConfig.d3d_normalizeNormals,
+                       D3DRS_NORMALIZENORMALS,
+                       GDI_gi_TextureUVMode == 2);
     if (immediate)
     {
         tGvx_Source src;

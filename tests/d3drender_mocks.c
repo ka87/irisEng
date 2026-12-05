@@ -1152,7 +1152,6 @@ int ENG_WindowedMode;
    overrides the switch is still the tweak table's and is answered
    here. */
 int tweak_ae_nobands;
-int tweak_d3d_chrome;
 float tweak_mipmaplodbias;
 int tweak_perf;
 float tweak_perf_fps_min;

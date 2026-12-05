@@ -39,7 +39,6 @@ extern float tweak_water_off;
 extern float tweak_water_min_bv;
 extern int tweak_ae_no;
 extern int tweak_ae_view;
-extern int tweak_d3d_chrome;
 extern int tweak_memstat;
 extern int tweak_shadow;
 
