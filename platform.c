@@ -141,7 +141,16 @@ int PLT_b_Open(const char* title, int width, int height)
        Windows, SDL's own fullscreen is what replaces the device's
        mode change. It is not a second route to it while Direct3D is
        still doing it. */
-    flags = SDL_WINDOW_RESIZABLE;
+    /* Not resizable in windowed mode. Nothing handles a resize: no
+       window-size event is listened for anywhere, and both renderers
+       read the window's size once while they are starting and keep
+       it. A window the player can drag is a window whose contents
+       stop matching it.
+
+       The other two ways of showing it cover a screen and have no
+       border to take hold of, so they keep the flag they had. */
+    flags = PLT_i_HowToShow() == PLT_SHOW_WINDOWED
+                ? 0 : SDL_WINDOW_RESIZABLE;
 
     /* Except for its size in borderless fullscreen, which is the
        screen's own and not the one in the settings.

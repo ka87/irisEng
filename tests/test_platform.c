@@ -185,6 +185,13 @@ static void theWindow(void)
     okEq(w, 320, "the width asked for");
     okEq(h, 240, "and the height");
 
+    /* And not resizable, because nothing follows a resize: no
+       window-size event is listened for and both renderers read the
+       size once as they start. A window the player can drag is a
+       window whose contents stop matching it. */
+    ok((SDL_GetWindowFlags(plt_window) & SDL_WINDOW_RESIZABLE) == 0,
+       "and it cannot be dragged to another size");
+
     /* Not fullscreen, and this is the point rather than a detail.
        Going fullscreen is the renderer's own business: the Direct3D
        device asks for an exclusive mode or does not, and that decision
@@ -233,6 +240,12 @@ static void borderlessTakesTheScreen(void)
     ok(SDL_GetWindowSize(plt_window, &w, &h), "its size is answered");
     okEq(w, 1024, "the screen's width, not the one asked for");
     okEq(h, 768, "and the screen's height");
+
+    /* This one keeps the flag it always had. Asked so that the
+       windowed case above cannot be satisfied by dropping it
+       everywhere, which would be a different change. */
+    ok((SDL_GetWindowFlags(plt_window) & SDL_WINDOW_RESIZABLE) != 0,
+       "borderless is left as it was");
 
     /* And the exclusive mode does not do this: that one is the stored
        mode, which is the whole point of storing it. */
