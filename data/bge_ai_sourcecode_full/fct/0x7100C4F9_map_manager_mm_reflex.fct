@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_perso_qui_centre_la_grill)
+{
+    GRID_CenterSet(@des_perso_qui_centre_la_grill OBJ_PosGet());
+}
+else
+{
+    AI_TrackCurStop();
+}

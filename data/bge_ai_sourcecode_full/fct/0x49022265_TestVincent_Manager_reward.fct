@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int winsign;
+int fric;
+int sf;
+
+winsign = -1 + (2 * win);
+fric = 0;
+@"univers.oin" i_PALET_NbGames++;  // univers.oin = 0x71003FF9
+@"univers.oin" i_PALET_NbWin += win;
+if (bet == 0)
+{
+    @"univers.oin" i_PALET_TrainingLevel = @o_Palet g_int_4C[0];
+    return;
+}
+if (bet == 1)
+{
+    fric = winsign * 100;
+}
+else
+{
+    if (bet == 2)
+    {
+        if (win)
+        {
+            if (2839 > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2839);
+            }
+            else
+            {
+                sf = 0;
+            }
+            if (sf)
+            {
+                if (2840 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2840);
+                }
+            }
+            else
+            {
+                @"univers.oin" f_PALET_TimePerle1 = @"univers.oin" f_TempsDeJeuTotal;
+                if (2838 > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2838);
+                }
+            }
+            @"_PJ_Sally.gao" OBJ_FlagInvisibleSet(0);  // _PJ_Sally.gao = 0x71003F5A
+            @"_PJ_Sally.gao" OBJ_FlagInactiveSet(0);  // _PJ_Sally.gao = 0x71003F5A
+            if (sf)
+            {
+                @o_Cine1 EVT_PlayAll();
+            }
+            else
+            {
+                @o_Cine EVT_PlayAll();
+            }
+        }
+        else
+        {
+            fric = -1000;
+        }
+    }
+}
+if (fric)
+{
+    @"univers.oin" i_PALET_fric -= fric;
+    @"INV_manager.gao" i_SmallTransfert = 0;  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" i_Fric2Add = fric;
+    @"INV_manager.gao" i_FricWithPerso = 16;
+    @"INV_manager.gao" f_PogneAppearTimeInit = 1;
+    @"INV_manager.gao" f_PogneAppearTimeFixed = 0.2;
+    @"INV_manager.gao" f_PogneDelay = 0.2;
+    @"INV_manager.gao" i_OpeningMode = 19;
+    @"GST_Board_panel.gao" OBJ_CapaSet(4096, 0);  // GST_Board_panel.gao = 0x6C00AD97
+}
+@"univers.oin" f_sally_fric += fric;
+AI_Execute("TestVincent_Manager_update_sfandgrisage");  // TestVincent_Manager_update_sfandgrisage = 0x49022267
+@"univers.oin" f_sally_fric -= fric;

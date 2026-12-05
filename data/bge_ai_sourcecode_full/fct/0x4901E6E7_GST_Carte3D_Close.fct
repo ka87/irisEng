@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+for (ti_i = 0; ti_i < des_i_NbEtages; ti_i++)
+{
+    if (des_ao_Etage[ti_i] != 0)
+    {
+        @des_ao_Etage[ti_i] OBJ_FlagInvisibleSet(1);
+    }
+}
+@des_o_Spot OBJ_FlagInvisibleSet(1);
+@"INV_manager.gao" OBJ_TextSet(20, "");  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" OBJ_TextSet(19, "");  // INV_manager.gao = 0x4900FDB4
+AI_TrackCurChange("GST_Carte3D_Open");  // GST_Carte3D_Open = 0x4901E6E8
+OBJ_FlagInvisibleSet(1);
+OBJ_FlagInactiveSet(1);

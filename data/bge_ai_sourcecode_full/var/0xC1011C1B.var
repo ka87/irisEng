@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+saveal private object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+saveal private int i_SF_a_Changer[20] = (3064, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0057
+saveal private object des_pos_militaire = "ZONE_ordre_vala_funi_M.gao";  // flags 0x005D; ZONE_ordre_vala_funi_M.gao = 0xC1011C4B
+saveal reinit private vector des_offset_xb25 = cvector(3.0, 1.0, 0.0);  // flags 0x0063
+saveal reinit private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x0069; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+saveal reinit private vector des_offset_xb26 = cvector(-4.0, 1.5, 0.0);  // flags 0x006F
+saveal reinit private object des_targetdeplacement_sortie_ = "ES_170_5_target.gao";  // flags 0x0075; ES_170_5_target.gao = 0xC1011C1E
+saveal reinit private object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x007B; _PJ_Enterprise.gao = 0x71003F3E
+saveal private optim vector des_offset_militaire = cvector(-1.5, 1.0, 0.0);  // flags 0x0143
+saveal private optim int des_Carte_Etage = 4;  // flags 0x0149
+saveal private optim int des_entree_cine_auto;  // flags 0x014F
+saveal private optim vector des_offset_domz;  // flags 0x0155
+saveal private optim object des_pos_camera = "CAM_ES_funiculaire.gao";  // flags 0x015B; CAM_ES_funiculaire.gao = 0xC1013880
+saveal reinit private optim object des_militaire = "_PJ_Militaire.gao";  // flags 0x0161; _PJ_Militaire.gao = 0x7100596B
+saveal reinit private optim vector des_offset_peyj = cvector(0.5, 1.0, 0.0);  // flags 0x0167
+saveal reinit private optim object des_pos_enterprise = "POS_enterprise_triche.gao";  // flags 0x016D; POS_enterprise_triche.gao = 0xC100ABCA
+saveal reinit private optim int des_numero_de_l_entree = 5;  // flags 0x0173
+saveal reinit private optim object des_pos_sally = "ES_170_5_vers_emetteur.gao";  // flags 0x0179; ES_170_5_vers_emetteur.gao = 0xC1011C1D
+saveal reinit private optim object des_pos_peyj = "ZONE_ordre_vala_funi_P.gao";  // flags 0x017F; ZONE_ordre_vala_funi_P.gao = 0xC1011C4C
+private optim object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0185; _PJ_Aircraft.gao = 0x7100BBDC
+private optim int des_vers_entree_numero = 5;  // flags 0x018B
+save private optim object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x0191; _PJ_Sally.gao = 0x71003F5A
+int des_vers_map_numero = 173;

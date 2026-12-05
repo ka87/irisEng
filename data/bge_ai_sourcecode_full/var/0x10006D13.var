@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_capa_switch = "LD_OBJ_Inter_Barriere_alarme_OFF.gao";  // LD_OBJ_Inter_Barriere_alarme_OFF.gao = 0x10006D08
+optim int nb_cases_x = 1;
+int nb_cases_y = 3;
+int SF_detruction = 2033;

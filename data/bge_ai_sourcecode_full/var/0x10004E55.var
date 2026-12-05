@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_actor_capa1 = "WP_Detect_Pulsation.gao";  // flags 0x0655; WP_Detect_Pulsation.gao = 0x10004E51
+object des_o_actor_zone1 = "HLP_Txt_MDisk.gao";  // HLP_Txt_MDisk.gao = 0x10004E54
+object des_ai_perso_localisation[5] = ("LD_DEC_Boitier_MDisk.gao", nobody, nobody, nobody, nobody);  // LD_DEC_Boitier_MDisk.gao = 0x10004E4B
+int des_ai_son_associe[5] = (18, 0, 0, 0, 0);
+int des_i_ripley = 1;
+text des_at_lignes_texte[5] = (text(3489673577, 15), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_specialFlag_test2 = 2831;

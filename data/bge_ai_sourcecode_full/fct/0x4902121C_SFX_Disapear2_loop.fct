@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+object obj;
+float time1;
+float time2;
+vector v;
+
+msg = MSG_Get();
+if (msg.msg_id != 0 && msg.msg_gao != 0)
+{
+    if (msg.msg_id == 1 || msg.msg_id == 2)
+    {
+        v = msg.msg_vec2;
+        local_int_4C = @"SFX_WPDisappear.gao" i_NbObject;  // SFX_WPDisappear.gao = 0x4902121E
+        if (local_int_4C < 8)
+        {
+            @"SFX_WPDisappear.gao" ao_Object[local_int_4C] = msg.msg_gao;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" ai_Flags[local_int_4C] = msg.msg_int1;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Min[local_int_4C] = msg.msg_float1;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Max[local_int_4C] = msg.msg_float2;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Time1[local_int_4C] = v.x;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_Time2[local_int_4C] = v.y;  // SFX_WPDisappear.gao = 0x4902121E
+            @"SFX_WPDisappear.gao" af_TimeCur[local_int_4C] = v.x + v.y;  // SFX_WPDisappear.gao = 0x4902121E
+            if (v.z == 0.0)
+            {
+                @"SFX_WPDisappear.gao" af_Scale[local_int_4C] = 1.0;  // SFX_WPDisappear.gao = 0x4902121E
+            }
+            else
+            {
+                @"SFX_WPDisappear.gao" af_Scale[local_int_4C] = v.z;  // SFX_WPDisappear.gao = 0x4902121E
+            }
+            @"SFX_WPDisappear.gao" i_NbObject++;  // SFX_WPDisappear.gao = 0x4902121E
+        }
+    }
+}
+i_CurObj = 0;
+while (i_CurObj < i_NbObject)
+{
+    if ((ai_Flags[i_CurObj] & 1) == 0)
+    {
+        if (af_Min[i_CurObj] == af_Max[i_CurObj])
+        {
+            af_Min[i_CurObj] = @ao_Object[i_CurObj] BV_MinGet().z;
+            af_Max[i_CurObj] = @ao_Object[i_CurObj] BV_MaxGet().z;
+        }
+        af_TimeCur[i_CurObj] = af_Time1[i_CurObj] + af_Time2[i_CurObj];
+        ai_Flags[i_CurObj] |= 1;
+        @ao_Object[i_CurObj] OBJ_MaterialAdd(OBJ_Me(), i_CurObj);
+        AI_Execute("SFX_Disapear2_ComputeMatParams");  // SFX_Disapear2_ComputeMatParams = 0x4902122E
+        i_CurObj++;
+    }
+    else
+    {
+        af_TimeCur[i_CurObj] -= TIME_GetDt();
+        if (af_TimeCur[i_CurObj] <= 0.0)
+        {
+            if (!(ai_Flags[i_CurObj] & 2))
+            {
+                @ao_Object[i_CurObj] OBJ_FlagInvisibleSet(1);
+            }
+            @ao_Object[i_CurObj] OBJ_MaterialAdd(OBJ_Me(), -1);
+            @ao_Object[i_CurObj] OBJ_DrawMaskSet(537919488, 0);
+            for (local_int_4C = 0; local_int_4C < @"SFX_WPDisappear.gao" i_NbObject; local_int_4C++)  // SFX_WPDisappear.gao = 0x4902121E
+            {
+                if (@"SFX_WPDisappear.gao" ao_Object[local_int_4C] == ao_Object[i_CurObj])  // SFX_WPDisappear.gao = 0x4902121E
+                {
+                    for (local_int_50 = local_int_4C + 1; local_int_50 < @"SFX_WPDisappear.gao" i_NbObject; local_int_50++)  // SFX_WPDisappear.gao = 0x4902121E
+                    {
+                        @"SFX_WPDisappear.gao" ao_Object[local_int_50 - 1] = @"SFX_WPDisappear.gao" ao_Object[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" ai_Flags[local_int_50 - 1] = @"SFX_WPDisappear.gao" ai_Flags[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Min[local_int_50 - 1] = @"SFX_WPDisappear.gao" af_Min[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Max[local_int_50 - 1] = @"SFX_WPDisappear.gao" af_Max[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Time1[local_int_50 - 1] = @"SFX_WPDisappear.gao" af_Time1[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Time2[local_int_50 - 1] = @"SFX_WPDisappear.gao" af_Time2[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_TimeCur[local_int_50 - 1] = @"SFX_WPDisappear.gao" af_TimeCur[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                        @"SFX_WPDisappear.gao" af_Scale[local_int_50 - 1] = @"SFX_WPDisappear.gao" af_Scale[local_int_50];  // SFX_WPDisappear.gao = 0x4902121E
+                    }
+                    @"SFX_WPDisappear.gao" i_NbObject--;  // SFX_WPDisappear.gao = 0x4902121E
+                    @"SFX_WPDisappear.gao" ao_Object[@"SFX_WPDisappear.gao" i_NbObject] = 0;  // SFX_WPDisappear.gao = 0x4902121E
+                    @"SFX_WPDisappear.gao" ai_Flags[@"SFX_WPDisappear.gao" i_NbObject] = 0;  // SFX_WPDisappear.gao = 0x4902121E
+                    break;
+                }
+            }
+        }
+        else
+        {
+            AI_Execute("SFX_Disapear2_ComputeMatParams");  // SFX_Disapear2_ComputeMatParams = 0x4902122E
+            i_CurObj++;
+        }
+    }
+}

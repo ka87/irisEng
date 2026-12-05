@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_last_grav_pos;
+vector tv_new_banking;
+vector tv_caisse_speed;
+vector tv_speed;
+object to_canal;
+float tf_dist;
+
+v_grav_pos += cvector(0.0, 0.0, OBJ_PosGet().z - v_vol_last_pos.z);
+tv_last_grav_pos = v_grav_pos;
+tv_caisse_speed = 0.9 * v_grav_speed;
+tv_caisse_speed += cvector(0.0, 0.0, -4.0);
+tv_caisse_speed *= TIME_GetDt();
+v_grav_pos += tv_caisse_speed;
+v_grav_pos -= OBJ_PosGet();
+tf_dist = MATH_VecNorm(v_grav_pos);
+if (tf_dist)
+{
+    tv_new_banking = v_grav_pos / tf_dist;
+    OBJ_BankingGeneralSet(OBJ_SightGet(), -tv_new_banking);
+}
+tv_new_banking *= 6.0;
+v_grav_pos = OBJ_PosGet() + tv_new_banking;
+v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+v_vol_last_pos = OBJ_PosGet();

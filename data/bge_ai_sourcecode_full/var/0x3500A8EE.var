@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_delai_fade_out = 7.0;
+optim float des_f_size = 100.0;
+object des_o_actor_capa = "Cine_SFX_Halo_hangar_01.gao";  // Cine_SFX_Halo_hangar_01.gao = 0x3500A8ED
+color des_c_color_ON_1 = 0x006E4D28;

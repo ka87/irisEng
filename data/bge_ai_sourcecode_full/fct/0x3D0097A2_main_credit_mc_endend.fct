@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_gfx;
+int ti_skip;
+
+ti_skip = 0;
+if (IO_ButtonPressed(0))
+{
+    ti_skip = 1;
+}
+if (IO_ButtonPressed(2))
+{
+    ti_skip = 1;
+}
+if (IO_ButtonPressed(1))
+{
+    ti_skip = 1;
+}
+if (IO_ButtonPressed(3))
+{
+    ti_skip = 1;
+}
+if (IO_ButtonPressed(9))
+{
+    ti_skip = 1;
+}
+if (ti_skip || TIME_Elapsed(f_time_end, 15))
+{
+    @"univers.oin" world_ID = 1000;  // univers.oin = 0x71003FF9
+    @"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_show_credits = 0;  // univers.oin = 0x71003FF9
+    GFX_Del(10);
+    ti_gfx = GFX_AddSorted(11, 10);
+    GFX_FlagSet(ti_gfx, 0, 1);
+    GFX_FlagSet(ti_gfx, 2, 1);
+    GFX_MaterialSet(ti_gfx, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_gfx, 11100, 0);
+    GFX_Seti(ti_gfx, 11101, 0xFF000000);
+    GFX_Setf(ti_gfx, 11000, 0);
+    GFX_Setf(ti_gfx, 11001, 1);
+    GFX_Setf(ti_gfx, 11002, 1);
+    GFX_Setf(ti_gfx, 11003, 0);
+    GFX_Setf(ti_gfx, 11004, 0);
+    TIME_Wait(50);
+}

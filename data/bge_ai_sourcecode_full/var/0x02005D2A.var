@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_fight = 1;
+float des_f_idealzangle = 0.5;
+int des_i_mode = 4;

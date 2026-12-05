@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x0008
+private vector des_v_sight = cvector(0.0, 0.0, -0.01);
+int des_i_mode = 3;  // flags 0x0008
+float des_f_idealdist = 5.0;  // flags 0x0008
+int des_i_axis_sens;  // flags 0x0008
+int des_i_user_ctrl = 1;  // flags 0x0008
+int des_i_user_cut = 1;

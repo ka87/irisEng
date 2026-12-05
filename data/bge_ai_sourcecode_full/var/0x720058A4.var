@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+save object des_target_ES = "jf_ES_course_1_target_entree.gao";  // flags 0x009A; jf_ES_course_1_target_entree.gao = 0xC1010B73
+object des_perle = "OBJ_perle_recompense_C1.gao";  // OBJ_perle_recompense_C1.gao = 0xC1010075

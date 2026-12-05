@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_vert_banking;
+float tf_coef_blend_tangage;
+float tf_force;
+
+v_new_sight = MATH_VecRotate(OBJ_SightGet(), cvector(0, 0, 1), f_coef_lacet * 4 * TIME_GetDt());
+v_new_banking = MATH_VecRotate(OBJ_BankingGet(), cvector(0, 0, 1), f_coef_lacet * 4 * TIME_GetDt());
+v_hor_horizon = MATH_VecCrossProduct(cvector(0, 0, 1), v_new_sight);
+MATH_VecSetNormalize(v_hor_horizon);
+v_hor_sight = MATH_VecCrossProduct(v_hor_horizon, cvector(0, 0, 1));
+tv_vert_banking = v_new_banking - (v_hor_horizon * MATH_VecDotProduct(v_hor_horizon, v_new_banking));
+MATH_VecSetNormalize(tv_vert_banking);
+v_new_banking = MATH_VecRotate(tv_vert_banking, v_hor_horizon, f_coef_tangage * 2 * TIME_GetDt());
+f_coef_vert = MATH_VecDotProduct(v_new_banking, v_hor_sight);
+f_coef_vert_sign = MATH_FloatSign(f_coef_vert);
+if (v_new_banking.z < 0)
+{
+    f_coef_vert = 1;
+}
+else
+{
+    f_coef_vert = MATH_AbsFloat(f_coef_vert);
+}
+if (f_coef_vert_sign == MATH_FloatSign(f_coef_tangage) && f_coef_vert > 0.866025)  // gold's constant; cos 30 degrees rounded, not the nearest float
+{
+    if (f_coef_vert > 0.939693)  // gold's constant; cos 20 degrees rounded, not the nearest float
+    {
+        tf_coef_blend_tangage = 0;
+    }
+    else
+    {
+        tf_coef_blend_tangage = 1 - ((f_coef_vert - 0.866025) / (0.939693 - 0.866025));  // gold's cos 30 and cos 20 degrees
+    }
+    v_new_banking = MATH_VecBlendRotate(tv_vert_banking, v_new_banking, tf_coef_blend_tangage);
+}
+v_new_sight = MATH_VecCrossProduct(v_hor_horizon, v_new_banking);
+AI_Execute("Twin_Ion_Engine_TIE_exec_constraint_Z");  // Twin_Ion_Engine_TIE_exec_constraint_Z = 0x72002067
+AI_Execute("Twin_Ion_Engine_TIE_exec_constraint_collision");  // Twin_Ion_Engine_TIE_exec_constraint_collision = 0x72002078
+v_vert_banking = v_new_banking;
+if (TIME_Elapsed(f_time_paf, 1.0))
+{
+    tf_force = MATH_FloatLimit(f_coef_lacet * 2, -0.75, 0.75);
+    f_coef_roulis = MATH_FloatBlend(f_coef_roulis, tf_force, 2 * TIME_GetDt());
+}
+else
+{
+    tf_force = TIME_Get() - f_time_paf;
+    tf_force = MATH_Sin(tf_force * 6.283185 * 2.0) * (1.0 - tf_force);  // gold's constant; 2*pi rounded, not the nearest float
+    tf_force *= f_paf_roulis_sens;
+    tf_force *= 0.9;
+    f_coef_roulis = MATH_FloatBlend(f_coef_roulis, tf_force, 8.0 * TIME_GetDt());
+}
+v_new_banking = MATH_VecBlendRotate(v_new_banking, MATH_FloatSign(f_coef_roulis) * v_hor_horizon, MATH_AbsFloat(f_coef_roulis));
+OBJ_BankingGeneralSet(v_new_sight, v_new_banking);

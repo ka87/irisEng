@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_cacher_groupe_de = "MR_wp_GRP_BC_L_Gardes.gao";  // MR_wp_GRP_BC_L_Gardes.gao = 0x59002EBC
+int des_i_culldoor;
+object des_ao_virer_les_secteurs[40] = ("MR_WP_SCT_0.gao", "MR_WP_SCT_D@3ab9760.gao", "MR_WP_SCT_DF.gao", "MR_WP_SCT_DF@4850830.gao", "MR_WP_SCT_E.gao", "MR_WP_SCT_EF.gao", "MR_WP_SCT_Exterieur.gao", "MR_WP_SCT_F.gao", "MR_WP_SCT_F_COULOIR.gao", "MR_WP_SCT_FG.gao", "MR_WP_SCT_G.gao", "MR_WP_SCT_GH.gao", "MR_WP_SCT_GH_SAS.gao", "MR_WP_SCT_H.gao", "MR_WP_SCT_I.gao", "MR_WP_SCT_A.gao", "MR_WP_SCT_AB.gao", "MR_WP_SCT_B.gao", "MR_WP_SCT_CD.gao", "MR_WP_SCT_D.gao", "MR_wp_SCT_D_Couloir.gao", "MR_WP_SCT_Exterieur2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // MR_WP_SCT_0.gao = 0x59002E02; MR_WP_SCT_D@3ab9760.gao = 0x59002E21; MR_WP_SCT_DF.gao = 0x59002DCC; MR_WP_SCT_DF@4850830.gao = 0x59002E18; MR_WP_SCT_E.gao = 0x59002DCD; MR_WP_SCT_EF.gao = 0x59002DCE; MR_WP_SCT_Exterieur.gao = 0x59002DFD; MR_WP_SCT_F.gao = 0x59002DCF; MR_WP_SCT_F_COULOIR.gao = 0x59002E0B; MR_WP_SCT_FG.gao = 0x59002DD0; MR_WP_SCT_G.gao = 0x59002DD1; MR_WP_SCT_GH.gao = 0x59002DD2; MR_WP_SCT_GH_SAS.gao = 0x59002E15; MR_WP_SCT_H.gao = 0x59002DD3; MR_WP_SCT_I.gao = 0x59002DD4; MR_WP_SCT_A.gao = 0x59002DC5; MR_WP_SCT_AB.gao = 0x59002DC6; MR_WP_SCT_B.gao = 0x59002DC7; MR_WP_SCT_CD.gao = 0x59002DCA; MR_WP_SCT_D.gao = 0x59002DCB; MR_wp_SCT_D_Couloir.gao = 0x59002EB1; MR_WP_SCT_Exterieur2.gao = 0x65000931

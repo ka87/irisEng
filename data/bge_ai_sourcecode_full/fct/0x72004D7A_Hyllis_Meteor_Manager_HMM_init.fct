@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_CBAdd(OBJ_Me(), 2, "Hyllis_Meteor_Manager_HMM_mode_wait");  // Hyllis_Meteor_Manager_HMM_mode_wait = 0x72004D7B
+AI_TrackCurStop();

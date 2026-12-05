@@ -1,0 +1,208 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_action;
+int ti_trame_num;
+int ti_trames_nb;
+float tf_coef;
+float tf_dist;
+float tf_dot_product;
+float tf_zde_size;
+vector tv_pos;
+vector tv_me_to_shield;
+vector tv_me_to_enemy;
+object to_collide_object;
+
+if (i_flag_force_zde_test)
+{
+}
+else
+{
+    if (i_current_mode == 12)
+    {
+        COL_ZonePosSet(0, cvector(0.0, 0.0, 2.0 - cvector(0.4, 0.4, 0.4).z));
+    }
+    else
+    {
+        COL_ZonePosSet(0, cvector(0.0, 0.0, cvector(0.4, 0.4, 0.4).z));
+    }
+    tv_pos = @o_torse OBJ_PosGet();
+    tv_pos -= OBJ_PosGet();
+    tv_pos = MATH_VecGlobalToLocal(tv_pos);
+    tv_pos.z = 0.9;
+    COL_ZonePosSet(1, tv_pos);
+    ti_action = ACT_ActionGet();
+    ti_trame_num = ANI_CurrentFrameGet(0);
+    ti_trames_nb = ANI_NbFrameGet(0);
+    if (ti_trame_num > i_frame_paf_end)
+    {
+        i_flag_hit_tested = 1;
+    }
+    if (!i_flag_test_hit || i_flag_hit_tested)
+    {
+        if (COL_ColSetActivationGet() & 64)
+        {
+            COL_ZonePosSet(6, cvector(0, 0, 0.5));
+            COL_ZoneSizeSet(6, cvector(0.25, 0.25, 0.25));
+            COL_ColSetActivationSet(0, 64);
+        }
+        return;
+    }
+    jumpfalse(ti_trame_num > i_frame_paf_start, label_626);
+    if (ti_action == 30)
+    {
+        tv_me_to_shield = @o_shield OBJ_PosGet() - OBJ_PosGet();
+        tv_me_to_shield.z = 0.0;
+        tf_dist = MATH_VecNorm(tv_me_to_shield);
+        tv_me_to_shield /= tf_dist;
+        if (i_wanted_actor_index != 8)
+        {
+            tf_dist += 1.0;
+        }
+        tv_me_to_enemy = @o_wanted_actor OBJ_PosGet() - OBJ_PosGet();
+        tf_dot_product = MATH_VecDotProduct(tv_me_to_enemy, tv_me_to_shield);
+        if (tf_dot_product < tf_dist)
+        {
+            MATH_VecSetHorzNormalize(tv_me_to_enemy);
+            tf_dot_product = MATH_VecDotProduct(tv_me_to_enemy, tv_me_to_shield);
+            if (tf_dot_product > 0.939693)      // gold's constant; cos 20 degrees rounded, not the nearest float
+            {
+                i_flag_hit_tested = 1;
+                m_msg.msg_id = 37;
+                m_msg.msg_sender = OBJ_Me();
+                m_msg.msg_gao = 0;
+                m_msg.msg_int1 = 4;
+                m_msg.msg_int2 = 0;
+                m_msg.msg_vec1 = tv_me_to_enemy;
+                m_msg.msg_vec2 = OBJ_PosGet();
+                m_msg.msg_float1 = 0;
+                m_msg.msg_float2 = 1000;
+                @o_wanted_actor MSG_Send(m_msg);
+            }
+        }
+        goto label_626;
+    }
+    if (i_wanted_actor_index == 1 && (@o_wanted_actor OBJ_CapaTest(32) && ti_trame_num > ti_trames_nb - 7))
+    {
+        tv_pos = @o_marteau OBJ_PosGet();
+        tv_pos += @o_marteau OBJ_BankingGet();
+        tv_pos -= @o_wanted_actor OBJ_PosGet();
+        tv_pos.z = 0;
+        tf_dist = MATH_VecNorm(tv_pos);
+        if (tf_dist < 2.0)
+        {
+            i_flag_hit_tested = 1;
+            SND_RequestPlay(0, -1.0);
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 5;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_vec1 = @o_wanted_actor OBJ_PosGet() - OBJ_PosGet();
+            m_msg.msg_vec2 = OBJ_PosGet();
+            m_msg.msg_float1 = i_force_paf;
+            m_msg.msg_float2 = 1000;
+            @o_wanted_actor MSG_Send(m_msg);
+            i_flag_cant_paf = 0;
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 5;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_vec1 = -OBJ_SightGet();
+            m_msg.msg_vec2 = OBJ_PosGet();
+            m_msg.msg_float1 = 0;
+            m_msg.msg_float2 = 1000;
+            @o_me MSG_Send(m_msg);
+            return;
+        }
+    }
+}
+tv_pos = @o_marteau OBJ_PosGet();
+tv_pos += @o_marteau OBJ_BankingGet() * 0.5;
+tv_pos.z = @o_wanted_actor COL_ZonePosGet(1).z;
+tv_pos -= OBJ_PosGet();
+tv_pos = MATH_VecGlobalToLocal(tv_pos);
+tf_zde_size = 0.5;
+COL_ColSetActivationSet(64, 0);
+COL_ZonePosSet(6, tv_pos);
+COL_ZoneSizeSet(6, cvector(tf_zde_size, tf_zde_size, tf_zde_size));
+if (COL_ZDE_ZDECollide(o_wanted_actor, 6, 1))
+{
+    i_flag_hit_tested = 1;
+    SND_RequestPlay(0, -1.0);
+    m_msg.msg_id = 37;
+    m_msg.msg_sender = OBJ_Me();
+    m_msg.msg_gao = 0;
+    m_msg.msg_int1 = 4;
+    m_msg.msg_int2 = 0;
+    m_msg.msg_vec1 = @o_wanted_actor OBJ_PosGet() - OBJ_PosGet();
+    m_msg.msg_vec2 = OBJ_PosGet();
+    m_msg.msg_float1 = i_force_paf;
+    m_msg.msg_float2 = 1000;
+    @o_wanted_actor MSG_Send(m_msg);
+    if (i_wanted_actor_index == 1 && TIME_Elapsed(f_time_paf_HH, 30))
+    {
+        f_time_paf_HH = TIME_Get();
+        local_int_44 = o_me.des_flags;
+        local_int_44 &= ~0;
+        local_int_44 |= 1073741824;
+        o_me.des_flags = local_int_44;
+    }
+    if (MATH_RandFloat(0, 1) > 0.9)
+    {
+        i_flag_moque_allowed = 1;
+    }
+    else
+    {
+        i_flag_moque_allowed = 0;
+    }
+}
+else
+{
+    tv_pos = @o_marteau OBJ_PosGet();
+    tv_pos -= @o_torse OBJ_PosGet();
+    tv_pos *= 0.5;
+    tf_zde_size = MATH_VecNorm(tv_pos);
+    tf_zde_size = MATH_FloatMin(tf_zde_size, 0.25);
+    tv_pos += @o_torse OBJ_PosGet();
+    tv_pos.z = @o_wanted_actor COL_ZonePosGet(1).z;
+    tv_pos -= OBJ_PosGet();
+    tv_pos = MATH_VecGlobalToLocal(tv_pos);
+    COL_ColSetActivationSet(64, 0);
+    COL_ZonePosSet(6, tv_pos);
+    COL_ZoneSizeSet(6, cvector(tf_zde_size, tf_zde_size, tf_zde_size));
+    if (COL_ZDE_ZDECollide(o_wanted_actor, 6, 1))
+    {
+        i_flag_hit_tested = 1;
+        SND_RequestPlay(0, -1.0);
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_gao = 0;
+        m_msg.msg_int1 = 4;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_vec1 = @o_wanted_actor OBJ_PosGet() - OBJ_PosGet();
+        m_msg.msg_vec2 = OBJ_PosGet();
+        m_msg.msg_float1 = i_force_paf;
+        m_msg.msg_float2 = 1000;
+        @o_wanted_actor MSG_Send(m_msg);
+        if (i_wanted_actor_index == 1 && TIME_Elapsed(f_time_paf_HH, 30))
+        {
+            f_time_paf_HH = TIME_Get();
+            local_int_44 = o_me.des_flags;
+            local_int_44 &= ~0;
+            local_int_44 |= 1073741824;
+            o_me.des_flags = local_int_44;
+        }
+        if (MATH_RandFloat(0, 1) > 0.9)
+        {
+            i_flag_moque_allowed = 1;
+        }
+        else
+        {
+            i_flag_moque_allowed = 0;
+        }
+    }
+}
+label_626:

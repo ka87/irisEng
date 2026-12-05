@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_auto = 1;
+float des_f_vala_angle_belier = 5.0;
+object des_o_transfert_PafUniv = "OBJ_1_00_grill_barreau_00.gao";  // OBJ_1_00_grill_barreau_00.gao = 0x1600277E
+float des_f_agit_distmax = 5.0;
+object des_o_target = "OBJ_1_00_grill_barreau_BullRush.gao";  // OBJ_1_00_grill_barreau_BullRush.gao = 0x2000795D
+float des_f_vala_angle = 40.0;
+int des_i_acteur_choix = 2;
+int des_i_action_type_mili;
+object o_vala_visee = "OBJ_1_00_grill_barreau_BullRush.gao";  // OBJ_1_00_grill_barreau_BullRush.gao = 0x2000795D

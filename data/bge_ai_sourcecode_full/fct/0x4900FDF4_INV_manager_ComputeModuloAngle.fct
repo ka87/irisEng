@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_Res0 = f_Var0;
+while (f_Res0 >= 6.28318501)  // gold's constant; 2*pi rounded, not the nearest float
+{
+    f_Res0 -= 6.28318501;  // gold's 2*pi
+}
+while (f_Res0 < 0)
+{
+    f_Res0 += 6.28318501;  // gold's 2*pi
+}
+if (f_Res0 > 3.14159298)  // gold's constant; pi rounded, not the nearest float
+{
+    f_Res0 = f_Res0 - 6.28318501;  // gold's 2*pi
+}

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 5 2 4 1 6 3
+
+object des_ao_groupe[10][3];
+object des_ao_groupe_vrai[10][3];
+object des_ao_pos_discussion[10];
+int des_ai_sf[10] = (2339, 2340, 0, 0, 0, 0, 0, 0, 0, 0);
+private int ti_group;
+private float tf_inside;
+
+function track0 = "Foule_Discussion_fd_init";  // Foule_Discussion_fd_init = 0x3D003B4A

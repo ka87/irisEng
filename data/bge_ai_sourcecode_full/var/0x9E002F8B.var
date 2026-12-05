@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_qui = -1;
+int des_i_nbWps = 5;  // flags 0x06E3
+object des_o_tabWps[5] = ("WP_Zone1_1.gao", "WP_Zone1_2.gao", "WP_Zone1_3.gao", "WP_Zone1_4.gao", "WP_Zone1_5.gao");  // WP_Zone1_1.gao = 0x9E002F8D; WP_Zone1_2.gao = 0x9E002F8E; WP_Zone1_3.gao = 0x9E002F8F; WP_Zone1_4.gao = 0x10003B3B; WP_Zone1_5.gao = 0x10003B3C

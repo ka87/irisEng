@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_zone_chute_materia = "Zone_Mat_chute3.gao";  // flags 0x03EE; Zone_Mat_chute3.gao = 0x26003DA1
+int i_mode = 1;

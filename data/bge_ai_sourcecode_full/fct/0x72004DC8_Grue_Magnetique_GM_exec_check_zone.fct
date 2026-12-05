@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+object to_actor;
+object tao_seen_object_tab[50];
+
+i_flag_wait_for_push = 0;
+for (ti_i = 0; ti_i <= 10; ti_i++)
+{
+    to_actor = @"univers.oin" Perso_ID_actor[ti_i];  // univers.oin = 0x71003FF9
+    if (to_actor && @o_waypoint_push COL_BVObjectObject(to_actor))
+    {
+        i_flag_wait_for_push = 1;
+        return;
+    }
+}
+for (ti_i = 0; ti_i <= 10; ti_i++)
+{
+    if (des_n_ecrase_pas[ti_i])
+    {
+        if (@o_waypoint_push COL_BVObjectObject(des_n_ecrase_pas[ti_i]))
+        {
+            i_flag_wait_for_push = 1;
+            return;
+        }
+    }
+    else
+    {
+        break;
+    }
+}
+ti_i = @o_waypoint_push COL_BVGetAllOverlaps(tao_seen_object_tab[0], 32, 0, 0);
+while (ti_i)
+{
+    ti_i--;
+    if (@tao_seen_object_tab[ti_i] AI_IsModel("<0x720004C0>") && tao_seen_object_tab[ti_i] != o_caisse)
+    {
+        i_flag_wait_for_push = 1;
+        return;
+    }
+}

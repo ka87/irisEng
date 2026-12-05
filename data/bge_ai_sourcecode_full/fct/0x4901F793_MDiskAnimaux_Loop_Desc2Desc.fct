@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+float zoom;
+
+f_Timer -= TIME_GetDt() * 8;
+if (i_State == 0)
+{
+    if (f_Timer <= 0)
+    {
+        f_Timer = 0;
+        i_State = 1;
+    }
+    @des_o_DescBackground OBJ_PosSet(v_DescPos + (1 - f_Timer * v_DescOffset));
+    @des_o_Photo OBJ_PosSet(v_PhotoPos + (1 - f_Timer * v_PhotoOffset));
+    zoom = 1 - f_Timer * 1.2;
+    @des_o_Texte OBJ_TextPivotSet(8, cvector(0.2 - zoom, 0.27, 0));
+    @des_o_Texte OBJ_TextPivotSet(9, cvector(0.55 - zoom, 0.37, 0));
+}
+if (i_State == 1)
+{
+    AI_Execute("MDiskAnimaux_Display_Desc");  // MDiskAnimaux_Display_Desc = 0x4901F79A
+    i_State = 2;
+    f_Timer = 1;
+}
+if (i_State == 2)
+{
+    if (f_Timer <= 0)
+    {
+        i_State = 3;
+        f_Timer = 0;
+    }
+    @des_o_DescBackground OBJ_PosSet(v_DescPos + (f_Timer * v_DescOffset));
+    @des_o_Photo OBJ_PosSet(v_PhotoPos + (f_Timer * v_PhotoOffset));
+    zoom = f_Timer * 1.2;
+    @des_o_Texte OBJ_TextPivotSet(8, cvector(0.2 - zoom, 0.27, 0));
+    @des_o_Texte OBJ_TextPivotSet(9, cvector(0.55 - zoom, 0.37, 0));
+}
+if (i_State == 3)
+{
+    i_State = 4;
+    f_Timer = 1;
+}
+if (i_State == 4)
+{
+    if (f_Timer <= 0)
+    {
+        i_State = 0;
+        f_Timer = 0;
+        AI_TrackCurChange("MDiskAnimaux_Loop_Desc");  // MDiskAnimaux_Loop_Desc = 0x4901F724
+    }
+}

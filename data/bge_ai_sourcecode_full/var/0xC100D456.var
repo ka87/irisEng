@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int i_type_de_test;  // flags 0x676E
+object des_o_actor_activate = "DETECT_ouverture_porteC.gao";  // flags 0x6E69; DETECT_ouverture_porteC.gao = 0xC100D44B
+object des_o_actor_1 = "_PJ_Sally.gao";  // flags 0x6A79; _PJ_Sally.gao = 0x71003F5A
+object des_o_actor_2 = "_PJ_Militaire.gao";  // flags 0x7461; _PJ_Militaire.gao = 0x7100596B
+object des_o_actor_3 = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75

@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 51 model variable(s)
+
+// declaration order: 34 40 8 1 9 43 37 29 2 22 3 12 24 10 13 44 14 50 4 32 17 5 41 45 25 51 6 23 7 16 38 35 36 46 18 26 27 42 47 33 39 19 20 48 30 28 31 15 11 49 21
+
+object o_ZONE_Fight;
+int SF_INIT;
+int SF_END;
+float f_time_delai_avant_debut;
+object o_chain_script;
+int i_nb_NMI_restant_pour_activer = -1;  // flags 0x0008
+object Actors[30];
+int i_active_actor_on_init;  // flags 0x0002
+int i_invisible_actor_on_init;  // flags 0x0002
+int i_script_indice = 1;  // flags 0x0002
+int Script_nb_de_refresh;
+float Script_4_delai_entre_attaque = 1.25;
+float Script_4_distance_a_Sally = 3.0;
+float Script_4_vitesse_de_deplaceme = 40.0;
+float Script_4_angle_entre_Worms = 1.5707963705062866;
+float Script_9_delai_entre_attaque = 0.20000000298023224;
+float Script_10_delai_entre_attaque = 0.20000000298023224;
+float Script_11_delai_entre_attaque = 0.20000000298023224;
+private int Scr_Actor_ID;
+private int Scr_Actor_Nbr;
+private object Scr_Slot[10];
+private int Scr_Conditions[10];
+private float Scr_ConditionParam[10][3];
+private int Scr_ConditionOn[10];
+private int Scr_ScriptFunction[50];
+private float Scr_ScriptParam[50][3];
+private int Scr_Macro[10][2];
+private int Scr_Indice;
+private int Scr_Indice_Old;
+private int Scr_Label_Indice;
+private int Scr_Condition_Indice = -1;
+private int Scr_Condition_Nb;
+private int Scr_Labels[20];
+private function Scr_Function[20];
+private function Scr_FunctionCondition[5];
+private int Scr_TimeWait[30];
+private int AA_Indice;
+private int AA_ActionPrecedente = -1;
+private int AE_Action1_effectue[10];
+private int AE_nb = -1;
+private int i_Macro_Ind[10];
+private int EMA_indice;
+private float tf_time_spe_1;
+private object o_CS_actor;
+private int i_CS_phase;
+private int i_label;
+private int i_test;  // flags 0x0003
+private int i_choix_perso_done;  // flags 0x0003
+private float f_time_wait;
+private int Scr_nb_refresh;
+private int Scr_nb_mort;
+
+function track2 = "GST_Script_Combat_GST_Init";  // GST_Script_Combat_GST_Init = 0x32000036

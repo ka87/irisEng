@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object des_o_sun = "ENV_HIL_03-Soleil_LGT.gao";  // flags 0xE6F5; ENV_HIL_03-Soleil_LGT.gao = 0x62000994
+object des_o_env = "ENV_HIL_03-Atmos.gao";  // flags 0xE6F5; ENV_HIL_03-Atmos.gao = 0x620009E8
+vector des_v_center_world = cvector(0.0, 2400.0, 0.0);  // flags 0xE6F5
+object des_o_fog = "ENV_HIL_03-Brouillard.gao";  // flags 0xE6F5; ENV_HIL_03-Brouillard.gao = 0x62000983
+color des_ac_aurore[10] = (0x0047373C, 0x00332A2E, 0x00000000, 0x00764A53, 0x00332A2E, 0x00918497, 0x00B3B1C3, 0x00646973, 0x00514840, 0x00000000);  // flags 0xE6F5
+object des_o_moon_light = "ENV_HIL_03-Lune_LGT.gao";  // flags 0xE6F5; ENV_HIL_03-Lune_LGT.gao = 0x620009EA
+object des_o_sky = "ENV_HIL_03-Ciel.gao";  // flags 0xE6F5; ENV_HIL_03-Ciel.gao = 0x62000977
+object des_o_teleport = 1;  // flags 0xE6F5
+object des_o_moon_rayon = "ENV_rayon_lune.gao";  // flags 0xE6F5; ENV_rayon_lune.gao = 0x62001E39
+float des_f_distance = 100000.0;  // flags 0xE6F5
+color des_ac_jour[10] = (0x00AAD2D7, 0x00ADC799, 0x008CE2F6, 0x0073D2EA, 0x00D3D939, 0x0074D5EF, 0x006FBDD0, 0x0034CAED, 0x00ACE5F5, 0x0094E4F7);  // flags 0xE6F5
+color des_ac_coucher[10] = (0x004D4F6F, 0x006B6F9B, 0x003D8FF0, 0x00917E9A, 0x006D709B, 0x008386AA, 0x00B4B3C3, 0x004F402B, 0x00382B30, 0x000D1A33);  // flags 0xE6F5
+object des_o_moon = "ENV_Lune_HIL.gao";  // flags 0xE6F5; ENV_Lune_HIL.gao = 0x62001E26

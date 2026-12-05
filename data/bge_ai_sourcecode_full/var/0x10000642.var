@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x3F79; _PJ_Sally.gao = 0x71003F5A
+object des_targetdeplacement_entree_ = "ES_506_7_Entree.gao";  // flags 0x3F7B; ES_506_7_Entree.gao = 0x10000640
+object des_targetdeplacement_sortie_ = "ES_506_7_Sortie.gao";  // flags 0x3F7C; ES_506_7_Sortie.gao = 0x10000641
+int des_Carte_Etage = 3;  // flags 0x3F7F
+object des_pos_camera = "CAM_ES_7.gao";  // flags 0x3F73; CAM_ES_7.gao = 0x10000F58
+int des_numero_de_l_entree = 7;  // flags 0x3F75
+int des_vers_entree_numero = 7;  // flags 0x3F7C
+int des_vers_map_numero = 56;

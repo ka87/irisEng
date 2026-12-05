@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+object to_obj;
+float tf_temp;
+
+if (GFX1 == -1)
+{
+    GFX1 = GFX_Add(21);
+    GFX_FlagSet(GFX1, 4, 1);
+    GFX_MaterialSet(GFX1, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX1, 21000, 1);
+    GFX_Setf(GFX1, 21002, 0.3);
+    GFX_Seti(GFX1, 21101, 0xAFFFAF);
+    GFX_Seti(GFX1, 21103, 1);
+    GFX2 = GFX_Add(21);
+    GFX_FlagSet(GFX2, 4, 1);
+    GFX_MaterialSet(GFX2, "SFX_light&smoke.gao", 0);
+    GFX_Setf(GFX2, 21000, 1);
+    GFX_Setf(GFX2, 21002, 0.3);
+    GFX_Seti(GFX2, 21101, 0xAFFFAF);
+    GFX_Seti(GFX2, 21103, 1);
+}
+to_obj = ANI_CanalObjectGet(1);
+GFX_Setv(GFX1, 21200, @to_obj OBJ_PosGet());
+to_obj = ANI_CanalObjectGet(2);
+GFX_Setv(GFX2, 21200, @to_obj OBJ_PosGet());
+tv_temp = @o_cur_wp OBJ_PosGet() - OBJ_PosGet();
+if (@o_cur_wp COL_BV_PivotCollide(OBJ_Me()))
+{
+    if (!i_first_init && o_cur_wp == des_o_firstwp)
+    {
+        during (1)
+        {
+            tv_temp = MATH_VecBlendRotate(@o_cur_wp OBJ_SightGet(), OBJ_SightGet(), 2 * TIME_GetDt());
+            OBJ_SightGeneralSet(tv_temp, cvector(0, 0, -1));
+        }
+        AI_TrackCurChangeNow("lombrix_lb_init");  // lombrix_lb_init = 0x3D001385
+    }
+    i_first_init = 0;
+    o_cur_wp = WAY_NetNextWP(des_o_net, o_cur_wp, 3, 0);
+    tv_temp = @o_cur_wp OBJ_PosGet() - OBJ_PosGet();
+}
+MATH_VecSetNormalize(tv_temp);
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 2 * TIME_GetDt());
+tf_temp = MATH_Sin(TIME_Get() * 2) * 0.03;
+tv_temp1.x = 0;
+tv_temp1.y = 0;
+tv_temp1.z = tf_temp;
+tv_temp1 = MATH_VecLocalToGlobal(tv_temp1);
+tv_temp += tv_temp1;
+OBJ_SightGeneralSet(tv_temp, cvector(0, 0, -1));
+MATH_VecSetNormalize(tv_temp);
+tv_temp *= 2 * TIME_GetDt();
+OBJ_PosSet(OBJ_PosGet() + tv_temp);

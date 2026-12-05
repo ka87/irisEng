@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int effect;
+int snd;
+text texte_secundo;
+vector v;
+object cam;
+float time;
+
+SND_MdFPrefetch(0);
+TIME_Wait(0.5);
+if (o_Secundo)
+{
+    @o_Secundo OBJ_FlagInvisibleSet(0);
+    @o_Secundo OBJ_FlagInactiveSet(0);
+    @o_Secundo OBJ_ZoomSet(1);
+    @o_Secundo OBJ_SightSet(cvector(0, -1, 0));
+    @o_Secundo ACT_ActionSet(0);
+    if (o_SecundoFX)
+    {
+        @o_SecundoFX OBJ_FlagsControlSet(0, 67108864);
+        @o_SecundoFX OBJ_CapaSet(0, 256);
+    }
+    cam = VIEW_GetObject(0);
+    v = @cam OBJ_PosGet();
+    v += 0.2 * @cam OBJ_HorizonGet();
+    v += 1 * @cam OBJ_SightGet();
+    v += -1.4 * @cam OBJ_BankingGet();
+    @o_Secundo OBJ_PosSet(v);
+}
+snd = SND_Request(0, 128);
+SND_InstanceSetf(snd, 4114, 0.5);
+SND_Play(snd);
+SND_VolSet(snd, 0.5 * SND_VolGet(snd));
+time = MATH_FloatMax(1, SND_InstanceGetf(snd, 4116));
+SND_Destroy(snd);
+snd = -1;
+o_Text = @"INV_manager.gao" o_PhotoText;  // INV_manager.gao = 0x4900FDB4
+@o_Text OBJ_TextReset();
+@o_Text OBJ_FlagInvisibleSet(0);
+texte_secundo = TEXT_Get(0xD0002F90, 86);
+@o_Text OBJ_TextSet(0, texte_secundo);
+@o_Text OBJ_TextFlagSet(0, 16);
+@o_Text OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+@o_Text OBJ_TextPivotSet(0, cvector(0.4, 0.4, 0));
+effect = @o_Text OBJ_TextEffectAdd(8, 0, 0, -1);
+@o_Text OBJ_TextEffectSetf(effect, 750, time);
+@o_Text OBJ_TextEffectSetf(effect, 751, 0.02);
+@o_Text OBJ_TextEffectSetf(effect, 752, 0.2);
+f_Timer = time + 0.5;
+EVT_PlayAll();
+AI_TrackCurChange("INV_SecundoEtLaFacture_loop");  // INV_SecundoEtLaFacture_loop = 0x4901FC1C

@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    local_int_0 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_0 != -1)
+    {
+        @"GST_Global.gao" o_targets[local_int_0] = @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_targets_offset[local_int_0] = @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" o_targets[@"GST_Global.gao" i_targets_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_targets_offset[@"GST_Global.gao" i_targets_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" i_targets_nb--;  // GST_Global.gao = 0x710047BC
+    }
+    local_int_0 = ARR_ObjSearch(@"GST_Global.gao" o_selected_target[0], 10, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_0 != -1)
+    {
+        @"GST_Global.gao" o_selected_target[local_int_0] = @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_selected_target_offset[local_int_0] = @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1];  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" o_selected_target[@"GST_Global.gao" i_selected_target_nb - 1] = 0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_selected_target_offset[@"GST_Global.gao" i_selected_target_nb - 1] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" i_selected_target_nb--;  // GST_Global.gao = 0x710047BC
+    }
+    local_object_0 = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+    local_message_4.msg_id = 1;
+    local_message_4.msg_int1 = 20;
+    local_message_4.msg_float1 = 20;
+    local_message_4.msg_float2 = 1;
+    local_message_4.msg_vec1 = cvector(1, 0, 1);
+    @local_object_0 MSG_Send(local_message_4);
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    f_time_change_mode = TIME_Get();
+    if (des_o_actor_transfert)
+    {
+        m_msg.msg_id = 43;
+        m_msg.msg_sender = OBJ_Me();
+        @des_o_actor_transfert MSG_Send(m_msg);
+    }
+    if (des_SF_mort > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+    }
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}

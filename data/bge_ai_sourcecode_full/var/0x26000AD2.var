@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_caisse;  // flags 0x0008
+int i_play;  // flags 0x0002
+private float f_mort_faucheur_time;
+
+function track2 = "SND_Musique_0101_Smx_init";  // SND_Musique_0101_Smx_init = 0x26000ACF

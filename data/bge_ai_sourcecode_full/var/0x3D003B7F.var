@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 5 4 7 6 1 8 9 2 3
+
+float des_f_Radius = 30.0;
+float des_f_Offset;
+float des_f_Extrude = 200.0;
+float des_f_Angle = 0.03999999910593033;
+color des_c_color = 0x8F3D5554;
+float des_i_Number = 5.0;
+private int i_idhalo = -1;
+private float f_rand1;
+private float f_rand2;
+
+function track0 = "dca_dca_loop";  // dca_dca_loop = 0x3D003B7E

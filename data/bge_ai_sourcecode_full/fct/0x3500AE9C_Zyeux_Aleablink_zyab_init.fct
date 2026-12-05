@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_attente;
+
+if (!f_m_factor)
+{
+    f_m_prog = 1;
+    f_m_factor = 1;
+    OBJ_MorphProgSet(0, f_m_prog);
+    OBJ_MorphFactorSet(0, f_m_factor);
+}
+if (!(OBJ_FlagsStatusGet() & 4))
+{
+    tf_attente = MATH_RandFloat(0.25, 1);
+    TIME_Wait(tf_attente);
+    f_temps = TIME_Get();
+    AI_TrackCurChangeNow("Zyeux_Aleablink_zyab_morph");  // Zyeux_Aleablink_zyab_morph = 0x3500AE9E
+}

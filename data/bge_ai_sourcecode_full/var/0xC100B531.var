@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private int i_Peyj_vala = 1;  // flags 0x000D
+save private float f_time_attente = 1000.0;  // flags 0x0013
+save private int i_mode_de_deplacement = 1;  // flags 0x001D
+save reinit private int i_Perso_ID_replique_acteur;  // flags 0x003F
+saveal private int i_replique = 61;  // flags 0x004D
+saveal private object o_actor_a_detecter = "_PJ_Sally.gao";  // flags 0x0055; _PJ_Sally.gao = 0x71003F5A
+object o_destinationVala[5] = ("ZONE_infiltration_5_vala_WP.gao", nobody, nobody, nobody, nobody);  // ZONE_infiltration_5_vala_WP.gao = 0xC100B518

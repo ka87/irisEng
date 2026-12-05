@@ -1,0 +1,129 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+float tf_coef;
+float tf_speed;
+float tf_size;
+
+if (GFX == -1)
+{
+    GFX = GFX_Add(13);
+    GFX_Seti(GFX, 13100, 200);
+    GFX_Seti(GFX, 13106, 600);
+    GFX_MaterialSet(GFX, o_sfx_explode, -1);
+    GFX_Seti(GFX, 13101, 0);
+    GFX_Setf(GFX, 13003, 1);
+    GFX_Setf(GFX, 13004, 1);
+    GFX_Seti(GFX, 13103, table_color[0]);
+    GFX_Seti(GFX, 13104, table_color[1]);
+    GFX_Seti(GFX, 13105, 0);
+    GFX_Seti(GFX, 13107, 0);
+    GFX_Setf(GFX, 13000, 0.2);
+    GFX_Setf(GFX, 13001, 0.2);
+    GFX_Setf(GFX, 13002, 0.1);
+    GFX_Setf(GFX, 13008, 0.0025);
+    GFX_Setv(GFX, 13201, cvector(-f_size_coef, -f_size_coef, f_size_coef * -0.25));
+    GFX_Setv(GFX, 13202, cvector(f_size_coef, f_size_coef, f_size_coef * 0.25));
+    GFX_Setv(GFX, 13203, cvector(0.1, 0.1, 0));
+    GFX_Setv(GFX, 13204, cvector(0, 0, 0));
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    GFX_Setf(GFX, 13012, 0.1);
+    v_init_pos = OBJ_PosGet();
+    f_time_start = TIME_Get();
+}
+if (GFX_Spark_1 == -1)
+{
+    GFX_Spark_1 = GFX_Add(9);
+    GFX_FlagSet(GFX_Spark_1, 0, 1);
+    GFX_FlagSet(GFX_Spark_1, 2, 1);
+    GFX_MaterialSet(GFX_Spark_1, o_sfx_explode, 2);
+    GFX_Setf(GFX_Spark_1, 9000, 0);
+    GFX_Setf(GFX_Spark_1, 9003, 0.98);
+    GFX_Setf(GFX_Spark_1, 9005, f_speed_coef * 2);
+    GFX_Setf(GFX_Spark_1, 9006, f_speed_coef * 4);
+    GFX_Setf(GFX_Spark_1, 9007, 5);
+    GFX_Setf(GFX_Spark_1, 9008, 0.02);
+    GFX_Seti(GFX_Spark_1, 9100, 100);
+    GFX_Seti(GFX_Spark_1, 9101, table_color[2]);
+    GFX_Seti(GFX_Spark_1, 9102, 8);
+    GFX_Setv(GFX_Spark_1, 9201, cvector(0, 0, 1));
+    GFX_Setv(GFX_Spark_1, 9202, cvector(0, 0, 0));
+}
+if (GFX_Lightning_1 == -1)
+{
+    GFX_Lightning_1 = GFX_Add(1);
+    GFX_FlagSet(GFX_Lightning_1, 0, 1);
+    GFX_FlagSet(GFX_Lightning_1, 2, 1);
+    GFX_MaterialSet(GFX_Lightning_1, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Lightning_1, 1000, f_size_coef * 0.1);
+    GFX_Seti(GFX_Lightning_1, 1100, table_color[3]);
+}
+if (GFX_Lightning_2 == -1)
+{
+    GFX_Lightning_2 = GFX_Add(1);
+    GFX_FlagSet(GFX_Lightning_2, 0, 1);
+    GFX_FlagSet(GFX_Lightning_2, 2, 1);
+    GFX_MaterialSet(GFX_Lightning_2, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Lightning_2, 1000, f_size_coef * 0.1);
+    GFX_Seti(GFX_Lightning_2, 1100, table_color[3]);
+}
+if (GFX_Lightning_3 == -1)
+{
+    GFX_Lightning_3 = GFX_Add(1);
+    GFX_FlagSet(GFX_Lightning_3, 0, 1);
+    GFX_FlagSet(GFX_Lightning_3, 2, 1);
+    GFX_MaterialSet(GFX_Lightning_3, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Lightning_3, 1000, f_size_coef * 0.1);
+    GFX_Seti(GFX_Lightning_3, 1100, table_color[3]);
+}
+if (TIME_Elapsed(f_time_start, 1))
+{
+    OBJ_PosSet(v_init_pos);
+    GFX_Seti(GFX, 13106, 0);
+    GFX_Setf(GFX_Spark_1, 9008, 1000);
+    GFX_Del(GFX_Lightning_1);
+    GFX_Del(GFX_Lightning_2);
+    GFX_Del(GFX_Lightning_3);
+    TIME_Wait(10);
+    GFX_Del(GFX_Spark_1);
+    OBJ_Destroy();
+}
+else
+{
+    OBJ_BankingSet(cvector(0, 0, 1));
+    OBJ_RotateLocalZ(16 * TIME_GetDt());
+    tf_coef = TIME_Get() - f_time_start;
+    tv_pos = MATH_VecBlend(v_init_pos, v_init_pos + cvector(0, 0, 0.5), tf_coef);
+    OBJ_PosSet(tv_pos);
+    tf_speed = MATH_FloatBlend(f_size_coef * 10, f_size_coef * 5, tf_coef);
+    GFX_Setf(GFX, 13009, tf_speed);
+    GFX_Setf(GFX, 13010, tf_speed);
+    tf_size = MATH_FloatBlend(f_size_coef * 0.6, f_size_coef * 0.2, tf_coef);
+    GFX_Setf(GFX, 13005, tf_size);
+    GFX_Setf(GFX, 13006, tf_size * 1.2);
+    GFX_Setv(GFX, 13200, OBJ_PosGet());
+    tv_pos = cvector(MATH_RandFloat(-f_size_coef, f_size_coef), MATH_RandFloat(-f_size_coef, f_size_coef), -f_size_coef * 2);
+    tf_coef = f_size_coef * 1.42 - MATH_VecNorm(tv_pos);
+    tf_coef += f_size_coef * 0.1;
+    tv_pos += v_init_pos;
+    GFX_Setv(GFX_Spark_1, 9200, tv_pos);
+    tf_size = MATH_FloatBlend(f_size_coef * 0.6, f_size_coef * 0.2, tf_coef);
+    GFX_Setf(GFX_Spark_1, 9004, tf_size);
+    tf_speed = MATH_FloatBlend(f_speed_coef * f_size_coef * 6, f_speed_coef * f_size_coef, tf_coef);
+    GFX_Setf(GFX_Spark_1, 9001, tf_speed);
+    GFX_Setf(GFX_Spark_1, 9002, tf_speed * 2);
+    OBJ_RotateLocalX(MATH_RandFloat(0, 0.785398));  // gold's constant; pi/4 rounded, not the nearest float
+    OBJ_RotateLocalY(MATH_RandFloat(0, 0.785398));  // gold's pi/4
+    tv_pos = v_init_pos;
+    tv_pos += cvector(MATH_RandFloat(-f_size_coef * 1.5, f_size_coef * 1.5), MATH_RandFloat(-f_size_coef * 1.5, f_size_coef * 1.5), MATH_RandFloat(-f_size_coef * 1.5, f_size_coef * 1.5));
+    OBJ_PosSet(tv_pos);
+    GFX_Setv(GFX_Lightning_1, 1200, OBJ_PosGet() + (MATH_RandFloat(f_size_coef * 0.25, f_size_coef * 1) * OBJ_BankingGet()));
+    GFX_Setv(GFX_Lightning_1, 1201, OBJ_PosGet() + (MATH_RandFloat(-f_size_coef * 1, -f_size_coef * 0.25) * OBJ_BankingGet()));
+    GFX_Setv(GFX_Lightning_2, 1200, OBJ_PosGet() + (MATH_RandFloat(f_size_coef * 0.25, f_size_coef * 1) * OBJ_HorizonGet()));
+    GFX_Setv(GFX_Lightning_2, 1201, OBJ_PosGet() + (MATH_RandFloat(-f_size_coef * 1, -f_size_coef * 0.25) * OBJ_HorizonGet()));
+    GFX_Setv(GFX_Lightning_3, 1200, OBJ_PosGet() + (MATH_RandFloat(f_size_coef * 0.25, f_size_coef * 1) * OBJ_SightGet()));
+    GFX_Setv(GFX_Lightning_3, 1201, OBJ_PosGet() + (MATH_RandFloat(-f_size_coef * 1, -f_size_coef * 0.25) * OBJ_SightGet()));
+}

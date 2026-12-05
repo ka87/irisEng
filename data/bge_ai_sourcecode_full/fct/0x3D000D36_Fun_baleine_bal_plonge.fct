@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+object to_obj;
+
+f_time_jet = TIME_Get();
+i_etat = 2;
+OBJ_InfoPhotoFlagsSet(1, 0);
+tv_temp = OBJ_SightGet();
+if (!TIME_Elapsed(f_time_etat, 3))
+{
+    f_reqinertia = 1;
+    tv_temp.z -= 1;
+    tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, TIME_GetDt());
+    OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));
+}
+else
+{
+    f_reqinertia = 10;
+    tv_temp.z = 0;
+    tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, TIME_GetDt());
+    OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));
+}
+f_speed = MATH_FloatBlend(f_speed, 50, 2 * TIME_GetDt());
+tv_temp = OBJ_SightGet() * (f_speed * TIME_GetDt());
+tv_temp += OBJ_PosGet();
+OBJ_PosSet(tv_temp);
+if (TIME_Elapsed(f_time_etat, 4))
+{
+    to_obj = ANI_CanalObjectGet(8);
+    v_queue = @to_obj OBJ_PosGet();
+    to_obj = ANI_CanalObjectGet(9);
+    v_queue += @to_obj OBJ_PosGet();
+    v_queue *= 0.5;
+    AI_Execute("Fun_baleine_bal_plouf");  // Fun_baleine_bal_plouf = 0x3D000D42
+}
+if (TIME_Elapsed(f_time_etat, 5))
+{
+    f_time_plonge = TIME_Get();
+    f_time_etat = TIME_Get();
+    AI_TrackCurChangeNow("Fun_baleine_bal_move");  // Fun_baleine_bal_move = 0x3D000D2D
+}

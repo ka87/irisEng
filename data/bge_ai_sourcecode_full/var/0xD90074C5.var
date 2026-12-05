@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+private float des_f_epaisseur_faisceau = 0.20000000298023224;  // flags 0x000B
+save reinit int des_i_detect_anim;
+save reinit private float des_f_step = 0.15000000596046448;  // flags 0x003F
+saveal private object des_o_linked = "LD_DEC_pilier_gen.gao";  // flags 0x0045; LD_DEC_pilier_gen.gao = 0xD90074C4
+saveal private int des_i_transfert_auto;  // flags 0x0055
+saveal private color des_color_1 = 0xFF48BAA3;  // flags 0x005B
+saveal reinit private object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x0061; SFX_light&smoke.gao = 0x62000F8F
+saveal reinit private float f_first_wait;  // flags 0x0067
+saveal reinit private color des_color_2 = 0xFF8FD4C6;  // flags 0x006D
+saveal reinit private float des_i_samples = 1.0;  // flags 0x0073
+saveal reinit private int des_i_detect_all = 1;  // flags 0x0079
+int des_i_move = 2;  // flags 0x0080
+save private int des_i_numdest = 1;  // flags 0x009F
+save reinit float des_f_radius;  // flags 0x00B4
+save reinit private int des_i_detect_meca;  // flags 0x00BF
+saveal private int des_i_detect_ai;  // flags 0x00C9
+saveal private object des_o_Wall_GAO = "DEC_10_02_salle_gen.gao";  // flags 0x00CF; DEC_10_02_salle_gen.gao = 0x43005567
+saveal reinit float des_f_angletoler = 0.0005000000237487257;  // flags 0x00E2
+saveal reinit int des_i_canreflect = 1;  // flags 0x00EE
+saveal reinit private int des_i_backface;  // flags 0x00FB
+private optim object des_o_follow_dest = "CAM_faisceaux_gen_WP_cible.gao";  // CAM_faisceaux_gen_WP_cible.gao = 0xD9007558
+private optim object des_ao_dest[20] = ("LD_OBJ_miroir00.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0107; LD_OBJ_miroir00.gao = 0xD9007374
+int des_i_spark = 3;

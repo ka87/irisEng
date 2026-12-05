@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object o_TirLaser = "PNJ_Robot_V7_Laser.gao";  // flags 0x3FE6; PNJ_Robot_V7_Laser.gao = 0x9E00698A
+object o_RV7_team = "PNJ_Robot_V7_Combat2.gao";  // PNJ_Robot_V7_Combat2.gao = 0x9E00698F
+object o_TuyaireD = "PNJ_Robot_Dark_PiedD.gao";  // PNJ_Robot_Dark_PiedD.gao = 0x9E00697F
+int SF_je_suis_detruit = 3061;
+network n_deplacement_tourelle = "waylink_Unnamed15.gao";  // waylink_Unnamed15.gao = 0x9E006997
+object o_TuyaireG = "PNJ_Robot_Dark_PiedG.gao";  // PNJ_Robot_Dark_PiedG.gao = 0x9E006982
+int i_mode = 1;
+object o_Zone_Fight = "PNJ_Robot_V7_Zone.gao";  // PNJ_Robot_V7_Zone.gao = 0x9E006976

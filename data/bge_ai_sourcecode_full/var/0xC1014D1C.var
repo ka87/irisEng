@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+save reinit int i_key = 2;  // flags 0x00B0
+saveal reinit object o_main_actor = "_PJ_Enterprise.gao";  // flags 0x00E6; _PJ_Enterprise.gao = 0x71003F3E
+optim text TXT_encart = text(1912604245, 178);  // flags 0x0104
+reinit private optim int i_text_ID_X = 29;
+saveal reinit optim int i_test_touche = 1;  // flags 0x01E4
+float f_delai_attente_autre_txt;  // flags 0x0253
+object o_zone = "ZONE_accostage.gao";  // ZONE_accostage.gao = 0xC1013D28

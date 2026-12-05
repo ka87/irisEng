@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+text at_questionsReponses[20][2] = (text(3489673258, 136), text(3489673258, 137), text(3489673258, 138), text(3489673258, 139), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x6527
+int des_i_animaux = 46;  // flags 0x554F
+int ai_conditions[20][4] = (0, 0, 0, 0, 2178, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x20E9
+int ai_grisage[20] = (1402, 1404, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x656C
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));  // flags 0x6769
+int des_i_sf_jesuis_la = 10057;

@@ -1,0 +1,112 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bitstate;
+int ti_indice;
+int ti_nbre_collisions;
+int i_tests_reussis;
+
+if (!des_i_cine_independante)
+{
+    AI_Execute("Cine_Events_cine_exec_test_priorite");  // Cine_Events_cine_exec_test_priorite = 0x350095FA
+}
+i_tests_reussis = 0;
+if (i_tests_a_reussir_exit & 1)
+{
+    if (des_o_actor_detec_exit1)
+    {
+        if (des_i_collision_type_exit1)
+        {
+            if (@des_o_actor_detec_exit1 COL_BVObjectObject(des_o_actor_zone_exit1))
+            {
+                i_tests_reussis++;
+            }
+        }
+        else
+        {
+            if (!@des_o_actor_detec_exit1 COL_BVObjectObject(des_o_actor_zone_exit1))
+            {
+                i_tests_reussis++;
+            }
+        }
+        if (i_tests_reussis)
+        {
+            i_tests_reussis = 0;
+        }
+        else
+        {
+            i_ready = 1;
+            return;
+        }
+    }
+    else
+    {
+        return;
+    }
+}
+if (i_tests_a_reussir_exit & 4)
+{
+    if (@des_o_actor_status_exit1 OBJ_FlagsStatusGet() & 1 == des_i_activity_exit1)
+    {
+        i_tests_reussis++;
+    }
+    if (i_tests_reussis)
+    {
+        i_tests_reussis = 0;
+    }
+    else
+    {
+        i_ready = 1;
+        return;
+    }
+}
+if (i_tests_a_reussir_exit & 8)
+{
+    ti_bitstate = @des_o_actor_capa_exit1 OBJ_CapaGet() & des_i_capa_exit1;
+    if (ti_bitstate == des_i_capa_exit1 * 1)
+    {
+        i_tests_reussis++;
+    }
+    if (i_tests_reussis)
+    {
+        i_tests_reussis = 0;
+    }
+    else
+    {
+        i_ready = 1;
+        return;
+    }
+}
+if (i_tests_a_reussir_exit & 128)
+{
+    if (des_i_SPFlag_test_exit1 > 0)
+    {
+        if (des_i_SPFlag_test_exit1 >= 10000)
+        {
+            ti_bitstate = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_test_exit1 - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SPFlag_test_exit1);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_bitstate = 0;
+    }
+    if (ti_bitstate == 1)
+    {
+        i_tests_reussis++;
+    }
+    if (i_tests_reussis)
+    {
+        i_tests_reussis = 0;
+    }
+    else
+    {
+        i_ready = 1;
+        return;
+    }
+}
+OBJ_CustomBitsSet(0, 16384);

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+float des_f_distance_talk = 1.5;  // flags 0x6172
+int Valide_Effet_1_Question;  // flags 0x206E
+int i_dialogue_on = 1;  // flags 0x2F20
+text at_questionsReponses[20][2] = (text(3489673258, 216), text(3489673258, 217), text(3489673258, 228), text(3489673258, 229), text(3489673258, 218), text(3489673258, 219), text(3489673258, 228), text(3489673258, 229), text(3489673258, 220), text(3489673258, 221), text(3489673258, 228), text(3489673258, 229), text(3489673258, 222), text(3489673258, 223), text(3489673258, 228), text(3489673258, 229), text(3489673258, 224), text(3489673258, 225), text(3489673258, 228), text(3489673258, 229), text(3489673258, 230), text(3489673258, 231), text(3489673258, 226), text(3489673258, 227), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x2020
+reinit int des_i_animaux = 10;
+float f_dist_regard = 5.0;  // flags 0x6E5C
+int i_compotement_specifique = 1;  // flags 0x2020
+int ai_conditions[20][4] = (12715, 0, 0, 0, 2715, 12253, 0, 0, 2253, 10126, 0, 0, 126, 12312, 0, 0, 2312, 12197, 0, 0, 2197, 12255, 0, 0, 2255, 12452, 0, 0, 2452, 12683, 0, 0, 2683, 12180, 0, 0, 2180, 0, 0, 0, 2178, 0, 0, 0, 2261, 14136, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x2029
+int ai_consequences_plus[20][7] = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x5A6D
+int i_custom_limit = 1;  // flags 0x4258
+int ai_grisage[20] = (1619, 1631, 1621, 1649, 1623, 1651, 1625, 1653, 1627, 1655, 1633, 1629, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x2900
+saveal reinit private int des_i_type_acteur = 3;  // flags 0x0065
+int des_ai_sf_pos[10] = (2715, 126, 2197, 2452, 0, 0, 0, 0, 0, 0);  // flags 0x2900
+int i_regarder_dans_le_dos = 1;  // flags 0x6E5C
+reinit object des_ao_sf_pos[10] = ("WP_PosTesla.gao", "WP_PosSaut.gao", "WP_PosGiro.gao", "WP_PosBoost.gao", nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0028; WP_PosTesla.gao = 0x3D003033; WP_PosSaut.gao = 0x3D003034; WP_PosGiro.gao = 0x3D003035; WP_PosBoost.gao = 0x3D003036
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

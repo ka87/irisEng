@@ -1,0 +1,137 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int nbchar;
+int char;
+int puissance10;
+int previous;
+int nextpage;
+int prevpage;
+
+if (i_ObjInfo_PageState != 0)
+{
+    return;
+}
+@o_PhotoText OBJ_TextSet(1, txt_ObjectInfoExt + i_ObjInfo_Page);
+if (i_ObjInfo_Page == 34)
+{
+    @o_PhotoText OBJ_TextFloatInsert(1, -11, @"univers.oin" f_sally_fric, 0);  // univers.oin = 0x71003FF9
+}
+i_ObjInfo_PreviousPage = -1;
+i_ObjInfo_NextPage = -1;
+nbchar = @o_PhotoText OBJ_TextLength(1);
+if (nbchar > 0)
+{
+    nbchar--;
+    char = @o_PhotoText OBJ_TextCharGet(1, nbchar);
+    puissance10 = 1;
+    nextpage = 0;
+    prevpage = 0;
+    previous = 0;
+    if (char == 93)
+    {
+        while (0 == 0)
+        {
+            nbchar--;
+            char = @o_PhotoText OBJ_TextCharGet(1, nbchar);
+            if (char == 91)
+            {
+                i_ObjInfo_PreviousPage = prevpage;
+                i_ObjInfo_NextPage = nextpage;
+                @o_PhotoText OBJ_TextDelete(1, nbchar, -1);
+                break;
+            }
+            else
+            {
+                if (char >= 48 && char < 58)
+                {
+                    if (previous)
+                    {
+                        prevpage += char - 48 * puissance10;
+                    }
+                    else
+                    {
+                        nextpage += char - 48 * puissance10;
+                    }
+                    puissance10 *= 10;
+                }
+                else
+                {
+                    if (char == 42)
+                    {
+                        if (previous)
+                        {
+                            prevpage = -1;
+                        }
+                        else
+                        {
+                            nextpage = -1;
+                        }
+                    }
+                    else
+                    {
+                        if (char == 45)
+                        {
+                            if (previous == 0)
+                            {
+                                puissance10 = 1;
+                                previous = 1;
+                            }
+                            else
+                            {
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+@o_PhotoText OBJ_TextSetExt(1, 1441792 + 524288 + 16777216 + 21, "", cvector(0.5, 0.68, 0));
+if (i_ObjInfo_NextPage != -1)
+{
+    @o_PhotoText OBJ_TextSetExt(2, 1507328 + 22, txt_Gen + 163, cvector(0.95, 0.84, 0));
+}
+else
+{
+    if (i_ObjInfo_PreviousPage == -1)
+    {
+        @o_PhotoText OBJ_TextSet(2, "");
+    }
+    else
+    {
+        @o_PhotoText OBJ_TextSetExt(2, 1507328 + 22, txt_Gen + 174, cvector(0.95, 0.84, 0));
+    }
+}
+if (i_ObjInfo_PreviousPage != -1)
+{
+    @o_PhotoText OBJ_TextSetExt(3, 1507328 + 20, txt_Gen + 164, cvector(0.05, 0.84, 0));
+    OBJ_TextFlagSet(13, 1044);
+}
+else
+{
+    @o_PhotoText OBJ_TextSet(3, "");
+    OBJ_TextFlagSet(13, 20);
+    OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+}
+if (i_SelObject == 45)
+{
+    if (i_SelPearl != -1)
+    {
+        OBJ_TextFlagSet(13, 1044);
+    }
+}
+if (i_ModeEmpty_Flags & 268435456)
+{
+    if (o_ModeEmpty_Obj)
+    {
+        OBJ_TextFlagSet(13, 1044);
+        @o_PhotoText OBJ_TextSetExt(2, 1507328 + 22, txt_Gen + 163, cvector(0.95, 0.84, 0));
+    }
+}

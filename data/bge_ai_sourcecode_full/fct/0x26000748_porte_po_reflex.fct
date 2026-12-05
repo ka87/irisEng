@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+int ti_value;
+
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 37)
+{
+    ti_value = tm_msg.msg_int1 & 7;
+    if (ti_value >= 6)
+    {
+        SND_RequestPlay(5, -1);
+    }
+}

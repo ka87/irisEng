@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+object Init_maps = "INIT GAME.gao";  // flags 0x3E23; INIT GAME.gao = 0x6200329A
+object o_camera = "Camera.gao";  // flags 0x3F10; Camera.gao = 0x3D001B73
+object Jingle_PB = "JINGLE pose boules.gao";  // JINGLE pose boules.gao = 0x62003288
+object Bigintro_out = "JINGLE BIGINTRO out.gao";  // flags 0x3E23; JINGLE BIGINTRO out.gao = 0x620033A7
+object boule1 = "_PERLE Gauche.gao";  // flags 0x3F10; _PERLE Gauche.gao = 0x620032A1
+object SCOREFOUNE = "SCORE 3D.gao";  // SCORE 3D.gao = 0x620033B1
+object Jingle_startin = "Jingle_fin boss->IN.gao";  // flags 0x3E23; Jingle_fin boss->IN.gao = 0x62003318
+object boule2 = "_PERLE Droite.gao";  // flags 0x3F10; _PERLE Droite.gao = 0x620032B4
+object o_SND_stream = "SND_Stream.gao";  // SND_Stream.gao = 0x26004CC1
+object o_lvl_OFF[50] = (nobody, nobody, nobody, "LEVEL2 CP4 BOSS OFF.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3E23; LEVEL2 CP4 BOSS OFF.gao = 0x4902971D
+object Jingle_Gameover = "Jingle Gameover.gao";  // flags 0x3F10; Jingle Gameover.gao = 0x6200334F
+object SCOREVIE = "SCORE LIFE 3D.gao";  // SCORE LIFE 3D.gao = 0x620033B4
+object o_lv[50] = ("LEVEL1 CP1.gao", "LEVEL1 CP2.gao", "LEVEL1 CP3.gao", "LEVEL1 CP4 BOSS.gao", "LEVEL2 CP1.gao", "LEVEL2 CP2.gao", "LEVEL2 CP3.gao", "LEVEL2 CP4 BOSS.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, "Reference monde.gao");  // flags 0x3E23; LEVEL1 CP1.gao = 0x62003340; LEVEL1 CP2.gao = 0x62003341; LEVEL1 CP3.gao = 0x62003342; LEVEL1 CP4 BOSS.gao = 0x62003343; LEVEL2 CP1.gao = 0x62003294; LEVEL2 CP2.gao = 0x62003296; LEVEL2 CP3.gao = 0x62003299; LEVEL2 CP4 BOSS.gao = 0x620032CA; Reference monde.gao = 0x62003348
+object Jingle_CP = "JINGLE chekpoint.gao";  // flags 0x3F10; JINGLE chekpoint.gao = 0x6200329C
+object Jingle_startout = "Jingle_fin boss->OUT.gao";  // Jingle_fin boss->OUT.gao = 0x6200331B
+object o_micro = "SND_Micro.gao";  // flags 0x3E23; SND_Micro.gao = 0x26004CC3
+object Jingle_PAF = "JINGLE_ PAF.gao";  // flags 0x3F10; JINGLE_ PAF.gao = 0x620032B5
+object Jingle_speedup = "Jingle_speedup.gao";  // Jingle_speedup.gao = 0x620033DA

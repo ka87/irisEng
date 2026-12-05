@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+color tc_current_color;
+
+if (i_flag_ON)
+{
+    f_time += TIME_GetDt();
+    if (GFX_Halo == -1)
+    {
+        GFX_Halo = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo, 4, 1);
+        GFX_MaterialSet(GFX_Halo, des_o_gmat_gao, des_i_gmat_nb);
+        GFX_Setf(GFX_Halo, 21002, des_f_extraction);
+        GFX_Seti(GFX_Halo, 21103, 1);
+        GFX_Setf(GFX_Halo, 21000, des_f_size);
+    }
+    if (f_time >= f_delai_fade_in)
+    {
+        f_angle += des_f_freq * 3.141593 * TIME_GetDt();  // gold's constant; pi rounded, not the nearest float
+        if (f_angle >= 3.141593)  // gold's pi
+        {
+            f_angle -= 3.141593;  // gold's pi
+        }
+        c_current_color = COLOR_Blend(des_c_color_ON_01, des_c_color_ON_02, MATH_Sin(f_angle));
+        GFX_Seti(GFX_Halo, 21101, c_current_color);
+    }
+    else
+    {
+        tf_coef = f_time / f_delai_fade_in;
+        tc_current_color = COLOR_Blend(c_current_color, des_c_color_ON_01, tf_coef);
+        GFX_Seti(GFX_Halo, 21101, tc_current_color);
+    }
+}
+else
+{
+    f_angle = 0;
+    f_time += TIME_GetDt();
+    if (f_time >= f_delai_fade_out)
+    {
+        c_current_color = des_c_color_OFF;
+        if (des_c_color_OFF)
+        {
+            GFX_Seti(GFX_Halo, 21101, c_current_color);
+        }
+        else
+        {
+            if (GFX_Halo != -1)
+            {
+                GFX_Del(GFX_Halo);
+                GFX_Halo = -1;
+            }
+        }
+    }
+    else
+    {
+        tf_coef = f_time / f_delai_fade_out;
+        tc_current_color = COLOR_Blend(c_current_color, des_c_color_OFF, tf_coef);
+        GFX_Seti(GFX_Halo, 21101, tc_current_color);
+    }
+}

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 5 4 2 3 6 1 7
+
+object o_cases_interrupteurs[5];  // flags 0x0008
+object o_caisse;  // flags 0x0008
+int i_mode_de_deplacement;  // flags 0x000A
+float f_time_attente = 20.0;
+private object o_actors[5];
+private int i_nb_position;
+int SF_Fonctionne;
+
+function track2 = "Interrupteur_Multi_Comp_imc_init";  // Interrupteur_Multi_Comp_imc_init = 0x9E003F97

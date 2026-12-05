@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object o_players_cine[15] = ("CINE_RETOUR_PIETON_EVENT.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // CINE_RETOUR_PIETON_EVENT.gao = 0xBF003BF9

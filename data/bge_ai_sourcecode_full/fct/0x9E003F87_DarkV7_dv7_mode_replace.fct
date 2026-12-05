@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_vct;
+
+if (i_current_mode != 9)
+{
+    f_recul_time_init = TIME_Get();
+}
+i_current_mode = 9;
+i_nb_salve = 0;
+if (OBJ_SqrDistHorz(o_NMI) > 56.25)
+{
+    ACT_ActionSet(1);
+}
+else
+{
+    ACT_ActionSet(20);
+}
+meta (!TIME_Elapsed(f_recul_time_init, 0.5))
+{
+    if (ACT_ActionFinished())
+    {
+        ACT_ActionSet(0);
+    }
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_NMI OBJ_PosGet() - OBJ_PosGet(), 6 * TIME_GetDt()), cvector(0, 0, 1));
+}
+AI_TrackCurChangeNow("DarkV7_dv7_mode_fight");  // DarkV7_dv7_mode_fight = 0x9E003F09

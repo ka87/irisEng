@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_ZoomSet(0.8);
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 32768 + 16777216 + 33554432 + 131072, 0);
+DYN_GravitySet(cvector(0, 0, 0));
+v_grav_pos = OBJ_PosGet() - (des_f_dist_centre_grav * OBJ_BankingGet());
+v_grav_speed = cvector(0, 0, 0);
+o_nextwp = WAY_WPNearestOfOBJ(des_o_network, -1, 0, 0);
+v_pos_togo = @o_nextwp OBJ_PosGet();
+v_speed_sight = OBJ_SightGet();
+o_concurrent = AI_MainActorGet(0);
+i_num_way = WAY_NetFill(des_o_network, 0, o_all_way[0]);
+des_f_air_gravity = -5;
+f_time_halo_bleu = TIME_Get();
+i_mode_col = 1;
+c_save_col_mat = MAT_ConstantGet(1023414369);
+c_col_mat = c_init_col_mat;
+f_time_pub = TIME_Get();
+AI_CBAdd(des_o_text_3D, 0, "course_fly_cf_beforedisplay");  // course_fly_cf_beforedisplay = 0x3D001065
+AI_CBAdd(des_o_text_3D, 1, "course_fly_cf_afterdisplay");  // course_fly_cf_afterdisplay = 0x3D001066
+i_cur_pub = 16;
+@des_o_text_3D g_int_10 = 1;
+@des_o_text_3D g_int_8 = i_cur_pub;
+AI_TrackCurStop();

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_triche_aircraft_status = 1;
+int SL_triche_aircraft_passengers = 256;  // flags 0x06FE
+color WTR_water_color = 0x006F6F6F;
+float SND_FX_Doppler = 0.20000000298023224;
+int SND_stereo_souffle;
+color WTR_sky_color = 0x00A2365B;
+float SND_FX_Pourcentage = 0.699999988079071;
+int SND_FX_Mode = 4;
+float sfx_contrast = 0.44999998807907104;
+int des_numero_de_l_entree = 1;
+int SL_triche_aircraft_status = 1;
+int des_triche_aircraft_passenger = 258;

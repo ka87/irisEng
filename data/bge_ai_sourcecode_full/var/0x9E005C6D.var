@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_delai = 0.5;
+int des_i_nb_reactivations = 1;  // flags 0x3C23
+object des_o_obj_list[20] = ("PNJ_Cine_Sparazite_01.gao", "PNJ_Cine_Sparazite_03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x4000; PNJ_Cine_Sparazite_01.gao = 0x02002FCD; PNJ_Cine_Sparazite_03.gao = 0x02002FC8
+int des_SF_desactivation = 2715;
+int des_i_SF[20] = (2541, 2543, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0BE0
+int des_i_reactive = 1;

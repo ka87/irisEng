@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_dup;
+int ti_id;
+
+i_actor = 0;
+o_test_obj = AI_MainActorGet(0);
+if (o_test_obj)
+{
+    AI_Execute("sfx_pas_poussiere_spp_exec_test");  // sfx_pas_poussiere_spp_exec_test = 0x3D002999
+}
+i_actor = 1;
+o_test_obj = AI_MainActorGet(1);
+if (o_test_obj)
+{
+    AI_Execute("sfx_pas_poussiere_spp_exec_test");  // sfx_pas_poussiere_spp_exec_test = 0x3D002999
+}

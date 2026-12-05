@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("LD_OBJ_inter_sol_droit.gao", "LD_OBJ_inter_sol_gauche.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0BF1; LD_OBJ_inter_sol_droit.gao = 0xD9008001; LD_OBJ_inter_sol_gauche.gao = 0xD9008008
+int des_i_SFlag = 2757;

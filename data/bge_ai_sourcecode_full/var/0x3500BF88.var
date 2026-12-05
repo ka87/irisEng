@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2312;  // flags 0x0962
+int des_i_cine_type = 15;  // flags 0x0962
+int des_i_blocage_joy = 1;  // flags 0x0962
+object des_o_actor_status1 = "_PJ_Militaire.gao";  // flags 0x0962; _PJ_Militaire.gao = 0x7100596B
+int des_i_SndMdf_Ambiance;  // flags 0x0962
+int des_i_activity_test1 = 1;  // flags 0x0962
+int des_i_specialFlag_test1 = 2083;

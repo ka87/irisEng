@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_delai = 1.0;
+int des_i_nbWps = 2;
+object des_o_tabWps[5] = ("ES_4_in.gao", "WP_detect_photo_2092.gao", nobody, nobody, nobody);  // ES_4_in.gao = 0x02000699; WP_detect_photo_2092.gao = 0xD0002E98

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_actor_capa1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_i_capa_test1 = 128;  // flags 0x41F0
+int des_i_specialFlag_test2 = 4076;

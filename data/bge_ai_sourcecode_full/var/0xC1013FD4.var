@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int type_de_fonctionnement = 1;
+optim object Capa_qui_me_commande1 = "OBJ_porte_inter_multi_WP01.gao";  // OBJ_porte_inter_multi_WP01.gao = 0xC10138B7
+int ne_touche_pas_aux_colmaps = 1;
+int i_nbr_track_ouverture = 1;

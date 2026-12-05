@@ -1,0 +1,78 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_target_index;
+object to_wp;
+
+AI_PrioritySet(128);
+if (des_1st_wp)
+{
+    n_net = @des_1st_wp WAY_NetOfObj();
+    i_nb_caisses = ARR_ObjSearch(des_caisses[0], 40, 0);
+    if (i_nb_caisses == -1)
+    {
+        i_nb_caisses = 40;
+    }
+    if (des_SF_desactivation > 0)
+    {
+        i_flag_already_dead = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_desactivation);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        i_flag_already_dead = 0;
+    }
+    COL_ColSetActivationSet(0, 0xFFFFFFFF);
+    if (@des_ES_reinit OBJ_CapaTest(256))
+    {
+        @des_Porte_reinit EVT_ReinitAll();
+        @des_Porte_reinit EVT_PlayAll();
+    }
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        ai_GFX_flamme[ti_i] = -1;
+        ai_GFX_fumee[ti_i] = -1;
+    }
+    OBJ_FlagsIdentitySet(32768, 0);
+    if (i_flag_already_dead)
+    {
+        OBJ_FlagInvisibleSet(1);
+        COL_ColMapActivationSet(0, 0xFFFFFFFF);
+    }
+    else
+    {
+        OBJ_FlagsTypeSet(8, 0);
+        ti_target_index = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+        if (ti_target_index == -1)
+        {
+            ti_target_index = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+            if (ti_target_index != -1)
+            {
+                @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" o_targets[ti_target_index] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_targets_offset[ti_target_index].x = 0;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_targets_offset[ti_target_index].y = 0;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_targets_offset[ti_target_index].z = 0;  // GST_Global.gao = 0x710047BC
+            }
+        }
+        i_snd_motor = SND_Request(402653184, 0);
+        f_snd_motor_freqref = SND_FreqGet(i_snd_motor);
+        i_snd_pimpon = SND_Request(402653184, 1);
+        f_snd_pimpon_freqref = SND_FreqGet(i_snd_pimpon);
+    }
+    v_last_wp_pos = OBJ_PosGet();
+    o_next_wp = WAY_NetNextWP(n_net, des_1st_wp, 0, 0);
+    f_link_length = MATH_VecNorm(@o_next_wp OBJ_PosGet() - v_last_wp_pos);
+    to_wp = des_1st_wp;
+    while (!@to_wp OBJ_CapaTest(4))
+    {
+        if (@to_wp OBJ_CapaTest(1))
+        {
+            o_frontiere[i_porte_nb] = to_wp;
+            i_porte_nb++;
+        }
+        to_wp = WAY_NetNextWP(n_net, to_wp, 0, 0);
+    }
+    AI_TrackCurChangeNow("Pirates_Pirates_mode_wait");  // Pirates_Pirates_mode_wait = 0x7200575D
+}

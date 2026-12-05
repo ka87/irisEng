@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_focale = 1.600000023841858;  // flags 0xFFFF
+object des_o_actor_detected = "_PJ_Aircraft.gao";  // flags 0xFFFF; _PJ_Aircraft.gao = 0x7100BBDC
+float des_f_idealdist = 150.0;  // flags 0xFFFF
+object des_o_visee_fromlautre = "ES_6_ilot_sas_accueil_Out.gao";  // flags 0xFFFF; ES_6_ilot_sas_accueil_Out.gao = 0xC100965B
+object des_o_visee_fromme = "ES_6_ilot_sas_accueil_In.gao";  // flags 0xFFFF; ES_6_ilot_sas_accueil_In.gao = 0xC1009658
+int des_i_sortie_sur_place = 1;

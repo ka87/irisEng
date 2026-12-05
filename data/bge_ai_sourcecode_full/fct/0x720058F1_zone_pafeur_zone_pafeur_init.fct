@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_nb_cran_de_vie *= 20;
+OBJ_SightGeneralSet(@des_target OBJ_PosGet() - OBJ_PosGet(), cvector(0, 0, 1));
+if (MATH_AbsFloat(MATH_VecDotProduct(OBJ_SightGet(), cvector(0, 0, 1))) > 0.5)
+{
+    i_flag_dont_test_collision = 1;
+}
+AI_TrackCurChangeNow("zone_pafeur_zone_pafeur_reflex");  // zone_pafeur_zone_pafeur_reflex = 0x720058ED

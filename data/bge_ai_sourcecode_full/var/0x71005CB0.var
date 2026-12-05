@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 1 3 4 5 2
+
+object des_perso_swich_off_si_vrai;
+float des_sally_joy_kit = 2.802596928649634e-45;  // flags 0x000A
+float des_sally_attente_anim_id;  // flags 0x000A
+int des_i_use_my_action_kit;  // flags 0x0002
+object des_perso_kit;
+
+function track2 = "sally_anim_et_animkit_ssm_go";  // sally_anim_et_animkit_ssm_go = 0x71005CAF

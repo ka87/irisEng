@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 2 13 9 6 7 8 3 11 12 4 5 1 10 14 15
+
+object o_BV;
+int i_inout = 1;  // flags 0x0002
+int i_SF;
+int i_SF_Stop;
+float f_delay_min = 30.0;
+float f_delay_max = 60.0;
+float f_delay;
+float f_delay_init_min = 1.0;
+float f_delay_init_max = 5.0;
+float f_delay_add_min = 20.0;
+float f_delay_add_max = 30.0;
+object o_capa;
+int i_rand_play = 1;  // flags 0x000A
+private float f_rand_pos = -1.0;
+private float f_time_start;
+
+function track2 = "SND_SFnDELAY_sfd_init";  // SND_SFnDELAY_sfd_init = 0x320000BA

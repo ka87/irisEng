@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(230);
+during (0.2)
+{
+    OBJ_PosSet(@"_PJ_Camera.gao" OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+    OBJ_BankingGeneralSet(@"_PJ_Camera.gao" OBJ_SightGet(), @"_PJ_Camera.gao" OBJ_BankingGet());  // _PJ_Camera.gao = 0x71003F56
+}
+COL_CrossableSet(128 + 8 + 2 + 64, 4096 + 16);
+COL_ColSetActivationSet(0, 1);
+i_request_cut = 1;
+AI_TrackCurStop();

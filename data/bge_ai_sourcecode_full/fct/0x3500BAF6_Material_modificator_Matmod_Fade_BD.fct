@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_method == 1)
+{
+    c_temp_color = COLOR_Blend(des_c_start_color, des_c_end_color, f_coeff);
+    c_sauve_color = MAT_ConstantGet(0);
+    @des_o_actor_material MAT_ConstantSet(c_temp_color, 0);
+}
+else
+{
+    if (des_i_method == 2)
+    {
+        i_valeur = MATH_FloatBlend(des_i_start_alphavalue, des_i_end_alphavalue, f_coeff);
+        c_sauve_color = MAT_MT_GetLocalAlpha(des_i_No_Mat, des_i_No_Layer);
+        @des_o_actor_material MAT_MT_SetLocalAlpha(des_i_No_Mat, des_i_No_Layer, i_valeur);
+    }
+    else
+    {
+        c_temp_color = COLOR_Blend(des_c_start_color, des_c_end_color, f_coeff);
+        c_sauve_color = MAT_DiffuseGet(0);
+        @des_o_actor_material MAT_DiffuseSet(c_temp_color, 0);
+    }
+}

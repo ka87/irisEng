@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_perso = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+object o_perso_capa = "LD_OBJ_gyro_Active_BV_Active_detect.gao";  // LD_OBJ_gyro_Active_BV_Active_detect.gao = 0x0200718C
+int des_i_test_si_actif = 1;

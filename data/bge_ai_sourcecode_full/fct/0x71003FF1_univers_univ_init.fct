@@ -1,0 +1,247 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+int ti_ind;
+
+if (0)
+{
+    i_engine_mode = 0;
+}
+else
+{
+    i_engine_mode = 1;
+}
+i_INV_OptionsFlags = 1;
+world_ID = 999;
+@"univers.oin" ai_AnimauxData[0] = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" ai_AnimauxData[1] = 100;
+@"univers.oin" ai_AnimauxData[2] = 800;
+@"univers.oin" ai_AnimauxData[3] = 200;
+@"univers.oin" ai_AnimauxData[4] = 750;
+@"univers.oin" ai_AnimauxData[5] = 500;
+@"univers.oin" ai_AnimauxData[6] = 800;
+@"univers.oin" ai_AnimauxData[7] = 3500;
+@"univers.oin" ai_AnimauxData[8] = 150;
+@"univers.oin" ai_AnimauxData[9] = 150;
+@"univers.oin" ai_AnimauxData[10] = 300;
+@"univers.oin" ai_AnimauxData[11] = 800;
+@"univers.oin" ai_AnimauxData[12] = 900;
+@"univers.oin" ai_AnimauxData[13] = 700;
+@"univers.oin" ai_AnimauxData[14] = 400;
+@"univers.oin" ai_AnimauxData[15] = 300;
+@"univers.oin" ai_AnimauxData[16] = 300;
+@"univers.oin" ai_AnimauxData[17] = 500;
+@"univers.oin" ai_AnimauxData[18] = 600;
+@"univers.oin" ai_AnimauxData[19] = 2000;
+@"univers.oin" ai_AnimauxData[20] = 800;
+@"univers.oin" ai_AnimauxData[21] = 500;
+@"univers.oin" ai_AnimauxData[22] = 1000;
+@"univers.oin" ai_AnimauxData[23] = 500;
+@"univers.oin" ai_AnimauxData[24] = 700;
+@"univers.oin" ai_AnimauxData[25] = 700;
+@"univers.oin" ai_AnimauxData[26] = 2000;
+@"univers.oin" ai_AnimauxData[27] = 500;
+@"univers.oin" ai_AnimauxData[28] = 1100;
+@"univers.oin" ai_AnimauxData[29] = 350;
+@"univers.oin" ai_AnimauxData[30] = 3000;
+@"univers.oin" ai_AnimauxData[31] = 300;
+@"univers.oin" ai_AnimauxData[32] = 400;
+@"univers.oin" ai_AnimauxData[33] = 150;
+@"univers.oin" ai_AnimauxData[34] = 500;
+@"univers.oin" ai_AnimauxData[35] = 400;
+@"univers.oin" ai_AnimauxData[36] = 900;
+@"univers.oin" ai_AnimauxData[37] = 350;
+@"univers.oin" ai_AnimauxData[38] = 400;
+@"univers.oin" ai_AnimauxData[39] = 500;
+@"univers.oin" ai_AnimauxData[40] = 400;
+@"univers.oin" ai_AnimauxData[41] = 750;
+@"univers.oin" ai_AnimauxData[42] = 450;
+@"univers.oin" ai_AnimauxData[43] = 300;
+@"univers.oin" ai_AnimauxData[44] = 1000;
+@"univers.oin" ai_AnimauxData[45] = 400;
+@"univers.oin" ai_AnimauxData[46] = 200;
+@"univers.oin" ai_AnimauxData[47] = 2200;
+@"univers.oin" ai_AnimauxData[48] = 700;
+@"univers.oin" ai_AnimauxData[49] = 600;
+@"univers.oin" ai_AnimauxData[50] = 300;
+@"univers.oin" ai_AnimauxData[51] = 850;
+@"univers.oin" ai_AnimauxData[52] = 400;
+@"univers.oin" ai_AnimauxData[53] = 300;
+@"univers.oin" ai_AnimauxData[54] = 300;
+@"univers.oin" ai_AnimauxData[55] = 350;
+@"univers.oin" ai_AnimauxData[56] = 500;
+@"univers.oin" ai_AnimauxData[57] = 2500;
+@"univers.oin" ai_AnimauxData[58] = 0;
+@"univers.oin" ai_AnimauxData[59] = 0;
+@"univers.oin" ai_AnimauxData[60] = 0;
+@"univers.oin" ai_AnimauxData[61] = 0;
+@"univers.oin" ai_AnimauxData[62] = 0;
+@"univers.oin" ai_AnimauxData[63] = 0;
+@"univers.oin" ai_AnimauxData[64] = 0;
+@"univers.oin" ai_GP2Perle[0][0] = 0xFF;
+@"univers.oin" ai_GP2Perle[1][0] = 0xFF00;
+@"univers.oin" ai_GP2Perle[2][0] = 0xFF01;
+@"univers.oin" ai_GP2Perle[3][0] = 0xFF02;
+@"univers.oin" ai_GP2Perle[4][0] = 0xFF03;
+@"univers.oin" ai_GP2Perle[5][0] = 0xFF04;
+@"univers.oin" ai_GP2Perle[6][0] = 0xFF05;
+@"univers.oin" ai_GP2Perle[7][0] = 0xFF06;
+@"univers.oin" ai_GP2Perle[8][0] = 0xFF07;
+@"univers.oin" ai_GP2Perle[9][0] = 0xFF08;
+@"univers.oin" ai_GP2Perle[10][0] = 0xFF09;
+@"univers.oin" ai_GP2Perle[11][0] = 0xFF0A;
+@"univers.oin" ai_GP2Perle[12][0] = 0xFF0B;
+@"univers.oin" ai_GP2Perle[13][0] = 0xFF0C;
+@"univers.oin" ai_GP2Perle[14][0] = 0xFF0D;
+@"univers.oin" ai_GP2Perle[15][0] = 0xFF0E;
+@"univers.oin" ai_GP2Perle[16][0] = 0xFF0F;
+@"univers.oin" ai_GP2Perle[17][0] = 0xFF10;
+@"univers.oin" ai_GP2Perle[18][0] = 0xFF11;
+@"univers.oin" ai_GP2Perle[19][0] = 0xFF;
+@"univers.oin" ai_GP2Perle[20][0] = 0xFF12;
+@"univers.oin" ai_GP2Perle[21][0] = 0xFF13;
+@"univers.oin" ai_GP2Perle[22][0] = 0xFF14;
+@"univers.oin" ai_GP2Perle[23][0] = 0xFF15;
+@"univers.oin" ai_GP2Perle[24][0] = 0x19181716;
+@"univers.oin" ai_GP2Perle[24][1] = 0xFF1A;
+@"univers.oin" ai_GP2Perle[25][0] = 0xFF1B;
+@"univers.oin" ai_GP2Perle[26][0] = 0x1F1E1D1C;
+@"univers.oin" ai_GP2Perle[26][1] = 0x23222120;
+@"univers.oin" ai_GP2Perle[26][2] = 0xFF2524;
+@"univers.oin" ai_GP2Perle[27][0] = 0xFF282726;
+@"univers.oin" ai_GP2Perle[28][0] = 0xFF29;
+@"univers.oin" ai_GP2Perle[29][0] = 0xFF2B2A;
+@"univers.oin" ai_GP2Perle[30][0] = 0xFF2C;
+@"univers.oin" ai_GP2Perle[31][0] = 0xFF2D;
+@"univers.oin" ai_GP2Perle[32][0] = 0xFF2E;
+@"univers.oin" ai_GP2Perle[33][0] = 0xFF;
+@"univers.oin" ai_GP2Perle[34][0] = 0xFF2F;
+@"univers.oin" ai_GP2Perle[35][0] = 0xFF30;
+@"univers.oin" ai_GP2Perle[36][0] = 0xFF31;
+@"univers.oin" ai_GP2Perle[37][0] = 0xFF32;
+@"univers.oin" ai_GP2Perle[38][0] = 0xFF33;
+@"univers.oin" ai_GP2Perle[39][0] = 0xFF;
+@"univers.oin" ai_GP2Perle[40][0] = 0x37363534;
+@"univers.oin" ai_GP2Perle[40][1] = 0x3B3A3938;
+@"univers.oin" ai_GP2Perle[40][2] = 0x3F3E3D3C;
+@"univers.oin" ai_GP2Perle[40][3] = 0xFF;
+@"univers.oin" ai_GP2Perle[41][0] = 0xFF;
+@"univers.oin" ai_GP2Perle[42][0] = 0xFF40;
+@"univers.oin" ai_GP2Perle[43][0] = 0xFF41;
+@"univers.oin" ai_GP2Perle[44][0] = 0xFF444342;
+@"univers.oin" ai_GP2Perle[45][0] = 0xFF45;
+@"univers.oin" ai_GP2Perle[46][0] = 0xFF46;
+@"univers.oin" ai_GP2Perle[47][0] = 0xFF47;
+@"univers.oin" ai_GP2Perle[48][0] = 0xFF48;
+@"univers.oin" ai_GP2Perle[49][0] = 0xFF;
+@"univers.oin" ai_GP2Perle[50][0] = 0xFF49;
+@"univers.oin" ai_GP2Perle[51][0] = 0xFF4B4A;
+@"univers.oin" ai_GP2Perle[52][0] = 0xFF4E4D4C;
+@"univers.oin" ai_GP2Perle[53][0] = 0x5251504F;
+@"univers.oin" ai_GP2Perle[53][1] = 0xFF;
+@"univers.oin" ai_GP2Perle[54][0] = 0x56555453;
+@"univers.oin" ai_GP2Perle[54][1] = 0xFF57;
+@"univers.oin" ai_GP2Perle[55][0] = 0x0;
+@"univers.oin" ai_GPOrder[0] = 1;
+@"univers.oin" ai_GPOrder[1] = 2;
+@"univers.oin" ai_GPOrder[2] = 3;
+@"univers.oin" ai_GPOrder[3] = 4;
+@"univers.oin" ai_GPOrder[4] = 5;
+@"univers.oin" ai_GPOrder[5] = 6;
+@"univers.oin" ai_GPOrder[6] = 7;
+@"univers.oin" ai_GPOrder[7] = 8;
+@"univers.oin" ai_GPOrder[8] = 9;
+@"univers.oin" ai_GPOrder[9] = 10;
+@"univers.oin" ai_GPOrder[10] = 11;
+@"univers.oin" ai_GPOrder[11] = 12;
+@"univers.oin" ai_GPOrder[12] = 13;
+@"univers.oin" ai_GPOrder[13] = 14;
+@"univers.oin" ai_GPOrder[14] = 15;
+@"univers.oin" ai_GPOrder[15] = 16;
+@"univers.oin" ai_GPOrder[16] = 17;
+@"univers.oin" ai_GPOrder[17] = 18;
+@"univers.oin" ai_GPOrder[18] = 20;
+@"univers.oin" ai_GPOrder[19] = 21;
+@"univers.oin" ai_GPOrder[20] = 22;
+@"univers.oin" ai_GPOrder[21] = 23;
+@"univers.oin" ai_GPOrder[22] = 24;
+@"univers.oin" ai_GPOrder[23] = 25;
+@"univers.oin" ai_GPOrder[24] = 26;
+@"univers.oin" ai_GPOrder[25] = 27;
+@"univers.oin" ai_GPOrder[26] = 28;
+@"univers.oin" ai_GPOrder[27] = 29;
+@"univers.oin" ai_GPOrder[28] = 30;
+@"univers.oin" ai_GPOrder[29] = 31;
+@"univers.oin" ai_GPOrder[30] = 32;
+@"univers.oin" ai_GPOrder[31] = 34;
+@"univers.oin" ai_GPOrder[32] = 35;
+@"univers.oin" ai_GPOrder[33] = 36;
+@"univers.oin" ai_GPOrder[34] = 37;
+@"univers.oin" ai_GPOrder[35] = 38;
+@"univers.oin" ai_GPOrder[36] = 40;
+@"univers.oin" ai_GPOrder[37] = 42;
+@"univers.oin" ai_GPOrder[38] = 43;
+@"univers.oin" ai_GPOrder[39] = 44;
+@"univers.oin" ai_GPOrder[40] = 45;
+@"univers.oin" ai_GPOrder[41] = 46;
+@"univers.oin" ai_GPOrder[42] = 47;
+@"univers.oin" ai_GPOrder[43] = 48;
+@"univers.oin" ai_GPOrder[44] = 50;
+@"univers.oin" ai_GPOrder[45] = 51;
+@"univers.oin" ai_GPOrder[46] = 52;
+@"univers.oin" ai_GPOrder[47] = 53;
+@"univers.oin" ai_GPOrder[48] = 54;
+@"univers.oin" ai_GPOrder[49] = 0;
+@"univers.oin" ai_GPOrder[50] = 0;
+@"univers.oin" i_PerleNbMax = 0;
+for (local_int_8 = 0; local_int_8 < 49; local_int_8++)
+{
+    local_int_C = @"univers.oin" ai_GPOrder[local_int_8];
+    for (local_int_14 = 0; local_int_14 < 4; local_int_14++)
+    {
+        local_int_10 = @"univers.oin" ai_GP2Perle[local_int_C][local_int_14];
+        if (local_int_10 & 0xFF == 0xFF)
+        {
+            break;
+        }
+        @"univers.oin" ai_PerleOrder[@"univers.oin" i_PerleNbMax] = local_int_C << 8 | (local_int_10 & 0xFF);
+        @"univers.oin" i_PerleNbMax++;
+        if (local_int_10 & 0xFF00 == 0xFF00)
+        {
+            break;
+        }
+        @"univers.oin" ai_PerleOrder[@"univers.oin" i_PerleNbMax] = local_int_C << 8 | (local_int_10 & 0xFF00 >> 8);
+        @"univers.oin" i_PerleNbMax++;
+        if (local_int_10 & 0xFF0000 == 0xFF0000)
+        {
+            break;
+        }
+        @"univers.oin" ai_PerleOrder[@"univers.oin" i_PerleNbMax] = local_int_C << 8 | (local_int_10 & 0xFF0000 >> 16);
+        @"univers.oin" i_PerleNbMax++;
+        if (local_int_10 & 0xFF000000 == 0xFF000000)
+        {
+            break;
+        }
+        @"univers.oin" ai_PerleOrder[@"univers.oin" i_PerleNbMax] = local_int_C << 8 | (local_int_10 & 0xFF000000 >> 24);
+        @"univers.oin" i_PerleNbMax++;
+    }
+}
+load_world = 1;
+Perso_ID_cran_de_vie_nini = -1;
+for (ti_loop = 0; ti_loop < 5; ti_loop++)
+{
+    @"univers.oin" af_record_courses_perso[ti_loop] = 1000;
+}
+@"univers.oin" af_record_courses[0] = 59.3;
+@"univers.oin" af_record_courses[1] = 148;
+@"univers.oin" af_record_courses[2] = 70.3;
+@"univers.oin" af_record_courses[3] = 118.0;
+f_volume_inventaire[0] = 1.0;
+f_volume_inventaire[1] = 1.0;
+f_volume_inventaire[2] = 1.0;
+local_float_8 = @"univers.oin" f_volume_inventaire[0] * 10000.0;
+@"univers.oin" tmp_save_pour_pas_killer_les_[1] = local_float_8;
+tmp_save_pour_pas_killer_les_[2] = 5000;
+AI_TrackCurChangeNow("univers_univ_go");  // univers_univ_go = 0x71004002

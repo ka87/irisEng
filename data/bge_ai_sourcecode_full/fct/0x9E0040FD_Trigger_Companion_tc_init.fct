@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+OBJ_FlagsIdentitySet(8192, 0);
+if (SF_inactif > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_inactif);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+}
+f_time_validate = TIME_Get() - f_delai_renvoi_message;
+AI_TrackCurChange("Trigger_Companion_tc_test");  // Trigger_Companion_tc_test = 0x9E0040FF

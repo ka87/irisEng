@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_ao_portes[20] = ("SCT_Porte_1_2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3FCC; SCT_Porte_1_2.gao = 0x8F001DD2
+object des_o_cacher_groupe_de = "SCT_1.gao";  // SCT_1.gao = 0x8F001DC7
+object des_ao_virer_les_secteurs[40] = ("SCT_3.gao", "SCT_4.gao", "SCT_5.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_3.gao = 0x8F001DC9; SCT_4.gao = 0x8F001DD0; SCT_5.gao = 0x8F001DD1

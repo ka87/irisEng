@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+save private object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+save private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x0017; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+save private object des_targetdeplacement_entree_ = "ES_60_5_entree_target.gao";  // flags 0x001D; ES_60_5_entree_target.gao = 0xC100A02A
+reinit private object des_targetdeplacement_sortie_ = "ES_60_5_sortie_target.gao";  // flags 0x0023; ES_60_5_sortie_target.gao = 0xC100A029
+reinit private int des_je_fais_entree_de_map;  // flags 0x0029
+save reinit private int des_i_SF_a_Changer[20] = (2309, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x003B
+saveal private object des_pos_camera = "CAM_ES5.gao";  // flags 0x0041; CAM_ES5.gao = 0xC100A026
+saveal private object des_militaire = "_PJ_Militaire.gao";  // flags 0x004F; _PJ_Militaire.gao = 0x7100596B
+saveal private float des_distance_je_rend_le_contr = 30.0;  // flags 0x0055
+saveal private int des_numero_de_l_entree = 5;  // flags 0x005B
+saveal reinit private object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0061; _PJ_Aircraft.gao = 0x7100BBDC
+saveal reinit private int des_vers_entree_numero = 9;  // flags 0x0067
+saveal reinit private float des_distance_je_change_de_map = 40.0;  // flags 0x006D
+int des_vers_map_numero = 90;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("morph_eus_morph_exec_step_get");  // morph_eus_morph_exec_step_get = 0x720005CD
+i_last_step_id = i_step_id;
+AI_Execute("morph_eus_morph_exec_activation_set");  // morph_eus_morph_exec_activation_set = 0x7200034A
+f_morph_progression = i_step_id;
+AI_Execute("morph_eus_morph_exec_progression_set");  // morph_eus_morph_exec_progression_set = 0x72000330
+AI_TrackCurChangeNow("morph_eus_morph_comportement");  // morph_eus_morph_comportement = 0x72000331

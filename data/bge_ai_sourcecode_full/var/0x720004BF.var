@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 51 model variable(s)
+
+// declaration order: 35 19 28 29 22 42 30 44 45 46 7 14 4 8 39 43 21 23 40 38 9 36 12 31 15 16 1 37 47 24 41 32 5 6 10 2 17 18 33 49 25 20 13 50 51 11 34 26 27 48 3
+
+float des_time = 5.0;  // flags 0x0008
+float des_time_random;  // flags 0x0008
+object des_start_waypoint;  // flags 0x0008
+object des_o_generateur;  // flags 0x0008
+object des_o_contenu;  // flags 0x0008
+object des_o_contenu_avec_offset;
+float des_f_gravity = -80.0;  // flags 0x0008
+float des_vitesse_caisse = 2.0;  // flags 0x0008
+int des_mode;  // flags 0x0002
+object des_o_model[20];
+int des_gen_mode;  // flags 0x0002
+int des_gen_activation = 1;  // flags 0x0002
+int des_gen_one_by_one;  // flags 0x0002
+int des_vitesse_aleatoire;  // flags 0x0002
+float des_f_delai_ON_min = 4.0;
+float des_f_delai_ON_max = 8.0;
+float des_f_delai_OFF_min = 2.0;
+float des_f_delai_OFF_max = 4.0;
+float des_f_blend_speed = 2.0;  // flags 0x0008
+object des_o_obj_get_mat;
+int des_i_num_mat;
+int des_i_num_couche;
+float des_f_MAT_speed_ON;
+float des_f_MAT_speed_OFF;
+private network n_net;
+private object o_current_waypoint;
+private object o_next_waypoint;
+private object o_generateur;
+private object o_stock[50];
+private float f_time;
+private float f_time_activation;
+private float f_delai_activation;
+private float f_caisse_speed;
+private float f_time_start_mode;
+private vector v_my_banking;
+private vector v_my_sight;
+private vector v_speed;
+private int i_anim_num;
+private int i_object_nb;
+private int i_object_index;
+private int i_free_indice;
+private int i_current_mode = -1;
+private float f_time_rand;
+private float f_MAT_MT_cur_speed;
+private float f_MAT_MT_pos;
+private float f_time_pause;
+private float f_delai_pause;
+private object o_wp_chute;
+private int i_flag_sectorisation;
+private int i_flag_dyn_was_on;
+private vector v_secto_speed;
+
+function track0 = "GM_caisse_GM_caisse_init";  // GM_caisse_GM_caisse_init = 0x720004BE

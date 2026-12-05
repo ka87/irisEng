@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_wp_1_sortie_sally = "OBJ_asc_spider_bas_des.gao";  // flags 0xFFFF; OBJ_asc_spider_bas_des.gao = 0xC1013C50
+int des_wp_1_sortie_auto = 1;  // flags 0xFFFF
+object o_wp_2_sortie_sally = "OBJ_asc_spider_haut_des.gao";  // flags 0xFFFF; OBJ_asc_spider_haut_des.gao = 0xC1013C51
+int des_wp_2_sortie_auto = 1;  // flags 0xFFFF
+object o_wp_1 = "OBJ_asc_spider_IA.gao";  // flags 0xFFFF; OBJ_asc_spider_IA.gao = 0xC1013C4C
+object o_wp_2 = "OBJ_asc_spider_haut.gao";  // OBJ_asc_spider_haut.gao = 0xC1013C4F

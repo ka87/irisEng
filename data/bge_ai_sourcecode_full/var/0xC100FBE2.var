@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+reinit private float des_f_dash_delay = 0.800000011920929;  // flags 0x0027
+save reinit private float des_f_speed_medium = 70.0;
+saveal reinit int des_i_mode = 2;
+saveal reinit private int des_visuel = 3;  // flags 0x007F
+private network des_n_network = "waylink_NET_course_ville_WP18.gao";  // flags 0x0085; waylink_NET_course_ville_WP18.gao = 0xC100FBB7
+private float des_f_speed_max = 65.0;  // flags 0x008B
+float des_f_duree_fonce = 20.0;

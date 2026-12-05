@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg_in;
+object to_main;
+
+if (OBJ_CapaTest(512))
+{
+    if (i_SND_loop != -1)
+    {
+        SND_Stop(i_SND_loop);
+    }
+    AI_CBDel(OBJ_Me(), 2, "Perle_base_perl_snap");  // Perle_base_perl_snap = 0x3500DF59
+    TIME_Wait(1);
+    OBJ_Destroy();
+}
+else
+{
+    to_main = AI_MainActorGet(0);
+    if (i_SND_loop == -1 && des_f_dist_sound > OBJ_SqrDist(to_main))
+    {
+        i_SND_loop = SND_Request(0, 402653184);
+        SND_PlayLooped(i_SND_loop);
+    }
+    else
+    {
+        if (i_SND_loop != -1 && des_f_dist_sound < OBJ_SqrDist(to_main))
+        {
+            SND_Destroy(i_SND_loop);
+            i_SND_loop = -1;
+        }
+    }
+}
+tm_msg_in = MSG_Get();
+if (tm_msg_in.msg_id)
+{
+    if (tm_msg_in.msg_sender)
+    {
+        des_perso_a_suivre = tm_msg_in.msg_sender;
+        des_bone_a_suivre = tm_msg_in.msg_int1;
+        v_pos_start = OBJ_PosGet();
+        v_sight_start = OBJ_SightGet();
+        v_bank_start = OBJ_BankingGet();
+        if (tm_msg_in.msg_float1 > 0 && tm_msg_in.msg_float2 == 0)
+        {
+            f_temps = 0;
+            i_transit = 1;
+            des_f_vitesse = 1 / tm_msg_in.msg_float1;
+            AI_TrackChange(1, "Perle_base_perl_transit");  // Perle_base_perl_transit = 0x3500DF5E
+            return;
+        }
+        if (tm_msg_in.msg_float2 > 0)
+        {
+            f_temps = 0;
+            f_zoom_end = tm_msg_in.msg_float2;
+            if (tm_msg_in.msg_float1 > 0)
+            {
+                des_f_vitesse = 1 / tm_msg_in.msg_float1;
+            }
+            else
+            {
+                des_f_vitesse = 1000;
+            }
+            AI_TrackChange(2, "Perle_base_perl_zoom");  // Perle_base_perl_zoom = 0x3500DF5F
+            return;
+        }
+    }
+    else
+    {
+        f_temps = 0;
+        des_suivre_taille = 0;
+        f_zoom_start = OBJ_ZoomGet();
+        des_f_vitesse = 1 / tm_msg_in.msg_float1;
+        AI_TrackCurChangeNow("Perle_base_perl_zoom");  // Perle_base_perl_zoom = 0x3500DF5F
+    }
+}

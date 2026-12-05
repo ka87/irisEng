@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object des_o_BV_zone = "WP_Crochax.gao";  // flags 0x000C; WP_Crochax.gao = 0x3D0011CF
+save float des_f_attack_speed = 14.0;  // flags 0x0012
+save object acteur_musique_fight = "SND_Musique_Fight_Meduse.gao";  // flags 0x0018; SND_Musique_Fight_Meduse.gao = 0x26000AFC
+save object des_o_COL_MODEL = "PNJ_Crochax_COL.gao";  // flags 0x001E; PNJ_Crochax_COL.gao = 0x72004839
+reinit float des_angle_plug_axis = -0.800000011920929;  // flags 0x0024
+reinit int des_i_mapetage = 1;  // flags 0x002A
+saveal private float f_energie_courante = 40.0;  // flags 0x0055
+saveal private float des_i_comportement_simplifie = 1.0;  // flags 0x005B
+saveal reinit private int des_SF_mort = 2646;  // flags 0x0061
+saveal reinit private float f_energie_max = 40.0;  // flags 0x0067
+saveal reinit private object des_o_wp_of_net = "NET_Corchax01.gao";  // flags 0x006F; NET_Corchax01.gao = 0x3D0011D1
+saveal reinit private object des_o_BV_detect_zone = "WP_Crochax.gao";  // flags 0x0075; WP_Crochax.gao = 0x3D0011CF
+save float des_f_taille = 0.550000011920929;  // flags 0x0090
+float f_vol_freq = 0.8999999761581421;

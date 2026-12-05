@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_init_speed = 50.0;
+optim float des_f_pont_length = 2.0;
+float des_f_gravity = -80.0;
+float des_f_friction = 0.9900000095367432;

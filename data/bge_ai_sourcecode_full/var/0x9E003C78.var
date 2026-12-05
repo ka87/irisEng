@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+// declaration order: 4 5 6 2 11 12 1 14 9 3 7 13 8 10
+
+int SF_appareil_casse;  // flags 0x0008
+object BV_positionnement_1;
+object o_autre_inter_synchro;
+private vector v_banking_leger;  // flags 0x0009
+private vector v_banking_lourd;  // flags 0x0009
+private vector v_banking_lim;  // flags 0x0009
+private float f_time_last_pression;
+private float f_lambda;
+private float f_DT;
+private int i_banking_up;  // flags 0x000B
+private int i_evt_play;  // flags 0x000B
+private int i_snd_one_shot = 1;  // flags 0x0003
+private object o_snd_perso;
+private int i_nb_dessus_old;
+
+function track2 = "Interrrupteur_Sol_IS_init";  // Interrrupteur_Sol_IS_init = 0x9E003C77

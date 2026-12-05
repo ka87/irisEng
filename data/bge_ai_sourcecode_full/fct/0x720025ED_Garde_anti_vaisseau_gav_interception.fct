@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_hor_sight;
+float tf_coef;
+
+if (des_f_rotation)
+{
+    OBJ_RotateLocalZ(des_f_rotation * TIME_GetDt());
+}
+tv_pos = @o_beluga OBJ_PosGet();
+if (i_ok)
+{
+    if (TIME_Elapsed(f_time_ok, 5))
+    {
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        stop;
+    }
+    else
+    {
+        tf_coef = TIME_Get() - f_time_ok / 5;
+        tv_hor_sight = @o_beluga OBJ_SightGet();
+        if (tv_hor_sight.z < 0)
+        {
+            MATH_VecSetHorzNormalize(tv_hor_sight);
+        }
+        tv_pos += tv_hor_sight * (tf_coef * 5000);
+        tv_pos.z = MATH_FloatMax(tv_pos.z, des_f_altitude_stop + des_f_vert_offset);
+    }
+}
+else
+{
+    if (tv_pos.z > des_f_altitude_stop)
+    {
+        tv_pos.z = des_f_altitude_stop;
+        @o_beluga OBJ_PosSet(tv_pos);
+    }
+    tv_pos.z = des_f_altitude_stop + des_f_vert_offset;
+}
+OBJ_PosSet(tv_pos);

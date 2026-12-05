@@ -1,0 +1,334 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_init;
+vector tv_pos_magnet;
+vector tv_magnet_offset;
+vector av_magnets_pos[8];
+vector av_magnets_visee[8];
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+float tf_X_offset;
+float tf_Y_offset;
+int ti_i;
+
+if (des_i_type_magnet == -1)
+{
+    tf_X_offset = des_i_TailleX;
+    tf_Y_offset = des_i_TailleY;
+    tf_X_offset = (tf_X_offset / 2) - 0.5;
+    tf_Y_offset = (tf_Y_offset / 2) - 0.2;
+    if (MATH_BitTest(des_i_VertPasVert, 0))
+    {
+        tv_pos_magnet = OBJ_PosGet();
+        tv_pos_magnet -= OBJ_HorizonGet() * tf_X_offset;
+        tv_pos_magnet += OBJ_SightGet() * tf_Y_offset;
+        tv_pos_magnet += OBJ_BankingGet() * 0.5;
+        for (ti_i = 0; ti_i < des_i_TailleX; ti_i++)
+        {
+            ao_magnets[i_nombre_magnets] = @"DUP_Magnet_de_base.gao" OBJ_Duplicate(tv_pos_magnet);  // DUP_Magnet_de_base.gao = 0x3500923D
+            @ao_magnets[i_nombre_magnets] OBJ_SightSet(-OBJ_SightGet());
+            @ao_magnets[i_nombre_magnets] OBJ_HierarchySet(OBJ_Me());
+            tv_pos_magnet += OBJ_HorizonGet();
+            i_nombre_magnets++;
+        }
+    }
+    if (MATH_BitTest(des_i_VertPasVert, 1))
+    {
+        tv_pos_magnet = OBJ_PosGet();
+        tv_pos_magnet -= OBJ_HorizonGet() * tf_X_offset;
+        tv_pos_magnet -= OBJ_SightGet() * tf_Y_offset;
+        tv_pos_magnet += OBJ_BankingGet() * 0.5;
+        for (ti_i = 0; ti_i < des_i_TailleX; ti_i++)
+        {
+            ao_magnets[i_nombre_magnets] = @"DUP_Magnet_de_base.gao" OBJ_Duplicate(tv_pos_magnet);  // DUP_Magnet_de_base.gao = 0x3500923D
+            @ao_magnets[i_nombre_magnets] OBJ_SightSet(OBJ_SightGet());
+            @ao_magnets[i_nombre_magnets] OBJ_HierarchySet(OBJ_Me());
+            tv_pos_magnet += OBJ_HorizonGet();
+            i_nombre_magnets++;
+        }
+    }
+    tf_X_offset = des_i_TailleX;
+    tf_Y_offset = des_i_TailleY;
+    tf_X_offset = (tf_X_offset / 2) - 0.2;
+    tf_Y_offset = (tf_Y_offset / 2) - 0.5;
+    if (MATH_BitTest(des_i_RougePasRouge, 1))
+    {
+        tv_pos_magnet = OBJ_PosGet();
+        tv_pos_magnet += OBJ_HorizonGet() * tf_X_offset;
+        tv_pos_magnet -= OBJ_SightGet() * tf_Y_offset;
+        tv_pos_magnet += OBJ_BankingGet() * 0.5;
+        for (ti_i = 0; ti_i < des_i_TailleY; ti_i++)
+        {
+            ao_magnets[i_nombre_magnets] = @"DUP_Magnet_de_base.gao" OBJ_Duplicate(tv_pos_magnet);  // DUP_Magnet_de_base.gao = 0x3500923D
+            @ao_magnets[i_nombre_magnets] OBJ_SightSet(-OBJ_HorizonGet());
+            @ao_magnets[i_nombre_magnets] OBJ_HierarchySet(OBJ_Me());
+            tv_pos_magnet += OBJ_SightGet();
+            i_nombre_magnets++;
+        }
+    }
+    if (MATH_BitTest(des_i_RougePasRouge, 0))
+    {
+        tv_pos_magnet = OBJ_PosGet();
+        tv_pos_magnet -= OBJ_HorizonGet() * tf_X_offset;
+        tv_pos_magnet -= OBJ_SightGet() * tf_Y_offset;
+        tv_pos_magnet += OBJ_BankingGet() * 0.5;
+        for (ti_i = 0; ti_i < des_i_TailleY; ti_i++)
+        {
+            ao_magnets[i_nombre_magnets] = @"DUP_Magnet_de_base.gao" OBJ_Duplicate(tv_pos_magnet);  // DUP_Magnet_de_base.gao = 0x3500923D
+            @ao_magnets[i_nombre_magnets] OBJ_SightSet(OBJ_HorizonGet());
+            @ao_magnets[i_nombre_magnets] OBJ_HierarchySet(OBJ_Me());
+            tv_pos_magnet += OBJ_SightGet();
+            i_nombre_magnets++;
+        }
+    }
+    for (i_index = 0; i_index < i_nombre_magnets; i_index++)
+    {
+        tv_point_A = @ao_magnets[i_index] MATH_VecLocalToGlobal(cvector(-0.4, 0.3, -1.5));
+        tv_point_B = @ao_magnets[i_index] MATH_VecLocalToGlobal(cvector(0.4, 1, 0.5));
+        tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+        tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+        @ao_magnets[i_index] BV_MinSet(tv_vol_min);
+        @ao_magnets[i_index] BV_MaxSet(tv_vol_max);
+    }
+    return;
+}
+else
+{
+    if (des_i_type_magnet == 1)
+    {
+        if (MATH_BitTest(des_i_VertPasVert, 1))
+        {
+            av_magnets_pos[i_nombre_magnets] = cvector(0, -0.1, 0.5);
+            av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+            i_nombre_magnets++;
+        }
+        if (MATH_BitTest(des_i_VertPasVert, 0))
+        {
+            av_magnets_pos[i_nombre_magnets] = cvector(0, 0.1, 0.5);
+            av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+            i_nombre_magnets++;
+        }
+    }
+    else
+    {
+        if (des_i_type_magnet == 2)
+        {
+            if (MATH_BitTest(des_i_VertPasVert, 1))
+            {
+                av_magnets_pos[i_nombre_magnets] = cvector(0, 0.3, 0.5);
+                av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                i_nombre_magnets++;
+            }
+            if (MATH_BitTest(des_i_VertPasVert, 0))
+            {
+                av_magnets_pos[i_nombre_magnets] = cvector(0, -0.3, 0.5);
+                av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                i_nombre_magnets++;
+            }
+            if (MATH_BitTest(des_i_RougePasRouge, 1))
+            {
+                av_magnets_pos[i_nombre_magnets] = cvector(0.3, 0, 0.5);
+                av_magnets_visee[i_nombre_magnets] = -OBJ_HorizonGet();
+                i_nombre_magnets++;
+            }
+            if (MATH_BitTest(des_i_RougePasRouge, 0))
+            {
+                av_magnets_pos[i_nombre_magnets] = cvector(-0.3, 0, 0.5);
+                av_magnets_visee[i_nombre_magnets] = OBJ_HorizonGet();
+                i_nombre_magnets++;
+            }
+        }
+        else
+        {
+            if (des_i_type_magnet == 10)
+            {
+                if (MATH_BitTest(des_i_VertPasVert, 1))
+                {
+                    av_magnets_pos[i_nombre_magnets] = cvector(0.5, 0.3, 0.5);
+                    av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                    i_nombre_magnets++;
+                    av_magnets_pos[i_nombre_magnets] = cvector(-0.5, 0.3, 0.5);
+                    av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                    i_nombre_magnets++;
+                }
+                if (MATH_BitTest(des_i_VertPasVert, 0))
+                {
+                    av_magnets_pos[i_nombre_magnets] = cvector(0.5, -0.3, 0.5);
+                    av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                    i_nombre_magnets++;
+                    av_magnets_pos[i_nombre_magnets] = cvector(-0.5, -0.3, 0.5);
+                    av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                    i_nombre_magnets++;
+                }
+                if (MATH_BitTest(des_i_RougePasRouge, 1))
+                {
+                    av_magnets_pos[i_nombre_magnets] = cvector(0.8, 0, 0.5);
+                    av_magnets_visee[i_nombre_magnets] = -OBJ_HorizonGet();
+                    i_nombre_magnets++;
+                }
+                if (MATH_BitTest(des_i_RougePasRouge, 1))
+                {
+                    av_magnets_pos[i_nombre_magnets] = cvector(-0.8, 0, 0.5);
+                    av_magnets_visee[i_nombre_magnets] = OBJ_HorizonGet();
+                    i_nombre_magnets++;
+                }
+            }
+            else
+            {
+                if (des_i_type_magnet == 11)
+                {
+                    if (MATH_BitTest(des_i_VertPasVert, 1))
+                    {
+                        av_magnets_pos[i_nombre_magnets] = cvector(0, 0.8, 0.5);
+                        av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                        i_nombre_magnets++;
+                    }
+                    if (MATH_BitTest(des_i_VertPasVert, 0))
+                    {
+                        av_magnets_pos[i_nombre_magnets] = cvector(0, -0.8, 0.5);
+                        av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                        i_nombre_magnets++;
+                    }
+                    if (MATH_BitTest(des_i_RougePasRouge, 1))
+                    {
+                        av_magnets_pos[i_nombre_magnets] = cvector(0.3, 0.5, 0.5);
+                        av_magnets_visee[i_nombre_magnets] = -OBJ_HorizonGet();
+                        i_nombre_magnets++;
+                        av_magnets_pos[i_nombre_magnets] = cvector(0.3, -0.5, 0.5);
+                        av_magnets_visee[i_nombre_magnets] = -OBJ_HorizonGet();
+                        i_nombre_magnets++;
+                    }
+                    if (MATH_BitTest(des_i_RougePasRouge, 1))
+                    {
+                        av_magnets_pos[i_nombre_magnets] = cvector(-0.3, 0.5, 0.5);
+                        av_magnets_visee[i_nombre_magnets] = OBJ_HorizonGet();
+                        i_nombre_magnets++;
+                        av_magnets_pos[i_nombre_magnets] = cvector(-0.3, -0.5, 0.5);
+                        av_magnets_visee[i_nombre_magnets] = OBJ_HorizonGet();
+                        i_nombre_magnets++;
+                    }
+                }
+                else
+                {
+                    if (des_i_type_magnet == 15)
+                    {
+                        if (MATH_BitTest(des_i_VertPasVert, 1))
+                        {
+                            av_magnets_pos[i_nombre_magnets] = cvector(0.5, 0.8, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                            i_nombre_magnets++;
+                            av_magnets_pos[i_nombre_magnets] = cvector(-0.5, 0.8, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                            i_nombre_magnets++;
+                        }
+                        if (MATH_BitTest(des_i_VertPasVert, 0))
+                        {
+                            av_magnets_pos[i_nombre_magnets] = cvector(0.5, -0.8, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                            i_nombre_magnets++;
+                            av_magnets_pos[i_nombre_magnets] = cvector(-0.5, -0.8, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                            i_nombre_magnets++;
+                        }
+                        if (MATH_BitTest(des_i_RougePasRouge, 1))
+                        {
+                            av_magnets_pos[i_nombre_magnets] = cvector(0.8, 0.5, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = -OBJ_HorizonGet();
+                            i_nombre_magnets++;
+                            av_magnets_pos[i_nombre_magnets] = cvector(0.8, -0.5, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = -OBJ_HorizonGet();
+                            i_nombre_magnets++;
+                        }
+                        if (MATH_BitTest(des_i_RougePasRouge, 0))
+                        {
+                            av_magnets_pos[i_nombre_magnets] = cvector(-0.8, 0.5, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = OBJ_HorizonGet();
+                            i_nombre_magnets++;
+                            av_magnets_pos[i_nombre_magnets] = cvector(-0.8, -0.5, 0.5);
+                            av_magnets_visee[i_nombre_magnets] = OBJ_HorizonGet();
+                            i_nombre_magnets++;
+                        }
+                    }
+                    else
+                    {
+                        if (des_i_type_magnet == 20)
+                        {
+                            if (MATH_BitTest(des_i_VertPasVert, 1))
+                            {
+                                av_magnets_pos[i_nombre_magnets] = cvector(-0.5, -0.8, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                                i_nombre_magnets++;
+                                av_magnets_pos[i_nombre_magnets] = cvector(0.5, -0.8, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                                i_nombre_magnets++;
+                                av_magnets_pos[i_nombre_magnets] = cvector(1.5, -0.8, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                                i_nombre_magnets++;
+                                av_magnets_pos[i_nombre_magnets] = cvector(2.5, -0.8, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = -OBJ_SightGet();
+                                i_nombre_magnets++;
+                            }
+                            if (MATH_BitTest(des_i_VertPasVert, 0))
+                            {
+                                av_magnets_pos[i_nombre_magnets] = cvector(-0.5, 0.0, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                                i_nombre_magnets++;
+                                av_magnets_pos[i_nombre_magnets] = cvector(0.5, 0.0, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                                i_nombre_magnets++;
+                                av_magnets_pos[i_nombre_magnets] = cvector(1.5, 0.0, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                                i_nombre_magnets++;
+                                av_magnets_pos[i_nombre_magnets] = cvector(2.5, 0.0, 0.5);
+                                av_magnets_visee[i_nombre_magnets] = OBJ_SightGet();
+                                i_nombre_magnets++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+i_index = 0;
+tv_pos_init = OBJ_PosGet();
+while (i_index < i_nombre_magnets)
+{
+    tv_pos_magnet = tv_pos_init + MATH_VecLocalToGlobal(av_magnets_pos[i_index]);
+    ao_magnets[i_index] = @"DUP_Magnet_de_base.gao" OBJ_Duplicate(tv_pos_magnet);  // DUP_Magnet_de_base.gao = 0x3500923D
+    @ao_magnets[i_index] OBJ_SightSet(av_magnets_visee[i_index]);
+    @ao_magnets[i_index] OBJ_HierarchySet(OBJ_Me());
+    tv_pos_magnet = @ao_magnets[i_index] OBJ_SightGet();
+    MATH_VecRound(tv_pos_magnet, 0.1);
+    if (tv_pos_magnet == cvector(0, -1, 0))
+    {
+        @ao_magnets[i_index] BV_MinSet(cvector(-0.4, 0.3, -1.5));
+        @ao_magnets[i_index] BV_MaxSet(cvector(0.4, 1, 0.5));
+    }
+    else
+    {
+        if (tv_pos_magnet == cvector(1, 0, 0))
+        {
+            @ao_magnets[i_index] BV_MinSet(cvector(-1, -0.4, -1.5));
+            @ao_magnets[i_index] BV_MaxSet(cvector(-0.3, 0.4, 0.5));
+        }
+        else
+        {
+            if (tv_pos_magnet == cvector(-1, 0, 0))
+            {
+                @ao_magnets[i_index] BV_MinSet(cvector(0.3, -0.4, -1.5));
+                @ao_magnets[i_index] BV_MaxSet(cvector(1, 0.4, 0.5));
+            }
+            else
+            {
+                @ao_magnets[i_index] BV_MinSet(cvector(-0.4, -1, -1.5));
+                @ao_magnets[i_index] BV_MaxSet(cvector(0.4, -0.3, 0.5));
+            }
+        }
+    }
+    i_index++;
+}

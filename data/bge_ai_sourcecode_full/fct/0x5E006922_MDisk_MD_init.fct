@@ -1,0 +1,178 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+text tt;
+float tf_y;
+int ti_fade;
+int ti_lu;
+
+IO_SetControlMode(4);
+IO_SetControlSubmode(10);
+if (des_o_snd_mdf)
+{
+    i_snd_instance = -1;
+    i_snd_freq = 0;
+    f_snd_volume = 1.0;
+    @des_o_snd_mdf SND_MdFPlay(0);
+}
+if (@"univers.oin" i_engine_mode == 1)  // univers.oin = 0x71003FF9
+{
+    SAVE_Unvalidate();
+}
+SND_Seti(10, 1);
+if (des_f_maxdist_droite == des_f_maxdist_gauche)
+{
+    des_i_can_pane = 0;
+}
+if (des_f_maxdist_haut == des_f_maxdist_bas)
+{
+    des_i_can_pane = 0;
+}
+des_o_Board = "MDisk_Board.gao";  // MDisk_Board.gao = 0x49018E96
+if (des_o_Board && des_i_interface)
+{
+    @des_o_Board GFX_AddSorted(17, 55);
+    GFX_FlagSet(55, 0, 1);
+    GFX_FlagSet(55, 2, 1);
+    GFX_Setf(55, 17000, 1.2);
+    @des_o_Board OBJ_PosSet(cvector(0, -0.175, 0));
+    @des_o_Board OBJ_ZoomSet(0.5);
+    @des_o_Board OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+}
+else
+{
+    if (des_o_Board)
+    {
+        @des_o_Board OBJ_FlagInvisibleSet(1);
+    }
+}
+GFX_AddSorted(17, 35);
+GFX_FlagSet(35, 0, 1);
+GFX_FlagSet(35, 2, 1);
+GFX_Del(10);
+ti_fade = GFX_AddSorted(11, 10);
+GFX_FlagSet(ti_fade, 0, 1);
+GFX_FlagSet(ti_fade, 2, 1);
+GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(ti_fade, 11100, 0xFF000000);
+GFX_Seti(ti_fade, 11101, 0);
+GFX_Setf(ti_fade, 11000, 0);
+GFX_Setf(ti_fade, 11001, 1.5);
+GFX_Setf(ti_fade, 11002, 0.3);
+GFX_Setf(ti_fade, 11003, 0);
+GFX_Setf(ti_fade, 11004, 0);
+OBJ_FlagsControlSet(134217728, 0);
+@"INV_reference_WP.gao" GRP_FlagInvisibleSet(1);  // INV_reference_WP.gao = 0x620013B8
+@"INV_reference_WP.gao" GRP_FlagInactiveSet(1);  // INV_reference_WP.gao = 0x620013B8
+VIEW_AssignObject(0);
+f_focal_cur = 1.2;
+f_focalinitcamera = 1.2;
+VIEW_FocaleSet(0, f_focal_cur);
+TIME_Wait(0.01);
+f_waitjoyzero = 0;
+if (des_i_type == 2 && des_o_Interface != 0)
+{
+    if (SF_Mdisk_lu == 2776)
+    {
+        @des_o_Interface g_object_10 = OBJ_Me();
+    }
+    if (SF_Mdisk_lu > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_Mdisk_lu);  // univers.oin = 0x71003FF9
+    }
+    @des_o_Board OBJ_FlagInvisibleSet(1);
+    @des_o_Interface OBJ_FlagInactiveSet(0);
+    OBJ_FlagInactiveSet(1);
+    return;
+}
+AI_Execute("MDisk_MD_exec_sfx");  // MDisk_MD_exec_sfx = 0x5E0069A6
+if (des_i_type == 0)
+{
+    photomode = 0;
+}
+else
+{
+    photomode = 1;
+}
+tt = TEXT_Get(1224801733, 0);
+tf_y = 0.15;
+if (des_i_interface_bottom != 0)
+{
+    tf_y = 0.85;
+}
+OBJ_TextSetExt(3, 1507349, TEXT_ToString(tt), cvector(0.8, tf_y, 0));
+OBJ_TextSetExt(2, 1507349, TEXT_ToString(tt + 1), cvector(0.8, tf_y, 0));
+OBJ_TextSetExt(6, 1507349, TEXT_ToString(tt + 163), cvector(0.8, tf_y, 0));
+OBJ_TextSetExt(1, 1507349, TEXT_ToString(tt + 2), cvector(0.8, tf_y, 0));
+if (des_i_type == 0)
+{
+    OBJ_TextSetExt(5, 1507349, TEXT_ToString(tt + 377), cvector(0.2, tf_y, 0));
+    OBJ_TextSetExt(8, 1507349, TEXT_ToString(tt + 378), cvector(0.5, tf_y, 0));
+}
+else
+{
+    OBJ_TextSetExt(5, 1507349, TEXT_ToString(tt + 164), cvector(0.2, tf_y, 0));
+    OBJ_TextSetExt(8, 1507349, TEXT_ToString(tt + 378), cvector(0.5, tf_y, 0));
+}
+if (SF_Mdisk_lu > 0)
+{
+    ti_lu = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Mdisk_lu);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_lu = 0;
+}
+i_mdisk_deja_lu = ti_lu;
+if (ti_lu != 0 || des_i_type == 0)
+{
+    i_can_exit = 1;
+}
+else
+{
+    OBJ_TextFlagSet(1, 1024);
+    OBJ_TextFlagSet(8, 1024);
+    i_can_exit = 0;
+}
+i_force_exit = 0;
+if (des_i_type == 0)
+{
+    OBJ_TextFlagSet(5, 21);
+    OBJ_TextFlagSet(3, 21);
+    OBJ_TextFlagSet(2, 1024);
+    OBJ_TextFlagSet(6, 1024);
+    WOR_Pause(0, -1);
+    inpause = 1;
+}
+else
+{
+    OBJ_TextFlagSet(5, 21);
+    OBJ_TextFlagSet(3, 1024);
+    OBJ_TextFlagSet(2, 1024);
+    OBJ_TextFlagSet(6, 21);
+    i_can_smooth = 0;
+    AI_Execute("MDisk_MD_Photos_SetNewPage");  // MDisk_MD_Photos_SetNewPage = 0x49022819
+}
+if (SF_Mdisk_lu > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_Mdisk_lu);  // univers.oin = 0x71003FF9
+}
+if (SF_Context_Lu != 0)
+{
+    if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], SF_ai_Context[0], SF_ai_Context[1], SF_ai_Context[2], SF_ai_Context[3]) != 0)  // univers.oin = 0x71003FF9
+    {
+        if (SF_Context_Lu > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_Context_Lu);  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (des_i_type == 0)
+{
+    AI_TrackChange(4, "MDisk_MD_avi");  // MDisk_MD_avi = 0x5E006923
+}
+else
+{
+    AI_TrackChange(4, "MDisk_MD_photos");  // MDisk_MD_photos = 0x5E006931
+}
+AI_TrackCurStop();

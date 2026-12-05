@@ -1,0 +1,122 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_nb_dead;
+int ti_CP_requise;
+object to_perso;
+
+ti_nb_dead = 0;
+ti_CP_requise = 0;
+if (Scr_ConditionParam[Scr_Condition_Indice][0] == 5.0)
+{
+    if (@"GST_Fight_Manager.gao" i_Evil_NbActor < Scr_ConditionParam[Scr_Condition_Indice][1])  // GST_Fight_Manager.gao = 0x9E002FFA
+    {
+        for (ti_ind = 0; ti_ind < 30; ti_ind++)
+        {
+            Scr_TimeWait[ti_ind] = 0;
+        }
+        i_Macro_Ind[0] = -1;
+        if (Scr_ConditionParam[Scr_Condition_Indice][2] != -1.0)
+        {
+            ti_ind = Scr_ConditionParam[Scr_Condition_Indice][2];
+            Scr_Indice = Scr_Labels[ti_ind];
+        }
+        else
+        {
+            Scr_Indice = Scr_Labels[Scr_Label_Indice + 1];
+        }
+    }
+    return;
+}
+if (!Scr_Actor_Nbr)
+{
+    return;
+}
+for (ti_ind = 0; ti_ind < Scr_Actor_Nbr; ti_ind++)
+{
+    if (!Scr_Slot[ti_ind] || (Scr_Slot[ti_ind].des_int2 & 32768))
+    {
+        Scr_Actor_Nbr--;
+        if (!Scr_Actor_Nbr)
+        {
+            break;
+        }
+        Scr_Slot[ti_ind] = Scr_Slot[Scr_Actor_Nbr];
+        Scr_Slot[Scr_Actor_Nbr] = 0;
+        ti_ind--;
+    }
+}
+if (Scr_Actor_Nbr < Scr_ConditionParam[Scr_Condition_Indice][1])
+{
+    ti_CP_requise = 1;
+}
+if (ti_CP_requise)
+{
+    if (Scr_ConditionParam[Scr_Condition_Indice][0] == 2.0)
+    {
+        ti_ind = 0;
+        while (Scr_Actor_Nbr < Scr_ConditionParam[Scr_Condition_Indice][2] && ti_ind < 30)
+        {
+            to_perso = Actors[ti_ind];
+            if (to_perso)
+            {
+                if (!(to_perso.des_int2 & 32768) && (@to_perso OBJ_FlagsStatusGet() & 1))
+                {
+                    if (ARR_ObjSearch(Scr_Slot[0], Scr_Actor_Nbr, to_perso) == -1)
+                    {
+                        Scr_Slot[Scr_Actor_Nbr] = to_perso;
+                        Scr_Actor_Nbr++;
+                    }
+                }
+            }
+            else
+            {
+                break;
+            }
+            ti_ind++;
+        }
+    }
+    else
+    {
+        if (Scr_ConditionParam[Scr_Condition_Indice][0] == 3.0)
+        {
+            for (ti_ind = 0; ti_ind < 30; ti_ind++)
+            {
+                Scr_TimeWait[ti_ind] = 0;
+            }
+            i_Macro_Ind[0] = -1;
+            if (Scr_ConditionParam[Scr_Condition_Indice][2] != -1.0)
+            {
+                ti_ind = Scr_ConditionParam[Scr_Condition_Indice][2];
+                Scr_Indice = Scr_Labels[ti_ind];
+            }
+            else
+            {
+                Scr_Indice = Scr_Labels[Scr_Label_Indice + 1];
+            }
+        }
+        else
+        {
+            if (Scr_ConditionParam[Scr_Condition_Indice][0] == 4.0)
+            {
+                for (ti_ind = 0; ti_ind < 30; ti_ind++)
+                {
+                    to_perso = Actors[ti_ind];
+                    if (to_perso && !(to_perso.des_int2 & 32768))
+                    {
+                        return;
+                    }
+                }
+                for (ti_ind = 0; ti_ind < 30; ti_ind++)
+                {
+                    Scr_TimeWait[ti_ind] = 0;
+                }
+                i_Macro_Ind[0] = -1;
+                ti_ind = Scr_ConditionParam[Scr_Condition_Indice][2];
+                Scr_Indice = Scr_Labels[ti_ind];
+            }
+        }
+    }
+}

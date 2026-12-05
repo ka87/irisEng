@@ -1,0 +1,156 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_track_num;
+int ti_nearest_wp_index;
+
+if (i_current_mode != 13)
+{
+    i_current_mode = 13;
+    DYN_Off();
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    OBJ_CapaSet(256, 0);
+    f_time_change_mode = TIME_Get();
+}
+if (OBJ_CapaTest(32))
+{
+    OBJ_CapaSet(0, 32);
+    AI_Execute("Faucheur_Faucheur_exec_GFX_Ripple");  // Faucheur_Faucheur_exec_GFX_Ripple = 0x72004B83
+}
+@"GST_Board_panel.gao" Gen_Show = 0;  // GST_Board_panel.gao = 0x6C00AD97
+i_flag_je_suis_entoure = 0;
+i_flag_shoot = 0;
+i_flag_paf_bide = 0;
+i_flag_paf_oeil = 0;
+i_flag_xmen_G = 0;
+i_flag_xmen_D = 0;
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 49)
+    {
+        OBJ_CapaSet(0, 256);
+        ti_track_num = m_msg.msg_int1;
+        if (ti_track_num >= 0 && ti_track_num != 13)
+        {
+            @"GST_Board_panel.gao" Gen_Show = 1;  // GST_Board_panel.gao = 0x6C00AD97
+            ti_nearest_wp_index = ARR_ObjNearestOfPoint(des_o_wp[0], i_nb_wp, OBJ_PosGet());
+            o_current_wp = des_o_wp[ti_nearest_wp_index];
+            v_jump_dest_pos = @o_current_wp OBJ_PosGet();
+            DYN_On();
+            DYN_FlagsSet(4 + 32768 + 16777216 + 4096, 0);
+            DYN_GravitySet(cvector(0, 0, -40));
+            COL_ColSetActivationSet(1 + 2, 0);
+            COL_ColMapActivationSet(-1, 0);
+            AI_TrackChange(3, "Faucheur_Faucheur_exec_morph_set");  // Faucheur_Faucheur_exec_morph_set = 0x72003BC0
+            if (ti_track_num == 0)
+            {
+                AI_TrackChange(2, "Faucheur_Faucheur_mode_wait");  // Faucheur_Faucheur_mode_wait = 0x72002DAC
+            }
+            else
+            {
+                if (ti_track_num == 1)
+                {
+                    AI_TrackChange(2, "Faucheur_Faucheur_mode_protect_bide");  // Faucheur_Faucheur_mode_protect_bide = 0x72002E91
+                }
+                else
+                {
+                    if (ti_track_num == 2)
+                    {
+                        AI_TrackChange(2, "Faucheur_Faucheur_mode_protect_oeil");  // Faucheur_Faucheur_mode_protect_oeil = 0x72002EA4
+                    }
+                    else
+                    {
+                        if (ti_track_num == 3)
+                        {
+                            AI_TrackChange(2, "Faucheur_Faucheur_mode_paf_bide");  // Faucheur_Faucheur_mode_paf_bide = 0x72002EC6
+                        }
+                        else
+                        {
+                            if (ti_track_num == 4)
+                            {
+                                AI_TrackChange(2, "Faucheur_Faucheur_mode_paf_oeil");  // Faucheur_Faucheur_mode_paf_oeil = 0x72002EC8
+                            }
+                            else
+                            {
+                                if (ti_track_num == 5)
+                                {
+                                    AI_TrackChange(2, "Faucheur_Faucheur_mode_fight");  // Faucheur_Faucheur_mode_fight = 0x72002DFA
+                                }
+                                else
+                                {
+                                    if (ti_track_num == 6)
+                                    {
+                                        AI_TrackChange(2, "Faucheur_Faucheur_mode_fight_toupie");  // Faucheur_Faucheur_mode_fight_toupie = 0x72002DFF
+                                    }
+                                    else
+                                    {
+                                        if (ti_track_num == 7)
+                                        {
+                                            AI_TrackChange(2, "Faucheur_Faucheur_mode_fight_baffe");  // Faucheur_Faucheur_mode_fight_baffe = 0x72002E07
+                                        }
+                                        else
+                                        {
+                                            if (ti_track_num == 8)
+                                            {
+                                                AI_TrackChange(2, "Faucheur_Faucheur_mode_fight_eject");  // Faucheur_Faucheur_mode_fight_eject = 0x72002EA0
+                                            }
+                                            else
+                                            {
+                                                if (ti_track_num == 9)
+                                                {
+                                                    AI_TrackChange(2, "Faucheur_Faucheur_mode_fight_crache");  // Faucheur_Faucheur_mode_fight_crache = 0x72002EAC
+                                                }
+                                                else
+                                                {
+                                                    if (ti_track_num == 10)
+                                                    {
+                                                        o_current_wp = m_msg.msg_gao;
+                                                        v_jump_dest_pos = @o_current_wp OBJ_PosGet();
+                                                        AI_TrackChange(2, "Faucheur_Faucheur_mode_jump");  // Faucheur_Faucheur_mode_jump = 0x72002E01
+                                                    }
+                                                    else
+                                                    {
+                                                        if (ti_track_num == 11)
+                                                        {
+                                                            AI_TrackChange(2, "Faucheur_Faucheur_mode_meurt");  // Faucheur_Faucheur_mode_meurt = 0x72002ECA
+                                                        }
+                                                        else
+                                                        {
+                                                            if (ti_track_num == 12)
+                                                            {
+                                                                AI_TrackChange(2, "Faucheur_Faucheur_mode_tourne");  // Faucheur_Faucheur_mode_tourne = 0x72002F2F
+                                                            }
+                                                            else
+                                                            {
+                                                                if (ti_track_num == 14)
+                                                                {
+                                                                    AI_TrackChange(2, "Faucheur_Faucheur_mode_bouffe_Peyj");  // Faucheur_Faucheur_mode_bouffe_Peyj = 0x720048A0
+                                                                }
+                                                                else
+                                                                {
+                                                                    if (ti_track_num == 16)
+                                                                    {
+                                                                        AI_TrackCurChangeNow("Faucheur_Faucheur_mode_flotte");  // Faucheur_Faucheur_mode_flotte = 0x72004B80
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            AI_TrackChange(1, "Faucheur_Faucheur_reflex");  // Faucheur_Faucheur_reflex = 0x72002DA8
+        }
+    }
+    m_msg = MSG_Get();
+}

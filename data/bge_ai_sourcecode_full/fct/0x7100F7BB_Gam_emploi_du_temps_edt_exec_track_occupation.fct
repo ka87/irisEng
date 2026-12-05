@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_old_capa_wp = o_occupation_dest;
+i_old_capa = @o_old_capa_wp OBJ_CapaGet();
+if (i_occupation_courante == 0)
+{
+    AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_dodo");  // Gam_emploi_du_temps_edt_occupation_dodo = 0x7100F7C0
+}
+else
+{
+    if (i_occupation_courante == 1)
+    {
+        AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_jump");  // Gam_emploi_du_temps_edt_occupation_jump = 0x7100F7C1
+    }
+    else
+    {
+        if (i_occupation_courante == 2)
+        {
+            AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_loup_init");  // Gam_emploi_du_temps_edt_occupation_loup_init = 0x7100F7C2
+        }
+        else
+        {
+            if (i_occupation_courante == 3)
+            {
+                AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_regarde");  // Gam_emploi_du_temps_edt_occupation_regarde = 0x26000353
+            }
+            else
+            {
+                if (i_occupation_courante == 4)
+                {
+                    AI_TrackCurChange("Gam_emploi_du_temps_edt_occupation_mange");  // Gam_emploi_du_temps_edt_occupation_mange = 0x2600048B
+                }
+            }
+        }
+    }
+}
+returntrack;

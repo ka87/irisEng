@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_shoot)
+{
+    return;
+}
+SND_PlayLooped(i_sound_laser_charge);
+i_shoot_premierefois = 1;
+i_shoot = 1;
+i_paf_main = 0;
+i_gfx_flare = GFX_Add(4);
+GFX_FlagSet(i_gfx_flare, 0, 1);
+GFX_FlagSet(i_gfx_flare, 2, 1);
+GFX_MaterialSet(i_gfx_flare, o_gfx_mat, 0);
+GFX_Seti(i_gfx_flare, 4100, 15);
+GFX_Setf(i_gfx_flare, 4000, 10 * MATH_RandFloat(0.8, 1.2));
+GFX_Setf(i_gfx_flare, 4001, 0.1);
+GFX_Seti(i_gfx_flare, 4102, 0xFFFFFFFF);
+i_gfx_spark = GFX_Add(9);
+GFX_FlagSet(i_gfx_spark, 0, 1);
+GFX_FlagSet(i_gfx_spark, 2, 1);
+GFX_MaterialSet(i_gfx_spark, o_gfx_mat, 5);
+GFX_Setv(i_gfx_spark, 9202, cvector(0, 0, -10));
+GFX_Seti(i_gfx_spark, 9100, 50);
+GFX_Seti(i_gfx_spark, 9102, 1);
+GFX_Setf(i_gfx_spark, 9000, 1);
+GFX_Setf(i_gfx_spark, 9001, 10);
+GFX_Setf(i_gfx_spark, 9002, 15);
+GFX_Setf(i_gfx_spark, 9003, 0.95);
+GFX_Setf(i_gfx_spark, 9004, 0.05);
+GFX_Setf(i_gfx_spark, 9005, 0.3);
+GFX_Setf(i_gfx_spark, 9006, 0.5);
+GFX_Setf(i_gfx_spark, 9007, 2);
+GFX_Setf(i_gfx_spark, 9008, 0.01);
+if (MATH_VecNull(v_shoot_dir))
+{
+    v_shoot_dir = OBJ_SightGet();
+}
+if (MATH_VecNull(v_shoot_start))
+{
+    v_shoot_start = OBJ_PosGet();
+}
+@des_o_faisceau OBJ_PosSet(v_shoot_start);
+@des_o_faisceau OBJ_SightGeneralSet(v_shoot_dir, cvector(0, 0, 1));
+@des_o_faisceau OBJ_FlagsControlSet(0, 2097152 + 4194304);
+if (i_sallyderriere)
+{
+    i_sens = -1;
+}
+else
+{
+    i_sens = 1;
+}

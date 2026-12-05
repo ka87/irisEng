@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 1 3 5 4 2 6
+
+float f_duree_avant_play = 30.0;
+int i_SF_alim;
+object o_acteur_capa;
+private float f_time;
+private int i_mdf_play = -1;
+private int i_mdf_play_old = -1;
+
+function track2 = "SND_mdf_0102_s0102_init";  // SND_mdf_0102_s0102_init = 0x260004C9

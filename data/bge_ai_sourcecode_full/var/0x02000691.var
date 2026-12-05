@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private int des_i_mode = 1;
+private int des_i_control_Z = 1;
+private float des_f_idealdist = 2.0;
+private int des_i_axis_sens = 1;
+private int des_i_user_to_mario;
+int des_i_cut_enter = 1;

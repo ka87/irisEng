@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+vector des_v_bas = cvector(1.0, 5.0, 8.0);
+optim float des_f_longueur = 2.0999999046325684;
+object des_o_Z_object = "Detect_Capa_bullrush.gao";  // Detect_Capa_bullrush.gao = 0x02001D84
+vector des_v_haut = cvector(-1.0, 7.0, 4.0);

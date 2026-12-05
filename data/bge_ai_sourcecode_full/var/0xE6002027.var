@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_actor_activate[5] = ("CAM_Et0_Ascenseur_Sortie.gao", nobody, nobody, nobody, nobody);  // flags 0x6575; CAM_Et0_Ascenseur_Sortie.gao = 0x10003C58
+saveal reinit private int des_i_mode = 1;  // flags 0x0065
+float des_f_inertie_tgt = 30.0;  // flags 0x5F76
+object des_o_actor_sight = "WP_Target_Camera_Et0_Ascenceur.gao";  // flags 0x6572; WP_Target_Camera_Et0_Ascenceur.gao = 0x10003C55
+int des_i_can_look;

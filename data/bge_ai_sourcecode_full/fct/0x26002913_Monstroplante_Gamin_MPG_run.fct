@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), (@o_target OBJ_PosGet() - OBJ_PosGet()), 5 * TIME_GetDt()), cvector(0, 0, 1.0));
+if (OBJ_FlagsStatusGet() & 4)
+{
+    OBJ_Destroy();
+}

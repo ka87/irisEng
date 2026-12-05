@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+vector tv_pos;
+vector tv_temp;
+vector tv_dest;
+object to_other;
+
+if (o_destwp == des_o_wp1)
+{
+    to_other = des_o_wp2;
+}
+else
+{
+    to_other = des_o_wp1;
+}
+tv_temp = MATH_VecNormalize(@to_other OBJ_PosGet() - OBJ_PosGet());
+OBJ_BankingGeneralSet(tv_temp, cvector(0, 0, 1));
+msg = @o_destwp MSG_Get();
+if (msg.msg_id == 37)
+{
+    OBJ_PosSet(@o_destwp OBJ_PosGet());
+    if (o_destwp == des_o_wp1)
+    {
+        o_destwp = des_o_wp2;
+    }
+    else
+    {
+        o_destwp = des_o_wp1;
+    }
+    v_pos_plat = OBJ_PosGet();
+    v_speed_go = MATH_VecNormalize(@o_destwp OBJ_PosGet() - OBJ_PosGet());
+    v_speed_go *= 5;
+    v_speed_go.z = 20;
+    v_speed = v_speed_go;
+    OBJ_FlagInvisibleSet(0);
+    AI_TrackCurChangeNow("AR_toota_AR_gowp");  // AR_toota_AR_gowp = 0x3D00168A
+}
+OBJ_FlagInvisibleSet(1);

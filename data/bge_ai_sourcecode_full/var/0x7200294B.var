@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 6 11 13 16 15 7 9 4 2 17 10 1 3 8 12 14 5
+
+float des_f_longueur = 2.0;
+float des_f_gravity = -20.0;
+float des_f_friction = 0.10000000149011612;
+float des_f_rebound_friction = 0.6000000238418579;
+float des_f_ground_friction = 0.20000000298023224;
+object des_o_Z_object;
+float des_f_lifetime;
+int des_invisible;  // flags 0x000A
+vector des_v_bas = cvector(0.0, 10.0, 15.0);
+vector des_v_haut = cvector(3.0, 6.0, 0.0);
+private int i_current_mode = -1;
+private float f_init_Z;
+private float f_time_start_mode;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_grav_2_pos;
+private vector v_grav_2_speed;
+
+function track0 = "Barreau_Bar_init";  // Barreau_Bar_init = 0x72002949

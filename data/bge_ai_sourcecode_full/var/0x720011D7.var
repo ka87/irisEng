@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 3 6 4 2 7 9 8 1 5
+
+int des_i_canal_tourelle = 1;  // flags 0x0008
+int des_i_canal_canon = 1;  // flags 0x0008
+float des_f_lenray = 15.0;  // flags 0x0008
+float des_f_speedrotation = 1.5;  // flags 0x0008
+private int i_ideclaire = -1;
+private int halo_canon = -1;  // flags 0x0005
+private int halo_impact = -1;
+private object o_tourelle;
+private object o_canon;
+
+function track0 = "Gyro_laser_mdisk_GLM_init";  // Gyro_laser_mdisk_GLM_init = 0x720011D5

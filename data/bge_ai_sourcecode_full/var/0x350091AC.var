@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 10 6 9 7 4 11 8 5 2 1 3
+
+text des_at_lignes_texte[100];  // flags 0x0008
+int des_ai_son_associe[100];  // flags 0x0008
+int ai_son_differents[100];  // flags 0x0008
+float des_af_volume_associe[100];  // flags 0x0008
+float des_af_near_associe[100];  // flags 0x0008
+float des_af_far_associe[100];  // flags 0x0008
+float des_ai_encart[100];  // flags 0x0008
+object des_ai_perso_localisation_par;  // flags 0x0008
+int des_i_priorite_par_defaut = 5000;  // flags 0x0008
+private int i_index_ligne;  // flags 0x0009
+int i_Indice_compagnon = -1;  // flags 0x0008
+
+function track1 = "Cine_Textes_CiTxt_init";  // Cine_Textes_CiTxt_init = 0x350091AD

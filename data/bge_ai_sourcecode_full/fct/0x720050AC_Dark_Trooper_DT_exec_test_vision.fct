@@ -1,0 +1,228 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_actor_index;
+int ti_flag_actor_debout;
+int ti_flag_actor_a_mon_niveau;
+float tf_cos_cone;
+float tf_dot_product;
+float tf_dist;
+object to_actor;
+object to_actor_head;
+object to_actor_second_bone;
+object to_col;
+vector tv_actor_pos;
+vector tv_actor_bone_pos;
+vector tv_ray;
+vector tv_regard;
+vector tv_cone_Z_pos;
+vector tv_temp;
+
+ti_actor_index = pop();
+if (ti_actor_index == -2 || ti_actor_index == -3)
+{
+    tv_actor_pos = pop();
+    tv_actor_bone_pos = tv_actor_pos;
+    to_actor = 0;
+}
+else
+{
+    if (ti_actor_index == -1)
+    {
+        to_actor = pop();
+        tv_actor_pos = @to_actor OBJ_PosGet();
+        tv_actor_bone_pos = tv_actor_pos;
+    }
+    else
+    {
+        to_actor = @"univers.oin" Perso_ID_actor[ti_actor_index];  // univers.oin = 0x71003FF9
+        if (!to_actor)
+        {
+            push(1);
+            return;
+        }
+        to_actor_head = @to_actor ANI_CanalObjectGet(0);
+        tv_actor_pos = @to_actor OBJ_PosGet();
+        tv_actor_bone_pos = @to_actor_head OBJ_PosGet();
+        if (ti_actor_index == 8)
+        {
+            tv_actor_bone_pos.z = tv_actor_pos.z + @to_actor g_float_1010;  // offset 4112 on the actor's own model, which a local receiver cannot name
+        }
+    }
+}
+tf_dist = tv_actor_pos.z - OBJ_PosGet().z;
+if (tf_dist >= -0.2 && tf_dist < 1.0)
+{
+    ti_flag_actor_a_mon_niveau = 1;
+}
+else
+{
+    ti_flag_actor_a_mon_niveau = 0;
+}
+tf_dist = tv_actor_bone_pos.z - OBJ_PosGet().z;
+if (tf_dist >= 1.0 && tf_dist < 2.0)
+{
+    ti_flag_actor_debout = 1;
+}
+else
+{
+    ti_flag_actor_debout = 0;
+}
+if (ti_actor_index == 8 && !OBJ_CapaTest(2048))
+{
+    if (i_flag_sally_immobile && @to_actor OBJ_CapaTest(2))
+    {
+        push(7);
+        return;
+    }
+}
+tv_ray = tv_actor_bone_pos - (OBJ_PosGet() + cvector(0.0, 0.0, 1.75));
+tv_regard = tv_ray;
+tv_regard.z = 0.0;
+tf_dist = MATH_VecNorm(tv_regard);
+tv_regard /= tf_dist;
+f_test_visu_dist = tf_dist;
+if (ti_actor_index == 8 && i_flag_sally_pendue_vue)
+{
+    i_flag_full_vision[ti_actor_index] = 1;
+    push(0);
+    return;
+}
+if (tf_dist > 30.0)
+{
+    push(2);
+    return;
+}
+if (ti_actor_index >= 0)
+{
+    if (i_flag_go_best_sight && ti_actor_index == i_wanted_actor_index)
+    {
+        goto label_325;
+    }
+    jumpfalse(i_flag_in_FM && i_flag_compagnon_vu[ti_actor_index], label_216);
+}
+else
+{
+label_216:
+    if (ti_flag_actor_debout && tf_dist < 1.2)
+    {
+        tf_cos_cone = -0.34202;  // gold's constant; cos 70 degrees rounded, not the nearest float
+    }
+    else
+    {
+        tf_cos_cone = f_cos_cone_vue;
+    }
+    f_test_visu_dot_product = MATH_VecDotProduct(v_regard, tv_regard);
+    if (tf_dist < 1.2 && f_test_visu_dot_product > -0.34202)  // gold's cos 70 degrees
+    {
+        i_flag_balayage_allowed = 1;
+    }
+    if (f_test_visu_dot_product < tf_cos_cone)
+    {
+        push(3);
+        return;
+    }
+    else
+    {
+        if (ti_flag_actor_a_mon_niveau)
+        {
+            goto label_317;
+        }
+    }
+    tv_cone_Z_pos = OBJ_PosGet() + cvector(0.0, 0.0, 1.75);
+    tv_regard = tv_actor_bone_pos - tv_cone_Z_pos;
+    tv_regard -= MATH_VecDotProduct(tv_regard, v_regard_horizon) * v_regard_horizon;
+    tf_dist = MATH_VecNorm(tv_regard);
+    tv_regard /= tf_dist;
+    if (i_flag_balayage || OBJ_CapaTest(2048))
+    {
+        tf_cos_cone = f_cos_cone_Z_vue_doute;
+        tf_dot_product = MATH_VecDotProduct(v_Z_regard_doute, tv_regard);
+    }
+    else
+    {
+        tf_cos_cone = f_cos_cone_Z_vue_normal;
+        tf_dot_product = MATH_VecDotProduct(v_Z_regard_normal, tv_regard);
+    }
+    if (tf_dot_product < tf_cos_cone)
+    {
+        push(4);
+        return;
+    }
+label_317:
+    if (ti_actor_index == -2)
+    {
+        push(0);
+        return;
+    }
+}
+label_325:
+COL_SpecificCrossableSet(-1 - (16384 + 4));
+if (OBJ_CapaGet() & (32 + 64))
+{
+    to_col = COL_RayObject_Vector(OBJ_PosGet() + cvector(0.0, 0.0, 1.75), tv_ray, -1, 2, 1, 1 + 0x80000000);
+}
+else
+{
+    to_col = COL_RayObject_Vector(OBJ_PosGet() + cvector(0.0, 0.0, 1.75), tv_ray, -1, 0, 0, 1 + 0x80000000);
+}
+if (to_col && to_col != to_actor)
+{
+    v_test_visu_ray_pos = COL_RayObject_PosGet();
+    v_test_visu_wall_normal = COL_RayObject_NormalGet();
+    push(5);
+    return;
+}
+if (ti_actor_index == -1 || ti_actor_index == -3)
+{
+    push(0);
+    return;
+}
+if (ti_actor_index == 8)
+{
+    if (@to_actor OBJ_CapaTest(2))
+    {
+        to_actor_second_bone = @to_actor ANI_CanalObjectGet(1);
+    }
+    else
+    {
+        to_actor_second_bone = @to_actor ANI_CanalObjectGet(17);
+    }
+    tv_ray = @to_actor_second_bone OBJ_PosGet();
+    tv_ray.z = MATH_FloatRound(tv_ray.z, 0.2);
+    tv_ray -= OBJ_PosGet() + cvector(0.0, 0.0, 1.75);
+    COL_SpecificCrossableSet(-1 - (16384 + 4));
+    if (OBJ_CapaGet() & (32 + 64))
+    {
+        to_col = COL_RayObject_Vector(OBJ_PosGet() + cvector(0.0, 0.0, 1.75), tv_ray, -1, 2, 1, 1 + 0x80000000);
+    }
+    else
+    {
+        to_col = COL_RayObject_Vector(OBJ_PosGet() + cvector(0.0, 0.0, 1.75), tv_ray, -1, 0, 0, 1 + 0x80000000);
+    }
+    if (to_col && to_col != to_actor)
+    {
+        v_test_visu_ray_pos = COL_RayObject_PosGet();
+        v_test_visu_wall_normal = COL_RayObject_NormalGet();
+        DBG_RenderVector(OBJ_PosGet() + cvector(0.0, 0.0, 1.75), v_test_visu_ray_pos - (OBJ_PosGet() + cvector(0.0, 0.0, 1.75)), 16777215);
+        push(6);
+        return;
+    }
+}
+push(0);
+tv_temp = COL_ZonePosGet(0);
+tv_ray = tv_actor_pos;
+tv_ray += cvector(0.0, 0.0, 0.5);
+tv_ray -= tv_temp;
+COL_SpecificCrossableSet(-1);
+to_col = COL_RayObject_Vector(tv_temp, tv_ray, -1, 2, 1, 1 + 0x80000000);
+if (to_col && to_col != to_actor)
+{
+    v_test_visu_wall_normal = COL_RayObject_NormalGet();
+    i_flag_full_vision[ti_actor_index] = 0;
+}
+else
+{
+    i_flag_full_vision[ti_actor_index] = 1;
+}

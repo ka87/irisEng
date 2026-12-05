@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_move;
+vector tv_go;
+vector tv_temp;
+vector tv_temp1;
+vector tv_sight;
+vector tv_new;
+float tf_speed;
+float tf_dot;
+object to_main;
+
+tv_go = v_pos_to_go;
+to_main = AI_MainActorGet(0);
+if (des_f_speed_factor)
+{
+    tv_temp = MATH_VecNormalize(@to_main OBJ_PosGet() - OBJ_PosGet());
+    tv_temp1 = MATH_VecNormalize(v_pos_to_go - OBJ_PosGet());
+    tf_dot = MATH_VecDotProduct(tv_temp, tv_temp1);
+    if (tf_dot > 0.4)
+    {
+        tv_go.z -= 10;
+    }
+}
+tv_sight = tv_go - OBJ_PosGet();
+MATH_VecSetNormalize(tv_sight);
+tv_new = MATH_VecRotate(tv_sight, cvector(0, 0, 1), f_alea * MATH_Sin(f_angle));
+tv_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new, f_alea * (f_inertie_rot * TIME_GetDt()));
+OBJ_BankingGeneralSet(tv_sight, cvector(0, 0, 1));
+tv_sight = OBJ_SightGet();
+if (des_f_speed_factor)
+{
+    tf_speed = @to_main DYN_SpeedGet() * des_f_speed_factor;
+    if (tf_speed < 50)
+    {
+        tf_speed = 50;
+    }
+}
+else
+{
+    tf_speed = f_inertie_move;
+}
+tv_sight *= f_alea * (tf_speed * TIME_GetDt());
+OBJ_PosSet(OBJ_PosGet() + tv_sight);

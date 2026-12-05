@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_corps = ANI_CanalObjectGet(0);
+if (des_patrouilleur)
+{
+    o_motor_1 = ANI_CanalObjectGet(1);
+    o_motor_2 = ANI_CanalObjectGet(2);
+    o_motor_3 = ANI_CanalObjectGet(3);
+    o_gyro = ANI_CanalObjectGet(4);
+}
+else
+{
+    o_arceau_1 = ANI_CanalObjectGet(1);
+    o_arceau_2 = ANI_CanalObjectGet(2);
+    o_arceau_3 = ANI_CanalObjectGet(3);
+    o_tete = ANI_CanalObjectGet(4);
+    o_gyro = ANI_CanalObjectGet(5);
+    o_motor_1 = ANI_CanalObjectGet(7);
+    o_motor_2 = ANI_CanalObjectGet(8);
+    o_plaque_1 = ANI_CanalObjectGet(9);
+    o_plaque_2 = ANI_CanalObjectGet(10);
+    o_plaque_3 = ANI_CanalObjectGet(11);
+    o_pod_1 = ANI_CanalObjectGet(12);
+    o_pod_2 = ANI_CanalObjectGet(13);
+    o_pod_3 = ANI_CanalObjectGet(14);
+    o_light_red = ANI_CanalObjectGet(6);
+    o_light_blue = ANI_CanalObjectGet(15);
+    o_trappe = ANI_CanalObjectGet(16);
+}
+n_net = @des_o_start_wp WAY_NetOfObj();
+o_next_wp = des_o_start_wp;
+i_snd_moteur_vol = SND_Request(0, 402653184);
+i_snd_moteur_vol_freq = SND_FreqGet(i_snd_moteur_vol);
+i_snd_moteur_arret = SND_Request(8, 402653184);
+SND_PlayLooped(i_snd_moteur_vol);
+OBJ_PosSet(@des_o_start_wp OBJ_PosGet());
+v_grav_pos = OBJ_PosGet() - (10 * OBJ_BankingGet());
+v_grav_speed = DYN_SpeedGetVector();
+DYN_On();
+DYN_FlagsSet(4, 0);
+DYN_FrictionSet(2);
+COL_ColSetActivationSet(0, 1);
+AI_TrackChange(2, "Vaisseau_Transport_Militaire_VTM_mode_deplacement");  // Vaisseau_Transport_Militaire_VTM_mode_deplacement = 0x72000B52
+AI_TrackCurChangeNow("Vaisseau_Transport_Militaire_VTM_reflex");  // Vaisseau_Transport_Militaire_VTM_reflex = 0x72000B54

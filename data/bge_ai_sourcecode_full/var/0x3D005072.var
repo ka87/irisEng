@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private object des_o_distrib = "Distributeur_Visuel@5f6bd44.gao";  // flags 0x0005; Distributeur_Visuel@5f6bd44.gao = 0x3D005071
+private int des_ai_prix[6] = (500, 500, 500, 100, 100, 100);  // flags 0x000B
+save private text des_at_explication[6] = (text(1912604245, 124), text(1912604245, 124), text(1912604245, 124), text(1912604245, 123), text(1912604245, 123), text(1912604245, 123));
+save object des_ao_contenu[6] = ("Distributeur_obj_K-Bups01vec_1.gao", "Distributeur_obj_K-Bups01vec_1@5ed3278.gao", "Distributeur_obj_K-Bups01vec_1@5f72ee0.gao", "Distributeur_obj_K-starkvec_1@5f3eb70.gao", "Distributeur_obj_K-starkvec_1@5f62f64.gao", "Distributeur_obj_K-starkvec_1@5f63b70.gao");  // flags 0x0018; Distributeur_obj_K-Bups01vec_1.gao = 0x3D005077; Distributeur_obj_K-Bups01vec_1@5ed3278.gao = 0x3D00507A; Distributeur_obj_K-Bups01vec_1@5f72ee0.gao = 0x3D00507D; Distributeur_obj_K-starkvec_1@5f3eb70.gao = 0x3D005080; Distributeur_obj_K-starkvec_1@5f62f64.gao = 0x3D005083; Distributeur_obj_K-starkvec_1@5f63b70.gao = 0x3D005086
+save int des_ai_son[6] = (5, 5, 5, 4, 4, 4);  // flags 0x001E
+reinit text des_at_prix[6] = (text(3489672350, 45), text(3489672350, 45), text(3489672350, 45), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43));  // flags 0x0024
+text des_at_noms[6] = (text(3489672350, 60), text(3489672350, 60), text(3489672350, 60), text(3489672350, 59), text(3489672350, 59), text(3489672350, 59));

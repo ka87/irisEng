@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_menu;
+int ti_status;
+
+i_Bt[2] = 7;
+i_Bt[0] = -1;
+i_Bt[3] = 7;
+i_Bt[1] = -1;
+if (i_EffectStep != -1)
+{
+    return;
+}
+if (!i_CanSel || i_Menu[i_MenuSel] <= 0 || i_MenuSel >= i_Number)
+{
+    return;
+}
+ti_menu = i_Menu[i_MenuSel];
+ti_status = @"univers.oin" objet_status[ti_menu];  // univers.oin = 0x71003FF9
+if (!(ti_status & 0x10000))
+{
+    i_Bt[0] = 21;
+}
+i_Bt[1] = 16;
+if (i_SelPerso == 0)
+{
+    if (ti_menu == 29 || ti_menu == 26)
+    {
+        i_Bt[1] = -1;
+    }
+}
+if (ti_menu + 1000 != -2)
+{
+    i_NoteCur = ti_menu + 1000;
+    i_NoteModif = 0;
+    i_NoteLock = 0;
+    f_NoteTime = 0;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}

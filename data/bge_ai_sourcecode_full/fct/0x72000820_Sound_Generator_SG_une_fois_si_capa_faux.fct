@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_temp;
+
+if (TIME_Elapsed(f_time_last_activation, des_f_sound_delay))
+{
+    if (!@des_o_objet_a_tester OBJ_CapaTest(des_capa_a_tester))
+    {
+        if (!i_flag_already_played)
+        {
+            f_time_last_activation = TIME_Get();
+            i_flag_already_played = 1;
+            ti_temp = 0;
+            while (ti_temp < 20 && @"GST_Global.gao" f_event_sound_time[ti_temp])  // GST_Global.gao = 0x710047BC
+            {
+                ti_temp++;
+            }
+            if (ti_temp != 20)
+            {
+                @"GST_Global.gao" i_event_sound_nbr++;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" v_event_sound_pos[ti_temp] = OBJ_PosGet();  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" f_event_sound_size[ti_temp] = des_f_sound_rayon;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" f_event_sound_time[ti_temp] = des_f_sound_delay;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" o_event_sound_actor[ti_temp] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" i_event_sound_id[ti_temp] = @"GST_Global.gao" i_event_sound_next_id;  // GST_Global.gao = 0x710047BC
+                @"GST_Global.gao" i_event_sound_next_id++;  // GST_Global.gao = 0x710047BC
+            }
+        }
+    }
+    else
+    {
+        i_flag_already_played = 0;
+    }
+}

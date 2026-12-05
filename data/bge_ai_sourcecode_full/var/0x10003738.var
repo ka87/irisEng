@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+reinit object TuyaireD = "PNJ_Robot_Dark_PiedD.gao";  // flags 0x00A2; PNJ_Robot_Dark_PiedD.gao = 0x9E004075
+save optim object o_TirLaser = "DUP_Gardien_Laser.gao";  // flags 0x0114; DUP_Gardien_Laser.gao = 0x1000373F
+save optim object TuyaireG = "PNJ_Robot_Dark_PiedG.gao";  // flags 0x011A; PNJ_Robot_Dark_PiedG.gao = 0x9E004078
+saveal reinit optim object o_Zone_Activation = "PNJ_Robot_Dark_V7_Zone_Active.gao";  // flags 0x0168; PNJ_Robot_Dark_V7_Zone_Active.gao = 0x9E006C15
+saveal reinit optim float f_delai_plan_intro = 2.0;  // flags 0x0174
+save private optim int SF_je_suis_detruit = 2453;  // flags 0x019D
+saveal reinit optim object o_TirVert = "DUP_Bs1_Missile@51d8b6c.gao";  // flags 0x01FC; DUP_Bs1_Missile@51d8b6c.gao = 0x10003743
+network n_deplacement_tourelle = "waylink_PNJ_Robot_Dark_V7_WP00.gao";  // flags 0x0202; waylink_PNJ_Robot_Dark_V7_WP00.gao = 0x9E006C05
+int i_mode = 1;  // flags 0x022A
+object o_cam_intro = "PNJ_Robot_Dark_V7_Cam_Intro.gao";  // flags 0x025E; PNJ_Robot_Dark_V7_Cam_Intro.gao = 0x9E006C11
+object o_Zone_Fight = "PNJ_Robot_Dark_V7_Zone.gao";  // PNJ_Robot_Dark_V7_Zone.gao = 0x100046B3

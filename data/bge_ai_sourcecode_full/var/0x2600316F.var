@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_dest_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int SF_actif = 44;  // flags 0x4137
+int i_mode = 1;  // flags 0x5F69
+saveal reinit private object o_gao_merge = "SND_MergeUnmerge_SallyStealth.gao";  // flags 0x0065; SND_MergeUnmerge_SallyStealth.gao = 0x26003171
+object o_gao_unmerge = "SND_MergeUnmerge_SallyStealth_Un.gao";  // SND_MergeUnmerge_SallyStealth_Un.gao = 0x26003174

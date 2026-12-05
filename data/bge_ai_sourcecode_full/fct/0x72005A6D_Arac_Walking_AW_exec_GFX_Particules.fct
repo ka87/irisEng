@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+object to_camera;
+
+return;

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_05-00_C.gao";  // SND_Ambiance_05-00_C.gao = 0xB300054C
+object o_mdf_son1_V = "SND_Ambiance_05-00_B.gao";  // SND_Ambiance_05-00_B.gao = 0x9E005F2A

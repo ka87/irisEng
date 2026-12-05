@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+save private int des_triche_ent_passengers = 1280;
+save reinit private float sfx_WR_ZPlane = -1.0;  // flags 0x0033
+save reinit private float f_time_reinit = 150.0;  // flags 0x0039
+saveal private float SND_FX_Doppler = 0.15000000596046448;  // flags 0x0043
+saveal private int SND_stereo_souffle;  // flags 0x004F
+save private int des_triche_xb26_status = 2;  // flags 0x0099
+save reinit private object des_acteur_eau = "ENV_HIL_04-Mer.gao";  // flags 0x00B9; ENV_HIL_04-Mer.gao = 0x62000978
+saveal private int des_SF_a_mettre_a_1[10] = (2888, 4119, 57, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00CF
+saveal reinit float sfx_WR_ZHeight = 0.5;  // flags 0x00E4
+saveal reinit int SND_FX_Feedback = 20;  // flags 0x00EA
+saveal reinit int des_triche_mili_status = 2;  // flags 0x00F6
+reinit private optim float SND_FX_Pourcentage = 0.10000000149011612;  // flags 0x0125
+save reinit private optim int des_triche_ent_status = 1;  // flags 0x0137
+saveal private optim int sfx_WR = 1;  // flags 0x0145
+saveal private optim int SND_FX_Mode = 7;  // flags 0x014F
+saveal reinit optim int SL_triche_ent_status = 1;  // flags 0x016E
+saveal reinit private optim int WTR_activation = 1;  // flags 0x0177
+reinit private optim int des_triche_xb27_status = 2;  // flags 0x01A5
+reinit optim object des_acteur_ciel = "WP_Ciel_ES_12.gao";  // flags 0x01AE; WP_Ciel_ES_12.gao = 0x02002DF1
+saveal private optim float sfx_contrast = 0.550000011920929;  // flags 0x01C7
+saveal private optim int SND_FX_Delay = 500;  // flags 0x01D3
+saveal optim int des_numero_de_l_entree = 5;  // flags 0x01DC
+saveal reinit optim int SL_triche_aircraft_status = 1;  // flags 0x01F8
+float sfx_Fog_near = 0.699999988079071;  // flags 0x0201
+int des_triche_peyj_status = 2;  // flags 0x0210
+int des_triche_domz_status = 2;  // flags 0x021B
+int des_triche_xb25_status = 2;  // flags 0x022B
+int SL_triche_ent_passengers = 1281;  // flags 0x0235
+float sfx_Fog_far = 2.0;

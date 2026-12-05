@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+// declaration order: 2 1
+
+object des_o_obj;
+int deja;
+
+function track0 = "INV_cacheobjet_loop";  // INV_cacheobjet_loop = 0x3D0096A9

@@ -1,0 +1,241 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_mes;
+int ti_id_mat;
+float tf_speed;
+object to_perso;
+int ti_temp;
+int ti_id_req;
+int ti_id_req_add;
+int ti_offset_droite_gauche;
+float tf_VolMax;
+float tf_VolNom;
+float tf_PersoSpeed;
+float tf_FreqSMD;
+float tf_size;
+
+if (AI_MainActorGet(0) == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (@"_PJ_Sally.gao" DYN_SpeedGet() < 1.0)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        i_sally_nbr_avant_snd = 3;
+    }
+}
+if (!MSG_GetCount())
+{
+    return;
+}
+tm_mes = MSG_Get();
+while (tm_mes.msg_id)
+{
+    to_perso = tm_mes.msg_sender;
+    if (tm_mes.msg_id == 80)
+    {
+        if (to_perso == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (!TIME_Elapsed(f_last_pas_sally, 0.1))
+            {
+                return;
+            }
+            f_last_pas_sally = TIME_Get();
+        }
+        if (@to_perso OBJ_FlagsIdentityTest(8192))
+        {
+            if (@to_perso COL_CollideType(64))
+            {
+                ti_id_mat = @to_perso COL_GMAT_SoundGet(64);
+                if (to_perso == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    i_last_snd_id_sally = ti_id_mat;
+                }
+            }
+            else
+            {
+                ti_id_mat = i_last_snd_id_sally;
+            }
+            if (ti_id_mat < 10)
+            {
+                @to_perso OBJ_CapaNot(8192);
+                if (@to_perso OBJ_CapaTest(8192))
+                {
+                    ti_offset_droite_gauche = 0;
+                }
+                else
+                {
+                    ti_offset_droite_gauche = 10;
+                }
+                ti_id_req_add = -1;
+                if (!tm_mes.msg_int2)
+                {
+                    ti_id_req = SND_Request(10 + ti_id_mat + ti_offset_droite_gauche, 402653184 + 128);
+                    @to_perso SND_Play(ti_id_req);
+                }
+                else
+                {
+                    ti_id_req = @to_perso SND_RequestPlay(10 + ti_id_mat + ti_offset_droite_gauche, -1);
+                    if (to_perso == @"univers.oin" Perso_ID_actor[1])  // univers.oin = 0x71003FF9
+                    {
+                        ti_id_req_add = @to_perso SND_RequestPlayRandomFreq(ti_offset_droite_gauche / 10, -1, 0.95, 1.05);
+                    }
+                }
+                if (ti_id_req != -1)
+                {
+                    if (@to_perso OBJ_FlagsIdentityTest(4))
+                    {
+                        tf_PersoSpeed = @to_perso DYN_SpeedGet();
+                    }
+                    else
+                    {
+                        tf_PersoSpeed = 2;
+                    }
+                    tf_FreqSMD = SND_FreqGet(ti_id_req);
+                    if (tf_PersoSpeed > 4)
+                    {
+                        SND_FreqSet(ti_id_req, MATH_RandInt(tf_FreqSMD, tf_FreqSMD * 1.16));
+                    }
+                    else
+                    {
+                        SND_FreqSet(ti_id_req, MATH_RandInt(tf_FreqSMD * 0.92, tf_FreqSMD * 1.08));
+                    }
+                    tf_VolMax = SND_VolGet(ti_id_req);
+                    tf_VolNom = tf_PersoSpeed * tf_VolMax / 6.0;
+                    if (to_perso == "_PJ_Sally.gao" && @to_perso ACT_ActionGet() == 2 && @"_PJ_Sally.gao" i_stealth_mode)  // _PJ_Sally.gao = 0x71003F5A
+                    {
+                        tf_VolNom *= 1.625;
+                        tf_VolMax *= 1.625;
+                    }
+                    else
+                    {
+                        if (@to_perso AI_IsModel("<0x72002647>"))
+                        {
+                            tf_VolNom *= 2.0;
+                            tf_VolMax *= 1.3;
+                        }
+                    }
+                    SND_VolSet(ti_id_req, MATH_FloatLimit(tf_VolNom, tf_VolMax / 40, tf_VolMax));
+                    if (ti_id_req_add != -1)
+                    {
+                        tf_VolMax = SND_VolGet(ti_id_req_add);
+                        tf_VolNom = tf_PersoSpeed * tf_VolMax / 6.0;
+                        SND_VolSet(ti_id_req_add, MATH_FloatLimit(tf_VolNom, tf_VolMax / 40, tf_VolMax));
+                    }
+                    if (tm_mes.msg_float2)
+                    {
+                        SND_VolSet(ti_id_req, SND_VolGet(ti_id_req) * tm_mes.msg_float2);
+                    }
+                }
+                tf_size = 25.0;
+                if (to_perso == "_PJ_Sally.gao" && @to_perso ACT_ActionGet() == 11)  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    tm_mes.msg_int1 = 2;
+                    tf_size = 3.0;
+                }
+                if (tm_mes.msg_int1)
+                {
+                    if (to_perso == "_PJ_Sally.gao" && i_sally_nbr_avant_snd)  // _PJ_Sally.gao = 0x71003F5A
+                    {
+                        i_sally_nbr_avant_snd--;
+                    }
+                    else
+                    {
+                        ti_temp = 0;
+                        while (ti_temp < 20 && @"GST_Global.gao" f_event_sound_time[ti_temp])  // GST_Global.gao = 0x710047BC
+                        {
+                            ti_temp++;
+                        }
+                        if (ti_temp != 20)
+                        {
+                            @"GST_Global.gao" v_event_sound_pos[ti_temp] = @to_perso OBJ_PosGet();  // GST_Global.gao = 0x710047BC
+                            @"GST_Global.gao" f_event_sound_size[ti_temp] = tf_size;  // GST_Global.gao = 0x710047BC
+                            @"GST_Global.gao" f_event_sound_time[ti_temp] = 0.06;  // GST_Global.gao = 0x710047BC
+                            if (to_perso)
+                            {
+                                @"GST_Global.gao" o_event_sound_actor[ti_temp] = to_perso;  // GST_Global.gao = 0x710047BC
+                            }
+                            else
+                            {
+                                @"GST_Global.gao" o_event_sound_actor[ti_temp] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+                            }
+                            @"GST_Global.gao" i_event_sound_nbr++;  // GST_Global.gao = 0x710047BC
+                            @"GST_Global.gao" i_event_sound_id[ti_temp] = @"GST_Global.gao" i_event_sound_next_id;  // GST_Global.gao = 0x710047BC
+                            @"GST_Global.gao" i_event_sound_next_id++;  // GST_Global.gao = 0x710047BC
+                        }
+                    }
+                }
+                else
+                {
+                    if (to_perso == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+                    {
+                        i_sally_nbr_avant_snd = 2;
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (tm_mes.msg_id == 81)
+        {
+            ti_id_mat = @to_perso COL_GMAT_SoundGet(128);
+            if (ti_id_mat < 10)
+            {
+                if (!tm_mes.msg_int2)
+                {
+                    ti_id_req = SND_Request(0 + ti_id_mat, 402653184 + 128);
+                    @to_perso SND_Play(ti_id_req);
+                }
+                else
+                {
+                    @to_perso SND_RequestPlay(0 + ti_id_mat, -1);
+                }
+                if (tm_mes.msg_int1)
+                {
+                    ti_temp = 0;
+                    while (ti_temp < 20 && @"GST_Global.gao" f_event_sound_time[ti_temp])  // GST_Global.gao = 0x710047BC
+                    {
+                        ti_temp++;
+                    }
+                    if (ti_temp != 20)
+                    {
+                        @"GST_Global.gao" v_event_sound_pos[ti_temp] = @to_perso OBJ_PosGet();  // GST_Global.gao = 0x710047BC
+                        @"GST_Global.gao" f_event_sound_size[ti_temp] = 25.0;  // GST_Global.gao = 0x710047BC
+                        @"GST_Global.gao" f_event_sound_time[ti_temp] = 0.06;  // GST_Global.gao = 0x710047BC
+                        if (to_perso)
+                        {
+                            @"GST_Global.gao" o_event_sound_actor[ti_temp] = to_perso;  // GST_Global.gao = 0x710047BC
+                        }
+                        else
+                        {
+                            @"GST_Global.gao" o_event_sound_actor[ti_temp] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+                        }
+                        @"GST_Global.gao" i_event_sound_nbr++;  // GST_Global.gao = 0x710047BC
+                        @"GST_Global.gao" i_event_sound_id[ti_temp] = @"GST_Global.gao" i_event_sound_next_id;  // GST_Global.gao = 0x710047BC
+                        @"GST_Global.gao" i_event_sound_next_id++;  // GST_Global.gao = 0x710047BC
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (tm_mes.msg_id == 82)
+            {
+                ti_id_mat = @to_perso COL_GMAT_SoundGet(64);
+                if (ti_id_mat < 10)
+                {
+                    if (!tm_mes.msg_int2)
+                    {
+                        ti_id_req = SND_Request(30 + ti_id_mat, 402653184 + 128);
+                        @to_perso SND_Play(ti_id_req);
+                    }
+                    else
+                    {
+                        @to_perso SND_RequestPlay(30 + ti_id_mat, -1);
+                    }
+                }
+            }
+        }
+    }
+    tm_mes = MSG_Get();
+}

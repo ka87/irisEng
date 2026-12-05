@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+object to_skin_corps;
+
+o_me = OBJ_Me();
+to_skin_corps = ANI_CanalObjectGet(0);
+@to_skin_corps OBJ_DrawMaskSet(32, 0);
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_FlagsTypeSet(2, 0);
+des_i_max_meduses_sim = MATH_FloatMin(des_i_max_meduses_sim, 10);
+des_f_fight_dist *= des_f_fight_dist;
+i_nb_start_wp = ARR_ObjSearch(des_start_wp[0], 10, 0);
+if (i_nb_start_wp == -1)
+{
+    i_nb_start_wp = 10;
+}
+AI_Execute("Big_Snake_BS_exec_init_snake");  // Big_Snake_BS_exec_init_snake = 0x7200118D
+local_int_C = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_8 = 0; local_int_8 < @"INV_manager.gao" i_Animals_Nb; local_int_8++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_8] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_8 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 286;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+o_queue = ANI_CanalObjectGet(ai_canaux[des_i_numbones - 1]);
+o_oeil_gauche = ANI_CanalObjectGet(14);
+o_oeil_droit = ANI_CanalObjectGet(15);
+o_bone_sound_G = ANI_CanalObjectGet(18);
+o_bone_sound_D = ANI_CanalObjectGet(19);
+BV_MinSet(cvector(-25, -25, -25));
+BV_MaxSet(cvector(25, 25, 25));
+COL_PrioritySet(1000);
+des_o_oeil_gauche.des_flags = 64;
+des_o_oeil_droit.des_flags = 64;
+o_me.des_int3 = 0;
+i_sound_debout_toupie = SND_Request(13, 402653184);
+i_freq_ref_cri_toupie = SND_FreqGet(i_sound_debout_toupie);
+i_sound_debout_aile_1 = SND_Request(1, 402653184);
+i_sound_debout_aile_2 = SND_Request(2, 402653184);
+i_sound_vol_aile_1 = SND_Request(11, 402653184);
+i_sound_vol_aile_2 = SND_Request(12, 402653184);
+i_sound_vol_tete = SND_Request(9, 402653184);
+i_sound_vol_queue = SND_Request(10, 402653184);
+if (des_i_ennemi_apres)
+{
+    i_bestiole_phase = -1;
+}
+AI_CBAdd(o_me, 2, "Big_Snake_BS_exec_camera");       // Big_Snake_BS_exec_camera = 0x72003957
+AI_CBAdd(o_me, 2, "Big_Snake_BS_exec_update_col");   // Big_Snake_BS_exec_update_col = 0x72004CBA
+AI_CBAdd(o_me, 3, "Big_Snake_BS_exec_do_snake");     // Big_Snake_BS_exec_do_snake = 0x7200118C
+XMEN_OnOff(0, 0);
+if (des_SF_mort)
+{
+    if (des_SF_mort > 0)
+    {
+        ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_i = 0;
+    }
+    if (ti_i)
+    {
+        AI_TrackCurChangeNow("Big_Snake_BS_mode_jump");  // Big_Snake_BS_mode_jump = 0x72002DE9
+    }
+}
+to_skin_corps = ANI_CanalObjectGet(0);
+@to_skin_corps OBJ_DrawMaskSet(0, 32);
+AI_TrackChange(2, "Big_Snake_BS_mode_bridge");  // Big_Snake_BS_mode_bridge = 0x720027BF
+AI_TrackCurStop();

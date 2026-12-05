@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x969B; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (12818, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x7A6D
+object des_pos_militaire = "ZONE_occupation3_WP2.gao";  // flags 0x6935; ZONE_occupation3_WP2.gao = 0xC100213D
+int des_entree_cine_auto;  // flags 0x7248
+int des_je_fais_aussi_sortie_de_m;  // flags 0xA999
+int des_mode_checkpoint = 1;  // flags 0xA7BF
+object des_pos_camera = "CAM_ES2.gao";  // flags 0x232A; CAM_ES2.gao = 0xC100A021
+object des_militaire = "_PJ_Militaire.gao";  // flags 0xF0F7; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 2;  // flags 0x9B80
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x5923; _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x0F61; _PJ_Sally.gao = 0x71003F5A
+object des_pos_aircraft = "ZONE_triche_aircraft_1_WP.gao";  // flags 0x5EB3; ZONE_triche_aircraft_1_WP.gao = 0xC100991E
+int des_sortie_cine_auto;

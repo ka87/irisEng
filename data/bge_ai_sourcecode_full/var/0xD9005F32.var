@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_triche_mili_status = 2;
+int i_PLAN_liste_des_SF[31] = (1319, 1320, 1321, 1322, 1323, 1325, 1326, 1328, 1329, 1330, 1331, 1337, 1338, 1339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+color i_Ambiant = 0xFF4B472C;  // flags 0x3F80
+object des_perso_qui_centre_la_grill = "GST_mm_5_1.gao";  // GST_mm_5_1.gao = 0xD9005F31
+object o_PLAN_liste_des_zones[31] = ("WP_MAP_1319.gao", "WP_MAP_1320.gao", "WP_MAP_1321.gao", "WP_MAP_1322.gao", "WP_MAP_1323.gao", "WP_MAP_1325.gao", "WP_MAP_1326.gao", "WP_MAP_1328.gao", "WP_MAP_1329.gao", "WP_MAP_1330.gao", "WP_MAP_1331.gao", "WP_MAP_1337.gao", "WP_MAP_1338.gao", "WP_MAP_1339.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_MAP_1319.gao = 0x020046BB; WP_MAP_1320.gao = 0x02005BD2; WP_MAP_1321.gao = 0x020046BC; WP_MAP_1322.gao = 0x020046BD; WP_MAP_1323.gao = 0x020046BE; WP_MAP_1325.gao = 0x020046C0; WP_MAP_1326.gao = 0x020046C1; WP_MAP_1328.gao = 0x020046C2; WP_MAP_1329.gao = 0x020046C3; WP_MAP_1330.gao = 0x020046C5; WP_MAP_1331.gao = 0x020046C6; WP_MAP_1337.gao = 0x020046B5; WP_MAP_1338.gao = 0x020046B6; WP_MAP_1339.gao = 0x020046C4
+int des_numero_de_l_entree = 5;
+float sfx_Fog_near = 0.4000000059604645;
+object o_musique_fight = "SND_Musique_Fight_Crochax.gao";  // SND_Musique_Fight_Crochax.gao = 0x260009D5

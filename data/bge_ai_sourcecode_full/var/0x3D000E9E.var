@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float des_f_blend_sight = 1.5;
+network des_o_network = "waylink_NET_Vaisseau17.gao";  // flags 0x0618; waylink_NET_Vaisseau17.gao = 0x3D000E63
+float des_f_dechalo = 3.5;
+int des_i_replique = 16;  // flags 0x4080
+int des_i_sf_je_suis_la = 2302;
+color des_c_colorhalo = 0x00F3C264;
+object des_o_beg = "NET_Vaisseau17.gao";  // NET_Vaisseau17.gao = 0x3D000E61
+object des_o_text = "TXT_Vaisseaux.gao";  // TXT_Vaisseaux.gao = 0x3D001145
+float des_f_max_speed = 100.0;  // flags 0xD000
+object des_o_init = "NET_Vaisseau31.gao";  // NET_Vaisseau31.gao = 0x3D000E78
+int des_i_id = 5;
+object des_o_flic = "Vaisseau_Flic.gao";  // Vaisseau_Flic.gao = 0x3D001148

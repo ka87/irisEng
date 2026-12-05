@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int interdire_separation_equipe;  // flags 0xFFFF
+int i_sound_BR = 1;  // flags 0xFFFF
+int paf_pendant_fermeture = 1;  // flags 0xFFFF
+int SF_qui_me_commande = 2896;  // flags 0xFFFF
+object Capa_qui_me_commande1 = "Porte_Cercueils_Inter.gao";  // flags 0xFFFF; Porte_Cercueils_Inter.gao = 0x10006152
+int ne_touche_pas_aux_colmaps = 1;  // flags 0xFFFF
+int i_nbr_track_ouverture = 2;

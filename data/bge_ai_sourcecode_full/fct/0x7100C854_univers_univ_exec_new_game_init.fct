@@ -1,0 +1,262 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_ind2;
+object to_univ_tmp;
+object to_obj;
+int ti_perso_id;
+int ti_equip_id;
+int ti_loop;
+int i;
+int j;
+int len;
+int ti_loop2;
+int ti_exit;
+int ti;
+int ti_char;
+int ti_val;
+
+if (i_force_newgame_reinit != 2)
+{
+    world_ID = 34;
+    world_entrance_ID = 0;
+}
+i_force_newgame_reinit = 0;
+f_TempsDeJeuTotal = 0;
+int tai_Voyelles[5];
+int tai_Consonnes[20];
+int ti_stat;
+int ti_univoptions;
+ti_univoptions = @"univers.oin" i_INV_OptionsFlags;  // univers.oin = 0x71003FF9
+for (ti_loop = 0; ti_loop < 192; ti_loop++)
+{
+    @"univers.oin" Flag_speciaux_sauve[ti_loop] = 0;
+}
+for (ti_loop = 0; ti_loop < 60; ti_loop++)
+{
+    @"univers.oin" Special_vectors[ti_loop] = cvector(0, 0, 0);
+}
+ti_loop2 = 0;
+while (ti_loop2 < 12)
+{
+    ti_loop = 0;
+    while (ti_loop < 50)
+    {
+        @"univers.oin" objet_inventaire[ti_loop2][ti_loop] = 0;
+        ti_loop++;
+    }
+    ti_loop2++;
+}
+@"univers.oin" Perso_ID_status[8] = 0;
+@"univers.oin" Perso_ID_Energie_max[8] = 80;
+@"univers.oin" Perso_ID_Energie_courante[8] = 80;
+@"univers.oin" Perso_ID_inventaire_max[8] = 20;
+@"univers.oin" Perso_ID_status[0] = 0;
+@"univers.oin" Perso_ID_world_ID[0] = 0;
+@"univers.oin" Perso_ID_pos[0] = cvector(0, 0, 0);
+@"univers.oin" Perso_ID_sight[0] = cvector(1, 0, 0);
+@"univers.oin" Perso_ID_Energie_max[0] = 80;
+@"univers.oin" Perso_ID_Energie_courante[0] = 80;
+@"univers.oin" Perso_ID_inventaire_max[0] = 10;
+@"univers.oin" Perso_ID_status[1] = 3;
+@"univers.oin" Perso_ID_world_ID[1] = 53;
+@"univers.oin" Perso_ID_pos[1] = cvector(-31.4219, -3.428122, 5.9473009);
+@"univers.oin" Perso_ID_sight[1] = cvector(1, 0, 0);
+@"univers.oin" Perso_ID_Energie_max[1] = 80;
+@"univers.oin" Perso_ID_Energie_courante[1] = 40;
+@"univers.oin" Perso_ID_inventaire_max[1] = 10;
+@"univers.oin" Perso_ID_status[2] = 3;
+@"univers.oin" Perso_ID_world_ID[2] = 194;
+@"univers.oin" Perso_ID_pos[2] = cvector(122, 624, 71);
+@"univers.oin" Perso_ID_sight[2] = cvector(1, 0, 0);
+@"univers.oin" Perso_ID_Energie_max[2] = 60;
+@"univers.oin" Perso_ID_Energie_courante[2] = 60;
+@"univers.oin" Perso_ID_inventaire_max[2] = 10;
+@"univers.oin" Perso_ID_status[3] = 2;
+@"univers.oin" Perso_ID_world_ID[3] = -1;
+@"univers.oin" Perso_ID_pos[3] = cvector(-1700, -27170, 50);
+@"univers.oin" Perso_ID_sight[3] = cvector(1, 0, 0);
+@"univers.oin" Perso_ID_Energie_max[3] = 60;
+@"univers.oin" Perso_ID_Energie_courante[3] = 60;
+@"univers.oin" Perso_ID_inventaire_max[3] = 10;
+@"univers.oin" Perso_ID_status[4] = 2;
+@"univers.oin" Perso_ID_world_ID[4] = -1;
+@"univers.oin" Perso_ID_pos[4] = cvector(-1700, -27170, 50);
+@"univers.oin" Perso_ID_sight[4] = cvector(1, 0, 0);
+@"univers.oin" Perso_ID_Energie_max[4] = 60;
+@"univers.oin" Perso_ID_Energie_courante[4] = 60;
+@"univers.oin" Perso_ID_inventaire_max[4] = 10;
+@"univers.oin" Perso_ID_status[5] = 2;
+@"univers.oin" Perso_ID_world_ID[5] = -1;
+@"univers.oin" Perso_ID_pos[5] = cvector(-1700, -27170, 50);
+@"univers.oin" Perso_ID_sight[5] = cvector(1, 0, 0);
+@"univers.oin" Perso_ID_Energie_max[5] = 60;
+@"univers.oin" Perso_ID_Energie_courante[5] = 60;
+@"univers.oin" Perso_ID_inventaire_max[5] = 10;
+@"univers.oin" Perso_ID_status[9] = 0;
+@"univers.oin" Perso_ID_world_ID[9] = 31;
+@"univers.oin" Perso_ID_pos[9] = cvector(107.6, 3.45, 12.73);
+@"univers.oin" Perso_ID_sight[9] = cvector(0, -1, 0);
+@"univers.oin" Perso_ID_passengers_list[9] = 0;
+@"univers.oin" Perso_ID_Energie_max[9] = 80;
+@"univers.oin" Perso_ID_Energie_courante[9] = 80;
+@"univers.oin" Perso_ID_inventaire_max[9] = 30;
+@"univers.oin" Perso_ID_status[10] = 0;
+@"univers.oin" Perso_ID_world_ID[10] = 31;
+@"univers.oin" Perso_ID_pos[10] = cvector(73, 1.46, 0);
+@"univers.oin" Perso_ID_sight[10] = cvector(0, -1, 0);
+@"univers.oin" Perso_ID_passengers_list[10] = 0;
+@"univers.oin" Perso_ID_Energie_max[10] = 80;
+@"univers.oin" Perso_ID_Energie_courante[10] = 80;
+@"univers.oin" Perso_ID_inventaire_max[10] = 30;
+@"univers.oin" deguisement_status = 0;
+@"univers.oin" deguisement_world_ID = 5;
+@"univers.oin" deguisement_pos = cvector(-82.98, -203.21, 5.94);
+@"univers.oin" deguisement_sight = MATH_VecNormalize(cvector(0.36, 0.93, 0));
+@"univers.oin" i_INV_OptionsFlags = ti_univoptions;
+if (2764 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2764);
+}
+@"univers.oin" objet_appareil_photo_objectif = 3;
+@"univers.oin" objet_appareil_photo_connaiss = 3;
+for (ti_loop = 0; ti_loop < 90; ti_loop++)
+{
+    if (@"univers.oin" ai_Photos[ti_loop] != 0)
+    {
+        SAVE_PhotoDel(ti_loop);
+        @"univers.oin" ai_Photos[ti_loop] = 0;
+    }
+}
+@"univers.oin" objet_inventaire[8][30] = 2;
+@"univers.oin" objet_inventaire[8][27] = 1;
+@"univers.oin" objet_inventaire[8][5] = 1;
+@"univers.oin" objet_inventaire[8][34] = 1;
+@"univers.oin" objet_inventaire[10][37] = 2;
+if (123 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 123);
+}
+if (123 + 1 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 123 + 1);
+}
+@"univers.oin" f_sally_fric = 0;
+@"univers.oin" i_sally_frictotal = 0;
+@"univers.oin" i_sally_nbmorts = 0;
+@"univers.oin" i_Nb_Perles = 0;
+@"univers.oin" mdisk_possessionflags = 1;
+@"univers.oin" Perso_ID_equipement[8][0] = 27;
+@"univers.oin" objet_valeur1[27] = 0;
+@"univers.oin" objet_inventaire[0][29] = 1;
+@"univers.oin" objet_inventaire[0][30] = 3;
+@"univers.oin" objet_inventaire[0][26] = 1;
+@"univers.oin" objet_inventaire[1][35] = 1;
+@"univers.oin" objet_inventaire[1][25] = 1;
+@"univers.oin" objet_inventaire[10][42] = 1;
+@"univers.oin" objet_inventaire[10][15] = 1;
+@"univers.oin" i_NbMails = 0;
+@"univers.oin" i_Hyllis_Attaques = 0;
+ti_perso_id = 0;
+while (ti_perso_id < 12)
+{
+    ti_equip_id = 0;
+    while (ti_equip_id < 8)
+    {
+        @"univers.oin" Perso_ID_equipement[ti_perso_id][ti_equip_id] = -1;
+        ti_equip_id++;
+    }
+    ti_perso_id++;
+}
+@"univers.oin" Perso_ID_equipement[8][4] = 5;
+@"univers.oin" Perso_ID_equipement[8][0] = 27;
+@"univers.oin" Perso_ID_equipement[0][1] = 29;
+@"univers.oin" Perso_ID_equipement[1][0] = 35;
+@"univers.oin" Perso_ID_equipement[1][3] = 25;
+@"univers.oin" Perso_ID_equipement[10][1] = 42;
+tai_Voyelles[0] = 1;
+tai_Voyelles[1] = 5;
+tai_Voyelles[2] = 9;
+tai_Voyelles[3] = 21;
+tai_Consonnes[0] = 2;
+tai_Consonnes[1] = 3;
+tai_Consonnes[2] = 4;
+tai_Consonnes[3] = 6;
+tai_Consonnes[4] = 7;
+tai_Consonnes[5] = 8;
+tai_Consonnes[6] = 10;
+tai_Consonnes[7] = 11;
+tai_Consonnes[8] = 12;
+tai_Consonnes[9] = 13;
+tai_Consonnes[10] = 14;
+tai_Consonnes[11] = 16;
+tai_Consonnes[12] = 17;
+tai_Consonnes[13] = 18;
+tai_Consonnes[14] = 19;
+tai_Consonnes[15] = 20;
+tai_Consonnes[16] = 22;
+tai_Consonnes[17] = 23;
+tai_Consonnes[18] = 24;
+tai_Consonnes[19] = 26;
+i = 0;
+@"univers.oin" i_num_codes = 30 - 1;
+while (i < @"univers.oin" i_num_codes)
+{
+    len = 4;
+    @"univers.oin" ai_codes[i][0] = tai_Consonnes[MATH_RandInt(0, 20)];
+    @"univers.oin" ai_codes[i][1] = MATH_RandInt(31, 37);
+    @"univers.oin" ai_codes[i][2] = tai_Consonnes[MATH_RandInt(0, 20)];
+    @"univers.oin" ai_codes[i][3] = MATH_RandInt(31, 37);
+    @"univers.oin" ai_codes[i][4] = 0;
+    OBJ_TextGlobalSet(0 + i, "");
+    for (ti = 0; ti < len; ti++)
+    {
+        ti_char = @"univers.oin" ai_codes[i][ti];
+        if (ti_char <= 26)
+        {
+            ti_char += 64;
+        }
+        else
+        {
+            ti_char = 48 + (ti_char - 27);
+        }
+        OBJ_TextGlobalCharSet(0 + i, ti, ti_char);
+    }
+    OBJ_TextGlobalCharSet(0 + i, ti, 0);
+    i++;
+}
+for (ti_loop = 0; ti_loop < 5; ti_loop++)
+{
+    @"univers.oin" af_record_courses_perso[ti_loop] = 1000;
+}
+@"univers.oin" af_record_courses[0] = 59.3;
+@"univers.oin" af_record_courses[1] = 148;
+@"univers.oin" af_record_courses[2] = 70.3;
+@"univers.oin" af_record_courses[3] = 118.0;
+@"univers.oin" tmp_save_pour_pas_killer_les_[0] = 140646;
+if (2197 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2197);
+}
+if (2721 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2721);
+}
+if (2720 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2720);
+}
+if (126 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 126);
+}
+if (2783 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2783);
+}
+if (902 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 902);
+}

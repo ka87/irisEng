@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object o_BV = "SND_AmbianceManadger.gao";  // flags 0x2BFA; SND_AmbianceManadger.gao = 0x9E005EA9
+float f_delay = 0.6000000238418579;
+float f_delay_add_min;  // flags 0x3F80
+float f_delay_add_max;
+int i_SF_Stop = 2179;
+float f_delay_min;  // flags 0x2BFA
+float f_delay_max;
+int i_inout;

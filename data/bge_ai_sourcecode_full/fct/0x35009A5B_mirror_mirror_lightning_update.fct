@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_LodVisGet() == 0)
+{
+    i_do_not_destroy_sound = 1;
+    AI_Execute("mirror_mirror_lightning_off");  // mirror_mirror_lightning_off = 0x35009A5C
+    return;
+}
+c_current_color = COLOR_Blend(des_color_1, des_color_2, MATH_RandFloat(0, 1));
+if (i_ideclaire != -1)
+{
+    GFX_Setv(i_ideclaire, 2201, OBJ_PosGet());
+    GFX_Setv(i_ideclaire, 2200, v_destpos);
+    GFX_Seti(i_ideclaire, 2102, c_current_color);
+}
+if (i_idspark[0] != -1)
+{
+    GFX_Setv(i_idspark[0], 9200, OBJ_PosGet());
+    GFX_Setv(i_idspark[0], 9201, -v_dir);
+}
+if (i_idspark[1] != -1)
+{
+    GFX_Setv(i_idspark[1], 9200, v_destpos);
+    GFX_Setv(i_idspark[1], 9201, v_dir);
+}
+if (i_idhalo[0] != -1)
+{
+    GFX_Setv(i_idhalo[0], 21200, OBJ_PosGet());
+    GFX_Setf(i_idhalo[0], 21000, MATH_RandFloat(0.8, 1.2));
+    GFX_Seti(i_idhalo[0], 21101, c_current_color);
+}
+if (i_idhalo[1] != -1)
+{
+    GFX_Setv(i_idhalo[1], 21200, OBJ_PosGet() + des_v_offset);
+    GFX_Setf(i_idhalo[1], 21000, MATH_RandFloat(0.8, 1.2));
+    GFX_Seti(i_idhalo[1], 21101, c_current_color);
+}

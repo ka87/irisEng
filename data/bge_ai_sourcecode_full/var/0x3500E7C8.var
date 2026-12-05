@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_delai_fade_out = 1.0;  // flags 0x3FBB
+object des_perso_a_suivre = "Cine_PNJ_Boss_Avatar.gao";  // flags 0x8000; Cine_PNJ_Boss_Avatar.gao = 0x3500E621
+int des_i_nombre_rays = 8;
+float des_f_delai_fade_in = 0.75;  // flags 0x4120
+float des_f_size = 25.0;  // flags 0x3ECC
+int des_i_gmat_nb = 28;  // flags 0x3BA3
+float des_f_extraction = 10.0;
+float des_f_longueur_rays = 10.0;
+color des_c_color_ON_1 = 0x00FFFCFC;

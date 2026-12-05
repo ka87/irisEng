@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("PNJ_Robot_Dark_V701.gao", "PNJ_Robot_Dark_V702.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Robot_Dark_V701.gao = 0x9E006BBA; PNJ_Robot_Dark_V702.gao = 0x9E006BBF
+int des_i_SFlag = 3744;

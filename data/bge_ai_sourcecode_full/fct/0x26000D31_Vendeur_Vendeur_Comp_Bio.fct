@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_montre_fruit;
+object to_perso;
+int loop;
+
+ti_montre_fruit = 0;
+des_o_acteur_suividesyeux = 0;
+if (i_regarde_si_talk && i_talk_propose)
+{
+    des_o_acteur_suividesyeux = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    des_f_RT_vitesse_de_rotation = 0.1;
+    des_i_RT_flags = 0x80000000 + 65536;
+    ti_montre_fruit = 1;
+}
+else
+{
+    for (loop = 0; loop < 5; loop++)
+    {
+        to_perso = o_pos_acheteur[loop];
+        if (to_perso && @to_perso OBJ_CapaGet() == 0)
+        {
+            des_o_acteur_suividesyeux = to_perso;
+            des_f_RT_vitesse_de_rotation = 0.1;
+            des_i_RT_flags = 0x80000000 + 65536;
+            des_v_hauteur_cible = cvector(0, 0, 1.5);
+            ti_montre_fruit = 1;
+            break;
+        }
+    }
+}
+if (ACT_ActionFinished())
+{
+    if (ti_montre_fruit)
+    {
+        ACT_ActionSet(1);
+    }
+    else
+    {
+        ACT_ActionSet(0);
+    }
+}

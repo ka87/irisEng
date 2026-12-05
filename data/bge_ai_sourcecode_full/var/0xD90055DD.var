@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_look_interdit;
+object des_o_actor_zone1 = "EVT_caisse_contre_porte_1_5.gao";  // flags 0x3F80; EVT_caisse_contre_porte_1_5.gao = 0xD90055DC
+object des_o_actor_zone2 = "EVT_caisse_contre_porte_1_5.gao";  // EVT_caisse_contre_porte_1_5.gao = 0xD90055DC
+int des_i_ripley = 1;
+object des_o_actor_detec1 = "LD_OBJ_caisse_debout_D1S5.gao";  // LD_OBJ_caisse_debout_D1S5.gao = 0xD90055C9
+object des_o_actor_detec2 = "OBJ_1_5_big_porte02.gao";  // OBJ_1_5_big_porte02.gao = 0x16002853
+int des_i_inventaire_interdit;

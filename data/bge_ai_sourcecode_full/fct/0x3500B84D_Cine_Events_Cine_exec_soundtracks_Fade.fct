@@ -1,0 +1,116 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_track_to_fade;
+float tf_getDt;
+float tf_coeff_Fadergroup;
+
+ti_track_to_fade = OBJ_CapaGet();
+if (ti_track_to_fade & 8)
+{
+    if (f_temps_Fadergroup < 1)
+    {
+        f_temps_Fadergroup += TIME_GetDt();
+        tf_coeff_Fadergroup = MATH_FloatBlend(1, des_f_Fadergroup, f_temps_Fadergroup);
+        SND_EnableMute(11, 1);
+        SND_FaderGroupSet(11, tf_coeff_Fadergroup);
+    }
+    else
+    {
+        f_temps_Fadergroup = 1;
+    }
+}
+else
+{
+    if (f_temps_Fadergroup > 0)
+    {
+        f_temps_Fadergroup -= TIME_GetDt();
+        tf_coeff_Fadergroup = MATH_FloatBlend(1, des_f_Fadergroup, f_temps_Fadergroup);
+        SND_EnableMute(11, 1);
+        SND_FaderGroupSet(11, tf_coeff_Fadergroup);
+    }
+    else
+    {
+        f_temps_Fadergroup = 0;
+    }
+}
+if (ti_track_to_fade & 1)
+{
+    if (f_temps_fondu_1010)
+    {
+        tf_getDt = TIME_GetDt();
+        f_temps_fondu_1010 = MATH_FloatLimit(f_temps_fondu_1010 - tf_getDt, 0, 1);
+        SND_TrackSetf(1010, 3, f_temps_fondu_1010);
+        SND_TrackSeti(1010, 2, 1);
+    }
+    else
+    {
+        f_temps_fondu_1010 = 0;
+    }
+}
+else
+{
+    if (f_temps_fondu_1010 < 1)
+    {
+        tf_getDt = TIME_GetDt();
+        f_temps_fondu_1010 = MATH_FloatLimit(f_temps_fondu_1010 + tf_getDt, 0, 1);
+        if (f_temps_fondu_1010 == 1)
+        {
+            SND_TrackSeti(1010, 2, 0);
+        }
+        else
+        {
+            SND_TrackSetf(1010, 3, f_temps_fondu_1010);
+            SND_TrackSeti(1010, 2, 1);
+        }
+    }
+}
+if (ti_track_to_fade & 2)
+{
+    if (f_temps_fondu_1020)
+    {
+        tf_getDt = TIME_GetDt();
+        f_temps_fondu_1020 = MATH_FloatLimit(f_temps_fondu_1020 - tf_getDt, 0, 1);
+    }
+}
+else
+{
+    if (f_temps_fondu_1020 < 1)
+    {
+        tf_getDt = TIME_GetDt();
+        f_temps_fondu_1020 = MATH_FloatLimit(f_temps_fondu_1020 + tf_getDt, 0, 1);
+        if (f_temps_fondu_1020 == 1)
+        {
+            SND_TrackSeti(1020, 2, 0);
+        }
+        else
+        {
+            SND_TrackSetf(1020, 3, f_temps_fondu_1020);
+            SND_TrackSeti(1020, 2, 1);
+        }
+    }
+}
+if (ti_track_to_fade & 4)
+{
+    if (f_temps_fondu_1040)
+    {
+        tf_getDt = TIME_GetDt() * 2;
+        f_temps_fondu_1040 = MATH_FloatLimit(f_temps_fondu_1040 - tf_getDt, 0, 1);
+        SND_TrackSetf(1040, 3, f_temps_fondu_1040);
+        SND_TrackSeti(1040, 2, 1);
+        if (!f_temps_fondu_1040)
+        {
+            SND_TrackSeti(1040, 4, 1);
+        }
+    }
+}
+else
+{
+    if (!f_temps_fondu_1040)
+    {
+        OBJ_CapaSet(0, 4);
+        f_temps_fondu_1040 = 1;
+        SND_TrackSeti(1040, 2, 0);
+    }
+}

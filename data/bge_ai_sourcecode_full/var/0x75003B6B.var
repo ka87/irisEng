@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_f_epaisseur_faisceau = 2.0;  // flags 0x4B4B
+color des_color_1 = 0xFF31FFF2;  // flags 0x4947
+int des_i_decors = 1;  // flags 0x6E55
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x3F6B; SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFF31FFF2;  // flags 0x4965
+float f_snd_dist_nosound = 140.0;  // flags 0x1C36
+int des_i_numdest = 5;  // flags 0x1D37
+float des_f_radius = 2.0;  // flags 0x7D7D
+int des_i_generator = 1;  // flags 0x9D57
+int des_i_canreflect = 1;  // flags 0x5454
+int des_i_alone = 3;  // flags 0x4755
+int des_i_type = 1;  // flags 0xCDEC
+object des_ao_dest[20] = ("Recep_eclair01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xA795; Recep_eclair01.gao = 0x75003B67
+int des_i_spark = 3;

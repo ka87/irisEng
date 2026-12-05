@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nbre_coll;
+int ti_indice;
+object to_objets[15];
+message tm_msg;
+
+if (OBJ_CapaTest(256))
+{
+    if (!i_active)
+    {
+        ti_nbre_coll = COL_BVGetAllOverlaps(to_objets[0], 131072 + 16384, 0, 10 + 0);
+        if (ti_nbre_coll)
+        {
+            if (!des_i_destruction_ou_bloquage)
+            {
+                ti_indice = 0;
+                while (ti_indice < ti_nbre_coll)
+                {
+                    @to_objets[ti_indice] OBJ_Destroy();
+                    ti_indice++;
+                }
+                OBJ_Destroy();
+            }
+            else
+            {
+                if (des_i_destruction_ou_bloquage == 1)
+                {
+                    i_active = 1;
+                    ti_indice = 0;
+                    while (ti_indice < ti_nbre_coll)
+                    {
+                        @to_objets[ti_indice] OBJ_FlagInactiveSet(1);
+                        ti_indice++;
+                    }
+                }
+                else
+                {
+                    if (des_i_destruction_ou_bloquage == 2)
+                    {
+                        ti_indice = 0;
+                        while (ti_indice < ti_nbre_coll)
+                        {
+                            tm_msg.msg_id = 37;
+                            tm_msg.msg_sender = OBJ_Me();
+                            tm_msg.msg_gao = 0;
+                            tm_msg.msg_int1 = 6;
+                            tm_msg.msg_int2 = 0;
+                            tm_msg.msg_vec1 = @to_objets[ti_indice] OBJ_PosGet() - OBJ_PosGet();
+                            tm_msg.msg_vec2 = OBJ_PosGet();
+                            tm_msg.msg_float1 = 1000;
+                            tm_msg.msg_float2 = 1000;
+                            @to_objets[ti_indice] MSG_Send(tm_msg);
+                            ti_indice++;
+                        }
+                        TIME_Wait(0.016667);   // gold's constant; 1/60 rounded, not the nearest float
+                        OBJ_Destroy();
+                    }
+                }
+            }
+        }
+    }
+}
+else
+{
+    if (des_i_destruction_ou_bloquage == 1 && i_active)
+    {
+        i_active = 0;
+        ti_nbre_coll = COL_BVGetAllOverlaps(to_objets[0], 131072 + 16384, 0, 10 + 0);
+        if (ti_nbre_coll)
+        {
+            ti_indice = 0;
+            while (ti_indice < ti_nbre_coll)
+            {
+                @to_objets[ti_indice] OBJ_FlagInactiveSet(0);
+                ti_indice++;
+            }
+        }
+        OBJ_Destroy();
+    }
+}

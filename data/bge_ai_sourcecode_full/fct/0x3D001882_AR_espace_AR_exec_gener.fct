@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_pag;
+vector tv_temp;
+
+if (i_num_gros == 50)
+{
+    return;
+}
+SND_RequestPlay(2, -1);
+tv_temp = @des_o_objdup OBJ_PosGet();
+to_obj = @des_o_objdup OBJ_Duplicate(tv_temp);
+@to_obj OBJ_FlagInvisibleSet(0);
+@to_obj OBJ_FlagInactiveSet(0);
+@to_obj OBJ_ZoomSet(f_req_zoom);
+@to_obj OBJ_HierarchySet(OBJ_Me());
+to_pag = 0;
+if (!i_for_glace)
+{
+    to_pag = @des_o_pag OBJ_Duplicate(OBJ_PosGet());
+    @to_pag OBJ_HierarchySet(to_obj);
+    @to_pag OBJ_PagSetColor(des_c_colpag);
+    @to_pag OBJ_PagGeneratorFreqSet(1, 20);
+    @to_pag OBJ_SightGeneralSet(@des_o_pag OBJ_SightGet(), @des_o_pag OBJ_BankingGet());
+}
+ao_gros_obj[i_num_gros] = to_obj;
+ao_pag_obj[i_num_gros] = to_pag;
+i_sound_gros[i_num_gros] = SND_Request(3, 402653184);
+SND_FreqSet(i_sound_gros[i_num_gros], SND_FreqGet(i_sound_gros[i_num_gros]) * MATH_RandFloat(0.9, 1.1));
+@to_obj SND_PlayLooped(i_sound_gros[i_num_gros]);
+if (OBJ_SqrDist("_PJ_Enterprise.gao") < 3000 * 3000)  // _PJ_Enterprise.gao = 0x71003F3E
+{
+    tv_temp = @"_PJ_Enterprise.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Enterprise.gao = 0x71003F3E
+    v_speed_gros[i_num_gros] = MATH_VecNormalize(tv_temp);
+}
+else
+{
+    v_speed_gros[i_num_gros] = -OBJ_SightGet();
+}
+f_rand_tourne[i_num_gros] = MATH_RandFloat(-2, 2);
+i_num_gros++;

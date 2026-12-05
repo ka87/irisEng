@@ -1,0 +1,79 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+object to_camera;
+vector tv_pos;
+
+if (i_current_mode != 2)
+{
+    i_current_mode = 2;
+    f_time_start_mode = TIME_Get();
+    o_target = 0;
+    m_msg.msg_id = 16;
+    m_msg.msg_sender = OBJ_Me();
+    @des_o_dogfight_manager MSG_Send(m_msg);
+    OBJ_FlagInvisibleSet(1);
+    COL_ColMapActivationSet(0, -1);
+    COL_ColSetActivationSet(0, -1);
+}
+if (o_target)
+{
+    to_camera = VIEW_GetObject(0);
+    if (des_tourbillon && i_flag_je_suis_un_ennemi)
+    {
+        tv_pos = @des_tourbillon OBJ_PosGet();
+        tv_pos -= @des_tourbillon OBJ_SightGet() * MATH_RandFloat(0.0, 100.0);
+        tv_pos -= @des_tourbillon OBJ_HorizonGet() * MATH_RandFloat(0.0, 100.0);
+        tv_pos += @des_tourbillon OBJ_BankingGet() * MATH_RandFloat(150.0, 300.0);
+        OBJ_PosSet(tv_pos);
+        OBJ_SightGeneralSet(-@des_tourbillon OBJ_BankingGet(), cvector(0, 0, 1));
+    }
+    else
+    {
+        tv_pos = @to_camera OBJ_PosGet();
+        tv_pos -= @to_camera OBJ_SightGet() * MATH_RandFloat(100.0, 200.0);
+        tv_pos += @to_camera OBJ_HorizonGet() * MATH_RandFloat(-200.0, 200.0);
+        tv_pos.z = MATH_RandFloat(des_f_Z_min, des_f_Z_max);
+        OBJ_PosSet(tv_pos);
+        OBJ_BankingGeneralSet(@to_camera OBJ_PosGet() - OBJ_PosGet(), cvector(0, 0, 1));
+    }
+    OBJ_FlagInvisibleSet(0);
+    COL_ColMapActivationSet(-1, 0);
+    COL_ColSetActivationSet(-1, 0);
+    AI_TrackChange(1, "Twin_Ion_Engine_TIE_mode_flying");  // Twin_Ion_Engine_TIE_mode_flying = 0x7200205F
+    AI_CBAdd(OBJ_Me(), 2, "Twin_Ion_Engine_TIE_exec_afterrec");  // Twin_Ion_Engine_TIE_exec_afterrec = 0x72002069
+    AI_TrackCurChangeNow("Twin_Ion_Engine_TIE_reflex");  // Twin_Ion_Engine_TIE_reflex = 0x72002060
+    returntrack;
+}
+if (2789 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (!ti_val)
+{
+    f_time_start_mode = TIME_Get();
+}
+if (TIME_Elapsed(f_time_start_mode, 0.2))
+{
+    f_time_start_mode = TIME_Get();
+    m_msg.msg_id = 16;
+    m_msg.msg_sender = OBJ_Me();
+    @des_o_dogfight_manager MSG_Send(m_msg);
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 16)
+    {
+        o_target = m_msg.msg_gao;
+        i_laser_color = m_msg.msg_int1;
+        i_flag_je_suis_un_ennemi = m_msg.msg_int2;
+    }
+    m_msg = MSG_Get();
+}

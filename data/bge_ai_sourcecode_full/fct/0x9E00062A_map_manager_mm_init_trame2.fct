@@ -1,0 +1,146 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_sectorise_water;
+int ti_val;
+int ti_i;
+float tf_coef;
+float tf_waves_height_diff;
+vector tv_pos;
+object to_main_actor;
+object to_camera;
+
+to_main_actor = AI_MainActorGet(0);
+if (f_engine_speed != 1.0)
+{
+    @"GST_Global.gao" f_game_speed = f_engine_speed;  // GST_Global.gao = 0x710047BC
+}
+AI_Execute("map_manager_mm_exec_choc_sur_mat_speciale");  // map_manager_mm_exec_choc_sur_mat_speciale = 0x26000684
+AI_Execute("map_manager_mm_exec_carte_manager");  // map_manager_mm_exec_carte_manager = 0x26000686
+if (to_main_actor == @"univers.oin" Perso_ID_actor[9])  // univers.oin = 0x71003FF9
+{
+    SND_Setf(13, 680.0);
+}
+else
+{
+    SND_Setf(13, 340.0);
+}
+if (WTR_activation)
+{
+    ti_flag_sectorise_water = 0;
+    if (i_WTR_nb_zones)
+    {
+        for (ti_i = 0; ti_i < i_WTR_nb_zones; ti_i++)
+        {
+            if (@to_main_actor COL_Pivot_BVCollide(WTR_Zone[ti_i]))
+            {
+                WTR_Water_Height = @WTR_Zone[ti_i] OBJ_PosGet().z;
+                break;
+            }
+        }
+        if (ti_i == i_WTR_nb_zones)
+        {
+            ti_flag_sectorise_water = 1;
+            WTR_Water_Height = -100000000000000.0;
+        }
+    }
+    @"GST_Global.gao" f_eau_hauteurZ = WTR_Water_Height;  // GST_Global.gao = 0x710047BC
+    tf_waves_height_diff = 0.12 - WTR_Waves_Height;
+    tf_waves_height_diff /= 6.0;
+    if (tf_waves_height_diff < 0.0)
+    {
+        tf_waves_height_diff = 0.0;
+    }
+    if (2718 > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        f_WTR_Waves_Height = MATH_FloatMin(f_WTR_Waves_Height + (TIME_GetDt() * tf_waves_height_diff), 0.12);
+    }
+    else
+    {
+        f_WTR_Waves_Height = MATH_FloatMax(f_WTR_Waves_Height - (TIME_GetDt() * tf_waves_height_diff), WTR_Waves_Height);
+    }
+    if (@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+    {
+        return;
+    }
+    else
+    {
+        if (OBJ_FlagsControlGet() & 131072)
+        {
+            ti_flag_sectorise_water = 1;
+        }
+        else
+        {
+            if (des_acteur_eau && @des_acteur_eau OBJ_FlagsControlGet() & 131072)
+            {
+                ti_flag_sectorise_water = 1;
+            }
+        }
+    }
+    if (ti_flag_sectorise_water)
+    {
+        WTR_Enable(0);
+        if (des_acteur_eau && !i_WTR_nb_zones)
+        {
+            @des_acteur_eau OBJ_FlagInactiveSet(0);
+        }
+    }
+    else
+    {
+        if (OBJ_CapaTest(256))
+        {
+            if (des_acteur_eau)
+            {
+                @des_acteur_eau OBJ_FlagInvisibleSet(1);
+                @des_acteur_eau OBJ_FlagInactiveSet(1);
+            }
+            WTR_Enable(1);
+            WTR_SetF(4, WTR_Water_Height);
+            to_camera = VIEW_GetObject(0);
+            if (to_camera)
+            {
+                tv_pos = @to_camera OBJ_PosGet();
+                tf_coef = MATH_AbsFloat(tv_pos.z - WTR_Water_Height);
+                if (tf_coef > 50.0)
+                {
+                    tf_coef = MATH_FloatMin((tf_coef - 50.0) / 150.0, 1.0);
+                    tf_coef = 1.0 - tf_coef;
+                    if (tf_coef)
+                    {
+                        WTR_SetF(0, f_WTR_Waves_Height * tf_coef);
+                    }
+                    else
+                    {
+                        WTR_SetF(0, 0.0);
+                    }
+                }
+                else
+                {
+                    WTR_SetF(0, f_WTR_Waves_Height);
+                }
+            }
+        }
+        else
+        {
+            WTR_Enable(0);
+            if (des_acteur_eau && !i_WTR_nb_zones)
+            {
+                @des_acteur_eau OBJ_FlagInvisibleSet(0);
+                @des_acteur_eau OBJ_FlagInactiveSet(0);
+            }
+        }
+    }
+}
+if (i_disable_throttle_toggle)
+{
+    IO_SetControlSubmode(-3);
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_actor_zone1 = "TXT_helper_plaque_contre.gao";  // flags 0x0004; TXT_helper_plaque_contre.gao = 0xC100956C
+object des_o_actor_zone2 = "ZONE_occupation3_militaire.gao";  // flags 0xFFFF; ZONE_occupation3_militaire.gao = 0xC1002137
+private object des_ai_perso_localisation[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // flags 0x0003; _PJ_Militaire.gao = 0x7100596B
+save int des_ai_son_associe[5] = (4, 0, 0, 0, 0);  // flags 0x0016
+save private object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x0017; _PJ_Sally.gao = 0x71003F5A
+object des_o_actor_detec2 = "_PJ_Militaire.gao";  // flags 0xFFFF; _PJ_Militaire.gao = 0x7100596B
+text des_at_lignes_texte[5] = (text(2650807396, 27), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

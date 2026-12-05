@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(126);
+OBJ_FlagsIdentitySet(64, 0);
+AI_TrackCurChangeNow("Foule_Tag_ZDE_tit_go");  // Foule_Tag_ZDE_tit_go = 0x2600167E

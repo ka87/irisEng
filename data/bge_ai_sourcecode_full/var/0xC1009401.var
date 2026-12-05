@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object o_mdf_son1 = "SND_Musique_Entree@8a0c5f4.gao";  // flags 0x6F72; SND_Musique_Entree@8a0c5f4.gao = 0x8700128A
+object des_sally = "_PJ_Sally.gao";  // flags 0x7561; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (12818, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x5F66
+object des_pos_militaire = "ZONE_occupation_WP00.gao";  // flags 0x7300; ZONE_occupation_WP00.gao = 0xC1002092
+object des_targetdeplacement_entree_ = "ES_114_5_target_entree.gao";  // ES_114_5_target_entree.gao = 0xC1009400
+object des_targetdeplacement_sortie_ = "ES_114_5_target_sortie.gao";  // flags 0x5F72; ES_114_5_target_sortie.gao = 0xC10093FF
+int des_Carte_Etage = 2;  // flags 0x6F69
+object des_pos_camera = "CAM_ES5.gao";  // flags 0x5F6F; CAM_ES5.gao = 0xC1009BDD
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x616C; _PJ_Militaire.gao = 0x7100596B
+saveal reinit float des_distance_je_rend_le_contr = 2.0;  // flags 0x0066
+int des_numero_de_l_entree = 5;  // flags 0x5F65
+int des_vers_entree_numero = 5;  // flags 0x696C
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x5F69; _PJ_Sally.gao = 0x71003F5A
+float des_distance_je_change_de_map = 1.0;  // flags 0x705F
+int des_vers_map_numero = 118;

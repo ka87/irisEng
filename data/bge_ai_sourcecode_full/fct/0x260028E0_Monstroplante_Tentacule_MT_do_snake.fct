@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fadeoff;
+vector tv_axe;
+message tm_msg;
+object to_obj;
+int ti_i;
+int ti_nb_trames;
+float tf_trame_coef;
+vector tv_bone_sight;
+vector tv_new_bone_sight;
+vector tv_previous_bone_sight;
+vector tv_bone_banking;
+vector tv_previous_bone_banking;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_scale;
+vector tv_temp;
+float tf_dot_result;
+float tf_coef;
+float tf_dist;
+float tf_XZ_scale_val;
+vector tv_pos;
+vector tv_collide_point_to_bone;
+
+if (o_snap_actor)
+{
+    to_obj = ANI_CanalObjectGet(7);
+    tv_pos = @to_obj OBJ_PosGet();
+    if (i_peyj)
+    {
+        tv_pos -= @to_obj OBJ_BankingGet() * 0.5;
+        tv_pos += OBJ_BankingGet();
+        @o_snap_actor OBJ_PosSet(tv_pos);
+        @o_snap_actor OBJ_BankingGeneralSet(@to_obj OBJ_BankingGet(), -@to_obj OBJ_SightGet());
+    }
+    else
+    {
+        @o_snap_actor OBJ_PosSet(tv_pos + @to_obj OBJ_BankingGet());
+        @o_snap_actor OBJ_BankingGeneralSet(@to_obj OBJ_SightGet(), @to_obj OBJ_BankingGet());
+    }
+}

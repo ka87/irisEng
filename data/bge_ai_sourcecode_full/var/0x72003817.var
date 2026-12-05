@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 43 model variable(s)
+
+// declaration order: 30 36 37 41 8 1 4 26 42 9 43 12 20 5 16 14 13 21 11 15 6 38 18 22 7 23 31 27 19 32 33 10 24 39 25 34 17 28 29 2 35 3 40
+
+float des_f_time_transfert = 2.0;
+int des_WP_1_entree = 1;  // flags 0x000A
+object o_wp_1;
+object o_wp_1_colmap;
+int des_wp_1_mode_sortie = 1;  // flags 0x0002
+object o_wp_1_sortie_sally;  // flags 0x0008
+int des_wp_1_sortie_auto;  // flags 0x000A
+object o_wp_1_attente[5];  // flags 0x0008
+object o_wp_1_sortie[5];  // flags 0x0008
+int des_WP_2_entree = 1;  // flags 0x000A
+object o_wp_2;
+object o_wp_2_colmap;
+int des_wp_2_mode_sortie = 1;  // flags 0x0002
+object o_wp_2_sortie_sally;  // flags 0x0008
+int des_wp_2_sortie_auto;  // flags 0x000A
+object o_wp_2_attente[5];  // flags 0x0008
+object o_wp_2_sortie[5];  // flags 0x0008
+int des_GFX = 1;  // flags 0x0002
+float des_dist_sound_off = 15.0;
+private int i_current_mode = -1;
+private int i_companion_id;
+private int i_mode_phase;
+private int i_flag_force_sortie;
+private int i_mode_test_sortie;
+private int ai_companion_status[5];
+private float f_time_phase;
+private vector v_transfert_init_pos;
+private object o_companion;
+private object o_start_wp;
+private object o_dest_wp;
+private object o_colmap_wp;
+private object o_wp_sortie;
+private message m_msg;
+private int GFX_Particules = -1;
+private float f_time_GFX;
+private object o_down_wp;
+private object o_up_wp;
+private float f_GFX_wind_Z_speed;
+private float f_GFX_life_time;
+private int i_flag_particules_down;
+private int i_flag_particules_up;
+private int i_snd_loop = -1;
+private int i_snd_loop2 = -1;
+
+function track0 = "Ascenseur_Nazh_Asc_Nazh_init";  // Ascenseur_Nazh_Asc_Nazh_init = 0x72003815

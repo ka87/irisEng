@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.800000011920929;
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+int des_i_forcechaleur;
+int f_freq_additionnelle_pour_dep = -2000;
+int des_i_numdest = 5;
+int des_i_forcelum;
+int des_i_forceinerte = 2;
+int des_i_generator = 1;
+int des_i_canreflect = 1;
+int des_mouvement = 1;
+int des_i_type = 1;
+int des_i_forceelec = 2;
+object des_ao_dest[20] = ("OBJ_generateur02_D1S3_WP_end.gao", "OBJ_caisse_legere01_gen01_D1S3.gao", "OBJ_caisse_legere01_gen02_D1S3.gao", "OBJ_caisse_legere02_gen01_D1S3.gao", "OBJ_caisse_legere02_gen02_D1S3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_generateur02_D1S3_WP_end.gao = 0xD90054A6; OBJ_caisse_legere01_gen01_D1S3.gao = 0xD90054B0; OBJ_caisse_legere01_gen02_D1S3.gao = 0xD90054B5; OBJ_caisse_legere02_gen01_D1S3.gao = 0xD90054B6; OBJ_caisse_legere02_gen02_D1S3.gao = 0xD90054BB
+int des_i_spark = 2;

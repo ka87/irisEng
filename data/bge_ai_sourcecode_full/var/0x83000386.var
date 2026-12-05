@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_mode = 1;  // flags 0x7711
+object des_o_actor_sight = "Unnamed31.gao";  // flags 0x7727; Unnamed31.gao = 0x850010E1
+int des_i_cut_enter = 1;

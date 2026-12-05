@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_capa1 = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_i_blocage_joy = 1;
+int des_i_SPFlag_associe_faux = 2397;  // flags 0x0B56
+int des_i_ripley = 2;
+int des_i_specialFlag_test1 = 2397;

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_speed;
+
+if (f_cheat_speed == 1)
+{
+    tf_speed = f_game_speed;
+}
+else
+{
+    tf_speed = f_cheat_speed;
+}
+f_old_old_game_speed = f_old_game_speed;
+if (f_old_game_speed != tf_speed)
+{
+    TIME_SpeedFactorSet(tf_speed);
+    f_old_game_speed = tf_speed;
+}
+f_game_speed = 1;

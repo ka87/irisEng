@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float f_particules_Z = 112.0;  // flags 0xFCFC
+int des_fire_rotation;  // flags 0xFCFC
+float f_size_coef = 6.0;  // flags 0xFCFC
+function table_fonction[50] = ("SFX_explosion_sfx_effect3", nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc);  // flags 0xFCFC; SFX_explosion_sfx_effect3 = 0x7100F3AE
+int des_fire_smoke;  // flags 0xFCFC
+float f_speed_coef = 0.800000011920929;  // flags 0xFCFC
+int des_moving_sfx = 1;  // flags 0xFCFC
+int des_standard_color;  // flags 0xFCFC
+color table_color[5] = (0x00FFFFFF, 0x00C7BE38, 0x002B420B, 0x00000000, 0x00000000);

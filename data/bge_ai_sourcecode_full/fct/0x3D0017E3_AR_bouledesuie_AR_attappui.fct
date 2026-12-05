@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX_Del(i_idhalo);
+OBJ_FlagInvisibleSet(1);
+meta (!@des_o_inter OBJ_CapaTest(256))
+{
+}
+i_idhalo = GFX_Add(21);
+GFX_FlagSet(i_idhalo, 4, 1);
+GFX_MaterialSet(i_idhalo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(i_idhalo, 21000, 1);
+GFX_Setf(i_idhalo, 21002, 0.3);
+GFX_Seti(i_idhalo, 21101, 65423);
+GFX_Seti(i_idhalo, 21103, 1);
+f_time_pag = TIME_Get();
+@des_o_pag OBJ_PagGeneratorFreqSet(1, 100);
+if (des_o_pag1)
+{
+    @des_o_pag1 OBJ_PagGeneratorFreqSet(1, 100);
+}
+if (des_o_pag2)
+{
+    @des_o_pag2 OBJ_PagGeneratorFreqSet(1, 100);
+}
+if (des_o_pag3)
+{
+    @des_o_pag3 OBJ_PagGeneratorFreqSet(1, 100);
+}
+TIME_Wait(0.01);
+OBJ_FlagInvisibleSet(0);
+v_speed = OBJ_BankingGet() * 6;
+AI_TrackCurChange("AR_bouledesuie_AR_amuse");  // AR_bouledesuie_AR_amuse = 0x3D0017E9

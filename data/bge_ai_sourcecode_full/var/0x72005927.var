@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+private message m_msg;  // flags 0x0005
+
+function track0 = "Rocher_Rocher_init";  // Rocher_Rocher_init = 0x72005925

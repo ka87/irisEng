@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float i_sound_vol_min = 0.10000000149011612;
+float f_delai_min = 2.0;  // flags 0x0624
+float i_sound_vol_max = 0.15000000596046448;

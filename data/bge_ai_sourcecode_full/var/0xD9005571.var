@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_auto = 1;  // flags 0xFCFC
+int des_i_vala_allowed = 1;  // flags 0xFCBC
+int des_i_sally_text_index = 24;  // flags 0xFCFC
+float des_f_time_on = 0.10000000149011612;  // flags 0xFCFC
+float des_f_vala_angle = 90.0;  // flags 0xFCFC
+object des_o_actor_who_allow_it = "LD_OBJ_BNK_Interrupteur_ascext_D1S5.gao";  // flags 0xFCFC; LD_OBJ_BNK_Interrupteur_ascext_D1S5.gao = 0xD9005A28
+object des_o_ascenseur = "OBJ_1_5Asc_PlateForme.gao";  // flags 0xFCBC; OBJ_1_5Asc_PlateForme.gao = 0x1600281B
+object o_vala_visee = "LD_OBJ_BNK_Interrupteur_ascext_D1S5.gao";  // LD_OBJ_BNK_Interrupteur_ascext_D1S5.gao = 0xD9005A28

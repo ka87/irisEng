@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_distance;
+vector tv_distance_Z0;
+float tf_allowed;
+object to_bp;
+object to_obj;
+object to_comp;
+
+if (des_i_throw_allowed)
+{
+    tf_allowed = des_f_lance_angle / 180 * 3.141593;  // gold's constant; pi rounded, not the nearest float
+    DBG_RenderVector(@o_lance_visee OBJ_PosGet(), MATH_VecRotate(@o_lance_visee OBJ_SightGet(), cvector(0, 0, 1), tf_allowed) * 2, 255);
+    DBG_RenderVector(@o_lance_visee OBJ_PosGet(), MATH_VecRotate(@o_lance_visee OBJ_SightGet(), cvector(0, 0, 1), -tf_allowed) * 2, 255);
+    if (des_f_lance_distmin < @o_lance_visee OBJ_InVisCone(@"_PJ_Sally.gao" OBJ_PosGet(), MATH_Cos(tf_allowed), des_f_lance_distmax, 1))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        to_bp = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+        to_obj = OBJ_Me();
+        to_comp = AI_MainActorGet(1);
+        @to_bp g_float_130[@to_bp g_int_1A8] = 0;  // af_targetsoffsets[i_current_nb_of_target]
+        @to_bp g_object_DC[@to_bp g_int_1A8] = to_obj;  // ao_targets[i_current_nb_of_target]
+        @to_bp g_int_1A8++;  // i_current_nb_of_target
+        if (@to_comp OBJ_InVisCone(@o_lance_visee OBJ_PosGet(), 0.707107, des_f_lance_distmax, 0))  // gold's constant; sqrt(1/2) rounded, not the nearest float
+        {
+            if (1)
+            {
+                @to_bp g_object_0[@to_bp g_int_1A4] = OBJ_Me();  // ao_listofobjects[i_current_nb_of_object]
+                @to_bp g_int_58[@to_bp g_int_1A4] = 30;  // ai_listofpriority[i_current_nb_of_object]
+                @to_bp g_int_84[@to_bp g_int_1A4] = 4;  // ai_action[i_current_nb_of_object]
+                @to_bp g_int_2C[@to_bp g_int_1A4] = 0;  // ai_listofbutton[i_current_nb_of_object]
+                @to_bp g_object_B0[@to_bp g_int_1A4] = to_obj;  // ao_listoftargets[i_current_nb_of_object]
+                @to_bp g_int_1A4++;  // i_current_nb_of_object
+                @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+            }
+        }
+    }
+}

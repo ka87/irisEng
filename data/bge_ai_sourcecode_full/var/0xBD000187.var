@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float f_heure_finjour = 18.100000381469727;  // flags 0x42DC
+float f_far = 30.0;  // flags 0x42DC
+float f_heure_debjour = 6.099999904632568;

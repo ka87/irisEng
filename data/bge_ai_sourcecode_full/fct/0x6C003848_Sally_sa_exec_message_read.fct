@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message t_mes;
+message tm_expression_message_old;
+int ti_ind;
+
+i_rayjump_force = 0;
+message_contextuel_recu = 0;
+i_fight_cancel = 1;
+m_expression_message.msg_id = 0;
+msg_fight.msg_id = 0;
+msg_cinematique.msg_id = 0;
+msg_super_prio.msg_id = 0;
+i_message = MSG_GetCount();
+if (!i_message)
+{
+    return;
+}
+msg_fight = MSG_GetById(16);
+msg_cinematique = MSG_GetById(47);
+tm_expression_message_old = m_expression_message;
+m_expression_message = MSG_GetById(53);
+if (m_expression_message.msg_id == 53)
+{
+    if (m_expression_message.msg_int2 == -1)
+    {
+        i_expression_de_cinematique = 0;
+        m_expression_message.msg_id = 0;
+        i_expression_oldkit = -1;
+    }
+    else
+    {
+        i_expression_de_cinematique = 1;
+    }
+}
+else
+{
+    m_expression_message = tm_expression_message_old;
+}
+t_mes.msg_id = 0;
+am_recieved[0] = t_mes;
+am_recieved[1] = t_mes;
+am_recieved[2] = t_mes;
+am_recieved[3] = t_mes;
+t_mes = MSG_Get();
+while (t_mes.msg_id)
+{
+    if (t_mes.msg_id & 65535 == 37 && @"GST_Global.gao" i_freeze_joy)  // GST_Global.gao = 0x710047BC
+    {
+    }
+    else
+    {
+        ti_ind = t_mes.msg_id & ~65535 >> 16;
+        if (!am_recieved[ti_ind].msg_id || am_recieved[ti_ind].msg_float2 <= t_mes.msg_float2)
+        {
+            t_mes.msg_id = t_mes.msg_id & 65535;
+            am_recieved[ti_ind] = t_mes;
+        }
+    }
+    t_mes = MSG_Get();
+}

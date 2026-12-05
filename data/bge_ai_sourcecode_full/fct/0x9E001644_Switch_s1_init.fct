@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+int ti_indice;
+int ti_grid;
+
+if (des_i_vala_allowed)
+{
+    if (OBJ_CapaTest(16384))
+    {
+        GRID_CurrentSet(1);
+    }
+    else
+    {
+        GRID_CurrentSet(0);
+    }
+    ti_grid = GRID_CapaGet(OBJ_PosGet() + (OBJ_SightGet() * des_f_offset_vala));
+    if (ti_grid & 32)
+    {
+        DBG_TraceString("");
+        DBG_TraceString("Vala sur cet Inter est sur une case JAUNE");
+        DBG_TraceObject(OBJ_Me());
+        DBG_TraceString("");
+    }
+}
+if (des_generer_un_magnet)
+{
+    AI_Execute("Switch_s1_exec_magnet_gene");  // Switch_s1_exec_magnet_gene = 0x9E001B3C
+}
+if (des_enterprise_target)
+{
+    OBJ_FlagsTypeSet(8, 0);
+    local_int_C = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+    if (local_int_C == -1)
+    {
+        local_int_C = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+        if (local_int_C != -1)
+        {
+            @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" o_targets[local_int_C] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" v_targets_offset[local_int_C] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+i_actif = 0;
+f_time_actif = 0;
+OBJ_FlagsTypeSet(2, 0);
+OBJ_CustomBitsSet(0, -1);
+if (!des_o_target)
+{
+    des_o_target = OBJ_Me();
+}
+if (des_i_action_type_peyj != 255)
+{
+    ai_action[0] = 13 + 2816;
+}
+else
+{
+    ai_action[0] = 0;
+}
+if (des_i_action_type_mili != 255)
+{
+    ai_action[1] = 13 + 2816;
+}
+else
+{
+    ai_action[1] = 0;
+}
+c_base_constante = MAT_ConstantGet(1);
+c_off_constante = COLOR_SetRGBA(COLOR_GetR(c_base_constante) * 0.1, COLOR_GetG(c_base_constante) * 0.1, COLOR_GetB(c_base_constante) * 0.1, COLOR_GetA(c_base_constante));
+f_time_flash = -100000000000000.0;
+if (i_prio_action)
+{
+    i_prio_action = 3 - 1;
+}
+else
+{
+    i_prio_action = 5;
+}
+AI_TrackChange(1, "Switch_s1_set_action");  // Switch_s1_set_action = 0x9E001B40
+AI_TrackCurChange("Switch_s1_wait");  // Switch_s1_wait = 0x9E001B3E

@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_pos;
+
+@des_avatar OBJ_BankingGeneralSet(OBJ_SightGet(), cvector(0, 0, 1));
+@des_avatar COL_ColSetActivationSet(0, -1);
+@des_avatar COL_SwapToSpecific(1);
+@des_avatar COL_ZoneFlagSet(1, 8, 0);
+@des_avatar COL_ZoneSizeSet(1, cvector(1.0, 1.0, 1.0));
+@des_avatar COL_ZonePosSet(1, cvector(0.0, 0.0, 0.0));
+@des_avatar OBJ_FlagsTypeSet(2, 0);
+@des_avatar OBJ_FlagsIdentitySet(64 + 32768, 0);
+v_avatar_paf_pos = @des_avatar OBJ_PosGet();
+v_avatar_paf_sight = @des_avatar OBJ_SightGet();
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsTypeSet(2, 1);
+AI_TrackChange(3, "Jade_Sister_JS_exec_GFX_Fire");   // Jade_Sister_JS_exec_GFX_Fire; Jade_Sister_JS_exec_GFX_Fire = 0x72006015
+for (ti_i = 0; ti_i < 3; ti_i++)
+{
+    v_pick_pos[ti_i] = MATH_VecRotate(cvector(0.0, -3.0, 0.0), cvector(0, 0, 1), ti_i * (2.0 * 1.047198));   // gold's constant; pi/3 rounded, not the nearest float
+}
+i_nb_evil_peyj = ARR_ObjSearch(des_evil_peyj[0], 5, 0);
+if (i_nb_evil_peyj == -1)
+{
+    i_nb_evil_peyj = 5;
+}
+i_nb_evil_hh = ARR_ObjSearch(des_evil_hh[0], 5, 0);
+if (i_nb_evil_hh == -1)
+{
+    i_nb_evil_hh = 5;
+}
+o_peyj = @"univers.oin" Perso_ID_actor[0];  // univers.oin = 0x71003FF9
+WOR_CheckSetOrder(OBJ_Me(), o_peyj);
+AI_CBAdd(OBJ_Me(), 3, "Jade_Sister_JS_exec_set_peyj_pos");   // Jade_Sister_JS_exec_set_peyj_pos; Jade_Sister_JS_exec_set_peyj_pos = 0x72006073
+o_mili = @"univers.oin" Perso_ID_actor[1];  // univers.oin = 0x71003FF9
+WOR_CheckSetOrder(OBJ_Me(), o_mili);
+AI_CBAdd(OBJ_Me(), 3, "Jade_Sister_JS_exec_set_mili_pos");   // Jade_Sister_JS_exec_set_mili_pos; Jade_Sister_JS_exec_set_mili_pos = 0x72006074
+o_main_av_G = ANI_CanalObjectGet(3);
+o_main_av_D = ANI_CanalObjectGet(2);
+o_main_ar_G = ANI_CanalObjectGet(7);
+o_main_ar_D = ANI_CanalObjectGet(6);
+@o_rayon OBJ_MorphProgSet(0, 0.0);
+@o_rayon OBJ_MorphFactorSet(0, 0.0);
+tv_pos = @o_boss_old_pos OBJ_PosGet() - OBJ_PosGet();
+tv_pos -= MATH_VecDotProduct(tv_pos, OBJ_HorizonGet()) * OBJ_HorizonGet();
+tv_pos += OBJ_PosGet();
+@o_boss_old_pos OBJ_PosSet(tv_pos);
+WTR_Enable(0);
+f_delai_tempo = 2.0;
+AI_CBAdd(des_avatar, 0, "Jade_Sister_JS_exec_avatar_before_display");   // Jade_Sister_JS_exec_avatar_before_display; Jade_Sister_JS_exec_avatar_before_display = 0x72006139
+AI_CBAdd(des_avatar, 1, "Jade_Sister_JS_exec_avatar_after_display");   // Jade_Sister_JS_exec_avatar_after_display; Jade_Sister_JS_exec_avatar_after_display = 0x7200613A
+AI_TrackCurChangeNow("Jade_Sister_JS_phase_wait");   // Jade_Sister_JS_phase_wait; Jade_Sister_JS_phase_wait = 0x72005F14

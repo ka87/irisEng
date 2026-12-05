@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+private object WTR_Zone[5] = ("ZONE_eau.gao", "ZONE_eau2.gao", nobody, nobody, nobody);  // flags 0x0005; ZONE_eau.gao = 0x59002E22; ZONE_eau2.gao = 0x59002E23
+save private float SND_FX_Doppler = 0.20000000298023224;  // flags 0x001B
+reinit private int SND_stereo_souffle;
+reinit private float SND_FX_Pourcentage = 0.4000000059604645;  // flags 0x0027
+save reinit float WTR_Tiling = 0.03999999910593033;  // flags 0x0036
+save reinit float WTR_Speed = 0.4000000059604645;  // flags 0x003C
+saveal reinit int SND_FX_Mode = 3;  // flags 0x0068
+saveal reinit float WTR_Waves_Height = 0.07999999821186066;  // flags 0x006E
+save object des_perso_qui_centre_la_grill = 1;  // flags 0x0092
+reinit float sfx_contrast = 0.44999998807907104;  // flags 0x00A8
+save reinit float WTR_Water_Height = -1.5;  // flags 0x00B2
+int des_numero_de_l_entree = 8;

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_SPflags[15][10] = (2396, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2396, 3740, 3769, 0, 0, 0, 0, 0, 0, 0, 2396, 3740, 3769, 0, 0, 0, 0, 0, 0, 0, 2396, 3740, 3769, 0, 0, 0, 0, 0, 0, 0, 2396, 3740, 3769, 0, 0, 0, 0, 0, 0, 0, 2396, 3740, 3769, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object o_players_cine[15] = ("CINE_INTRO_ARAIGNEE.gao", "CINE_MORT_ARAIGNEE_EVENTS.gao", "CINE_MORT_KEHCK_EVENTS.gao", "CINE_BELUGA_LIBRE.gao", "CINE_ATTAQUE_ARMADA_DOMZ.gao", "CINE_AIDE_ARMADA_HILLYS.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // CINE_INTRO_ARAIGNEE.gao = 0x3500E544; CINE_MORT_ARAIGNEE_EVENTS.gao = 0x3500E52F; CINE_MORT_KEHCK_EVENTS.gao = 0x3500E568; CINE_BELUGA_LIBRE.gao = 0x3500E537; CINE_ATTAQUE_ARMADA_DOMZ.gao = 0x3500E538; CINE_AIDE_ARMADA_HILLYS.gao = 0x3500E539

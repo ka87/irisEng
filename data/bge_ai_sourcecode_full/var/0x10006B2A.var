@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int Mode = 1;  // flags 0x5F72
+float des_f_delai;  // flags 0x6900
+int SF_Desactivation = 3311;  // flags 0x5F6F
+int des_i_nbWps = 3;  // flags 0x6E61
+object des_o_tabWps[5] = ("A_POS_HH_Attente_00.gao", "A_POS_HH_Attente_01.gao", "A_POS_HH_Attente_02.gao", nobody, nobody);  // A_POS_HH_Attente_00.gao = 0x10006B14; A_POS_HH_Attente_01.gao = 0x10006B2C; A_POS_HH_Attente_02.gao = 0x10006B2D

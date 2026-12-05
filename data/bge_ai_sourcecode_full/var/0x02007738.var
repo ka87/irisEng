@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_mode = 1;  // flags 0x3E4C
+float des_f_trans_factor = 2.0;  // flags 0x3F80
+object des_o_actor_sight = "ES_226_8_vers_alpha3.gao";  // flags 0x05F1; ES_226_8_vers_alpha3.gao = 0x02007737
+int des_i_user_to_mario;  // flags 0x4000
+object des_o_actor_followed = "ES_226_8_vers_alpha3.gao";  // flags 0x3E19; ES_226_8_vers_alpha3.gao = 0x02007737
+int des_i_can_look;  // flags 0x0608
+int des_i_test_ground;

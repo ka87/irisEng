@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+
+tf_dist = des_f_dist_aileron - ((des_f_hauteur + WaterZDelta) * 0.5);
+v_pos_trace = OBJ_PosGet();
+v_pos_trace -= OBJ_SightGet() * tf_dist;

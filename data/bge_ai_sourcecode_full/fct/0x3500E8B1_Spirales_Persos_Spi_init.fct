@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_module;
+int ti_index;
+float tf_distance_cam;
+vector tv_pos_module;
+
+if (OBJ_CapaTest(256))
+{
+    if (!i_GFX_ON)
+    {
+        if (OBJ_CapaTest(512))
+        {
+            ANI_FrequencySet(0, 20);
+        }
+        else
+        {
+            ANI_FrequencySet(0, MATH_RandFloat(20, 40));
+        }
+        ti_index = 0;
+        des_f_size *= 0.5;
+        while (ti_index <= 29)
+        {
+            if (i_GFX_halos[ti_index] <= 1)
+            {
+                i_GFX_halos[ti_index] = GFX_Add(21);
+                GFX_FlagSet(i_GFX_halos[ti_index], 4, 1);
+                GFX_MaterialSet(i_GFX_halos[ti_index], des_o_gmat_gao, des_i_gmat_nb);
+                GFX_Seti(i_GFX_halos[ti_index], 21103, 1);
+                GFX_Setf(i_GFX_halos[ti_index], 21000, des_f_size * MATH_RandFloat(0.5, 1.5));
+                GFX_Seti(i_GFX_halos[ti_index], 21101, des_c_color_ON_1);
+                to_module = ANI_CanalObjectGet(ti_index);
+                if (to_module)
+                {
+                    tv_pos_module = @to_module OBJ_PosGet();
+                    tf_distance_cam = MATH_VecDistance(tv_pos_module, @"_PJ_Camera.gao" OBJ_PosGet()) * 0.75;  // _PJ_Camera.gao = 0x71003F56
+                    GFX_Setf(i_GFX_halos[ti_index], 21002, tf_distance_cam);
+                    GFX_Setv(i_GFX_halos[ti_index], 21200, tv_pos_module);
+                }
+            }
+            ti_index++;
+        }
+        i_GFX_ON = 1;
+    }
+}
+if (OBJ_FlagsControlGet() & 2097152)
+{
+    if (i_GFX_ON)
+    {
+        ti_index = 0;
+        while (ti_index <= 29)
+        {
+            if (i_GFX_halos[ti_index] >= -1)
+            {
+                GFX_Del(i_GFX_halos[ti_index]);
+                i_GFX_halos[ti_index] = -1;
+            }
+            ti_index++;
+        }
+        i_GFX_ON = 0;
+        OBJ_CapaSet(0, 256);
+        OBJ_Destroy();
+    }
+}

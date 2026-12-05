@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_pause_snd = "CINE_ADIEU_MR_HAHN.gao";  // CINE_ADIEU_MR_HAHN.gao = 0x3500ABF7
+int des_i_fric_a_donner = 3000;
+float des_f_temps;

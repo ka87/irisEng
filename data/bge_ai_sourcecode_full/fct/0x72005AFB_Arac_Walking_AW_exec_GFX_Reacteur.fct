@@ -1,0 +1,211 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_reacteur_off;
+int ti_i;
+float tf_dist;
+float tf_coef;
+vector tv_pos;
+vector tv_wind;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+ti_flag_reacteur_off = 0;
+if (OBJ_FlagsControlGet() & 2097152)
+{
+    ti_flag_reacteur_off = 1;
+}
+else
+{
+    if (i_current_mode == 2)
+    {
+        if (TIME_Elapsed(f_time_phase, 5.0))
+        {
+            if (i_mode_phase == 1)
+            {
+                ti_flag_reacteur_off = 1;
+            }
+            else
+            {
+                if (i_mode_phase == 3)
+                {
+                    ti_flag_reacteur_off = 1;
+                }
+                else
+                {
+                    if (i_mode_phase == 7)
+                    {
+                        ti_flag_reacteur_off = 1;
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (i_current_mode != 3)
+        {
+            ti_flag_reacteur_off = 1;
+        }
+    }
+}
+if (ti_flag_reacteur_off)
+{
+    if (GFX_Reacteur != -1)
+    {
+        GFX_Seti(GFX_Reacteur, 13106, 0);
+        GFX_Reacteur = -1;
+    }
+    if (i_current_mode == 2)
+    {
+        for (ti_i = 0; ti_i < 3; ti_i++)
+        {
+            if (ti_i < 3 - (i_nb_hit / 10))
+            {
+                if (GFX_Eyes[ti_i] == -1)
+                {
+                    GFX_Eyes[ti_i] = GFX_Add(21);
+                    GFX_FlagSet(GFX_Eyes[ti_i], 4, 1);
+                    GFX_MaterialSet(GFX_Eyes[ti_i], "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+                    GFX_Seti(GFX_Eyes[ti_i], 21101, 0xFF0000FF);
+                    GFX_Seti(GFX_Eyes[ti_i], 21104, 3);
+                    GFX_Setf(GFX_Eyes[ti_i], 21006, 0);
+                    GFX_Setf(GFX_Eyes[ti_i], 21004, 20.0);
+                    GFX_Setf(GFX_Eyes[ti_i], 21002, 0.0);
+                    GFX_Setf(GFX_Eyes[ti_i], 21003, 0.0);
+                    GFX_Seti(GFX_Eyes[ti_i], 21100, 4);
+                    GFX_Setf(GFX_Eyes[ti_i], 21000, 20.0);
+                }
+                tv_pos = OBJ_PosGet();
+                tv_pos -= OBJ_BankingGet() * 55.0;
+                tv_pos += MATH_VecRotate(@o_bouclier OBJ_SightGet(), OBJ_BankingGet(), ti_i * (2.0 * 1.047198)) * 11.0;   // gold's constant; pi/3 rounded, not the nearest float
+                GFX_Setv(GFX_Eyes[ti_i], 21200, tv_pos);
+                GFX_Setv(GFX_Eyes[ti_i], 21201, -OBJ_BankingGet());
+            }
+            else
+            {
+                if (GFX_Eyes[ti_i] != -1)
+                {
+                    GFX_Del(GFX_Eyes[ti_i]);
+                    GFX_Eyes[ti_i] = -1;
+                }
+            }
+        }
+    }
+}
+else
+{
+    if (GFX_Eyes[0] != -1)
+    {
+        for (ti_i = 0; ti_i < 3; ti_i++)
+        {
+            GFX_Del(GFX_Eyes[ti_i]);
+            GFX_Eyes[ti_i] = -1;
+        }
+    }
+    tv_pos = OBJ_PosGet();
+    tv_pos -= OBJ_BankingGet() * 50.0;
+    if (o_chute_wp && tv_pos.z < @o_chute_wp OBJ_PosGet().z)
+    {
+        if (GFX_Reacteur != -1)
+        {
+            GFX_Seti(GFX_Reacteur, 13106, 0);
+            GFX_Reacteur = GFX_Add(13);
+            GFX_Seti(GFX_Reacteur, 13100, 200);
+            GFX_Seti(GFX_Reacteur, 13106, 200);
+            GFX_MaterialSet(GFX_Reacteur, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+            GFX_Seti(GFX_Reacteur, 13101, 8);
+            GFX_Seti(GFX_Reacteur, 13110, 9);
+            GFX_Seti(GFX_Reacteur, 13111, 10);
+            GFX_Seti(GFX_Reacteur, 13112, 8);
+            GFX_Setf(GFX_Reacteur, 13003, 0.5);
+            GFX_Setf(GFX_Reacteur, 13004, 1.0);
+            GFX_Seti(GFX_Reacteur, 13103, 1077952576);
+            GFX_Seti(GFX_Reacteur, 13104, 0x80808080);
+            GFX_Seti(GFX_Reacteur, 13105, 0);
+            GFX_Seti(GFX_Reacteur, 13107, 0);
+            GFX_Setf(GFX_Reacteur, 13000, 8.0);
+            GFX_Setf(GFX_Reacteur, 13001, 12.0);
+            GFX_Setf(GFX_Reacteur, 13002, 0.0001);
+            GFX_Setf(GFX_Reacteur, 13008, 0.005);
+            GFX_Setv(GFX_Reacteur, 13203, cvector(0.01, 0.01, 0.01));
+            GFX_FlagSet(GFX_Reacteur, 0, 1);
+            GFX_FlagSet(GFX_Reacteur, 2, 1);
+            GFX_Setf(GFX_Reacteur, 13012, 0.5);
+            GFX_Setf(GFX_Reacteur, 13009, 100.0);
+            GFX_Setf(GFX_Reacteur, 13010, 300.0);
+            GFX_Setf(GFX_Reacteur, 13005, 20.0);
+            GFX_Setf(GFX_Reacteur, 13006, 40.0);
+            GFX_Setv(GFX_Reacteur, 13201, cvector(-100.0, -100.0, 20.0));
+            GFX_Setv(GFX_Reacteur, 13202, cvector(100.0, 100.0, 20.0));
+            GFX_Setv(GFX_Reacteur, 13204, cvector(0, 0, 0));
+            GFX_Setv(GFX_Reacteur, 13200, tv_pos);
+            GFX_Setv(GFX_Reacteur, 13207, OBJ_HorizonGet() * 30.0);
+            GFX_Setv(GFX_Reacteur, 13208, OBJ_SightGet() * 30.0);
+        }
+        GFX_Reacteur = -1;
+        return;
+    }
+    if (GFX_Reacteur == -1)
+    {
+        GFX_Reacteur = GFX_Add(13);
+        GFX_Seti(GFX_Reacteur, 13100, 200);
+        GFX_Seti(GFX_Reacteur, 13106, 50000000000);   // gold's immediate is the low 32 bits of this decimal
+        GFX_MaterialSet(GFX_Reacteur, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Reacteur, 13101, 8);
+        GFX_Seti(GFX_Reacteur, 13110, 9);
+        GFX_Seti(GFX_Reacteur, 13111, 10);
+        GFX_Seti(GFX_Reacteur, 13112, 8);
+        GFX_Setf(GFX_Reacteur, 13003, 0.15);
+        GFX_Setf(GFX_Reacteur, 13004, 0.45);
+        GFX_Seti(GFX_Reacteur, 13105, 0);
+        GFX_Seti(GFX_Reacteur, 13107, 0);
+        GFX_Setf(GFX_Reacteur, 13000, -4.0);
+        GFX_Setf(GFX_Reacteur, 13001, -2.0);
+        GFX_Setf(GFX_Reacteur, 13002, 0.0001);
+        GFX_Setf(GFX_Reacteur, 13008, 0.005);
+        GFX_Setv(GFX_Reacteur, 13203, cvector(0.01, 0.01, 0.01));
+        GFX_FlagSet(GFX_Reacteur, 0, 1);
+        GFX_FlagSet(GFX_Reacteur, 2, 1);
+        GFX_Setf(GFX_Reacteur, 13012, 0.5);
+        GFX_Setf(GFX_Reacteur, 13005, 10.0);
+        GFX_Setf(GFX_Reacteur, 13006, 12.0);
+    }
+    tf_coef = i_mode_phase;
+    tf_coef /= 6.0;
+    GFX_Seti(GFX_Reacteur, 13103, COLOR_Blend(0xFF604020, 0x800037B2, tf_coef));
+    GFX_Seti(GFX_Reacteur, 13104, COLOR_Blend(0x80604020, 0x800037B2, tf_coef));
+    tv_point_A = -OBJ_BankingGet() * 200.0;
+    tv_point_B = tv_point_A;
+    tv_vol_min = cvector(5.0, 5.0, 5.0);
+    tv_point_A -= tv_vol_min;
+    tv_point_B += tv_vol_min;
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_Reacteur, 13201, tv_vol_min);
+    GFX_Setv(GFX_Reacteur, 13202, tv_vol_max);
+    if (TIME_Elapsed(f_time_real_paf, 2.0))
+    {
+        tv_wind = v_speed * MATH_FloatMin(f_speed / 400.0, 1.0);
+        GFX_Setf(GFX_Reacteur, 13009, 200.0);
+        GFX_Setf(GFX_Reacteur, 13010, 400.0);
+    }
+    else
+    {
+        tf_coef = TIME_Get() - f_time_real_paf / 2.0;
+        tv_wind = v_speed * MATH_FloatMin(tf_coef * (f_speed / 400.0), 1.0);
+        GFX_Setf(GFX_Reacteur, 13009, 600.0 - (tf_coef * 400.0));
+        GFX_Setf(GFX_Reacteur, 13010, 1200.0 - (tf_coef * 800.0));
+    }
+    GFX_Setv(GFX_Reacteur, 13204, tv_wind);
+    GFX_Setv(GFX_Reacteur, 13200, tv_pos - (tv_wind * TIME_GetDt()));
+    GFX_Setv(GFX_Reacteur, 13207, OBJ_HorizonGet() * 15.0);
+    GFX_Setv(GFX_Reacteur, 13208, OBJ_SightGet() * 15.0);
+    if (o_chute_wp)
+    {
+        GFX_Setf(GFX_Reacteur, 13011, @o_chute_wp OBJ_PosGet().z);
+    }
+}

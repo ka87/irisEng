@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object Sally_pos_et_orientation = "ZONE_SortieIN.gao";  // ZONE_SortieIN.gao = 0x59002AF5

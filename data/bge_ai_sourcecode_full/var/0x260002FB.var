@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+// declaration order: 2 1
+
+int SF_musiqua[6];
+private int musica_current = -1;
+
+function track2 = "SND_Discoteca_SND_play";  // SND_Discoteca_SND_play = 0x260002FA

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_acteur_a_flasher[5] = ("PNJ_garde_A1.gao", nobody, nobody, nobody, nobody);  // flags 0x6100; PNJ_garde_A1.gao = 0xC100DD88
+int des_capa_a_tester = 256;  // flags 0x6F00
+int des_i_point_de_vie = 10;  // flags 0x5F66
+object des_o_acteur_a_repousser[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // flags 0x746E; _PJ_Sally.gao = 0x71003F5A
+float des_f_largeur = 2.819999933242798;

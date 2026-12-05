@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_destruction_ou_bloquage;  // flags 0x0002
+private int i_active;  // flags 0x0003
+
+function track2 = "Elimine_Acteurs_Generes_Eag_init";  // Elimine_Acteurs_Generes_Eag_init = 0x3500A3C6

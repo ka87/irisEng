@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_unused1;
+vector tv_unused2;
+vector tv_unused3;
+vector tv_unused4;
+int ti_unused1;
+int ti_unused2;
+float tf_e;
+
+@"univers.oin" Perso_ID_Energie_courante[8] = MATH_FloatMax(@"univers.oin" Perso_ID_Energie_courante[8] - i_paf_force_du_coup, 0);  // univers.oin = 0x71003FF9
+i_paf_force_du_coup = 0;
+if (@"univers.oin" Perso_ID_Energie_courante[8] == 0)  // univers.oin = 0x71003FF9
+{
+    AI_TrackChange(2, "Sally_sa_mort");  // Sally_sa_mort = 0x7100DF89
+    returntrack;
+}
+if (TIME_Elapsed(f_t, 1.5))
+{
+    tf_e = @"univers.oin" Perso_ID_Energie_courante[8];  // univers.oin = 0x71003FF9
+    if (tf_e <= 20.0)
+    {
+        if (TIME_Elapsed(f_t, (tf_e / 20.0) + 1.0))
+        {
+            f_t = TIME_Get();
+            IO_PafSet(150.0 - (tf_e * 5.0), 4);
+        }
+    }
+}

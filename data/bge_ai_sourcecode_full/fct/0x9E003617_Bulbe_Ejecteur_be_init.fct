@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+vector tv_pos;
+vector tv_offset;
+
+@des_o_bulbe_1 OBJ_RestoreInitMatrix();
+@des_o_bulbe_2 OBJ_RestoreInitMatrix();
+AI_PrioritySet(128);
+OBJ_FlagsIdentitySet(32768, 0);
+tv_offset = cvector(0, 0, des_f_offset);
+@des_o_bulbe_1 OBJ_FlagsIdentitySet(32768, 0);
+tv_pos = @des_o_bulbe_1 OBJ_PosGet();
+v_pos_1_lim_max = tv_pos;
+v_pos_1_lim_min = tv_pos - tv_offset;
+i_b1_lvl = 1;
+@des_o_bulbe_1 OBJ_PosSet(@des_o_bulbe_1 OBJ_PosGet());
+@des_o_bulbe_1 DYN_On();
+@des_o_bulbe_2 OBJ_FlagsIdentitySet(32768, 0);
+tv_pos = @des_o_bulbe_2 OBJ_PosGet();
+v_pos_2_lim_max = tv_pos;
+v_pos_2_lim_min = tv_pos - tv_offset;
+i_b2_lvl = 0;
+@des_o_bulbe_2 OBJ_PosSet(@des_o_bulbe_2 OBJ_PosGet() - tv_offset);
+@des_o_bulbe_2 DYN_On();
+ti_ind = 0;
+while (ti_ind < 2)
+{
+    if (!des_ao_ejecteurs[ti_ind])
+    {
+        i_nb_special_actor = ti_ind;
+        break;
+    }
+    ti_ind++;
+}
+if (des_o_aiguille)
+{
+    f_aiguille_angle = 1;
+    des_f_aiguille_angle *= 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+    @des_o_aiguille OBJ_RestoreInitMatrix();
+    @des_o_aiguille OBJ_RotateLocalY(f_aiguille_angle * des_f_aiguille_angle);
+}
+if (o_colmap_anti_saut_b1)
+{
+    @o_colmap_anti_saut_b1 COL_ColMapActivationSet(0, -1);
+    @o_colmap_anti_saut_b2 COL_ColMapActivationSet(0, -1);
+}
+AI_TrackCurChange("Bulbe_Ejecteur_be_wait");  // Bulbe_Ejecteur_be_wait = 0x9E003618

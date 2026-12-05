@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_Z_min;
+float tf_Z_max;
+vector tv_pos;
+
+if (o_afterblend_gao && !(@o_afterblend_gao OBJ_FlagsControlGet() & (0x20000 | 0x200000)))
+{
+    returntrack;
+}
+if (f_time_start)
+{
+    XMEN_SetSize(0, -1, des_XMEN_width);
+    if (o_afterblend_gao)
+    {
+        AI_CBDel(o_afterblend_gao, 3, "SFX_XMEN_SFX_XMEN_afterblend_init");  // SFX_XMEN_SFX_XMEN_afterblend_init = 0x72005559
+        o_afterblend_gao = 0;
+    }
+    AI_CBDel(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_init");  // SFX_XMEN_SFX_XMEN_afterrec_init = 0x72005558
+    o_afterrec_gao = 0;
+    AI_Execute("SFX_XMEN_SFX_XMEN_set_moving_function");  // SFX_XMEN_SFX_XMEN_set_moving_function = 0x7200555A
+}
+else
+{
+    if (des_rand_BV_start_pos)
+    {
+        tv_pos = @o_bone BV_RandomPosGet(0);
+        if (des_digitalisation_delay)
+        {
+            tf_Z_min = @o_bone BV_MinGet().z;
+            tf_Z_max = @o_bone BV_MaxGet().z;
+            tv_pos.z = @o_bone OBJ_PosGet().z;
+            tv_pos.z += MATH_FloatBlend(tf_Z_max, tf_Z_min, f_Z_coef);
+        }
+    }
+    else
+    {
+        tv_pos = @o_bone OBJ_PosGet();
+        tv_pos += @o_bone MATH_VecLocalToGlobal(des_start_bone_offset);
+    }
+    OBJ_PosSet(tv_pos);
+    f_time_start = TIME_Get();
+    XMEN_SetSize(0, -1, 0.0);
+    XMEN_OnOff(0, 1);
+    OBJ_FlagInvisibleSet(0);
+}
+AI_Execute("SFX_XMEN_SFX_XMEN_exec_GFX_Halo");  // SFX_XMEN_SFX_XMEN_exec_GFX_Halo = 0x7200556E

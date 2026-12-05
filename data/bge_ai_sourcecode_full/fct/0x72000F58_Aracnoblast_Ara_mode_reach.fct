@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_dest_sight;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    i_flag_shoot = 0;
+}
+if (i_link_capa & 128)
+{
+    o_next_wp = WAY_WPNearestOfOBJ(n_net, 128, 0, 0);
+    i_my_pos_wp_index = ARR_ObjSearch(ao_wp_tab[0], 60, o_next_wp);
+    if (i_aircraft_pos_wp_index + 1 < i_my_pos_wp_index)
+    {
+        i_jump_pos_wp_index = 0;
+        AI_TrackCurChangeNow("Aracnoblast_Ara_mode_jump");  // Aracnoblast_Ara_mode_jump = 0x720011E0
+    }
+    else
+    {
+        if (f_me_to_aircraft_net_dist < des_f_dist_min)
+        {
+            AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_wp");  // Aracnoblast_Ara_mode_stop_wp = 0x720011DE
+        }
+    }
+}
+if (f_me_to_aircraft_net_dist > 0 && (TIME_Elapsed(f_time_paf, 1) && (i_aircraft_pos_wp_index == i_my_pos_wp_index && MATH_VecDotProduct(@des_o_aircraft DYN_SpeedGetVector(), v_aircraft_axe) > 5)))
+{
+    AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_here");  // Aracnoblast_Ara_mode_stop_here = 0x720011DF
+}
+if (!i_my_pos_wp_index && f_me_to_aircraft_net_dist < des_f_dist_min)
+{
+    o_next_wp = ao_wp_tab[i_my_pos_wp_index];
+    AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_wp");  // Aracnoblast_Ara_mode_stop_wp = 0x720011DE
+}
+else
+{
+    if (f_me_to_aircraft_net_dist < des_f_dist_min || !TIME_Elapsed(f_time_paf, 1))
+    {
+        o_next_wp = ao_wp_tab[i_my_pos_wp_index];
+    }
+    else
+    {
+        o_next_wp = ao_wp_tab[i_my_pos_wp_index + 1];
+        if (@o_next_wp OBJ_CapaTest(256))
+        {
+            o_next_wp = ao_wp_tab[i_my_pos_wp_index];
+            AI_TrackCurChangeNow("Aracnoblast_Ara_mode_stop_wp");  // Aracnoblast_Ara_mode_stop_wp = 0x720011DE
+        }
+        if (f_me_to_aircraft_net_dist >= des_f_dist_min && f_me_to_aircraft_net_dist < des_f_dist_max)
+        {
+            AI_TrackCurChangeNow("Aracnoblast_Ara_mode_interception");  // Aracnoblast_Ara_mode_interception = 0x72000F6A
+        }
+    }
+}
+tv_dest_sight = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetHorzNormalize(tv_dest_sight);
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_dest_sight, 8 * TIME_GetDt()), cvector(0, 0, 1));
+if (MATH_VecDotProduct(OBJ_SightGet(), tv_dest_sight) > 0.996195)  // gold's constant; cos 5 degrees rounded, not the nearest float
+{
+    ACT_ActionSet(1);
+}

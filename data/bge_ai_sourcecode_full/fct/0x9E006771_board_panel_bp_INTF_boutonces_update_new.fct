@@ -1,0 +1,366 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int sf;
+int ti_indice;
+int ti_C;
+int ti_T;
+int ti_X;
+int ti_O;
+int ti_SF;
+int ti_Effect;
+int ti_10;
+int ti_alpha;
+int ti_color;
+
+if (699 > 0)
+{
+    sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 699);  // univers.oin = 0x71003FF9
+}
+else
+{
+    sf = 0;
+}
+if (sf && !@"GST_Global.gao" o_acteur_cine_actif && !@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128) && (!@"GST_AffichageTexte.gao" i_affiche || @"GST_AffichageTexte.gao" i_txt_empty) && !@"univers.oin" i_course_ON && !@"GST_Fight_Manager.gao" i_Evil_NbActor)  // GST_Global.gao = 0x710047BC; _PJ_Camera_Speciale.gao = 0x9E0007E2; GST_AffichageTexte.gao = 0x7100E7AC; univers.oin = 0x71003FF9; GST_Fight_Manager.gao = 0x9E002FFA
+{
+    OBJ_TextFlagSet(27, 26);
+    if (i_look_aircraft || i_look_enterprise)
+    {
+        OBJ_TextPivotSet(27, cvector(0.95, 0.75, 0));
+    }
+    else
+    {
+        OBJ_TextPivotSet(27, cvector(0.95, 0.85, 0));
+    }
+}
+else
+{
+    OBJ_TextFlagSet(27, 1050);
+}
+if (Gen_Show)
+{
+    OBJ_TextFlagSet(0, OBJ_TextFlagGet(0) & ~1024);
+    OBJ_TextFlagSet(3, OBJ_TextFlagGet(3) & ~1024);
+    OBJ_TextFlagSet(31, OBJ_TextFlagGet(31) & ~1024);
+}
+else
+{
+    if (Gen_OldShow)
+    {
+        OBJ_TextFlagSet(0, OBJ_TextFlagGet(0) | 1024);
+        OBJ_TextFlagSet(3, OBJ_TextFlagGet(3) | 1024);
+        OBJ_TextFlagSet(31, OBJ_TextFlagGet(31) | 1024);
+        OBJ_TextColorSet(25, 0, -1, 0);
+        OBJ_TextColorSet(24, 0, -1, 0);
+        OBJ_TextColorSet(26, 0, -1, 0);
+    }
+    OBJ_TextFlagSet(27, 1050);
+    Gen_OldShow = Gen_Show;
+    return;
+}
+Gen_OldShow = Gen_Show;
+Interface_Afficher_T = 0;
+if (@"univers.oin" Perso_ID_Companion != -1)  // univers.oin = 0x71003FF9
+{
+    if (!TIME_Elapsed(f_joje_fade_time[2], 2.5) || (@"_PJ_Sally.gao" i_fight_on && @"GST_Fight_Manager.gao" ao_Good_Actor[@"univers.oin" Perso_ID_Companion]))  // _PJ_Sally.gao = 0x71003F5A; GST_Fight_Manager.gao = 0x9E002FFA; univers.oin = 0x71003FF9
+    {
+        Interface_Afficher_T = 2;
+        Boutonces_FriendCurAction = -1;
+        OBJ_TextSet(24, "");
+    }
+}
+Boutonces_FriendBeforeEffect = Boutonces_FriendBeforeEffect - 1;
+Boutonces_FriendActionNeeded = -1;
+if (o_acteur_pointe)
+{
+    if (i_acteur_pointe_visible)
+    {
+        if (o_contextuel_object)
+        {
+            if ((@"univers.oin" Perso_ID_Companion != -1 && @"univers.oin" Perso_ID_status[@"univers.oin" Perso_ID_Companion] != 3) || i_acteur_pointe_text == 26)  // univers.oin = 0x71003FF9
+            {
+                Interface_Afficher_T = 2;
+                i_acteur_pointe_text = i_acteur_pointe_text & 255;
+                Boutonces_FriendActionNeeded = i_acteur_pointe_text;
+                if (Boutonces_FriendActionNeeded != Boutonces_FriendCurAction)
+                {
+                    Boutonces_FriendCurAction = Boutonces_FriendActionNeeded;
+                    OBJ_TextSet(24, at_actions[Boutonces_FriendActionNeeded]);
+                    OBJ_TextInsert(24, -1, " \\O1\\\\p16\\3");
+                    OBJ_TextPivotSet(24, cvector(0.93, 0.31, 5));
+                    OBJ_TextFlagSet(24, 6);
+                    OBJ_TextSizeSet(24, 0, -1, cvector(-1, 0, 0));
+                    if (Boutonces_FriendBeforeEffect <= 0)
+                    {
+                        OBJ_TextEffectSeti(1, -1, 24);
+                        ti_Effect = OBJ_TextEffectAdd(12, 24, 0, -1);
+                        OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+                        OBJ_TextEffectSetf(ti_Effect, 1151, 2);
+                    }
+                }
+                Boutonces_FriendBeforeEffect = 10;
+            }
+        }
+    }
+}
+if (Interface_Afficher_T == 2)
+{
+    Interface_Time_fade_OFF_T = TIME_Get();
+    i_button_swap_fadeT += (TIME_GetDt() * 1000);
+    ti_alpha = MATH_FloatBlend(0, 255, f_INTF_alfa);
+    if (i_button_swap_fadeT > ti_alpha)
+    {
+        i_button_swap_fadeT = ti_alpha;
+    }
+}
+else
+{
+    if (!TIME_Elapsed(Interface_Time_fade_OFF_T, 0.2))
+    {
+        Interface_Afficher_T = 1;
+        Boutonces_FriendCurAction = -1;
+    }
+    else
+    {
+        i_button_swap_fadeT -= (TIME_GetDt() * 1000);
+        if (i_button_swap_fadeT < 0)
+        {
+            i_button_swap_fadeT = 0;
+            Interface_Afficher_T = 0;
+        }
+        else
+        {
+            Interface_Afficher_T = 1;
+        }
+    }
+}
+if (i_button_swap_fadeT)
+{
+    OBJ_TextColorSet(24, 0, -1, COLOR_SetRGBA(i_button_swap_fadeT, i_button_swap_fadeT, i_button_swap_fadeT, i_button_swap_fadeT));
+}
+else
+{
+    OBJ_TextSet(24, "");
+}
+i_new_action = 0;
+Interface_Afficher_X = 0;
+Boutonces_ActionBeforeEffect = Boutonces_ActionBeforeEffect - 1;
+if (o_sally_contextuel)
+{
+    if (i_sally_action != -10)
+    {
+        Interface_Afficher_X = 2;
+        Boutonces_ActionNeeded = i_sally_action;
+        if (Boutonces_ActionNeeded != Boutonces_CurAction)
+        {
+            i_new_action = 1;
+            Boutonces_CurAction = Boutonces_ActionNeeded;
+            if (Boutonces_ActionBeforeEffect <= 0 || Boutonces_OldAction != Boutonces_CurAction)
+            {
+                OBJ_TextSet(25, at_actions[Boutonces_ActionNeeded]);
+                OBJ_TextInsert(25, 0, "\\O1\\\\p16\\0\\n  ");
+                OBJ_TextPivotSet(25, cvector(0.068, 0.3575, 5));
+                OBJ_TextFlagSet(25, 4);
+                OBJ_TextSizeSet(25, 0, -1, cvector(-1, 0, 0));
+                OBJ_TextEffectSeti(1, -1, 25);
+                ti_Effect = OBJ_TextEffectAdd(12, 25, 0, -1);
+                OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+                OBJ_TextEffectSetf(ti_Effect, 1151, 2);
+                Boutonces_OldAction = Boutonces_CurAction;
+            }
+        }
+        Boutonces_ActionBeforeEffect = 10;
+    }
+}
+if (Interface_Afficher_X == 2)
+{
+    Interface_Time_fade_OFF_X = TIME_Get();
+    i_button_swap_fadeX += (TIME_GetDt() * 1000);
+    ti_alpha = MATH_FloatBlend(0, 255, f_INTF_alfa);
+    if (i_button_swap_fadeX > ti_alpha)
+    {
+        i_button_swap_fadeX = ti_alpha;
+    }
+}
+else
+{
+    if (!TIME_Elapsed(Interface_Time_fade_OFF_X, 0.5))
+    {
+        Interface_Afficher_X = 1;
+        Boutonces_CurAction = -1;
+    }
+    else
+    {
+        i_button_swap_fadeX -= (TIME_GetDt() * 1000);
+        if (i_button_swap_fadeX < 0)
+        {
+            i_button_swap_fadeX = 0;
+            Interface_Afficher_X = 0;
+        }
+        else
+        {
+            Interface_Afficher_X = 1;
+        }
+    }
+}
+if (i_button_swap_fadeX)
+{
+    OBJ_TextColorSet(25, 0, -1, COLOR_SetRGBA(i_button_swap_fadeX, i_button_swap_fadeX, i_button_swap_fadeX, i_button_swap_fadeX));
+}
+else
+{
+    OBJ_TextSet(25, "");
+}
+ti_indice = i_objet_inventaire;
+Boutonces_CurInv = ti_indice;
+if (ti_indice != -1)
+{
+    Interface_Time_fade_OFF_O = TIME_Get();
+    if (ti_indice >= Boutonces_NbInv)
+    {
+        ti_indice = Boutonces_Inv2Char[0];
+    }
+    else
+    {
+        ti_indice = Boutonces_Inv2Char[ti_indice];
+    }
+    OBJ_TextCharSet(0, 0, ti_indice);
+    OBJ_TextSizeSet(0, 0, 1, cvector(-1, 0, 0));
+    OBJ_TextSet(26, "");
+    Boutonces_UseCurAction = -1;
+}
+else
+{
+    Interface_Time_fade_OFF_O = TIME_Get() - 2;
+}
+i_new_action_use = 0;
+Interface_Afficher_O = 0;
+Boutonces_UseBeforeEffect = Boutonces_UseBeforeEffect - 1;
+if (o_use_object && !i_swap_button_used)
+{
+    Interface_Afficher_O = 2;
+    Boutonces_UseActionNeeded = i_use_action;
+    if (Boutonces_UseActionNeeded != Boutonces_UseCurAction)
+    {
+        i_new_action_use = 1;
+        Boutonces_UseCurAction = Boutonces_UseActionNeeded;
+        OBJ_TextSet(26, at_actions[Boutonces_UseActionNeeded]);
+        OBJ_TextPivotSet(26, cvector(0.195, 0.295, 5));
+        OBJ_TextFlagSet(26, 4);
+        OBJ_TextSizeSet(26, 0, -1, cvector(-1, 0, 0));
+        if (Boutonces_UseBeforeEffect < 0)
+        {
+            OBJ_TextEffectSeti(1, -1, 26);
+            ti_Effect = OBJ_TextEffectAdd(12, 26, 0, -1);
+            OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+            OBJ_TextEffectSetf(ti_Effect, 1151, 2);
+        }
+        if (XBOX_O_time_init == -1)
+        {
+            XBOX_O_time_init = TIME_Get();
+            OBJ_TextSet(31, "\\O1\\\\p16\\1");
+            OBJ_TextPivotSet(31, cvector(0.138, 0.275, 5));
+            OBJ_TextFlagSet(31, 4);
+            OBJ_TextSizeSet(31, 0, -1, cvector(-1, 0, 0));
+        }
+    }
+    Boutonces_UseBeforeEffect = 30;
+}
+else
+{
+    Boutonces_UseCurAction = -1;
+    OBJ_TextSet(26, "");
+}
+if (Interface_Afficher_O == 2)
+{
+    Interface_Time_fade_OFF_O = TIME_Get();
+    i_button_swap_fadeO += (TIME_GetDt() * 1000);
+    ti_alpha = MATH_FloatBlend(0, 255, f_INTF_alfa);
+    if (i_button_swap_fadeO > ti_alpha)
+    {
+        i_button_swap_fadeO = ti_alpha;
+    }
+}
+else
+{
+    if (!TIME_Elapsed(Interface_Time_fade_OFF_O, 1.5))
+    {
+        Interface_Afficher_O = 1;
+        Boutonces_UseCurAction = -1;
+        i_button_swap_fadeO += (TIME_GetDt() * 1000);
+        ti_alpha = MATH_FloatBlend(0, 255, f_INTF_alfa);
+        if (i_button_swap_fadeO > ti_alpha)
+        {
+            i_button_swap_fadeO = ti_alpha;
+        }
+    }
+    else
+    {
+        i_button_swap_fadeO -= (TIME_GetDt() * 1000);
+        if (i_button_swap_fadeO <= 0)
+        {
+            i_button_swap_fadeO = 0;
+            Interface_Afficher_O = 0;
+        }
+        else
+        {
+            Interface_Afficher_O = 1;
+        }
+    }
+}
+if (i_new_action_use && !TIME_Elapsed(XBOX_O_time_init, 3.2))
+{
+    local_float_30 = 2;
+    local_int_34 = MATH_FloatBlend(0, 255, f_INTF_alfa) / 2;
+    XBOX_O = (MATH_Cos(((TIME_Get() - XBOX_O_time_init) * local_float_30) + 3.141593) + 1) * local_int_34;  // gold's constant; pi rounded, not the nearest float
+    OBJ_TextAlphaSet(31, 0, -1, XBOX_O);
+    OBJ_TextColorSet(31, 0, -1, COLOR_SetRGBA(XBOX_O, XBOX_O, XBOX_O, XBOX_O));
+}
+else
+{
+    if (XBOX_O)
+    {
+        XBOX_O = MATH_FloatBlend(XBOX_O, 0, 6 * TIME_GetDt());
+        OBJ_TextAlphaSet(31, 0, -1, XBOX_O);
+        OBJ_TextColorSet(31, 0, -1, COLOR_SetRGBA(XBOX_O, XBOX_O, XBOX_O, XBOX_O));
+    }
+    else
+    {
+        if (XBOX_O_time_init != -2)
+        {
+            OBJ_TextDelete(31, 0, -1);
+            XBOX_O_time_init = -2;
+        }
+    }
+}
+ti_color = MATH_FloatMax(1, i_button_swap_fadeO - XBOX_O);
+OBJ_TextAlphaSet(0, 0, 1, ti_color);
+OBJ_TextAlphaSet(3, 0, -1, ti_color);
+if (i_button_swap_fadeO)
+{
+    OBJ_TextColorSet(26, 0, -1, COLOR_SetRGBA(ti_color, ti_color, ti_color, ti_color));
+    OBJ_TextColorSet(3, 0, -1, COLOR_SetRGBA(ti_color, ti_color, ti_color, ti_color));
+}
+else
+{
+    OBJ_TextSet(26, "");
+    OBJ_TextColorSet(0, 1, 2, 0);
+    OBJ_TextColorSet(3, 0, 2, 0);
+}
+if (i_objet_inventaire != -1)
+{
+    i = @"univers.oin" objet_inventaire[i_MainActor_ID][i_objet_inventaire];  // univers.oin = 0x71003FF9
+    if (i > 1 && i_current_mode != 8)
+    {
+        OBJ_TextFloatSet(3, i, 0);
+        OBJ_TextSizeSet(3, 0, 2, cvector(-1, 0, 0));
+        OBJ_TextColorSet(3, 0, -1, COLOR_SetRGBA(ti_color, ti_color, ti_color, ti_color));
+    }
+    else
+    {
+        OBJ_TextColorSet(0, 1, 2, 0);
+        OBJ_TextColorSet(3, 0, 2, 0);
+    }
+}

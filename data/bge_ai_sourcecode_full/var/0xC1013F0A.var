@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float f_force_hour = 10.0;  // flags 0x735F
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_targetdeplacement_entree_ = "ES_hyllis_espace_entree_target.gao";  // flags 0x5F69; ES_hyllis_espace_entree_target.gao = 0xC1013F3E
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x7475; _PJ_Enterprise.gao = 0x71003F3E
+float f_force_hour_release = 10.0;
+saveal reinit int des_je_fais_aussi_sortie_de_m;  // flags 0x0078
+float des_distance_je_rend_le_contr = 1000.0;
+int des_numero_de_l_entree = 12;  // flags 0x5F69
+saveal reinit object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0074; _PJ_Aircraft.gao = 0x7100BBDC
+int des_sortie_cine_auto;

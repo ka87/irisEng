@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ai_hist[10];
+int ti_n;
+int ti_i;
+int ti_case;
+
+if (i_MenuHistNb == 0)
+{
+    i_MenuHistNb = 2;
+    ai_MenuHist[0] = 8;
+}
+if (i_MenuHistNb == 1)
+{
+    i_AskExit = 1;
+    return;
+}
+i_Back = 1;
+ti_case = i_CurCase;
+ti_n = i_MenuHistNb - 1;
+ti_i = 0;
+while (ti_i < i_MenuHistNb)
+{
+    ai_hist[ti_i] = ai_MenuHist[ti_i];
+    ti_i++;
+}
+i_NoEffect = 1;
+i_UpdateMenu = 1;
+i_MenuButton = 0;
+i_MenuAction = 11;
+if (ai_hist[0] >= 10000)
+{
+    i_CurCase = ai_hist[0] - 10000;
+    AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+}
+else
+{
+    i_CurCase = -1;
+    i_SelPerso = ai_hist[0];
+    AI_Execute("INV_manager_Perso_Select");  // INV_manager_Perso_Select = 0x49018B52
+    if (ti_n == 1)
+    {
+        ai_hist[1] = 0;
+    }
+}
+ti_i = 1;
+while (ti_i < ti_n)
+{
+    i_MenuSel = ai_hist[ti_i];
+    AI_Execute(fct_Menu);
+    ti_i = ti_i + 1;
+}
+i_NoEffect = 0;
+i_MenuFirst = ai_hist[ti_i] / 7 * 7;
+if (i_UpdateMenu)
+{
+    AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+}
+i_CurCase = ti_case;
+i_Back = 0;

@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_speed;
+vector tv_temp;
+vector tv_new_banking;
+vector tv_banking;
+vector tv_zdm_pos;
+vector tv_wp_to_aircraft;
+message m_msg;
+int ti_paf_inerte;
+int ti_paf_chaleur;
+int ti_paf_electrique;
+int ti_snd_instance;
+vector tv_pos;
+
+tv_wp_to_aircraft = MATH_VecNormalize(v_pos_togo - OBJ_PosGet());
+tv_wp_to_aircraft = MATH_VecBlendRotate(OBJ_SightGet(), tv_wp_to_aircraft, 3 * TIME_GetDt());
+tv_zdm_pos = OBJ_PosGet();
+tv_temp = v_grav_pos;
+v_grav_pos += v_grav_speed * des_f_air_friction * TIME_GetDt();
+v_grav_pos += cvector(0, 0, des_f_air_gravity) * TIME_GetDt();
+v_grav_pos = v_grav_pos - tv_zdm_pos;
+MATH_VecSetNorm(v_grav_pos, des_f_dist_centre_grav);
+v_grav_pos += tv_zdm_pos;
+v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+tv_new_banking = MATH_VecNormalize(tv_zdm_pos - v_grav_pos);
+tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 8 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_wp_to_aircraft, tv_new_banking);
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_paf_inerte = m_msg.msg_int1 & 7;
+        ti_paf_chaleur = m_msg.msg_int1 & 96;
+        ti_paf_electrique = m_msg.msg_int1 & 24;
+        if (ti_paf_chaleur && ti_paf_inerte >= 4)
+        {
+            tv_pos = OBJ_PosGet();
+            tv_pos -= OBJ_BankingGet() * 8.0;
+            local_object_98 = @"SFX_explosion.gao" OBJ_Duplicate(tv_pos);  // SFX_explosion.gao = 0x9E0031D5
+            local_message_9C.msg_id = 1;
+            local_message_9C.msg_int1 = 37;
+            local_message_9C.msg_float1 = 10.0;
+            local_message_9C.msg_float2 = 0;
+            local_message_9C.msg_vec1 = cvector(1.5, 0, 0);
+            @local_object_98 MSG_Send(local_message_9C);
+            ti_snd_instance = @"SFX_explosion.gao" SND_Request(1, 402653184);  // SFX_explosion.gao = 0x9E0031D5
+            SND_Play(ti_snd_instance);
+            des_i_life--;
+            if (!des_i_life)
+            {
+                local_object_98 = @"SFX_explosion.gao" OBJ_Duplicate(tv_pos);  // SFX_explosion.gao = 0x9E0031D5
+                local_message_9C.msg_id = 1;
+                local_message_9C.msg_int1 = 37;
+                local_message_9C.msg_float1 = 10.0;
+                local_message_9C.msg_float2 = 0;
+                local_message_9C.msg_vec1 = cvector(1.5, 0, 0);
+                @local_object_98 MSG_Send(local_message_9C);
+                if (des_i_sf_mort)
+                {
+                    if (des_i_sf_mort > 0)
+                    {
+                        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_mort);  // univers.oin = 0x71003FF9
+                    }
+                }
+                if (GFX_Reacteur_1 != -1)
+                {
+                    GFX_Del(GFX_Reacteur_1);
+                    GFX_Reacteur_1 = -1;
+                }
+                if (GFX_Reacteur_2 != -1)
+                {
+                    GFX_Del(GFX_Reacteur_2);
+                    GFX_Reacteur_2 = -1;
+                }
+                if (GFX_Reacteur_3 != -1)
+                {
+                    GFX_Del(GFX_Reacteur_3);
+                    GFX_Reacteur_3 = -1;
+                }
+                OBJ_FlagInvisibleSet(1);
+                TIME_Wait(0.1);
+                OBJ_Destroy();
+            }
+        }
+    }
+    m_msg = MSG_Get();
+}

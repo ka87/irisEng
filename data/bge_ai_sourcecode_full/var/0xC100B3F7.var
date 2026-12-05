@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_Mili_change_status = 1;  // flags 0x7265
+int i_Peyj_change_status = 1;

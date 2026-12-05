@@ -1,0 +1,268 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+vector tv_father_speed;
+float tf_speed;
+object to_father;
+
+if (OBJ_FlagsControlGet() & 131072)
+{
+    if (GFX != -1)
+    {
+        GFX_Del(GFX);
+        GFX = -1;
+    }
+    if (GFX_2 != -1)
+    {
+        GFX_Del(GFX_2);
+        GFX_2 = -1;
+    }
+    if (GFX_3 != -1)
+    {
+        GFX_Del(GFX_3);
+        GFX_3 = -1;
+    }
+    if (i_snd_fire_loop != -1)
+    {
+        @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND--;  // GST_Global.gao = 0x710047BC
+        SND_Destroy(i_snd_fire_loop);
+        i_snd_fire_loop = -1;
+    }
+    returntrack;
+}
+if (des_standard_color)
+{
+    table_color[0] = 0x800037B2;
+    table_color[1] = 0x80003151;
+    table_color[2] = 0x2006F6F0;
+    table_color[3] = 0x80012865;
+}
+if (!f_time_start)
+{
+    GFX = GFX_Add(13);
+    GFX_Seti(GFX, 13100, 50 * Detail);
+    GFX_Seti(GFX, 13106, 50000000000);
+    GFX_MaterialSet(GFX, o_sfx_explode, -1);
+    GFX_Seti(GFX, 13101, 8);
+    GFX_Seti(GFX, 13110, 9);
+    GFX_Seti(GFX, 13111, 10);
+    GFX_Seti(GFX, 13112, 8);
+    GFX_Setf(GFX, 13003, 0.15);
+    GFX_Setf(GFX, 13004, 0.45);
+    GFX_Seti(GFX, 13103, 0xFF000000);
+    GFX_Seti(GFX, 13104, table_color[0]);
+    GFX_Seti(GFX, 13105, 0);
+    GFX_Seti(GFX, 13107, i_sorted);
+    GFX_Setf(GFX, 13000, -0.2);
+    GFX_Setf(GFX, 13001, -0.8);
+    GFX_Setf(GFX, 13002, 0.01);
+    GFX_Setf(GFX, 13008, 0.01 / Detail);
+    GFX_Setv(GFX, 13203, cvector(0.15, 0.15, 0));
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    GFX_Setf(GFX, 13012, 0.25);
+    if (des_fire_smoke)
+    {
+        GFX_3 = GFX_Add(13);
+        GFX_Seti(GFX_3, 13100, 50 * Detail);
+        GFX_Seti(GFX_3, 13106, 50000000000);
+        GFX_MaterialSet(GFX_3, o_sfx_explode, -1);
+        GFX_Seti(GFX_3, 13101, 7);
+        GFX_Setf(GFX_3, 13003, 0.5);
+        GFX_Setf(GFX_3, 13004, 0.5);
+        GFX_Seti(GFX_3, 13103, 4800);
+        GFX_Seti(GFX_3, 13104, 0x80000020);
+        GFX_Seti(GFX_3, 13105, 32);
+        GFX_Seti(GFX_3, 13107, i_sorted);
+        GFX_Setf(GFX_3, 13000, 0.1);
+        GFX_Setf(GFX_3, 13001, 0.4);
+        GFX_Setf(GFX_3, 13002, 0.005);
+        GFX_Setf(GFX_3, 13008, 0.02 / Detail);
+        GFX_Setv(GFX_3, 13203, cvector(0.1, 0.1, 0));
+        GFX_FlagSet(GFX_3, 0, 1);
+        GFX_FlagSet(GFX_3, 2, 1);
+        GFX_Setf(GFX_3, 13012, 0.25);
+    }
+    v_last_pos = OBJ_PosGet();
+    f_time_start = TIME_Get();
+    OBJ_BankingSet(cvector(0, 0, 1));
+}
+if (des_play_sound && (i_snd_fire_loop == -1 && OBJ_FlagsIdentityTest(131072)))
+{
+    if (@"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND < 5)  // GST_Global.gao = 0x710047BC
+    {
+        @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND++;  // GST_Global.gao = 0x710047BC
+        i_snd_fire_loop = SND_Request(3, 0x18000000);
+        SND_PlayLooped(i_snd_fire_loop);
+        SND_FreqSet(i_snd_fire_loop, SND_FreqGet(i_snd_fire_loop) * MATH_RandFloat(0.9, 1.2));
+    }
+}
+to_father = OBJ_HierarchyGet();
+if (to_father && @to_father OBJ_FlagsControlGet() & 2097152)
+{
+    OBJ_HierarchyReset();
+    if (SND_Perso_a_detruire)
+    {
+        @SND_Perso_a_detruire OBJ_Destroy();
+    }
+    if (i_snd_fire_loop != -1)
+    {
+        SND_Stop(i_snd_fire_loop);
+    }
+    if (OBJ_PosGet().z < WTR_GetDif(OBJ_PosGet()).z)
+    {
+        GFX_Del(GFX);
+        GFX_Del(GFX_2);
+        GFX_Del(GFX_3);
+    }
+    else
+    {
+        GFX_Seti(GFX, 13106, 0);
+        GFX_Seti(GFX_2, 13106, 0);
+        GFX_Seti(GFX_3, 13106, 0);
+    }
+    TIME_Wait(1.0);
+    if (i_snd_fire_loop != -1)
+    {
+        @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND--;  // GST_Global.gao = 0x710047BC
+        SND_Destroy(i_snd_fire_loop);
+        i_snd_fire_loop = -1;
+    }
+    OBJ_Destroy();
+}
+tv_father_speed = OBJ_PosGet() - v_last_pos / TIME_GetDt();
+tf_speed = MATH_VecNorm(tv_father_speed);
+tv_father_speed *= MATH_FloatMin(tf_speed / 120.0, 1.0);
+if (i_flag_snap_on_actor)
+{
+    if (!des_perso_a_suivre || @des_perso_a_suivre OBJ_FlagsControlGet() & 2097152)
+    {
+        OBJ_HierarchyReset();
+        if (SND_Perso_a_detruire)
+        {
+            @SND_Perso_a_detruire OBJ_Destroy();
+        }
+        if (i_snd_fire_loop != -1)
+        {
+            SND_Stop(i_snd_fire_loop);
+        }
+        if (OBJ_PosGet().z < WTR_GetDif(OBJ_PosGet()).z)
+        {
+            GFX_Del(GFX);
+            GFX_Del(GFX_2);
+            GFX_Del(GFX_3);
+        }
+        else
+        {
+            GFX_Seti(GFX, 13106, 0);
+            GFX_Seti(GFX_2, 13106, 0);
+            GFX_Seti(GFX_3, 13106, 0);
+        }
+        TIME_Wait(1);
+        if (i_snd_fire_loop != -1)
+        {
+            @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND--;  // GST_Global.gao = 0x710047BC
+            SND_Destroy(i_snd_fire_loop);
+            i_snd_fire_loop = -1;
+        }
+        OBJ_Destroy();
+    }
+}
+if (f_speed_coef)
+{
+    if (TIME_Elapsed(f_time_start, f_speed_coef + 2))
+    {
+        GFX_Seti(GFX, 13106, 0);
+        GFX_Seti(GFX_2, 13106, 0);
+        GFX_Seti(GFX_3, 13106, 0);
+        if (SND_Perso_a_detruire)
+        {
+            @SND_Perso_a_detruire OBJ_Destroy();
+        }
+        if (i_snd_fire_loop != -1)
+        {
+            SND_Stop(i_snd_fire_loop);
+        }
+        TIME_Wait(1.0);
+        if (i_snd_fire_loop != -1)
+        {
+            @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND--;  // GST_Global.gao = 0x710047BC
+            SND_Destroy(i_snd_fire_loop);
+            i_snd_fire_loop = -1;
+        }
+        TIME_Wait(1.0);
+        OBJ_Destroy();
+    }
+    else
+    {
+        if (TIME_Elapsed(f_time_start, f_speed_coef))
+        {
+            if (GFX != -1)
+            {
+                GFX_Setf(GFX, 13008, 0.05);
+            }
+            GFX_Setf(GFX_2, 13008, 0.1);
+            GFX_Setf(GFX_3, 13008, 0.0001);
+        }
+    }
+}
+if (des_fire_rotation)
+{
+    OBJ_RotateLocalZ(MATH_RandFloat(1.0, 3.0) * TIME_GetDt());
+}
+tv_pos = cvector(0, 0, 2.25 * f_size_coef);
+tv_pos += OBJ_SightGet() * 0.5;
+if (GFX != -1)
+{
+    GFX_Setv(GFX, 13204, tv_pos + tv_father_speed);
+}
+if (GFX_3 != -1)
+{
+    tv_pos = cvector(0, 0, 3 * f_size_coef);
+    tv_pos += OBJ_HorizonGet() * (0.5 * f_size_coef);
+    GFX_Setv(GFX_3, 13204, tv_pos + tv_father_speed);
+}
+if (TIME_Elapsed(f_time_change_dir, f_delai_change_dir))
+{
+    f_time_change_dir = TIME_Get();
+    f_delai_change_dir = MATH_RandFloat(0.5, 1);
+    tv_vol_min = cvector(MATH_RandFloat(-0.75 * f_size_coef, 0), MATH_RandFloat(-0.75 * f_size_coef, 0), 0);
+    tv_vol_max = tv_vol_min;
+    tv_vol_max += cvector(MATH_RandFloat(0.75 * f_size_coef, f_size_coef), MATH_RandFloat(0.75 * f_size_coef, f_size_coef), 0);
+    if (GFX != -1)
+    {
+        GFX_Setv(GFX, 13201, tv_vol_min);
+        GFX_Setv(GFX, 13202, tv_vol_max);
+    }
+    if (GFX_3 != -1)
+    {
+        GFX_Setv(GFX_3, 13201, tv_vol_min);
+        GFX_Setv(GFX_3, 13202, tv_vol_max);
+    }
+}
+if (GFX != -1)
+{
+    GFX_Setf(GFX, 13009, f_size_coef * 2);
+    GFX_Setf(GFX, 13010, f_size_coef * 4);
+    GFX_Setf(GFX, 13005, f_size_coef * 0.2);
+    GFX_Setf(GFX, 13006, f_size_coef * 0.4);
+    tv_pos = OBJ_PosGet();
+    tv_pos -= tv_father_speed * TIME_GetDt();
+    GFX_Setv(GFX, 13200, tv_pos);
+}
+if (GFX_3 != -1)
+{
+    GFX_Setf(GFX_3, 13009, f_size_coef * 2.5);
+    GFX_Setf(GFX_3, 13010, f_size_coef * 3);
+    GFX_Setf(GFX_3, 13005, f_size_coef * 0.1);
+    GFX_Setf(GFX_3, 13006, f_size_coef * 0.5);
+    tv_pos = OBJ_PosGet();
+    tv_pos -= tv_father_speed * TIME_GetDt();
+    tv_pos += cvector(0, 0, 0.5 * f_size_coef);
+    GFX_Setv(GFX_3, 13200, tv_pos);
+}
+v_last_pos = OBJ_PosGet();

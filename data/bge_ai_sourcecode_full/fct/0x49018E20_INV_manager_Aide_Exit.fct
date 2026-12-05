@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object carte;
+
+i_Locked = 0;
+if (i_SndPhoto1 != -1)
+{
+    SND_Destroy(i_SndPhoto1);
+    i_SndPhoto1 = -1;
+}
+o_Camera = ao_Camera[0];
+@o_Camera VIEW_AssignObject(0);
+AI_Execute("INV_manager_Update_Mail");  // INV_manager_Update_Mail = 0x49019640
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_TextReset();
+carte = @"univers.oin" Carte3D_o_Object;  // univers.oin = 0x71003FF9
+if (carte != 0)
+{
+    @carte g_int_8 = 1;
+}
+if (i_Allocated == 0)
+{
+    AI_Execute("INV_manager_INV_Exit");  // INV_manager_INV_Exit = 0x4900FF66
+    return;
+}
+local_int_4 = 0;
+while (local_int_4 < 16 - 1)
+{
+    if (ao_Case[local_int_4] != 0)
+    {
+        @ao_Case[local_int_4] OBJ_FlagInvisibleSet(0);
+    }
+    local_int_4++;
+}
+if (ai_Slice2Case[12] != 1000)
+{
+    @o_ButtonNext OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[4] != 1000)
+{
+    @o_ButtonPrevious OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[8] != 1000)
+{
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(0);
+}
+local_int_4 = 2;
+while (local_int_4 <= 12)
+{
+    OBJ_TextFlagSet(local_int_4, OBJ_TextFlagGet(local_int_4) & ~1024);
+    local_int_4++;
+}
+@o_Cursor OBJ_FlagInvisibleSet(0);
+@o_SelCursor OBJ_FlagInvisibleSet(0);
+OBJ_TextFlagSet(13, 1044);
+i_CurCase = -1;
+i_CurPos = 0;
+i_NoEffect = 1;
+AI_Execute("INV_manager_Perso_DisplayMenu");  // INV_manager_Perso_DisplayMenu = 0x49018B50
+AI_Execute("INV_manager_Perso_Select");  // INV_manager_Perso_Select = 0x49018B52
+AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+i_NoEffect = 0;
+AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+i_Mode = 0;
+i_ModeValue = 0;
+i_CurPos = -1;
+AI_Execute(fct_MoveCursor);
+AI_TrackCurChangeNow("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0

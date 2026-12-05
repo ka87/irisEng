@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_gao;
+vector tv_pos;
+
+if (OBJ_CapaTest(16))
+{
+    if (haloG == -1)
+    {
+        haloG = GFX_Add(21);
+        GFX_FlagSet(haloG, 4, 1);
+        GFX_MaterialSet(haloG, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(haloG, 21002, 0.8);
+        GFX_Seti(haloG, 21103, 1);
+        GFX_Seti(haloG, 21101, 0xFFC280BE);
+        haloG_size = 0.0;
+        haloD = GFX_Add(21);
+        GFX_FlagSet(haloD, 4, 1);
+        GFX_MaterialSet(haloD, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(haloD, 21002, 0.8);
+        GFX_Seti(haloD, 21103, 1);
+        GFX_Seti(haloD, 21101, 0xFFC280BE);
+        haloD_size = 0.0;
+    }
+    haloG_size = MATH_FloatBlend(haloG_size, 1.2, 15.0 * TIME_GetDt());
+    GFX_Setf(haloG, 21000, haloG_size);
+    to_gao = ANI_CanalObjectGet(7);
+    tv_pos = @to_gao OBJ_PosGet() - (@to_gao OBJ_SightGet() * 0.1);
+    GFX_Setv(haloG, 21200, tv_pos);
+    haloD_size = MATH_FloatBlend(haloD_size, 1.2, 15.0 * TIME_GetDt());
+    GFX_Setf(haloD, 21000, haloD_size);
+    to_gao = ANI_CanalObjectGet(6);
+    tv_pos = @to_gao OBJ_PosGet() - (@to_gao OBJ_SightGet() * 0.1);
+    GFX_Setv(haloD, 21200, tv_pos);
+}
+else
+{
+    haloG_size = MATH_FloatBlend(haloG_size, 0.0, 14.0 * TIME_GetDt());
+    if (haloG_size < 0.1)
+    {
+        GFX_Del(haloG);
+        haloG = -1;
+    }
+    else
+    {
+        GFX_Setf(haloG, 21000, haloG_size);
+        to_gao = ANI_CanalObjectGet(7);
+        tv_pos = @to_gao OBJ_PosGet() - (@to_gao OBJ_SightGet() * 0.1);
+        GFX_Setv(haloG, 21200, tv_pos);
+    }
+    haloD_size = MATH_FloatBlend(haloD_size, 0.0, 14.0 * TIME_GetDt());
+    if (haloD_size < 0.1)
+    {
+        GFX_Del(haloD);
+        haloD = -1;
+    }
+    else
+    {
+        GFX_Setf(haloD, 21000, haloD_size);
+        to_gao = ANI_CanalObjectGet(6);
+        tv_pos = @to_gao OBJ_PosGet() - (@to_gao OBJ_SightGet() * 0.1);
+        GFX_Setv(haloD, 21200, tv_pos);
+    }
+}
+OBJ_CapaSet(0, 16);

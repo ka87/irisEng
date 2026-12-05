@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_Mode == 0)
+{
+    return;
+}
+if (i_Mode == 1)
+{
+    AI_TrackCurChange("INV_Photo_LoopMode1");  // INV_Photo_LoopMode1 = 0x49018735
+    @"univers.oin" i_INV_PhotoDisplayed = 1;  // univers.oin = 0x71003FF9
+    return;
+}
+if (i_Mode == 2)
+{
+    OBJ_ZoomSet(1);
+    OBJ_SightGeneralSet(cvector(0, -1.0, 0), cvector(0, 0, 1.0));
+    OBJ_PosSet(OBJ_PosInitGet());
+    i_Mode = 0;
+}

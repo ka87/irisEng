@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 7 1 5 4 3 2 6
+
+int des_i_sf_jesuisla;
+object des_o_jesuisla_desactive;
+object des_o_jesuisla_active;
+int des_i_animaux = -1;
+int des_i_MapEtage;
+float des_f_sphere_radius = 0.5;
+float des_f_frame_min = 0.8999999761581421;
+
+function track0 = "InfoAnimaux_ia_init";  // InfoAnimaux_ia_init = 0x3D003D54

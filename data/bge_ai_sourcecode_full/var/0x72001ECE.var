@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_missile = "DUP_Ent_missile.gao";  // flags 0x7461; DUP_Ent_missile.gao = 0x7200131D
+int des_reacteurs_lateraux = 2;  // flags 0x6961
+int des_nageoires_laterales = 2;  // flags 0x615F
+text Nom_De_L_Entree_Radar = text(3489673253, 4);  // flags 0x6564
+object des_o_laser = "DUP_Ent_HoverShoot.gao";  // DUP_Ent_HoverShoot.gao = 0x7200596E

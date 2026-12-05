@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+object to_wall;   // pool 12, declared and never read
+object to_gao;    // pool 16, declared and never read
+float R;          // pool 20, declared and never read
+
+if (OBJ_FlagsIdentityTest(4))
+{
+    DYN_FlagsSet(8388608, 0);
+}
+if (!@MASTER OBJ_CapaTest(2))
+{
+    if (!i_num_pad)
+    {
+        tv_temp = IO_JoyGetMove();
+    }
+    else
+    {
+        tv_temp = IO_JoyGetMove1();
+    }
+    if (MATH_VecNullToler(tv_temp, 0.35))
+    {
+        tv_temp = cvector(0, 0, 0);
+    }
+    else
+    {
+        if (!MATH_VecNullToler(tv_temp, 0.925))
+        {
+            MATH_VecSetNormalize(tv_temp);
+        }
+    }
+    v_speed += tv_temp * 7 * (TIME_GetDt() + TIME_GetDt() / 1.2);
+    v_speed = MATH_VecBlendRotate(v_speed, cvector(0, 0, 0), 3 * TIME_GetDt());
+    i_flag_particules = 1;
+    if (COL_GMAT_IDGet(128) == 4)
+    {
+        @MASTER OBJ_CapaSet(4, 0);
+    }
+    if (COL_GMAT_IDGet(128) == 8)
+    {
+        @MASTER OBJ_CapaSet(8, 0);
+    }
+    if (COL_GMAT_IDGet(128) == 1)
+    {
+        @MASTER OBJ_CapaSet(1, 0);
+        @MASTER OBJ_CapaSet(2, 0);
+    }
+    else
+    {
+        if (!OBJ_FlagsIdentityTest(4))
+        {
+            DYN_On();
+        }
+        DYN_SpeedSetVector(v_speed);
+    }
+}
+else
+{
+    i_flag_particules = 0;
+    if (OBJ_FlagsIdentityTest(4))
+    {
+        DYN_Off();
+    }
+    v_speed = cvector(0, 0, 0);
+}

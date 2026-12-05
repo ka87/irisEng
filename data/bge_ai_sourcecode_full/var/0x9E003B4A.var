@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+save reinit private float des_f_distance_talk;  // flags 0x0035
+save reinit private object o_Courreur_Neutre = "PNJ_courreur_pilotesse.gao";  // flags 0x003B; PNJ_courreur_pilotesse.gao = 0x9E003B3D
+saveal private int ai_consequences[20][3] = (22, 10023, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0059
+saveal private text at_questionsReponses[20][2] = (text(3489673258, 66), text(3489673258, 47), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x005F
+saveal reinit private object o_Courreur_Gros = "PNJ_courreur_requin.gao";  // flags 0x0065; PNJ_courreur_requin.gao = 0x9E003B3E
+saveal reinit private int ai_grisage[20] = (23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x006B
+text at_question_reponse_OK[2] = (text(3489673258, 29), text(1224838691, 0));

@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_allowed;
+int ti_paf_inerte;
+float tf_rand;
+object to_me;
+vector tv_temp;
+
+to_me = OBJ_Me();
+if (OBJ_PosGet().z + 1 > @"_PJ_Sally.gao" OBJ_PosGet().z && OBJ_SqrDistHorz("_PJ_Sally.gao") < des_f_dist_propose_kick)  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_SightGet(), OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet()) > 0)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (!(@"_PJ_Sally.gao" OBJ_FlagsStatusGet() & 1))  // _PJ_Sally.gao = 0x71003F5A
+        {
+            ti_allowed = 0;
+        }
+        else
+        {
+            if (@"_PJ_Sally.gao" current_pm_mode == 20 + (7 << 8) >> 8 || @"_PJ_Sally.gao" current_pm_priority < 20 + (7 << 8) & 255)  // _PJ_Sally.gao = 0x71003F5A
+            {
+                ti_allowed = 1;
+            }
+            else
+            {
+                ti_allowed = 0;
+            }
+        }
+        if (ti_allowed && 50 > @"GST_Board_panel.gao" i_sally_priority)  // GST_Board_panel.gao = 0x6C00AD97
+        {
+            @"GST_Board_panel.gao" o_sally_contextuel = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_sally_priority = 50;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_sally_action = 15;  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" v_sally_offset = cvector(0, 0, 0);  // GST_Board_panel.gao = 0x6C00AD97
+            @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+        }
+    }
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_paf_inerte = m_msg.msg_int1 & 7;
+        if (ti_paf_inerte)
+        {
+            if (des_o_active)
+            {
+                @des_o_active OBJ_FlagInactiveSet(0);
+                @des_o_active OBJ_FlagInvisibleSet(0);
+            }
+            SND_RequestPlay(0, -1);
+            v_paf_dir = m_msg.msg_vec1;
+            v_paf_dir += cvector(0.000001, 0.0, 0.0);
+            MATH_VecSetHorzNormalize(v_paf_dir);
+            i_flag_stop_dyn = 0;
+            if (m_msg.msg_sender == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+            {
+                tf_rand = MATH_RandFloat(2.0, 3.0);
+                f_rotation_speed += tf_rand * 0.75 * MATH_FloatSign(MATH_RandFloat(-1, 1));
+                f_rotation_speed = MATH_FloatMin(MATH_AbsFloat(f_rotation_speed), 5) * MATH_FloatSign(f_rotation_speed);
+                f_rotation_friction = MATH_FloatSign(f_rotation_speed) * 2;
+                f_rotation_speed = MATH_FloatMin(MATH_AbsFloat(f_rotation_speed), 5) * MATH_FloatSign(f_rotation_speed);
+                v_grav_speed = v_paf_dir * tf_rand;
+            }
+            else
+            {
+                tf_rand = MATH_RandFloat(0.75, 1.5);
+                v_grav_speed = v_paf_dir * tf_rand;
+            }
+        }
+    }
+    else
+    {
+        if (m_msg.msg_id == 10)
+        {
+            m_msg.msg_id = 21;
+            m_msg.msg_sender = to_me;
+            m_msg.msg_gao = to_me;
+            m_msg.msg_int1 = 1;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_float1 = 1;
+            m_msg.msg_float2 = 0;
+            m_msg.msg_vec1 = cvector(0, 0, 0);
+            m_msg.msg_vec2 = cvector(0, 0, 0);
+            @"_PJ_Sally.gao" MSG_Send(m_msg);  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+    m_msg = MSG_Get();
+}

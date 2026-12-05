@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_camera = "Camera.gao";  // flags 0xBE06; Camera.gao = 0x3D003E11
+object o_PadButtons[3] = ("OBJ_pad_PS2_infos.gao", "OBJ_pad_GC_infos.gao", "OBJ_pad_XBOX_infos.gao");  // flags 0x3F6A; OBJ_pad_PS2_infos.gao = 0xD9008DE4; OBJ_pad_GC_infos.gao = 0xD9008DE0; OBJ_pad_XBOX_infos.gao = 0xD9008DE2
+object o_Pad[3] = ("OBJ_pad_PS2.gao", "OBJ_pad_GC.gao", "OBJ_pad_XBOX.gao");  // OBJ_pad_PS2.gao = 0xD9008D8C; OBJ_pad_GC.gao = 0xD9008DC9; OBJ_pad_XBOX.gao = 0xD9008DD3

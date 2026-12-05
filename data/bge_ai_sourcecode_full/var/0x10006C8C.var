@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_contenu1 = "LD_Z1_OBJ_Nitro_01.gao";  // flags 0x3F7C; LD_Z1_OBJ_Nitro_01.gao = 0x02006C72
+float des_f_dist_open = 1.0;  // flags 0x336A
+int des_SF_porte_ouverte = 3687;  // flags 0xC000
+float des_f_angle_acceleration = 3.8013269901275635;  // flags 0x40A0
+float des_f_rebound_speed = 1.0;  // flags 0x3E99
+int des_sound_event = 1;  // flags 0x3BA3
+int des_angle_sign = -1;
+float des_f_open_speed = -5.883184909820557;
+int des_axe = 2;

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_mode = 1;  // flags 0x3DCC
+float des_f_inertie_tgt = 5.0;
+object des_o_actor_sight = "wp_TargetCam Asc.gao";  // wp_TargetCam Asc.gao = 0x59002C79
+int des_i_can_look;

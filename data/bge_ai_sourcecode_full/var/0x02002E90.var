@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_special_flag = 2058;  // flags 0x408C
+float des_f_hour_min = 0.10000000149011612;  // flags 0x3F18
+float des_f_hour_max = 23.899999618530273;  // flags 0xC120
+object des_o_wp_de_base = "ZON_PNJ_Noctodrone_01.gao";  // flags 0x423D; ZON_PNJ_Noctodrone_01.gao = 0x02002E83
+object des_o_mine_base = "PNJ_Noctodrone_Mine_New.gao";  // flags 0x3E80; PNJ_Noctodrone_Mine_New.gao = 0x020043F9
+float des_f_dist_retour = 650.0;  // flags 0x3BA3
+int des_i_sf_mort = 2508;
+float des_f_dist_att = 1500.0;
+int des_i_life = 1;

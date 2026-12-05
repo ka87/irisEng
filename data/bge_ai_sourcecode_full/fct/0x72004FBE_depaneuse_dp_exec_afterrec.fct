@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+object to_aircraft_visual;
+
+GFX_Setv(i_idhaloL, 21200, OBJ_PosGet() + MATH_VecLocalToGlobal(cvector(4, 2, 0.7)));
+GFX_Setv(i_idhaloR, 21200, OBJ_PosGet() + MATH_VecLocalToGlobal(cvector(-4, 2, 0.7)));
+if (o_ventouse && @o_ventouse OBJ_CapaTest(256))
+{
+    if (GFX_Line == -1)
+    {
+        GFX_Line = GFX_Add(1);
+        GFX_FlagSet(GFX_Line, 0, 1);
+        GFX_FlagSet(GFX_Line, 2, 1);
+        GFX_MaterialSet(GFX_Line, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_Line, 1000, 0.5);
+        GFX_Seti(GFX_Line, 1100, 0xFFFFFFFF);
+    }
+    GFX_Setv(GFX_Line, 1200, OBJ_PosGet() + MATH_VecLocalToGlobal(cvector(0.0, -3.0, 7.0)));
+    GFX_Setv(GFX_Line, 1201, @o_ventouse OBJ_PosGet());
+}
+else
+{
+    if (GFX_Line != -1)
+    {
+        GFX_Setv(GFX_Line, 1200, OBJ_PosGet() + MATH_VecLocalToGlobal(cvector(0.0, -3.0, 7.0)));
+        to_aircraft_visual = @o_aircraft ANI_CanalObjectGet(0);
+        tv_pos = @to_aircraft_visual OBJ_PosGet();
+        tv_pos += @to_aircraft_visual OBJ_BankingGet() * 3.0;
+        GFX_Setv(GFX_Line, 1201, tv_pos);
+    }
+}

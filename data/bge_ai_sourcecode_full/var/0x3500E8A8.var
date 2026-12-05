@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+int des_bone_a_suivre = -1;  // flags 0x5515
+float des_f_delai_fade_out;  // flags 0xD435
+int des_i_nombre_rays = 8;  // flags 0xFF66
+float des_f_delai_fade_in;  // flags 0xFFFF
+float des_f_delai_OFF_max = 3.0;  // flags 0x7BC0
+float des_f_size = 100.0;
+float des_f_light_near = 5.0;
+int des_halo_mode = 1;
+int des_i_gmat_nb = 28;
+float des_f_extraction = 8.0;
+float des_f_longueur_rays = 10.0;
+float des_f_freq = 0.25;
+float des_f_light_far = 20.0;
+float des_f_delai_ON_max = 2.0;
+color des_c_color_ON_1 = 0x00D5C1B1;
+color des_c_color_ON_2 = 0x00C7C5B7;

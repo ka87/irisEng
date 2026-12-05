@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("PNJ_Sauterelle_INIT.gao", nobody, nobody, nobody, nobody);  // PNJ_Sauterelle_INIT.gao = 0x9E006958
+int SF_activation = 3359;
+int i_active_ou_desactive = 2;

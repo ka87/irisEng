@@ -1,0 +1,118 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+object to_comp;
+object to_obj;
+object to_obj1;
+message tm;
+
+if (!i_Detect && COL_BV_PivotCollide(o_actor_a_detecter) || (i_Detect && !COL_BV_PivotCollide(o_actor_a_detecter)))
+{
+    if (!i_done)
+    {
+        i_done = 1;
+        TIME_Wait(f_delai_avant_envoi_vala);
+        for (ti_ind = 0; ti_ind < 5; ti_ind++)
+        {
+            to_comp = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+            if (to_comp && ai_compagnon_qui_agit[ti_ind])
+            {
+                if (@"univers.oin" Perso_ID_status[ti_ind] == 0 || @"univers.oin" Perso_ID_status[ti_ind] == 4)
+                {
+                    if (i_replique != -1)
+                    {
+                        if (i_Perso_ID_replique_acteur == 8)
+                        {
+                            to_obj1 = "TXT_Sally.gao";  // TXT_Sally.gao = 0x7200064E
+                        }
+                        else
+                        {
+                            to_obj1 = @"GST_Global.gao" o_actor_texte[i_Perso_ID_replique_acteur];  // GST_Global.gao = 0x710047BC
+                        }
+                        to_obj = @"univers.oin" Perso_ID_actor[i_Perso_ID_replique_acteur];
+                        i_replique_limite = MATH_Modulo(i_replique_limite + 1, 5);
+                        if (!i_replique_limite)
+                        {
+                            local_message_44.msg_id = 30;
+                            local_message_44.msg_int1 = i_replique;
+                            local_message_44.msg_int2 = 0;
+                            local_message_44.msg_float1 = 2;
+                            local_message_44.msg_vec1 = cvector(0, 0, 0);
+                            local_message_44.msg_vec2 = cvector(0, 0, 0);
+                            local_message_44.msg_sender = 0;
+                            local_message_44.msg_gao = to_obj;
+                            @to_obj1 MSG_Send(local_message_44);
+                        }
+                    }
+                    if (!i_mode_de_deplacement)
+                    {
+                        tm.msg_id = 6;
+                        tm.msg_int1 = 1;
+                        tm.msg_int2 = 0;
+                        tm.msg_float1 = f_time_attente;
+                        tm.msg_float2 = 100;
+                        tm.msg_vec1 = cvector(0, 0, 0);
+                        tm.msg_vec2 = cvector(0, 0, 0);
+                        tm.msg_sender = o_destinationVala[ti_ind];
+                        tm.msg_gao = 0;
+                        @to_comp MSG_Send(tm);
+                    }
+                    else
+                    {
+                        tm.msg_id = 6;
+                        tm.msg_int1 = 6;
+                        tm.msg_int2 = 0;
+                        tm.msg_float1 = f_time_attente;
+                        tm.msg_float2 = 110;
+                        tm.msg_vec1 = cvector(0, 0, 0);
+                        tm.msg_vec2 = cvector(0, 0, 0);
+                        tm.msg_sender = o_destinationVala[ti_ind];
+                        tm.msg_gao = 0;
+                        @to_comp MSG_Send(tm);
+                    }
+                }
+            }
+        }
+        if (i_sedesactive_apres_ordre)
+        {
+            i_done = 0;
+            OBJ_FlagInactiveSet(1);
+        }
+    }
+}
+else
+{
+    if (i_done)
+    {
+        if (i_cancel_vala)
+        {
+            for (ti_ind = 0; ti_ind < 5; ti_ind++)
+            {
+                to_comp = @"univers.oin" Perso_ID_actor[ti_ind];
+                if (to_comp && ai_compagnon_qui_agit[ti_ind])
+                {
+                    if (@"univers.oin" Perso_ID_status[ti_ind] == 0 || @"univers.oin" Perso_ID_status[ti_ind] == 4)
+                    {
+                        tm.msg_id = 6;
+                        tm.msg_int1 = 0;
+                        tm.msg_int2 = 0;
+                        tm.msg_float1 = 0;
+                        tm.msg_float2 = 110;
+                        tm.msg_vec1 = cvector(0, 0, 0);
+                        tm.msg_vec2 = cvector(0, 0, 0);
+                        tm.msg_sender = 0;
+                        tm.msg_gao = 0;
+                        @to_comp MSG_Send(tm);
+                    }
+                }
+            }
+        }
+        i_done = 0;
+    }
+    else
+    {
+        i_done = 0;
+    }
+}

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object des_o_enterobj = "CAM_ES1_target.gao";  // CAM_ES1_target.gao = 0xC100B185
+optim object des_o_actor_detected = 1;
+object des_o_visee_fromlautre = "CAM_ES1.gao";  // CAM_ES1.gao = 0xC100B184
+object des_o_visee_fromme = "CAM_ES1_target.gao";  // CAM_ES1_target.gao = 0xC100B185

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_type_magnet = -1;  // flags 0x5F61
+int des_i_poussable = 1;  // flags 0x3D00
+int des_i_TailleX = 1;  // flags 0x7265
+int des_i_TailleY = 1;  // flags 0x6574
+int SV_objet_position_ID = 5;

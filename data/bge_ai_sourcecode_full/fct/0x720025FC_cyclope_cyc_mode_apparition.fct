@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_coef;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    OBJ_PosSet(@des_o_objectposinit OBJ_PosGet());
+    OBJ_FlagInvisibleSet(1);
+    v_grav_pos = OBJ_PosGet() - (OBJ_BankingGet() * 1.5);
+    i_apparition = 0;
+}
+if (!i_apparition)
+{
+    if (des_o_objapparition)
+    {
+        if (@des_o_objapparition COL_BV_PivotCollide(AI_MainActorGet(0)))
+        {
+            i_snd_id = SND_RequestPlay(0, -1);
+            i_apparition = 1;
+            f_time_apparition = TIME_Get();
+        }
+    }
+    else
+    {
+        i_apparition = 1;
+        f_time_apparition = TIME_Get();
+    }
+}
+if (i_apparition)
+{
+    if (i_snd_looped_4 == -1)
+    {
+        OBJ_FlagInvisibleSet(0);
+        i_snd_looped_4 = SND_Request(8, 402653184);
+        SND_PlayLooped(i_snd_looped_4);
+    }
+    tf_coef = (TIME_Get() - f_time_apparition) / des_f_speedapp;
+    if (tf_coef >= 1)
+    {
+        OBJ_PosSet(OBJ_PosInitGet());
+        i_apparition = 0;
+        v_grav_pos = OBJ_PosGet() - (OBJ_BankingGet() * 1.5);
+        v_grav_speed = cvector(0, 0, 0);
+        AI_TrackCurChangeNow("cyclope_cyc_mode_attente");   // cyclope_cyc_mode_attente = 0x720025FB
+    }
+    tf_coef = MATH_Sin(tf_coef * 1.570796);   // gold's constant; pi/2 rounded, not the nearest float
+    tv_temp = (OBJ_PosInitGet() - @des_o_objectposinit OBJ_PosGet()) * tf_coef;
+    OBJ_PosSet(@des_o_objectposinit OBJ_PosGet() + tv_temp);
+    AI_Execute("cyclope_cyc_exec_s_b");   // cyclope_cyc_exec_s_b = 0x720025FE
+}

@@ -1,0 +1,110 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int in;
+int iadd;
+object to_obj;
+object to_act;
+object ao_obj[50];
+
+AI_Execute("Activator_act_cutter");  // Activator_act_cutter = 0x5E005F3D
+in = 0;
+if (COL_BV_PivotCollide(des_o_detect) || COL_BV_PivotCollide(VIEW_GetObject(0)))
+{
+    i_ON = 1;
+    in = 1;
+    i_cptact = 0;
+    if (des_i_auto_hide)
+    {
+        i_cptact = 1;
+    }
+}
+if (@"univers.oin" i_no_secto)  // univers.oin = 0x71003FF9
+{
+    i_cptact = 0;
+}
+if (i_forceshow)
+{
+    i_cptact = 0;
+}
+i_forceshow = 0;
+if (OBJ_CapaTest(1))
+{
+    i_ON = 1;
+    i_cptact = 0;
+}
+if (des_o_cacher_groupe_de)
+{
+    if (i_cptact > 0)
+    {
+        if (!i_ON)
+        {
+            i_ON = 1;
+            @des_o_cacher_groupe_de GRP_SectInvisibleSet(myID, 1);
+        }
+    }
+    else
+    {
+        if (i_ON)
+        {
+            i_ON = 0;
+            @des_o_cacher_groupe_de GRP_SectInvisibleSet(myID, 0);
+        }
+    }
+}
+else
+{
+    if (i_cptact > 0)
+    {
+        if (!i_ON)
+        {
+            i_ON = 1;
+            GRP_SectInvisibleSet(myID, 1);
+        }
+    }
+    else
+    {
+        if (i_ON)
+        {
+            i_ON = 0;
+            GRP_SectInvisibleSet(myID, 0);
+        }
+    }
+}
+if (!i_cptact && !in)
+{
+    to_act = @"GST_Global.gao" o_cur_activator;  // GST_Global.gao = 0x710047BC
+    if (to_act)
+    {
+        iadd = 0;
+        i = 0;
+        while (@to_act g_object_4[i])
+        {
+            to_obj = @to_act g_object_4[i];
+            if (ARR_ObjSearch(des_ao_portes[0], 20, to_obj) != -1)
+            {
+                ao_obj[iadd] = to_obj;
+                iadd++;
+            }
+            i++;
+        }
+        i = 0;
+        while (@to_act g_object_58[i])
+        {
+            to_obj = @to_act g_object_58[i];
+            if (ARR_ObjSearch(des_ao_portes[0], 20, to_obj) != -1)
+            {
+                ao_obj[iadd] = to_obj;
+                iadd++;
+            }
+            i++;
+        }
+        if (iadd)
+        {
+            ao_obj[iadd] = 0;
+        }
+    }
+}
+i_cptact = 0;

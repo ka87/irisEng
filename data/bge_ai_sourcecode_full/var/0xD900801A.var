@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_vala_distmax = 8.0;
+optim float des_f_time_on = 2.0;
+int des_i_action_type_peyj = 2;
+object o_vala_visee = "LD_OBJ_inter_sol_droite_VALA.gao";  // LD_OBJ_inter_sol_droite_VALA.gao = 0xD900801C

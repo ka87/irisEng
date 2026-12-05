@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color tc_blend;
+float tf_coef;
+
+if (OBJ_CapaTest(2048))
+{
+    old_factor = LIGHT_RLIFactorGet();
+    old_color = LIGHT_RLIDestColorGet();
+    old_constantcolor0 = MAT_ConstantGet(1);
+    old_constantcolor1 = MAT_ConstantGet(2);
+    LIGHT_RLIFactorState(1);
+    LIGHT_RLIFactorSet(f_transparency_coef);
+    LIGHT_RLIDestColorSet(0xFFFFFFFF);
+    MAT_ConstantSet(COLOR_Blend(old_constantcolor0, 0, f_transparency_coef), 1);
+    MAT_ConstantSet(COLOR_Blend(old_constantcolor1, 0, f_transparency_coef), 2);
+    return;
+}
+c_constant_old = MAT_ConstantGet(0);
+tf_coef = MATH_FloatLimit(f_speed * 0.01, 0, 1);
+tc_blend = COLOR_Blend(0, 0x80C050, tf_coef);
+MAT_ConstantSet(tc_blend, 0);
+c_constant_old_2 = MAT_ConstantGet(2);
+MAT_ConstantSet(c_constante_new_2, 2);

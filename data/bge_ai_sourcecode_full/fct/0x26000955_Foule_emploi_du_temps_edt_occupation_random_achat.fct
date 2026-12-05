@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ok;
+int ti_bad;
+int ti_livraison;
+
+AI_Execute("Foule_emploi_du_temps_edt_exec_test_changemap");  // Foule_emploi_du_temps_edt_exec_test_changemap = 0x26000CC7
+@o_old_capa_wp OBJ_CapaSet(0, -1);
+if (@"univers.oin" i_foule_flags[i_perso_foule_id] & 1)  // univers.oin = 0x71003FF9
+{
+    ti_livraison = 2;
+}
+else
+{
+    ti_livraison = 0;
+}
+ACT_ActionSet(0 + ti_livraison);
+during (5)
+{
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_old_capa_wp OBJ_SightGet(), 3 * TIME_GetDt()), cvector(0, 0, 1));
+}
+i_occup_cherche_nouvelle_dest = 1;
+i_force_next_edt = 1;

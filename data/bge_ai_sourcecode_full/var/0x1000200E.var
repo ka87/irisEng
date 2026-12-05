@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int i_PLAN_liste_des_SF_sup[31] = (1274, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x6500
+int des_triche_mili_status = 3;  // flags 0x07E1
+int i_PLAN_liste_des_SF[31] = (1326, 1327, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x4653
+int SND_FX_Mode = 6;  // flags 0x6564
+color i_Ambiant = 0xFE33311A;
+saveal reinit color i_Ambiant2 = 0x007C6C2C;
+int i_use_music_fight_manager;
+object o_PLAN_liste_des_zones[31] = ("ZONE_carte_1326.gao", "ZONE_carte_1327.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F69; ZONE_carte_1326.gao = 0xC100D522; ZONE_carte_1327.gao = 0xC100D523
+int des_numero_de_l_entree = 3;  // flags 0x6563
+float sfx_Fog_near = 0.699999988079071;

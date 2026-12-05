@@ -1,0 +1,172 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object appphoto;
+int i;
+int j;
+int slice;
+int equip;
+int sf;
+int i_SaveMode;
+int obj[7];
+int nb[7];
+int nbinsac;
+
+if (i_SelPerso == -1)
+{
+    return;
+}
+if (i_SelPerso >= 12)
+{
+    return;
+}
+@"univers.oin" objet_inventaire[i_SelPerso][5] = 1;  // univers.oin = 0x71003FF9
+for (i = 0; i < 7; i++)
+{
+    i_Menu[i] = -2;
+    obj[i] = -1000;
+    nb[i] = -1;
+}
+i_Number = 7;
+i_HasIcon = 1;
+i_SaveMode = i_Mode;
+i_Mode = 22;
+AI_Execute("INV_manager_Menu_Object");  // INV_manager_Menu_Object = 0x4900FE26
+i_Mode = i_SaveMode;
+nbinsac = i_SubMode;
+i_SubMode = 0;
+if (i_SelPerso == 8)
+{
+    obj[0] = 10;
+    obj[1] = 4;
+    obj[2] = 5;
+    nb[2] = nbinsac;
+    obj[3] = 0;
+    obj[4] = 45;
+    nb[4] = @"univers.oin" objet_inventaire[8][45];  // univers.oin = 0x71003FF9
+    obj[5] = 34;
+    nb[5] = @"univers.oin" f_sally_fric;  // univers.oin = 0x71003FF9
+    obj[6] = 27;
+}
+else
+{
+    if (i_SelPerso == 0)
+    {
+        obj[2] = 5;
+        nb[2] = nbinsac;
+        obj[3] = 29;
+        obj[4] = 1;
+    }
+    else
+    {
+        if (i_SelPerso == 1)
+        {
+            obj[2] = 5;
+            nb[2] = nbinsac;
+            obj[3] = 35;
+            obj[4] = 25;
+        }
+        else
+        {
+            if (i_SelPerso == 10)
+            {
+                obj[1] = 41;
+                obj[2] = 5;
+                nb[2] = nbinsac;
+                obj[3] = 42;
+                obj[4] = 38;
+                obj[5] = 36;
+            }
+            else
+            {
+                if (i_SelPerso == 9)
+                {
+                    obj[2] = 5;
+                    nb[2] = nbinsac;
+                    obj[3] = 12;
+                    nb[3] = @"univers.oin" objet_inventaire[9][12];  // univers.oin = 0x71003FF9
+                    obj[4] = 43;
+                }
+            }
+        }
+    }
+}
+for (i = 0; i < 7; i++)
+{
+    j = obj[i];
+    if (obj[i] != -1000)
+    {
+        if (obj[i] == 45)
+        {
+            if (2900 + 1 > 0)
+            {
+                sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2900 + 1);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                sf = 0;
+            }
+        }
+        else
+        {
+            sf = @"univers.oin" objet_inventaire[i_SelPerso][obj[i]];  // univers.oin = 0x71003FF9
+        }
+        if (sf)
+        {
+            i_Menu[i] = j;
+            txt_Menu[i] = txt_Object + j;
+            if (j == 5)
+            {
+                if (i_SelPerso == 0)
+                {
+                    txt_Menu[i] = txt_Object + 100;
+                }
+                else
+                {
+                    if (i_SelPerso == 1)
+                    {
+                        txt_Menu[i] = txt_Object + 101;
+                    }
+                    else
+                    {
+                        if (i_SelPerso == 10 || i_SelPerso == 9)
+                        {
+                            txt_Menu[i] = txt_Object + 104;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (j == 0)
+                {
+                    if (2333 > 0)
+                    {
+                        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2333);  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        sf = 0;
+                    }
+                    if (sf)
+                    {
+                        txt_Menu[i] = txt_Object + 103;
+                    }
+                }
+            }
+            if (nb[i] != -1)
+            {
+                OBJ_TextSet(20, txt_Menu[i]);
+                OBJ_TextFloatInsert(20, -1, nb[i], 0);
+                OBJ_Text2Text(20, 0, -1, txt_Gen + (255 + i));
+                txt_Menu[i] = txt_Gen + (255 + i);
+                OBJ_TextSet(20, "");
+            }
+        }
+        else
+        {
+            i_Menu[i] = -1;
+        }
+    }
+}

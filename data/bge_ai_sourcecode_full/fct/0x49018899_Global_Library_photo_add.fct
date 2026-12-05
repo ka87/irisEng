@@ -1,0 +1,184 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object map;
+int ti_Photo;
+int ti_Value;
+int ti_SF;
+int ti_Temp;
+int ti_Res;
+int ti_OldPoints;
+int ti_Points;
+int ti_Val;
+int ti_Index;
+int ti_First;
+int ti_Number;
+int ti_Max;
+
+ti_Val = 0;
+if (o_look_object)
+{
+    if (@o_look_object OBJ_ModifierType(20))
+    {
+        ti_Val = @o_look_object OBJ_InfoPhotoMissionGet();
+        ti_Value = @o_look_object OBJ_InfoPhotoInfoGet() + (ti_Val << 24);
+    }
+    else
+    {
+        ti_Value = o_look_object.des_int3;
+        ti_Val = ti_Value >> 24;
+    }
+}
+if (ti_Val == 1 && (ti_Value & 255 == 30 || ti_Value & 255 == 31))
+{
+    ti_Value = VIEW_Analyser(0);
+}
+else
+{
+    if (!ti_Val)
+    {
+        ti_Value = VIEW_Analyser(0);
+    }
+    else
+    {
+        if (i_look_object_valide)
+        {
+            ti_Value = 0x80000000 + i_look_object_valide;
+        }
+    }
+}
+ti_Temp = ti_Value >> 24;
+if (ti_Value & 0x80000000)
+{
+    push(-3000 + (ti_Value & 255));
+    return;
+}
+if (ti_Temp == 1)
+{
+    ti_Index = ti_Value & 16777215;
+    if (ti_Index < 1 || ti_Index > 10 && (ti_Index != 30 && ti_Index != 31 && (ti_Index != 7711 && ti_Index != 7966)))
+    {
+        DBG_TraceString("Bad Report Photo : report value too high");
+        ti_Temp = 0;
+    }
+}
+if (ti_Temp == 0)
+{
+    for (ti_Photo = 0; ti_Photo < 5; ti_Photo++)
+    {
+        if (@"univers.oin" ai_Photos[85 + ti_Photo] == 0)  // univers.oin = 0x71003FF9
+        {
+            break;
+        }
+    }
+    if (ti_Photo == 5)
+    {
+        push(-5000);
+        return;
+    }
+    ti_Photo += 85;
+    @"univers.oin" ai_Photos[ti_Photo] = 64 << 24 | 0;  // univers.oin = 0x71003FF9
+    push(-1000 + ti_Photo);
+    return;
+}
+if (ti_Temp == 100)
+{
+    ti_Temp = ti_Value & 255;
+    if (ti_Temp != 0)
+    {
+        if (79 + ti_Temp > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 79 + ti_Temp);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF)
+        {
+            ti_SF = 1;
+        }
+        if (79 + ti_Temp > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 79 + ti_Temp);  // univers.oin = 0x71003FF9
+        }
+        if (ti_Temp == 6)
+        {
+            if (79 + 7 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 79 + 7);  // univers.oin = 0x71003FF9
+            }
+            if (79 + 8 > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 79 + 8);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    push(-6000 + ti_SF);
+    return;
+}
+if (ti_Temp == 101)
+{
+    push(-7000 + (ti_Value & 255));
+    return;
+}
+if (ti_Temp == 4)
+{
+    ti_Temp = ti_Value & 255;
+    for (ti_Index = 0; ti_Index < 70; ti_Index++)
+    {
+        if (@"univers.oin" ai_Photos[0 + ti_Index] & 255 == ti_Temp)  // univers.oin = 0x71003FF9
+        {
+            break;
+        }
+    }
+    if (ti_Index == 70)
+    {
+        ti_Index = -1;
+    }
+    else
+    {
+        ti_Index += 0;
+    }
+    if (ti_Index != -1)
+    {
+        push(-2000 + ti_Index);
+        return;
+    }
+    for (ti_Photo = 0; ti_Photo < 70; ti_Photo++)
+    {
+        if (@"univers.oin" ai_Photos[0 + ti_Photo] == 0)  // univers.oin = 0x71003FF9
+        {
+            break;
+        }
+    }
+    if (ti_Photo == 70)
+    {
+        push(-5000);
+        return;
+    }
+    ti_Photo += 0;
+    @"univers.oin" ai_Photos[ti_Photo] = 0 << 24 | ti_Temp;  // univers.oin = 0x71003FF9
+    push(ti_Photo * 10000 + 16777216);
+    return;
+}
+ti_Value &= 16777215;
+ti_Index = 70 + ti_Value - 1;
+if (ti_Value == 31 || ti_Value == 30 || (ti_Value == 7711 || ti_Value == 7966))
+{
+    if (ti_Value == 7711 || ti_Value == 7966)
+    {
+        ti_Value = 1;
+    }
+    ti_Index = 70;
+    @"univers.oin" ai_Photos[ti_Index] = 0;  // univers.oin = 0x71003FF9
+}
+if (@"univers.oin" ai_Photos[ti_Index] != 0)  // univers.oin = 0x71003FF9
+{
+    push(-2000 + ti_Index);
+    return;
+}
+@"univers.oin" ai_Photos[ti_Index] = 0 << 24 | ti_Value;  // univers.oin = 0x71003FF9
+push(16777216 + (ti_Index * 10000));
+return;

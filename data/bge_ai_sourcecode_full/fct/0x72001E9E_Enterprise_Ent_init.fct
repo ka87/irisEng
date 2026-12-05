@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (2180 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2180);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    ANI_ShapeSelect(3, 1);
+    ANI_ShapeSelect(4, 1);
+}
+else
+{
+    ANI_ShapeSelect(3, 0);
+    ANI_ShapeSelect(4, 0);
+}
+AI_PrioritySet(111);
+o_me = OBJ_Me();
+@"univers.oin" Perso_ID_actor[9] = o_me;
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))
+{
+    @"univers.oin" Perso_ID_passengers_list[9] |= @"univers.oin" Perso_ID_passengers_list[10];
+    @"univers.oin" Perso_ID_passengers_list[9] &= ~(1 << 9);
+    @"univers.oin" Perso_ID_passengers_list[10] = 0;
+}
+v_new_sight = OBJ_SightGet();
+v_new_banking = OBJ_BankingGet();
+o_visual = ANI_CanalObjectGet(1);
+i_laser_color = COLOR_GetR(des_c_laser);
+i_laser_color += COLOR_GetG(des_c_laser) << 8;
+i_laser_color += COLOR_GetB(des_c_laser) << 16;
+i_laser_color += COLOR_GetA(des_c_laser) << 24;
+OBJ_FlagsIdentitySet(64, 0);
+o_me.des_object1 = 0;
+o_me.des_int1 = 0;
+o_me.des_int2 = 0;
+o_me.des_float1 = 0.0;
+o_me.des_float2 = 0.0;
+o_me.des_vec1 = cvector(0, 0, 0);
+o_me.des_vec2 = cvector(0, 0, 0);
+OBJ_FlagsTypeSet(1, 32 + 2);
+OBJ_CapaSet(0, -1);
+COL_CrossableSet(64, 16384);
+AI_TrackChange(0, "Enterprise_Ent_reflex");  // Enterprise_Ent_reflex = 0x72001EA2
+AI_CBAdd(o_me, 2, "Enterprise_Ent_exec_afterrec");  // Enterprise_Ent_exec_afterrec = 0x72002080
+AI_Execute("Enterprise_Ent_exec_select_init_mode");  // Enterprise_Ent_exec_select_init_mode = 0x72001EBF

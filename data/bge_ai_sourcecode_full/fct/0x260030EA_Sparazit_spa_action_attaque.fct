@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+int ti_nbr;
+int ti_loop;
+object to_gao[10];
+
+i_fct_current_comport = 3;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    ACT_ActionSet(16);
+    f_time_attaque = TIME_Get();
+    o_perso_action = o_FM_mon_ennemi;
+    o_perso_action.des_flags |= 16777216;
+    i_attaque_gaz_en_cours = 1;
+    i_paf_done = 0;
+    i_snd_done = 0;
+    f_time_sfx = TIME_Get() - 0.5;
+    i_bouche_status = 0;
+    SND_RequestPlayRandomFreq(9, -1, 0.95, 1.05);
+}
+if (!TIME_Elapsed(f_time_attaque, 0.2))
+{
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_perso_action OBJ_PosGet() - OBJ_PosGet(), TIME_GetDt() * 4.0), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10 * TIME_GetDt()));
+}
+if (!i_snd_done && TIME_Elapsed(f_time_attaque, 0.65))
+{
+    i_snd_done = 1;
+    SND_RequestPlayRandomFreq(8, -1, 0.95, 1.05);
+}
+if (!i_paf_done && TIME_Elapsed(f_time_attaque, 0.72))
+{
+    i_paf_done = 1;
+    COL_ColSetActivationSet(64, 0);
+    COL_ZonePosSet(6, cvector(0, -2, 1));
+    COL_ZoneSizeSet(6, cvector(1.0, 1.0, 1.0));
+    ti_nbr = COL_ZDE_ZDEListGet(to_gao[0], 6, 1, 1, 0, 1);
+    for (ti_loop = 0; ti_loop < ti_nbr; ti_loop++)
+    {
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 4;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = OBJ_SightGet();
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = 20;
+        tm_msg.msg_float2 = 1000;
+        @to_gao[ti_loop] MSG_Send(tm_msg);
+    }
+    COL_ColSetActivationSet(0, 64);
+}
+if (ACT_ActionFinished())
+{
+    i_FM_flag_invulnerable = 0;
+    i_FM_flag_dangereux = 0;
+    i_paf_compagnon = 0;
+    @"GST_Fight_Manager.gao" i_attaque_compagnon[i_FM_enemy_index] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+    COL_ColSetActivationSet(0, 64 + 16);
+    o_perso_action.des_flags &= ~16777216;
+    i_attaque_gaz_en_cours = 0;
+    f_time_last_gaz = TIME_Get();
+    AI_TrackCurChange("Sparazit_spa_action_2D");  // Sparazit_spa_action_2D = 0x7100F70F
+}

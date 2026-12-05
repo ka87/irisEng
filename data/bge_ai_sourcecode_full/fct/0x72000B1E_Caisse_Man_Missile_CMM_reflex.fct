@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_flag_play_generation_snd && TIME_Elapsed(f_time_start, 0.4))
+{
+    i_flag_play_generation_snd = 0;
+    @"GST_Global.gao" i_nb_SFX_Explosion_Fire_SND--;  // GST_Global.gao = 0x710047BC
+}
+if (des_f_life_time > 0 && TIME_Elapsed(f_time_start, des_f_life_time))
+{
+    f_time_start = TIME_Get();
+    COL_ColSetActivationSet(0, -1);
+    AI_TrackChange(2, "Caisse_Man_Missile_CMM_disparition");  // Caisse_Man_Missile_CMM_disparition = 0x72000B2A
+    AI_TrackCurStop();
+}
+if (@o_mon_papa OBJ_CapaTest(1))
+{
+    f_time_start = TIME_Get() - 10.0;
+    COL_ColSetActivationSet(0, -1);
+    AI_TrackChange(2, "Caisse_Man_Missile_CMM_disparition");  // Caisse_Man_Missile_CMM_disparition = 0x72000B2A
+    AI_TrackCurStop();
+}

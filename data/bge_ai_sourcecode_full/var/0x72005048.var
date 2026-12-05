@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+// declaration order: 9 18 10 8 11 2 16 12 19 7 5 1 20 14 15 3 4 6 17 13
+
+object des_o_snap_actor;
+int des_i_bone_num = -1;
+vector des_v_bone_offset;
+float des_f_detail = 1.0;
+float des_f_size_coef = 1.0;
+float des_f_life_time;
+int des_move = 1;  // flags 0x0002
+object o_materiaux_fire;
+private int GFX_Fire = -1;
+private int GFX_Halo = -1;
+private int GFX_Fire2[20];
+private int i_flag_fire_done;
+private float f_time_start;
+private float f_time_spark;
+private float f_delay_spark;
+private vector v_last_pos;
+private vector v_last_last_pos;
+private object o_bone;
+private object o_callback_gao;
+private message m_msg;
+
+function track0 = "SFX_Bone_Fire_SFX_Bone_Fire_init";  // SFX_Bone_Fire_SFX_Bone_Fire_init = 0x72005044

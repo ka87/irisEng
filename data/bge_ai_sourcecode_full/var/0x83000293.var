@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object acteur_musique_fight = "_PJ_Sally.gao";  // flags 0x0080; _PJ_Sally.gao = 0x71003F5A
+object des_o_alarme = "OBJ_Barriere_Alarme_Z01-00.gao";  // flags 0x0AD3; OBJ_Barriere_Alarme_Z01-00.gao = 0x8300029B
+int des_SF_mort = 3156;  // flags 0x0080
+float des_f_taille = 1.100000023841858;  // flags 0x0AD3
+object des_o_wp_bv_garde = "WP_Garde_Planton.gao";  // flags 0x0080; WP_Garde_Planton.gao = 0x83000292
+object des_o_laser = "DUP_Gardien_Laser.gao";  // flags 0x0AD3; DUP_Gardien_Laser.gao = 0xC100DFE2
+object des_o_cinetexte = "TXT_Garde.gao";  // flags 0x0080; TXT_Garde.gao = 0x72004CD2
+object des_o_planton_wp[10] = ("WP_Garde_Planton.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_Garde_Planton.gao = 0x83000292

@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_comp;
+int ti_ind;
+int ti_SF;
+
+ti_SF = 0;
+if (ti_SF != -1)
+{
+    if (i_SF_Fini > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Fini);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+}
+if (ti_SF)
+{
+    OBJ_Destroy();
+}
+i_fuite_send = 0;
+if (des_i_compagnon != -1)
+{
+    to_comp = @"univers.oin" Perso_ID_actor[des_i_compagnon];  // univers.oin = 0x71003FF9
+}
+else
+{
+    to_comp = AI_MainActorGet(1);
+}
+if (to_comp && COL_BV_PivotCollide(to_comp))
+{
+    ao_flamming[0] = o_wp_vala_init;
+    for (ti_ind = 1; ti_ind < i_flammes_nb + 1; ti_ind++)
+    {
+        ao_flamming[ti_ind] = ao_flammes[ti_ind - 1];
+    }
+    local_message_C.msg_id = 6;
+    local_message_C.msg_int1 = 1;
+    local_message_C.msg_int2 = 0;
+    local_message_C.msg_float1 = -1;
+    local_message_C.msg_float2 = 100;
+    local_message_C.msg_vec1 = cvector(0, 0, 0);
+    local_message_C.msg_vec2 = cvector(0, 0, 0);
+    local_message_C.msg_sender = o_wp_vala_init;
+    local_message_C.msg_gao = 0;
+    @to_comp MSG_Send(local_message_C);
+    AI_TrackChange(2, "Zone_Flammes_Alternees_zfa_parcours");   // Zone_Flammes_Alternees_zfa_parcours = 0x9E0064D3
+}

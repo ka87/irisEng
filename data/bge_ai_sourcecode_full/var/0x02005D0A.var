@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int acteur_avec_CBit = 512;  // flags 0x3EEF
+int i_bv_pivot = 1;  // flags 0xBF80
+object object_a_activer1 = "DEC_pointphoto_1_ON.gao";  // flags 0xBDE1; DEC_pointphoto_1_ON.gao = 0x9E006AA6
+int rend_invisible_aussi = 1;  // flags 0x3EFE
+int ne_fait_pas_l_activation = 1;  // flags 0x3EFE
+int i_detection_type = 1;
+object o_BV_a_qui = "DEC_pointphoto_Active.gao";  // DEC_pointphoto_Active.gao = 0x02005D0C

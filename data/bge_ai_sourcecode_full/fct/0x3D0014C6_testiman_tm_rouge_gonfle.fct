@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_temp;
+float tf_elapsed;
+float tf_sin;
+
+if (OBJ_CapaTest(1))
+{
+    return;
+}
+tf_temp = @o_bulbux OBJ_MorphFactorGet(0);
+tf_elapsed = TIME_Get() - f_time_gonfle;
+if (tf_elapsed >= 1)
+{
+    if (i_mode_gonfle <= 1)
+    {
+        f_time_gonfle = TIME_Get();
+        i_mode_gonfle++;
+    }
+}
+if (i_mode_gonfle == 4)
+{
+    f_sin_progression += TIME_GetDt() * 10;
+    f_cur_morph = MATH_FloatBlend(f_cur_morph, f_max_morph, 7.0 * TIME_GetDt());
+    tf_temp = f_cur_morph;
+    tf_temp += f_amplitude * MATH_Sin(f_sin_progression);
+    f_amplitude = MATH_FloatBlend(f_amplitude, 0.01, 2.0 * TIME_GetDt());
+}
+else
+{
+    if (i_mode_gonfle == 3)
+    {
+        f_sin_progression += TIME_GetDt() * 10;
+        f_cur_morph = MATH_FloatBlend(f_cur_morph, f_max_morph, 7.0 * TIME_GetDt());
+        tf_temp = f_cur_morph;
+        tf_temp += MATH_Sin(f_sin_progression) * 0.05;
+    }
+    else
+    {
+        f_sin_progression += f_freq_bulbanim * TIME_GetDt();
+        f_cur_morph = MATH_FloatBlend(f_cur_morph, f_max_morph, 4.0 * TIME_GetDt());
+        tf_temp = f_cur_morph;
+        tf_sin = MATH_Sin(f_sin_progression);
+        tf_temp += tf_sin * 0.05;
+        if (i_snd_loop == -1)
+        {
+            i_snd_loop = SND_Request(0, 0x18000000);
+            SND_PlayLooped(i_snd_loop);
+            f_snd_freq_loop = SND_FreqGet(i_snd_loop);
+            SND_FreqSet(i_snd_loop, f_snd_freq_loop * 0.8);
+        }
+        if (MATH_FloatSign(f_sin_old) > 0 && MATH_FloatSign(tf_sin) < 0)
+        {
+            if (i_bulbe_accroche)
+            {
+                SND_RequestPlayRandomFreq(1, -1, 0.9, 1.1);
+            }
+        }
+        f_sin_old = tf_sin;
+        tf_temp -= f_morph_paf;
+    }
+}
+f_morph_paf = MATH_FloatBlend(f_morph_paf, 0, 4 * TIME_GetDt());
+@o_bulbux OBJ_MorphFactorSet(0, tf_temp);

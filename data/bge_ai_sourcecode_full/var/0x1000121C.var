@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_vala_allowed = 1;
+float des_f_time_on = 5.0;
+int des_i_interdire_en_fight = 1;
+int des_i_action_type_peyj = 13;
+int des_i_action_type_mili = 13;
+object o_vala_visee = "OBJ_Interrupteur_Main_MDisk.gao";  // OBJ_Interrupteur_Main_MDisk.gao = 0xA9002DAE

@@ -1,0 +1,324 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_speed;
+float tf_speed;
+int tf_size;
+float tf_sec;
+object to_air;
+int ti_ind;
+int ti_nb_tour;
+int ti_id_req;
+int ti_decal;
+float tf_l;
+int tt;
+float tf_y;
+
+if (f_Speed_Up_Race)
+{
+    @"GST_Global.gao" f_game_speed = f_Speed_Up_Race;  // GST_Global.gao = 0x710047BC
+}
+@"GST_Global.gao" o_micro = "_PJ_Camera.gao";  // GST_Global.gao = 0x710047BC; _PJ_Camera.gao = 0x71003F56
+@"_PJ_Camera.gao" i_aircraft_course = 1;  // _PJ_Camera.gao = 0x71003F56
+if (@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    i_visible = 0;
+    OBJ_FlagInvisibleSet(1);
+    return;
+}
+else
+{
+    if (!i_visible)
+    {
+        i_visible = 1;
+        OBJ_FlagInvisibleSet(0);
+    }
+}
+if (@"GST_AffichageTexte.gao" i_affiche == 1 || !i_visible)  // GST_AffichageTexte.gao = 0x7100E7AC
+{
+    @"INTF_course.gao" OBJ_FlagInvisibleSet(1);  // INTF_course.gao = 0xD9009E73
+}
+else
+{
+    if (i_visible)
+    {
+        @"INTF_course.gao" OBJ_FlagInvisibleSet(0);  // INTF_course.gao = 0xD9009E73
+    }
+}
+if (OBJ_CapaTest(1))
+{
+    OBJ_CapaSet(0, 1);
+    @"univers.oin" o_course_manager = 0;  // univers.oin = 0x71003FF9
+    @o_acteur_musique SND_MdFPlay(i_musique);
+}
+to_air = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+if (!i_musique)
+{
+    for (ti_ind = 0; ti_ind < 3; ti_ind++)
+    {
+        if (@to_air COL_Pivot_BVCollide(o_portes_musique[ti_ind]))
+        {
+            if (!(@o_portes_musique[ti_ind] OBJ_CustomBitsGet() & 256))
+            {
+                i_variante_musique = ti_ind;
+            }
+            else
+            {
+                i_variante_musique = -1;
+            }
+            break;
+        }
+    }
+}
+if (i_variante_musique != -1)
+{
+    if (@to_air OBJ_CapaGet() & 4096 && !(@to_air OBJ_CapaGet() & 8192))
+    {
+        if (i_variante_musique_en_cours == -1)
+        {
+            f_time_musik = TIME_Get();
+            i_variante_musique_en_cours = i_variante_musique;
+            f_volume_musique = MATH_RandFloat(0.4, 0.6);
+        }
+        if (!TIME_Elapsed(f_time_musik, 2))
+        {
+            @"GST_Global.gao" f_snd_mm_volume_tgt[i_variante_musique] = f_volume_musique;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_snd_mm_vitessefade[i_variante_musique] = 5;  // GST_Global.gao = 0x710047BC
+        }
+        else
+        {
+            @"GST_Global.gao" f_snd_mm_volume_tgt[i_variante_musique] = 0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_snd_mm_vitessefade[i_variante_musique] = 5;  // GST_Global.gao = 0x710047BC
+        }
+    }
+    else
+    {
+        if (i_variante_musique_en_cours != -1 && @to_air OBJ_CapaGet() & 8192)
+        {
+            @"GST_Global.gao" f_snd_mm_volume_tgt[i_variante_musique_en_cours] = 0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_snd_mm_vitessefade[i_variante_musique_en_cours] = 1;  // GST_Global.gao = 0x710047BC
+            i_variante_musique_en_cours = -1;
+        }
+        else
+        {
+            if (@to_air OBJ_CapaGet() & 8192)
+            {
+                f_time_musik = TIME_Get() - 2;
+            }
+        }
+    }
+}
+if (!@"univers.oin" o_course_manager)  // univers.oin = 0x71003FF9
+{
+    if (MATH_FloatNullEpsilon(f_TimeCur))
+    {
+        OBJ_TextDelete(14, 0, -1);
+        OBJ_TextDelete(18, 0, -1);
+        OBJ_TextDelete(19, 0, -1);
+        OBJ_TextDelete(20, 0, -1);
+    }
+    f_TimeCur = MATH_FloatMin(f_TimeCur + TIME_GetDt(), 3600);
+}
+else
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+}
+ti_nb_tour = MATH_FloatMax(i_nbr_de_tour, i_nbr_de_tour_prec);
+ti_decal = ti_nb_tour * 3;
+tf_y = ti_nb_tour * 0.05;
+tt = MATH_FloatMax(f_TimeCur - 0.5, 0.0);
+tf_sec = MATH_Modulo(tt, 60);
+OBJ_TextFloatSet(0 + ti_decal, tf_sec, 0);
+OBJ_TextFlagSet(0 + ti_decal, 2 + 16);
+if (tf_sec < 10)
+{
+    OBJ_TextInsert(0 + ti_decal, 0, "0");
+}
+OBJ_TextInsert(0 + ti_decal, -1, ":");
+if (f_TimeCur >= 60)
+{
+    OBJ_TextSet(1 + ti_decal, ":");
+    OBJ_TextFlagSet(1 + ti_decal, 2 + 16);
+    tf_speed = f_TimeCur / 60;
+    tf_speed -= 0.5;
+    OBJ_TextFloatInsert(1 + ti_decal, 0, tf_speed, 0);
+    OBJ_TextPosSet(1 + ti_decal, 0, -1, v_pos_temp + cvector(-0.087, tf_y, 0.0));
+    OBJ_TextPageSet(1 + ti_decal, 0, -1, 2, -1);
+    OBJ_TextSizeSet(1 + ti_decal, 0, -1, cvector(-1, 0, 0));
+}
+OBJ_TextPageSet(0 + ti_decal, 0, -1, 2, -1);
+OBJ_TextSizeSet(0 + ti_decal, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPosSet(0 + ti_decal, 0, -1, v_pos_temp + cvector(-0.042, tf_y, 0.0));
+OBJ_TextFloatSet(2 + ti_decal, f_TimeCur, 2);
+OBJ_TextFlagSet(2 + ti_decal, 0 + 16);
+OBJ_TextDelete(2 + ti_decal, 0, OBJ_TextLength(2 + ti_decal) - 2);
+OBJ_TextPageSet(2 + ti_decal, 0, -1, 2, -1);
+OBJ_TextSizeSet(2 + ti_decal, 0, -1, cvector(-1, 0, 0));
+OBJ_TextPosSet(2 + ti_decal, 0, -1, v_pos_temp + cvector(-0.042, tf_y, 0.0));
+OBJ_TextColorSet(0 + ti_decal, 0, -1, 0xFF00BBFF);
+OBJ_TextColorSet(1 + ti_decal, 0, -1, 0xFF00BBFF);
+OBJ_TextColorSet(2 + ti_decal, 0, -1, 0xFF00BBFF);
+AI_Execute("GST_Course_Manager_cm_exec_update_segment");  // GST_Course_Manager_cm_exec_update_segment = 0x7100F323
+AI_Execute("GST_Course_Manager_cm_calc_pos");  // GST_Course_Manager_cm_calc_pos = 0x7100F325
+if (i_nbr_de_tour > 0 && i_nbr_de_tour > ti_nb_tour)
+{
+    i_nbr_de_tour_prec = i_nbr_de_tour;
+    ti_decal = ti_nb_tour * 3;
+    tf_y = ti_nb_tour * 0.05;
+    tf_sec = f_TimeCur - 0.5;
+    tf_sec -= f_TimeTour;
+    tt = MATH_FloatMax(tf_sec, 0.0);
+    tf_sec = MATH_Modulo(tt, 60);
+    OBJ_TextFloatSet(0 + ti_decal, tf_sec, 0);
+    OBJ_TextFlagSet(0 + ti_decal, 2 + 16);
+    if (tf_sec < 10)
+    {
+        OBJ_TextInsert(0 + ti_decal, 0, "0");
+    }
+    OBJ_TextInsert(0 + ti_decal, -1, ":");
+    if (f_TimeCur - f_TimeTour >= 60)
+    {
+        OBJ_TextSet(1 + ti_decal, ":");
+        OBJ_TextFlagSet(1 + ti_decal, 2 + 16);
+        tf_speed = (f_TimeCur - f_TimeTour) / 60;
+        tf_speed -= 0.5;
+        OBJ_TextFloatInsert(1 + ti_decal, 0, tf_speed, 0);
+        OBJ_TextPosSet(1 + ti_decal, 0, -1, v_pos_temp + cvector(-0.087, tf_y, 0.0));
+        OBJ_TextPageSet(1 + ti_decal, 0, -1, 2, -1);
+        OBJ_TextSizeSet(1 + ti_decal, 0, -1, cvector(-1, 0, 0));
+    }
+    else
+    {
+        OBJ_TextDelete(1 + ti_decal, 0, -1);
+    }
+    OBJ_TextPageSet(0 + ti_decal, 0, -1, 2, -1);
+    OBJ_TextSizeSet(0 + ti_decal, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPosSet(0 + ti_decal, 0, -1, v_pos_temp + cvector(-0.042, tf_y, 0.0));
+    OBJ_TextFloatSet(2 + ti_decal, f_TimeCur - f_TimeTour, 2);
+    OBJ_TextFlagSet(2 + ti_decal, 0 + 16);
+    OBJ_TextDelete(2 + ti_decal, 0, OBJ_TextLength(2 + ti_decal) - 2);
+    OBJ_TextPageSet(2 + ti_decal, 0, -1, 2, -1);
+    OBJ_TextSizeSet(2 + ti_decal, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPosSet(2 + ti_decal, 0, -1, v_pos_temp + cvector(-0.042, tf_y, 0.0));
+    OBJ_TextColorSet(0 + ti_decal, 0, -1, 0xFFFFFFFF);
+    OBJ_TextColorSet(1 + ti_decal, 0, -1, 0xFFFFFFFF);
+    OBJ_TextColorSet(2 + ti_decal, 0, -1, 0xFFFFFFFF);
+    f_TimeTour = MATH_FloatRound(f_TimeCur, 0.01);
+    if (i_nbr_de_tour == nbr_de_tour_total - 1)
+    {
+        ti_id_req = SND_Request(3, 128);
+        SND_Play(ti_id_req);
+    }
+    else
+    {
+        if (i_nbr_de_tour > ti_nb_tour && i_nbr_de_tour != nbr_de_tour_total)
+        {
+            ti_id_req = SND_Request(2, 128);
+            SND_Play(ti_id_req);
+        }
+    }
+}
+OBJ_TextFloatSet(12, i_aircraft_position, 0);
+OBJ_TextPageSet(12, 0, -1, 1, -1);
+OBJ_TextFlagSet(12, 4 + 16);
+OBJ_TextPivotSet(12, cvector(0.89, 0.1925, 0.1));
+OBJ_TextInsert(12, -1, txt_Icone + i_aircraft_position + 30);
+if (i_aircraft_position == 1)
+{
+    OBJ_TextColorSet(12, 0, -1, 0xFF00BBFF);
+    OBJ_CapaSet(512, 1024 + 2048 + 4096);
+}
+else
+{
+    if (i_aircraft_position == 2)
+    {
+        OBJ_TextColorSet(12, 0, -1, 0xFF9B9B9B);
+        OBJ_CapaSet(1024, 512 + 2048 + 4096);
+    }
+    else
+    {
+        if (i_aircraft_position == 3)
+        {
+            OBJ_TextColorSet(12, 0, -1, 0xFF4070BC);
+            OBJ_CapaSet(2048, 512 + 1024 + 4096);
+        }
+        else
+        {
+            OBJ_TextColorSet(12, 0, -1, 0xFFFFFFFF);
+            OBJ_CapaSet(4096, 512 + 1024 + 2048);
+        }
+    }
+}
+OBJ_TextSizeSet(12, 0, -1, cvector(-1, 0, 0));
+if (0 <= i_nbr_de_tour && i_nbr_de_tour < nbr_de_tour_total)
+{
+    OBJ_CustomBitsSet(0, 256 + 512 + 1024);
+    OBJ_CustomBitsSet(1 << (i_nbr_de_tour + 8), 0);
+}
+if (@"GST_AffichageTexte.gao" i_affiche != 1)  // GST_AffichageTexte.gao = 0x7100E7AC
+{
+    tv_speed = @"_PJ_Aircraft.gao" DYN_SpeedGetVector();  // _PJ_Aircraft.gao = 0x7100BBDC
+    tv_speed.z = 0;
+    tf_speed = MATH_VecNorm(tv_speed) * 3.6;
+    OBJ_TextFloatSet(13, tf_speed, 0);
+    OBJ_TextFlagSet(13, 0 + 16);
+    OBJ_TextPageSet(13, 0, -1, 2, -1);
+    OBJ_TextSizeSet(13, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPosSet(13, 0, -1, cvector(0.88, 0.78, 0.1));
+}
+else
+{
+    OBJ_TextSet(13, "");
+}
+@"INTF_course.gao" OBJ_MorphProgSet(1, tf_speed / 300.0);  // INTF_course.gao = 0xD9009E73
+if (tf_speed < 300)
+{
+    @"INTF_course.gao" MAT_ConstantSet(8758417, 15);  // INTF_course.gao = 0xD9009E73
+}
+else
+{
+    @"INTF_course.gao" MAT_ConstantSet(16777215, 15);  // INTF_course.gao = 0xD9009E73
+}
+if (i_nbr_de_tour == nbr_de_tour_total)
+{
+    OBJ_CustomBitsSet(2048, 0);
+    OBJ_TextDelete(13, 0, -1);
+    @"INTF_course.gao" OBJ_FlagInvisibleSet(1);  // INTF_course.gao = 0xD9009E73
+    ti_decal = 20;
+    tf_y = (ti_nb_tour + 1) * 0.05;
+    tf_sec = f_TimeCur - 0.5;
+    tt = tf_sec;
+    tf_sec = MATH_Modulo(tt, 60);
+    OBJ_TextFloatSet(0 + ti_decal, tf_sec, 0);
+    OBJ_TextFlagSet(0 + ti_decal, 2 + 16);
+    if (tf_sec < 10)
+    {
+        OBJ_TextInsert(0 + ti_decal, 0, "0");
+    }
+    OBJ_TextInsert(0 + ti_decal, -1, ":");
+    if (f_TimeCur >= 60)
+    {
+        OBJ_TextSet(1 + ti_decal, ":");
+        tf_speed = f_TimeCur / 60;
+        tf_speed -= 0.5;
+        OBJ_TextFloatInsert(1 + ti_decal, 0, tf_speed, 0);
+        OBJ_TextFlagSet(1 + ti_decal, 2 + 16);
+        OBJ_TextPosSet(1 + ti_decal, 0, -1, v_pos_temp + cvector(-0.087, tf_y, 0.0));
+        OBJ_TextPageSet(1 + ti_decal, 0, -1, 1, -1);
+        OBJ_TextSizeSet(1 + ti_decal, 0, -1, cvector(-1, 0, 0));
+    }
+    OBJ_TextPageSet(0 + ti_decal, 0, -1, 1, -1);
+    OBJ_TextSizeSet(0 + ti_decal, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPosSet(0 + ti_decal, 0, -1, v_pos_temp + cvector(-0.022, tf_y, 0.0));
+    OBJ_TextFloatSet(2 + ti_decal, f_TimeCur, 2);
+    OBJ_TextDelete(2 + ti_decal, 0, OBJ_TextLength(2 + ti_decal) - 2);
+    OBJ_TextFlagSet(2 + ti_decal, 0 + 16);
+    OBJ_TextPageSet(2 + ti_decal, 0, -1, 1, -1);
+    OBJ_TextSizeSet(2 + ti_decal, 0, -1, cvector(-1, 0, 0));
+    OBJ_TextPosSet(2 + ti_decal, 0, -1, v_pos_temp + cvector(-0.022, tf_y, 0.0));
+    OBJ_TextColorSet(0 + ti_decal, 0, -1, 0xFF00BBFF);
+    OBJ_TextColorSet(1 + ti_decal, 0, -1, 0xFF00BBFF);
+    OBJ_TextColorSet(2 + ti_decal, 0, -1, 0xFF00BBFF);
+    AI_TrackCurChangeNow("GST_Course_Manager_cm_fini");  // GST_Course_Manager_cm_fini = 0x7100F318
+}

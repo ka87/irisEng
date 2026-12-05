@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_temp;
+float tf_coef;
+int ti_ind;
+
+if (o_activateur_apparition && !@o_activateur_apparition OBJ_CapaTest(des_i_capa_test))
+{
+    f_time_apparait = TIME_Get();
+    return;
+}
+else
+{
+    if (!TIME_Elapsed(f_time_apparait, f_delai_d_apparition))
+    {
+        return;
+    }
+}
+if (i_current_mode != 6)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 6;
+    OBJ_FlagInvisibleSet(0);
+    ti_ind = SND_Request(0, 402653184 + 128);
+    SND_Play(ti_ind);
+    SND_FreqSet(ti_ind, SND_FreqGet(ti_ind) * MATH_RandFloat(0.7, 1.05));
+    SND_VolSet(ti_ind, SND_VolGet(ti_ind) * MATH_RandFloat(1.5, 2.5));
+    DYN_On();
+    DYN_FlagsSet(4 + 4096 + 131072 + 33554432 + 16777216 + 32768, 0);
+    DYN_ApplyRecFactorSet(1);
+    DYN_ReboundSet(0.1);
+    DYN_SlideSet(0.0);
+    DYN_GravitySet(cvector(0, 0, -20));
+    DYN_FrictionVectorSet(cvector(8.0, 8.0, 0.0));
+    DYN_SpeedLimitSet(30);
+    COL_ColSetActivationSet(-1, 0);
+    COL_ColMapActivationSet(-1, 0);
+    v_jump_dir = @des_o_start_wp OBJ_PosGet() - OBJ_PosGet();
+    v_jump_dir.z = 0;
+    tf_temp = MATH_VecNorm(v_jump_dir);
+    v_jump_banking = MATH_VecBlendRotate(cvector(0, 0, 1), -v_jump_dir, 0.3);
+    DYN_Impulsion(@des_o_start_wp OBJ_PosGet(), 1);
+    i_flag_on_ground = 0;
+    f_morph_progression_save = f_morph_progression;
+    f_time_start_mode = TIME_Get();
+}
+tf_coef = TIME_Get() - f_time_start_mode / 0.3;
+tf_coef = MATH_FloatMin(tf_coef, 1);
+if (tf_coef < 1)
+{
+    f_morph_progression = MATH_FloatBlend(f_morph_progression_save, 7.0, tf_coef / 0.05);
+}
+@o_visual OBJ_BankingSet(MATH_VecBlendRotate(OBJ_BankingGet(), v_jump_banking, 2 * TIME_GetDt()));
+if (COL_CollideType(64))
+{
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(2, 2, 2));
+    i_flag_landing_done = 1;
+    AI_TrackCurChangeNow("Medusa_Med_mode_deplacement");  // Medusa_Med_mode_deplacement = 0x72000CF5
+}

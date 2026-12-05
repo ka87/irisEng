@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float time;
+
+time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (f_alea + des_f_time_allumer < time)
+{
+    OBJ_FlagInvisibleSet(0);
+}
+else
+{
+    if (des_f_time_eteind + f_alea < time)
+    {
+        OBJ_FlagInvisibleSet(1);
+    }
+}

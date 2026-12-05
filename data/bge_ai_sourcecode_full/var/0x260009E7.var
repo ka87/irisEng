@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_entree1 = "ES_58_2.gao";  // ES_58_2.gao = 0x100008E5
+optim object o_entree2 = "ES_58_5.gao";  // ES_58_5.gao = 0x10001E03
+object o_entree3 = "ES_58_6.gao";  // ES_58_6.gao = 0x10000EC1
+object o_boss = "bs1_head.gao";  // bs1_head.gao = 0x62000D9E

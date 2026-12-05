@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int interdire_separation_equipe;
+int SF_qui_me_commande = 2040;
+object Capa_qui_me_commande1 = "LD_OBJ_lecteur_code.gao";  // LD_OBJ_lecteur_code.gao = 0xD9007B81
+int i_nbr_track_ouverture = 3;

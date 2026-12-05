@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_jauge = "OBJ_bouclier_jauge.gao";  // flags 0x0655; OBJ_bouclier_jauge.gao = 0x1F001175
+object des_o_dome = "SFX_Dome_Phare@5ea4c30.gao";  // flags 0x0657; SFX_Dome_Phare@5ea4c30.gao = 0x3D002D7D
+object des_o_haut_phare = "DEC_00_03_sommet_phare.gao";  // flags 0x3F80; DEC_00_03_sommet_phare.gao = 0x8F0048F0
+object des_o_colmap_fermee = "LD_DEC_Bouclier_Base.gao";  // LD_DEC_Bouclier_Base.gao = 0x10004AC8
+object des_o_texte = "HLP_Txt_Intro.gao";  // HLP_Txt_Intro.gao = 0x3D00333A
+object des_o_colmap_ouverte = "LD_DEC_Bouclier_Cible.gao";  // LD_DEC_Bouclier_Cible.gao = 0x10004ACB

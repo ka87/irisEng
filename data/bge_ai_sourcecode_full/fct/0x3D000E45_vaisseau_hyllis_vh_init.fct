@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int time;
+vector tv_temp;
+object to_camera;
+vector tv_offset;
+
+if (des_i_sf_je_suis_la)
+{
+    if (des_i_sf_je_suis_la > 0)
+    {
+        time = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_je_suis_la);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        time = 0;
+    }
+    if (!time)
+    {
+        OBJ_Destroy();
+    }
+}
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(0.1);
+if (!@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+{
+    to_camera = VIEW_GetObject(0);
+    if (MATH_VecDotProduct(OBJ_PosGet() - @to_camera OBJ_PosGet(), @to_camera OBJ_SightGet()) > -100.0)
+    {
+        returntrack;
+    }
+}
+OBJ_CapaSet(0, 2048);
+OBJ_FlagInvisibleSet(0);
+tv_offset = cvector(0, 0, 19);
+OBJ_FlagsTypeSet(8, 0);
+local_int_20 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+if (local_int_20 == -1)
+{
+    local_int_20 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+    if (local_int_20 != -1)
+    {
+        @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" o_targets[local_int_20] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_targets_offset[local_int_20] = tv_offset;  // GST_Global.gao = 0x710047BC
+    }
+}
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 32768 + 16777216 + 33554432 + 131072, 0);
+DYN_GravitySet(cvector(0, 0, 0));
+v_postogo = OBJ_PosGet() + (OBJ_SightGet() * 1000);
+tv_temp = @des_o_init OBJ_PosGet();
+tv_temp.z += f_rank_z * des_i_id;
+OBJ_PosSet(tv_temp);
+OBJ_SightGeneralSet(@des_o_init OBJ_SightGet(), @des_o_init OBJ_BankingGet());
+o_next_wp = des_o_init;
+v_postogo = @o_next_wp OBJ_PosGet();
+v_cur_sight = OBJ_SightGet();
+f_alea_halo = MATH_RandInt(1, 20) * 1000;
+f_alea_speed = MATH_RandFloat(0, 5) * 10;
+f_speed_pal = MATH_RandFloat(15, 25);
+i_cur_replique = des_i_replique + 1;
+time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (time > 17 || time < 6)
+{
+    i_ok_halo = 1;
+}
+f_time_smoke = TIME_Get() - 10;
+f_freq = MATH_RandFloat(0.949999988, 1.04999995);
+AI_TrackCurChangeNow("vaisseau_hyllis_vh_go");  // vaisseau_hyllis_vh_go = 0x3D000E51

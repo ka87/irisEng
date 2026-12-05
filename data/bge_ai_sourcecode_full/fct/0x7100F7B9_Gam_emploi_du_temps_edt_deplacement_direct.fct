@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+ACT_ActionSet(1);
+ANI_FrequencySet(0, i_fuite_frequency);
+if (MATH_VecDotProduct(v_memo_axe, @o_occupation_dest OBJ_PosGet() - OBJ_PosGet()) <= 0 || OBJ_SqrDist(o_occupation_dest) <= 0.01)
+{
+    AI_Execute("Gam_emploi_du_temps_edt_exec_track_occupation");  // Gam_emploi_du_temps_edt_exec_track_occupation = 0x7100F7BB
+}
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_occupation_dest OBJ_PosGet() - OBJ_PosGet(), f_way_blendrotate * (TIME_GetDt() * 30)), cvector(0, 0, 1));

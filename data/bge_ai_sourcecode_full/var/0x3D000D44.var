@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_explo_com = "ExploCom_Morph01.gao";  // flags 0x4316; ExploCom_Morph01.gao = 0x3D002E22
+network des_o_network = "waylink_NET_Baleine01.gao";  // waylink_NET_Baleine01.gao = 0x3D000D49

@@ -1,0 +1,785 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int snd;
+int gfx;
+vector v;
+
+if (i_Mode != 0)
+{
+    @"univers.oin" i_PALET_Mode = 1;  // univers.oin = 0x71003FF9
+    IO_SetControlMode(8);
+}
+if (i_Mode != i_ModeAsked)
+{
+    if (i_UseTrack4)
+    {
+        AI_TrackChange(4, fct_Track4);
+    }
+    else
+    {
+        AI_TrackStop(4);
+    }
+    AI_TrackStop(1);
+    AI_TrackCurChange("TestVincent_Init_main");  // TestVincent_Init_main = 0x4902103B
+    AI_Execute("TestVincent_Palet_Destroy");  // TestVincent_Palet_Destroy = 0x49021048
+    @o_Texte OBJ_TextReset();
+    i_Mode = i_ModeAsked;
+    returntrack;
+}
+if (ai_Pad[1] == 1)
+{
+    i = IO_PadSet(1);
+    if (i == -1)
+    {
+        ConsoleSpecificOption(256);
+    }
+    else
+    {
+        IO_PadSet(0);
+    }
+}
+if (i_GameState == 0)
+{
+    if (i_Mode == 0)
+    {
+        i_GameState = 200;
+        return;
+    }
+    Cam_Dest[0] = cvector(0.208, 0.3, 0.2);
+    Cam_Sight[0] = cvector(-0.1, 0, -0.99);
+    Cam_Move = 1;
+    i_GameState = 1;
+    @o_Texte OBJ_TextReset();
+    Menu_TimerJoy = 0;
+    return;
+}
+if (i_GameState == 1)
+{
+    if (Cam_Move == 0)
+    {
+        i_GameState = 100;
+    }
+    return;
+}
+if (i_GameState == 100)
+{
+    if (i_Mode != 0)
+    {
+        for (i = 0; i < 8; i++)
+        {
+            if (ao_Palet[i] != 0)
+            {
+                @ao_Palet[i] OBJ_FlagInvisibleSet(1);
+            }
+        }
+        for (i = 0; i < 2; i++)
+        {
+            @o_Choose[i] OBJ_FlagInvisibleSet(1);
+            if (o_Orient[i] != 0)
+            {
+                @o_Orient[i] OBJ_FlagInvisibleSet(1);
+            }
+            @o_LightSwap[i] OBJ_FlagInvisibleSet(1);
+        }
+    }
+    if (i_Mode == 1)
+    {
+        j = 37;
+    }
+    else
+    {
+        j = 0;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        @o_Texte OBJ_TextSetExt(i, 1507349, TEXT_ToString(txt_Texte + (j + i)), cvector(0.5, (i * 0.15) + 0.3, 0));
+        if (i_MenuGrisage[i] != 0)
+        {
+            @o_Texte OBJ_TextColorSet(i, 0, -1, 0x7F7F7F7F);
+        }
+    }
+    @o_Texte OBJ_TextSetExt(10, 1507584, " ", cvector(10, 10, 0));
+    @o_Texte OBJ_TextFrameSet(10, 9, 32);
+    @o_Texte OBJ_TextFrameBorderSet(10, 0.01);
+    @o_Texte OBJ_TextFrameColorSet(10, 0xFFFFFFFF);
+    @o_Texte OBJ_TextFramePosSet(10, cvector(-0.4, -0.05, 0), cvector(0.4, 0.05, 0));
+    i_GameState = 101;
+}
+if (i_GameState >= 101 && i_GameState <= 104)
+{
+    i = i_GameState - 101;
+    @o_Texte OBJ_TextPivotSet(10, @o_Texte OBJ_TextPivotGet(i));
+    v = @o_Texte OBJ_TextSizeGet(i, 0, -1);
+    v.x = (v.x + 0.1) / 2;
+    v.y = (v.y + 0.02) / 2;
+    @o_Texte OBJ_TextFramePosSet(10, cvector(-v.x, -v.y, 0), cvector(v.x, v.y, 0));
+    local_vector_1C = IO_JoyGetMove();
+    if (MATH_AbsFloat(local_vector_1C.y) > 0.5)
+    {
+        Menu_TimerJoy -= TIME_GetDt();
+        if (Menu_TimerJoy < 0)
+        {
+            if (local_vector_1C.y < -0.5 && i_GameState < 104)
+            {
+                SND_Request(1, 2176);
+                i_GameState++;
+            }
+            else
+            {
+                if (local_vector_1C.y > 0.5 && i_GameState > 101)
+                {
+                    SND_Request(1, 2176);
+                    i_GameState--;
+                }
+            }
+            Menu_TimerJoy = 0.5;
+        }
+    }
+    else
+    {
+        Menu_TimerJoy = 0;
+    }
+    if (IO_ButtonJustPressed(0))
+    {
+        SND_Request(2, 2176);
+        @o_Texte OBJ_TextEffectSeti(1, -1, 4);
+        @o_Texte OBJ_TextSet(4, "");
+        if (i_MenuGrisage[i_GameState - 101] != 0)
+        {
+            local_vector_1C = @o_Texte OBJ_TextPivotGet(i_GameState - 101) + cvector(0, 0.07, 0);
+            @o_Texte OBJ_TextSetExt(4, 1507349, TEXT_ToString(txt_Texte + i_MenuGrisage[i_GameState - 101]), local_vector_1C);
+            @o_Texte OBJ_TextColorSet(4, 0, -1, 0xFFBFBFBF);
+            i = @o_Texte OBJ_TextEffectAdd(6, 4, 0, -1);
+            @o_Texte OBJ_TextEffectSetf(i, 650, 0.05);
+            @o_Texte OBJ_TextEffectSetf(i, 651, 0.05);
+            i = @o_Texte OBJ_TextEffectAdd(1, 4, 0, -1);
+            @o_Texte OBJ_TextEffectSetf(i, 150, 0.1);
+            @o_Texte OBJ_TextEffectSetf(i, 151, 3);
+            return;
+        }
+        if (i_GameState == 104)
+        {
+            i_GameState = 450;
+        }
+        else
+        {
+            if (i_Mode == 1)
+            {
+                i_CompLevel[1] = i_MenuLevel[i];
+                i_GameState = 200;
+                i_Bet = i;
+            }
+            else
+            {
+                i_GameState = (i + 2) * 100;
+                if (i == 1)
+                {
+                    i_NextGameState = 307;
+                }
+            }
+        }
+    }
+    return;
+}
+if (i_GameState == 200)
+{
+    if (i_Mode == 2)
+    {
+        if (o_DecoSup != 0)
+        {
+            if (i_PlayerType[0] == i_PlayerType[1])
+            {
+                @o_DecoSup OBJ_FlagInvisibleSet(1);
+            }
+            else
+            {
+                @o_DecoSup OBJ_FlagInvisibleSet(0);
+            }
+        }
+    }
+    if (i_Mode != 0)
+    {
+        i = @o_Texte OBJ_TextEffectAdd(1, 0, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.5);
+        i = @o_Texte OBJ_TextEffectAdd(1, 1, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.5);
+        i = @o_Texte OBJ_TextEffectAdd(1, 2, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.5);
+        i = @o_Texte OBJ_TextEffectAdd(1, 3, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.5);
+        @o_Texte OBJ_TextFlagSet(10, 1045);
+        Cam_Dest[0] = cvector(0.4, 0, 3);
+        Cam_Sight[0] = cvector(-0.1, 0, -0.99);
+        Cam_Dest[1] = cvector(0, -2.9, 1);
+        Cam_Sight[1] = cvector(0, 0.9, -0.42);
+        Cam_NbDest = 2;
+        if (i_PlayerType[0] == 0)
+        {
+            if (i_PlayerType[1] == 0)
+            {
+                Cam_NbDest = 1;
+            }
+        }
+        else
+        {
+            if (i_PlayerType[1] == 0)
+            {
+                Cam_Dest[1] = cvector(0, 2.81, 1.35);
+                Cam_Sight[1] = cvector(0, -0.82, -0.57);
+            }
+            else
+            {
+                Cam_NbDest = 1;
+            }
+        }
+        Cam_Move = 2;
+    }
+    i_GameState = 201;
+    AI_TrackCurChange("TestVincent_game2_init");  // TestVincent_game2_init = 0x4902105C
+    return;
+}
+if (i_GameState == 201)
+{
+    if (Cam_Move == 0)
+    {
+        i_GameState = 202;
+    }
+    return;
+}
+if (i_GameState == 202)
+{
+    if (i_Mode != 0)
+    {
+        for (i = 0; i < 3; i++)
+        {
+            if (i == 0)
+            {
+                @o_Texte OBJ_TextSet(i, TEXT_ToString(txt_Texte + i_GameRound + 31));
+            }
+            else
+            {
+                @o_Texte OBJ_TextSet(i, TEXT_ToString(txt_Texte + i + 33));
+            }
+            @o_Texte OBJ_TextFlagSet(i, 21);
+            @o_Texte OBJ_TextSizeSet(i, 0, -1, cvector(-1, 0, 0));
+            @o_Texte OBJ_TextPivotSet(i, cvector(0.5, 0.5, 0));
+            j = @o_Texte OBJ_TextEffectAdd(12, i, 0, -1);
+            @o_Texte OBJ_TextEffectSetf(j, 1150, 0.3);
+            @o_Texte OBJ_TextEffectSetf(j, 1151, 10);
+            @o_Texte OBJ_TextEffectSetf(j, 1152, i * 0.5);
+            j = @o_Texte OBJ_TextEffectAdd(9, i, 0, -1);
+            @o_Texte OBJ_TextEffectSetf(j, 750, 0.2);
+            @o_Texte OBJ_TextEffectSetf(j, 751, 0.2);
+            @o_Texte OBJ_TextEffectSetf(j, 752, (i * 0.5) + 0.4);
+            snd = SND_Request(0, 128);
+            SND_InstanceSetf(snd, 4114, (i * 0.5) + 0.25);
+            SND_Play(snd);
+        }
+        snd = @o_Voices SND_Request(2, 128);
+        SND_InstanceSetf(snd, 4114, 1);
+        SND_Play(snd);
+    }
+    Menu_TimerJoy = 1.8;
+    i_GameState = 203;
+    return;
+}
+if (i_GameState == 203)
+{
+    Menu_TimerJoy -= TIME_GetDt();
+    if (Menu_TimerJoy <= 0)
+    {
+        i_GameState = 999;
+        f_GameTime = 0;
+        i_Texte = 0;
+        if (i_Mode == 2)
+        {
+            i_Texte = 1;
+        }
+        if (o_Sound != 0)
+        {
+            if (i_Mode == 1)
+            {
+                @o_Sound SND_MdFPlay(2);
+            }
+        }
+    }
+    return;
+}
+if (i_GameState == 300)
+{
+    @o_Texte OBJ_TextSet(0, TEXT_ToString(txt_Texte + 5));
+    @o_Texte OBJ_TextInsert(0, -1, TEXT_ToString(txt_Texte + (8 - i_UseForce)));
+    @o_Texte OBJ_TextPivotSet(0, cvector(0.5, 0.2, 0));
+    @o_Texte OBJ_TextSet(1, TEXT_ToString(txt_Texte + 6));
+    @o_Texte OBJ_TextInsert(1, -1, TEXT_ToString(txt_Texte + (8 - i_UseSwap)));
+    @o_Texte OBJ_TextPivotSet(1, cvector(0.5, 0.3, 0));
+    for (i = 0; i < 2; i++)
+    {
+        j = (i * 2) + 2;
+        @o_Texte OBJ_TextSet(j, TEXT_ToString(txt_Texte + 9));
+        @o_Texte OBJ_TextFloatInsert(j, -1, i + 1, 0);
+        @o_Texte OBJ_TextInsert(j, -1, TEXT_ToString(txt_Texte + 43));
+        @o_Texte OBJ_TextInsert(j, -1, TEXT_ToString(txt_Texte + i_PlayerType[i] + 10));
+        @o_Texte OBJ_TextPivotSet(j, cvector(0.5, (i * 0.17) + 0.4, 0));
+        j++;
+        if (i_PlayerType[i] == 0)
+        {
+            @o_Texte OBJ_TextSet(j, TEXT_ToString(txt_Texte + 18));
+            @o_Texte OBJ_TextFloatInsert(j, -1, ai_Pad[i] + 1, 0);
+            @o_Texte OBJ_TextInsert(j, -1, TEXT_ToString(txt_Texte + 43));
+            if (ai_Stick[i] != 0)
+            {
+                @o_Texte OBJ_TextInsert(j, -1, "\\O128\\\\P16\\K\\b2345\\FN\\P0\\ ");
+            }
+            else
+            {
+                @o_Texte OBJ_TextInsert(j, -1, "\\O128\\\\P16\\L\\b2345\\AM\\P0\\ ");
+            }
+            if (ai_Bt[i][0] == 4)
+            {
+                @o_Texte OBJ_TextInsert(j, -1, "\\p16\\4 ");
+            }
+            else
+            {
+                if (ai_Bt[i][0] == 5)
+                {
+                    @o_Texte OBJ_TextInsert(j, -1, "\\p16\\6 ");
+                }
+                else
+                {
+                    @o_Texte OBJ_TextInsert(j, -1, "\\p16\\0 ");
+                }
+            }
+            if (i_UseSwap != 0)
+            {
+                if (ai_Bt[i][0] == 4)
+                {
+                    @o_Texte OBJ_TextInsert(j, -1, " \\p16\\5");
+                }
+                else
+                {
+                    if (ai_Bt[i][0] == 5)
+                    {
+                        @o_Texte OBJ_TextInsert(j, -1, " \\p16\\7");
+                    }
+                    else
+                    {
+                        @o_Texte OBJ_TextInsert(j, -1, " \\p16\\1");
+                    }
+                }
+            }
+        }
+        else
+        {
+            @o_Texte OBJ_TextSet(j, TEXT_ToString(txt_Texte + 13));
+            @o_Texte OBJ_TextInsert(j, -1, TEXT_ToString(txt_Texte + i_CompLevel[i] + 14));
+        }
+        @o_Texte OBJ_TextPivotSet(j, cvector(0.5, (i * 0.17) + 0.46, 0));
+    }
+    @o_Texte OBJ_TextSetExt(6, 18808853, TEXT_ToString(txt_Texte + 4), cvector(0.5, 0.75, 0));
+    for (i = 0; i < 6; i++)
+    {
+        @o_Texte OBJ_TextSetExt(i, 18481173, "", cvector(0, 0, 0));
+    }
+    i_GameState = i_NextGameState;
+}
+if (i_GameState >= 301 && i_GameState <= 307)
+{
+    i_NextGameState = i_GameState;
+    i = i_GameState - 301;
+    @o_Texte OBJ_TextPivotSet(10, @o_Texte OBJ_TextPivotGet(i));
+    v = @o_Texte OBJ_TextSizeGet(i, 0, -1);
+    v.x = (v.x + 0.1) / 2;
+    v.y = (v.y + 0.02) / 2;
+    @o_Texte OBJ_TextFramePosSet(10, cvector(-v.x, -v.y, 0), cvector(v.x, v.y, 0));
+    local_vector_1C = IO_JoyGetMove();
+    if (MATH_AbsFloat(local_vector_1C.y) > 0.5)
+    {
+        Menu_TimerJoy -= TIME_GetDt();
+        if (Menu_TimerJoy < 0)
+        {
+            if (local_vector_1C.y < -0.5 && i_GameState < 307)
+            {
+                i_GameState++;
+                if (i_GameState == 305)
+                {
+                    i_GameState++;
+                }
+            }
+            else
+            {
+                if (local_vector_1C.y > 0.5 && i_GameState > 301)
+                {
+                    i_GameState--;
+                    if (i_GameState == 305)
+                    {
+                        i_GameState--;
+                    }
+                }
+            }
+            Menu_TimerJoy = 0.5;
+        }
+    }
+    else
+    {
+        Menu_TimerJoy = 0;
+    }
+    if (IO_ButtonJustPressed(0))
+    {
+        if (i_GameState == 301)
+        {
+            i_UseForce = 1 - i_UseForce;
+            i_GameState = 300;
+        }
+        else
+        {
+            if (i_GameState == 302)
+            {
+                i_UseSwap = 1 - i_UseSwap;
+                i_GameState = 300;
+            }
+            else
+            {
+                if (i_GameState == 303)
+                {
+                    i_PlayerType[0] = 1 - i_PlayerType[0];
+                    i_GameState = 300;
+                    AI_Execute("TestVincent_Player_Controls");  // TestVincent_Player_Controls = 0x49029D7B
+                }
+                else
+                {
+                    if (i_GameState == 304)
+                    {
+                        if (i_PlayerType[0] != 0)
+                        {
+                            i_CompLevel[0] = MATH_Modulo(i_CompLevel[0] + 1, 4);
+                            i_GameState = 300;
+                        }
+                    }
+                    else
+                    {
+                        if (i_GameState == 305)
+                        {
+                            i_PlayerType[1] = 1 - i_PlayerType[1];
+                            i_GameState = 300;
+                            AI_Execute("TestVincent_Player_Controls");  // TestVincent_Player_Controls = 0x49029D7B
+                        }
+                        else
+                        {
+                            if (i_GameState == 306)
+                            {
+                                if (i_PlayerType[1] != 0)
+                                {
+                                    i_CompLevel[1] = MATH_Modulo(i_CompLevel[1] + 1, 4);
+                                    i_GameState = 300;
+                                }
+                            }
+                            else
+                            {
+                                @o_Texte OBJ_TextReset();
+                                i_GameState = 100;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(3))
+        {
+            @o_Texte OBJ_TextReset();
+            i_GameState = 100;
+        }
+    }
+    return;
+}
+if (i_GameState == 400)
+{
+    @o_Texte OBJ_TextReset();
+    @o_Texte OBJ_TextSetExt(0, 18808848, TEXT_ToString(txt_Texte + 41), cvector(0.05, 0.15, 0));
+    @o_Texte OBJ_TextSetExt(1, 18808850, TEXT_ToString(txt_Inv + 60), cvector(0.95, 0.15, 0));
+    i_GameState = 401;
+}
+if (i_GameState == 401)
+{
+    if (IO_ButtonJustPressed(0))
+    {
+        @o_Texte OBJ_TextSet(0, "");
+        @o_Texte OBJ_TextSetExt(0, 18808848, TEXT_ToString(txt_Texte + 42), cvector(0.05, 0.15, 0));
+        i_GameState = 402;
+    }
+    if (IO_ButtonJustPressed(3))
+    {
+        i_GameState = 0;
+    }
+    return;
+}
+if (i_GameState == 402)
+{
+    if (IO_ButtonJustPressed(3))
+    {
+        i_GameState = 400;
+    }
+    if (IO_ButtonJustPressed(0))
+    {
+        i_GameState = 0;
+    }
+}
+if (i_GameState == 450)
+{
+    if (0 == 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2834);  // univers.oin = 0x71003FF9
+    }
+    @o_Texte OBJ_TextReset();
+    if (o_MDisk != 0)
+    {
+        GFX_Del(10);
+        gfx = GFX_AddSorted(11, 10);
+        GFX_FlagSet(gfx, 0, 1);
+        GFX_FlagSet(gfx, 2, 1);
+        GFX_MaterialSet(gfx, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+        GFX_Seti(gfx, 11100, 0);
+        GFX_Seti(gfx, 11101, 0xFF000000);
+        GFX_Setf(gfx, 11000, 0);
+        GFX_Setf(gfx, 11001, 0.4);
+        GFX_Setf(gfx, 11002, 1);
+        GFX_Setf(gfx, 11003, 0);
+        GFX_Setf(gfx, 11004, 0);
+        TIME_Wait(0.4);
+        @"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9
+        @"univers.oin" world_ID = @"univers.oin" mdisk_retour_map;
+        @"univers.oin" world_entrance_ID = @"univers.oin" mdisk_retour_entree;
+        stop;
+    }
+}
+if (i_GameState >= 600 && i_GameState <= 699)
+{
+    i_GameState = i_GameState;
+}
+if (i_GameState == 1000 || i_GameState == 1001)
+{
+    i_GameRound++;
+    i = i_GameState - 1000;
+    i_PlayerWin[i]++;
+    if (i_PlayerWin[i] == 2)
+    {
+        i_GameRound = -1;
+    }
+    if (i_Mode == 0)
+    {
+        Menu_TimerJoy = 1;
+    }
+    else
+    {
+        if (i_PlayerType[0] == i_PlayerType[1])
+        {
+            @o_Texte OBJ_TextSet(0, TEXT_ToString(txt_Texte + 25));
+            @o_Texte OBJ_TextFloatInsert(0, -11, i + 1, 0);
+        }
+        else
+        {
+            j = i_PlayerType[0];
+            if (i == j)
+            {
+                i_Win = 1;
+                snd = 0;
+                @o_Texte OBJ_TextSet(0, TEXT_ToString(txt_Texte + 23));
+            }
+            else
+            {
+                snd = 1;
+                i_Win = 0;
+                @o_Texte OBJ_TextSet(0, TEXT_ToString(txt_Texte + 24));
+            }
+        }
+        @o_Texte OBJ_TextPageSet(0, 0, -1, 1, -1);
+        @o_Texte OBJ_TextSetExt(0, 1441813, "", cvector(0.5, 0.5, 0));
+        i = @o_Texte OBJ_TextEffectAdd(6, 0, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 650, 0.1);
+        @o_Texte OBJ_TextEffectSetf(i, 651, 0.1);
+        @o_Texte OBJ_TextEffectSetf(i, 652, 0.5);
+        snd = @o_Voices SND_Request(snd, 0);
+        SND_InstanceSetf(snd, 4114, 0.5);
+        SND_Play(snd);
+        Menu_TimerJoy = 0.5;
+    }
+    if (i_GameRound == -1)
+    {
+        @o_Texte OBJ_TextSetExt(1, 1507349, TEXT_ToString(txt_Texte + 36), cvector(0.5, 0.55, 0));
+        @o_Texte OBJ_TextPivotSet(0, cvector(0.5, 0.45, 0));
+        i = @o_Texte OBJ_TextEffectAdd(12, 1, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 1150, 0.5);
+        @o_Texte OBJ_TextEffectSetf(i, 1151, 4);
+        @o_Texte OBJ_TextEffectSetf(i, 1152, 0.2);
+        Menu_TimerJoy = 1;
+        if (o_Sound != 0)
+        {
+            if (i_Mode == 1)
+            {
+                if (i_Win != 0)
+                {
+                    @o_Sound SND_MdFStop(2);
+                    if (i_Bet != 0)
+                    {
+                        @o_Sound SND_MdFPlay(i_Bet + 2);
+                    }
+                }
+            }
+        }
+    }
+    i_GameState = 1002;
+    return;
+}
+if (i_GameState == 1002)
+{
+    Menu_TimerJoy -= TIME_GetDt();
+    if (Menu_TimerJoy < 0)
+    {
+        if (i_Mode == 0)
+        {
+            i_GameState = 1004;
+        }
+        else
+        {
+            i_GameState = 1003;
+        }
+    }
+    return;
+}
+if (i_GameState == 1003)
+{
+    if (IO_ButtonJustPressed(0))
+    {
+        if (i_GameRound == -1)
+        {
+            if (i_Mode == 1)
+            {
+                if (i_Bet != 0)
+                {
+                    i_GameState = 450;
+                    return;
+                }
+                if (i_Win != 0)
+                {
+                    i_MenuLevel[0] += 2;
+                    if (i_MenuLevel[0] > 10)
+                    {
+                        i_MenuLevel[0] = 10;
+                    }
+                }
+                else
+                {
+                    if (i_MenuLevel[0] > 2)
+                    {
+                        i_MenuLevel[0]--;
+                    }
+                }
+            }
+            i_GameState = 1004;
+        }
+        else
+        {
+            AI_Execute("TestVincent_game2_init_round");  // TestVincent_game2_init_round = 0x49022642
+            i_GameState = 202;
+        }
+    }
+    return;
+}
+if (i_GameState == 1004)
+{
+    AI_TrackStop(1);
+    AI_Execute("TestVincent_Palet_Destroy");  // TestVincent_Palet_Destroy = 0x49021048
+    i_GameState = 0;
+    return;
+}
+if (i_GameState == 2000)
+{
+    @o_Texte OBJ_TextReset();
+    for (i = 0; i < 3; i++)
+    {
+        @o_Texte OBJ_TextSetExt(i + 20, 1507349, TEXT_ToString(txt_Texte + i + 26), cvector(0.5, (i * 0.15) + 0.35, 0));
+    }
+    @o_Texte OBJ_TextPivotSet(22, cvector(0.5, 0.58, 0));
+    @o_Texte OBJ_TextSetExt(10, 1507584, " ", cvector(10, 10, 0));
+    @o_Texte OBJ_TextFrameSet(10, 9, 33);
+    @o_Texte OBJ_TextFrameBorderSet(10, 0.015);
+    @o_Texte OBJ_TextFrameColorSet(10, 0xFFFFFFFF);
+    @o_Texte OBJ_TextFramePosSet(10, cvector(-0.4, -0.05, 0), cvector(0.4, 0.05, 0));
+    i_GameState = 2001;
+    return;
+}
+if (i_GameState == 2001 || i_GameState == 2002)
+{
+    i = i_GameState - 2000;
+    @o_Texte OBJ_TextPivotSet(10, @o_Texte OBJ_TextPivotGet(i + 20));
+    v = @o_Texte OBJ_TextSizeGet(i + 20, 0, -1);
+    v.x = (v.x + 0.1) / 2;
+    v.y = (v.y + 0.02) / 2;
+    @o_Texte OBJ_TextFramePosSet(10, cvector(-v.x, -v.y, 0), cvector(v.x, v.y, 0));
+    local_vector_1C = IO_JoyGetMove();
+    if (local_vector_1C.y < -0.5 && i == 1)
+    {
+        i_GameState = 2002;
+    }
+    if (local_vector_1C.y > 0.5 && i == 2)
+    {
+        i_GameState = 2001;
+    }
+    i = 0;
+    if (IO_ButtonJustPressed(9))
+    {
+        i = 1;
+        i_GameState = 2001;
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(0))
+        {
+            i = 1;
+        }
+    }
+    if (i != 0)
+    {
+        i = @o_Texte OBJ_TextEffectAdd(1, 20, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.2);
+        i = @o_Texte OBJ_TextEffectAdd(1, 21, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.2);
+        i = @o_Texte OBJ_TextEffectAdd(1, 22, 0, -1);
+        @o_Texte OBJ_TextEffectSetf(i, 150, 0.2);
+        @o_Texte OBJ_TextFlagSet(10, 1045);
+        WOR_UnPause(WOR_CurIndexGet(), -1);
+        if (i_GameState == 2001)
+        {
+            i_GameState = 999;
+        }
+        else
+        {
+            if (o_Sound != 0)
+            {
+                if (i_Mode == 1)
+                {
+                    @o_Sound SND_MdFStop(2);
+                }
+            }
+            if (i_Mode == 1 && i_Bet != 0)
+            {
+                i_GameState = 1001;
+                i_PlayerWin[1] = 1;
+            }
+            else
+            {
+                i_GameState = 1004;
+            }
+            i_Texte = 0;
+            AI_TrackCurChange("TestVincent_game2_menu");  // TestVincent_game2_menu = 0x49021079
+            returntrack;
+        }
+    }
+}

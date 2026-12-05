@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_paf;
+int ti_flag_paf_valide;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    if (des_halo)
+    {
+        if (GFX_Halo == -1)
+        {
+            GFX_Halo = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo, 4, 1);
+            GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 28);   // SFX_light&smoke.gao; SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(GFX_Halo, 21002, des_halo_extraction);
+            GFX_Seti(GFX_Halo, 21103, 1);
+        }
+        AI_CBAdd(OBJ_Me(), 2, "Ent_cible_Ent_cible_exec_after_rec");   // Ent_cible_Ent_cible_exec_after_rec; Ent_cible_Ent_cible_exec_after_rec = 0x72005AF9
+    }
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_flag_paf_valide = 0;
+        ti_paf = m_msg.msg_int1;
+        if (!des_paf_type && ti_paf & 7)
+        {
+            ti_flag_paf_valide = 1;
+        }
+        else
+        {
+            if (des_paf_type == 1 && ti_paf & 96)
+            {
+                ti_flag_paf_valide = 1;
+            }
+            else
+            {
+                if (des_paf_type == 2 && ti_paf & 24)
+                {
+                    ti_flag_paf_valide = 1;
+                }
+            }
+        }
+        if (ti_flag_paf_valide)
+        {
+            if (des_paf_transfert)
+            {
+                m_msg.msg_sender = OBJ_Me();
+                @des_paf_transfert MSG_Send(m_msg);
+            }
+            des_f_point_de_vie -= m_msg.msg_float1;
+            if (des_f_point_de_vie <= 0)
+            {
+                AI_TrackCurChangeNow("Ent_cible_Ent_cible_mode_explosion");   // Ent_cible_Ent_cible_mode_explosion; Ent_cible_Ent_cible_mode_explosion = 0x72002C06
+            }
+        }
+    }
+    m_msg = MSG_Get();
+}

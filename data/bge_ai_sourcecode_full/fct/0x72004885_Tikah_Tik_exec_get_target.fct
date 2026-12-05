@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_FM_ind;
+int ti_free_id;
+int ti_Sally_enemy_nb;
+object to_FM_actor;
+float tf_FM_dist;
+float tf_FM_closest_dist;
+
+to_FM_actor = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+ti_free_id = -1;
+local_int_18 = -1;
+if (to_FM_actor)
+{
+    local_int_18 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, to_FM_actor);  // GST_Fight_Manager.gao = 0x9E002FFA
+}
+if (local_int_18 != -1 && @to_FM_actor OBJ_FlagsIdentityTest(64))
+{
+    local_int_24 = to_FM_actor.des_flags;
+    local_int_1C = @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_18];  // GST_Fight_Manager.gao = 0x9E002FFA
+    if (local_int_1C < 10 && (local_int_24 & 0 == 0 && !(local_int_24 & 268435456)))
+    {
+        ti_free_id = local_int_18;
+    }
+    else
+    {
+        local_int_20 = -1;
+        if (OBJ_Me())
+        {
+            local_int_20 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (local_int_20 != -1 && @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_20] == to_FM_actor && local_int_1C < 10 + 1 && (local_int_24 & 0 == 0 && !(local_int_24 & 268435456)))  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            ti_free_id = local_int_18;
+        }
+    }
+}
+if (ti_free_id != -1 && @des_o_BV_zone COL_BV_PivotCollide(to_FM_actor))
+{
+    i_FM_enemy_index = 8;
+    o_FM_enemy = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+}
+if (i_FM_enemy_index == -1)
+{
+    o_FM_enemy = 0;
+}

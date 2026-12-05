@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.20000000298023224;  // flags 0x3F45
+color des_color_1 = 0xFFFFFFFF;  // flags 0x3E4D
+int des_i_decors = 1;  // flags 0x3A02
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x3A02; SFX_light&smoke.gao = 0x62000F8F
+color des_c_const_allum = 0x00CB7544;  // flags 0x3A02
+color des_color_2 = 0xFFFFFFFF;  // flags 0x3EFF
+int des_i_numdest = 2;  // flags 0x3E62
+object des_o_const_gao = "Toyolum01.gao";  // flags 0x3F40; Toyolum01.gao = 0x8F0027BF
+int des_i_generator = 1;  // flags 0x3E08
+int des_i_canreflect = 1;  // flags 0x3F02
+int des_i_alone = 2;  // flags 0x3EED
+int des_i_type = 1;  // flags 0x3F50
+object des_ao_dest[20] = ("OBJ_filin2_recepteur_WP.gao", "OBJ_ventilateur_casse_recepteur_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3E20; OBJ_filin2_recepteur_WP.gao = 0xC1001426; OBJ_ventilateur_casse_recepteur_WP.gao = 0xA900217B
+int des_i_spark = 3;

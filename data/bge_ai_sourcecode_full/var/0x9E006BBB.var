@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_TirLaser = "DUP_Gardien_Laser.gao";  // flags 0xFC00; DUP_Gardien_Laser.gao = 0x1000373F
+object o_Zone_Activation = "PNJ_Robot_Dark_V7_Zone.gao";  // flags 0xFCFC; PNJ_Robot_Dark_V7_Zone.gao = 0x100046B3
+int SF_je_suis_detruit = 3737;  // flags 0xFC40
+object o_TirVert = "DUP_Bs1_Missile@51d8b6c.gao";  // flags 0xFC40; DUP_Bs1_Missile@51d8b6c.gao = 0x10003743
+network n_deplacement_tourelle = "waylink_PNJ_Robot_Dark_V7_WP0_0001.gao";  // flags 0xFC40; waylink_PNJ_Robot_Dark_V7_WP0_0001.gao = 0x9E006BCB
+float f_delai_init_deplacement = 0.800000011920929;  // flags 0xFC14
+int i_mode = 1;  // flags 0xFC14
+object o_master = "PNJ_Robot_Dark_V701.gao";  // flags 0xFC0C; PNJ_Robot_Dark_V701.gao = 0x9E006BBA
+object o_destination_INIT = "PNJ_Robot_Dark_V7_Dest3.gao";  // flags 0xFC2E; PNJ_Robot_Dark_V7_Dest3.gao = 0x9E006CC8
+float f_Delai_Entre_Tir_Vol = 0.18000000715255737;  // flags 0xFC02
+object o_Zone_Fight = "PNJ_Robot_Dark_V7_Zone.gao";  // PNJ_Robot_Dark_V7_Zone.gao = 0x100046B3

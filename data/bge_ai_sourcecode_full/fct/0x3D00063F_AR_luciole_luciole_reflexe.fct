@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float time;
+
+if (!des_i_test_cycle)
+{
+    canmove = 1;
+    return;
+}
+time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (time > 5 && time < 19)
+{
+    time = 0.4 - (time - 5);
+    if (time < 0)
+    {
+        time = 0;
+        canmove = 0;
+    }
+    GFX_Setf(i_idhalo, 21000, time);
+}
+else
+{
+    canmove = 1;
+    time = MATH_AbsFloat(time - 19);
+    if (time > 0.4)
+    {
+        time = 0.4;
+    }
+    GFX_Setf(i_idhalo, 21000, time);
+}
+if (i_forcehide)
+{
+    canmove = 0;
+    i_forcehide = 0;
+}
+if (canmove)
+{
+    OBJ_FlagInvisibleSet(0);
+}
+else
+{
+    OBJ_FlagInvisibleSet(1);
+}

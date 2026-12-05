@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_companion_ID = -1;  // flags 0x40A0
+text des_t_texte_attente = text(4294967295, 0);  // flags 0x4040
+int des_companion_status_objectif = 1;

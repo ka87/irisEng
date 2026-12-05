@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x0002
+object des_o_actor_zone1 = "ZON_OT_force_bricol_WP.gao";  // ZON_OT_force_bricol_WP.gao = 0xD900756E
+int des_i_ripley = 1;  // flags 0x0002
+object des_o_actor_detec1 = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75

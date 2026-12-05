@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_idealdist = 4.0;  // flags 0x051B
+int des_i_user_ctrl = 1;  // flags 0x0569
+int des_i_user_cut = 1;

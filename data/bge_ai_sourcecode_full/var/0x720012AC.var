@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 58 model variable(s)
+
+// declaration order: 14 1 56 46 33 21 11 2 53 22 47 3 51 34 15 5 35 39 57 12 58 8 16 17 45 9 28 30 23 6 48 10 49 24 52 31 25 54 29 36 37 40 50 38 18 41 19 42 43 13 55 26 44 4 7 20 32 27
+
+object des_o_coquilles;
+object des_o_nutrille;
+object des_o_mdisk;
+int des_i_SF_mdisk;
+int des_i_SF_mdisk_recupere;
+int des_i_SF_gameover;
+int des_SF_trop_perdu = 159;
+int des_SF_somme[4][2];
+int des_pari_difficulte[4][2];
+int des_i_animaux = 64;
+int i_interdit_pendant_mili_malad = 1;  // flags 0x0002
+float des_f_distance_talk = 2.0;
+float des_f_angle_talk = 180.0;
+int ai_conditions[20][4];
+text at_questionsReponses[20][2];  // flags 0x0008
+int ai_consequences[20][3];  // flags 0x0008
+int ai_consequences_plus[20][7];  // flags 0x0008
+int ai_grisage[20];  // flags 0x0008
+text at_question_reponse_OK[2];
+int i_dialogue_on;  // flags 0x0002
+private message m_dialogue;
+int Valide_Effet_1_Question = 1;  // flags 0x000A
+private object o_papa;
+private int i_talk_propose;  // flags 0x0003
+private float f_time_fin_talk;
+object des_o_cam_wp;
+private int i_current_mode = -1;
+private int i_move_nb;
+private int i_action_num = -1;
+private int i_best_index;
+private int i_objet_pos_index;
+private int i_object_last_pos_index;
+private int i_indice_pari = -1;
+private int i_flag_propose;
+private int ai_anim_tr[5][3];  // flags 0x0009
+private int i_flag_je_desactive_la_camera;
+private int i_flag_joy_released;
+private int i_mode_phase;
+private int i_flag_init_blend;
+private float f_time_change_mode;
+private vector av_pos[3];
+private object o_fake_object;
+private object ao_coquille[3];
+private object o_object;
+private object o_sally_look_actor;
+private object o_sally_look_old_actor;
+private object o_tete;
+private message m_msg;
+private int i_expr_bouche_auto;
+private int i_expr_bouche_blabla_id;
+private int ai_expr_bouche_blabla_liste[32];
+private float f_expr_factor_target[5];
+private float f_expr_prog_current[5];
+private float f_expr_factor_current[5];
+private float f_expr_forme[5];
+private float f_expr_flag[5];
+private float f_expr_speed[5];
+private message m_blink;
+
+function track0 = "Bonto_Man_BM_init";  // Bonto_Man_BM_init = 0x720012A9

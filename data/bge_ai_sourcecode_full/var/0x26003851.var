@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 30 model variable(s)
+
+// declaration order: 17 18 24 12 28 29 10 27 25 13 4 15 8 5 6 9 20 1 19 21 2 30 7 3 22 11 16 14 23 26
+
+object o_porte_prisme;
+object o_porte_center;
+color c_color_closed = 0x007153E5;
+color c_color_closed_C = 0x00D1A7DF;
+color c_color_openmax = 0x00811D4E;
+color c_color_openmax_C = 0x006A2923;
+color c_color_open = 0x008E8BDB;
+color c_color_open_C = 0x00FFFFFF;
+private int i_status_on;  // flags 0x0003
+private int i_status_validated;  // flags 0x0003
+private float old_factor;
+private int old_color;
+private float old_center_factor;
+private int old_center_color;
+private int i_step;
+private float f_color_rouge;
+private float f_color_vert;
+private float f_color_bleu;
+private float f_color_rouge_C;
+private float f_color_vert_C;
+private float f_color_bleu_C;
+private float f_color_rouge_tgt;
+private float f_color_vert_tgt;
+private float f_color_bleu_tgt;
+private float f_color_rouge_tgt_C;
+private float f_color_vert_tgt_C;
+private float f_color_bleu_tgt_C;
+private float f_color_speed;
+private float f_color_speed_C;
+private int i_snd;  // flags 0x0003
+
+function track2 = "Porte_Prisme_PP_init";  // Porte_Prisme_PP_init = 0x2600384F

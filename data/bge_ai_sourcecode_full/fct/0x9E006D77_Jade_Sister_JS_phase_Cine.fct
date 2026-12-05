@@ -1,0 +1,90 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_lenght;
+float tf_blend;
+object to_col;
+int ti_flag;
+vector tv_vct;
+
+if (i_current_mode != 11)
+{
+    i_current_mode = 11;
+    AI_TrackStop(1);
+    AI_CBDel("_PJ_Sally.gao", 2, "Jade_Sister_JS_exec_camera");   // Jade_Sister_JS_exec_camera; _PJ_Sally.gao = 0x71003F5A; Jade_Sister_JS_exec_camera = 0x72005F56
+}
+if (OBJ_CapaTest(4))
+{
+    v_cam_ref_pos = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    f_cam_cur_Z = 0.0;
+    AI_CBAdd("_PJ_Sally.gao", 2, "Jade_Sister_JS_exec_camera");   // Jade_Sister_JS_exec_camera; _PJ_Sally.gao = 0x71003F5A; Jade_Sister_JS_exec_camera = 0x72005F56
+    AI_TrackChange(1, "Jade_Sister_JS_reflex");             // Jade_Sister_JS_reflex; Jade_Sister_JS_reflex = 0x9E006C78
+    AI_TrackCurChangeNow("Jade_Sister_JS_phase_SpectresDeb");          // Jade_Sister_JS_phase_SpectresDeb; Jade_Sister_JS_phase_SpectresDeb = 0x72005F21
+}
+if (OBJ_CapaTest(64))
+{
+    v_shoot_start = @des_avatar OBJ_PosGet();
+    v_shoot_start -= @des_avatar OBJ_BankingGet() * 0.5;
+    to_col = @"_PJ_Sally.gao" ANI_CanalObjectGet(0);  // _PJ_Sally.gao = 0x71003F5A
+    v_shoot_end = @to_col OBJ_PosGet();
+    @o_rayon OBJ_FlagInvisibleSet(0);
+    @o_rayon OBJ_ScaleSet(cvector(0.1, 1.0, 0.1));
+    @o_rayon OBJ_FlagsControlSet(268435456, 0);
+    @o_rayon OBJ_PosSet(v_shoot_start);
+    @o_rayon OBJ_SightSet(v_shoot_end - v_shoot_start);
+    ti_flag = @"_PJ_Sally.gao" OBJ_FlagsControlGet();  // _PJ_Sally.gao = 0x71003F5A
+    if (@"_PJ_Sally.gao" ACT_ActionGet() == 158)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        @"_PJ_Sally.gao" OBJ_FlagsControlSet(16777216, 0);  // _PJ_Sally.gao = 0x71003F5A
+    }
+    COL_SpecificCrossableSet(-1);
+    to_col = @des_avatar COL_RayObject_Vector(v_shoot_start, v_shoot_end - v_shoot_start, -1, 0, 0, 1 + 0x80000000);
+    @"_PJ_Sally.gao" OBJ_FlagsControlSet(ti_flag, 0);  // _PJ_Sally.gao = 0x71003F5A
+    DBG_RenderVector(v_shoot_start, v_shoot_end - v_shoot_start, 255);
+    if (to_col)
+    {
+        v_shoot_end = COL_RayObject_PosGet();
+        if (@to_col AI_IsModel("<0x2600217F>"))
+        {
+            spark = GFX_Add(9);
+            GFX_FlagSet(spark, 0, 1);
+            GFX_FlagSet(spark, 2, 1);
+            GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(spark, 9000, 1.570796);   // gold's constant; pi/2 rounded, not the nearest float
+            GFX_Setf(spark, 9001, 2);
+            GFX_Setf(spark, 9002, 7);
+            GFX_Setf(spark, 9003, 0.92);
+            GFX_Setf(spark, 9004, 0.3);
+            GFX_Setf(spark, 9005, 0.2);
+            GFX_Setf(spark, 9006, 0.4);
+            GFX_Setf(spark, 9007, 4);
+            GFX_Setf(spark, 9008, 0.0001);
+            GFX_Seti(spark, 9100, 10);
+            GFX_Seti(spark, 9102, 8 + 16);
+            GFX_Setv(spark, 9200, v_shoot_end);
+            GFX_Setv(spark, 9201, COL_RayObject_NormalGet());
+            GFX_Setv(spark, 9202, cvector(0, 0, -1.0));
+            GFX_Seti(spark, 9101, 9022207);
+            GFX_Setf(spark, 9009, 0.1);
+            GFX_Setf(spark, 9010, 0.3);
+        }
+    }
+    @o_rayon OBJ_MorphProgSet(0, 2);
+    @o_rayon OBJ_MorphProgSet(1, 2);
+    @o_rayon OBJ_MorphFactorSet(1, 0.3);
+    tf_lenght = MATH_VecNorm(v_shoot_end - v_shoot_start);
+    @o_rayon OBJ_MorphFactorSet(0, tf_lenght / 18.6);
+    @o_rayon OBJ_MorphFactorSet(1, tf_lenght / 18.6);
+}
+if (OBJ_CapaTest(128))
+{
+    tv_vct = @o_rayon OBJ_ScaleGet();
+    tf_blend = MATH_FloatBlend(tv_vct.x, 1.0, 2.0 * TIME_GetDt());
+    @o_rayon OBJ_ScaleSet(cvector(tf_blend, 1.0, tf_blend));
+}
+if (OBJ_CapaTest(256))
+{
+    @o_rayon OBJ_FlagInvisibleSet(1);
+    @o_rayon OBJ_ScaleSet(cvector(1.0, 1.0, 1.0));
+}

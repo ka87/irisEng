@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+// declaration order: 5 17 7 11 6 13 4 10 14 12 15 1 2 18 3 16 8 9
+
+vector v_sight = cvector(0.0, 0.0, 1.5);
+float f_dist = 3.0;
+float f_AngleZ;
+float f_HauteurZ;
+int i_cancut;
+int i_mustcut;
+int i_external_cancut;  // flags 0x000A
+int i_was_external_cancut;  // flags 0x0002
+int i_sim_click;  // flags 0x0002
+vector v_use_sight;
+int i_cut_by_time;
+float f_speed_move;
+int i_move_en_cours;
+vector v_pos_move_smooth;
+int i_en_echec_vis;
+vector v_force_sight;
+object o_followed;
+int i_inventaire;
+
+function track0 = "camera_derriere_cd_init";  // camera_derriere_cd_init = 0x5E005FA9

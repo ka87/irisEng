@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+if (!OBJ_FlagsIdentityTest(0x8000))
+{
+    DBG_Error("(Cine_Textes) Allouer MSG dans les IdentityFlags !");
+}
+i_index_ligne = -1;
+if (!des_i_priorite_par_defaut)
+{
+    des_i_priorite_par_defaut = 5000;
+}
+AI_TrackCurChange("Cine_Textes_CiTxt_reception_messages");  // Cine_Textes_CiTxt_reception_messages = 0x350091AE

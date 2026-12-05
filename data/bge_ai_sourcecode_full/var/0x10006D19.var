@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int i_key = 6;
+int i_test_touche2 = 1;
+int SF_encart_valide = 3301;
+text TXT_encart = text(1912604245, 168);
+int i_pivotBV = 1;
+int i_test_touche = 1;
+object o_zone = "Encart_L2_Accroupi_apres_saut.gao";  // Encart_L2_Accroupi_apres_saut.gao = 0x10006D1B
+int nbr_evilmax_dans_fight;
+int i_key2 = 4;

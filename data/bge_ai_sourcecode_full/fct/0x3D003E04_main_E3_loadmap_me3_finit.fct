@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int temp_int;
+
+SND_EnableMute(1, 0);
+SND_EnableMute(2, 0);
+SND_EnableMute(3, 0);
+SND_EnableMute(4, 0);
+SND_Seti(10, 1);
+if (!mode_main)
+{
+    AI_TrackCurChangeNow("main_E3_loadmap_me3_waitload");  // main_E3_loadmap_me3_waitload = 0x3D003E06
+}
+GFX_Del(10);
+temp_int = GFX_AddSorted(11, 10);
+GFX_FlagSet(temp_int, 0, 1);
+GFX_FlagSet(temp_int, 2, 1);
+GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(temp_int, 11100, 0xFF000000);
+GFX_Seti(temp_int, 11101, 0);
+GFX_Setf(temp_int, 11000, 0);
+GFX_Setf(temp_int, 11001, 1);
+GFX_Setf(temp_int, 11002, 12);
+GFX_Setf(temp_int, 11003, 0);
+GFX_Setf(temp_int, 11004, 0);
+if (o_camera)
+{
+    @o_camera VIEW_AssignObject(0);
+}
+TIME_Wait(0.01);
+if (3250 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3250);  // univers.oin = 0x71003FF9
+}
+GFX_AddSorted(17, 35);
+GFX_FlagSet(35, 0, 1);
+GFX_FlagSet(35, 2, 1);
+OBJ_TextSet(0, "\\p16\\0 NEXT DEMO");
+OBJ_TextFlagSet(0, 21);
+OBJ_TextPivotSet(0, cvector(0.5, 0.85, 0));
+OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+OBJ_TextAlign(0, 0, -1, 1);
+OBJ_TextSet(1, "\\P1\\E3 DEMO");
+OBJ_TextFlagSet(1, 21);
+OBJ_TextPivotSet(1, cvector(0.5, 0.15, 0));
+OBJ_TextSizeSet(1, 0, -1, cvector(-1, 0, 0));
+OBJ_TextAlign(1, 0, -1, 1);
+OBJ_TextSet(2, "");
+OBJ_TextFlagSet(2, 21);
+OBJ_TextPivotSet(2, cvector(0.5, 0.22, 0));
+OBJ_TextSizeSet(2, 0, -1, cvector(-1, 0, 0));
+OBJ_TextAlign(2, 0, -1, 1);
+i_Effect = OBJ_TextEffectAdd(2, 0, 0, -1);
+OBJ_TextEffectSeti(i_Effect, 0, 1);
+OBJ_TextEffectSeti(i_Effect, 200, 0xFFFFFFFF);
+OBJ_TextEffectSeti(i_Effect, 201, 0xFF4F4F4F);
+OBJ_TextEffectSetf(i_Effect, 250, 0.5);
+AI_TrackCurChangeNow("main_E3_loadmap_me3_init");  // main_E3_loadmap_me3_init = 0x3D003DF7

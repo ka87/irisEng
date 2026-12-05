@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+save private network des_o_network = "waylink_NET_Vaisseau17.gao";  // flags 0x0013; waylink_NET_Vaisseau17.gao = 0x3D000E63
+save private float des_f_dechalo = -4.0;  // flags 0x0019
+reinit private object des_o_beg = "NET_Vaisseau17.gao";  // flags 0x002F; NET_Vaisseau17.gao = 0x3D000E61
+saveal object des_o_text = "TXT_Vaisseaux.gao";  // flags 0x0040; TXT_Vaisseaux.gao = 0x3D001145
+saveal object des_o_init = "NET_Vaisseau38.gao";  // NET_Vaisseau38.gao = 0x3D000EC8
+save int des_i_id = 15;  // flags 0x0092
+object des_o_flic = "Vaisseau_Flic.gao";  // Vaisseau_Flic.gao = 0x3D001148

@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("TestVincent_Init_defaultvalue_game");  // TestVincent_Init_defaultvalue_game = 0x4902107C
+i_Game = 2;
+i_GameRound = 0;
+i_PlayerNb = 2;
+i_PlayerWin[0] = 0;
+i_PlayerWin[1] = 0;
+if (i_Mode == 0)
+{
+    i_PlayerType[0] = 1;
+    i_CompLevel[0] = 1;
+    i_PlayerType[1] = 1;
+    i_CompLevel[0] = 2;
+}
+i_PaletNb = 8;
+AI_Execute("TestVincent_Palet_Create");  // TestVincent_Palet_Create = 0x49021046
+AI_Execute("TestVincent_game2_init_round");  // TestVincent_game2_init_round = 0x49022642

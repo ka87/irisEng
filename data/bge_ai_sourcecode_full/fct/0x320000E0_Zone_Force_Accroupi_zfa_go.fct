@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if ((@"_PJ_Sally.gao" i_joy_action_kit >= 5 && @"_PJ_Sally.gao" i_joy_action_kit <= 6) || (@"_PJ_Sally.gao" ACT_ActionGet() == 164 && @"_PJ_Sally.gao" ACT_ActionItemGet()))  // _PJ_Sally.gao = 0x71003F5A
+{
+    COL_ColMapActivationSet(0, -1);
+}
+else
+{
+    COL_ColMapActivationSet(-1, 0);
+}
+if (OBJ_FlagsIdentityTest(1024))
+{
+    if (COL_ZDE_PivotCollide("_PJ_Sally.gao", 1))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        @"_PJ_Sally.gao" i_sally_est_force_accroupi = 1;  // _PJ_Sally.gao = 0x71003F5A
+    }
+}
+else
+{
+    if (COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        @"_PJ_Sally.gao" i_sally_est_force_accroupi = 1;  // _PJ_Sally.gao = 0x71003F5A
+    }
+}

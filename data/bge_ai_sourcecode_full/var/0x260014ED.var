@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_etage = 1;  // flags 0x06CB
+float f_offset_bassin = 0.10000000149011612;  // flags 0x4080
+object o_caisse_a_livrer = "DUP_Caisse_Livreur_Vin.gao";  // DUP_Caisse_Livreur_Vin.gao = 0x260014E0
+int i_occupation_type[30] = (3, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 46;
+int i_occupation_flags[30] = (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+network n_occupation_network = "waylink_Net_Passants_01.gao";  // flags 0xFFFF; waylink_Net_Passants_01.gao = 0x73000017
+int des_i_type_acteur = 1;
+object o_occupation_pos[30] = ("Net_Passants_ExitVille.gao", "Net_Passants_Livreur.gao", "Net_Passants_ExitVille.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Net_Passants_ExitVille.gao = 0x73000013; Net_Passants_Livreur.gao = 0x260015AD
+float f_occupation_hour[30] = (3.0, 15.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0xD000
+int des_i_sf_jesuisla = 10057;
+int i_perso_foule_id = 7;

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+private int des_i_on = 1;  // flags 0x0005
+private int des_i_auto = 1;  // flags 0x000B
+save private int des_i_vala_allowed = 1;
+save private int des_i_carte_d_access = 21;  // flags 0x0017
+save private float des_f_time_on = 14.0;  // flags 0x001D
+reinit private int des_sound_mode = 1;  // flags 0x0023
+reinit private int des_i_interdire_en_fight = 1;  // flags 0x0029
+reinit private float des_delay_sans_son = 5.0;  // flags 0x002F
+save reinit private int des_SF_on_off = 2003;  // flags 0x0035
+save reinit private int des_i_action_type_peyj = 13;  // flags 0x003B
+saveal private int i_prio_action = 1;  // flags 0x0041
+saveal private int des_i_action_type_mili = 13;  // flags 0x0047
+object o_vala_visee = "OBJ_Interrupteur_fusible_CINE.gao";  // OBJ_Interrupteur_fusible_CINE.gao = 0xC1009676

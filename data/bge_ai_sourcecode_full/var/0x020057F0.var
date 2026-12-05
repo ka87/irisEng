@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("LD_A_detect_alarme_switch.gao", "LD_B_detect_alarme_switch.gao", "LD_C_detect_alarme_switch.gao", "LD_D_detect_alarme_switch.gao", "LD_F_detect_alarme_switch.gao", "LD_G_detect_alarme_switch.gao", nobody, nobody, nobody, nobody);  // LD_A_detect_alarme_switch.gao = 0x02005831; LD_B_detect_alarme_switch.gao = 0x0200578F; LD_C_detect_alarme_switch.gao = 0x020057E2; LD_D_detect_alarme_switch.gao = 0x02005812; LD_F_detect_alarme_switch.gao = 0x020058E5; LD_G_detect_alarme_switch.gao = 0x0200590E
+int des_i_type_test = 1;

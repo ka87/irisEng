@@ -1,0 +1,111 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_test;
+int ti_ind;
+int ti_activation;
+
+ti_test = 0;
+if (acteur_a_detecter && @acteur_a_detecter OBJ_CapaTest(256))
+{
+    ti_test = 1;
+}
+if (SF_activation)
+{
+    if (SF_activation < 10000)
+    {
+        if (SF_activation > 0)
+        {
+            ti_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_activation);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_test = 0;
+        }
+    }
+    else
+    {
+        if (SF_activation - 10000 > 0)
+        {
+            ti_test = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_activation - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_test = 0;
+        }
+        if (ti_test)
+        {
+            ti_test = 0;
+        }
+        else
+        {
+            ti_test = 1;
+        }
+    }
+}
+if (ti_test)
+{
+    if (i_done_on)
+    {
+        return;
+    }
+    if (i_active_ou_desactive == 1)
+    {
+        ti_activation = 0;
+    }
+    else
+    {
+        ti_activation = 1;
+    }
+    for (ti_ind = 0; ti_ind < 5; ti_ind++)
+    {
+        if (!object_a_activer[ti_ind])
+        {
+            break;
+        }
+        @object_a_activer[ti_ind] OBJ_FlagInactiveSet(ti_activation);
+        if (rend_invisible_aussi)
+        {
+            @object_a_activer[ti_ind] OBJ_FlagInvisibleSet(ti_activation);
+        }
+    }
+    i_done_on = 1;
+    i_done_off = 0;
+}
+else
+{
+    if (fait_l_inverse_aussi)
+    {
+        if (i_done_off)
+        {
+            return;
+        }
+        if (i_active_ou_desactive == 1)
+        {
+            ti_activation = 1;
+        }
+        else
+        {
+            ti_activation = 0;
+        }
+        for (ti_ind = 0; ti_ind < 5; ti_ind++)
+        {
+            if (!object_a_activer[ti_ind])
+            {
+                break;
+            }
+            @object_a_activer[ti_ind] OBJ_FlagInactiveSet(ti_activation);
+            if (rend_invisible_aussi)
+            {
+                @object_a_activer[ti_ind] OBJ_FlagInvisibleSet(ti_activation);
+            }
+        }
+        i_done_off = 1;
+        i_done_on = 0;
+    }
+    else
+    {
+        i_done_on = 0;
+    }
+}

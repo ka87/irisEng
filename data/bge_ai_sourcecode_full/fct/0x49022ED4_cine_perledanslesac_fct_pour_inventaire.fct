@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int effect;
+int o;
+object obj;
+object tmp;
+
+@"INTF_jade_life.gao" OBJ_FlagInvisibleSet(1);  // INTF_jade_life.gao = 0xD9008A6F
+@"INV_manager.gao" OBJ_TextFlagSet(13, 1045);  // INV_manager.gao = 0x4900FDB4
+if (@"INV_manager.gao" i_Track4 == 0)  // INV_manager.gao = 0x4900FDB4
+{
+    effect = @"INV_manager.gao" OBJ_TextEffectAdd(4, 5, 0, -1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 450, 0.1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 451, 2.2);  // INV_manager.gao = 0x4900FDB4
+    effect = @"INV_manager.gao" OBJ_TextEffectAdd(4, 4, 0, -1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 450, 0.1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 451, 2.3);  // INV_manager.gao = 0x4900FDB4
+    effect = @"INV_manager.gao" OBJ_TextEffectAdd(4, 3, 0, -1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 450, 0.1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 451, 2.4);  // INV_manager.gao = 0x4900FDB4
+    effect = @"INV_manager.gao" OBJ_TextEffectAdd(4, 2, 0, -1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 450, 0.1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 451, 2.5);  // INV_manager.gao = 0x4900FDB4
+    effect = @"INV_manager.gao" OBJ_TextEffectAdd(4, 8, 0, -1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSeti(effect, 401, 0xFFFFFFFF);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 450, 0.1);  // INV_manager.gao = 0x4900FDB4
+    @"INV_manager.gao" OBJ_TextEffectSetf(effect, 451, 2.6);  // INV_manager.gao = 0x4900FDB4
+    for (o = 6; o <= 12; o++)
+    {
+        if (o != 8)
+        {
+            @"INV_manager.gao" OBJ_TextFlagSet(o, 1024);  // INV_manager.gao = 0x4900FDB4
+        }
+    }
+    @"INV_manager.gao" i_Track4 = 10;  // INV_manager.gao = 0x4900FDB4
+}
+else
+{
+    if (@"INV_manager.gao" i_Track4 == 1)  // INV_manager.gao = 0x4900FDB4
+    {
+        AI_TrackStop(4);
+    }
+    else
+    {
+        if (@"INV_manager.gao" i_Track4 == 10)  // INV_manager.gao = 0x4900FDB4
+        {
+            if (@"INV_manager.gao" i_Obj3DType == 1)  // INV_manager.gao = 0x4900FDB4
+            {
+                o = @"univers.oin" Perso_ID_equipement[@"INV_manager.gao" i_Obj3DIndex][0];  // univers.oin = 0x71003FF9; INV_manager.gao = 0x4900FDB4
+                if (o != -1)
+                {
+                    tmp = @"univers.oin" objet_liste_gao[o];  // univers.oin = 0x71003FF9
+                    if (tmp)
+                    {
+                        @tmp OBJ_FlagInvisibleSet(1);
+                    }
+                }
+                obj = @"INV_manager.gao" o_CurObject;  // INV_manager.gao = 0x4900FDB4
+                @obj OBJ_Move(cvector(0.0, 0.0, -20.0));
+            }
+        }
+        else
+        {
+            if (@"INV_manager.gao" i_Track4 == 11)  // INV_manager.gao = 0x4900FDB4
+            {
+                @"INV_manager.gao" i_Track4 = 12;  // INV_manager.gao = 0x4900FDB4
+                obj = @"INV_manager.gao" o_CurObject;  // INV_manager.gao = 0x4900FDB4
+                if (obj)
+                {
+                    @obj OBJ_Move(cvector(0.0, 0.0, -20.0));
+                }
+            }
+        }
+    }
+}
+@"INV_manager.gao" OBJ_TextSet(21, "");  // INV_manager.gao = 0x4900FDB4

@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb_obj;
+int ti_bw;
+int ti_indice;
+object to_ovelap_actor;
+object to_gao;
+object to_ovelap_actor_list[10];
+vector tv_offset;
+
+o_magnet = 0;
+if (!@"GST_Global.gao" f_joy_norm)  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+if (i_fight_on)
+{
+    return;
+}
+ti_nb_obj = COL_Pivot_BVListGet(to_ovelap_actor_list[0], 128, 0, 1);
+if (ti_nb_obj)
+{
+    ti_indice = ARR_ObjBestSight(to_ovelap_actor_list[0], ti_nb_obj, OBJ_PosGet() + cvector(0, 0, 1.0), @"GST_Global.gao" v_joy_camera_normalized, 100.0);  // GST_Global.gao = 0x710047BC
+    to_ovelap_actor = to_ovelap_actor_list[ti_indice];
+    if (MATH_VecDotProduct(@"GST_Global.gao" v_joy_camera_normalized, @to_ovelap_actor OBJ_SightGet()) > 0.707107)  // GST_Global.gao = 0x710047BC; 0.707107 is gold's constant, sqrt(1/2) rounded, not the nearest float
+    {
+        o_magnet = to_ovelap_actor;
+        f_joy_norm = MATH_FloatMin(f_joy_norm, 0.6);
+        tv_offset = @o_magnet OBJ_PosGet() - OBJ_PosGet();
+        tv_offset.z = 0;
+        MATH_VecSetNorm(tv_offset, 1.0);
+        OBJ_SightGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_offset, 5.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 8.0 * TIME_GetDt()));
+        i_d2_use_joy_sight = 0;
+        to_gao = COL_BestWallGaoGet(OBJ_SightGet(), ti_bw);
+        if (to_gao && !@to_gao AI_IsModel("<0x35008E6E>") && MATH_VecDotProduct(OBJ_SightGet(), COL_NormalGet(ti_bw - 0x80000000)) < -0.906308)  // gold's constant; cos 25 degrees rounded, not the nearest float
+        {
+            f_joy_norm = 0;
+        }
+        f_dot_magnet_sight = MATH_VecDotProduct(OBJ_SightGet(), @o_magnet OBJ_SightGet());
+        f_dot_magnet_pos = MATH_VecDotProduct(tv_offset, @o_magnet OBJ_SightGet());
+    }
+}

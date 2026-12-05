@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_f_spy_left = -0.6000000238418579;  // flags 0x695F
+saveal reinit private float des_f_spy_right = 2.0;  // flags 0x0065
+float des_f_focale = 1.399999976158142;  // flags 0x5F69
+float des_f_spy_up = 0.10000000149011612;  // flags 0x636F
+save private object des_o_actor_detected = "_PJ_Sally.gao";  // flags 0x0013; _PJ_Sally.gao = 0x71003F5A
+int des_i_mode = 1;  // flags 0x5F72
+float des_f_mgs_hauteur = 1.2000000476837158;  // flags 0x4006
+float des_f_trans_factor = 10.0;  // flags 0x5F69
+saveal reinit private int des_i_user_to_mario;  // flags 0x0079
+int des_i_spycam_autocut;  // flags 0x0006
+saveal reinit private object des_o_actor_followed = "_PJ_Sally.gao";  // flags 0x006F; _PJ_Sally.gao = 0x71003F5A
+int des_i_cut_enter = 1;
+int des_i_test_ground;  // flags 0x5F69
+float des_f_spy_down = 0.10000000149011612;  // flags 0x5F67
+int des_i_user_cut = 1;

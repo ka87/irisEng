@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_plouf = "ExploCom_Morph01.gao";  // flags 0x4170; ExploCom_Morph01.gao = 0x3D002E22
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72004D08

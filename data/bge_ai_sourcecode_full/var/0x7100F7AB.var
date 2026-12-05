@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 2 7 3 8 4 10 6 11 12 5 9 1
+
+int i_perso1 = -1;
+int i_objet1;
+int i_perso2 = -1;
+int i_objet2;
+int i_perso3 = -1;
+int i_objet3;
+int i_perso4 = -1;
+int i_objet4;
+int i_mode = 1;  // flags 0x0006
+float f_frequence_du_test = 2.0;  // flags 0x0008
+private float f_time;
+private int i_nbr;  // flags 0x0009
+
+function track2 = "Detect_o_Inventaire_doi_init";  // Detect_o_Inventaire_doi_init = 0x7100F7A9

@@ -1,0 +1,96 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+float morph[5];
+float blend;
+float start;
+float end;
+color col;
+vector pos;
+
+if (f_Timer < 0)
+{
+    blend = 0;
+}
+else
+{
+    morph[0] = 1;
+    morph[1] = 1;
+    morph[2] = 1.5;
+    morph[3] = 1;
+    morph[4] = 1.5;
+    blend = 5;
+    start = 0;
+    for (i = 0; i < 5; i++)
+    {
+        end = start + morph[i];
+        if (f_Timer < end)
+        {
+            blend = i + (f_Timer - start / morph[i]);
+            break;
+        }
+        start = end;
+    }
+}
+@o_Morph OBJ_MorphProgSet(0, blend);
+if (f_Timer < 0)
+{
+    col = 0x6658EA8A;
+}
+else
+{
+    start = f_Timer - 0;
+    if (start < 5)
+    {
+        blend = start / 5;
+        col = COLOR_Blend(0x6658EA8A, 0x660F633D, blend);
+    }
+    else
+    {
+        start -= 5;
+        if (start < 0.5)
+        {
+            blend = start / 0.5;
+            col = COLOR_Blend(0x660F633D, 0x66F7F393, blend * blend);
+        }
+        else
+        {
+            start -= 0.5;
+            if (start < 0.2)
+            {
+                col = 0x66F7F393;
+            }
+            else
+            {
+                start -= 0.2;
+                if (start < 2)
+                {
+                    blend = start / 2;
+                    col = COLOR_Blend(0x66F7F393, 0x66EEE611, blend);
+                    @o_Perle OBJ_DrawMaskSet(33554432, 0);
+                    @o_Halo OBJ_DrawMaskSet(33554432, 0);
+                    AI_CBDel(OBJ_Me(), 0, "cine_perletransformation_BeforeDisplay");  // cine_perletransformation_BeforeDisplay = 0x49023208
+                }
+                else
+                {
+                    col = 0x66EEE611;
+                }
+            }
+        }
+    }
+}
+blend = f_Timer - 5.5 / 1;
+if (blend < 0)
+{
+    blend = 0;
+}
+else
+{
+    if (blend > 1)
+    {
+        blend = 1;
+    }
+}
+f_RLIDestFactor = 1 - blend;

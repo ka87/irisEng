@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_max;
+int ti_cur;
+int ti_ok;
+
+if (i_SelPerso == -1)
+{
+    return;
+}
+if (i_SelObject == -1)
+{
+    return;
+}
+if (@"univers.oin" objet_status[i_SelObject] & 0x30000 & 0x20000)  // univers.oin = 0x71003FF9
+{
+    ti_max = @"univers.oin" Perso_ID_Energie_max[i_SelPerso];  // univers.oin = 0x71003FF9
+    if (@"univers.oin" objet_valeur1[i_SelObject] > 1000)  // univers.oin = 0x71003FF9
+    {
+        ti_max = @"univers.oin" objet_valeur1[i_SelObject] - 1000;  // univers.oin = 0x71003FF9
+        @"univers.oin" Perso_ID_Energie_max[i_SelPerso] = ti_max;  // univers.oin = 0x71003FF9
+        ti_ok = 1;
+    }
+    else
+    {
+        ti_cur = @"univers.oin" Perso_ID_Energie_courante[i_SelPerso];  // univers.oin = 0x71003FF9
+        if (ti_cur >= ti_max)
+        {
+            ti_ok = 0;
+        }
+        else
+        {
+            ti_cur = ti_cur + @"univers.oin" objet_valeur1[i_SelObject];  // univers.oin = 0x71003FF9
+            if (ti_cur > ti_max)
+            {
+                ti_cur = ti_max;
+            }
+            @"univers.oin" Perso_ID_Energie_courante[i_SelPerso] = ti_cur;  // univers.oin = 0x71003FF9
+            ti_ok = 1;
+        }
+    }
+}
+else
+{
+    ti_ok = 0;
+}
+if (ti_ok)
+{
+    if (i_MenuHistNb == 2)
+    {
+        @"univers.oin" Perso_ID_equipement[i_SelPerso][0] = -1;  // univers.oin = 0x71003FF9
+    }
+    @"univers.oin" objet_inventaire[i_SelPerso][i_SelObject]--;  // univers.oin = 0x71003FF9
+    push(197);
+    return;
+}
+else
+{
+    push(198);
+}

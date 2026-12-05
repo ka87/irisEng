@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 11 2 14 1 15 9 6 3 10 12 16 5 17 4 7 8 13
+
+object o_Courreur_Gros;  // flags 0x0008
+object o_Courreur_Neutre;
+int i_interdit_pendant_mili_malad = 1;  // flags 0x0002
+float des_f_distance_talk = 2.0;
+float des_f_angle_talk = 180.0;
+int ai_conditions[20][4];
+text at_questionsReponses[20][2];  // flags 0x0008
+int ai_consequences[20][3];  // flags 0x0008
+int ai_consequences_plus[20][7];  // flags 0x0008
+int ai_grisage[20];  // flags 0x0008
+text at_question_reponse_OK[2];
+int i_dialogue_on;  // flags 0x0002
+private message m_dialogue;
+int Valide_Effet_1_Question = 1;  // flags 0x000A
+private object o_papa;
+private int i_talk_propose;  // flags 0x0003
+private float f_time_fin_talk;
+
+function track2 = "PNJ_Master_Courreur_pnj_mc_init";  // PNJ_Master_Courreur_pnj_mc_init = 0x9E003B4D

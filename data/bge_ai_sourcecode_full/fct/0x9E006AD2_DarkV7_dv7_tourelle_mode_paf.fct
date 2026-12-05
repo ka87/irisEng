@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+int halo;
+int spark;
+
+if (i_current_mode != 5)
+{
+    i_current_mode = 5;
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_SpeedSetVector(v_paf_recul);
+    DYN_FrictionVectorSet(cvector(1, 1, 1));
+    f_paf_last_time = TIME_Get();
+    ACT_ActionSet(5);
+}
+f_time_arrive_WP = TIME_Get() - 5.1;
+if (i_paf_nbG < 2 || i_paf_nbD < 2)
+{
+    AI_TrackCurChangeNow("DarkV7_dv7_tourelle_mode_vol");  // DarkV7_dv7_tourelle_mode_vol = 0x9E0040B1
+}
+else
+{
+    AI_TrackCurChangeNow("DarkV7_dv7_tourelle_mode_mort");  // DarkV7_dv7_tourelle_mode_mort = 0x9E006AD4
+}

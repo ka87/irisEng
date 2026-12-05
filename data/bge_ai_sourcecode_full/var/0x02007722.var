@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x6974
+int SF_qui_me_commande = 4003;
+object Capa_qui_me_commande1 = "Mini_OBJ_inter_alpha2_entree.gao";  // flags 0x745F; Mini_OBJ_inter_alpha2_entree.gao = 0x0200774B
+saveal reinit int i_nbr_track_ouverture = 1;  // flags 0x0074
+int snd_le_son_douverture_boucle = 1;

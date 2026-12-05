@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_trouve;
+object to_perso;
+
+ti_trouve = 0;
+for (ti_i = 0; ti_i < Scr_Actor_Nbr; ti_i++)
+{
+    to_perso = Scr_Slot[ti_i];
+    if (to_perso.des_int2 & 4096)
+    {
+        ti_trouve = 1;
+        break;
+    }
+}
+if (ti_trouve && !Scr_ConditionParam[Scr_Condition_Indice][0])
+{
+    ti_trouve = Scr_ConditionParam[Scr_Condition_Indice][1];
+    Scr_Indice = Scr_Labels[ti_trouve];
+    AA_ActionPrecedente = -1;
+    i_Macro_Ind[0] = -1;
+}

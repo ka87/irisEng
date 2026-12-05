@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+float des_f_freq = 50.0;
+float des_f_sqrdist = 1000.0;
+
+function track0 = "Fun_Poleine_pol_loop";  // Fun_Poleine_pol_loop = 0x3D000CA7

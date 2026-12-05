@@ -1,0 +1,117 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_inerte_value;
+int ti_flag_super_culbuto;
+int ti_paf_shield;
+float tf_paf_mult;
+object to_sender;
+
+to_sender = m_msg.msg_sender;
+if (@to_sender AI_IsModel("<0x5E00026A>"))
+{
+    return;
+}
+if (m_msg.msg_int1 & 24)
+{
+    if (o_bastonperso && (i_rougit || i_tir))
+    {
+        local_int_14 = o_bastonperso.des_flags;
+        local_int_14 &= ~16777216;
+        local_int_14 |= 0;
+        o_bastonperso.des_flags = local_int_14;
+    }
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    AI_TrackChange(1, "cyclope_cyc_mode_explosion");   // cyclope_cyc_mode_explosion = 0x5E000278
+    return;
+}
+ti_flag_super_culbuto = 0;
+ti_inerte_value = m_msg.msg_int1 & 7;
+if (ti_inerte_value)
+{
+    f_time_paf = TIME_Get();
+    local_int_14 = o_me.des_flags;
+    local_int_14 &= ~0;
+    local_int_14 |= 4194304;
+    o_me.des_flags = local_int_14;
+    if (ti_inerte_value && i_jauge_shield_on)
+    {
+        ti_paf_shield = 1;
+        m_msg.msg_id = 94;
+        m_msg.msg_int1 = 25;
+        m_msg.msg_vec1 = OBJ_PosGet() - @to_sender OBJ_PosGet();
+        @to_sender MSG_Send(m_msg);
+        SND_RequestPlayRandomFreq(11, -1, 0.8, 0.85);
+        f_delay = TIME_Get() + 0.5;
+        i_color1 = 0xFF0000FF;
+        i_color2 = 0xFFFF7FFF;
+        if (o_shield)
+        {
+            @o_shield OBJ_CapaSet(8, 0);
+        }
+    }
+    else
+    {
+        ti_paf_shield = 0;
+        if (!i_jauge_shield_on)
+        {
+            f_time_shield = TIME_Get();
+        }
+    }
+    if (!des_o_objlimit || COL_Pivot_BVCollide(des_o_objlimit) && !ti_paf_shield)
+    {
+        DYN_FrictionSet(10);
+        DYN_TractionSet(cvector(0, 0, 0));
+        f_force_du_coup = m_msg.msg_float1 / 4;
+        v_paf = m_msg.msg_vec1;
+        if (to_sender == "_PJ_Sally.gao" && ti_inerte_value > 2)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (m_msg.msg_int1 & 134217728 && !(m_msg.msg_int1 & 0x80000000))
+            {
+                f_time_upercut = TIME_Get();
+                ti_flag_super_culbuto = 1;
+            }
+        }
+        v_paf.z = 0;
+        if (MATH_VecNullEpsilon(v_paf))
+        {
+            v_paf = OBJ_PosGet() - @to_sender OBJ_PosGet();
+            v_paf.z = 0;
+            if (MATH_VecNullEpsilon(v_paf))
+            {
+                v_paf = -OBJ_SightGet();
+            }
+            else
+            {
+                MATH_VecSetNormalize(v_paf);
+            }
+        }
+        else
+        {
+            MATH_VecSetNormalize(v_paf);
+        }
+        if (m_msg.msg_int1 & (134217728 | 0x80000000) == 134217728)
+        {
+            tf_paf_mult = ti_inerte_value * 6.0;
+        }
+        else
+        {
+            tf_paf_mult = ti_inerte_value * 1.5;
+        }
+        if (ti_inerte_value > 2)
+        {
+            i_snd_id = SND_RequestPlay(4, -1);
+        }
+        DYN_SpeedSetVector(v_paf * tf_paf_mult);
+        if (ti_flag_super_culbuto)
+        {
+            v_grav_speed = -v_paf * (ti_inerte_value * 4);
+        }
+    }
+    to_sender = m_msg.msg_sender;
+    if (to_sender && @to_sender AI_IsModel("<0x9E001C0B>"))
+    {
+        f_force_du_coup = -1;
+    }
+}

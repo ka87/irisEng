@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object Acteur_aTesterDansLaBV = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xFF38; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object o_vala_a_commander = "OBJ_5_1_VALA_degage_grille2.gao";  // flags 0xFF38; OBJ_5_1_VALA_degage_grille2.gao = 0x9E004418
+int SF_consequences = 2548;  // flags 0xFF38
+object Acteur_aLaBV = "OBJ_repere_decoupe.gao";  // flags 0xFF38; OBJ_repere_decoupe.gao = 0x9E004431
+int Case_libre = 1;  // flags 0xFF38
+float f_delai_renvoi_message = 1000.0;  // flags 0xFF38
+int SF_aTester[4] = (2376, 12548, 0, 0);  // flags 0xFF38
+object o_trigger_precedent[5] = ("OBJ_5_1_trigger_degage_grille.gao", "OBJ_5_1_trigger_degage_grille2.gao", nobody, nobody, nobody);  // OBJ_5_1_trigger_degage_grille.gao = 0x9E004413; OBJ_5_1_trigger_degage_grille2.gao = 0x9E00441B

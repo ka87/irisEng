@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+ai_compagnon_qui_change_de_st[0] = i_Peyj_change_status;
+ai_compagnon_qui_change_de_st[1] = i_Mili_change_status;
+ai_compagnon_qui_change_de_st[2] = i_Domz_change_status;
+ai_compagnon_qui_change_de_st[3] = i_XB25_change_status;
+ai_compagnon_qui_change_de_st[4] = i_XB26_change_status;
+AI_TrackCurChange("Zone_ChangeStatus_MultiCompagnon_zcsmc_wait");  // Zone_ChangeStatus_MultiCompagnon_zcsmc_wait = 0x9E003D8B

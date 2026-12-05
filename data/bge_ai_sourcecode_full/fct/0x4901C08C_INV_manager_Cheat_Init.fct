@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_Mode == 25)
+{
+    if (o_ModeEmpty_Obj != 0)
+    {
+        @o_ModeEmpty_Obj OBJ_FlagInactiveSet(0);
+    }
+    i_Cheat_Page = 101;
+}
+i_Mode = 16;
+local_int_0 = 0;
+while (local_int_0 < 16 - 1)
+{
+    if (ao_Case[local_int_0] != 0)
+    {
+        @ao_Case[local_int_0] OBJ_FlagInvisibleSet(1);
+    }
+    local_int_0++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+for (local_int_0 = 2; local_int_0 <= 12; local_int_0++)
+{
+    OBJ_TextFlagSet(local_int_0, OBJ_TextFlagGet(local_int_0) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+OBJ_TextFlagSet(13, 1044);
+if (-1 != -2)
+{
+    i_NoteCur = -1;
+    i_NoteModif = 0;
+    i_NoteLock = 0;
+    f_NoteTime = 0.0;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}
+push(0);
+push(-1);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+o_Camera = ao_Camera[5];
+@o_Camera VIEW_AssignObject(0);
+VIEW_FocaleSet(0, 1.0);
+@o_CadreMap OBJ_MorphFactorSet(4, 2.0);
+@o_CadreMap OBJ_MorphProgSet(4, 1.0);
+@o_CadreMap OBJ_MorphProgSet(3, 0.0);
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+i_MailOffset = 0;
+i_MailCur = 0;
+i_SpiralState = 0;
+AI_Execute("INV_manager_Cheat_DisplayPage");  // INV_manager_Cheat_DisplayPage = 0x4901C089
+AI_TrackCurChangeNow("INV_manager_Cheat_Loop");  // INV_manager_Cheat_Loop = 0x4901C08A

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_triche_xb26_status = 2;
+int i_PLAN_liste_des_SF[31] = (1215, 1216, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0724
+color i_Ambiant = 0xFF504F30;
+color i_Ambiant2 = 0xFF737145;  // flags 0x0724
+object des_triche_peyj_position = "ES-52_02_init_peyj.gao";  // ES-52_02_init_peyj.gao = 0xD90071C5
+int des_triche_xb27_status = 2;  // flags 0x0724
+object des_triche_mili_position = "ES-52_02_init_mil.gao";  // ES-52_02_init_mil.gao = 0xD90071C4
+object o_PLAN_liste_des_zones[31] = ("DEC_part1.gao", "SCT_1_2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0724; DEC_part1.gao = 0xA9002361; SCT_1_2.gao = 0x8F0004CF
+int des_numero_de_l_entree = 2;
+float sfx_Fog_near = 0.699999988079071;  // flags 0x0724
+int des_triche_peyj_status = 2;
+int des_triche_domz_status = 2;  // flags 0x0724
+int des_triche_xb25_status = 2;
+float sfx_Fog_far = 11.0;

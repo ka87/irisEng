@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float des_f_laser_life_time = 3.0;  // flags 0x0AF5
+color des_c_color = 0x8089D791;  // flags 0x0BC9
+int des_f_halo_size = 50;
+float des_f_laser_length = 50.0;  // flags 0x4096
+int des_i_halo_au_bout = 1;
+int des_f_point_de_vie = 200;
+int i_take_speed_vector;
+float f_freq_min = 0.8500000238418579;
+float f_freq_max = 1.100000023841858;
+float des_f_laser_width = 3.0;
+int des_puissance = 4;
+float des_f_laser_speed = 3000.0;
+int des_mode = 2;

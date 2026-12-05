@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+if (ai_AnimalsPhoto[animal_new] == -1)
+{
+    @des_o_DescBackground MAT_ConstantSet(0, 1);
+    @des_o_Photo MAT_ConstantSet(0, 0);
+}
+else
+{
+    @des_o_DescBackground MAT_ConstantSet(0, 1);
+    @des_o_Photo MAT_ConstantSet(0xFFFFFFFF, 0);
+    MAT_ProSeti(i_TexPro, 0, ai_AnimalsPhoto[animal_new]);
+}
+@des_o_Texte OBJ_TextSet(8, "animal ");
+@des_o_Texte OBJ_TextFloatInsert(8, -1, animal_new, 0);
+@des_o_Texte OBJ_TextSetExt(8, 1441792 + 16, "", cvector(0.2, 0.27, 0));
+@des_o_Texte OBJ_TextSet(9, txt_Animals + animal_new);
+@des_o_Texte OBJ_TextToUpper(9, 0, -1);
+@des_o_Texte OBJ_TextPageSet(9, 0, -1, 2, -1);
+@des_o_Texte OBJ_TextSetExt(9, 1441792 + 21, "", cvector(0.55, 0.37, 0));
+for (i = 8; i < 10; i++)
+{
+    @des_o_Texte OBJ_TextColorSet(i, 0, -1, 0x7FEBD7A8);
+    @des_o_Texte OBJ_TextEffectSeti(1, -1, i);
+}
+cursor_X = MATH_Modulo(animal_new - 1, 8);
+cursor_Y = animal_new - 1 - cursor_X / 8;
+cursor_transX = cursor_X;
+cursor_transY = cursor_Y;
+@des_o_Pelloch OBJ_MorphFactorSet(0, cursor_transX);
+@des_o_Pelloch OBJ_MorphFactorSet(1, cursor_transY);

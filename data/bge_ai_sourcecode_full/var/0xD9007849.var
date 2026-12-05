@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("CAM_peyj_cutgrille_atelier_EVT.gao", "CAM_peyj_cutgrille_medusa_EVT.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x40E0; CAM_peyj_cutgrille_atelier_EVT.gao = 0xD90077C4; CAM_peyj_cutgrille_medusa_EVT.gao = 0xD90077D4
+int des_i_type_test = 1;

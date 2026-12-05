@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_camera;
+vector tv_cam_sight;
+
+to_camera = VIEW_GetObject(0);
+tv_cam_sight = @to_camera OBJ_SightGet();
+MATH_VecSetHorzNormalize(tv_cam_sight);
+if (des_fake_beluga)
+{
+    v_offset = @des_fake_beluga BV_RandomPosGet(0);
+    v_offset -= @des_fake_beluga OBJ_PosGet();
+}
+else
+{
+    if (!des_gentil && o_target == o_enterprise)
+    {
+        v_offset = MATH_VecRotate(tv_cam_sight, cvector(0, 0, 1), MATH_RandFloat(-0.2, 0.2));
+        v_offset = MATH_VecRotate(v_offset, @to_camera OBJ_HorizonGet(), MATH_RandFloat(-0.1, 0.1));
+        v_offset *= MATH_RandFloat(250.0, 400.0);
+    }
+    else
+    {
+        if (i_1st_far_pos)
+        {
+            v_offset = MATH_VecRotate(tv_cam_sight, cvector(0, 0, 1), MATH_RandFloat(-0.2, 0.2));
+            v_offset = MATH_VecRotate(v_offset, @to_camera OBJ_HorizonGet(), MATH_RandFloat(-0.1, 0.1));
+            v_offset *= MATH_RandFloat(250.0, 400.0);
+        }
+        else
+        {
+            if (MATH_RandFloat(0.0, 1.0) < 0.4)
+            {
+                v_offset = MATH_VecRotate(tv_cam_sight, cvector(0, 0, 1), MATH_RandFloat(-0.523599, 0.523599));  // gold's constant; pi/6 rounded, not the nearest float
+                v_offset = MATH_VecRotate(v_offset, @to_camera OBJ_HorizonGet(), MATH_RandFloat(-0.392699, 0.392699));  // gold's constant; pi/8 rounded, not the nearest float
+                if (@o_enterprise OBJ_CapaTest(256))
+                {
+                    v_offset *= MATH_RandFloat(250.0, 400.0);
+                }
+                else
+                {
+                    v_offset *= MATH_RandFloat(200.0, 300.0);
+                }
+            }
+            else
+            {
+                v_offset = MATH_VecRotate(-tv_cam_sight, cvector(0, 0, 1), MATH_RandFloat(-0.523599, 0.523599));  // gold's pi/6
+                v_offset = MATH_VecRotate(v_offset, @to_camera OBJ_HorizonGet(), MATH_RandFloat(-0.392699, 0.392699));  // gold's pi/8
+                if (@o_enterprise OBJ_CapaTest(256))
+                {
+                    v_offset *= MATH_RandFloat(250.0, 400.0);
+                }
+                else
+                {
+                    v_offset *= MATH_RandFloat(200.0, 300.0);
+                }
+            }
+        }
+    }
+}
+i_1st_far_pos = 0;

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_cases_interrupteurs[5] = ("OBJ_porte_inter_multi_WP00.gao", "OBJ_porte_inter_multi_WP01.gao", "OBJ_porte_inter_multi_WP02.gao", nobody, nobody);  // flags 0x0634; OBJ_porte_inter_multi_WP00.gao = 0xC10138B6; OBJ_porte_inter_multi_WP01.gao = 0xC10138B7; OBJ_porte_inter_multi_WP02.gao = 0xC10138B8
+int SF_Fonctionne = 3307;

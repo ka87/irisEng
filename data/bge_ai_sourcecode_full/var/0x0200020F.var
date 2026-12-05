@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_transfert_PafUniv = "EVT_PUM_Grille.gao";  // flags 0x6720; EVT_PUM_Grille.gao = 0x020003BC
+int des_i_nb_kick_for_break = -1;  // flags 0x6520
+text des_t_action = text(2650800130, 1);

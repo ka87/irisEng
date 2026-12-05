@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 18 model variable(s)
+
+// declaration order: 6 3 7 11 17 5 1 8 14 18 12 13 15 9 10 2 4 16
+
+object o_papa;
+private float f_current_nbr;
+private float f_current_speedmax;
+private float f_time;
+private float f_time_delay;
+private int i_indice;
+int i_nbr[10];
+float f_speed_nbr[10];
+int f_speed_max[10];
+float f_speed_speed_max[10];
+float f_time_delay_min;
+float f_time_delay_max;
+int i_material = 5;
+color c_color1 = 0xFF4FF5B1;  // flags 0x0008
+color c_color2 = 0xFF4EDBF5;  // flags 0x0008
+private float f_coeff1;
+private float f_coeff2;
+private int halo = -1;
+
+function track2 = "SFX_Sparkator_sp_init";  // SFX_Sparkator_sp_init = 0x26004CD6

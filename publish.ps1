@@ -25,6 +25,8 @@
 #   data\shaders                the OpenGL renderer's shaders
 #   data\fonts                  the overlay's fonts, and their licence
 #   tools\irisEngAiCompiler.exe the AI script and variable compilers
+#   data\bge_ai_sourcecode_full  the AI sources, in source form
+#   compile_ai_sources.bat / .sh compile them into data\
 #
 # What it cannot put there is the game's own data: the big file and the
 # special array are the player's and are named at the end of a run.
@@ -243,6 +245,33 @@ foreach ($f in $fonts) {
 
 Write-Host "   data\shaders: $($shaders.Count) file(s)"
 Write-Host "   data\fonts:   $($fonts.Count) file(s)"
+
+# The AI sources, and the two scripts that compile them. The scripts go
+# beside the executable because that is where they look for data\ and
+# tools\, and the sources travel with them so a published install can
+# rebuild a behaviour with nothing else fetched.
+$aiRel = 'data\bge_ai_sourcecode_full'
+$aiSrc = Join-Path $root $aiRel
+if (Test-Path $aiSrc) {
+    $aiOut = Join-Path $out $aiRel
+    New-Item -ItemType Directory -Force -Path (Join-Path $aiOut 'fct') | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $aiOut 'var') | Out-Null
+    $fct = @(Get-ChildItem -Path (Join-Path $aiSrc 'fct') -Filter *.fct -File)
+    $var = @(Get-ChildItem -Path (Join-Path $aiSrc 'var') -Filter *.var -File)
+    foreach ($f in $fct) { Copy-Item $f.FullName (Join-Path $aiOut 'fct') -Force }
+    foreach ($f in $var) { Copy-Item $f.FullName (Join-Path $aiOut 'var') -Force }
+    foreach ($n in @('keys.tsv', 'behaviours.txt', 'README.md')) {
+        $f = Join-Path $aiSrc $n
+        if (Test-Path $f) { Copy-Item $f $aiOut -Force }
+    }
+    foreach ($n in @('compile_ai_sources.sh', 'compile_ai_sources.bat')) {
+        $f = Join-Path $root $n
+        if (Test-Path $f) { Copy-Item $f $out -Force }
+    }
+    Write-Host "   $aiRel`: $($fct.Count) behaviour(s), $($var.Count) variable table(s)"
+} else {
+    Write-Warning "$aiRel is not there, so no AI sources were copied"
+}
 
 # -------------------------------------------------------------- the tools
 

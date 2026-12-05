@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_pos;
+
+if (OBJ_CapaTest(1))
+{
+    @des_o_pag1 OBJ_FlagInvisibleSet(0);
+    @des_o_pag2 OBJ_FlagInvisibleSet(0);
+    @des_o_pag1 OBJ_PagGeneratorFreqSet(1, 50.0);
+    @des_o_pag2 OBJ_PagGeneratorFreqSet(1, 20.0);
+    if (TIME_Elapsed(f_time, f_rand))
+    {
+        f_rand = MATH_RandFloat(1.0, 4.0);
+        f_time = TIME_Get();
+        i_mode++;
+    }
+    to_obj = "_PJ_Camera.gao";  // _PJ_Camera.gao = 0x71003F56
+    if (i_mode & 1)
+    {
+        tv_pos = @to_obj OBJ_PosGet() + (@to_obj OBJ_SightGet() * 5.0);
+        tv_pos += @to_obj OBJ_HorizonGet() * 6.0;
+        tv_pos += @to_obj OBJ_BankingGet() * 2.0;
+        @des_o_pag1 OBJ_PosSet(tv_pos);
+        @des_o_pag2 OBJ_PosSet(tv_pos);
+        @des_o_pag1 OBJ_SightGeneralSet(-@to_obj OBJ_HorizonGet(), @to_obj OBJ_BankingGet());
+        @des_o_pag2 OBJ_SightGeneralSet(-@to_obj OBJ_HorizonGet(), @to_obj OBJ_BankingGet());
+    }
+    else
+    {
+        tv_pos = @to_obj OBJ_PosGet() + (@to_obj OBJ_SightGet() * 5.0);
+        tv_pos -= @to_obj OBJ_HorizonGet() * 6.0;
+        tv_pos += @to_obj OBJ_BankingGet() * 2.0;
+        @des_o_pag1 OBJ_PosSet(tv_pos);
+        @des_o_pag2 OBJ_PosSet(tv_pos);
+        @des_o_pag1 OBJ_SightGeneralSet(@to_obj OBJ_HorizonGet(), @to_obj OBJ_BankingGet());
+        @des_o_pag2 OBJ_SightGeneralSet(@to_obj OBJ_HorizonGet(), @to_obj OBJ_BankingGet());
+    }
+}
+else
+{
+    @des_o_pag1 OBJ_PagGeneratorFreqSet(1, 0.0);
+    @des_o_pag2 OBJ_PagGeneratorFreqSet(1, 0.0);
+}

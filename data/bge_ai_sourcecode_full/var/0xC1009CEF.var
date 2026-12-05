@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+float des_f_distance_talk = 3.0;  // flags 0x3E66
+int i_reset_to_do = 1;  // flags 0x3EAF
+int ai_consequences[20][3] = (228, 2349, 10229, 230, 232, 10233, 236, 255, 10237, 10237, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3E53
+int i_comportement = 3;  // flags 0x3F25
+int Valide_Effet_1_Question;  // flags 0x3EDE
+object des_o_cam_wp = "CAM_sally_vendeur.gao";  // flags 0x3F2F; CAM_sally_vendeur.gao = 0xC100A241
+float f_dist_regarde_sally = 5.0;  // flags 0x3E82
+int des_i_art_prix_vente[10] = (1500, 1500, 2000, 1000, 3000, 0, 0, 0, 0, 0);  // flags 0x3E58
+int i_dialogue_on = 1;  // flags 0x3F80
+int i_active_la_rotationtete = 1;  // flags 0x3EED
+int des_i_art_type[10] = (28, 14, 31, 18, 19, 0, 0, 0, 0, 0);  // flags 0x3F00
+text at_questionsReponses[20][2] = (text(3489673258, 66), text(3489673258, 67), text(3489673258, 69), text(3489673258, 70), text(3489673258, 75), text(3489673258, 76), text(3489673258, 75), text(3489673258, 106), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x3F00
+int des_i_art_SF[10] = (2326, 3726, 3735, 3724, 3725, 0, 0, 0, 0, 0);  // flags 0x3EE0
+int des_i_animaux = 53;  // flags 0x3E53
+int des_i_art_qte[10] = (1, 1, 1, 1, 1, 0, 0, 0, 0, 0);  // flags 0x3F25
+int ai_conditions[20][4] = (10998, 0, 0, 0, 998, 10231, 0, 0, 2178, 10236, 0, 0, 2178, 236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3E1F
+int ai_consequences_plus[20][7] = (255, 0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3E65
+int ai_grisage[20] = (229, 231, 237, 237, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3E5F
+int des_i_art_prix_achat[10] = (0, 100, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3EED
+int des_i_vendeur_ID = 3;  // flags 0x3F00
+object des_o_art_wp[10] = ("Article_AP1.gao", "Article_aphover.gao", "Article_CEP.gao", "Article_DetecteurAnimaux.gao", "Article_DetecteurPerles.gao", nobody, nobody, nobody, nobody, nobody);  // Article_AP1.gao = 0xC100A24F; Article_aphover.gao = 0xC1009CF5; Article_CEP.gao = 0x9E006189; Article_DetecteurAnimaux.gao = 0x9E00618B; Article_DetecteurPerles.gao = 0x9E00618C
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(1224838691, 1));

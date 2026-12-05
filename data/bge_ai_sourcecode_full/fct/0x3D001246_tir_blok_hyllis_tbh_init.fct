@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_obj_detect = AI_MainActorGet(0);
+des_f_dist *= des_f_dist;
+des_f_dist_shoot *= des_f_dist_shoot;
+des_f_dist_text2 *= des_f_dist_text2;
+OBJ_DrawMaskSet(0, 8);
+BV_MinSet(cvector(-20, -20, -100));
+BV_MaxSet(cvector(20, 20, 1500));
+OBJ_MorphProgSet(0, 1);
+AI_TrackCurChangeNow("tir_blok_hyllis_tbh_attend");  // tir_blok_hyllis_tbh_attend = 0x3D001250

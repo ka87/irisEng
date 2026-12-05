@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float speed = 2.0;  // flags 0x6F7A
+object liste_ordonne_des_etages[5] = ("LD_asc_boss_WP0.gao", "LD_asc_boss_WP1.gao", nobody, nobody, nobody);  // flags 0x6961; LD_asc_boss_WP0.gao = 0xC1013B70; LD_asc_boss_WP1.gao = 0xC1013B71
+int ascenseur_avec_porte;  // flags 0x6F7A
+object perso_interupteur_next_floor1 = "LD_asc_boss_WP0.gao";  // flags 0x6572; LD_asc_boss_WP0.gao = 0xC1013B70
+int numero_de_l_entree_pour_depla = 4;

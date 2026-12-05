@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+save reinit private network n_net = "waylink_NET_course_aircraft_WP29.gao";  // flags 0x0035; waylink_NET_course_aircraft_WP29.gao = 0xC100A933
+saveal private int des_i_water_expulse_mat;  // flags 0x00D3
+save private optim object des_course_manager = "GST_COURSE_MANAGER.gao";  // flags 0x011D; GST_COURSE_MANAGER.gao = 0xC1008D21
+object des_aircraft[10] = ("PNJ_viper_vert.gao", "PNJ_racing_jaune.gao", "PNJ_baron_rouge.gao", "PNJ_viper_bleu.gao", "PNJ_baron_bleu.gao", "PNJ_baron_jaune.gao", "PNJ_racing_orange.gao", nobody, nobody, nobody);  // PNJ_viper_vert.gao = 0xC1008D86; PNJ_racing_jaune.gao = 0xC1008D8B; PNJ_baron_rouge.gao = 0xC1008D90; PNJ_viper_bleu.gao = 0xC1008D95; PNJ_baron_bleu.gao = 0xC1008D9F; PNJ_baron_jaune.gao = 0xC1008D9A; PNJ_racing_orange.gao = 0xC1008DFF

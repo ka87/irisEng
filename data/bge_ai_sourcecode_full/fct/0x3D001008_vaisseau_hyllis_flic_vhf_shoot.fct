@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_dup;
+object to_cam;
+vector tv_dir;
+
+to_dup = AI_MainActorGet(0);
+tv_dir = @to_dup OBJ_PosGet() - OBJ_PosGet();
+if (MATH_VecNorm(tv_dir) > 300)
+{
+    return;
+}
+to_dup = @des_o_missile OBJ_Duplicate(OBJ_PosGet());
+MATH_VecSetNorm(tv_dir, 10);
+tv_dir += OBJ_PosGet();
+@to_dup OBJ_PosSet(tv_dir);
+@to_dup g_int_1C = i_mode_attaque;
+@to_dup g_object_20 = OBJ_Me();

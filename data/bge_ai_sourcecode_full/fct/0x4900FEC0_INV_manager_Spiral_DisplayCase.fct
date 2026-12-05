@@ -1,0 +1,157 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int lettre;
+float anglemiddle;
+float angle;
+float dpos;
+float blend;
+float factor;
+float norm;
+float y;
+float alpha;
+vector pos;
+vector v;
+vector tv_joy;
+color couleur;
+
+dpos = 0.03;
+anglemiddle = i_CurCase * 0.3927;  // gold's constant; pi/8 rounded, not the nearest float
+pos = @o_SelCursor OBJ_PosGet();
+v = cvector(MATH_Sin(anglemiddle), 0, -MATH_Cos(anglemiddle));
+@o_SelCursor OBJ_SightSet(v);
+i = OBJ_TextLength(20);
+if (i < 16)
+{
+    OBJ_TextCharSet(20, i - 1, OBJ_TextCharGet(18, 11));
+    OBJ_TextSizeSet(20, 0, -1, cvector(-1, 0, 0));
+    tv_joy = IO_JoyGetMove();
+    norm = MATH_FloatMin(1, MATH_VecNorm(tv_joy));
+    if (norm <= 0.7)
+    {
+        OBJ_TextColorSet(20, i - 1, 1, 0);
+    }
+}
+pos.y += 11 * dpos;
+if (i_SpiralState == 0)
+{
+    pos.y -= f_RotateTime * f_RotateDepth;
+}
+angle = anglemiddle + (11 * 0.3927);  // gold's pi/8
+@o_PhotoText OBJ_TextFlagSet(0, 16 + 5 + 1024);
+@o_PhotoText OBJ_TextFlagSet(1, 16 + 5 + 1024);
+if (i_SpiralMode == 0)
+{
+    i = 38;
+    while (i < i_NbLetter)
+    {
+        @o_PhotoText OBJ_TextFlagSet(i - 36, 16 + 5 + 1024);
+        i++;
+    }
+}
+factor = 0.125;
+i = 0;
+while (i < 23)
+{
+    @o_SpiralObj[i] OBJ_PosSet(pos);
+    @o_SpiralObj[i] OBJ_SightSet(cvector(MATH_Sin(angle), 0, -MATH_Cos(angle)));
+    blend = MATH_AbsFloat(angle - anglemiddle) / 5;
+    j = MATH_Modulo((i_CurLetter - i) + (3 * i_NbLetter), i_NbLetter);
+    if (j < 2)
+    {
+        lettre = 1000 + j;
+        couleur = 16711680;
+    }
+    else
+    {
+        if (i_SpiralMode == 0 || i_SpiralMode == 3)
+        {
+            if (j < 28)
+            {
+                lettre = 63 + j;
+                couleur = ac_Color[1];
+            }
+            else
+            {
+                if (j < 38)
+                {
+                    lettre = 48 - 28 + j;
+                    couleur = ac_Color[2];
+                }
+                else
+                {
+                    lettre = 1000 + (j - 36);
+                    couleur = 255;
+                }
+            }
+        }
+        else
+        {
+            lettre = 46 + j;
+            couleur = ac_Color[2];
+        }
+    }
+    if (j == i_PrevLetter)
+    {
+        couleur = COLOR_Blend(16777215, couleur, 0.75);
+    }
+    couleur = COLOR_Blend(couleur, 0, blend * blend);
+    @o_SpiralObj[i] g_color_4 = couleur;
+    v = @o_SpiralObj[i] OBJ_PosGet();
+    v += factor * @o_SpiralObj[i] OBJ_HorizonGet();
+    v = VIEW_3dWorldTo2d(0, v);
+    v.z = 0.1;
+    y = MATH_AbsFloat(v.y - 0.5);
+    if (y > 0.37)
+    {
+        if (y > 0.39)
+        {
+            blend = 1;
+        }
+        else
+        {
+            blend += (y - 0.37) * 50;
+            if (blend > 1)
+            {
+                blend = 1;
+            }
+        }
+    }
+    couleur = COLOR_Blend(0xFFFFFFFF, 0, blend * blend);
+    if (lettre >= 1000)
+    {
+        lettre -= 1000;
+        if (lettre < 2)
+        {
+            alpha = v.x;
+            alpha = angle;
+            if (v.x < 0.5 || (v.x == 0.5 && v.y > 0.5))
+            {
+                alpha += 3.141593;  // gold's constant; pi rounded, not the nearest float
+            }
+            if (lettre == 0)
+            {
+                @o_PhotoText OBJ_TextEffectSetf(i_Rotate0, 1550, alpha);
+            }
+            else
+            {
+                @o_PhotoText OBJ_TextEffectSetf(i_Rotate1, 1550, alpha);
+            }
+        }
+        @o_PhotoText OBJ_TextColorSet(lettre, 0, -1, couleur);
+        @o_PhotoText OBJ_TextFlagSet(lettre, 16 + 5);
+        @o_PhotoText OBJ_TextPivotSet(lettre, v);
+        lettre = 32;
+    }
+    OBJ_TextPosSet(18, i, 1, v);
+    OBJ_TextColorSet(18, i, 1, couleur);
+    OBJ_TextCharSet(18, i, lettre);
+    pos.y -= dpos;
+    angle -= 0.3927;  // gold's pi/8
+    i++;
+}
+OBJ_TextCharFlagSet(18, 0, -1, 3);
+OBJ_TextSizeSet(18, 0, -1, cvector(-1, 0, 0));

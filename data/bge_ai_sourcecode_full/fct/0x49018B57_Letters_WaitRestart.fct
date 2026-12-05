@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+if (des_i_Restart)
+{
+    AI_TrackCurChange("Letters_init");  // Letters_init = 0x4901880D
+}

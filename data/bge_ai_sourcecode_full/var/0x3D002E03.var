@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_sf_jesuis_plus_la = 2452;  // flags 0x0634
+float f_wait_app = 4.5;

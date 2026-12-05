@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float SND_FX_Doppler = 0.5;
+int SND_stereo_souffle;  // flags 0x4114
+int SND_FX_Feedback = 20;  // flags 0x3FF0
+int SND_FX_Mode = 8;  // flags 0x4002
+color i_Ambiant = 0xFF3E3B2A;  // flags 0x41FC
+color i_Ambiant2 = 0xFF4D4B3A;  // flags 0x4217
+object des_perso_qui_centre_la_grill = "_PJ_Sally.gao";  // flags 0x41FC; _PJ_Sally.gao = 0x71003F5A
+float WTR_Water_Height = -15.0;  // flags 0x4217
+int SL_triche_peyj_status = 2;  // flags 0x4217
+int des_numero_de_l_entree = 1;  // flags 0x4212
+int des_triche_peyj_status = 2;  // flags 0x4212
+int des_triche_domz_status = 2;

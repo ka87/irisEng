@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_BV_PivotCollide(des_o_acteur_detecte))
+{
+    @des_o_player_cine SND_MdFPrefetch(des_i_num_SNDmodifier);
+    OBJ_Destroy();
+}

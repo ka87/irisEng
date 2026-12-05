@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("Dark_Trooper_DT_exec_armageddon");  // Dark_Trooper_DT_exec_armageddon = 0x72004DC6
+AI_Execute("Dark_Trooper_DT_exec_display_txt");  // Dark_Trooper_DT_exec_display_txt = 0x720050D3

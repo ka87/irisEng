@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_dist_centre_grav = 40.0;  // flags 0x4191
+float des_f_rot_speed_water = 2.0;  // flags 0xBF80
+vector des_v_water_friction = cvector(4.0, 4.0, 6.0);  // flags 0xBE42
+float des_f_ApplyRecFactor = 0.5;  // flags 0xFFFF
+float des_f_water_gravity = -80.0;  // flags 0xFFFF
+float des_f_dist_max = 10.0;  // flags 0xFFFF
+float des_f_water_friction = 0.949999988079071;

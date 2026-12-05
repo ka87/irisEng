@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 7 11 1 2 3 5 6 8 9 4 10
+
+int des_i_numplanete;
+int des_i_specialflag1;
+int des_i_specialflag2;
+int des_i_specialflag3;
+int des_i_specialflag4;
+float des_f_specialtime1;
+float des_f_specialtime2;
+float des_f_specialtime3;
+float des_f_specialtime4;
+vector des_v_center_world;
+object des_o_cycle;
+
+function track0 = "world_cycle_init_wsi_init";  // world_cycle_init_wsi_init = 0x5E006E7C

@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_norm;
+float time;
+object to_temp;
+
+if (i_attwp && TIME_Elapsed(f_delayattwp, 1.0))
+{
+    i_attwp = 0;
+}
+if (COL_BVObjectObject(cur_wp))
+{
+    if (cur_wp == des_o_coucher)
+    {
+        time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+        if (time > 17)
+        {
+            i_ishere = 0;
+        }
+        else
+        {
+            if (time > 5)
+            {
+                i_ishere = 1;
+            }
+        }
+    }
+    to_temp = WAY_NetNextWP(des_network, cur_wp, 1, 0);
+    tv_temp = MATH_VecNormalize(@to_temp OBJ_PosGet() - OBJ_PosGet());
+    if (MATH_VecDotProduct(tv_temp, OBJ_SightGet()) < 0)
+    {
+        to_temp = WAY_NetNextWP(des_network, cur_wp, 3, 0);
+    }
+    cur_wp = to_temp;
+    v_postogo = @cur_wp BV_RandomPosGet(0);
+    tv_temp = @cur_wp OBJ_PosGet();
+    v_postogo.z = tv_temp.z;
+    tv_temp = OBJ_PosGet();
+    if (v_postogo.z > tv_temp.z && MATH_AbsFloat(tv_temp.z - v_postogo.z) > 3)
+    {
+        f_delay = TIME_Get();
+        i_state = 1;
+    }
+    else
+    {
+        if (v_postogo.z > tv_temp.z && MATH_AbsFloat(tv_temp.z - v_postogo.z) > 3)
+        {
+            f_delay = TIME_Get();
+            i_state = 0;
+        }
+    }
+}

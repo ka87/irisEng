@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_num_points = 5;
+object des_ao_allpoints[10] = ("PNJ_luciole_WP00.gao", "PNJ_luciole_WP01.gao", "PNJ_luciole_WP02.gao", "PNJ_luciole_WP03.gao", "PNJ_luciole_WP04.gao", nobody, nobody, nobody, nobody, nobody);  // flags 0x4040; PNJ_luciole_WP00.gao = 0xC100DADC; PNJ_luciole_WP01.gao = 0xC100DADD; PNJ_luciole_WP02.gao = 0xC100DADE; PNJ_luciole_WP03.gao = 0xC100DADF; PNJ_luciole_WP04.gao = 0xC100DAE0
+int des_i_test_cycle;

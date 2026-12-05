@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 13 11 12 1 2 4 8 5 9 6 3 7 10
+
+int des_i_type;  // flags 0x0002
+object des_o_followed;  // flags 0x0008
+int des_i_numbones = 1;  // flags 0x0008
+int des_i_numdeshie;
+int des_i_movewp = 1;  // flags 0x0002
+int des_i_skeleton;  // flags 0x000A
+float des_f_inertie = 0.10000000149011612;  // flags 0x0008
+float des_f_attenuation;
+float des_f_blenddist;  // flags 0x0008
+private object ao_obj[40];
+int ai_canaux[40];
+private float af_lenos[40];
+private int i_init_faite;
+
+function track0 = "snake_snake_init";  // snake_snake_init = 0x5B000184

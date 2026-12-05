@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_temp;
+
+@des_ao_pos_discussion[ti_group] OBJ_FlagInactiveSet(0);
+for (ti_i = 0; ti_i < 3; ti_i++)
+{
+    @des_ao_groupe[ti_group][ti_i] OBJ_FlagInactiveSet(0);
+    @des_ao_groupe[ti_group][ti_i] OBJ_FlagInvisibleSet(0);
+    @des_ao_groupe[ti_group][ti_i] OBJ_PosSet(@des_ao_pos_discussion[ti_group] OBJ_PosGet());
+    @des_ao_groupe[ti_group][ti_i] ACT_ActionSet(ti_group * 3 + ti_i);
+    @des_ao_groupe_vrai[ti_group][ti_i] OBJ_FlagInactiveSet(1);
+    @des_ao_groupe_vrai[ti_group][ti_i] OBJ_FlagInvisibleSet(1);
+}
+tv_temp = @des_ao_pos_discussion[ti_group] OBJ_PosGet();
+GRID_TagBox(tv_temp, tv_temp + cvector(-1, -1, 0), 64);

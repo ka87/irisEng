@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x05DC
+int SF_qui_me_commande = 2896;
+object Capa_qui_me_commande1 = "LD_OBJ_porte4_haut@bb2adb0.gao";  // LD_OBJ_porte4_haut@bb2adb0.gao = 0x02005DA5

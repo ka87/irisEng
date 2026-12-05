@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+// declaration order: 7 2 15 16 14 13 5 17 6 9 8 1 10 11 4 3 12
+
+private object wp_current;
+private object wp_next;
+private int canmove;
+private int i_cur_wp;
+private int i_idhalo = -1;
+private float delay;
+private float time_att;
+private vector add_vitesse;
+private vector add_vitesse1;
+private vector v_rand_pos;
+private int i_forcehide;
+private int i_ishere;
+int des_i_first_wp;
+object des_ao_allpoints[10];
+int des_i_num_points;
+color des_c_couleur = 0x00FFFF00;
+int des_i_test_cycle = 1;
+
+function track0 = "AR_luciole_luciole_init";  // AR_luciole_luciole_init = 0x3D000625
+function track1 = "AR_luciole_luciole_reflexe";  // AR_luciole_luciole_reflexe = 0x3D00063F

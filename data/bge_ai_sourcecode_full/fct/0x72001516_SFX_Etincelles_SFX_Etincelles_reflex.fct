@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_sender)
+    {
+        des_o_object_pos = tm_msg.msg_sender;
+    }
+    if (tm_msg.msg_int1 != -1)
+    {
+        des_i_object_canal = tm_msg.msg_int1;
+        o_object_pos = @des_o_object_pos ANI_CanalObjectGet(des_i_object_canal);
+    }
+    else
+    {
+        o_object_pos = des_o_object_pos;
+    }
+    if (tm_msg.msg_int2 >= 0 && tm_msg.msg_int2 < 3)
+    {
+        des_axe = tm_msg.msg_int2;
+    }
+    tm_msg = MSG_Get();
+}

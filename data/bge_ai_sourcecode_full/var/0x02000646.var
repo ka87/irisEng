@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int SF_etage_0ou1 = 2067;
+float speed = 20.0;
+object liste_ordonne_des_etages[5] = ("WP_Shuttle_etage0.gao", "WP_Shuttle_etage1.gao", nobody, nobody, nobody);  // WP_Shuttle_etage0.gao = 0x0200064F; WP_Shuttle_etage1.gao = 0x02000650
+int i_snd_a_larret = 3;  // flags 0xFF45
+object perso_col_map = "OBJ_Shuttle_COLmvt.gao";  // flags 0xFF45; OBJ_Shuttle_COLmvt.gao = 0x020012B1
+float delai_max_attente_fermeture = 3.0;

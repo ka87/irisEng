@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+COL_ColSetActivationSet(0, 1);
+if (OBJ_CapaTest(256))
+{
+    init_look = 1;
+    f_focal_normal = VIEW_FocaleGet(0);
+    OBJ_CapaSet(128, 0);
+    WOR_RefreshVisibility(0);
+    v_lim_left = MATH_VecBlend(-@des_o_followed_actor OBJ_SightGet(), @des_o_followed_actor OBJ_HorizonGet(), 0.4);
+    v_lim_left.z = 0;
+    v_lim_left = MATH_VecNormalize(v_lim_left);
+    v_lim_right = MATH_VecBlend(-@des_o_followed_actor OBJ_SightGet(), -@des_o_followed_actor OBJ_HorizonGet(), 0.4);
+    v_lim_right.z = 0;
+    v_lim_right = MATH_VecNormalize(v_lim_right);
+    tf_angle_side_min = MATH_VecDotProduct(OBJ_SightGet(), v_lim_right);
+    i_can_smooth = 0;
+    if (AI_MainActorGet(0) == "_PJ_Sally.gao" && !OBJ_CapaTest(2) && !@"GST_Global.gao" o_acteur_cine_actif)  // GST_Global.gao = 0x710047BC; _PJ_Sally.gao = 0x71003F5A
+    {
+        i_can_smooth = 1;
+        OBJ_PosSet(@"_PJ_Camera.gao" OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+        OBJ_BankingGeneralSet(@"_PJ_Camera.gao" OBJ_SightGet(), @"_PJ_Camera.gao" OBJ_BankingGet());  // _PJ_Camera.gao = 0x71003F56
+    }
+    else
+    {
+        GSP_Set_After_Effct(15, 0, 0, 0.15);
+    }
+    i_effect_on = 0;
+    AI_TrackCurChangeNow("camera_speciale_cs_mode_look");  // camera_speciale_cs_mode_look = 0x9E0007E8
+}
+else
+{
+    if (OBJ_CapaTest(512))
+    {
+        f_focal_normal = VIEW_FocaleGet(0);
+        VIEW_AssignObject(0);
+        VIEW_FocaleSet(0, 0.78);
+        WOR_RefreshVisibility(0);
+        AI_TrackCurChangeNow("camera_speciale_cs_mode_inventaire");  // camera_speciale_cs_mode_inventaire = 0x9E0007EF
+    }
+}

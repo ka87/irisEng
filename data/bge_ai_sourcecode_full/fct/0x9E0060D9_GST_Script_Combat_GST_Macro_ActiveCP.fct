@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+Scr_Condition_Indice = Scr_ScriptParam[Scr_Indice][0];
+Scr_ConditionOn[Scr_Condition_Indice] = 1;
+Scr_Indice++;

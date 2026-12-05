@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 120;  // flags 0x3F80
+int des_i_cine_type = 2;  // flags 0x3F80
+int des_i_look_interdit;  // flags 0x3F80
+object des_o_actor_capa1 = "WafWaf_Appareil_Photo.gao";  // flags 0x3F80; WafWaf_Appareil_Photo.gao = 0x26000542
+int des_i_capa_test1 = 128;  // flags 0x3F80
+float des_f_aire_visibilite = 1.0;  // flags 0x3F80
+int des_i_inventaire_interdit;

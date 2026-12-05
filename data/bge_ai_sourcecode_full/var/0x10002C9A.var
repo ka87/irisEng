@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 32 model variable(s)
+
+int SL_triche_xb26_status = 2;  // flags 0xE6F5
+int des_triche_aircraft_status = 1;  // flags 0xE6F5
+int SL_triche_mili_status = 2;  // flags 0xE6F5
+int SL_triche_aircraft_passengers = 258;  // flags 0xE6F5
+int SL_Use_SL = 1;  // flags 0xE6F5
+int SND_stereo_souffle;  // flags 0x4D61
+int des_triche_xb26_status = 2;  // flags 0x3F54
+object des_acteur_eau = "LD_DEC_Eau.gao";  // flags 0x2339; LD_DEC_Eau.gao = 0x10002C92
+int SND_FX_Feedback = 6;  // flags 0x4D61
+int des_triche_mili_status = 2;  // flags 0x4D61
+float SND_FX_Pourcentage = 0.10000000149011612;  // flags 0x4D61
+float WTR_Tiling = 0.03999999910593033;  // flags 0x3146
+float WTR_Speed = 0.20000000298023224;  // flags 0x3F54
+int des_triche_ent_status = 3;  // flags 0x3F54
+int SL_triche_xb27_status = 2;  // flags 0x3F54
+int SND_FX_Mode = 8;  // flags 0x3F54
+float WTR_Choppy = 0.4000000059604645;  // flags 0x4D61
+int SL_triche_ent_status = 3;  // flags 0x4D61
+float WTR_Waves_Height = 0.15000000596046448;  // flags 0x4D61
+int des_triche_xb27_status = 2;  // flags 0x5B6E
+int SL_triche_domz_status = 2;  // flags 0x4D61
+int SND_FX_Delay = 160;  // flags 0x5B6E
+float WTR_Wave_Prop = 1.5;  // flags 0x697C
+int SL_triche_xb25_status = 2;  // flags 0x5B6E
+int des_numero_de_l_entree = 33;  // flags 0x5B6E
+int SL_triche_aircraft_status = 1;  // flags 0x5B6E
+int des_triche_aircraft_passenger = 257;  // flags 0x4D61
+int des_triche_peyj_status = 2;  // flags 0x4D61
+int des_triche_domz_status = 2;  // flags 0x4D61
+int des_triche_xb25_status = 2;  // flags 0x697C
+float sfx_brightness = 0.47999998927116394;  // flags 0x697C
+float WTR_Wave_dir;  // flags 0x7789

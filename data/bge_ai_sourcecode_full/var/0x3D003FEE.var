@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_wp_1_sortie_sally = "LD_PR_Exit_Side_A.gao";  // flags 0x06CB; LD_PR_Exit_Side_A.gao = 0xC100CCDD
+object o_ForceInvVisible = "DEC_6_02_Chambre.gao";  // DEC_6_02_Chambre.gao = 0x3D004591
+object o_wp_2_sortie_sally = "LD_PR_Exit_Side_B.gao";  // LD_PR_Exit_Side_B.gao = 0xC100CCDE
+object o_ForceVisible = "DEC_06_02_couloirspoon@5ed0764.gao";  // DEC_06_02_couloirspoon@5ed0764.gao = 0x3D0046AA
+object o_wp_2_colmap = "LD_DEC_porte_secrete_Col_B.gao";  // LD_DEC_porte_secrete_Col_B.gao = 0x9E005BCB
+object o_wp_2_sortie[5] = ("LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao");  // LD_PR_Exit_Side_B.gao = 0xC100CCDE
+object o_wp_2_attente[5] = ("LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao");  // LD_PR_Exit_Side_B.gao = 0xC100CCDE
+object o_wp_1_attente[5] = ("LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao");  // LD_PR_Exit_Side_A.gao = 0xC100CCDD
+object o_wp_1 = "LD_PR_BV_Side_A.gao";  // LD_PR_BV_Side_A.gao = 0xC100CCDB
+object o_ES = "ES_152_2_Spoon_entree-sortie.gao";  // ES_152_2_Spoon_entree-sortie.gao = 0x3500E13B
+int des_SF_Side = 2360;
+object o_wp_1_colmap = "LD_DEC_porte_secrete_Col_A.gao";  // LD_DEC_porte_secrete_Col_A.gao = 0x9E005BC5
+object o_wp_1_sortie[5] = ("LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao");  // LD_PR_Exit_Side_A.gao = 0xC100CCDD
+object o_wp_2 = "LD_PR_BV_Side_B.gao";  // LD_PR_BV_Side_B.gao = 0xC100CCDC

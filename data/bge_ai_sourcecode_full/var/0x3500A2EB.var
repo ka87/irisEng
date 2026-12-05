@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 3 4 14 10 11 12 1 13 2 7 8 15 5 9 6
+
+object des_o_perso_suivi_defaut;
+object des_o_pupille_acteur;
+private vector v_pupilleG;
+private vector v_pupilleD;
+message m_kijeregarde;
+float tf_oriente_pupilles_x;
+float tf_oriente_pupilles_z;
+float old_tf_oriente_pupilles_x;
+float old_tf_oriente_pupilles_z;
+vector v_oriente_pupilles;  // flags 0x0008
+int des_i_type_acteur;  // flags 0x0002
+private object des_o_acteur_suividesyeux;
+private vector des_v_hauteur_cible = cvector(0.0, 0.0, 1.5);
+private int des_i_RT_flags;
+private float des_f_RT_vitesse_de_rotation = 0.15000000596046448;
+
+function track2 = "Perso_SuitDuRegard_PSR_Init";  // Perso_SuitDuRegard_PSR_Init = 0x3500A2E8

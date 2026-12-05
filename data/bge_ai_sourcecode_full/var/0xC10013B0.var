@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float sfx_SC_Intensity = 0.05999999865889549;  // flags 0xFCC2
+int des_triche_mili_status = 2;  // flags 0xFC40
+int i_PLAN_liste_des_SF[31] = (1207, 1208, 1209, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+float sfx_SC_spectre = 0.3499999940395355;  // flags 0xFCC0
+color i_Ambiant = 0xFF433B2B;  // flags 0xFC40
+color i_Ambiant2 = 0xFF4F4532;  // flags 0xFC40
+float sfx_contrast = 0.44999998807907104;  // flags 0xFC14
+object o_PLAN_liste_des_zones[31] = ("DEC_SalleEscalier.gao", "ZONE_pour_map_affich_carte.gao", "LD_DEC_piece_debaras.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFC04; DEC_SalleEscalier.gao = 0xA90020A0; ZONE_pour_map_affich_carte.gao = 0xC10099AD; LD_DEC_piece_debaras.gao = 0xC100A6DF
+int des_numero_de_l_entree = 2;  // flags 0xFC04
+int sfx_SC = 1;  // flags 0xFC3E
+float sfx_Fog_near = 1.2000000476837158;  // flags 0xFC40
+float sfx_Fog_far = 5.0;

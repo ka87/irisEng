@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_flag_disable_cam || @"_PJ_Camera.gao" current_camera_mode == 3)  // _PJ_Camera.gao = 0x71003F56
+{
+    @"_PJ_Camera.gao" f_time_cam_start = 0;  // _PJ_Camera.gao = 0x71003F56
+    return;
+}
+@"_PJ_Camera.gao" current_camera_mode = 2;  // _PJ_Camera.gao = 0x71003F56

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_o_ronde_wp = "Unnamed38.gao";  // flags 0x0BCF; Unnamed38.gao = 0x830010BE
+int des_SF_mort = 3225;  // flags 0x0BCE
+object des_o_zone_safe[10] = ("ZON_Safe_Sortie.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ZON_Safe_Sortie.gao = 0x85001039
+object des_o_wp_bv_garde = "WP_Plant_Ascen03.gao";  // WP_Plant_Ascen03.gao = 0x83000931
+object des_o_laser = "DUP_Gardien_Laser.gao";  // DUP_Gardien_Laser.gao = 0x920011F3
+object des_o_cinetexte = "TXT_Garde.gao";  // TXT_Garde.gao = 0x72004CD2

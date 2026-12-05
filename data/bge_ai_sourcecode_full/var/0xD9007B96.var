@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int i_pas_tout_le_temps = 1;  // flags 0x0B8D
+float des_i_distance = 1.0;  // flags 0x0B69
+int des_i_code = 7;

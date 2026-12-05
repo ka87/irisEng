@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_start_pos;
+vector tv_dest_pos;
+vector tv_me_to_target;
+vector tv_new_sight;
+vector tv_new_banking;
+float tf_coef;
+int ti_taille_explosion;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    f_time_change_mode = TIME_Get();
+}
+@"GST_Board_panel.gao" f_life_main_delai_vis = TIME_Get();  // GST_Board_panel.gao = 0x6C00AD97
+tv_start_pos = @o_plug OBJ_PosGet();
+if (i_pod_index > 1 && @"univers.oin" Perso_ID_passengers_list[9] & (1 << 10))  // univers.oin = 0x71003FF9
+{
+    tv_start_pos += @o_plug OBJ_BankingGet() * 1.5;
+}
+else
+{
+    tv_start_pos += @o_plug OBJ_BankingGet() * 0.5;
+}
+if (TIME_Elapsed(f_time_change_mode, 1))
+{
+    OBJ_PosSet(tv_start_pos + (@o_plug OBJ_BankingGet() * 100.0));
+    AI_CBDel(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_unplug");  // Pod_De_Reparation_PDR_mode_unplug = 0x72000F0F
+    AI_CBAdd(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_back");  // Pod_De_Reparation_PDR_mode_back = 0x72003FE7
+    return;
+}
+tf_coef = (TIME_Get() - f_time_change_mode) / 1;
+OBJ_PosSet(tv_start_pos + (tf_coef * (100.0 * @o_plug OBJ_BankingGet())));
+tv_new_sight = @o_plug OBJ_SightGet();
+tv_new_banking = @o_plug OBJ_BankingGet();
+if (tf_coef < 0.75)
+{
+    tv_new_sight = MATH_VecRotate(tv_new_sight, tv_new_banking, tf_coef / 0.75 * 6.283185);  // gold's constant; 2*pi rounded, not the nearest float
+}
+OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);

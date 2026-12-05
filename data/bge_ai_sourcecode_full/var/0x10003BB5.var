@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float des_f_idealzangle = 0.6000000238418579;
+int des_i_control_axis = 1;
+float des_f_coef_speed = 52.0;
+float des_f_coef_inertie = 20.0;
+float des_f_focale = 1.600000023841858;
+float des_f_idealdist = 40.0;
+float des_f_trans_factor = 0.30000001192092896;
+int des_i_axis_sens = 2;
+int des_i_user_to_mario;
+int des_i_cut_enter = 1;
+int des_i_user_ctrl = 1;
+int des_i_user_cut = 1;

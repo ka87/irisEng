@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_paf_electrique;
+float tf_aircraft_water_Z;
+float tf_force_du_coup;
+
+o_target = AI_MainActorGet(0);
+if (f_water_Z == -100000000000000.0)
+{
+    tf_aircraft_water_Z = @o_target g_float_10C;
+    if (tf_aircraft_water_Z != -100000000000000.0)
+    {
+        f_water_Z = tf_aircraft_water_Z;
+    }
+}
+if (o_plug)
+{
+    v_me_to_target = @o_plug OBJ_PosGet();
+    v_me_to_target += @o_plug OBJ_BankingGet() * 2;
+    v_me_to_target -= OBJ_PosGet();
+    v_hor_me_to_target = v_me_to_target;
+    MATH_VecSetNormalize(v_me_to_target);
+    v_hor_me_to_target.z = 0;
+    if (!MATH_VecNull(v_hor_me_to_target))
+    {
+        MATH_VecSetNormalize(v_hor_me_to_target);
+    }
+    else
+    {
+        v_hor_me_to_target = cvector(0, 1, 0);
+    }
+}
+tf_force_du_coup = 0;
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_paf_electrique = m_msg.msg_int1 & 24;
+        tf_force_du_coup = m_msg.msg_float1;
+        if (ti_paf_electrique)
+        {
+            i_resistance -= tf_force_du_coup;
+            des_i_life -= tf_force_du_coup;
+            if (des_i_life <= 0)
+            {
+                if (i_flag_mode_plug)
+                {
+                    i_flag_mode_plug = 0;
+                    AI_CBDel(OBJ_Me(), 2, "Crochax_2_Cro_mode_plug");  // Crochax_2_Cro_mode_plug = 0x72001C62
+                }
+                if (i_flag_mode_snap)
+                {
+                    i_flag_mode_snap = 0;
+                    AI_CBDel(OBJ_Me(), 2, "Crochax_2_Cro_mode_snap");  // Crochax_2_Cro_mode_snap = 0x72001C64
+                }
+                AI_TrackChange(1, "Crochax_2_Cro_mode_meurt");  // Crochax_2_Cro_mode_meurt = 0x7200465C
+            }
+            else
+            {
+                if (i_resistance <= 0)
+                {
+                    if (i_flag_mode_plug)
+                    {
+                        i_flag_mode_plug = 0;
+                        AI_CBDel(OBJ_Me(), 2, "Crochax_2_Cro_mode_plug");  // Crochax_2_Cro_mode_plug = 0x72001C62
+                    }
+                    if (i_flag_mode_snap)
+                    {
+                        i_flag_mode_snap = 0;
+                        AI_CBDel(OBJ_Me(), 2, "Crochax_2_Cro_mode_snap");  // Crochax_2_Cro_mode_snap = 0x72001C64
+                    }
+                    if (!i_flag_do_snake)
+                    {
+                        i_flag_do_snake = 1;
+                        AI_CBAdd(OBJ_Me(), 2, "Crochax_2_Cro_exec_do_snake");  // Crochax_2_Cro_exec_do_snake = 0x72001CCE
+                    }
+                    AI_TrackChange(1, "Crochax_2_Cro_mode_eject");  // Crochax_2_Cro_mode_eject = 0x72001C9F
+                }
+            }
+        }
+    }
+    m_msg = MSG_Get();
+}

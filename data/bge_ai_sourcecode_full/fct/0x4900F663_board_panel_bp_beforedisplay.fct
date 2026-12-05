@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("board_panel_bp_INTF_exec_photo");   // board_panel_bp_INTF_exec_photo = 0x9E0068B6
+AI_Execute("board_panel_bp_INTF_exec_target");  // board_panel_bp_INTF_exec_target = 0x9E0068BA
+AI_Execute("board_panel_bp_INTF_exec_radar");   // board_panel_bp_INTF_exec_radar = 0x9E0068B8

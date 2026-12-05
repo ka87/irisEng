@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_acteur_detecte1 = "OBJ_Caisse01.gao";  // OBJ_Caisse01.gao = 0x020005A4

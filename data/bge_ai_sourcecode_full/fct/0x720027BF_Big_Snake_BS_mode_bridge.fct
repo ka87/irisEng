@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+object to_skin_corps;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    ACT_ActionSet(11);
+    i_flag_instant_orient = 1;
+}
+if (OBJ_CapaTest(256))
+{
+    i_flag_instant_orient = 0;
+    if (!i_mode_phase)
+    {
+        SND_RequestPlay(6, -1);
+        local_int_10 = SND_RequestPlay(6, -1);
+        SND_FreqSet(local_int_10, SND_FreqGet(local_int_10) * 1.5);
+        DYN_On();
+        DYN_FlagsSet(4 + 4096 + 32768 + 16777216, 0);
+        DYN_GravitySet(cvector(0, 0, -10));
+        DYN_SpeedSetVector(cvector(0, 0, -10) + (OBJ_SightGet() * 10));
+        i_mode_phase++;
+        AI_Execute("Big_Snake_BS_exec_GFX_Smoke");  // Big_Snake_BS_exec_GFX_Smoke = 0x7200598D
+    }
+    DYN_TractionSet(OBJ_SightGet() * 5);
+    if (DYN_SpeedGet())
+    {
+        tv_new_sight = DYN_SpeedGetVector() / DYN_SpeedGet();
+    }
+    else
+    {
+        tv_new_sight = OBJ_SightGet();
+    }
+    tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, 4 * TIME_GetDt());
+    OBJ_SightSet(tv_new_sight);
+    if (TIME_Elapsed(f_time_change_mode, 4))
+    {
+        DYN_Off();
+        to_skin_corps = ANI_CanalObjectGet(0);
+        @to_skin_corps OBJ_DrawMaskSet(32, 0);
+        OBJ_FlagInvisibleSet(1);
+        AI_TrackCurChange("Big_Snake_BS_mode_wait");  // Big_Snake_BS_mode_wait = 0x720009AB
+    }
+}
+else
+{
+    f_time_change_mode = TIME_Get();
+}

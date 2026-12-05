@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color c_target;
+int ti_sf;
+
+c_target = c_color_off;
+if (OBJ_CapaTest(256))
+{
+    c_target = c_color_on;
+}
+else
+{
+    if (SF_On > 0)
+    {
+        if (SF_On >= 10000)
+        {
+            ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_On - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_On);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        c_target = c_color_on;
+    }
+}
+c_constant = COLOR_Blend(c_constant, c_target, f_fade_speed * TIME_GetDt());

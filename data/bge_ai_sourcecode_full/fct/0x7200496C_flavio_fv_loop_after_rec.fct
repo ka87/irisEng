@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+if (OBJ_FlagsStatusGet() & 4)
+{
+    AI_Execute("flavio_fv_exec_loop");  // flavio_fv_exec_loop = 0x3D001345
+}

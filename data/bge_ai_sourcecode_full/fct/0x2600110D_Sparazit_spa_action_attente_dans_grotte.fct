@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+object to_obj;
+
+i_fct_current_comport = 12;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    DYN_GravitySet(cvector(0, 0, 0));
+    OBJ_FlagInvisibleSet(1);
+    COL_ColSetActivationSet(0, -1);
+}
+if (@o_detection_BVPivot COL_BV_PivotCollide(AI_MainActorGet(0)))
+{
+    if (f_timing_sup)
+    {
+        TIME_Wait(f_timing_sup);
+    }
+    i_landingzone_occupe = 1;
+    meta (i_landingzone_occupe)
+    {
+        ti_loop = 0;
+        while (ti_loop < 12)
+        {
+            i_landingzone_occupe = 0;
+            to_obj = @"univers.oin" Perso_ID_actor[ti_loop];  // univers.oin = 0x71003FF9
+            if (to_obj && @o_je_saute_la COL_BV_PivotCollide(to_obj))
+            {
+                i_landingzone_occupe = 1;
+                break;
+            }
+            ti_loop++;
+        }
+    }
+    OBJ_FlagInvisibleSet(0);
+    COL_ColSetActivationSet(2 + 1, 64 + 16);
+    if (MATH_VecNull(v_spara_gravity))
+    {
+        DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+    }
+    else
+    {
+        DYN_GravitySet(v_spara_gravity);
+    }
+    ACT_ActionSet(10);
+    DYN_Impulsion(@o_je_saute_la OBJ_PosGet(), f_hauteur_saut);
+    meta (!COL_CollideType(64))
+    {
+        f_time_face_de_mort = TIME_Get();
+    }
+    SND_RequestPlay(11, -1);
+    AI_Execute("Sparazit_spa_exec_sfx_fumee_impact");  // Sparazit_spa_exec_sfx_fumee_impact = 0x26003136
+    f_time_apparition = TIME_Get();
+    f_time_last_gaz = TIME_Get() + MATH_RandFloat(0, 1);
+    tag_change_type = 65536;
+    i_FM = 1;
+    AI_TrackCurChange("Sparazit_spa_action_attente_detect_au_sol");  // Sparazit_spa_action_attente_detect_au_sol = 0x7100F71E
+}

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_stopsound = "DEC_00_02_radio.gao";  // DEC_00_02_radio.gao = 0xD000313E
+optim int des_i_SubMatLevel = 1;
+object des_o_Interrupteur = "OBJ_Interrupteur_ordinateur.gao";  // OBJ_Interrupteur_ordinateur.gao = 0xC100AEF9
+int des_i_StopAtEnd = 1;

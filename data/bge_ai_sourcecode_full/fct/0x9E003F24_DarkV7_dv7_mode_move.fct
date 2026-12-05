@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_current_mode = 10;
+v_way_currentpos = OBJ_PosGet();
+v_way_destpos = @o_NMI OBJ_PosGet();
+i_way_moving = 1;
+AI_Execute("DarkV7_dv7_exec_deplacement");  // DarkV7_dv7_exec_deplacement = 0x9E003F0D
+if (!i_way_moving)
+{
+    ACT_ActionSet(0);
+}
+else
+{
+    ACT_ActionSet(1);
+}
+if (!MATH_VecNullEpsilon(v_way_sight))
+{
+    OBJ_BankingGeneralSet(v_way_sight, cvector(0, 0, 1));
+}
+if (f_dist_raproche > OBJ_SqrDistHorz(o_NMI))
+{
+    AI_TrackCurChangeNow("DarkV7_dv7_mode_fight");  // DarkV7_dv7_mode_fight = 0x9E003F09
+}

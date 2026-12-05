@@ -1,0 +1,204 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_flag_collision;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_stream;
+vector tv_temp;
+vector tv_temp2;
+vector tv_pos;
+float tf_coef;
+float tf_dot_product;
+float tf_dot1;
+float tf_dot2;
+object to_verin_base;
+object to_verin;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    i_nb_hit = 0;
+    if (i_flag_manual_walk)
+    {
+        o_chute_wp = 0;
+        AI_CBAdd(OBJ_Me(), 2, "Arac_Walking_AW_exec_camera");   // Arac_Walking_AW_exec_camera = 0x72005A41
+    }
+    else
+    {
+        if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+        {
+            return;
+        }
+        else
+        {
+            o_current_wp = WAY_WPNearestOfOBJ(n_net, -1, 0, 0);
+            o_next_wp = WAY_NetNextWP(n_net, o_current_wp, 3, 0);
+        }
+    }
+}
+if (!i_flag_manual_walk)
+{
+    if (des_SF_decollage > 0)
+    {
+        ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_decollage);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_i = 0;
+    }
+    if (ti_i)
+    {
+        i_nb_hit = 1;
+    }
+    if (i_nb_hit)
+    {
+        AI_CBDel(OBJ_Me(), 2, "Arac_Walking_AW_Mode_Walk");   // Arac_Walking_AW_Mode_Walk = 0x720044AF
+        AI_CBAdd(o_enterprise, 2, "Arac_Walking_AW_Mode_Fly");   // Arac_Walking_AW_Mode_Fly = 0x720059E0
+        returntrack;
+    }
+}
+f_speed = DYN_SpeedGet();
+if (f_speed)
+{
+    v_speed = DYN_SpeedGetVector();
+    v_normalized_speed = v_speed;
+    v_normalized_speed /= f_speed;
+}
+else
+{
+    v_speed = OBJ_SightGet();
+    v_normalized_speed = v_speed;
+}
+if (i_flag_manual_walk)
+{
+    v_specific_speed = v_normalized_speed * MATH_FloatMin(f_speed * 0.75, 2.0 * f_zoom);
+}
+else
+{
+    if (o_next_wp)
+    {
+        v_specific_speed = v_normalized_speed * MATH_FloatMax(f_speed * 0.75, 2.0 * f_zoom);
+        if (MATH_VecDotProduct(@o_next_wp OBJ_PosGet() - @o_current_wp OBJ_PosGet(), @o_next_wp OBJ_PosGet() - OBJ_PosGet()) < 0)
+        {
+            o_current_wp = o_next_wp;
+            o_next_wp = WAY_NetNextWP(n_net, o_current_wp, 3, 0);
+        }
+        if (o_next_wp)
+        {
+            v_dest_sight = MATH_VecNormalize(@o_next_wp OBJ_PosGet() - OBJ_PosGet());
+        }
+    }
+}
+v_specific_speed -= MATH_VecDotProduct(v_specific_speed, OBJ_BankingGet()) * OBJ_BankingGet();
+AI_Execute("Arac_Walking_AW_exec_get_pieds_status");   // Arac_Walking_AW_exec_get_pieds_status = 0x720044B3
+if (DBG_direct_fly || (DBG_direct_crash || DBG_direct_flotte))
+{
+    i_nb_hit = 1;
+    for (ti_i = 0; ti_i < 4; ti_i++)
+    {
+        @des_pieds[ti_i] COL_ColSetActivationSet(0, 1);
+    }
+}
+ti_flag_collision = 0;
+if (COL_CollideType(64) || COL_CollideType(128))
+{
+    ti_flag_collision = 1;
+    f_time_col = TIME_Get();
+}
+if (TIME_Elapsed(f_time_col, 0.3))
+{
+    tf_coef = i_nb_pieds_au_sol;
+    tf_coef /= 4;
+}
+else
+{
+    tf_coef = 1;
+}
+if (i_nb_pieds_au_sol)
+{
+    AI_Execute("Arac_Walking_AW_exec_pilote");   // Arac_Walking_AW_exec_pilote = 0x72005A3F
+    if (o_next_wp)
+    {
+        DYN_FrictionSet(MATH_FloatBlend(DYN_FrictionGet(), 6, 10 * TIME_GetDt()));
+        DYN_GravitySet(MATH_VecBlend(DYN_GravityVectorGet(), cvector(0, 0, -1), 10 * TIME_GetDt()));
+        tv_stream = v_ground_pos;
+        tv_stream += OBJ_BankingGet() * (f_base_Z_offset * tf_coef);
+        tv_stream = MATH_VecDotProduct(tv_stream - OBJ_PosGet(), OBJ_BankingGet()) * OBJ_BankingGet();
+        tv_stream *= 4;
+        DYN_StreamSet(tv_stream * DYN_FrictionGet());
+        DYN_TractionSet(v_dest_sight * f_target_speed * DYN_FrictionGet());
+    }
+    else
+    {
+        DYN_FrictionSet(MATH_FloatBlend(DYN_FrictionGet(), 30.0, 10.0 * TIME_GetDt()));
+        DYN_GravitySet(cvector(0, 0, 0));
+        DYN_StreamSet(cvector(0, 0, 0));
+        DYN_TractionSet(@o_current_wp OBJ_PosGet() - OBJ_PosGet() * (4.0 * DYN_FrictionGet()));
+    }
+}
+else
+{
+    DYN_GravitySet(des_f_pieds_grav * cvector(0, 0, 1));
+    DYN_StreamSet(cvector(0, 0, 0));
+    DYN_TractionSet(cvector(0, 0, 0));
+}
+if (i_flag_dont_turn || !i_nb_pieds_au_sol)
+{
+    tv_new_sight = OBJ_SightGet();
+}
+else
+{
+    tf_dot1 = MATH_VecDotProduct(v_dest_sight, OBJ_SightGet());
+    tf_dot2 = MATH_VecDotProduct(v_dest_sight, OBJ_HorizonGet());
+    if (MATH_AbsFloat(tf_dot1) > MATH_AbsFloat(tf_dot2))
+    {
+        if (tf_dot1 > 0.0)
+        {
+            tv_new_sight = v_dest_sight;
+        }
+        else
+        {
+            tv_new_sight = -v_dest_sight;
+        }
+    }
+    else
+    {
+        if (tf_dot2 > 0.0)
+        {
+            tv_new_sight = MATH_VecCrossProduct(v_dest_sight, cvector(0, 0, 1));
+        }
+        else
+        {
+            tv_new_sight = -MATH_VecCrossProduct(v_dest_sight, cvector(0, 0, 1));
+        }
+    }
+    tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, 0.5 * TIME_GetDt());
+}
+tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), v_ground_normal, 2 * TIME_GetDt());
+OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+AI_Execute("Arac_Walking_AW_exec_constraint");   // Arac_Walking_AW_exec_constraint = 0x72004524
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    tv_new_sight = @des_pieds[ti_i] OBJ_PosGet() - @ao_attaches[ti_i] OBJ_PosGet();
+    tv_new_sight = MATH_VecCrossProduct(OBJ_BankingGet(), tv_new_sight);
+    @ao_attaches[ti_i] OBJ_SightGeneralSet(tv_new_sight, OBJ_BankingGet());
+    @ao_genous[ti_i] OBJ_SightSet(@ao_attaches[ti_i] OBJ_SightGet());
+    @des_pieds[ti_i] OBJ_IKFatherPosSetExt(ao_genous[ti_i], ao_attaches[ti_i], f_segment_1_length, f_segment_2_length);
+    @des_pieds[ti_i] OBJ_BankingGeneralSet(@ao_genous[ti_i] OBJ_SightGet(), @ao_genous[ti_i] OBJ_BankingGet());
+    to_verin_base = ANI_CanalObjectGet(19 + ti_i);
+    to_verin = ANI_CanalObjectGet(23 + ti_i);
+    tv_temp = @to_verin OBJ_PosGet() - @to_verin_base OBJ_PosGet();
+    @to_verin OBJ_SightGeneralSet(-tv_temp, @ao_attaches[ti_i] OBJ_BankingGet());
+    @to_verin_base OBJ_SightGeneralSet(tv_temp, @ao_attaches[ti_i] OBJ_BankingGet());
+    @ao_attaches_COL[ti_i] OBJ_PosSet(@ao_attaches[ti_i] OBJ_PosGet());
+    @ao_attaches_COL[ti_i] OBJ_BankingGeneralSet(@ao_attaches[ti_i] OBJ_SightGet(), @ao_attaches[ti_i] OBJ_BankingGet());
+}
+AI_Execute("Arac_Walking_AW_exec_GFX_Bouclier");   // Arac_Walking_AW_exec_GFX_Bouclier = 0x72005AF3
+AI_Execute("Arac_Walking_AW_exec_GFX_Capture");   // Arac_Walking_AW_exec_GFX_Capture = 0x72005BC3
+if (@des_interieur OBJ_HierarchyGet())
+{
+    @des_interieur OBJ_ZoomSet(1.0);
+}

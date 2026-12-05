@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"INV_manager.gao" fct_Track4 = "cine_perledanslesac_fct_pour_inventaire";  // INV_manager.gao = 0x4900FDB4; cine_perledanslesac_fct_pour_inventaire = 0x49022ED4
+@"INV_manager.gao" i_Track4 = 0;  // INV_manager.gao = 0x4900FDB4
+i_State = 0;
+f_Timer = 0;
+AI_TrackCurChange("cine_perledanslesac_loop");  // cine_perledanslesac_loop = 0x49021F2C

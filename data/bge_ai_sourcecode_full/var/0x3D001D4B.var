@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+// declaration order: 19 26 16 4 10 5 14 29 6 11 27 2 7 1 13 24 17 21 22 3 8 15 12 20 9 18 28 23 25
+
+float des_f_distance = 1.600000023841858;
+float angle_de_proposition = 25.0;
+float f_offset_Z_regard = 1.0;
+object des_o_distrib;
+object des_ao_contenu[6];
+int des_ai_prix[6];
+text des_at_prix[6];
+text des_at_noms[6];
+text des_at_explication[6];
+int des_ai_son[6];
+float des_f_offset_Z[6];
+private int i_current;
+private int i_bouge_sens;
+private int i_init_bouge;
+private vector v_centre_disque;
+private float f_hauteur_disque = 1.0;
+private float f_rayon_disque = 0.5;
+private vector av_dest[10];
+private vector v_pos_cam;
+private vector v_last_pos_cam;
+private vector v_last_sight_cam;
+private vector v_rot_plateau;
+private int i_swap_force;  // flags 0x0003
+private int i_mode_texte;
+private float f_time_texte;
+private int i_force_expl;
+private float f_time_debut;
+private int i_last_snd;
+private int i_snd;
+
+function track0 = "distrib_crunsh_dc_init";  // distrib_crunsh_dc_init = 0x3D001D4A
+function track3 = "distrib_crunsh_dc_texte";  // distrib_crunsh_dc_texte = 0x3D002949
+function track4 = "distrib_crunsh_dc_tourne";  // distrib_crunsh_dc_tourne = 0x3D0039EE

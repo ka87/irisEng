@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+float des_f_idealzangle = 0.20000000298023224;  // flags 0x3F80
+int des_i_control_axis = 1;  // flags 0x3F80
+int des_i_calc_vis = 1;  // flags 0x3F80
+vector des_v_sight = cvector(0.0, 0.0, 0.01);  // flags 0x3F80
+int des_i_mode = 1;  // flags 0x3F80
+float des_f_idealdist = 6.0;  // flags 0x3F80
+float des_f_trans_factor = 2.0;  // flags 0x3F80
+object des_o_actor_sight = "CAM_Cut_DebFight_tgt.gao";  // flags 0x3F80; CAM_Cut_DebFight_tgt.gao = 0x020027CD
+int des_i_auto_desactive = 1;  // flags 0x3F80
+int des_i_axis_sens;  // flags 0x3F80
+int des_i_user_to_mario;  // flags 0x3F80
+float des_f_time_disactivate = 1.0;  // flags 0x3F80
+object des_o_actor_followed = "CAM_Cut_DebFight_tgt.gao";  // flags 0x3F80; CAM_Cut_DebFight_tgt.gao = 0x020027CD
+int des_i_cut_enter = 1;  // flags 0x3F80
+int des_i_user_ctrl = 1;
+int des_i_user_cut = 1;

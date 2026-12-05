@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+object to_main_droite;
+object to_objet_tete;
+
+if (i_current_mode == 3)
+{
+    if (TIME_Elapsed(f_time_change_mode, 0.2))
+    {
+        o_object = des_o_nutrille;
+        @o_object OBJ_FlagInvisibleSet(0);
+        to_main_droite = ANI_CanalObjectGet(2);
+        tv_pos = @to_main_droite OBJ_PosGet();
+        tv_pos += @to_main_droite OBJ_BankingGet() * 0.06;
+        tv_pos += @to_main_droite OBJ_SightGet() * 0.06;
+        tv_pos -= @to_main_droite OBJ_HorizonGet() * 0.02;
+        @o_object OBJ_PosSet(tv_pos);
+    }
+    else
+    {
+        o_object = des_o_nutrille;
+        @o_object OBJ_FlagInvisibleSet(1);
+        to_main_droite = ANI_CanalObjectGet(2);
+        tv_pos = @to_main_droite OBJ_PosGet();
+        tv_pos += @to_main_droite OBJ_BankingGet() * 0.06;
+        tv_pos += @to_main_droite OBJ_SightGet() * 0.06;
+        tv_pos -= @to_main_droite OBJ_HorizonGet() * 0.02;
+        @o_object OBJ_PosSet_Teleport(tv_pos);
+    }
+}
+to_objet_tete = ANI_CanalObjectGet(0);
+if (f_expr_flag[4] == 2 && i_expr_bouche_auto)
+{
+    f_expr_forme[4] = ai_expr_bouche_blabla_liste[i_expr_bouche_blabla_id];
+    i_expr_bouche_blabla_id = MATH_Modulo(i_expr_bouche_blabla_id + 1, 32);
+    f_expr_flag[4] = 1;
+}
+if (f_expr_flag[4] != 2)
+{
+    if (f_expr_flag[4] == 1)
+    {
+        @to_objet_tete OBJ_MorphDataSet(4, @to_objet_tete OBJ_MorphDataGet(4, 1), 0);
+        @to_objet_tete OBJ_MorphDataSet(4, f_expr_forme[4], 1);
+        f_expr_prog_current[4] = 1;
+        f_expr_flag[4] = 0;
+    }
+    f_expr_factor_current[4] = MATH_FloatBlend(f_expr_factor_current[4], f_expr_factor_target[4], TIME_GetDt() * f_expr_speed[4]);
+    f_expr_prog_current[4] = MATH_FloatMin(2, f_expr_prog_current[4] + (TIME_GetDt() * f_expr_speed[4]));
+    @to_objet_tete OBJ_MorphFactorSet(4, f_expr_factor_current[4]);
+    @to_objet_tete OBJ_MorphProgSet(4, f_expr_prog_current[4]);
+    if (f_expr_prog_current[4] - 1.99 >= 0)
+    {
+        f_expr_flag[4] = 2;
+    }
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+key k_materiel = "<unresolved:0x8F00382E>";
+int SF_On = 52;  // flags 0x000A
+private object o_Gao_Fade = "OBJ_lecteur_code_Ecran.gao";  // flags 0x0009; OBJ_lecteur_code_Ecran.gao = 0x8F003839
+float f_fade_speed = 100.0;  // flags 0x0008
+private color c_color_on = 0x00536147;  // flags 0x0009
+color c_color_off = 0x001F2EF2;

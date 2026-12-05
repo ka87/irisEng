@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_pos;
+vector tv_new_sight;
+object to_corps;
+
+tv_new_pos = OBJ_PosGet();
+if (OBJ_CapaTest(256))
+{
+    if (tv_new_pos != v_old_pos)
+    {
+        tv_new_sight = MATH_VecNormalize(tv_new_pos - v_old_pos);
+        OBJ_SightGeneralSet(tv_new_sight, cvector(0, 0, 1));
+    }
+}
+v_old_pos = tv_new_pos;
+if (OBJ_CapaTest(128))
+{
+    to_corps = ANI_CanalObjectGet(0);
+    if (to_corps)
+    {
+        i_prog_ailes++;
+        i_prog_ailes = i_prog_ailes & 1;
+        @to_corps OBJ_MorphProgSet(1, i_prog_ailes + 1);
+        @to_corps OBJ_MorphFactorSet(1, 1);
+    }
+}

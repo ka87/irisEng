@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("S2_LD_OBJ_Inter_Barriere.gao", "S2_LD_detect_alarme_switch.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3FF6; S2_LD_OBJ_Inter_Barriere.gao = 0x0200675E; S2_LD_detect_alarme_switch.gao = 0x02005FB4
+int des_i_type_test = 4;

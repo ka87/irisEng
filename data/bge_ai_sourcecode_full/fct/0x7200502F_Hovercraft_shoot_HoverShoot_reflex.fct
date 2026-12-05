@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+i_flag_1st_trame = 0;
+to_obj = OBJ_HierarchyGet();
+if (to_obj && @to_obj OBJ_FlagsControlGet() & 2097152)
+{
+    OBJ_HierarchyReset();
+}
+if (o_Target && OBJ_HasBeenKilled(o_Target))
+{
+    o_Target = 0;
+}
+if (o_Target && @o_Target OBJ_FlagsControlGet() & 2097152)
+{
+    o_Target = 0;
+}
+if (i_flag_target && !o_Target)
+{
+    AI_CBDel(o_main_actor, 2, "Hovercraft_shoot_HoverShoot_move");  // Hovercraft_shoot_HoverShoot_move = 0x49020712
+    AI_TrackChange(0, "Hovercraft_shoot_HoverShoot_death");  // Hovercraft_shoot_HoverShoot_death = 0x72004FC3
+}

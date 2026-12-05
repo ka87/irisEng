@@ -1,0 +1,108 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_new_wp_index;
+float tf_dot_product;
+float tf_dist;
+vector tv_cam_to_me;
+
+if (i_current_mode != 5)
+{
+    i_current_mode = 5;
+    i_flag_paf_main_gauche = 0;
+    i_flag_paf_main_droite = 0;
+    i_flag_dont_change_enemy = 0;
+    i_flag_oeil_protected = 0;
+    i_flag_bide_protected = 0;
+    i_flag_jump_allowed = 1;
+    i_flag_bide_protection_allowe = 1;
+    i_flag_oeil_protection_allowe = 1;
+    i_flag_dont_propose_action = 0;
+    i_flag_init_mode_blend = 1;
+    if (TIME_Elapsed(f_time_grogne, 5))
+    {
+        f_time_grogne = TIME_Get();
+        SND_RequestPlay(15 + MATH_RandInt(0, 2), -1.0);
+    }
+}
+OBJ_CapaSet(0, 4 + 8 + 16);
+if (TIME_Elapsed(f_time_grogne, 0.75))
+{
+    f_morph_progression = MATH_FloatBlend(f_morph_progression, 0, 6 * TIME_GetDt());
+}
+else
+{
+    f_morph_progression = MATH_FloatBlend(f_morph_progression, 1, 6 * TIME_GetDt());
+}
+if (i_flag_init_mode_blend)
+{
+    if (ANI_IsInBlend())
+    {
+        return;
+    }
+    else
+    {
+        i_flag_init_mode_blend = 0;
+        ACT_ActionSet(0);
+        f_time_change_mode = TIME_Get();
+    }
+}
+if (!o_FM_enemy)
+{
+    AI_TrackCurChangeNow("Faucheur_Faucheur_mode_wait");  // Faucheur_Faucheur_mode_wait = 0x72002DAC
+}
+if (i_flag_en_haut && f_me_to_enemy_dist < 15.0)
+{
+    i_flag_reste_en_haut = 1;
+    AI_Execute("Faucheur_Faucheur_exec_get_jump_pos");  // Faucheur_Faucheur_exec_get_jump_pos = 0x72003AE3
+    AI_TrackCurChangeNow("Faucheur_Faucheur_mode_jump");  // Faucheur_Faucheur_mode_jump = 0x72002E01
+}
+else
+{
+    if (!i_nb_ennemis_proches)
+    {
+        if (f_enemy_dot_product > 0.173648)  // gold's constant; cos 80 degrees rounded, not the nearest float
+        {
+            if (!@o_FM_enemy OBJ_CapaTest(512) && TIME_Elapsed(f_time_crache, 0.2))
+            {
+                if (o_FM_enemy == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    tv_cam_to_me = OBJ_PosGet() - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+                    MATH_VecSetNormalize(tv_cam_to_me);
+                    tf_dot_product = MATH_VecDotProduct(@"_PJ_Camera.gao" OBJ_SightGet(), tv_cam_to_me);  // _PJ_Camera.gao = 0x71003F56
+                    if (tf_dot_product > 0.707107 && !(OBJ_FlagsStatusGet() & 4))  // gold's constant; sqrt(1/2) rounded, not the nearest float
+                    {
+                        AI_TrackCurChangeNow("Faucheur_Faucheur_mode_fight_crache");  // Faucheur_Faucheur_mode_fight_crache = 0x72002EAC
+                    }
+                }
+                else
+                {
+                    AI_TrackCurChangeNow("Faucheur_Faucheur_mode_fight_crache");
+                }
+            }
+        }
+        else
+        {
+            AI_TrackCurChangeNow("Faucheur_Faucheur_mode_tourne");  // Faucheur_Faucheur_mode_tourne = 0x72002F2F
+        }
+    }
+    else
+    {
+        if (i_flag_je_suis_entoure || f_enemy_dot_product < 0.34202)  // gold's constant; cos 70 degrees rounded, not the nearest float
+        {
+            AI_TrackCurChangeNow("Faucheur_Faucheur_mode_fight_toupie");  // Faucheur_Faucheur_mode_fight_toupie = 0x72002DFF
+        }
+        else
+        {
+            if (i_nb_ennemis_proches > 1 || (f_enemy_dot_product < 0.5 || (i_flag_eject_required && !i_flag_baffe)))
+            {
+                AI_TrackCurChangeNow("Faucheur_Faucheur_mode_fight_eject");  // Faucheur_Faucheur_mode_fight_eject = 0x72002EA0
+            }
+            else
+            {
+                AI_TrackCurChangeNow("Faucheur_Faucheur_mode_fight_baffe");  // Faucheur_Faucheur_mode_fight_baffe = 0x72002E07
+            }
+        }
+    }
+}

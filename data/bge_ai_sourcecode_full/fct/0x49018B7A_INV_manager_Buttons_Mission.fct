@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_mission;
+
+i_Bt[2] = 7;
+i_Bt[0] = -1;
+i_Bt[3] = 7;
+i_Bt[1] = -1;
+if (!i_CanSel)
+{
+    return;
+}
+i_Bt[0] = 22;
+ti_mission = i_Menu[i_MenuSel];
+if (135 != -2)
+{
+    i_NoteCur = 135;
+    i_NoteModif = 1;
+    i_NoteLock = 0;
+    f_NoteTime = 0;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}
+if (i_NotePrev == 135)
+{
+    if (ti_mission == 0)
+    {
+        OBJ_TextSet(21, txt_Gen t+ 127);
+    }
+    else
+    {
+        if (ti_mission == 4)
+        {
+            OBJ_TextSet(21, txt_ReportGen t+ 1);
+        }
+        else
+        {
+            OBJ_TextSet(21, txt_ReportGen t+ 0);
+        }
+    }
+    OBJ_TextSizeSet(21, 0, -1, cvector(-1.0, 0, 0));
+}

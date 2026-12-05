@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float blend;
+int i;
+int effect;
+
+if (i_State == 0)
+{
+    f_Timer -= TIME_GetDt();
+    if (f_Timer < 0)
+    {
+        f_Timer = 1;
+        effect = @o_Text OBJ_TextEffectAdd(1, 0, 0, -1);
+        @o_Text OBJ_TextEffectSetf(effect, 150, 0.5);
+        @o_Text OBJ_TextEffectSetf(effect, 752, 0.2);
+        i_State = 1;
+    }
+    return;
+}
+if (i_State == 1)
+{
+    f_Timer -= TIME_GetDt();
+    if (o_Secundo)
+    {
+        @o_Secundo OBJ_PosSet(@o_Secundo OBJ_PosGet() + cvector(-0.05, 0, 0));
+    }
+    if (f_Timer < 0)
+    {
+        if (o_Secundo)
+        {
+            @o_Secundo OBJ_FlagInvisibleSet(1);
+            @o_Secundo OBJ_FlagInactiveSet(1);
+        }
+        @"INV_manager.gao" i_SmallTransfert = 0;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Fric2Add = -350;
+        @"INV_manager.gao" i_FricWithPerso = 15;
+        @"INV_manager.gao" f_PogneAppearTimeInit = 1;
+        @"INV_manager.gao" f_PogneAppearTimeFixed = 0.5;
+        @"INV_manager.gao" f_PogneDelay = 0;
+        @"INV_manager.gao" f_Timer = 1;
+        i_State = 2;
+    }
+    return;
+}
+if (@"INV_manager.gao" f_PogneAppearTime > 0)
+{
+    return;
+}
+@"INV_manager.gao" f_Timer -= TIME_GetDt();
+if (@"INV_manager.gao" i_Fric2Add)
+{
+    if (@"INV_manager.gao" i_SndPognes == -1)
+    {
+        @"INV_manager.gao" i_SndPognes = @"INV_manager.gao" SND_Request(4, 0);
+        @"INV_manager.gao" SND_PlayLooped(@"INV_manager.gao" i_SndPognes);
+    }
+    if (@"INV_manager.gao" f_Timer <= 0)
+    {
+        i = @"INV_manager.gao" i_Fric2Add;
+    }
+    else
+    {
+        blend = TIME_GetDt() / (@"INV_manager.gao" f_Timer * 0.8);
+        i = blend * @"INV_manager.gao" i_Fric2Add;
+    }
+    @"INV_manager.gao" i_Fric2Add -= i;
+    @"univers.oin" f_sally_fric += i;  // univers.oin = 0x71003FF9
+    if (@"INV_manager.gao" i_Fric2Add == 0)
+    {
+        @"INV_manager.gao" i_ModeEmpty_Flags = 0;
+    }
+    return;
+}
+if (@"INV_manager.gao" i_SndPognes != -1)
+{
+    SND_Destroy(@"INV_manager.gao" i_SndPognes);
+    @"INV_manager.gao" i_SndPognes = -1;
+}
+if (IO_ButtonJustPressed(0) || IO_ButtonJustPressed(3))
+{
+    @o_Text OBJ_TextReset();
+    @o_Text OBJ_FlagInvisibleSet(1);
+    @"INV_manager.gao" i_Locked = 0;
+    @"INV_manager.gao" i_AskExit = 1;
+    if (2709 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2709);
+    }
+    OBJ_Destroy();
+}

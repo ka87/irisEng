@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_alpha;
+int ti_halo_color;
+int ti_spark;
+int ti_halo;
+
+if (i_halo_boom == -1)
+{
+    i_halo_boom = 1;
+    ti_spark = GFX_Add(9);
+    GFX_FlagSet(ti_spark, 0, 1);
+    GFX_FlagSet(ti_spark, 2, 1);
+    GFX_MaterialSet(ti_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(ti_spark, 9000, 1.047198 * 2.0);  // gold's constant; pi/3 rounded, not the nearest float
+    GFX_Setf(ti_spark, 9001, 10);
+    GFX_Setf(ti_spark, 9002, 30);
+    GFX_Setf(ti_spark, 9003, 0.99);
+    GFX_Setf(ti_spark, 9004, 0.75);
+    GFX_Setf(ti_spark, 9005, 0.2);
+    GFX_Setf(ti_spark, 9006, 0.4);
+    GFX_Setf(ti_spark, 9007, 3);
+    GFX_Setf(ti_spark, 9008, 0.0);
+    GFX_Setf(ti_spark, 9009, 0.2);
+    GFX_Setf(ti_spark, 9010, 0.4);
+    GFX_Seti(ti_spark, 9101, 0x6BB459);
+    GFX_Seti(ti_spark, 9100, 80);
+    GFX_Seti(ti_spark, 9102, 24);
+    GFX_Setv(ti_spark, 9200, OBJ_PosGet() + cvector(0.0, 0.0, 1.5));
+    GFX_Setv(ti_spark, 9201, cvector(0, 0, 1));
+    GFX_Setv(ti_spark, 9202, cvector(0, 0, -1));
+    ti_halo = GFX_Add(21);
+    GFX_MaterialSet(ti_halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_FlagSet(ti_halo, 4, 1);
+    GFX_Setf(ti_halo, 21000, 60);
+    GFX_Setf(ti_halo, 21002, 3);
+    GFX_Seti(ti_halo, 21103, 1);
+    GFX_Seti(ti_spark, 21101, 0xFF72B0FB);
+    GFX_Setv(ti_halo, 21200, OBJ_PosGet() + cvector(0.0, 0.0, 1.5));
+    GFX_Setf(ti_halo, 21005, 0.2);
+    GFX_Seti(ti_halo, 21100, 16);
+    GFX_LifeTimeSet(ti_halo, 0.15);
+}

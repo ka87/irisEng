@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2168;  // flags 0x735F
+int des_i_cine_type = 7;  // flags 0x6F69
+object des_o_actor_zone1 = "CAM_Sattr_entree_D1S5.gao";  // flags 0x6570; CAM_Sattr_entree_D1S5.gao = 0xD9005560
+int des_i_SndMdf_Ambiance;  // flags 0x6572
+int des_i_specialFlag_test2 = 2026;

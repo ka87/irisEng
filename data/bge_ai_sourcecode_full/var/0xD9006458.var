@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_actor_zone1 = "ZON_attente_porte_peyj_5_1.gao";  // flags 0x726F; ZON_attente_porte_peyj_5_1.gao = 0xD90063AD
+object des_ai_perso_localisation[5] = ("_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody, nobody);  // flags 0x6A62; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_ao_acteur_dialog[5] = ("_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody, nobody);  // flags 0x5F69; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_ai_son_associe[5] = (4, 0, 0, 0, 0);  // flags 0x655F
+text des_at_lignes_texte[5] = (text(3489672792, 4), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

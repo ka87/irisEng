@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object acteur_a_detecter;  // flags 0x0008
+
+function track2 = "Zone_Cancel_Action_zca_wait";  // Zone_Cancel_Action_zca_wait = 0x9E0036E8

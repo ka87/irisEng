@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_auto = 1;  // flags 0xC22A
+int des_i_vala_allowed = 1;  // flags 0xC1A3
+float des_f_time_on = 26.0;
+int des_i_SF_mecanisme_en_fonctio = 3059;  // flags 0xC1A3
+float des_f_vala_angle = 90.0;  // flags 0x3FC3
+int des_i_action_type_peyj = 13;
+int des_i_action_type_mili = 13;  // flags 0xC117
+float des_f_distmax_sally = 200.0;  // flags 0x3FC3
+object o_vala_visee = "OBJ_Interrupteur_grille.gao";  // OBJ_Interrupteur_grille.gao = 0xC1002061

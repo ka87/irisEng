@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int Mode_ET;  // flags 0x5320
+int SF_result_a_1 = 4053;  // flags 0xE973
+int SF_Et_1[5] = (3312, 3313, 3314, 0, 0);  // flags 0x203E
+int Et_1_etatSF[5] = (1, 1, 1, 0, 0);

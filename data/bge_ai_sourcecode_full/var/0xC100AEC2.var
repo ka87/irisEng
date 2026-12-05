@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+int des_i_zoom_talk_allowed;  // flags 0x31BA
+float des_f_idealzangle = 1.0;  // flags 0x3F56
+int des_i_control_axis = 1;  // flags 0x3D09
+float des_f_entering_angle = 3.1415929794311523;
+int des_i_zoom_morfle_allowed;  // flags 0x44AB
+float des_f_focale = 1.7000000476837158;  // flags 0xBF57
+vector des_v_sight = cvector(0.0, 0.0, -5.0);
+int des_i_const_dist = 1;  // flags 0x121D
+float des_f_idealdist = 23.0;  // flags 0x1E97
+int des_ai_special_flags_off[5] = (2471, 0, 0, 0, 0);  // flags 0xC4EC
+int des_ai_special_flags[5] = (2503, 0, 0, 0, 0);  // flags 0x3F80
+float des_f_trans_factor = 5.0;  // flags 0xBF0A
+object des_o_actor_sight = "CAM_prison.gao";  // flags 0x3F0A; CAM_prison.gao = 0xC100AEC1
+int des_i_user_to_mario;
+int des_i_cut_enter = 1;  // flags 0x3F80
+int des_i_cut_leave = 1;  // flags 0xC6D6
+int des_i_test_ground;

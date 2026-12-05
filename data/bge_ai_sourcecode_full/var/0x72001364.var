@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 38 model variable(s)
+
+// declaration order: 34 23 3 35 28 32 11 13 8 4 24 37 25 16 1 33 36 29 17 26 21 18 27 19 6 5 2 14 9 15 20 30 38 10 22 7 12 31
+
+int des_mode;  // flags 0x0002
+object des_o_actor_capa;  // flags 0x0008
+int des_i_capa_test = 256;  // flags 0x0002
+int des_i_SF_je_suis_la;
+float des_f_delai_ON_min = 1.0;
+float des_f_delai_ON_max = 3.0;
+float des_f_delai_OFF_min = 2.0;
+float des_f_delai_OFF_max = 4.0;
+float des_f_delai_fade_in = 0.5;  // flags 0x0008
+float des_f_delai_fade_out = 0.5;  // flags 0x0008
+int des_halo_mode;  // flags 0x0002
+object des_o_gmat_gao = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+int des_i_gmat_nb;
+int des_i_halo_type;  // flags 0x0002
+color des_c_color_OFF;
+color des_c_color_ON_1 = 0x000000FF;
+color des_c_color_ON_2 = 0x00FFFFFF;
+float des_f_freq = 2.0;  // flags 0x0008
+float des_f_size = 5.0;
+float des_f_extraction;
+float des_f_size_init;  // flags 0x0008
+float des_f_size_speed = 10.0;  // flags 0x0008
+float des_f_longueur_rays = 2.0;
+float des_f_angle_rays = 0.5;
+int des_i_nombre_rays = 2;
+object des_perso_a_suivre;  // flags 0x0008
+int des_bone_a_suivre;  // flags 0x0008
+private float f_time;
+private float f_delai;
+private float f_angle;
+float des_f_light_near = 3.0;  // flags 0x0008
+float des_f_light_far = 4.0;  // flags 0x0008
+private float f_light_near_c;
+private float f_light_far_c;
+private int i_flag_ON;
+private int GFX_Halo = -1;
+private color c_current_color;
+private float f_size;
+
+function track0 = "SFX_Halo_Dynamique_SFXHD_init";  // SFX_Halo_Dynamique_SFXHD_init = 0x72001362

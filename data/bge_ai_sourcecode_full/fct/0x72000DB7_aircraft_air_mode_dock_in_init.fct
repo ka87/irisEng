@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_me;
+
+if (i_current_mode != 7)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 7;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    o_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+    if (i_camera_mode == 0)
+    {
+        i_last_camera_mode = 0;
+    }
+    else
+    {
+        i_camera_mode = 0;
+    }
+    i_flag_gen_cam_allowed = 0;
+    i_flag_en_deplacement = 1;
+    if (o_perso_accostage)
+    {
+        @o_perso_accostage COL_ColMapActivationSet(-1, 0);
+    }
+    if (o_colmap_sup)
+    {
+        @o_colmap_sup COL_ColMapActivationSet(-1, 0);
+    }
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    @"PJ_aircraft_col.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_col.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_helice_G.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_helice_G.gao = 0x72002A33
+    @"PJ_aircraft_helice_G.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_helice_G.gao = 0x72002A33
+    @"PJ_aircraft_helice_D.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_helice_D.gao = 0x72002A35
+    @"PJ_aircraft_helice_D.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_helice_D.gao = 0x72002A35
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_StreamSet(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(0, 0, 0));
+    DYN_ReboundSet(0);
+    if (i_flag_accostage_done)
+    {
+        i_flag_accostage_done = 0;
+    }
+    OBJ_CapaSet(0, 16);
+    @"INV_manager.gao" i_SaveDisable = 1;  // INV_manager.gao = 0x4900FDB4
+    AI_TrackStop(1);
+    i_flag_external_orientation = 1;
+    f_time_start_mode = TIME_Get();
+    OBJ_CapaSet(0, 128);
+}
+if (@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+{
+    AI_TrackCurChangeNow("aircraft_air_mode_dock_out_init");  // aircraft_air_mode_dock_out_init = 0x72000DB5
+}

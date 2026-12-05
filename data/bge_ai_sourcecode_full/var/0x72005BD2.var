@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+vector des_v_air_friction = cvector(6.0, 1.5, 4.0);  // flags 0x7262
+int des_seb_mode = 1;  // flags 0xFFFF
+int des_torpille_collision;  // flags 0x6566
+float des_f_target_lock_dist = 40.0;  // flags 0xFFFF
+saveal reinit private int des_ground_collision;  // flags 0x00FF
+saveal reinit float des_f_speed = 90.0;  // flags 0x0066
+int des_visuel = 1;  // flags 0xFFFF
+object des_o_target_lock[50] = ("OBJ_Mines_Big_2.gao", "OBJ_Flottant_02.gao", "OBJ_Mines_Big_1.gao", "OBJ_Flottant_06.gao", "OBJ_Flottant_09.gao", "OBJ_Flottant_04.gao", "OBJ_Mines_00.gao", "OBJ_Mines_01.gao", "OBJ_Mines_02.gao", "OBJ_Mines_03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x5F65; OBJ_Mines_Big_2.gao = 0xC1014E59; OBJ_Flottant_02.gao = 0x72005C50; OBJ_Mines_Big_1.gao = 0xC1014E5E; OBJ_Flottant_06.gao = 0x72005C5A; OBJ_Flottant_09.gao = 0x72005C78; OBJ_Flottant_04.gao = 0x72005C69; OBJ_Mines_00.gao = 0xC1014E6B; OBJ_Mines_01.gao = 0xC1014E7A; OBJ_Mines_02.gao = 0xC1014E70; OBJ_Mines_03.gao = 0xC1014E66
+object des_o_target = "_PJ_Aircraft.gao";  // flags 0xFFFF; _PJ_Aircraft.gao = 0x7100BBDC
+saveal reinit private vector des_v_water_friction = cvector(6.0, 1.5, 8.0);  // flags 0x00FF
+float des_angle_lock = 80.0;  // flags 0x6665
+int des_wall_collision;  // flags 0xFFFF
+int des_puissance = 2;  // flags 0x5F65
+float des_f_rotation_speed = 15.0;  // flags 0xFFFF
+int des_mode = 1;

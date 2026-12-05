@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_zdm_pos;
+vector tv_temp;
+int ti_val;
+int ti_i;
+
+AI_PrioritySet(@"_PJ_Aircraft.gao" AI_PriorityGet() - 1);  // _PJ_Aircraft.gao = 0x7100BBDC
+TIME_Wait(0.1);
+if (des_SF_inactif > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_inactif);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+OBJ_FlagsTypeSet(0, 1 + 2);
+OBJ_FlagsIdentitySet(32768, 0);
+COL_ColSetActivationSet(1, 0);
+COL_ColMapActivationSet(-1, 0);
+COL_PrioritySet(100);
+COL_CrossableSet(16 + 1, 0);
+f_sqr_dist_max = des_f_dist_max * des_f_dist_max;
+i_text_index = MATH_RandInt(0, 4);
+if (des_f_halo_extrude)
+{
+    GFX_Halo = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo, 4, 1);
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo, 21000, 8);
+    GFX_Setf(GFX_Halo, 21002, -20);
+    GFX_Setf(GFX_Halo, 21003, 5);
+    GFX_Setf(GFX_Halo, 21006, 0.15);
+    GFX_Seti(GFX_Halo, 21101, 3178656);
+    GFX_Seti(GFX_Halo, 21104, 1);
+    GFX_Setf(GFX_Halo, 21004, des_f_halo_extrude);
+    c_halo = 3178656;
+}
+if (des_line_width)
+{
+    f_line_width = des_line_width;
+    f_line_Z_offset = 0.0;
+}
+else
+{
+    if (des_comportement)
+    {
+        f_line_width = des_f_Z_max - des_f_Z_min;
+        f_line_Z_offset = f_line_width * 0.5;
+    }
+    else
+    {
+        f_line_width = 3.0;
+        f_line_Z_offset = f_line_width * 0.5;
+    }
+}
+BV_MinSet(cvector(-20.0, -20.0, -250.0));
+BV_MaxSet(cvector(20.0, 20.0, 250.0));
+if (des_comportement)
+{
+    AI_CBAdd(OBJ_Me(), 2, "Bouee_Anti_Aircraft_BAA_mode_statique");  // Bouee_Anti_Aircraft_BAA_mode_statique = 0x72004B25
+}
+else
+{
+    AI_CBAdd(OBJ_Me(), 2, "Bouee_Anti_Aircraft_BAA_mode_dynamique");  // Bouee_Anti_Aircraft_BAA_mode_dynamique = 0x720046AE
+}
+AI_CBAdd(OBJ_Me(), 2, "Bouee_Anti_Aircraft_BAA_exec_afterrec");  // Bouee_Anti_Aircraft_BAA_exec_afterrec = 0x72004AD5
+AI_TrackCurChangeNow("Bouee_Anti_Aircraft_BAA_reflex");  // Bouee_Anti_Aircraft_BAA_reflex = 0x720046C5

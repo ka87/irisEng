@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object WTR_Zone[5] = ("ZONE_eau.gao", nobody, nobody, nobody, nobody);  // ZONE_eau.gao = 0xC1010915
+int des_triche_aircraft_status = 1;  // flags 0x072F
+int SL_triche_aircraft_passengers = 256;
+int SL_Use_SL = 1;  // flags 0x072F
+float SND_FX_Doppler = 0.30000001192092896;
+int SND_stereo_souffle;  // flags 0x072F
+int des_triche_mili_status = 2;
+int SND_FX_Mode = 8;  // flags 0x072F
+int WTR_activation = 1;
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // flags 0x072F; GST_MAP_MANAGER.gao = 0xC1008CE0
+int des_numero_de_l_entree = 2;
+int SL_triche_aircraft_status = 1;  // flags 0x072F
+int des_triche_aircraft_passenger = 256;
+int des_triche_peyj_status = 2;

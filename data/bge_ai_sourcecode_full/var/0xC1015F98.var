@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_colmap_activation = "COLMAP_blind_funi.gao";  // flags 0x3DCC; COLMAP_blind_funi.gao = 0xC1015CC7
+object des_o_actor_capa[10] = ("ZONE_detection_compa.gao", "ZONE_detection_sally.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ZONE_detection_compa.gao = 0xC1013942; ZONE_detection_sally.gao = 0xC1015F96

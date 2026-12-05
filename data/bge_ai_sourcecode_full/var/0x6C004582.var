@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 2 5 10 6 8 9 4 11 3 7 1
+
+int i_type_de_test = 1;  // flags 0x0002
+int i_pivot;  // flags 0x0002
+int i_test_hierarchy = 1;  // flags 0x000A
+object des_o_actor_1;  // flags 0x0008
+object des_o_actor_2;  // flags 0x0008
+object des_o_actor_3;  // flags 0x0008
+object des_o_actor_activate;  // flags 0x0008
+int i_desactive_after;  // flags 0x0002
+float des_f_deplacement_dist;  // flags 0x0008
+float des_f_speed = 10.0;  // flags 0x0008
+object des_o_colmap;
+
+function track2 = "zone_detect_actors_zda_init";  // zone_detect_actors_zda_init = 0x6C004580

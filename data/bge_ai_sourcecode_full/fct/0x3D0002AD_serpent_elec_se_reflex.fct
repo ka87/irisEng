@@ -1,0 +1,80 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message m_msg;
+int ti_paf_electrique;
+vector tv_temp;
+float delay_ripple;
+object to_main_actor;
+
+f_angle += f_inertie_rot * TIME_GetDt();
+if (f_angle >= 6.283185)   // gold's constant; 2*pi rounded, not the nearest float
+{
+    f_angle -= 6.283185;   // gold's 2*pi
+}
+delay_ripple = 0.4;
+if (i_att)
+{
+    delay_ripple = 0.04;
+    if (MATH_RandInt(0, 2))
+    {
+        time_ripple = TIME_Get();
+    }
+}
+if (!i_mort && TIME_Elapsed(time_ripple, delay_ripple))
+{
+    ripple = GFX_Add(20);
+    GFX_MaterialSet(ripple, "SFX_light&smoke.gao", 16);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(ripple, 20000, 3.0 + MATH_RandFloat(0.5, 1.0));
+    GFX_Setf(ripple, 20001, 1.5 + MATH_RandFloat(6.5, 7.5));
+    GFX_Setf(ripple, 20002, 0);
+    GFX_Setf(ripple, 20003, 0);
+    GFX_Seti(ripple, 20100, 1);
+    GFX_Seti(ripple, 20100, -2);
+    GFX_Seti(ripple, 20101, des_c_ripple);
+    GFX_Seti(ripple, 20102, 0);
+    tv_temp = OBJ_PosGet() + (OBJ_SightGet() * 2);
+    tv_temp.x += MATH_RandFloat(-1.5, 1.5);
+    tv_temp.y += MATH_RandFloat(-1.5, 1.5);
+    tv_temp.z = des_z_water - 1.0;
+    GFX_Setv(ripple, 20201, cvector(0, 0, 1));
+    GFX_Setv(ripple, 20202, -OBJ_SightGet());
+    GFX_Setv(ripple, 20200, tv_temp);
+    time_ripple = TIME_Get();
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        ti_paf_electrique = m_msg.msg_int1 & 24;
+        if (ti_paf_electrique)
+        {
+            des_i_resistance -= m_msg.msg_float1;
+            if (des_i_resistance <= 0)
+            {
+                AI_TrackCurChangeNow("serpent_elec_se_mort");  // serpent_elec_se_mort = 0x3D0002AE
+            }
+        }
+    }
+    m_msg = MSG_Get();
+}
+to_main_actor = AI_MainActorGet(0);
+if (OBJ_SqrDist(to_main_actor) < 10000.0)
+{
+    if (i_snd_loop == -1)
+    {
+        i_snd_loop = SND_Request(0, 402653184);
+        SND_PlayLooped(i_snd_loop);
+        SND_FreqSet(i_snd_loop, SND_FreqGet(i_snd_loop) * MATH_RandFloat(0.9, 1.0));
+    }
+}
+else
+{
+    if (i_snd_loop != -1)
+    {
+        SND_Destroy(i_snd_loop);
+        i_snd_loop = -1;
+    }
+}

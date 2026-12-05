@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_slot;
+int ti_perso;
+int ti_obj;
+int ti_note;
+
+ti_slot = pop();
+ti_perso = pop();
+ti_obj = @"univers.oin" Perso_ID_equipement[ti_perso][ti_slot];  // univers.oin = 0x71003FF9
+ti_note = 0;
+if (ti_perso == 8)
+{
+    if (ti_obj == 10)
+    {
+        ti_note = 191;
+    }
+}
+else
+{
+    if (ti_perso == 0)
+    {
+        if (ti_obj == 29)
+        {
+            ti_note = 192;
+        }
+        else
+        {
+            if (ti_obj == 1)
+            {
+                ti_note = 194;
+            }
+        }
+    }
+}
+if (ti_note == 0)
+{
+    push(1);
+    return;
+}
+if (ti_note != -2)
+{
+    i_NoteCur = ti_note;
+    i_NoteModif = 0;
+    i_NoteLock = 1;
+    f_NoteTime = 5;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}
+push(0);
+return;

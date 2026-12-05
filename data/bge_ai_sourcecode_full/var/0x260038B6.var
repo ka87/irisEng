@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int i_capa_activ = 16;  // flags 0x3C23
+int i_key = 1;  // flags 0x41A0
+text TXT_encart = text(1912604245, 179);  // flags 0x4220
+int i_test_touche = 1;  // flags 0x40C0
+float f_delai_attente_autre_txt = 0.20000000298023224;  // flags 0x3F40
+float f_delai_attente_mon_txt = 0.20000000298023224;  // flags 0x06A8
+object o_capa_activ = "GST_Global.gao";  // GST_Global.gao = 0x710047BC

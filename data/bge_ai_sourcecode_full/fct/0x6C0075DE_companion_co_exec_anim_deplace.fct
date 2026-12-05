@@ -1,0 +1,242 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_current_distance;
+vector tv_pos;
+vector tv_direction;
+float tf_speed;
+float tf_modifier;
+int ti_trot;
+int ti_course;
+int ti_marche;
+int ti_attente;
+int ti_SF;
+int ti_SF1;
+
+if (ANI_IsInBlend() && !ACT_ActionFinished())
+{
+    return;
+}
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (des_i_friend == 1)
+{
+    if (44 > 0)
+    {
+        ti_SF1 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 44);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF1 = 0;
+    }
+}
+else
+{
+    ti_SF1 = 0;
+}
+if (ti_SF)
+{
+    ti_attente = 121;
+    ti_marche = 126;
+    ti_trot = 126;
+    ti_course = 126;
+}
+else
+{
+    if (ti_SF1 || @"GST_Global.gao" i_ambiance_courante)  // GST_Global.gao = 0x710047BC
+    {
+        ti_attente = 5;
+        ti_marche = 54;
+        ti_trot = 55;
+        ti_course = 55;
+    }
+    else
+    {
+        ti_attente = 0;
+        ti_marche = 1;
+        ti_trot = 3;
+        ti_course = 2;
+    }
+}
+if (i_way_moving)
+{
+    if (i_stop)
+    {
+        i_stop = 0;
+        tf_modifier = @des_o_leader DYN_SpeedGet();
+        if (tf_modifier < 2)
+        {
+            tf_modifier = 2.5;
+        }
+        else
+        {
+            if (tf_modifier < 4)
+            {
+                tf_modifier = 1.5;
+            }
+            else
+            {
+                tf_modifier = 1;
+            }
+        }
+        tf_modifier = tf_modifier / 2.0;
+        f_distance_blend = 2 * tf_modifier;
+    }
+    tv_direction = OBJ_PosGet() - v_actu_dest_pos;
+    tv_direction.z = 0;
+    tf_current_distance = MATH_VecNorm(tv_direction);
+    tf_speed = @des_o_leader DYN_SpeedGet();
+    if (i_OT_force_walk)
+    {
+        tv_pos = OBJ_PosGet();
+        tv_pos.z = 0;
+        f_distance_blend = MATH_VecNorm(tv_pos - v_way_case_dest);
+        if (f_distance_blend >= 0.5 && !MATH_VecNull(v_way_case_dest))
+        {
+            ACT_ActionSet(ti_marche);
+        }
+        else
+        {
+            i_way_moving = 0;
+        }
+    }
+    else
+    {
+        if (co_current_mode == 3)
+        {
+            tv_pos = OBJ_PosGet();
+            tv_pos.z = v_way_destpos.z;
+            f_distance_blend = MATH_VecNorm(tv_pos - v_way_destpos);
+            if (i_slave_run)
+            {
+                if (f_distance_blend >= 3 || i_slave_type == 10)
+                {
+                    ACT_ActionSet(ti_course);
+                }
+                else
+                {
+                    if (f_distance_blend >= 0.5)
+                    {
+                        ACT_ActionSet(ti_trot);
+                    }
+                    else
+                    {
+                        ACT_ActionSet(ti_attente);
+                        i_way_moving = 0;
+                    }
+                }
+            }
+            else
+            {
+                if (f_distance_blend < 0.5)
+                {
+                    ACT_ActionSet(ti_attente);
+                    i_way_moving = 0;
+                }
+                else
+                {
+                    if (f_distance_blend >= 3)
+                    {
+                        ACT_ActionSet(ti_trot);
+                    }
+                    else
+                    {
+                        ACT_ActionSet(ti_marche);
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (f_distance_blend < tf_current_distance)
+            {
+                f_distance_blend = MATH_FloatBlend(f_distance_blend, tf_current_distance, 6 * TIME_GetDt());
+            }
+            else
+            {
+                f_distance_blend = MATH_FloatBlend(f_distance_blend, tf_current_distance, 3 * TIME_GetDt());
+            }
+            if (ACT_ActionGet() == 34)
+            {
+                if (@des_o_leader DYN_SpeedGet() > 4 && tf_current_distance > 3 + 0.5)
+                {
+                    f_distance_blend = 3;
+                }
+                else
+                {
+                    if (@des_o_leader DYN_SpeedGet() > 2 && tf_current_distance > 1.5 + 0.5)
+                    {
+                        f_distance_blend = 1.5;
+                    }
+                }
+            }
+            if (co_current_mode != 13)
+            {
+                if (tf_speed < 2)
+                {
+                    tf_modifier = 2.5;
+                }
+                else
+                {
+                    if (tf_speed < 4)
+                    {
+                        tf_modifier = 1.5;
+                    }
+                    else
+                    {
+                        tf_modifier = 1;
+                    }
+                }
+            }
+            else
+            {
+                tf_modifier = 1;
+            }
+            if (f_distance_blend >= 3 * tf_modifier)
+            {
+                f_time_start_run = TIME_Get();
+                ACT_ActionSet(ti_course);
+            }
+            else
+            {
+                if (f_distance_blend >= 1.5 * tf_modifier)
+                {
+                    if (TIME_Elapsed(f_time_start_run, 0.5))
+                    {
+                        ACT_ActionSet(ti_trot);
+                    }
+                }
+                else
+                {
+                    if (f_distance_blend <= 0.5 * tf_modifier)
+                    {
+                        i_way_moving = 0;
+                    }
+                    else
+                    {
+                        ACT_ActionSet(ti_marche);
+                    }
+                }
+            }
+        }
+    }
+}
+if (!i_way_moving)
+{
+    AI_Execute("companion_co_exec_anim_arret");  // companion_co_exec_anim_arret = 0x6C00AA8F
+}
+else
+{
+    f_time_delai = TIME_Get();
+    f_time_regard_vague = TIME_Get();
+    f_time_regardeSally = -1;
+    f_time_regardeVide = 0;
+    f_time_regarde_delai = 5;
+}

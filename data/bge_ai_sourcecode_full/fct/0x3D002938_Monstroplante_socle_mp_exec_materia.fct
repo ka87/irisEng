@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_tete;
+int ti_i;
+vector tv_speed;
+object to_nrj_macro;
+object to_dupl_macro;
+message tm_msg_macro;
+
+to_tete = @o_tige ANI_CanalObjectGet(0);
+for (ti_i = 0; ti_i < i_num_materia; ti_i++)
+{
+    tv_speed.x = MATH_RandFloat(-1.0, 1.0);
+    tv_speed.y = MATH_RandFloat(-1.0, 1.0);
+    tv_speed.z = MATH_RandFloat(1.0, 2.0);
+    tv_speed *= 6.0;
+    to_nrj_macro = @"univers.oin" objet_liste_gao[3];  // univers.oin = 0x71003FF9
+    to_dupl_macro = @to_nrj_macro OBJ_Duplicate(@to_tete OBJ_PosGet());
+    tm_msg_macro.msg_id = 1;
+    tm_msg_macro.msg_int1 = 1;
+    tm_msg_macro.msg_int2 = 1;
+    tm_msg_macro.msg_float1 = 5.0;
+    tm_msg_macro.msg_float2 = 2.0;
+    tm_msg_macro.msg_vec1 = tv_speed;
+    @to_dupl_macro g_float_64 = 10.0;
+    @to_dupl_macro MSG_Send(tm_msg_macro);
+}

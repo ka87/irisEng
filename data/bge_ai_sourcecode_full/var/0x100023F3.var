@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_bouffable;
+optim int des_i_type_magnet = -1;
+int des_i_poussable = 1;
+int des_i_TailleX = 1;
+int des_i_TailleY = 1;
+int SV_objet_position_ID = 53;
+int i_snd_freq_solo = 15000;

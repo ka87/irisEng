@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_actor_capa[10] = ("CAM_faisceaux_CAPA.gao", "LD_OBJ_miroir01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // CAM_faisceaux_CAPA.gao = 0xD9007476; LD_OBJ_miroir01.gao = 0xD9007433

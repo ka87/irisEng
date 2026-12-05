@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_joy_norm;
+vector tv_joy_dir;
+
+if (!i_flag_manual_walk)
+{
+    return;
+}
+AI_MainActorSet(0);
+if (!f_time_jump && IO_ButtonJustPressed(1))
+{
+    f_time_jump = TIME_Get();
+    AI_CBDel(OBJ_Me(), 2, "Arac_Walking_AW_Mode_Walk");  // Arac_Walking_AW_Mode_Walk = 0x720044AF
+    AI_CBAdd(OBJ_Me(), 2, "Arac_Walking_AW_Mode_Jump");  // Arac_Walking_AW_Mode_Jump = 0x720059E6
+    returntrack;
+}
+des_base_speed = 6.0;
+des_f_pieds_grav = -80.0 * f_zoom;
+tf_joy_norm = @"GST_Global.gao" f_joy_norm;  // GST_Global.gao = 0x710047BC
+if (tf_joy_norm)
+{
+    tf_joy_norm = MATH_FloatMin(tf_joy_norm, 1.0);
+    tf_joy_norm = tf_joy_norm - 0.35 / (1.0 - 0.35);
+    tv_joy_dir = @"GST_Global.gao" v_joy_camera;  // GST_Global.gao = 0x710047BC
+    MATH_VecSetNormalize(tv_joy_dir);
+    v_dest_sight = tv_joy_dir;
+}
+else
+{
+    v_dest_sight = OBJ_SightGet();
+}
+f_target_speed *= tf_joy_norm;

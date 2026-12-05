@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_actor_activate[5] = ("CAM_grue_saut_caisse.gao", nobody, nobody, nobody, nobody);  // flags 0x7461; CAM_grue_saut_caisse.gao = 0xC100ACD7
+float des_f_idealdist = 7.0;  // flags 0x6961
+int des_i_user_to_mario;  // flags 0x615F
+int des_i_user_ctrl = 1;  // flags 0x6564
+int des_i_user_cut = 1;

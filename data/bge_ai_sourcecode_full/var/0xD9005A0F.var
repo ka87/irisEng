@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x695F
+saveal reinit private int paf_pendant_fermeture = 1;  // flags 0x0065
+int SF_qui_me_commande = 2027;  // flags 0x5F69
+object Capa_qui_me_commande1 = "OBJ_BNK_Interrupteur_porte_judas_1_5.gao";  // flags 0x5F67; OBJ_BNK_Interrupteur_porte_judas_1_5.gao = 0xD9005A0B
+int snd_le_son_douverture_boucle = 1;

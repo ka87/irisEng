@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 3 5 6 7 4 2 9 1 8
+
+int i_snd_stealthstress;
+int i_snd_stealthfight;
+float f_vol_stealthstress;
+float f_vol_stealthfight;
+int i_etat = -1;
+float f_time_etat1;
+int i_inst;
+float f_time_etat0;
+int f_time_etat0_flag;
+
+function track2 = "SND_Stealth_st_init";  // SND_Stealth_st_init = 0x3200014B

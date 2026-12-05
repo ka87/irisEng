@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 39 model variable(s)
+
+// declaration order: 19 29 34 11 14 26 15 20 23 37 30 35 27 16 21 6 7 12 4 31 8 25 18 36 24 17 1 32 2 13 38 3 33 28 5 9 39 10 22
+
+network des_o_network;
+int des_i_posaleat = 1;  // flags 0x0002
+object o_WP_safe_de_reinit;
+private object o_prevwp;  // flags 0x0009
+private object o_nextwp;  // flags 0x0009
+private int i_curshape;  // flags 0x0009
+private int i_computebv = 1;
+int des_i_peut_courrir = 1;  // flags 0x0002
+int des_i_peut_taper = 1;  // flags 0x0002
+int des_i_animal = 3;
+int des_i_snap = -1;
+int des_i_peut_mourrir = 1;  // flags 0x0002
+float des_f_time_change_etat = 2.0;
+float des_f_time_change_att = 2.0;
+float des_f_blend_rot = 10.0;
+int des_i_explose;  // flags 0x0002
+int des_i_freq_ani_min = 32;
+int des_i_freq_ani_max = 64;
+int des_i_etage;
+int des_i_explose_par_ecrase = 1;
+color des_c_colexplose = 0x0066EE66;
+private vector v_nextpos;  // flags 0x0009
+private int i_etatavance;  // flags 0x0009
+private float f_timeetat;  // flags 0x0009
+private int i_peuttaper;  // flags 0x0009
+private int i_peuttapercomp;  // flags 0x0009
+private float f_timeswap;  // flags 0x0009
+private int i_freqani = 48;  // flags 0x0009
+private int i_attaqueencours;  // flags 0x0009
+private int i_pafencours;  // flags 0x0009
+private vector v_sight_tete;
+private int force_tete;
+private float f_time_aggr;
+private float f_random;
+private int i_comp_a_tester;  // flags 0x0009
+private object o_nmi;
+private object o_actuer_suivi_regard;  // flags 0x0009
+private float f_delay_reinit;  // flags 0x0009
+private vector v_last_tag;
+
+function track0 = "Rat_Rat_init";  // Rat_Rat_init = 0x5E0003BB

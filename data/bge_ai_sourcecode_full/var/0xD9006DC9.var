@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object o_colmap_anti_saut_b1 = "Colmap_Blindage_Balance2_G.gao";  // flags 0x6F72; Colmap_Blindage_Balance2_G.gao = 0x9E005B71
+saveal reinit private object o_colmap_anti_saut_b2 = "Colmap_Blindage_Balance2_D.gao";  // flags 0x0065; Colmap_Blindage_Balance2_D.gao = 0x9E005B6F
+float des_f_offset = 0.4000000059604645;  // flags 0x5F6F
+float des_f_aiguille_angle = 80.0;  // flags 0x7463
+float des_f_dist = 2.200000047683716;
+object des_o_dest_bulbe_1 = "LD_OBJ_bascule_cibleG_5_1.gao";  // flags 0x5F65; LD_OBJ_bascule_cibleG_5_1.gao = 0xD90063C8
+object des_o_dest_bulbe_2 = "LD_OBJ_bascule_cibleD_5_1.gao";  // flags 0xD000; LD_OBJ_bascule_cibleD_5_1.gao = 0xD900648C
+object des_o_aiguille = "DEC_5_01_presse01_fleche.gao";  // flags 0x5F6F; DEC_5_01_presse01_fleche.gao = 0xD9006EA1
+object des_o_bulbe_1 = "LD_OBJ_bascule_G_5_1.gao";  // flags 0x656D; LD_OBJ_bascule_G_5_1.gao = 0xD90063C0
+object des_o_bulbe_2 = "LD_OBJ_bascule_D_5_1.gao";  // LD_OBJ_bascule_D_5_1.gao = 0xD90063C1

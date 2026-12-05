@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+
+i_flag_lock_enemy = 1;
+m_msg.msg_id = 67;
+m_msg.msg_sender = OBJ_Me();
+m_msg.msg_int1 = 2;
+m_msg.msg_int2 = 0;
+m_msg.msg_float1 = 0;
+m_msg.msg_float2 = 0;
+m_msg.msg_vec1 = v_jump_dir;
+m_msg.msg_vec2 = cvector(0, 0, 0);
+@o_FM_enemy MSG_Send(m_msg);
+COL_ColSetActivationSet(0, 1);
+DYN_Off();
+i_flag_dyn_on = 0;
+v_jump_col_pos = OBJ_PosGet();
+local_int_0 = OBJ_Me().des_flags;
+local_int_0 &= ~0;
+local_int_0 |= 268435456;
+OBJ_Me().des_flags = local_int_0;
+local_int_0 = o_FM_enemy.des_flags;
+local_int_0 &= ~0;
+local_int_0 |= 536870912;
+o_FM_enemy.des_flags = local_int_0;
+AI_TrackCurChange("Tikah_Tik_mode_snap");  // Tikah_Tik_mode_snap = 0x720025E2

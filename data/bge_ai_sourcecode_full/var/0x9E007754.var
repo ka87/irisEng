@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 3 1 2
+
+network n_the_net;
+object o_wp_current;
+object o_wp_next;
+
+function track2 = "<unresolved:0x9E007752>";

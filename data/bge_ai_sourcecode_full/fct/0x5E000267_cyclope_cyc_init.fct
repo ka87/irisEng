@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bit;
+
+if (SF_je_suis_mort > 0)
+{
+    ti_bit = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_je_suis_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_bit = 0;
+}
+if (ti_bit)
+{
+    OBJ_Destroy();
+}
+des_f_distfight *= des_f_distfight;
+des_f_cone_toler = MATH_Cos(des_f_cone_toler * 0.017453);   // gold's constant; pi/180 rounded, not the nearest float
+local_int_4 = OBJ_Me().des_flags;
+local_int_4 &= ~0xFFFFF000;
+local_int_4 |= 0;
+OBJ_Me().des_flags = local_int_4;
+local_int_4 = OBJ_Me().des_flags;
+local_int_4 &= ~0;
+local_int_4 |= 0x80000000 + 1073741824;
+OBJ_Me().des_flags = local_int_4;
+COL_LODSet(1, 1);
+OBJ_Me().des_object1 = 0;
+OBJ_FlagsTypeSet(2, 0);
+o_tete = ANI_CanalObjectGet(0);
+o_canon = ANI_CanalObjectGet(4);
+o_tourelle = ANI_CanalObjectGet(2);
+o_gun = ANI_CanalObjectGet(3);
+o_rotor = ANI_CanalObjectGet(5);
+o_me = OBJ_Me();
+@o_rotor OBJ_RotateLocalZ(MATH_RandFloat(0, 1.570796));   // gold's constant; pi/2 rounded, not the nearest float
+i_nb_target = ARR_ObjSearch(ao_up_target[0], 10, 0);
+if (i_nb_target == -1)
+{
+    i_nb_target = 10;
+}
+DYN_On();
+DYN_FlagsSet(4 + 131072 + 32768 + 16777216 + 33554432, 0);
+DYN_ReboundSet(0.5);
+i_apparition = 1;
+f_oscillation_verticale_angle = MATH_RandFloat(0, 6.283185);   // gold's constant; 2*pi rounded, not the nearest float
+des_f_timerougit = 1.0;
+if (des_shield)
+{
+    des_f_timeattend = 1.5;
+    o_shield = @o_shield_gao OBJ_Duplicate(OBJ_PosGet() + OBJ_SightGet());
+    @o_shield COL_ColMapActivationSet(0, -1);
+    f_time_shield = TIME_Get() - 1000;
+}
+AI_TrackChange(1, "cyclope_cyc_mode_apparition");   // cyclope_cyc_mode_apparition = 0x720025FC
+AI_CBAdd(OBJ_Me(), 2, "cyclope_cyc_exec_afterrec");   // cyclope_cyc_exec_afterrec = 0x720025F9
+AI_TrackCurChangeNow("cyclope_cyc_reflex");   // cyclope_cyc_reflex = 0x720025FA

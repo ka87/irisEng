@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_sin;
+float tf_unused;
+
+i_after = 0;
+tf_sin = MATH_Sin(f_blend * 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+if (f_blend >= 1)
+{
+    OBJ_Destroy();
+}
+OBJ_ZoomSet(des_f_rayon_max * tf_sin);
+f_blend += f_speed_coef * TIME_GetDt();
+f_transparency_coef = tf_sin * tf_sin;

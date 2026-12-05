@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int Is;
+int I0;
+int I1;
+int Di;
+int Di2;
+int i_di;
+int I;
+float tf_KeepTraction;
+
+Is = ARR_ObjNearestOfPoint(ao_WP[0], i_nbWP, @des_o_tracked_object OBJ_PosGet());
+I0 = i_indice_O;
+if (i_ProjType == 1)
+{
+    I1 = i_indice_A;
+}
+else
+{
+    if (i_ProjType == 2)
+    {
+        I1 = i_indice_B;
+    }
+    else
+    {
+        I0 = i_indice_A;
+        I1 = i_indice_B;
+    }
+}
+Di = MATH_AbsInt(Is - I0);
+Di2 = MATH_AbsInt(Is - I1);
+if (Di > Di2)
+{
+    Di = Is - I0;
+    I = I0;
+}
+else
+{
+    Di = Is - I1;
+    I = I1;
+}
+i_di = MATH_IntSign(Di);
+if (i_FollowMode == 0)
+{
+    if (MATH_AbsInt(Di) > 2)
+    {
+        i_FollowMode = 1;
+    }
+}
+else
+{
+    if (MATH_AbsInt(Di) <= 1)
+    {
+        i_FollowMode = 0;
+    }
+}
+if (i_FollowMode == 1)
+{
+    f_Time += TIME_GetDt();
+    if (f_Time > 1)
+    {
+        f_Time = 1;
+    }
+}
+else
+{
+    f_Time -= TIME_GetDt() * 2;
+    if (f_Time < 0)
+    {
+        f_Time = 0;
+    }
+}
+v_tangent = DYN_ConstraintGetTangent();
+v_tangent *= i_di * 4;
+v_DstPos = MATH_VecBlend(@des_o_tracked_object OBJ_PosGet(), v_mypos + v_tangent, f_Time);

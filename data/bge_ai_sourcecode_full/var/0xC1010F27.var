@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_f_OFF_size_max = 5.0;  // flags 0x7365
+float des_X = 3.0;  // flags 0xFFFF
+float des_f_OFF_speed_max = 50.0;  // flags 0x6566
+float des_f_detail = 2.0;  // flags 0x6573
+saveal reinit private int des_volume = 1;  // flags 0x00FF
+saveal reinit float f_time_phase1 = 0.5;  // flags 0x0066
+float des_f_gravity;  // flags 0xFFFF
+float des_f_ON_speed_min = 3.0;  // flags 0x5F65
+saveal reinit private float f_time_phase2 = 0.5;  // flags 0x0065
+saveal reinit private float des_f_ON_speed_max = 4.0;  // flags 0x00FF
+float des_f_ON_size_min = 0.5;  // flags 0x6665
+float des_f_ON_size_max = 1.0;  // flags 0xFFFF
+object des_o_BV = "SFX_matrix1_flamme_04.gao";  // flags 0x5F65; SFX_matrix1_flamme_04.gao = 0xC1010F29
+float des_f_wind;  // flags 0xFFFF
+float des_f_OFF_size_min = 3.0;

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_carte_d_access = 21;  // flags 0xFCCE
+float des_f_time_on = 0.10000000149011612;  // flags 0xFCB0
+object des_o_target = "OBJ_Interrupteur_Triangle_Int.gao";  // flags 0xFCF8; OBJ_Interrupteur_Triangle_Int.gao = 0x10000EA9
+int des_generer_un_magnet;  // flags 0xFC78
+object des_o_ascenseur = "LD_OBJ_Ascenceur.gao";  // flags 0xFCFC; LD_OBJ_Ascenceur.gao = 0x10000EA3
+object o_vala_visee = "OBJ_Interrupteur_Triangle_Int.gao";  // OBJ_Interrupteur_Triangle_Int.gao = 0x10000EA9

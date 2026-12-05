@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_caisse = 0;
+o_next_wp = o_waypoint_repos;
+OBJ_PosSet(@o_waypoint_repos OBJ_PosGet());
+v_last_pos = OBJ_PosGet();
+v_last_pivot_pos = OBJ_PosGet();
+v_grav_pos = OBJ_PosGet() + (OBJ_BankingGet() * 5.0);
+v_grav_speed = cvector(0, 0, 0);
+if (des_pag != 0)
+{
+    @des_pag OBJ_PagGeneratorFreqSet(1, 0);
+}
+if (des_mode)
+{
+    i_sound_nutrille = SND_Request(3, 402653184);
+    i_sound_frequence_ref = SND_FreqGet(i_sound_nutrille);
+}
+i_sound_grue = SND_Request(0, 402653184);
+SND_PlayLooped(i_sound_grue);
+f_sound_grue_vol = SND_VolGet(i_sound_grue);
+i_sound_grue_freqref = SND_FreqGet(i_sound_grue);
+i_sound_grue_freqref *= MATH_RandFloat(0.9, 1.0);
+AI_TrackCurChange("Grue_Magnetique_GM_reflex");   // Grue_Magnetique_GM_reflex = 0x7200055C
+AI_TrackChange(1, "Grue_Magnetique_GM_mode_go_repos");   // Grue_Magnetique_GM_mode_go_repos = 0x7200051E

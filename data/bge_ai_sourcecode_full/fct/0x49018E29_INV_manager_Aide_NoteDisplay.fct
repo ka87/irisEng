@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int note;
+int i;
+int max;
+float y[6];
+float x[6];
+object carte;
+color x_Col;
+color x_Col2;
+
+i_MailMore = 0;
+i_MailNext = 0;
+for (i = 5; i < 11; i++)
+{
+    @o_PhotoText OBJ_TextSet(i, "");
+}
+max = MATH_FloatMin(6.0, i_IntNotesNb);
+i_MailOffset = 0;
+if (i_MailCur < 0 || i_MailCur >= 6)
+{
+    i_MailCur = 0;
+}
+while (ai_IntNotes[i_MailCur] == -1)
+{
+    i_MailCur += i_MailDir;
+    if (i_MailCur == 0 || i_MailCur == 5)
+    {
+        i_MailDir = -i_MailDir;
+    }
+}
+y[0] = 0.26;
+y[1] = 0.37;
+y[2] = 0.48;
+y[3] = 0.64;
+y[4] = 0.7;
+y[5] = 0.76;
+x[0] = 0.228;
+x[1] = 0.213;
+x[2] = 0.209;
+x[3] = 0.21;
+x[4] = 0.216;
+x[5] = 0.224;
+for (i = 0; i < max; i++)
+{
+    note = ai_IntNotes[i];
+    if (note != -1)
+    {
+        x_Col = 6666663;
+        x_Col2 = 0xFFFFFFFF;
+        if (note >= 200)
+        {
+            x_Col = 3301459;
+            x_Col2 = 0x7FFFFFFF;
+            note -= 100;
+        }
+        @o_PhotoText OBJ_TextSetExt(5 + i, 2031616 + 22, txt_GameNotes + note, cvector(x[i], y[i], 0.0));
+        @o_PhotoText OBJ_TextColorSet(5 + i, 0, -1, x_Col);
+        if (note > 100)
+        {
+            @o_PhotoText OBJ_TextColorSet(5 + i, 0, 1, x_Col2);
+        }
+        if (i_MailCur == i)
+        {
+            @o_PhotoText OBJ_TextSetExt(4, 1507328 + 21, "\\P16\\0", cvector(x[i] + 0.04, y[i], 0.0));
+            @o_CadreMap OBJ_MorphProgSet(0, i_MailCur + 1);
+            carte = @"univers.oin" Carte3D_o_Object;  // univers.oin = 0x71003FF9
+            if (carte)
+            {
+                if (x_Col == 3301459)
+                {
+                    @carte g_int_730 = MATH_FloatMax(0, -1.0);
+                }
+                else
+                {
+                    @carte g_int_730 = MATH_FloatMax(0, note - 100);
+                }
+            }
+        }
+    }
+}
+if (i_MailOffset + 6 < i_IntNotesNb)
+{
+    i_MailMore = 1;
+}
+if (i_MailCur < i_IntNotesNb - 1)
+{
+    i_MailNext = 1;
+}

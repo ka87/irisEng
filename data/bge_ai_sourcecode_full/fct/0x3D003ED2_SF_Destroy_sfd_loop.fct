@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int sf;
+
+if (i_sf > 0)
+{
+    if (i_sf >= 10000)
+    {
+        sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_sf - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_sf);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    sf = 0;
+}
+if (sf)
+{
+    OBJ_Destroy();
+}

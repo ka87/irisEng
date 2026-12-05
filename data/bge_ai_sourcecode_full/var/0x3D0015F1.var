@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 1 2 3 5 4
+
+object des_o_other_pos;
+private int mode;
+private vector v_offset_pos;
+private vector v_pos_base;
+private vector v_pos_init;
+
+function track0 = "AR_bliblo_AR_init";  // AR_bliblo_AR_init = 0x3D0015FA

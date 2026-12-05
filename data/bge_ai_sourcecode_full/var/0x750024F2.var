@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+private object des_sally = "_PJ_Sally.gao";  // flags 0x0005; _PJ_Sally.gao = 0x71003F5A
+private int i_SF_a_Changer[20] = (1037, 12594, 12595, 12596, 12597, 12598, 12599, 12600, 12601, 12602, 12628, 3842, 11010, 0, 0, 0, 0, 0, 0, 0);  // flags 0x000B
+save private object des_o_course_manager = "GST_COURSE_MANAGER_course01.gao";  // GST_COURSE_MANAGER_course01.gao = 0x75002700
+save private int des_entree_cine_auto;  // flags 0x0017
+save private int des_je_fais_aussi_sortie_de_m;  // flags 0x001D
+reinit private object des_pos_camera = "ES_camera_init.gao";  // flags 0x0023; ES_camera_init.gao = 0x750024F5
+reinit private int des_numero_de_l_entree = 1;  // flags 0x0029
+reinit private object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x002F; _PJ_Aircraft.gao = 0x7100BBDC
+saveal optim object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x015C; _PJ_Sally.gao = 0x71003F5A
+saveal reinit private optim object des_pos_aircraft = "ES_hover.gao";  // flags 0x01F7; ES_hover.gao = 0x750024F4
+int des_sortie_cine_auto;

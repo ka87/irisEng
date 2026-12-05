@@ -1,0 +1,93 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+int i;
+int i_must_end;
+float tf_dot;
+object to_plateau;
+vector tv_rot_plateau;
+object to_text;
+float zzz;
+
+to_plateau = @des_o_distrib ANI_CanalObjectGet(1);
+i_must_end = 0;
+if (i_init_bouge)
+{
+    i_last_snd = -1;
+    @des_o_distrib SND_RequestPlayRandomFreq(2, -1, 0.95, 1.05);
+    i_force_expl = 1;
+    i_mode_texte = 0;
+    f_time_texte = TIME_Get();
+    for (i = 0; i < 6; i++)
+    {
+        if (des_ao_contenu[i])
+        {
+            tv_temp = @des_ao_contenu[i] OBJ_PosGet();
+            tv_temp -= v_centre_disque;
+            MATH_VecSetHorzNormalize(tv_temp);
+            av_dest[i] = MATH_VecRotate(tv_temp, OBJ_BankingGet(), 2 * 0.523599 * i_bouge_sens);  // gold's constant; pi/6 rounded, not the nearest float
+            MATH_VecSetNorm(av_dest[i], f_rayon_disque);
+        }
+    }
+    i_current -= i_bouge_sens;
+    if (i_current < 0)
+    {
+        i_current = 5;
+    }
+    if (i_current == 6)
+    {
+        i_current = 0;
+    }
+    i_init_bouge = 0;
+    v_rot_plateau = MATH_VecRotate(@to_plateau OBJ_SightGet(), cvector(0, 0, 1), 1.047198 * i_bouge_sens);  // gold's constant; pi/3 rounded, not the nearest float
+}
+for (i = 0; i < 6; i++)
+{
+    if (des_ao_contenu[i])
+    {
+        tv_temp = @des_ao_contenu[i] OBJ_PosGet();
+        zzz = tv_temp.z;
+        tv_temp -= v_centre_disque;
+        if (i_must_end)
+        {
+            tv_temp = av_dest[i];
+        }
+        else
+        {
+            tv_temp1 = MATH_VecNormalize(tv_temp);
+            tv_temp2 = MATH_VecNormalize(av_dest[i]);
+            tf_dot = MATH_VecDotProduct(tv_temp1, tv_temp2);
+            if (tf_dot > 0.999)
+            {
+                tv_temp = av_dest[i];
+                i_must_end = 1;
+            }
+            else
+            {
+                tv_temp = MATH_VecBlendRotate(tv_temp, av_dest[i], 6 * TIME_GetDt());
+            }
+        }
+        MATH_VecSetNorm(tv_temp, f_rayon_disque);
+        tv_temp += v_centre_disque;
+        tv_temp.z = zzz;
+        @des_ao_contenu[i] OBJ_PosSet(tv_temp);
+    }
+}
+if (i_must_end)
+{
+    @to_plateau OBJ_BankingGeneralSet(v_rot_plateau, @to_plateau OBJ_BankingGet());
+}
+else
+{
+    tv_temp = MATH_VecBlendRotate(@to_plateau OBJ_SightGet(), v_rot_plateau, 6 * TIME_GetDt());
+    @to_plateau OBJ_BankingGeneralSet(tv_temp, @to_plateau OBJ_BankingGet());
+}
+if (i_must_end)
+{
+    i_bouge_sens = 0;
+    AI_TrackCurStop();
+}

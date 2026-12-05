@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3904;  // flags 0x7465
+object des_o_actor_capa1 = "LD_OBJ_tablo_shoes_0_1_switch.gao";  // flags 0x0008; LD_OBJ_tablo_shoes_0_1_switch.gao = 0xD9005D5F
+object des_o_actor_zone1 = "HLP_Tableau_ouvert_00.gao";  // flags 0x705F; HLP_Tableau_ouvert_00.gao = 0x1000791E
+object des_ai_perso_localisation[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // flags 0x0008; _PJ_Militaire.gao = 0x7100596B
+private float des_f_duree_dialogues[5] = (2.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x0009
+object des_ao_acteur_dialog[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // flags 0x7463; _PJ_Militaire.gao = 0x7100596B
+int des_ai_son_associe[5] = (12, 0, 0, 0, 0);  // flags 0x0008
+object des_o_actor_detec1 = "_PJ_Militaire.gao";  // flags 0x695F; _PJ_Militaire.gao = 0x7100596B
+int des_i_specialFlag_test1 = 3903;  // flags 0x7375
+text des_at_lignes_texte[5] = (text(3489673345, 14), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

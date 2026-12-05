@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+int ti_int2;
+vector tv_axis;
+
+if (!i_axis_mode)
+{
+    tv_axis = OBJ_SightGet();
+}
+else
+{
+    if (i_axis_mode == 1)
+    {
+        tv_axis = OBJ_HorizonGet();
+    }
+    else
+    {
+        tv_axis = OBJ_BankingGet();
+    }
+}
+if (o_desactive && @o_desactive COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    OBJ_FlagInactiveSet(1);
+}
+COL_ColMapActivationSet(-1, 0);
+OBJ_CapaSet(0, 256);
+if (i_flag && !COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    return;
+}
+if (@"_PJ_Sally.gao" ACT_ActionGet() != 158)  // _PJ_Sally.gao = 0x71003F5A
+{
+    i_flag = 1;
+}
+else
+{
+    ti_int = @"_PJ_Sally.gao" ACT_ActionItemGet();  // _PJ_Sally.gao = 0x71003F5A
+    ti_int2 = @"_PJ_Sally.gao" ANI_CurrentFrameGet(0);  // _PJ_Sally.gao = 0x71003F5A
+    if (!@"_PJ_Sally.gao" ACT_ActionItemGet() && @"_PJ_Sally.gao" ANI_CurrentFrameGet(0) < 15)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+        {
+            COL_ColMapActivationSet(0, -1);
+            OBJ_CapaSet(256, 0);
+            if (i_flag)
+            {
+                i_flag = 0;
+                if (MATH_VecDotProduct(tv_axis, MATH_VecNormalize(@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet())) > 0)  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    @"_PJ_Sally.gao" v_fight_kick_axis = -tv_axis;  // _PJ_Sally.gao = 0x71003F5A
+                }
+                else
+                {
+                    @"_PJ_Sally.gao" v_fight_kick_axis = tv_axis;  // _PJ_Sally.gao = 0x71003F5A
+                }
+                @"_PJ_Sally.gao" f_fight_time_roulade = TIME_Get() + 10;  // _PJ_Sally.gao = 0x71003F5A
+                @"_PJ_Sally.gao" f_roulade_oriente_speed = 8.0;  // _PJ_Sally.gao = 0x71003F5A
+            }
+        }
+        else
+        {
+            @"_PJ_Sally.gao" f_fight_time_roulade = TIME_Get() - 10;  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+    else
+    {
+        @"_PJ_Sally.gao" f_fight_time_roulade = TIME_Get() - 10;  // _PJ_Sally.gao = 0x71003F5A
+    }
+}

@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+vector tv_axe;
+vector tv_orth_axe;
+vector tv_pos;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+if (WTR_Water_Height == -100000000000000.0)
+{
+    return;
+}
+i_side_index = MATH_Modulo(i_side_index + 1, 8);
+tv_axe = MATH_VecRotate(@des_plateforme OBJ_SightGet(), @des_plateforme OBJ_BankingGet(), i_side_index * 0.785398);   // gold's constant; pi/4 rounded, not the nearest float
+tv_orth_axe = MATH_VecCrossProduct(cvector(0, 0, 1), tv_axe);
+tv_pos = @des_plateforme OBJ_PosGet();
+tv_pos += tv_orth_axe * 3.5;
+if (tv_pos.z - f_plateforme_Z_offset < WTR_GetDif(tv_pos).z && TIME_Elapsed(f_time_splash, 0.1))
+{
+    f_time_splash = TIME_Get();
+    GFX_Splash = GFX_Add(13);
+    GFX_Seti(GFX_Splash, 13100, 50);
+    GFX_Seti(GFX_Splash, 13106, 50);
+    GFX_MaterialSet(GFX_Splash, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX_Splash, 13101, 0);
+    GFX_Setf(GFX_Splash, 13003, 0.15);
+    GFX_Setf(GFX_Splash, 13004, 1.5);
+    GFX_Setf(GFX_Splash, 13000, 0.0);
+    GFX_Setf(GFX_Splash, 13001, 0.0);
+    GFX_Setf(GFX_Splash, 13002, 1.0);
+    GFX_Setf(GFX_Splash, 13007, -8.0);
+    GFX_Setv(GFX_Splash, 13203, cvector(0.01, 0.01, 0.05));
+    GFX_FlagSet(GFX_Splash, 0, 1);
+    GFX_FlagSet(GFX_Splash, 2, 1);
+    GFX_Setf(GFX_Splash, 13012, 0.0);
+    GFX_Setf(GFX_Splash, 13008, 0.0001);
+    GFX_Setf(GFX_Splash, 13009, 8.0);
+    GFX_Setf(GFX_Splash, 13010, 12.0);
+    GFX_Setf(GFX_Splash, 13005, 0.05);
+    GFX_Setf(GFX_Splash, 13006, 0.1);
+    GFX_Seti(GFX_Splash, 13103, 0x80808080);
+    GFX_Seti(GFX_Splash, 13104, 1077948448);
+    GFX_Seti(GFX_Splash, 13105, 0);
+    GFX_Setv(GFX_Splash, 13204, cvector(0, 0, 0));
+    GFX_Setv(GFX_Splash, 13200, tv_pos);
+    tv_pos = cvector(0.0, 0.0, 5.0);
+    tv_point_A = cvector(0.0, 0.0, 4.0);
+    tv_point_A += tv_axe * 5.0;
+    tv_point_B = cvector(0.0, 0.0, 4.0);
+    tv_point_B += tv_orth_axe * 2.0;
+    tv_point_B -= tv_axe * 5.0;
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_Splash, 13201, tv_vol_min);
+    GFX_Setv(GFX_Splash, 13202, tv_vol_max);
+    GFX_Setv(GFX_Splash, 13207, tv_axe * 2.0);
+    GFX_Setv(GFX_Splash, 13208, tv_orth_axe * 0.5);
+    GFX_Setv(GFX_Splash, 13209, @des_plateforme OBJ_BankingGet() * 0.5);
+}

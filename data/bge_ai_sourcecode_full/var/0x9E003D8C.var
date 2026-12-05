@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 9 3 4 1 6 7 2 5 8
+
+int i_Peyj_change_status;  // flags 0x0002
+int i_Mili_change_status;  // flags 0x0002
+int i_Domz_change_status;  // flags 0x0002
+int i_XB25_change_status;  // flags 0x0002
+int i_XB26_change_status;  // flags 0x0002
+private int ai_compagnon_qui_change_de_st[5];
+int i_compagnon_status_objectif;  // flags 0x0002
+object OT_a_activer_en_attente[5];  // flags 0x0008
+object des_o_pos_reinit_perso[5];
+
+function track2 = "Zone_ChangeStatus_MultiCompagnon_zcsmc_init";  // Zone_ChangeStatus_MultiCompagnon_zcsmc_init = 0x9E003D8A

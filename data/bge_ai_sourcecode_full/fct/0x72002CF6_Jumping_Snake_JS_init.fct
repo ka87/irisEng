@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+n_net = @des_o_wp_of_net WAY_NetOfObj();
+o_current_wp = des_o_wp_of_net;
+o_next_wp = WAY_NetNextWP(n_net, o_current_wp, 3, 0);
+f_oscillation_speed = MATH_RandFloat(2, 3);
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 32768 + 16777216, 0);
+DYN_FrictionVectorSet(cvector(des_f_friction, 1, des_f_friction));
+AI_TrackCurChangeNow("Jumping_Snake_JS_comportement");  // Jumping_Snake_JS_comportement = 0x72002CF7

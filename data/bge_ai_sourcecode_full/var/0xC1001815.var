@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float sfx_SC_Intensity = 0.05999999865889549;  // flags 0xBF29
+int des_SF_a_mettre_a_1[10] = (2896, 3050, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBECD
+int des_triche_mili_status = 2;  // flags 0xBEDF
+int i_PLAN_liste_des_SF[31] = (1219, 1220, 1222, 1223, 1255, 1224, 1232, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBF33
+float sfx_SC_spectre = 0.1599999964237213;  // flags 0x3F2A
+color i_Ambiant = 0xFF2F3842;  // flags 0x3ED0
+color i_Ambiant2 = 0xFF2D3239;  // flags 0x3EE6
+float sfx_contrast = 0.6399999856948853;  // flags 0x3F35
+object o_PLAN_liste_des_zones[31] = ("DEC_1_6_arive_passerel.gao", "DEC_1_6_conduit_boss1.gao", "DEC_1_6_cercueil_part01_shw.gao", "WP_CarteChangePiece_24.gao", "LD_DEC_1_6_Vers_01_14.gao", "DEC_1_6_caissegrimp01.gao", "OBJ_Barriere_Alarme_CARRE.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3BB8; DEC_1_6_arive_passerel.gao = 0x16002A4D; DEC_1_6_conduit_boss1.gao = 0x16002A38; DEC_1_6_cercueil_part01_shw.gao = 0x8F00297A; WP_CarteChangePiece_24.gao = 0x4902660C; LD_DEC_1_6_Vers_01_14.gao = 0x02005C9E; DEC_1_6_caissegrimp01.gao = 0x16002A56; OBJ_Barriere_Alarme_CARRE.gao = 0x02005D5F
+int des_numero_de_l_entree = 10;  // flags 0x3BB8
+int sfx_SC = 1;  // flags 0x3706
+int des_triche_peyj_status = 2;  // flags 0x370A
+float sfx_brightness = 0.6200000047683716;

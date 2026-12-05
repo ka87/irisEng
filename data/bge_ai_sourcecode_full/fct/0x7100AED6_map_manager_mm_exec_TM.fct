@@ -1,0 +1,696 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (@"univers.oin" i_special_init || !@"univers.oin" i_engine_mode)  // univers.oin = 0x71003FF9
+{
+    int local_int_38[5];
+    int local_int_50[20];
+
+    @"univers.oin" E3world_ID = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+    @"univers.oin" E3world_entrance_ID = @"univers.oin" world_entrance_ID;  // univers.oin = 0x71003FF9
+    local_int_A8 = @"univers.oin" i_INV_OptionsFlags;  // univers.oin = 0x71003FF9
+    for (local_int_14 = 0; local_int_14 < 192; local_int_14++)
+    {
+        @"univers.oin" Flag_speciaux_sauve[local_int_14] = 0;  // univers.oin = 0x71003FF9
+    }
+    for (local_int_14 = 0; local_int_14 < 60; local_int_14++)
+    {
+        @"univers.oin" Special_vectors[local_int_14] = cvector(0, 0, 0);  // univers.oin = 0x71003FF9
+    }
+    local_int_24 = 0;
+    while (local_int_24 < 12)
+    {
+        local_int_14 = 0;
+        while (local_int_14 < 50)
+        {
+            @"univers.oin" objet_inventaire[local_int_24][local_int_14] = 0;  // univers.oin = 0x71003FF9
+            local_int_14++;
+        }
+        local_int_24++;
+    }
+    @"univers.oin" Perso_ID_status[8] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[8] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[8] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[8] = 20;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[0] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[0] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[0] = cvector(0, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[0] = cvector(1, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[0] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[0] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[0] = 10;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[1] = 3;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[1] = 53;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[1] = cvector(-31.4219, -3.428122, 5.9473009);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[1] = cvector(1, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[1] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[1] = 40;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[1] = 10;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[2] = 3;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[2] = 194;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[2] = cvector(122, 624, 71);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[2] = cvector(1, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[2] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[2] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[2] = 10;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[3] = 2;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[3] = -1;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[3] = cvector(-1700, -27170, 50);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[3] = cvector(1, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[3] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[3] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[3] = 10;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[4] = 2;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[4] = -1;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[4] = cvector(-1700, -27170, 50);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[4] = cvector(1, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[4] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[4] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[4] = 10;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[5] = 2;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[5] = -1;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[5] = cvector(-1700, -27170, 50);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[5] = cvector(1, 0, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[5] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[5] = 60;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[5] = 10;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[9] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[9] = 31;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[9] = cvector(107.6, 3.45, 12.73);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[9] = cvector(0, -1, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_passengers_list[9] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[9] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[9] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[9] = 30;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[10] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_world_ID[10] = 31;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_pos[10] = cvector(73, 1.46, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_sight[10] = cvector(0, -1, 0);  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_passengers_list[10] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_max[10] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_Energie_courante[10] = 80;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_inventaire_max[10] = 30;  // univers.oin = 0x71003FF9
+    @"univers.oin" deguisement_status = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" deguisement_world_ID = 5;  // univers.oin = 0x71003FF9
+    @"univers.oin" deguisement_pos = cvector(-82.98, -203.21, 5.94);  // univers.oin = 0x71003FF9
+    @"univers.oin" deguisement_sight = MATH_VecNormalize(cvector(0.36, 0.93, 0));  // univers.oin = 0x71003FF9
+    @"univers.oin" i_INV_OptionsFlags = local_int_A8;  // univers.oin = 0x71003FF9
+    if (2764 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2764);  // univers.oin = 0x71003FF9
+    }
+    @"univers.oin" objet_appareil_photo_objectif = 3;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_appareil_photo_connaiss = 3;  // univers.oin = 0x71003FF9
+    for (local_int_14 = 0; local_int_14 < 90; local_int_14++)
+    {
+        if (@"univers.oin" ai_Photos[local_int_14] != 0)  // univers.oin = 0x71003FF9
+        {
+            SAVE_PhotoDel(local_int_14);
+            @"univers.oin" ai_Photos[local_int_14] = 0;  // univers.oin = 0x71003FF9
+        }
+    }
+    @"univers.oin" objet_inventaire[8][30] = 2;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[8][27] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[8][5] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[8][34] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[10][37] = 2;  // univers.oin = 0x71003FF9
+    if (123 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 123);  // univers.oin = 0x71003FF9
+    }
+    if (123 + 1 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 123 + 1);  // univers.oin = 0x71003FF9
+    }
+    @"univers.oin" f_sally_fric = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_sally_frictotal = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_sally_nbmorts = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_Nb_Perles = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" mdisk_possessionflags = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_equipement[8][0] = 27;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_valeur1[27] = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[0][29] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[0][30] = 3;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[0][26] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[1][35] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[1][25] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[10][42] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" objet_inventaire[10][15] = 1;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_NbMails = 0;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_Hyllis_Attaques = 0;  // univers.oin = 0x71003FF9
+    local_int_C = 0;
+    while (local_int_C < 12)
+    {
+        local_int_10 = 0;
+        while (local_int_10 < 8)
+        {
+            @"univers.oin" Perso_ID_equipement[local_int_C][local_int_10] = -1;  // univers.oin = 0x71003FF9
+            local_int_10++;
+        }
+        local_int_C++;
+    }
+    @"univers.oin" Perso_ID_equipement[8][4] = 5;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_equipement[8][0] = 27;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_equipement[0][1] = 29;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_equipement[1][0] = 35;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_equipement[1][3] = 25;  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_equipement[10][1] = 42;  // univers.oin = 0x71003FF9
+    local_int_38[0] = 1;
+    local_int_38[1] = 5;
+    local_int_38[2] = 9;
+    local_int_38[3] = 21;
+    local_int_50[0] = 2;
+    local_int_50[1] = 3;
+    local_int_50[2] = 4;
+    local_int_50[3] = 6;
+    local_int_50[4] = 7;
+    local_int_50[5] = 8;
+    local_int_50[6] = 10;
+    local_int_50[7] = 11;
+    local_int_50[8] = 12;
+    local_int_50[9] = 13;
+    local_int_50[10] = 14;
+    local_int_50[11] = 16;
+    local_int_50[12] = 17;
+    local_int_50[13] = 18;
+    local_int_50[14] = 19;
+    local_int_50[15] = 20;
+    local_int_50[16] = 22;
+    local_int_50[17] = 23;
+    local_int_50[18] = 24;
+    local_int_50[19] = 26;
+    local_int_18 = 0;
+    @"univers.oin" i_num_codes = 30 - 1;  // univers.oin = 0x71003FF9
+    while (local_int_18 < @"univers.oin" i_num_codes)  // univers.oin = 0x71003FF9
+    {
+        local_int_20 = 4;
+        @"univers.oin" ai_codes[local_int_18][0] = local_int_50[MATH_RandInt(0, 20)];  // univers.oin = 0x71003FF9
+        @"univers.oin" ai_codes[local_int_18][1] = MATH_RandInt(31, 37);  // univers.oin = 0x71003FF9
+        @"univers.oin" ai_codes[local_int_18][2] = local_int_50[MATH_RandInt(0, 20)];  // univers.oin = 0x71003FF9
+        @"univers.oin" ai_codes[local_int_18][3] = MATH_RandInt(31, 37);  // univers.oin = 0x71003FF9
+        @"univers.oin" ai_codes[local_int_18][4] = 0;  // univers.oin = 0x71003FF9
+        OBJ_TextGlobalSet(0 + local_int_18, "");
+        for (local_int_2C = 0; local_int_2C < local_int_20; local_int_2C++)
+        {
+            local_int_30 = @"univers.oin" ai_codes[local_int_18][local_int_2C];  // univers.oin = 0x71003FF9
+            if (local_int_30 <= 26)
+            {
+                local_int_30 += 64;
+            }
+            else
+            {
+                local_int_30 = 48 + (local_int_30 - 27);
+            }
+            OBJ_TextGlobalCharSet(0 + local_int_18, local_int_2C, local_int_30);
+        }
+        OBJ_TextGlobalCharSet(0 + local_int_18, local_int_2C, 0);
+        local_int_18++;
+    }
+    for (local_int_14 = 0; local_int_14 < 5; local_int_14++)
+    {
+        @"univers.oin" af_record_courses_perso[local_int_14] = 1000;  // univers.oin = 0x71003FF9
+    }
+    @"univers.oin" af_record_courses[0] = 59.3;  // univers.oin = 0x71003FF9
+    @"univers.oin" af_record_courses[1] = 148;  // univers.oin = 0x71003FF9
+    @"univers.oin" af_record_courses[2] = 70.3;  // univers.oin = 0x71003FF9
+    @"univers.oin" af_record_courses[3] = 118.0;  // univers.oin = 0x71003FF9
+    @"univers.oin" tmp_save_pour_pas_killer_les_[0] = 140646;  // univers.oin = 0x71003FF9
+    if (2197 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+    }
+    if (2721 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2721);  // univers.oin = 0x71003FF9
+    }
+    if (2720 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2720);  // univers.oin = 0x71003FF9
+    }
+    if (126 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 126);  // univers.oin = 0x71003FF9
+    }
+    if (2783 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2783);  // univers.oin = 0x71003FF9
+    }
+    if (902 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 902);  // univers.oin = 0x71003FF9
+    }
+    @"univers.oin" i_get_map_id = 1;  // univers.oin = 0x71003FF9
+    local_int_10 = @"univers.oin" WORLD_Key_Map_Nbr;  // univers.oin = 0x71003FF9
+    if (!local_int_10)
+    {
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 20;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xA9003274;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 21;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268441723;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 22;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1895888098;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 23;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1895888116;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 24;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1644174535;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 25;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 889238167;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 10;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 637541670;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1200;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1258291935;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1201;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1962936272;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1202;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0x9200129E;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1203;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1493172651;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1204;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1493172751;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1206;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0x83000075;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1207;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1962941020;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1208;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1962941722;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 613;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268455046;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 614;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9008127;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 615;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100DA06;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 616;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1013E65;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 617;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9008278;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 618;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268456030;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 619;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100E184;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 620;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD90083A6;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 621;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100E439;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 622;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33573599;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 623;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268457011;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 626;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33575262;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 628;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100F737;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 629;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100F98A;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 630;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC101054A;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 999;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1577092319;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1000;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1577083675;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1001;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1577083674;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1002;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1577083679;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1003;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1577083700;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1004;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 637541670;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1101;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD0002B5B;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1102;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268441672;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1103;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC10093DE;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1104;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9006111;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1105;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD00030A8;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1106;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD00030DA;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1107;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD00030E8;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1108;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD00030F1;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1109;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD00030FA;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1110;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD0003103;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1111;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 889233827;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1112;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1224877607;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 1113;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1224906120;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 31;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD90057FD;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 32;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9005833;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 33;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268453289;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 34;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268453282;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 35;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268453542;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 49;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 536901915;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 50;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 536898454;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 51;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 536898556;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 52;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD90054D1;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 53;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xE6001FBE;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 54;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9005520;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 55;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1001814;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 56;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 536901253;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 57;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268436724;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 58;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1577059154;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 59;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 536901665;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 60;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1009E0A;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 61;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268458841;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 62;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33576177;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 63;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33576667;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 113;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9005BD6;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 114;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100201A;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 115;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33555817;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 116;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268439558;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 117;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33555820;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 118;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1009415;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 119;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9006147;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 120;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC10097D5;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 121;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268444417;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 122;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33559581;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 123;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC10099D5;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 124;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268462188;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 125;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268462189;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 90;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1644169608;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 91;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1644170032;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 92;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9007061;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 93;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1023416042;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 94;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1023416076;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 95;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1023416234;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 130;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100948D;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 131;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9005EFB;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 132;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33558829;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 133;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268443657;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 150;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268445050;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 151;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD90066FD;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 152;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1009BE5;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 153;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1009C0B;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 154;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1023428272;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 155;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33560282;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 156;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268446064;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 157;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268446231;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 158;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 889250087;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 160;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33560946;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 161;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268447602;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 72;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268446861;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 110;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100FB16;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 111;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33555646;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 74;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1008CD8;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 112;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33555649;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 77;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1962943722;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 170;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100ABB4;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 171;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33562453;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 172;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268448034;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 173;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD9006F33;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 180;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100AE8A;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 182;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC1015021;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 181;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100B7AD;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 183;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 889252403;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 190;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33563366;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 191;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268448873;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 192;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xD900738E;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 193;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268449707;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 194;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 33565011;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 195;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100B7F7;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 220;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1962947531;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 221;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1493175387;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 222;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1660957953;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 223;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1493179713;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 224;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0x83000FC8;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 225;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1241518516;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 226;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100DD6B;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 227;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xC100F3F8;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 228;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0xE8001FBA;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 229;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0x85000057;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 230;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 0x830013A3;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 233;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 1962950171;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_ID[@"univers.oin" WORLD_Key_Map_Nbr] = 235;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Key[@"univers.oin" WORLD_Key_Map_Nbr] = 268464617;  // univers.oin = 0x71003FF9
+        @"univers.oin" WORLD_Key_Map_Nbr++;  // univers.oin = 0x71003FF9
+        local_int_10 = @"univers.oin" WORLD_Key_Map_Nbr;  // univers.oin = 0x71003FF9
+    }
+    if (@"univers.oin" i_get_map_id)  // univers.oin = 0x71003FF9
+    {
+        @"univers.oin" i_get_map_id = 0;  // univers.oin = 0x71003FF9
+        @"univers.oin" world_key = -1;  // univers.oin = 0x71003FF9
+        local_int_14 = WOR_GetKey();
+        for (local_int_C = 0; local_int_C < local_int_10; local_int_C++)
+        {
+            if (@"univers.oin" WORLD_Key_Map_Key[local_int_C] == local_int_14)  // univers.oin = 0x71003FF9
+            {
+                @"univers.oin" world_ID = @"univers.oin" WORLD_Key_Map_ID[local_int_C];  // univers.oin = 0x71003FF9
+                break;
+            }
+        }
+    }
+    else
+    {
+        for (local_int_C = 0; local_int_C < local_int_10; local_int_C++)
+        {
+            if (@"univers.oin" WORLD_Key_Map_ID[local_int_C] == @"univers.oin" world_ID)  // univers.oin = 0x71003FF9
+            {
+                @"univers.oin" world_key = @"univers.oin" WORLD_Key_Map_Key[local_int_C];  // univers.oin = 0x71003FF9
+                break;
+            }
+        }
+    }
+    if (!@"univers.oin" i_special_init)  // univers.oin = 0x71003FF9
+    {
+        @"univers.oin" world_entrance_ID = des_numero_de_l_entree;  // univers.oin = 0x71003FF9
+    }
+    if (@"univers.oin" i_special_init && SL_Use_SL)  // univers.oin = 0x71003FF9
+    {
+        AI_Execute("map_manager_mm_exec_TM_SpecialLoad");  // map_manager_mm_exec_TM_SpecialLoad = 0x260007CC
+    }
+    else
+    {
+        AI_Execute("map_manager_mm_exec_TM_Editeur");  // map_manager_mm_exec_TM_Editeur = 0x260007CA
+    }
+}

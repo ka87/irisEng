@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+object des_o_missile = "DUP_Bs1_Missile.gao";  // DUP_Bs1_Missile.gao = 0x9E003677
+float des_f_timepara = 1000.0;  // flags 0x074E
+object des_o_piedd = "bs1_piedD.gao";  // bs1_piedD.gao = 0x62000D68
+int des_i_special_flag = 2033;  // flags 0x06F1
+object des_o_cuissed = "bs1_cuisseD.gao";  // bs1_cuisseD.gao = 0x62000D65
+object des_o_piedg = "bs1_piedG.gao";  // flags 0x074E; bs1_piedG.gao = 0x62000D61
+object des_o_cmap = "Camera_COL_Boss.gao";  // Camera_COL_Boss.gao = 0x10001D92
+object des_o_sphere = "bs1_sphere_ZDE.gao";  // flags 0x074E; bs1_sphere_ZDE.gao = 0x5E00036F
+float des_f_timeattend = 3.0;
+object des_o_cuisseg = "bs1_cuisseG.gao";  // flags 0x074E; bs1_cuisseG.gao = 0x62000D5F
+object des_o_sol = "DEC_1_09_solzzzz.gao";  // DEC_1_09_solzzzz.gao = 0xA9002EC8
+object des_o_faisceau = "faisceau_delamort.gao";  // flags 0x074E; faisceau_delamort.gao = 0x9E003696
+object des_o_grille1 = "etr_grille_mili01.gao";  // etr_grille_mili01.gao = 0x62000DA1
+object des_o_par_d = "Particules_D.gao";  // flags 0x074E; Particules_D.gao = 0x3D000231
+object o_gfx_mat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+object des_o_grille2 = "etr_grille_mili02.gao";  // flags 0x074E; etr_grille_mili02.gao = 0x62000DAE
+object des_o_Perle = "bs1_Perle.gao";  // bs1_Perle.gao = 0x62000DA2
+object des_o_par_g = "Particules_G.gao";  // flags 0x074E; Particules_G.gao = 0x3D000233
+text des_t_fight_militaire = text(2650800130, 0);
+object o_tgt_fight = "CAM_Tgt_Fight.gao";  // flags 0x074E; CAM_Tgt_Fight.gao = 0x5E006F6B
+object o_extremite_laser = "Boss_extremite_sound_laser.gao";  // Boss_extremite_sound_laser.gao = 0x260006DB
+float des_f_attentechute = 20.0;  // flags 0x074E
+object des_o_para = "sfx_pretre_immo.gao";  // sfx_pretre_immo.gao = 0x62000DA8
+object des_o_PUM_sphere = "OBJ_Lobotomgemme_Boss_PUM.gao";  // OBJ_Lobotomgemme_Boss_PUM.gao = 0x10002132

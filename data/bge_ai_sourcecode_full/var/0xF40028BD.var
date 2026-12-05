@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int des_i_SPFlag_associe_vrai = 3802;
+object des_o_actor_zone2 = "HLP_DansAscenseur.gao";  // HLP_DansAscenseur.gao = 0xF40028BC
+object des_ai_perso_localisation[5] = (2, 2, nobody, nobody, nobody);
+int des_ai_son_associe[5] = (2, 3, 0, 0, 0);
+object des_o_actor_detec2 = 1;
+text des_at_lignes_texte[5] = (text(3489678144, 2), text(3489678144, 3), text(0, 0), text(0, 0), text(0, 0));
+int des_i_specialFlag_test2 = 3802;

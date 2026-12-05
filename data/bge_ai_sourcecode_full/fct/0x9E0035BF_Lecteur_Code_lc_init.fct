@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CapaSet(0, 256);
+if (o_other_capa)
+{
+    @o_other_capa OBJ_CapaSet(0, 256);
+}
+OBJ_FlagsIdentitySet(32768, 0);
+des_i_distance *= des_i_distance;
+angle_de_proposition *= 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+AI_TrackCurChange("Lecteur_Code_lc_reflex");  // Lecteur_Code_lc_reflex = 0x9E0035B8

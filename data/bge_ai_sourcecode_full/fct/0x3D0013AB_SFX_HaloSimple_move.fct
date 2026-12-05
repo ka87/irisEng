@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX_Setv(i_idhalo, 21200, OBJ_PosGet());
+if (des_i_Type > 3)
+{
+    GFX_Setv(i_idhalo, 21201, OBJ_SightGet());
+}
+if (!des_i_clignote || OBJ_CapaTest(1))
+{
+    if (OBJ_CapaTest(1))
+    {
+        if (OBJ_CapaTest(2))
+        {
+            if (i_flag_play_snd == 0)
+            {
+                SND_RequestPlay(0, -1.0);
+            }
+            i_flag_play_snd = 1;
+            c_color = COLOR_Blend(c_color, des_c_color, 15.0 * TIME_GetDt());
+        }
+        else
+        {
+            i_flag_play_snd = 0;
+            c_color = COLOR_Blend(c_color, 0, 15.0 * TIME_GetDt());
+        }
+        GFX_Seti(i_idhalo, 21101, c_color);
+    }
+    return;
+}
+if (i_mode == 0)
+{
+    if (i_flag_play_snd == 0)
+    {
+        SND_RequestPlay(0, -1.0);
+    }
+    i_flag_play_snd = 1;
+    c_color = COLOR_Blend(c_color, des_c_color, des_f_speed_clignote * TIME_GetDt());
+    GFX_Seti(i_idhalo, 21101, c_color);
+}
+else
+{
+    i_flag_play_snd = 0;
+    c_color = COLOR_Blend(c_color, 0, des_f_speed_clignote * TIME_GetDt());
+    GFX_Seti(i_idhalo, 21101, c_color);
+}
+if (TIME_Elapsed(f_time_cur, des_f_freq))
+{
+    f_time_cur = TIME_Get();
+    i_mode = MATH_Modulo(i_mode + 1, 2);
+}

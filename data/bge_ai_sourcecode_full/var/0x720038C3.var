@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_texte_echec_code = 30;
+optim float des_f_altitude_stop = 700.0;
+float des_f_altitude_test = 699.0;
+object des_o_lecteur_code = "GST_Lecteur_Code.gao";  // GST_Lecteur_Code.gao = 0x720038C5

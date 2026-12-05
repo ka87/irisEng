@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("OBJ_Interrupteur_grille_3_9.gao", "LD_OBJ_lecteur_code.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_Interrupteur_grille_3_9.gao = 0xD90062DF; LD_OBJ_lecteur_code.gao = 0xD9007B98
+int des_i_type_test = 1;

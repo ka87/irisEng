@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+
+tf_coef = TIME_Get() - f_time_changement_etat / des_delai_fermeture;
+if (tf_coef >= 1.0)
+{
+    OBJ_PosSet(@des_wp_porte_ferme OBJ_PosGet());
+    OBJ_BankingGeneralSet(@des_wp_porte_ferme OBJ_SightGet(), cvector(0, 0, 1));
+    if (i_snd_instance != -1)
+    {
+        SND_Destroy(i_snd_instance);
+        i_snd_instance = -1;
+    }
+    SND_RequestPlay(3, -1.0);
+    AI_TrackCurChangeNow("Porte_Anti_Domz_PAD_mode_fermee");  // Porte_Anti_Domz_PAD_mode_fermee = 0x72005582
+}
+else
+{
+    OBJ_PosSet(MATH_VecBlend(OBJ_PosInitGet(), @des_wp_porte_ferme OBJ_PosGet(), tf_coef));
+    OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightInitGet(), @des_wp_porte_ferme OBJ_SightGet(), tf_coef), cvector(0, 0, 1));
+}

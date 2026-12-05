@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_multiplier_diff;
+float tf_multiplier_pas;
+
+if (!OBJ_CapaTest(256))
+{
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    DYN_TractionSet(cvector(0, 0, 0));
+    AI_TrackCurChangeNow("network_tracker_nt_standby");  // network_tracker_nt_standby = 0x3500ABA4
+}
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 60)
+    {
+        f_speed_multiplier = m_msg.msg_float1;
+        if (m_msg.msg_float2)
+        {
+            f_coeff = m_msg.msg_float2;
+            tf_multiplier_diff = MATH_AbsFloat(des_f_speed_multiplier - f_speed_multiplier);
+            f_coeff = tf_multiplier_diff / f_coeff / 60;
+        }
+    }
+    m_msg = MSG_Get();
+}
+if (des_f_speed_multiplier != f_speed_multiplier)
+{
+    tf_multiplier_pas = f_coeff;
+    tf_multiplier_diff = MATH_FloatLimit(f_speed_multiplier - des_f_speed_multiplier, TIME_GetDt() * 60 * -tf_multiplier_pas, TIME_GetDt() * 60 * tf_multiplier_pas);
+    des_f_speed_multiplier += tf_multiplier_diff;
+}
+v_mypos = OBJ_PosGet();
+AI_Execute("network_tracker_nt_exec_update_posM");  // network_tracker_nt_exec_update_posM = 0x3500AB9C
+AI_Execute("network_tracker_nt_exec_CalcFollowMode");  // network_tracker_nt_exec_CalcFollowMode = 0x3500AB95
+AI_Execute("network_tracker_nt_exec_track_object");  // network_tracker_nt_exec_track_object = 0x3500AB98

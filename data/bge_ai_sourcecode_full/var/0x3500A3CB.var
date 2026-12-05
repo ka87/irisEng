@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+save private int des_i_submat_halo = 2;  // flags 0x001D
+reinit private int des_i_detect_anim;  // flags 0x0027
+reinit private int des_i_decors = 1;  // flags 0x002D
+saveal private object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x0057; SFX_light&smoke.gao = 0x62000F8F
+saveal reinit private int des_i_submat = 13;  // flags 0x0077
+saveal reinit private int des_i_forcechaleur;  // flags 0x007D
+save int des_i_detect_meca;  // flags 0x009E
+reinit int des_i_forcelum;  // flags 0x00A4
+saveal int des_i_forceinerte;  // flags 0x00C8
+saveal int des_i_canreflect = 1;  // flags 0x00CE
+saveal reinit int des_i_alone = 2;  // flags 0x00F4
+reinit private optim int des_i_type = 1;  // flags 0x012B
+int des_i_forceelec;

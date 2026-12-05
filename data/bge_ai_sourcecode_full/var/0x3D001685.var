@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_wp1 = "WP_toota1.gao";  // flags 0x3EC8; WP_toota1.gao = 0x3D001687
+int des_i_etage = 1;  // flags 0x3EFE
+object des_o_wp2 = "WP_toota2.gao";  // flags 0x3EFE; WP_toota2.gao = 0x3D001688
+vector v_speed_go = cvector(0.0, 0.0, 18.0);  // flags 0x3EFE
+vector v_grav_go = cvector(0.0, 0.0, -7.0);  // flags 0x3EFE
+vector v_speed_init = cvector(0.0, 0.0, 17.0);
+vector v_grav = cvector(0.0, 0.0, -3.0);

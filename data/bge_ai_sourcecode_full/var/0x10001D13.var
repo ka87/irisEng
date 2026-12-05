@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_laser_life_time = 2.5;
+float des_f_laser_length = 10.0;
+int des_puissance = 2;
+float des_f_laser_speed = 200.0;

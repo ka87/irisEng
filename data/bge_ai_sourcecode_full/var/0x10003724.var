@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_time_on = 0.10000000149011612;  // flags 0x6973
+int des_generer_un_magnet;  // flags 0x2065
+float des_f_vala_angle = 90.0;

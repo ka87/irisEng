@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+float zoom;
+float y;
+
+f_Timer -= TIME_GetDt() * 4;
+if (f_Timer < 0)
+{
+    f_Timer = 0;
+}
+@des_o_Pelloch OBJ_MorphProgSet(2, f_Timer);
+@des_o_Icones OBJ_PosSet(v_IconePos + (f_Timer * v_IconeOffset));
+@des_o_Texte OBJ_TextPivotSet(0, cvector(0.1 + (f_Timer * 0.8), 0.45, 0));
+@des_o_Texte OBJ_TextPivotSet(1, cvector(0.53 + (f_Timer * 0.8), 0.8, 0));
+@des_o_Texte OBJ_TextPivotSet(2, cvector(0.53 + (f_Timer * 0.8), 0.8, 0));
+zoom = 1 - f_Timer * 1.2;
+@des_o_Texte OBJ_TextPivotSet(8, cvector(0.2 - zoom, 0.27, 0));
+@des_o_Texte OBJ_TextPivotSet(9, cvector(0.55 - zoom, 0.37, 0));
+@des_o_Texte OBJ_TextEffectSetf(i_RotateEffect, 1550, 1.5708 + (f_Timer * 3.141593));  // gold's constants; pi/2 and pi each rounded, not the nearest floats
+@des_o_DescBackground OBJ_PosSet(v_DescPos + (1 - f_Timer * v_DescOffset));
+@des_o_Photo OBJ_PosSet(v_PhotoPos + (1 - f_Timer * v_PhotoOffset));
+if (f_Timer == 0)
+{
+    AI_TrackCurChange("MDiskAnimaux_Loop_Grid");  // MDiskAnimaux_Loop_Grid = 0x4901F71D
+}

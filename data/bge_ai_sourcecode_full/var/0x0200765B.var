@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+float des_f_idealzangle = 0.23000000417232513;
+int des_i_calc_vis = 1;  // flags 0x07CE
+int des_i_mode = 1;
+float des_f_idealdist = 8.0;  // flags 0x07CC
+int des_ai_special_flags_off[5] = (2870, 0, 0, 0, 0);
+object des_o_actor_sight = "CAM_Plakecontre_tgt.gao";  // CAM_Plakecontre_tgt.gao = 0x0200765E
+int des_i_user_to_mario;
+object des_o_actor_followed = "CAM_Plakecontre_tgt.gao";  // CAM_Plakecontre_tgt.gao = 0x0200765E
+int des_i_cut_enter = 1;  // flags 0x4040
+int des_i_user_ctrl = 1;  // flags 0x3F80
+int des_i_user_cut = 1;

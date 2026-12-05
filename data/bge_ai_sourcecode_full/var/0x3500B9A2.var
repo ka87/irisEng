@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2253;  // flags 0xFFFF
+int des_i_cine_type = 15;  // flags 0xFFFF
+int des_i_blocage_joy = 1;  // flags 0xFFFF
+object des_o_actor_zone1 = "CINE_RENCONTRE_SPOON_01_EVENTS.gao";  // flags 0xFFFF; CINE_RENCONTRE_SPOON_01_EVENTS.gao = 0x3500B99F
+int des_i_SndMdf_Ambiance;  // flags 0xFFFF
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0xFFFF; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test1 = 2359;  // flags 0xFFFF
+int des_i_inventaire_interdit;

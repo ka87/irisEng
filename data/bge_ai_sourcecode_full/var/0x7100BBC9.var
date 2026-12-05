@@ -1,0 +1,381 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 372 model variable(s)
+
+// declaration order: 129 203 23 287 130 105 243 1 153 50 88 262 179 350 244 351 352 51 106 154 245 263 264 2 24 324 325 326 25 308 353 327 265 52 3 155 328 156 222 309 89 246 53 107 4 90 157 247 158 266 329 288 223 267 289 91 180 159 26 310 108 92 268 5 181 182 109 131 290 224 132 110 54 311 55 183 269 6 204 312 133 134 7 8 248 160 205 206 27 270 68 225 291 56 354 271 330 249 161 313 331 111 207 184 28 208 292 250 272 226 314 9 29 355 209 356 30 69 185 135 273 274 357 136 293 31 137 251 32 70 10 358 138 57 186 332 227 33 275 333 162 93 359 71 94 72 276 139 163 95 228 252 58 277 294 229 164 230 210 315 334 187 231 188 165 211 360 59 212 140 11 189 316 190 34 191 232 96 317 112 97 166 60 141 233 12 167 253 35 234 278 254 73 74 36 361 192 362 279 280 295 296 363 297 75 168 13 235 61 14 193 113 194 62 142 63 318 335 364 365 255 213 37 336 337 256 15 98 38 257 169 195 143 298 281 39 196 40 170 41 76 236 319 237 114 42 338 299 238 43 77 144 282 115 171 366 197 99 198 300 116 16 367 199 100 214 301 215 239 339 216 240 340 341 101 117 118 44 320 119 78 200 172 79 80 302 342 321 102 303 17 64 81 82 145 258 283 146 83 147 65 343 120 344 345 173 201 217 66 121 45 346 284 368 174 347 369 148 370 218 371 84 46 47 122 18 123 103 219 124 322 85 241 19 285 175 125 176 126 48 20 149 127 67 21 49 348 304 177 259 220 260 286 323 261 86 22 349 150 87 178 202 104 305 151 306 221 307 242 372 128 152
+
+int des_i_mode;  // flags 0x0002
+int des_visuel = 1;  // flags 0x0002
+float des_f_speed_medium = 25.0;
+float des_f_speed_max = 80.0;
+float des_f_dash_speed_max = 170.0;  // flags 0x0008
+float des_f_dash_speed_min = 80.0;  // flags 0x0008
+float des_f_dash_blend_speed = 10.0;  // flags 0x0008
+float des_f_dash_delay = 0.699999988079071;  // flags 0x0008
+float des_f_poids = 1.0;  // flags 0x0008
+private float f_coef_braquage;  // flags 0x0009
+private float f_friction_laterale_eau;  // flags 0x0009
+private float f_friction_laterale_sol;  // flags 0x0009
+private float f_acceleration_eau;  // flags 0x0009
+private float f_acceleration_sol;  // flags 0x0009
+network des_n_network;  // flags 0x0008
+int des_map_visible;  // flags 0x000A
+float des_f_duree_fonce = -1.0;
+object des_o_aircraft;  // flags 0x0008
+float des_f_hit_multiplifier = 1.0;  // flags 0x0008
+float des_f_dist_vision = 200.0;  // flags 0x0008
+float des_f_shoot_min_dist = 10.0;  // flags 0x0008
+float des_f_shoot_max_dist = 100.0;  // flags 0x0008
+float des_f_same_speed_dist = 20.0;  // flags 0x0008
+float des_f_shoot_delay_min = 3.0;  // flags 0x0008
+float des_f_shoot_delay_max = 3.0;  // flags 0x0008
+float des_f_shoot_freq = 0.30000001192092896;  // flags 0x0008
+int des_i_shoot_nb = 4;  // flags 0x0008
+float des_f_shoot_angle = 60.0;  // flags 0x0008
+float des_f_shoot_speed;  // flags 0x0008
+float des_f_depassement_speed = 40.0;  // flags 0x0008
+object des_o_cinetexte;
+int des_i_replique_nargue;  // flags 0x0008
+int des_i_nb_repliques_nargue;  // flags 0x0008
+int des_i_replique_abandonne;  // flags 0x0008
+int des_i_nb_repliques_abandonne;  // flags 0x0008
+int des_mode_attaque;  // flags 0x0002
+object des_o_torpille;
+object des_o_tourelle_laser;
+int i_num_entree;
+object ao_kit_entree[10];
+color des_c_halo_avant;
+color des_c_halo_arriere;
+color des_c_etincelles = 0x0082DEF7;
+private vector v_speed;
+private vector v_normalized_speed;
+private vector v_hor_speed;
+private vector v_hor_normalized_speed;
+private float f_speed;
+private float f_hor_speed;
+private float f_water_Z;
+private float f_last_valid_water_Z = -100000000376832.0;
+private float f_friction_globale_z;  // flags 0x0009
+private float f_engine_rotspeed;
+private float f_paf_rotspeed;
+private float f_sol_rotspeed;
+private float f_col_rotspeed;
+private float f_helice_G_rot_speed;
+private float f_helice_D_rot_speed;
+private float f_vitesse_max;
+private float f_external_speed;
+private float pri_f_joy_norm;
+private float f_min_rotation_factor;
+private float f_sol_resistance = 1.0;
+private float f_collision_speed;
+private float f_angle;
+private float f_sin;
+private float f_oscillation_speed = 0.7853981852531433;
+private float f_limit_speed;
+private float f_next_shoot_delay;
+private float f_houle_coef = 4.0;
+private float f_trappe_angle;
+private float f_plug_malus;
+private float f_shoot_delay;
+private float f_accostage_blend_coef;
+private float f_blend_change_normale_sol;
+private float f_moteur_angle;
+private float f_throttle;
+private float f_throttle_duree;
+private float f_base_gravity = 80.0;
+private float f_slide_coef;
+private float f_profondeur;
+private float f_courant_off_friction_coef;
+private float f_DT_modifier = 1.0;
+private float f_jump_Z_add_speed;
+private float f_time_shoot;  // flags 0x0009
+private float f_time_ray;  // flags 0x0009
+private float f_time_target_seen;  // flags 0x0009
+private float f_time_air;  // flags 0x0009
+private float f_time_water;  // flags 0x0009
+private float f_time_last_jump;  // flags 0x0009
+private float f_time_paf;
+private float f_time_ground_col;  // flags 0x0009
+private float f_time_water_col;  // flags 0x0009
+private float f_time_aircraft_vide;  // flags 0x0009
+private float f_time_culled;
+private float f_time_speed_loss;  // flags 0x0009
+private float f_time_speak;  // flags 0x0009
+private float f_time_speak_delay;  // flags 0x0009
+private float f_time_slow_speed;
+private float f_time_send_paf;
+private float f_time_aircraft_proche;
+private float f_time_bouton_gaz_released;
+private float f_time_dock_out;
+private float f_time_bip;
+private float f_time_start_mode;
+private float f_time_start_course;  // flags 0x0009
+private float f_time_gonfle_jupe;
+private float f_time_drop_drone;
+private float f_time_drop_pod;
+private float f_time_aircraft_col;
+private vector v_last_speed;  // flags 0x0009
+private vector v_engine_force;  // flags 0x0009
+private vector v_water_force;  // flags 0x0009
+private vector v_slide_force;  // flags 0x0009
+private vector v_normale_sol = cvector(0.0, 0.0, 1.0);
+private vector v_new_normale_sol = cvector(0.0, 0.0, 1.0);
+private vector v_normale_eau = cvector(0.0, 0.0, 1.0);
+private vector pri_v_joy_dir;
+private vector v_dest_pos;
+private vector v_friction;
+private vector v_joy_last_dir;
+private vector v_gravity;
+private vector v_poursuite_degagement_pos;
+private vector v_BV_size;
+private vector v_accostage_sight;
+private vector v_accostage_horizon;
+private vector v_accostage_pos;
+private int des_bouton_gaz = 7;
+private int des_bouton_saut = 2;
+private int des_bouton_use = 1;
+private int old_aircraft_status = -1;
+private int i_reflex_prio_contextuel;
+private int i_current_mode = -1;
+private int i_last_mode = -1;
+private int i_poursuite_mode;
+private int i_shoot_nb;
+private int i_nb_lock;
+private int i_snd_water = -1;  // flags 0x0009
+private float f_snd_water_volref;
+private float f_snd_water_freqref;
+private int i_snd_water_play;  // flags 0x0003
+private float f_snd_profondeur;
+private int i_snd_engine = -1;  // flags 0x0009
+private float f_freq_engine;
+private float f_snd_engine_volref;
+private int i_snd_reactor = -1;
+private int i_snd_reactor_freqref;
+private float f_snd_reactor_volref;
+private float f_time_sound_choc;  // flags 0x0009
+private int i_snd_ground = -1;  // flags 0x0009
+private float f_snd_ground_volref;
+private int i_snd_ground_freqref;
+private int i_snd_ground_matiere_old = -1;
+private int i_snd_ground_matiere = -1;
+private int i_snd_frottement = -1;
+private int i_snd_frottement_freqref;
+private float f_ratio_speed = 1.0;  // flags 0x0009
+float des_f_freq_max = 35000.0;
+float des_f_freq_min = 16000.0;
+int i_freq;
+float des_f_temps_accel_max = 0.6000000238418579;
+float des_frotte_coef = 1.0;
+float f_compteur_air;
+private float f_sound_course_coef = 1.0;
+private int i_snd_flamme = -1;
+private float f_shoot_vol = 1.0;
+private int GFX_Halo_Laser = -1;
+private int GFX_Halo_Tab[6];
+private vector v_GFX_wind;
+private int i_flag_in_water;  // flags 0x0009
+private float i_flag_in_water_old;  // flags 0x0009
+private int i_flag_in_air;  // flags 0x0009
+private int i_flag_on_ground;  // flags 0x0009
+private int i_flag_accostage_done;  // flags 0x0009
+private int i_flag_debarquement_done;  // flags 0x0009
+private int i_flag_ES;  // flags 0x0009
+private int i_flag_shoot;  // flags 0x0009
+private int i_flag_jump_embeded;  // flags 0x0009
+private int i_flag_lock_embeded;  // flags 0x0009
+private int i_flag_engine_upgraded;  // flags 0x0009
+private int i_flag_jump_allowed;  // flags 0x0009
+private int i_flag_jump_ready;  // flags 0x0009
+private int i_flag_gen_cam_allowed;  // flags 0x0009
+private int i_flag_en_deplacement;  // flags 0x0009
+private int i_flag_perso_on_aircraft;  // flags 0x0009
+private int i_flag_paf;  // flags 0x0009
+private int i_flag_paf_aircraft;  // flags 0x0009
+private int i_flag_vue_interne;  // flags 0x0009
+private int i_flag_abandon = 1;  // flags 0x0009
+private int i_flag_phare_allume;  // flags 0x0009
+private int i_flag_courant_ok = 1;  // flags 0x0009
+private int i_flag_engine_on;  // flags 0x0009
+private int i_flag_force_phares;  // flags 0x0009
+private int i_flag_accostage_zone;  // flags 0x0009
+private int i_flag_largue_mine;  // flags 0x0009
+private int i_flag_external_orientation;  // flags 0x0009
+private int i_flag_full_throttle;  // flags 0x0009
+private int i_flag_jump;  // flags 0x0009
+private int i_flag_in_water_jump;
+private int i_flag_presque_mort;  // flags 0x0009
+private int i_flag_force_speed_cam;  // flags 0x0009
+private int i_flag_real_water;  // flags 0x0009
+private int i_flag_freine;  // flags 0x0009
+private int i_flag_slide;  // flags 0x0009
+private int i_flag_dont_turn;
+private int i_flag_dash_allowed;
+private int i_flag_shoot_allowed;
+private int i_flag_paf_this_trame;
+private int i_flag_water_secto;
+private int i_camera_mode;
+private int i_last_camera_mode;
+private int i_cam_course_flag_cut;
+private float f_cam_course_rot_sign;
+private float f_cam_courrse_start_time = -100000000376832.0;
+private float f_time_paf_cam;
+private float f_time_big_impact;
+private vector v_cam_paf_axis;
+private object o_seen_object;  // flags 0x0009
+private object o_enterprise;
+private object o_paf_flash_effect;
+private object o_trappe;  // flags 0x0009
+private object o_visual;  // flags 0x0009
+private object o_helice_G;
+private object o_helice_D;
+private object o_interieur;
+private object o_trappe_interieur;
+private object o_jupe;
+private object o_moteur_G;
+private object o_moteur_D;
+private object o_wp_target;
+private object o_first_wp;
+private object o_prev_wp;
+private object o_next_wp;
+private object o_rescue_wp;
+private object o_course_manager;
+private int i_nbr_de_tour;  // flags 0x0009
+private int i_nbr_de_checkpoint = -1;  // flags 0x0009
+private int i_nbr_de_checkpoint_save;  // flags 0x0009
+private float f_dist_to_next_wp;  // flags 0x0009
+private message m_mes;
+private message m_shoot_msg;
+private object o_perso_accostage;
+private object o_colmap_sup;
+private object o_companion;
+private int i_phase_companion;
+private int i_companion_id;
+private int nbr_of_actor_on_air;
+private float f_time_send_vala;
+private int i_nb_companion_out;
+private int i_cheat_status;
+private object ao_pod[5];
+private int i_pod_nb;
+private int i_gen_pod;  // flags 0x0009
+private object o_materia;
+private int i_pod_type;
+private int f_pod_energie_a_reparer;
+private float f_time_clignoting;
+private float f_delai_clignoting;
+private int i_nb_clignoting;
+private float f_scale_clignoting;
+private int GFX_Halo_collision = -1;
+private vector v_collide_point;
+private vector v_normale_wall;
+private float f_time_wall_col;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_jupe_angle;
+private float f_visual_Z;
+private int GFX_Airtrace = -1;
+private int i_flag_trace_on;  // flags 0x0009
+private float LForce_Jet_UP;
+private float RForce_Jet_UP;
+private float LForce_Jet_SIDE;
+private float RForce_Jet_SIDE;
+private color c_water_color;
+private float f_profondeur_coef;
+private float WaterZ;
+private object ao_plug_wp[5];
+private int ai_GFX_flamme[5];
+private int ai_GFX_fumee[5];
+private float af_time_smoke[5];
+private float af_time_water_smoke[5];
+private float f_time_change_dir[5];
+private float f_delai_change_dir[5];
+private vector v_GFX_pos[5];
+private float f_GFX_speed_coef;
+private float f_accelerateur;
+private float f_time_vroom;
+private float f_delai_vroom;
+private int i_flag_vroom;
+private float f_time_loop;
+private float f_X_angle;
+private float f_Y_angle;
+private float f_Z_angle;
+private int i_X_angle_sign;
+private int i_Y_angle_sign;
+private float f_sign_malus_dir;
+private float f_time_malus_dir;
+private float f_delay_malus_dir;
+private float f_malus_dir;
+private float f_malus_speed;
+private int i_flag_teuf_teuf;
+private int i_flag_force_flash;
+private int i_flag_en_panne;
+private int GFX_Engine_Smoke = -1;
+private int GFX_Flash = -1;
+private int GFX_Flash_2 = -1;
+private float f_time_GFX_Engine_Smoke;
+private float f_time_GFX_Flash;
+private int i_flag_dash;
+private int i_flag_virtual_dash;
+private int GFX_Boost_G = -1;
+private int GFX_Boost_D = -1;
+private float f_time_dash = -100000000376832.0;
+private float f_dash_speed;
+private float f_dash_speed_min;
+private float f_corde_length;
+private float f_corde_tension;
+private float f_time_contact_visuel;
+private float f_time_release;
+private float f_time_corde_cam;
+private vector v_corde_force;
+private vector v_corde_pos;
+private vector v_attache_pos;
+private vector v_axe_corde;
+private object o_perso_ventoused;
+private vector v_corde_offset;
+private float f_cabrage;
+private float f_axe_speed;
+private float f_last_axe_speed;
+private int i_flag_mode_cine;
+private vector v_cine_friction_water;
+private vector v_cine_friction_ground;
+private float f_cine_throttle;
+private float f_cine_gaz;
+private float f_time_lock;
+private int i_target_max_nb = 3;
+private int i_missile_nb = 3;
+private int ai_free_space_index[20];
+private object o_locking_target;
+private object ao_missiles[20];
+object des_o_SimpleShoot;
+private int i_target_index;
+private float af_time_contact_visuel[20];
+private float f_time_contextuel_release;
+private int GFX_Poussiere = -1;
+private int i_mode_saut;
+private float f_z_tgt = 4.0;
+private float f_z_air = 6.0;
+private float f_time_saut;
+private float f_time_derniere_perte_denergi;
+private int i_flag_init_visual_rot;
+private float f_paf_rot_side;
+private float f_paf_rot_speed;
+private float f_paf_rot_angle;
+private float f_paf_rot_dec_angle;
+private float f_paf_rot_dec_delay;
+private float f_paf_rot_dec_time;
+private float f_paf_rot_dec_speed;
+private float f_paf_rot_dec_angle_compl;
+private float f_time_display_text;
+private float f_delay_display_text;
+private int i_next_txt_index = -1;
+private float f_real_profondeur;
+private float f_visual_Z_offset_min;
+private vector v_last_water_collide_pos = cvector(0.0, 0.0, -100000000000000.0);
+private vector v_last_water_real_pos;
+private int i_flag_dash_gravity;
+private int i_block_accel;
+private vector v_orientation_dir;
+private int i_flag_course_rewarder;
+private int i_disable_save_ON;  // flags 0x0003
+
+function track2 = "aircraft_air_init";  // aircraft_air_init = 0x7100BBCA

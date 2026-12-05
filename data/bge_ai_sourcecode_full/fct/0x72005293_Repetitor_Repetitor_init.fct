@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+DYN_On();
+v_dest_pos = OBJ_PosGet();
+v_dest_pos += OBJ_SightGet() * des_f_length;
+if (OBJ_FlagsIdentityTest(131072))
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos -= OBJ_SightGet() * des_f_length;
+    OBJ_PosSet(tv_pos);
+    AI_TrackCurChangeNow("Repetitor_Repetitor_comportement");  // Repetitor_Repetitor_comportement = 0x72005294
+}
+else
+{
+    o_copy = OBJ_Duplicate(OBJ_PosGet());
+    @o_copy g_object_1C = OBJ_Me();  // offset 28 on the duplicate's own model, which a model-variable receiver cannot name
+    o_copy = 0;
+    AI_TrackCurChange("Repetitor_Repetitor_comportement");
+}

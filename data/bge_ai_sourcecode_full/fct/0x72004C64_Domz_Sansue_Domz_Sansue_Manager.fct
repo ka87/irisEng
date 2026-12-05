@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_val;
+object to_dup;
+message m_msg;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    f_time_start_mode = TIME_Get();
+}
+if (2718 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+if (!TIME_Elapsed(f_time_start_mode, 4.0))
+{
+    return;
+}
+o_main_actor = AI_MainActorGet(0);
+if (!o_main_actor)
+{
+    return;
+}
+AI_Execute("Domz_Sansue_Domz_Sansue_exec_get_target");  // Domz_Sansue_Domz_Sansue_exec_get_target = 0x720051D4
+if (o_aircraft)
+{
+    @"GST_Global.gao" i_Domz_Attack_Boat_Shoot_NB = 0;  // GST_Global.gao = 0x710047BC
+    f_time_start_attaque = TIME_Get();
+    to_dup = OBJ_Duplicate(OBJ_PosGet());
+    @to_dup o_aircraft = o_aircraft;
+    @to_dup OBJ_FlagInvisibleSet(1);
+    OBJ_Reinit(1);
+    OBJ_FlagInactiveSet(1);
+}

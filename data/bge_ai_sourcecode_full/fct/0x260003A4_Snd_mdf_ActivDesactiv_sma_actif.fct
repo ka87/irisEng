@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+
+ti_loop = 0;
+while (ti_loop < 4)
+{
+    if (i_mdf[ti_loop] == -1)
+    {
+        break;
+    }
+    else
+    {
+        if (i_mdf[ti_loop] == 1)
+        {
+            @o_mdf[ti_loop] SND_MdFPlay(ti_loop);
+        }
+        else
+        {
+            @o_mdf[ti_loop] SND_MdFStop(ti_loop);
+        }
+    }
+    ti_loop++;
+}
+meta (@o_perso_a_tester OBJ_FlagsStatusGet() & 1)
+{
+}
+AI_TrackCurChangeNow("Snd_mdf_ActivDesactiv_sma_inactif");   // Snd_mdf_ActivDesactiv_sma_inactif = 0x260003A5

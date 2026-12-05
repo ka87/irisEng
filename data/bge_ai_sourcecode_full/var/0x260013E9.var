@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object o_caisse_a_livrer = "DUP_Caisse_Livreur.gao";  // flags 0xFC78; DUP_Caisse_Livreur.gao = 0x260013F0
+int i_occupation_type[30] = (3, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFC78
+int des_i_animaux = 46;  // flags 0xFC78
+int i_occupation_flags[30] = (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFC78
+network n_occupation_network = "waylink_Net_Pass_009.gao";  // flags 0xFC78; waylink_Net_Pass_009.gao = 0x26000A4C
+int des_i_type_acteur = 1;  // flags 0xFC78
+object o_occupation_pos[30] = ("Net_Pass_ExitTheMap2.gao", "Net_Pass_011.gao", "Net_Pass_ExitTheMap2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFC78; Net_Pass_ExitTheMap2.gao = 0xC100B928; Net_Pass_011.gao = 0x260013E7
+float f_occupation_hour[30] = (9.0, 15.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0xFC78
+int i_perso_foule_id = 6;

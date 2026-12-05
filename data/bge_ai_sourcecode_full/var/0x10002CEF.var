@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit object des_sally = "_PJ_Sally.gao";  // flags 0x0072; _PJ_Sally.gao = 0x71003F5A
+vector des_offset_militaire = cvector(0.0, -1.5, 0.0);  // flags 0x6574
+int des_mode_checkpoint = 1;  // flags 0x5F6F
+object des_pos_camera = "CAM_Sortie_Abattoir_Quai.gao";  // flags 0x5F73; CAM_Sortie_Abattoir_Quai.gao = 0x10001C81
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+vector des_offset_peyj = cvector(0.0, 1.5, 0.0);  // flags 0x7375
+int des_numero_de_l_entree = 5;
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x5F69; _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x7463; _PJ_Sally.gao = 0x71003F5A
+object des_pos_aircraft = "DOCK_ES_117_3.gao";  // DOCK_ES_117_3.gao = 0x100010D1

@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (i_SF_Stop > 0)
+{
+    if (i_SF_Stop >= 10000)
+    {
+        ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Stop - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Stop);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf || (o_capa && @o_capa OBJ_CapaTest(256)))
+{
+    SND_MdFStop(0);
+    TIME_Wait(15);
+    OBJ_Destroy();
+}
+if (i_SF > 0)
+{
+    if (i_SF >= 10000)
+    {
+        ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf || !i_SF)
+{
+    f_time_start = TIME_Get();
+    AI_TrackCurChangeNow("SND_SFnDELAY_sfd_go");  // SND_SFnDELAY_sfd_go = 0x320000BB
+}

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+int des_i_submat = 4;
+int f_freq_additionnelle_pour_dep = -500;
+int des_i_numdest = 1;
+int des_i_forceinerte = 2;
+int des_i_generator = 1;
+int des_i_specialflag = 2064;  // flags 0x41C8
+int des_i_canreflect = 1;
+int des_mouvement = 1;  // flags 0x3F80
+int des_i_alone = 3;
+int des_i_type = 1;
+object des_ao_dest[20] = ("OBJ_Generateur02_SFX.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_Generateur02_SFX.gao = 0x020005AD
+int des_i_spark = 2;

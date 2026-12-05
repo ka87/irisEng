@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0xAD52; _PJ_Sally.gao = 0x71003F5A
+int i_play_snk_recup_disk = 1;
+object des_mode_mdisk_regarde_la = "INFO_Console.gao";  // flags 0x3F80; INFO_Console.gao = 0x020003F2
+int des_Carte_Etage = 4;
+object des_pos_sally = "ES_10-0-MDisk_SallyPos.gao";  // ES_10-0-MDisk_SallyPos.gao = 0x26000601
+int i_play_snk_insert_disk;  // flags 0xAD52
+int des_mode_mdisk = 1;
+object des_mode_mdisk_put_here = "ES_10-0-MDisk_PutHere.gao";  // ES_10-0-MDisk_PutHere.gao = 0x7100E633

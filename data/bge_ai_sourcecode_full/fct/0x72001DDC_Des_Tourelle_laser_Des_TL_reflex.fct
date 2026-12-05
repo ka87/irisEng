@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_target = AI_MainActorGet(0);
+if (o_target == "_PJ_Aircraft.gao")  // _PJ_Aircraft.gao = 0x7100BBDC
+{
+    i_target_type = 0;
+}
+else
+{
+    if (o_target == "_PJ_Enterprise.gao")  // _PJ_Enterprise.gao = 0x71003F3E
+    {
+        i_target_type = 1;
+    }
+}
+v_me_to_target = @o_target OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetNormalize(v_me_to_target);
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 37)
+    {
+        des_i_resistance -= m_msg.msg_float1;
+        if (des_i_resistance <= 0)
+        {
+            AI_TrackChange(1, "Des_Tourelle_laser_Des_TL_mode_explosion");  // Des_Tourelle_laser_Des_TL_mode_explosion = 0x72001E0A
+        }
+    }
+    m_msg = MSG_Get();
+}

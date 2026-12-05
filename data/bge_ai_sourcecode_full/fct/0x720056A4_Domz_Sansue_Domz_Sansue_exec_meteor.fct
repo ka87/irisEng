@@ -1,0 +1,120 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_main;
+object to_camera;
+object to_obj1;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+vector tv_pos;
+int i;
+int ti_val;
+vector tv_speed;
+float tf_norm;
+float tf_rot_speed;
+float tf_coef;
+
+to_main = AI_MainActorGet(0);
+to_camera = VIEW_GetObject(0);
+tf_rot_speed = @to_main g_float_118;
+ti_val = 1;
+if (i_current_mode == 4)
+{
+    ti_val = 0;
+}
+else
+{
+    if (i_current_mode == 5)
+    {
+        ti_val = 0;
+    }
+}
+if (ti_val && (i_nummeteor != 20 && TIME_Elapsed(f_time_gener, f_rand_gener)))
+{
+    f_time_gener = TIME_Get();
+    to_obj = @des_o_meteor OBJ_Duplicate(OBJ_PosGet());
+    @to_obj OBJ_CapaSet(256, 0);
+    if (i_current_mode == 3)
+    {
+        f_rand_gener = MATH_RandFloat(0.25, 0.5);
+        tv_temp = @des_spirale OBJ_PosGet();
+        tv_temp -= @des_spirale OBJ_HorizonGet() * MATH_RandFloat(100.0, 200.0);
+        tv_temp -= @des_spirale OBJ_SightGet() * MATH_RandFloat(300.0, 400.0);
+        tv_temp += @des_spirale OBJ_BankingGet() * 1200.0;
+        @to_obj OBJ_PosSet(tv_temp);
+        tv_temp = MATH_VecBlendRotate(@des_spirale OBJ_BankingGet(), MATH_VecNormalize(tv_temp - @to_main OBJ_PosGet()), MATH_RandFloat(0.0, 1.0));
+        tv_temp *= MATH_RandFloat(-800.0, -600.0);
+        tv_temp.x += MATH_RandFloat(-200.0, 200.0);
+        tv_temp.y += MATH_RandFloat(-200.0, 200.0);
+        v_speed[i_nummeteor] = tv_temp;
+        @to_obj OBJ_SightSet(tv_temp);
+        @to_obj OBJ_ZoomSet(30.0);
+    }
+    else
+    {
+        f_rand_gener = MATH_RandFloat(0.75, 1.5);
+        tf_coef = MATH_FloatMax(MATH_VecDotProduct(@to_main DYN_SpeedGetVector(), @to_camera OBJ_SightGet()) * 4.0, 300.0);
+        tv_temp = @to_main OBJ_PosGet();
+        tv_temp += @to_camera OBJ_SightGet() * tf_coef;
+        tv_temp += @to_camera OBJ_HorizonGet() * (MATH_FloatSign(MATH_RandFloat(-1.0, 1.0)) * MATH_RandFloat(50.0, 150.0));
+        tv_temp.z = 200.0;
+        @to_obj OBJ_PosSet(tv_temp);
+        tv_temp.x = MATH_RandFloat(-100.0, 100.0);
+        tv_temp.y = MATH_RandFloat(-100.0, 100.0);
+        tv_temp.z = MATH_RandFloat(-400.0, -300.0);
+        v_speed[i_nummeteor] = tv_temp;
+        @to_obj OBJ_SightSet(tv_temp);
+    }
+    o_lst_meteor[i_nummeteor] = to_obj;
+    i_snd_loop_meteor[i_nummeteor] = @des_snd_bank SND_Request(0, 402653184 + 4096);
+    f_freq_loop = SND_FreqGet(i_snd_loop_meteor[i_nummeteor]);
+    @to_obj SND_PlayLooped(i_snd_loop_meteor[i_nummeteor]);
+    i_nummeteor++;
+}
+for (i = 0; i < i_nummeteor; i++)
+{
+    to_obj = o_lst_meteor[i];
+    if (!@to_obj OBJ_CapaTest(2048))
+    {
+        tv_speed = v_speed[i] * TIME_GetDt();
+        tv_pos = @to_obj OBJ_PosGet() + tv_speed;
+        @to_obj OBJ_PosSet(tv_pos);
+        if (tv_pos.z < 0.0)
+        {
+            @to_obj OBJ_CapaSet(0, 256);
+            @to_obj OBJ_CapaSet(2048, 0);
+            tv_pos.z = 0.0;
+            to_obj1 = @des_o_paf OBJ_Duplicate(tv_pos);
+            @to_obj1 g_object_C = des_snd_bank;
+            to_obj1 = @des_o_plouf OBJ_Duplicate(tv_pos);
+            @to_obj1 OBJ_MorphProgSet(0, 1);
+            @to_obj1 OBJ_ZoomSet(MATH_RandInt(2, 4));
+            tv_pos.z = -1;
+            @to_obj1 OBJ_PosSet(tv_pos);
+            to_obj1 = @des_o_plouf OBJ_Duplicate(tv_pos);
+            @to_obj1 OBJ_MorphProgSet(0, 1);
+            @to_obj1 OBJ_ZoomSet(MATH_RandInt(1, 3));
+            tv_pos.z = -1;
+            @to_obj1 OBJ_PosSet(tv_pos);
+            tv_pos.z = 0.0;
+            @to_obj OBJ_PosSet(tv_pos);
+        }
+    }
+    else
+    {
+        if (@to_obj OBJ_CapaTest(4096))
+        {
+            SND_Destroy(i_snd_loop_meteor[i]);
+            i_snd_loop_meteor[i] = -1;
+            @to_obj OBJ_Destroy();
+            o_lst_meteor[i] = o_lst_meteor[i_nummeteor - 1];
+            v_speed[i] = v_speed[i_nummeteor - 1];
+            i_snd_loop_meteor[i] = i_snd_loop_meteor[i_nummeteor - 1];
+            i_nummeteor--;
+            i--;
+        }
+    }
+}

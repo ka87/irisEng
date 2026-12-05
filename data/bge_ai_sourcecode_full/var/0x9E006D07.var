@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_capa_switch = "OBJ_Asc_PlateForme.gao";  // OBJ_Asc_PlateForme.gao = 0xA90021C5
+int nb_cases_x = 2;
+int i_capa_a_tester = 32768;
+int nb_cases_y = 1;
+int SF_activation = 12014;

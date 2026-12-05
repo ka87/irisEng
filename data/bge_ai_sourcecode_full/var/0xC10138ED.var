@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0xC000; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_2_POS_HH.gao";  // flags 0x41A6; ES_2_POS_HH.gao = 0x0200740D
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3F80; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_sortie_ = "ES_170_2_sat_lune_sortie_target.gao";  // flags 0x4116; ES_170_2_sat_lune_sortie_target.gao = 0xC10138EF
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x41A6; _PJ_Enterprise.gao = 0x71003F3E
+vector des_offset_militaire;
+int des_Carte_Etage = 4;  // flags 0x4172
+int des_entree_cine_auto;  // flags 0x41A6
+object des_pos_camera = "CAM_ES2_entree.gao";  // flags 0x40B1; CAM_ES2_entree.gao = 0xC1013923
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x4172; _PJ_Militaire.gao = 0x7100596B
+vector des_offset_peyj;  // flags 0x41A6
+object des_pos_enterprise = "POS_enterprise_triche.gao";  // flags 0x3F80; POS_enterprise_triche.gao = 0xC100ABCA
+int des_numero_de_l_entree = 2;  // flags 0x406D
+object des_pos_sally = "ES_2_POS_Jade.gao";  // flags 0x4116; ES_2_POS_Jade.gao = 0x0200740C
+object des_pos_peyj = "ES_2_POS_Peyj.gao";  // flags 0xC1F3; ES_2_POS_Peyj.gao = 0x0200740E
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x406D; _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 2;  // flags 0x4116
+object des_o_perso_detect = "OBJ_ascenseur_sat_lune.gao";  // flags 0x3D2D; OBJ_ascenseur_sat_lune.gao = 0x02001F64
+int i_Collision_Pivot = 1;  // flags 0x4116
+float des_distance_je_change_de_map = 10.0;  // flags 0x41A6
+int des_vers_map_numero = 192;

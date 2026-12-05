@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_auto = 1;  // flags 0x3F00
+object des_o_transfert_PafUniv = "OBJ_1_00_grill_barreau_PUM.gao";  // flags 0x3F00; OBJ_1_00_grill_barreau_PUM.gao = 0x26000720
+float des_f_agit_distmax = 0.6000000238418579;  // flags 0x3F00
+object des_o_target = "OBJ_1_00_grill_barreau_ValaPey'j.gao";  // flags 0x3F00; OBJ_1_00_grill_barreau_ValaPey'j.gao = 0x020002F1
+float des_f_vala_angle = 70.0;  // flags 0x3F00
+int des_i_action_type_peyj = 4;  // flags 0x3F00
+int des_i_acteur_choix = 1;
+object o_vala_visee = "OBJ_1_00_grill_barreau_ValaPey'j.gao";  // OBJ_1_00_grill_barreau_ValaPey'j.gao = 0x020002F1

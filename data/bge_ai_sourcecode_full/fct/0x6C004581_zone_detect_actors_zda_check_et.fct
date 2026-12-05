@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_father;
+
+if (i_test_hierarchy)
+{
+    to_father = OBJ_HierarchyGet();
+    if (!to_father)
+    {
+        to_father = OBJ_Me();
+    }
+}
+else
+{
+    to_father = OBJ_Me();
+}
+if (des_o_actor_1)
+{
+    if (!@to_father COL_BVObjectObject(des_o_actor_1) && !i_pivot || (!@to_father COL_BV_PivotCollide(des_o_actor_1) && i_pivot))
+    {
+        if (des_f_deplacement_dist)
+        {
+            OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), OBJ_PosInitGet(), des_f_speed * TIME_GetDt()));
+            if (OBJ_CapaTest(256))
+            {
+                SND_RequestPlay(1, -1);
+            }
+        }
+        OBJ_CapaSet(0, 256);
+        return;
+    }
+}
+if (des_o_actor_2)
+{
+    if (!@to_father COL_BVObjectObject(des_o_actor_2) && !i_pivot || (!@to_father COL_BV_PivotCollide(des_o_actor_2) && i_pivot))
+    {
+        if (des_f_deplacement_dist)
+        {
+            OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), OBJ_PosInitGet(), des_f_speed * TIME_GetDt()));
+            if (OBJ_CapaTest(256))
+            {
+                SND_RequestPlay(1, -1);
+            }
+        }
+        OBJ_CapaSet(0, 256);
+        return;
+    }
+}
+if (des_o_actor_3)
+{
+    if (!@to_father COL_BVObjectObject(des_o_actor_3) && !i_pivot || (!@to_father COL_BV_PivotCollide(des_o_actor_3) && i_pivot))
+    {
+        if (des_f_deplacement_dist)
+        {
+            OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), OBJ_PosInitGet(), des_f_speed * TIME_GetDt()));
+            if (OBJ_CapaTest(256))
+            {
+                SND_RequestPlay(1, -1);
+            }
+        }
+        OBJ_CapaSet(0, 256);
+        return;
+    }
+}
+if (des_f_deplacement_dist)
+{
+    OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), OBJ_PosInitGet() + cvector(0.0, 0.0, des_f_deplacement_dist), des_f_speed * TIME_GetDt()));
+    if (!OBJ_CapaTest(256))
+    {
+        SND_RequestPlay(0, -1);
+    }
+}
+OBJ_CapaSet(256, 0);
+if (des_o_colmap)
+{
+    @des_o_colmap COL_ColMapActivationSet(-1, 0);
+}
+if (i_desactive_after)
+{
+    OBJ_FlagInactiveSet(1);
+}

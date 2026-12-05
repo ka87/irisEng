@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_viseur = ANI_CanalObjectGet(1);
+o_bras = ANI_CanalObjectGet(2);
+o_canon = ANI_CanalObjectGet(3);
+o_helice = ANI_CanalObjectGet(0);
+OBJ_ZoomSet(des_zoom);
+OBJ_BankingGeneralSet(OBJ_SightGet(), cvector(0, 0, 1));
+@des_o_capa_actor OBJ_CustomBitsSet(0, 65280);
+if (des_zoom == 0.12)
+{
+    f_ratio = 1.0;
+}
+else
+{
+    f_ratio = des_zoom / 0.12;
+}
+v_start_pos = OBJ_PosGet();
+f_dest_Z = v_start_pos.z;
+des_oscillation *= 0.5;
+f_angle = MATH_RandFloat(0.0, 6.283185);  // gold's constant; 2*pi rounded, not the nearest float
+f_time_start = TIME_Get();
+o_sally_head = @"_PJ_Sally.gao" ANI_CanalObjectGet(1);  // _PJ_Sally.gao = 0x71003F5A
+AI_TrackCurChange("Tourelle_Anti_Personnel_TAP_comportement");  // Tourelle_Anti_Personnel_TAP_comportement = 0x72005080

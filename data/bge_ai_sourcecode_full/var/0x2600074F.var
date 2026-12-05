@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_acteur_actif = "OBJ_Tete_generat_aimant.gao";  // flags 0x6527; OBJ_Tete_generat_aimant.gao = 0x160024D5
+float i_sound_vol_min = 0.20000000298023224;  // flags 0x554F
+float f_delai_min = 0.699999988079071;  // flags 0x20E9
+float i_sound_vol_max = 0.20000000298023224;  // flags 0x656C
+int i_col_bv = 1;  // flags 0x6769
+float f_delai_max = 1.5;

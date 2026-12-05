@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object ao_line[5] = ("GST_Affichage_Record_L0.gao", "GST_Affichage_Record_L1.gao", "GST_Affichage_Record_L2.gao", nobody, nobody);  // GST_Affichage_Record_L0.gao = 0x9E00776D; GST_Affichage_Record_L1.gao = 0x9E00775F; GST_Affichage_Record_L2.gao = 0x9E007770

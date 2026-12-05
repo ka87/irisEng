@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_after = 0;
+f_transparency_coef += TIME_GetDt() * 0.9;
+if (f_transparency_coef >= 1)
+{
+    OBJ_Destroy();
+}
+OBJ_RotateLocalZ(TIME_GetDt() * 3);
+OBJ_PosSet(OBJ_PosGet() + (OBJ_BankingGet() * (TIME_GetDt() * 0.5)));
+f_size_current = MATH_FloatBlend(f_size_current, f_size_target, 8 * TIME_GetDt());
+OBJ_MorphFactorSet(0, f_size_current);

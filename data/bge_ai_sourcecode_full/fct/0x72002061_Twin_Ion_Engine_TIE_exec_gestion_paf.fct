@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sender;
+vector tv_speed;
+vector tv_paf_speed;
+float tf_dot_product;
+int ti_paf_inerte;
+int ti_paf_elec;
+int ti_paf_chaleur;
+
+to_sender = m_msg.msg_sender;
+ti_paf_inerte = m_msg.msg_int1 & 7;
+ti_paf_chaleur = m_msg.msg_int1 & 96;
+ti_paf_elec = m_msg.msg_int1 & 24;
+f_time_paf = TIME_Get();
+i_flag_retour = 0;
+i_energie -= m_msg.msg_float1;
+if (i_energie <= 0)
+{
+    i_energie = 0;
+}
+if (des_type)
+{
+    AI_TrackChange(1, "Twin_Ion_Engine_TIE_mode_meurt");  // Twin_Ion_Engine_TIE_mode_meurt = 0x7200207A
+}
+tv_paf_speed = m_msg.msg_vec1;
+MATH_VecSetNormalize(tv_paf_speed);
+tv_paf_speed *= 100;
+if (ti_paf_inerte)
+{
+    tv_speed = DYN_SpeedGetVector();
+    DYN_SpeedSetVector(tv_speed + (tv_paf_speed * ti_paf_inerte));
+}
+tf_dot_product = MATH_VecDotProduct(tv_paf_speed, OBJ_HorizonGet());
+f_paf_roulis_sens = MATH_FloatSign(tf_dot_product);
+f_coef_lacet += ti_paf_inerte * 0.2 * f_paf_roulis_sens;
+f_coef_tangage_cible = MATH_FloatSign(MATH_VecDotProduct(tv_paf_speed, v_vert_banking)) * 0.6;
+local_object_2C = @"SFX_explosion.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+local_message_30.msg_id = 1;
+local_message_30.msg_int1 = 22;
+local_message_30.msg_float1 = 5;
+local_message_30.msg_float2 = 1;
+local_message_30.msg_vec1 = cvector(1, 0, 1);
+@local_object_2C MSG_Send(local_message_30);

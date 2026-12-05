@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_triche_mili_status = 3;  // flags 0xFFFF
+int i_PLAN_liste_des_SF[31] = (1233, 1234, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFFFF
+color i_Ambiant = 0xFF4D431F;  // flags 0xFFFF
+color i_Ambiant2 = 0xFF615426;  // flags 0xFFFF
+object des_triche_mili_position = "start_mil.gao";  // flags 0xFFFF; start_mil.gao = 0x5E005F96
+int i_use_music_fight_manager;  // flags 0xFFFF
+object o_PLAN_liste_des_zones[31] = ("DEC_1_9_entreezzz_SAVE.gao", "CAM_Couloir_Debut_Entree_6.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xFFFF; DEC_1_9_entreezzz_SAVE.gao = 0xA9002E4D; CAM_Couloir_Debut_Entree_6.gao = 0x10000ECC
+int des_numero_de_l_entree = 1;

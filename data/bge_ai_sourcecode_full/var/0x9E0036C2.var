@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 2 5 1 4 6 7 8 3
+
+object o_capa_switch;
+int i_capa_a_tester = 256;  // flags 0x0002
+int TAG_etage;  // flags 0x0008
+int nb_cases_x;  // flags 0x0008
+int nb_cases_y;
+int SF_detruction;  // flags 0x0008
+int SF_activation;
+private int i_tag_done;  // flags 0x0003
+
+function track2 = "Ultra_Tag_ut_init";  // Ultra_Tag_ut_init = 0x9E0036BF

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+saveal reinit int des_triche_ent_passengers = 1282;  // flags 0x0068
+saveal reinit float SND_FX_Doppler = 0.23000000417232513;  // flags 0x006E
+saveal reinit int SND_stereo_souffle;  // flags 0x0074
+save reinit private int des_triche_mili_status = 2;  // flags 0x00B5
+save reinit private float SND_FX_Pourcentage = 0.10000000149011612;  // flags 0x00BB
+saveal private int des_triche_ent_status = 1;  // flags 0x00C1
+save reinit optim int SND_FX_Mode = 7;  // flags 0x013C
+saveal optim color i_Ambiant = 0xFF352C09;  // flags 0x0142
+saveal optim color i_Ambiant2 = 0xFF685A30;  // flags 0x0148
+int SND_FX_Delay = 600;  // flags 0x0219
+int des_numero_de_l_entree = 12;  // flags 0x021F
+int des_triche_peyj_status = 2;  // flags 0x0225
+int des_triche_xb25_status = 2;

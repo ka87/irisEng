@@ -1,0 +1,90 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_speed_blend;
+
+if (f_reflex_speed_courant > 0.1 && COL_CollideType(64 + 1))
+{
+    i_gmat_sol = COL_GMAT_FlagsGet(64 + 1);
+}
+i_gmat_sol |= i_force_shadow;
+if (i_gmat_sol & (65536 | 131072))
+{
+    if (i_gmat_sol & 131072)
+    {
+        f_lightDN_target = 0.7;
+    }
+    else
+    {
+        f_lightDN_target = 1;
+    }
+}
+else
+{
+    f_lightDN_target = 0;
+}
+if (i_gmat_sol & 262144 && COL_ColMapActivationGet() & 1)
+{
+    f_lightUP_target = 0;
+    OBJ_CapaSet(0, 2);
+}
+else
+{
+    f_lightUP_target = f_lightDN_target;
+    if (!f_lightUP_target)
+    {
+        OBJ_CapaSet(0, 2);
+    }
+    else
+    {
+        OBJ_CapaSet(2, 0);
+    }
+}
+if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+{
+    tf_speed_blend = 100;
+}
+else
+{
+    tf_speed_blend = 2.5;
+}
+f_lightUP_old = f_lightUP_current;
+if (f_lightUP_current > f_lightUP_target)
+{
+    f_lightUP_current = MATH_FloatMax(f_lightUP_current - (tf_speed_blend * TIME_GetDt()), f_lightUP_target);
+}
+else
+{
+    f_lightUP_current = MATH_FloatMin(f_lightUP_current + (tf_speed_blend * TIME_GetDt()), f_lightUP_target);
+}
+f_lightDN_old = f_lightDN_current;
+if (f_lightDN_current > f_lightDN_target)
+{
+    f_lightDN_current = MATH_FloatMax(f_lightDN_current - (tf_speed_blend * TIME_GetDt()), f_lightDN_target);
+}
+else
+{
+    f_lightDN_current = MATH_FloatMin(f_lightDN_current + (tf_speed_blend * TIME_GetDt()), f_lightDN_target);
+}
+if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+{
+    i_force_attenuation = 1;
+}
+if (f_lightUP_old != f_lightUP_current || i_force_attenuation)
+{
+    LIGHT_AttenuationFactorSet(o_module_tete, f_lightUP_current);
+    LIGHT_AttenuationFactorSet(o_module_cheuveux, f_lightUP_current);
+    LIGHT_AttenuationFactorSet(o_module_ventre, f_lightUP_current);
+    LIGHT_AttenuationFactorSet(o_module_mainG, f_lightUP_current);
+    LIGHT_AttenuationFactorSet(o_module_mainD, f_lightUP_current);
+    local_object_4 = @"DUP_Sally_Baton.gao" ANI_CanalObjectGet(0);  // DUP_Sally_Baton.gao = 0x26002A54
+    LIGHT_AttenuationFactorSet(local_object_4, f_lightUP_current);
+}
+if (f_lightDN_old != f_lightDN_current || i_force_attenuation)
+{
+    LIGHT_AttenuationFactorSet(o_module_bassin, f_lightDN_current);
+    LIGHT_AttenuationFactorSet(o_module_sac, f_lightDN_current);
+}
+i_force_shadow = 0;
+i_force_attenuation = 0;

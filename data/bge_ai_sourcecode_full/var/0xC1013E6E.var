@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object a_activer_a_louverture1 = "OBJ_perle_secret2.gao";  // OBJ_perle_secret2.gao = 0xC1013EE3
+optim object a_activer_a_louverture2 = "ACC_Nutrile_Appat@519b284.gao";  // ACC_Nutrile_Appat@519b284.gao = 0x3D009682
+object switch_condition_ouverture = "OBJ_serrure_secret2.gao";  // OBJ_serrure_secret2.gao = 0xC1013E8C

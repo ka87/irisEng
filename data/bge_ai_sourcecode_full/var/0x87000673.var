@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_capa = "PNJ_remorque.gao";  // flags 0xFFFF; PNJ_remorque.gao = 0xC100D7B4
+float f_delay = 0.10000000149011612;  // flags 0x3E40
+float f_delay_add_min = 800.0;
+float f_delay_add_max = 850.0;  // flags 0xFFFF
+int i_SF_Stop = 1;
+float f_delay_min = 1000.0;
+float f_delay_max = 1200.0;
+int i_SF = 12721;  // flags 0x435A
+int i_rand_play;  // flags 0xC391
+float f_delay_init_min = 900.0;  // flags 0x0B3F
+float f_delay_init_max = 1000.0;

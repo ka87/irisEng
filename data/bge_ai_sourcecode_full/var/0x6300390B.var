@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+save reinit private int des_mode_test;  // flags 0x0039
+int des_capa_a_tester = 256;
+save reinit private float des_f_intensite_max = 1.0;  // flags 0x003B
+saveal reinit int des_mode_test3;  // flags 0x006A
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+saveal int des_puissance = 2;  // flags 0x0046
+float des_f_largeur = 0.5;

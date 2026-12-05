@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+color tc_color;
+
+if (des_visuel == 1)
+{
+    tc_color = COLOR_Blend(0xFF000000, 0xFF0000FF, f_color_sin_angle);
+    @o_visuel MAT_ConstantSet(tc_color, 1);
+}
+else
+{
+    if (des_visuel == 2)
+    {
+        tc_color = COLOR_Blend(0xFF000080, 0xFF0000FF, f_color_sin_angle);
+        @o_visuel MAT_ConstantSet(tc_color, 2);
+        tc_color = COLOR_Blend(0xFF0000FF, 0xFF000080, f_color_sin_angle);
+        @o_visuel MAT_ConstantSet(tc_color, 3);
+    }
+    else
+    {
+        tc_color = COLOR_Blend(0xFF000040, 0xFF0000FF, f_color_sin_angle);
+        MAT_ConstantSet(tc_color, 1);
+    }
+}

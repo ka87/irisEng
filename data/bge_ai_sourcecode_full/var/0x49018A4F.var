@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+// declaration order: 2 7 11 14 10 1 3 4 5 6 8 9 12 13
+
+float des_af_Time[50];
+int des_ai_Pos[50];
+key des_k_Text;
+int des_i_Text;
+int des_i_NbLine;
+object des_o_Line[10];
+vector des_AxeDefilement = cvector(0.0, 0.0, 1.0);
+float f_Time;
+int i_Pos;
+int i_Index;
+int i_Line;
+int i_TextLine;
+int i_LastLine;
+text txt_Text;
+
+function track0 = "TextDefile_init";  // TextDefile_init = 0x49018A4D

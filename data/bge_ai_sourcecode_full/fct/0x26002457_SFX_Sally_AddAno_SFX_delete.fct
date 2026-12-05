@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_noise += 1000 * TIME_GetDt();
+f_coef_opacite = MATH_FloatBlend(f_coef_opacite, 1, 5 * TIME_GetDt());
+if (f_coef_opacite > 0.949999988)
+{
+    OBJ_Destroy();
+}

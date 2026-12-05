@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@o_morph_object OBJ_MorphFactorSet(0, f_morph_body_factor);
+@o_morph_object OBJ_MorphProgSet(0, f_morph_body_progression);
+@o_morph_object OBJ_MorphFactorSet(1, f_morph_tentacle_factor);
+@o_morph_object OBJ_MorphProgSet(1, f_morph_tentacle_progression);
+if (des_mode)
+{
+    COL_ZonePosSet(6, cvector(0, 0, f_longueur / 2));
+    COL_ZoneSizeSet(6, cvector(1.5, 2.5, f_longueur));
+}
+else
+{
+    COL_ZonePosSet(6, cvector(0, -0.5, 2));
+    COL_ZoneSizeSet(6, cvector(des_f_longueur, 0.5, 4));
+}

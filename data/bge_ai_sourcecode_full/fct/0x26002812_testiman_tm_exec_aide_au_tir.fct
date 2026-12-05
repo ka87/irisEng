@@ -1,0 +1,100 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_find;
+int ti_ind;
+int ti_nmi;
+vector tv_pos;
+vector tv_pos_justfortest;
+vector tv_axe;
+object to_obj;
+
+ti_find = 0;
+if (i_flag_aide_au_tir & 1)
+{
+    for (ti_ind = 0; ti_ind < 10; ti_ind++)
+    {
+        to_obj = ao_wp_aide_au_tir[ti_ind];
+        if (!to_obj)
+        {
+            break;
+        }
+        if (@to_obj OBJ_FlagsStatusGet() & 1)
+        {
+            tv_pos = @to_obj OBJ_PosGet() - OBJ_PosGet();
+            tv_pos_justfortest = tv_pos;
+            if (g_int_114)  // the second i_flag_calcul_horizontal_aide, at 276
+            {
+                MATH_VecSetHorzNormalize(tv_pos);
+            }
+            else
+            {
+                MATH_VecSetNormalize(tv_pos);
+            }
+            if (MATH_VecDotProduct(v_axe_aide_au_tir, tv_pos) >= f_angle_plug_aide_au_tir)
+            {
+                ti_find = 1;
+                if (i_flag_calcul_horizontal_aide)  // the one at 272
+                {
+                    v_axe_aide_au_tir = MATH_VecNormalize(tv_pos_justfortest);
+                }
+                else
+                {
+                    v_axe_aide_au_tir = tv_pos;
+                }
+                break;
+            }
+        }
+    }
+}
+if (!ti_find)
+{
+    if (i_flag_aide_au_tir & 2)
+    {
+        ti_nmi = 0;
+        for (ti_ind = 0; ti_ind < 30 && ti_nmi < @"GST_Fight_Manager.gao" i_Evil_NbActor; ti_ind++)  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            to_obj = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_ind];  // GST_Fight_Manager.gao = 0x9E002FFA
+            if (to_obj && to_obj != OBJ_Me())
+            {
+                ti_nmi++;
+                tv_pos = @to_obj OBJ_PosGet() - OBJ_PosGet();
+                if (f_aide_au_tir_decalage_latera)
+                {
+                    tv_axe = MATH_VecCrossProduct(MATH_VecNormalize(tv_pos), cvector(0, 0, 1));
+                    tv_pos = @to_obj OBJ_PosGet() + (tv_axe * f_aide_au_tir_decalage_latera) - OBJ_PosGet();
+                }
+                tv_pos_justfortest = tv_pos;
+                if (g_int_114)
+                {
+                    MATH_VecSetHorzNormalize(tv_pos);
+                }
+                else
+                {
+                    MATH_VecSetNormalize(tv_pos);
+                }
+                if (MATH_VecDotProduct(v_axe_aide_au_tir, tv_pos) >= f_angle_plug_aide_au_tir)
+                {
+                    ti_find = 1;
+                    if (i_flag_calcul_horizontal_aide)
+                    {
+                        v_axe_aide_au_tir = MATH_VecNormalize(tv_pos_justfortest);
+                    }
+                    else
+                    {
+                        v_axe_aide_au_tir = tv_pos;
+                    }
+                    break;
+                }
+            }
+            else
+            {
+                if (to_obj)
+                {
+                    ti_nmi++;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object o_BV = "SND_Musique_Eponge.gao";  // flags 0x7265; SND_Musique_Eponge.gao = 0x870005BE
+float f_delay = 3.0;  // flags 0x3F00
+float f_delay_add_min = 10.0;  // flags 0x5F69
+float f_delay_add_max = 20.0;  // flags 0x7075
+int i_SF_Stop = 2658;
+float f_delay_min = 60.0;  // flags 0x6269
+float f_delay_max = 90.0;  // flags 0x6574
+int i_SF = 2376;  // flags 0x6F61
+int i_rand_play;  // flags 0x735F
+float f_delay_init_max = 3.0;

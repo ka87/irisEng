@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_es_wp = "NET_depanneuse_WP09.gao";  // NET_depanneuse_WP09.gao = 0xC100D7A2
+object des_ventouse = "DUP_Aircraft_Ventouse.gao";  // flags 0x07A9; DUP_Aircraft_Ventouse.gao = 0x72005CE9
+object des_o_bv_panne1 = "ZONE_panne_aircraft1.gao";  // ZONE_panne_aircraft1.gao = 0x3D00903C
+network des_o_net = "waylink_NET_depanneuse_WP09.gao";  // waylink_NET_depanneuse_WP09.gao = 0xC100D7AA
+object des_o_bv_panne = "ZONE_panne_aircraft.gao";  // ZONE_panne_aircraft.gao = 0xC100D7A1
+object des_o_cam_arrivee = "CAM_ArriveeMamago.gao";  // CAM_ArriveeMamago.gao = 0x3D002A04
+object des_o_first_wp = "NET_depanneuse_WP13.gao";  // NET_depanneuse_WP13.gao = 0xC100D7A6
+object des_o_text = "TXT_depannage.gao";  // TXT_depannage.gao = 0xC100D7CD

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object o_acteur_musique = "SND_musiques_course_nouveau.gao";  // flags 0x361E; SND_musiques_course_nouveau.gao = 0xC10104F3
+int i_course_numero = 2;  // flags 0x3AD7
+int i_pogne_1er;  // flags 0xB663
+object o_portes_musique[3] = ("ZONE_1_musique.gao", "ZONE_2_musique.gao", "ZONE_3_musique.gao");  // flags 0xB71B; ZONE_1_musique.gao = 0xC100C469; ZONE_2_musique.gao = 0xC100C46A; ZONE_3_musique.gao = 0xC100C46B
+int SF_1ereVictoire = 1020;  // flags 0xB58A
+int i_item_aircraft = 40;  // flags 0xB58E
+int SF_2ndVictoire = 1039;  // flags 0xB62B
+network des_n_network = "waylink_NET_course_aircraft_WP29.gao";  // flags 0x33FD; waylink_NET_course_aircraft_WP29.gao = 0xC100A933
+object o_liste_concurants[10] = ("PNJ_viper_vert.gao", "PNJ_racing_jaune.gao", "PNJ_baron_rouge.gao", "PNJ_viper_bleu.gao", "PNJ_baron_bleu.gao", "PNJ_baron_jaune.gao", "PNJ_racing_orange.gao", nobody, nobody, nobody);  // flags 0xB60D; PNJ_viper_vert.gao = 0xC1008D86; PNJ_racing_jaune.gao = 0xC1008D8B; PNJ_baron_rouge.gao = 0xC1008D90; PNJ_viper_bleu.gao = 0xC1008D95; PNJ_baron_bleu.gao = 0xC1008D9F; PNJ_baron_jaune.gao = 0xC1008D9A; PNJ_racing_orange.gao = 0xC1008DFF
+float f_Speed_Up_Race = 1.2000000476837158;  // flags 0x39D6
+object o_encarts = "Encart_X_Stop_Replay.gao";  // flags 0xB3E8; Encart_X_Stop_Replay.gao = 0x26003565
+object des_o_fin_course = "CAM_fin_course2.gao";  // CAM_fin_course2.gao = 0xC100FF94

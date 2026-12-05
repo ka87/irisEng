@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_objet_anime)
+{
+    AI_Execute("multi_snape_on_bone_msnb_snap_anim");  // multi_snape_on_bone_msnb_snap_anim = 0x3500BC90
+    AI_CBAdd(OBJ_Me(), 2, "multi_snape_on_bone_msnb_snap_anim");  // multi_snape_on_bone_msnb_snap_anim = 0x3500BC90
+}
+else
+{
+    AI_Execute("multi_snape_on_bone_msnb_snap_objets");  // multi_snape_on_bone_msnb_snap_objets = 0x3500BC91
+    AI_CBAdd(OBJ_Me(), 2, "multi_snape_on_bone_msnb_snap_objets");  // multi_snape_on_bone_msnb_snap_objets = 0x3500BC91
+}
+AI_TrackCurStop();

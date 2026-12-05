@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+
+if (!i_initmap_uniquement || (i_initmap_uniquement && i_instantane))
+{
+    if (o_desactive_a_louverture0)
+    {
+        @o_desactive_a_louverture0 OBJ_FlagInactiveSet(1);
+    }
+    if (o_desactive_a_louverture1)
+    {
+        @o_desactive_a_louverture1 OBJ_FlagInactiveSet(1);
+    }
+    if (o_active_a_louverture0)
+    {
+        @o_active_a_louverture0 OBJ_FlagInactiveSet(0);
+    }
+    if (o_active_a_louverture1)
+    {
+        @o_active_a_louverture1 OBJ_FlagInactiveSet(0);
+    }
+    if (o_evt_ouverture)
+    {
+        @o_evt_ouverture EVT_PlayAll();
+    }
+}
+if (OBJ_FlagsIdentityTest(33554432))
+{
+    for (ti_loop = 0; ti_loop < i_nbr_track_ouverture; ti_loop++)
+    {
+        EVT_Play(ti_loop);
+    }
+    if (i_instantane)
+    {
+        TIME_Wait(0.1);
+        for (ti_loop = 0; ti_loop < i_nbr_track_ouverture; ti_loop++)
+        {
+            EVT_SetEnd(ti_loop);
+        }
+    }
+    else
+    {
+        if (!@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+        {
+            if (snd_le_son_douverture_boucle)
+            {
+                i_snd_instance = SND_Request(0, 402653184);
+                SND_PlayLooped(i_snd_instance);
+            }
+            else
+            {
+                i_snd_instance = SND_RequestPlay(0, -1);
+            }
+            SND_VolSet(i_snd_instance, SND_VolGet(i_snd_instance) * f_coef_volume);
+        }
+    }
+    meta (!EVT_IsStopAll())
+    {
+    }
+    if (!@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+    {
+        if (snd_le_son_douverture_boucle)
+        {
+            SND_Destroy(i_snd_instance);
+        }
+        i_snd_instance = SND_RequestPlay(2, -1);
+        SND_VolSet(i_snd_instance, SND_VolGet(i_snd_instance) * f_coef_volume);
+    }
+    if (!i_instantane)
+    {
+        if (TAG_WP_extremite_1)
+        {
+            GRID_CurrentSet(TAG_etage);
+            GRID_TagBox(@TAG_WP_extremite_1 OBJ_PosGet(), @TAG_WP_extremite_2 OBJ_PosGet(), -64);
+        }
+    }
+    i_instantane = 0;
+}
+if (!ne_touche_pas_aux_colmaps)
+{
+    COL_ColMapActivationSet(0, -1);
+}
+if (SF_qui_me_commande > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_qui_me_commande);  // univers.oin = 0x71003FF9
+}
+TIME_Wait(attente_sup_apres_mvt);
+AI_TrackCurChange("porte_po_etat_ouverte");  // porte_po_etat_ouverte = 0x7100BF01

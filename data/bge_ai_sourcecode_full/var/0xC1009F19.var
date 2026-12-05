@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_movewp;  // flags 0x04AD
+int ai_canaux[40] = (0, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x04AD
+int des_i_skeleton = 1;  // flags 0x04AB
+float des_f_inertie = 0.6000000238418579;  // flags 0x04AB
+float des_f_blenddist = -5.0;  // flags 0x04AE
+object des_o_followed = "LD_cable_tombant_target.gao";  // flags 0x04AE; LD_cable_tombant_target.gao = 0xC1009F13
+int des_i_numbones = 6;

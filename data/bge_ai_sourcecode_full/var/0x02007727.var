@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_actor_CapaSwitch = "Mini_EVT_porte_alpha2_entree.gao";  // flags 0x3E4C; Mini_EVT_porte_alpha2_entree.gao = 0x02007732
+int des_i_mode = 1;  // flags 0x3F80
+float des_f_trans_factor = 2.0;  // flags 0x05F1
+int des_i_user_to_mario;  // flags 0x4000
+int des_i_cut_enter = 1;  // flags 0x3E19
+int des_i_can_look;  // flags 0x0608
+int des_i_test_ground;

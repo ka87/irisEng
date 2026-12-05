@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_zone_detection;
+object des_o_quijedetecte;
+int des_i_Sflag_test;
+int des_i_replay = 1;  // flags 0x0002
+object des_o_acteur_TRL_2;
+
+function track2 = "Detect_o_Zone_Events_Doze_init";  // Detect_o_Zone_Events_Doze_init = 0x3500BB15

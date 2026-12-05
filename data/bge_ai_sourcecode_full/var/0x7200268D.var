@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+// declaration order: 21 20 12 2 3 9 10 15 16 17 6 11 14 7 1 18 8 5 4 22 13 19
+
+object des_o_model;
+object des_o_actor_test;  // flags 0x0008
+object des_o_BV_detection;  // flags 0x0008
+int des_i_max_object_nb = 10;  // flags 0x0008
+int des_i_gen_object_max;  // flags 0x0008
+int des_i_gen_object_nb = 1;  // flags 0x0008
+int des_delai_type;  // flags 0x0002
+int des_mort_detection;  // flags 0x0002
+float des_f_delai_min = 2.0;
+float des_f_delai_max = 4.0;
+object des_o_wp[10];  // flags 0x0008
+int des_raz;  // flags 0x0002
+int des_SF_interdiction;  // flags 0x0008
+int des_oriente;  // flags 0x0002
+private int i_wp_nb;
+private int i_wp_index;
+private int i_free_object_index = -1;
+private int i_nb_obj_generes;
+private int i_obj_FM_index[10];
+private float f_time_gen;
+private float f_delai_next_gen;
+private object ao_object[10];
+
+function track0 = "The_Generator_TGen_init";  // The_Generator_TGen_init = 0x7200268B

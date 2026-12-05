@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object a_activer_a_louverture1 = "ACC_ShoesPey'j_D.gao";  // flags 0x3E80; ACC_ShoesPey'j_D.gao = 0xA9002DA8
+int switch_SF_reste_ouverte = 2060;  // flags 0x4120
+object a_activer_a_louverture2 = "OBJ_Starkos.gao";  // OBJ_Starkos.gao = 0x3D008CDB
+object switch_condition_ouverture = "WP_Inter_Armoire.gao";  // WP_Inter_Armoire.gao = 0x10000F8D

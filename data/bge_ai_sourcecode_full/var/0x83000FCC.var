@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int SL_triche_mili_status = 2;  // flags 0x4124
+int SND_stereo_souffle;  // flags 0x416D
+int SND_FX_Feedback = 10;
+int SND_FX_Mode = 8;  // flags 0x419B
+color i_Ambiant = 0xFF2E2E20;  // flags 0x41E4
+color i_Ambiant2 = 0x952A2B22;
+object des_triche_mili_position = "WP_ES_HH.gao";  // flags 0x416D; WP_ES_HH.gao = 0x83001531
+int SND_FX_Delay = 240;  // flags 0x419B
+int SL_triche_peyj_status = 2;
+int des_numero_de_l_entree = 1;  // flags 0x4189
+int des_triche_peyj_status = 2;  // flags 0x419B
+int des_triche_domz_status = 2;

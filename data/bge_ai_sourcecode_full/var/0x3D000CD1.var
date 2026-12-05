@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 46 model variable(s)
+
+// declaration order: 14 27 39 2 40 3 41 23 24 20 28 10 25 29 16 36 33 11 31 42 18 26 4 21 43 19 12 34 6 32 17 1 44 45 30 22 13 7 5 46 15 8 35 37 9 38
+
+int des_i_mode;  // flags 0x0002
+object des_o_followed;
+object des_o_allzones[20];
+int des_i_numzones;
+int des_i_constraint;
+int des_i_etage;
+int des_i_animal = -1;
+private int GFX_Airtrace = -1;
+private float f_time_jump;
+private float f_time_inside_etat;
+private float f_time_alea_etat;
+private float f_time_change_etat;
+private float f_time_alea_init;
+private vector v_offset_pos;
+private int i_etat;
+private float f_factor_sinus;
+private float f_inertie_sinus = 4.0;
+private float f_inertie_rot = 4.0;
+private int f_vitesse = 10;
+private vector v_pos_to_go;
+private vector v_last_offset_pos;
+private int i_dans_la_place;
+private object o_cur_zone;  // flags 0x0009
+private vector v_pos_trace;
+private int i_can_send_paf;
+private float f_time_attak;
+private vector v_speed_saut;
+private int i_can_jump;
+private int i_can_jump_cote;
+private float f_water_Z;
+private float WaterZDelta;
+private float f_last_water_Z;
+private float f_max_z;
+private float f_gravity;
+private float f_friction;
+private float f_time_hs;
+float f_lime_va_vite = 80.0;
+float des_f_hauteur_peut_saut = 3.25;
+float des_f_hauteur = 6.5;
+float des_f_dist_aileron = 6.0;
+float des_f_factor_gravity = 1.0;
+float des_f_min_speed;
+float des_f_max_speed = 100.0;
+private object o_test_gen;
+private int i_sound_nage = -1;
+private int i_nage_init;
+
+function track1 = "Raskass_r_init";  // Raskass_r_init = 0x3D000CD0

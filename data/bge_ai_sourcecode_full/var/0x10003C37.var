@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2603;  // flags 0x5555
+int des_i_look_interdit;  // flags 0x5555
+object des_o_actor_zone1 = "HLP_Peyj_Charge.gao";  // flags 0x5F55; HLP_Peyj_Charge.gao = 0x10003C36
+object des_ai_perso_localisation[5] = ("_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody, nobody);  // flags 0x9999; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+float des_f_duree_dialogues[5] = (4.310431003570557, 0.0, 0.0, 0.0, 0.0);  // flags 0x2295
+object des_o_actor_detec1 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xBADC; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+text des_at_lignes_texte[5] = (text(3489674283, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0xDAED
+int des_i_inventaire_interdit;

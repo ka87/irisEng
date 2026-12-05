@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_top_caisse;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    @o_caisse SND_PlayLooped(i_sound_nutrille);
+    i_sound_frequence = i_sound_frequence_ref;
+    f_angle_remplissage = 0;
+}
+if (!@o_waypoint_pop COL_BVObjectObject(o_caisse))
+{
+    AI_CBDel(o_caisse, 2, "Grue_Magnetique_GM_mode_do_remplissage");   // Grue_Magnetique_GM_mode_do_remplissage = 0x7200056E
+    o_caisse = 0;
+    if (des_pag)
+    {
+        @des_pag OBJ_PagGeneratorFreqSet(1, 0);
+    }
+    AI_TrackChange(1, "Grue_Magnetique_GM_mode_go_repos");   // Grue_Magnetique_GM_mode_go_repos = 0x7200051E
+    return;
+}
+tv_pos = @o_caisse OBJ_PosGet();
+tv_pos += @o_caisse OBJ_BankingGet() * f_caisse_offset;
+f_angle_remplissage += TIME_GetDt() * (8 * 6.283185);   // gold's constant; 2*pi rounded, not the nearest float
+if (f_angle_remplissage >= 6.283185)   // gold's 2*pi
+{
+    f_angle_remplissage -= 6.283185;   // gold's 2*pi
+}
+tv_pos += cvector(0.0, 0.0, MATH_Sin(f_angle_remplissage) * 0.05);
+OBJ_PosSet(tv_pos);
+if (des_pag != 0)
+{
+    tv_top_caisse = @o_caisse OBJ_PosGet();
+    @des_pag OBJ_PagSetf(23, tv_top_caisse.z);
+    @des_pag OBJ_PagGeneratorFreqSet(1, 20);
+}
+SND_FreqSet(i_sound_nutrille, i_sound_frequence);
+i_sound_frequence -= 500 * TIME_GetDt();

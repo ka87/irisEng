@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float SND_FX_Doppler = 0.4000000059604645;
+int SND_stereo_souffle;  // flags 0x0797
+float SND_FX_Pourcentage = 0.4000000059604645;
+int SND_FX_Mode = 3;  // flags 0x0797
+color i_Ambiant = 0xFF17120F;
+color i_Ambiant2 = 0xFF393B25;  // flags 0x0797
+int des_numero_de_l_entree = 7;
+int des_triche_peyj_status = 2;

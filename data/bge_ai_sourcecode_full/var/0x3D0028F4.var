@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_prefetch = "CINE_MORT_MONSTRE.gao";  // CINE_MORT_MONSTRE.gao = 0x3500BB65
+object o_texte_daijo = "TXT_ApprendsLeKendoAvecMoi.gao";  // TXT_ApprendsLeKendoAvecMoi.gao = 0x3500BB8B
+int i_first_socle = 1;  // flags 0x6772
+int i_accessoir = 1;  // flags 0x065C
+object o_ref = "MontroPrison2.gao";  // MontroPrison2.gao = 0x3D0028ED

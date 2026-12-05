@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object pos_basse = "OBJ_Porte2_PosBasse.gao";  // flags 0x6761; OBJ_Porte2_PosBasse.gao = 0x3D004583
+object o_desactive_a_louverture0 = "Magnet_de_base_porte2.gao";  // flags 0x6A00; Magnet_de_base_porte2.gao = 0xC101053D
+object pos_haute = "OBJ_Porte2_PosHaute.gao";  // flags 0x6361; OBJ_Porte2_PosHaute.gao = 0x3D004584
+object Capa_qui_me_commande1 = "OBJ_bar_serrure_2.gao";  // flags 0x6574; OBJ_bar_serrure_2.gao = 0xC1010538
+object o_BV_test_separation = "OBJ_Porte2_PosBasse.gao";  // OBJ_Porte2_PosBasse.gao = 0x3D004583

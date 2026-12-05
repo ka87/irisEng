@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x05D6
+object TAG_WP_extremite_1 = "LD_OBJ_porte_code_Boss_tag1.gao";  // LD_OBJ_porte_code_Boss_tag1.gao = 0x02005DA8
+object TAG_WP_extremite_2 = "LD_OBJ_porte_code_Boss_tag2.gao";  // LD_OBJ_porte_code_Boss_tag2.gao = 0x02005DA9
+int SF_qui_me_commande = 2461;
+object Capa_qui_me_commande1 = "LD_OBJ_lecteur_code@bb7a3d0.gao";  // LD_OBJ_lecteur_code@bb7a3d0.gao = 0x02005D71
+int i_nbr_track_ouverture = 3;

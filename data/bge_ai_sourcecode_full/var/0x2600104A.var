@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_mdf1 = "SND_VentiloGeant5.gao";  // SND_VentiloGeant5.gao = 0x2600102E
+float snd_vol_max = 1.0;
+object o_mdf2 = "SND_VentiloGeant6.gao";  // SND_VentiloGeant6.gao = 0x2600102F

@@ -1,0 +1,127 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_visee;
+vector tv_pos_dest;
+vector tv_distance;
+vector tv_vitesse;
+float tf_distance;
+float tf_friction;
+float tf_goal;
+float tf_vitesse;
+float tf_DT;
+
+if (End_mode == 1)
+{
+    COL_ColSetActivationSet(1, 0);
+    End_mode = 0;
+    return;
+}
+if (current_camera_mode != old_camera_mode)
+{
+    IO_GetProtect(0);
+    old_camera_mode = current_camera_mode;
+    COL_ColSetActivationSet(0, 1);
+}
+CIN_OnOff(0);
+tv_pos_dest = cvector(0, 0, 0);
+f_focal_gc = f_focal_cine;
+if (o_cine_objet_dest)
+{
+    tv_pos_dest = @o_cine_objet_dest OBJ_PosGet() + @o_cine_objet_dest MATH_VecLocalToGlobal(v_cine_pos_dest);
+}
+else
+{
+    tv_pos_dest = v_cine_pos_dest;
+}
+if (o_cine_objet_cible)
+{
+    @"_PJ_Camera_Target.gao" o_followed_actor1 = o_cine_objet_cible;  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera_Target.gao" o_gencamera = OBJ_Me();  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera_Target.gao" v_offset_sight_mario = v_cine_offset_cible;  // _PJ_Camera_Target.gao = 0x35006499
+    if (!f_cine_delai_trans)
+    {
+        @"_PJ_Camera_Target.gao" f_speed_trans = f_cine_delai_trans;  // _PJ_Camera_Target.gao = 0x35006499
+        @"_PJ_Camera_Target.gao" i_must_cut = 1;  // _PJ_Camera_Target.gao = 0x35006499
+    }
+    @"_PJ_Camera_Target.gao" i_cine_mode = 1;  // _PJ_Camera_Target.gao = 0x35006499
+}
+if (!MATH_VecNull(tv_pos_dest))
+{
+    if (!f_cine_delai_trans)
+    {
+        OBJ_PosSet(tv_pos_dest);
+        if (i_must_cut && (v_cine_offset_cible.x || v_cine_offset_cible.y))
+        {
+            tv_visee = @o_cine_objet_cible OBJ_PosGet() + @o_cine_objet_cible MATH_VecLocalToGlobal(v_cine_offset_cible);
+            OBJ_SightGeneralSet(tv_visee - OBJ_PosGet(), cvector(0, 0, 1.0));
+        }
+        else
+        {
+            if (!o_cine_objet_cible)
+            {
+                OBJ_SightGeneralSet(@o_cine_objet_dest OBJ_SightGet(), @o_cine_objet_dest OBJ_BankingGet());
+            }
+            else
+            {
+                OBJ_SightGeneralSet(OBJ_SightGet(), cvector(0, 0, 1.0));
+            }
+        }
+        if (i_cine_mode == 2)
+        {
+            i_cine_mode = 1;
+            WOR_RefreshVisibility(0);
+        }
+        return;
+    }
+    if (!o_cine_objet_cible)
+    {
+        OBJ_SightGeneralSet(@o_cine_objet_dest OBJ_SightGet(), @o_cine_objet_dest OBJ_BankingGet());
+    }
+    else
+    {
+        OBJ_SightGeneralSet(OBJ_SightGet(), cvector(0, 0, 1.0));
+    }
+    tv_distance = tv_pos_dest - OBJ_PosGet();
+    tf_goal = MATH_VecNorm(tv_distance);
+    if (!f_coeff1)
+    {
+        cam_i_old_priority = 20.0 / tf_goal;
+    }
+    @"_PJ_Camera_Target.gao" f_speed_trans = MATH_FloatLimit(cam_i_old_priority * tf_goal, 3.0, 40.0);  // _PJ_Camera_Target.gao = 0x35006499
+    tf_friction = 20.0 / tf_goal;
+    tf_distance = DYN_SpeedGet() * TIME_GetDt();
+    if (tf_goal > tf_distance)
+    {
+        if (f_coeff1 < 1.0)
+        {
+            tv_vitesse = tv_distance / tf_goal * f_cine_delai_trans;
+            tv_vitesse = MATH_VecBlend(v_speed_old, tv_vitesse, f_coeff1);
+            f_coeff1 += TIME_GetDt();
+        }
+        else
+        {
+            tv_vitesse = tv_distance / tf_goal * f_cine_delai_trans;
+        }
+        DYN_TractionSet(tv_vitesse * tf_friction);
+        DYN_FrictionSet(tf_friction);
+    }
+    else
+    {
+        f_cine_delai_trans = 0;
+        DYN_SpeedSetVector(cvector(0, 0, 0));
+        DYN_TractionSet(cvector(0, 0, 0));
+        OBJ_PosSet(tv_pos_dest);
+        return;
+    }
+}
+else
+{
+    DYN_TractionSet(cvector(0, 0, 0));
+}
+if (i_cine_mode == 2)
+{
+    i_cine_mode = 1;
+    WOR_RefreshVisibility(0);
+}

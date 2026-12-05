@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 9 7 5 3 2 6 8 4 1
+
+int des_axe;  // flags 0x0002
+int des_angle_sign = 1;  // flags 0x0002
+float des_f_angle_rebound = 0.7853981852531433;
+float des_f_angle_acceleration = 0.7853981852531433;
+float des_f_init_speed;
+float des_f_rebound_speed = 0.7853981852531433;
+float des_f_rebound_friction = 1.0;
+private float f_angle;
+private float f_angle_speed;
+
+function track0 = "Rotobject_Rotobject_init";  // Rotobject_Rotobject_init = 0x72003FDC

@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"univers.oin" Planetes_CurHour >= f_Heure_Depart && f_Heure_Fin >= @"univers.oin" Planetes_CurHour)  // univers.oin = 0x71003FF9
+{
+    if (i_fuseau_courant_valide)
+    {
+        return;
+    }
+    AI_TrackCurChange("Detect_o_Time_dot_on");  // Detect_o_Time_dot_on = 0x9E003B97
+}
+else
+{
+    if (!i_fuseau_courant_valide)
+    {
+        return;
+    }
+    AI_TrackCurChange("Detect_o_Time_dot_off");  // Detect_o_Time_dot_off = 0x9E003B99
+}

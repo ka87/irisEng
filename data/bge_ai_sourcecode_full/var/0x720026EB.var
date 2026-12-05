@@ -1,0 +1,95 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 86 model variable(s)
+
+// declaration order: 30 23 75 70 76 15 64 71 50 59 65 72 80 51 32 52 12 66 77 24 25 81 60 5 73 26 53 6 67 61 1 78 31 20 54 38 13 55 82 39 16 83 4 17 40 41 7 42 33 27 28 34 79 68 35 14 58 84 56 62 2 43 36 8 9 10 44 18 57 11 21 45 46 74 85 47 86 48 3 19 37 63 49 29 69 22
+
+int des_SF_inactif;
+object des_o_wp;  // flags 0x0008
+int des_mode;  // flags 0x0002
+float des_f_dist_min = 400.0;  // flags 0x0008
+float des_f_dist_max = 500.0;  // flags 0x0008
+float des_f_time = 1.0;  // flags 0x0008
+object des_wp_cone_1;
+object des_wp_cone_2;
+object des_wp_repoussing[10];
+color des_c_color_1 = 0xFF808080;
+color des_c_color_2 = 0xFFFFFFFF;
+color des_c_color_3 = 0xFF808080;
+float des_f_base_gravity = -40.0;  // flags 0x0008
+vector des_v_water_friction = cvector(4.0, 4.0, 8.0);  // flags 0x0008
+vector des_v_ground_friction = cvector(4.0, 4.0, 0.0);  // flags 0x0008
+float des_f_archimede = 40.0;  // flags 0x0008
+float des_f_dist_centre_grav = 40.0;  // flags 0x0008
+float des_f_water_gravity = -40.0;  // flags 0x0008
+float des_f_water_friction = 0.800000011920929;  // flags 0x0008
+float des_f_air_gravity = -15.0;  // flags 0x0008
+float des_f_air_friction = 0.9800000190734863;  // flags 0x0008
+object des_o_acteur_texte;
+int des_i_num_1st_phrase = 20;
+int des_i_nb_phrases = 1;
+private float f_time_affiche_texte;
+private int i_flag_in_water;
+private int i_nb_wp;
+private int i_last_mode;
+private int i_flag_real_water;
+private float f_water_Z;
+private float f_last_water_Z;
+private float f_last_valid_water_Z;
+private float f_rotation_speed;
+private float f_last_speed;
+private float f_time_ground_col;
+private float f_time_air;
+private float f_time_paf;
+private float f_zdm_rayon;
+private float f_air_friction;
+private float f_time_gfx_trace;
+private float f_time_main_actor;
+private float f_choppe_blend_speed;
+private vector v_water_force;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_normale_sol;
+private vector v_last_pos;
+private vector v_last_collide_pos;
+private vector v_dest_pos;
+private vector v_last_grav_speed;
+private int i_current_mode = -1;
+private int i_flag_vert_align_ok;
+private int i_flag_trace_on;
+private int i_flag_capture_done;
+private float f_time_change_mode;
+private float f_time_keep_camera;
+private float f_time_text;
+private float f_dist;
+private float f_dist_range;
+private float f_time_flotte;
+private vector v_my_pos;
+private vector v_aircraft_pos;
+private vector v_aircraft_sight;
+private object o_main_actor;
+private object o_aircraft;
+private object o_aircraft_visuel;
+private message m_msg;
+private int GFX_Smoke = -1;
+private int GFX_Airtrace = -1;
+private int GFX_Lightning[3];
+private int GFX_Halo[3];
+private int i_flag_lightning;
+private float f_time_gfx_lighning;
+private color c_lighning_color;
+private float f_time_GFX_anneaux;
+private int i_snd_ID = -1;
+private int i_snd_play;  // flags 0x0003
+private float f_snd_vol;
+private int i_flag_stay_in_cone;
+private float f_cone_angle;
+private float f_cone_cos;
+private vector v_cone_axe;
+private float f_energie_courante = 20.0;
+private int i_flag_helper;
+private float f_time_helper;
+private int i_flag_play_plouf = 1;
+
+function track0 = "Garde_Barriere_Entrepot_GBE_init";  // Garde_Barriere_Entrepot_GBE_init = 0x720026E6

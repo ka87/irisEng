@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused;
+
+des_f_dist_sound *= des_f_dist_sound;
+AI_TrackCurChangeNow("Perle_base_perl_cycle");  // Perle_base_perl_cycle = 0x3500DF58

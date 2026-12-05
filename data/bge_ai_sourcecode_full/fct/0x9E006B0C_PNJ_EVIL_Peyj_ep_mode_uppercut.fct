@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_force_recul;
+vector tv_direction;
+float tf_alfa;
+int ti;
+int i;
+int ti_nbr_a_generer;
+
+if (i_current_mode != 2)
+{
+    i_attaquer = 0;
+    if (GFX_smoke != -1)
+    {
+        GFX_Del(GFX_smoke);
+        GFX_smoke = -1;
+    }
+    i_init_CoupCul = 0;
+    XMEN_OnOff(-1, 0);
+    i_flag_on_ground = 0;
+    i_flag_projection = 0;
+    i_current_mode = 2;
+    ACT_ActionSet(4);
+    COL_ColMapActivationSet(-1, 0);
+    COL_ColSetActivationSet(1, 0);
+    i_disable_matrix = 0;
+}
+o_me.des_flags |= 2097152;
+@"GST_Global.gao" i_mode_matrix = 1;  // 0x710047BC = GST_Global.gao; GST_Global.gao = 0x710047BC
+if (!@"GST_Global.gao" i_mode_matrix_aborted && (i_flag_projection || (@"GST_Board_panel.gao" mode_matrix_on == 1 && @"GST_Global.gao" o_mode_uppercuted_acteur == OBJ_Me())))  // GST_Global.gao = 0x710047BC; GST_Board_panel.gao = 0x6C00AD97
+{
+    i_flag_projection = 1;
+    DYN_GravitySet(cvector(0, 0, 0));
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    tv_pos = OBJ_PosGet();
+    tv_pos.z = f_Hauteur_Upp + @"_PJ_Sally.gao" OBJ_PosGet().z;  // _PJ_Sally.gao = 0x71003F5A
+    OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), tv_pos, 20.0 * TIME_GetDt()));
+}
+else
+{
+    if (@"GST_Board_panel.gao" mode_matrix_on == 1)  // GST_Board_panel.gao = 0x6C00AD97
+    {
+        i_disable_matrix = 1;
+        DYN_GravitySet(cvector(0, 0, -20) * 2.0);
+    }
+}
+if (COL_CollideType(64) && @"GST_Global.gao" o_mode_matrix_acteur != o_me)  // GST_Global.gao = 0x710047BC
+{
+    if (!i_flag_on_ground && TIME_Elapsed(f_time_paf, 0.1))
+    {
+        i_flag_on_ground = 1;
+        f_time_attaque = TIME_Get() - MATH_RandFloat(0.5, 1.0);
+        o_me.des_flags &= ~2097152;
+        AI_TrackCurChange("PNJ_EVIL_Peyj_ep_mode_fight_CoupCle");  // PNJ_EVIL_Peyj_ep_mode_fight_CoupCle = 0x9E006CA7
+    }
+}

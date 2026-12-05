@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_speed = 50.0;  // flags 0x756F
+int des_i_point_de_vie = 1;  // flags 0x6C20
+int des_visuel = 2;  // flags 0x6974
+int des_puissance = 1;  // flags 0x7561
+float des_f_rotation_speed = 50.0;

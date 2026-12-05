@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+message msg;
+float ff1;
+float f_norm;
+
+if (!i_init_faite)
+{
+    return;
+}
+if (des_o_followed == 0)
+{
+    return;
+}
+msg = MSG_Get();
+if (msg.msg_id)
+{
+    @des_o_followed MSG_Send(msg);
+}
+if (des_i_movewp)
+{
+    OBJ_PosSet(@des_o_followed OBJ_PosGet());
+    OBJ_SightGeneralSet(@des_o_followed OBJ_SightGet(), @des_o_followed OBJ_BankingGet());
+    @ao_obj[0] OBJ_PosSet(OBJ_PosGet());
+    @ao_obj[0] OBJ_SightGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+}
+else
+{
+    @ao_obj[0] OBJ_PosSet(@des_o_followed OBJ_PosGet());
+    @ao_obj[0] OBJ_SightGeneralSet(@des_o_followed OBJ_SightGet(), @des_o_followed OBJ_BankingGet());
+}
+if (OBJ_CapaTest(32768))
+{
+    for (i = 1; i < des_i_numbones && ao_obj[i]; i++)
+    {
+        @ao_obj[i] OBJ_SightGeneralSet(@ao_obj[i - 1] OBJ_SightGet(), @ao_obj[i - 1] OBJ_BankingGet());
+        @ao_obj[i] OBJ_PosSet(@ao_obj[i - 1] OBJ_PosGet() - (af_lenos[i] * @ao_obj[i - 1] OBJ_SightGet()));
+    }
+}
+else
+{
+    ff1 = 0;
+    for (i = 1; i < des_i_numbones && ao_obj[i]; i++)
+    {
+        if (des_i_type)
+        {
+            if (i == 1)
+            {
+                tv_temp1 = -@ao_obj[i - 1] OBJ_SightGet();
+            }
+            else
+            {
+                tv_temp1 = MATH_VecNormalize(@ao_obj[i] OBJ_PosGet() - @ao_obj[i - 1] OBJ_PosGet());
+            }
+            ff1 = MATH_FloatBlend(af_lenos[i], MATH_VecNorm(tv_temp1), des_f_blenddist * (TIME_GetDt() * 20));
+            tv_temp1 *= ff1;
+            @ao_obj[i] OBJ_SightSet(-tv_temp1);
+            tv_temp1 += @ao_obj[i - 1] OBJ_PosGet();
+            @ao_obj[i] OBJ_PosSet(tv_temp1);
+        }
+        else
+        {
+            tv_temp1 = @ao_obj[i - 1] OBJ_BankingGet();
+            tv_temp1 = MATH_VecBlendRotate(@ao_obj[i] OBJ_BankingGet(), tv_temp1, des_f_inertie * (TIME_GetDt() * 20));
+            tv_temp = @ao_obj[i] OBJ_PosGet() - @ao_obj[i - 1] OBJ_PosGet();
+            f_norm = MATH_VecNorm(tv_temp);
+            if (i > 2)
+            {
+                tv_temp2 = @ao_obj[i - 1] OBJ_PosGet() - @ao_obj[i - 2] OBJ_PosGet();
+            }
+            else
+            {
+                tv_temp2 = -@ao_obj[0] OBJ_SightGet();
+            }
+            MATH_VecSetNorm(tv_temp2, af_lenos[i]);
+            tv_temp = MATH_VecBlendRotate(tv_temp, tv_temp2, (des_f_inertie + ff1) * (TIME_GetDt() * 20));  // gold adds before it scales
+            ff1 += des_f_attenuation;
+            if (des_f_inertie + ff1 < 0)
+            {
+                ff1 = -des_f_inertie;
+            }
+            MATH_VecSetNorm(tv_temp, MATH_FloatBlend(af_lenos[i], f_norm, des_f_blenddist * (TIME_GetDt() * 20)));
+            @ao_obj[i] OBJ_SightGeneralSet(-tv_temp, tv_temp1);
+            tv_temp += @ao_obj[i - 1] OBJ_PosGet();
+            @ao_obj[i] OBJ_PosSet(tv_temp);
+        }
+    }
+}

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int f_distance_active = 1;
+float f_z_regard = 1.7699999809265137;
+int SF_Destroy = 2811;

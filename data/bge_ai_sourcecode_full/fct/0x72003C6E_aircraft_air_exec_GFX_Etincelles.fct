@@ -1,0 +1,148 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_GFX_spark;
+float tf_dot_product;
+float tf_snd_coef;
+float tf_angle_test;
+float tf_LOD;
+color tc_color;
+vector tv_temp;
+vector tv_pos;
+vector tv_mur;
+
+if (OBJ_FlagsStatusGet() & 4 || (f_speed < 5.0 || !i_flag_en_deplacement))
+{
+    SND_Stop(i_snd_frottement);
+    return;
+}
+tf_LOD = OBJ_SqrDist("_PJ_Camera.gao");  // _PJ_Camera.gao = 0x71003F56
+tf_LOD = MATH_FloatLimit(1600 / tf_LOD, 0.1, 1);
+if (COL_CollideType(64) && f_sol_resistance < 0.9)
+{
+    ti_GFX_spark = GFX_Add(9);
+    GFX_FlagSet(ti_GFX_spark, 0, 1);
+    GFX_FlagSet(ti_GFX_spark, 2, 1);
+    GFX_MaterialSet(ti_GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(ti_GFX_spark, 9003, 0.98);
+    GFX_Setf(ti_GFX_spark, 9005, 0.2);
+    GFX_Setf(ti_GFX_spark, 9006, 0.4);
+    GFX_Setf(ti_GFX_spark, 9007, 1.75);
+    GFX_Setf(ti_GFX_spark, 9009, 0.4);
+    GFX_Setf(ti_GFX_spark, 9010, 0.8);
+    GFX_Setf(ti_GFX_spark, 9000, 0.392699);  // gold's constant; pi/8 rounded, not the nearest float
+    GFX_Setf(ti_GFX_spark, 9001, MATH_FloatMax(DYN_SpeedGet() * 0.8, 0.4));
+    GFX_Setf(ti_GFX_spark, 9002, MATH_FloatMax(DYN_SpeedGet() * 1.2, 0.6));
+    GFX_Setf(ti_GFX_spark, 9004, 0.1);
+    GFX_Setf(ti_GFX_spark, 9008, 0.005 / tf_LOD);
+    GFX_Seti(ti_GFX_spark, 9100, 10 * tf_LOD);
+    GFX_Seti(ti_GFX_spark, 9101, des_c_etincelles);
+    tv_pos = COL_CollidedPointGet(64);
+    GFX_Setv(ti_GFX_spark, 9200, tv_pos);
+    GFX_Seti(ti_GFX_spark, 9102, 24);
+    GFX_Setv(ti_GFX_spark, 9202, cvector(0, 0, -10));
+    if (DYN_SpeedGet())
+    {
+        GFX_Setv(ti_GFX_spark, 9201, -v_normalized_speed);
+    }
+    else
+    {
+        GFX_Setv(ti_GFX_spark, 9201, -OBJ_SightGet());
+    }
+}
+if (!TIME_Elapsed(f_time_wall_col, 0.1) && MATH_VecDotProduct(v_normale_wall, @o_visual OBJ_BankingGet()) < 0.707107)  // gold's constant; sqrt(1/2) rounded, not the nearest float
+{
+    tv_temp = v_collide_point - OBJ_PosGet();
+    MATH_VecSetHorzNormalize(tv_temp);
+    tf_dot_product = MATH_VecDotProduct(tv_temp, @o_visual OBJ_HorizonGet());
+    if (des_visuel == 1)
+    {
+        tf_angle_test = 0.642788;  // gold's constant; cos 50 degrees rounded, not the nearest float
+    }
+    else
+    {
+        tf_angle_test = 0.173648;  // gold's constant; cos 80 degrees rounded, not the nearest float
+    }
+    if (MATH_AbsFloat(tf_dot_product) > tf_angle_test)
+    {
+        tc_color = des_c_etincelles;
+        if (GFX_Halo_collision == -1)
+        {
+            GFX_Halo_collision = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo_collision, 4, 1);
+            GFX_MaterialSet(GFX_Halo_collision, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(GFX_Halo_collision, 21002, 0);
+            GFX_Seti(GFX_Halo_collision, 21103, 1);
+            GFX_Seti(GFX_Halo_collision, 21101, tc_color);
+        }
+        ti_GFX_spark = GFX_Add(9);
+        GFX_FlagSet(ti_GFX_spark, 0, 1);
+        GFX_FlagSet(ti_GFX_spark, 2, 1);
+        GFX_MaterialSet(ti_GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(ti_GFX_spark, 9000, 0.392699);  // gold's pi/8
+        GFX_Setf(ti_GFX_spark, 9003, 0.98);
+        GFX_Setf(ti_GFX_spark, 9004, 0.1);
+        GFX_Setf(ti_GFX_spark, 9005, 0.25);
+        GFX_Setf(ti_GFX_spark, 9006, 1);
+        GFX_Setf(ti_GFX_spark, 9007, 1.75);
+        GFX_Setf(ti_GFX_spark, 9008, 0.005 / tf_LOD);
+        GFX_Seti(ti_GFX_spark, 9100, 10 * tf_LOD);
+        GFX_Seti(ti_GFX_spark, 9101, tc_color);
+        GFX_Seti(ti_GFX_spark, 9102, 8);
+        GFX_Setv(ti_GFX_spark, 9202, cvector(0, 0, -10));
+        if (des_visuel == 1)
+        {
+            if (tf_dot_product > 0)
+            {
+                tv_pos = @o_helice_G OBJ_PosGet();
+                tv_pos += @o_visual OBJ_HorizonGet() * 0.5;
+            }
+            else
+            {
+                tv_pos = @o_helice_D OBJ_PosGet();
+                tv_pos -= @o_visual OBJ_HorizonGet() * 0.5;
+            }
+        }
+        else
+        {
+            tv_pos = v_collide_point;
+        }
+        GFX_Setf(ti_GFX_spark, 9001, MATH_FloatMax(DYN_SpeedGet() * 0.8, 0.4));
+        GFX_Setf(ti_GFX_spark, 9002, MATH_FloatMax(DYN_SpeedGet() * 1.2, 0.6));
+        GFX_Setv(GFX_Halo_collision, 21200, tv_pos);
+        GFX_Setf(GFX_Halo_collision, 21000, MATH_RandFloat(0, 3.5));
+        GFX_Setv(ti_GFX_spark, 9200, tv_pos);
+        if (DYN_SpeedGet())
+        {
+            GFX_Setv(ti_GFX_spark, 9201, -v_normalized_speed);
+        }
+        else
+        {
+            GFX_Setv(ti_GFX_spark, 9201, -OBJ_SightGet());
+        }
+        SND_PlayLooped(i_snd_frottement);
+        tv_mur = @o_visual OBJ_BankingGet();
+        tv_mur.z = 0;
+        tf_snd_coef = 1 - (MATH_VecNorm(tv_mur) / 8);
+        SND_FreqSet(i_snd_frottement, tf_snd_coef * 18000 * des_frotte_coef);
+    }
+    else
+    {
+        if (GFX_Halo_collision != -1)
+        {
+            GFX_Del(GFX_Halo_collision);
+            GFX_Halo_collision = -1;
+            SND_Stop(i_snd_frottement);
+        }
+    }
+}
+else
+{
+    if (GFX_Halo_collision != -1)
+    {
+        GFX_Del(GFX_Halo_collision);
+        GFX_Halo_collision = -1;
+        SND_Stop(i_snd_frottement);
+    }
+}

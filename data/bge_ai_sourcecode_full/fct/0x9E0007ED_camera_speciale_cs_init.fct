@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"univers.oin" mem_pos = cvector(0, 0, 0);  // univers.oin = 0x71003FF9
+if (OBJ_FlagsIdentityTest(64))
+{
+    OBJ_Me().des_flags = OBJ_Me().des_flags | 1;
+    OBJ_Me().des_int2 = OBJ_Me().des_int2 & 0xFFFFFF00;
+}
+f_focal_curr = 1.2;
+o_tete = @"_PJ_Sally.gao" ANI_CanalObjectGet(0);  // _PJ_Sally.gao = 0x71003F5A
+o_bassin = @"_PJ_Sally.gao" ANI_CanalObjectGet(9);  // _PJ_Sally.gao = 0x71003F5A
+o_torse = @"_PJ_Sally.gao" ANI_CanalObjectGet(1);  // _PJ_Sally.gao = 0x71003F5A
+AI_TrackCurChangeNow("camera_speciale_cs_wait");  // camera_speciale_cs_wait = 0x7100E3B9

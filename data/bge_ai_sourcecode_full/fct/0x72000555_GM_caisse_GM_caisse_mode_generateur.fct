@@ -1,0 +1,133 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_caisse;
+object to_caisse_model;
+object to_contenu;
+object to_contenu_model;
+int ti_indice;
+message tm_msg;
+
+if (OBJ_FlagsControlGet() & 131072)
+{
+    f_time += TIME_GetDt();
+    returntrack;
+}
+if (OBJ_CapaTest(256))
+{
+    if (des_vitesse_aleatoire)
+    {
+        if (TIME_Elapsed(f_time_activation, f_delai_activation))
+        {
+            f_time_activation = TIME_Get();
+            if (OBJ_CapaTest(32))
+            {
+                OBJ_CapaSet(0, 32);
+                f_delai_activation = MATH_RandFloat(des_f_delai_OFF_min, des_f_delai_OFF_max);
+                f_time += f_delai_activation;
+            }
+            else
+            {
+                OBJ_CapaSet(32, 0);
+                f_delai_activation = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+            }
+        }
+    }
+    else
+    {
+        OBJ_CapaSet(32, 0);
+    }
+    if (des_gen_one_by_one)
+    {
+        f_time = -100000000000000.0;  // gold's constant; a clock far in the past, so the next spawn is due
+        OBJ_CapaSet(0, 256);
+    }
+    if (TIME_Elapsed(f_time, des_time + f_time_rand))
+    {
+        if (des_time_random)
+        {
+            f_time_rand = MATH_RandFloat(0, des_time_random);
+        }
+        if (o_stock[0])
+        {
+            @o_stock[0] OBJ_BankingGeneralSet(v_my_sight, cvector(0, 0, 1));
+            tm_msg.msg_id = 49;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = des_start_waypoint;
+            tm_msg.msg_int1 = 0;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_float1 = 0;
+            tm_msg.msg_float2 = 0;
+            tm_msg.msg_vec1 = cvector(0, 0, 0);
+            tm_msg.msg_vec2 = cvector(0, 0, 0);
+            @o_stock[0] MSG_Send(tm_msg);
+            i_free_indice--;
+            o_stock[0] = o_stock[i_free_indice];
+            o_stock[i_free_indice] = 0;
+            f_time = TIME_Get();
+            returntrack;
+        }
+        if (i_object_nb)
+        {
+            if (des_gen_mode)
+            {
+                ti_indice = MATH_RandInt(0, i_object_nb);
+                to_caisse_model = des_o_model[ti_indice];
+                to_contenu_model = @to_caisse_model g_object_14;  // g_object_14 is des_o_contenu_avec_offset
+            }
+            else
+            {
+                to_caisse_model = des_o_model[i_object_index];
+                to_contenu_model = @to_caisse_model g_object_14;  // g_object_14 is des_o_contenu_avec_offset
+                i_object_index++;
+                if (i_object_index == i_object_nb)
+                {
+                    i_object_index = 0;
+                }
+            }
+        }
+        else
+        {
+            to_caisse_model = OBJ_Me();
+            to_contenu_model = des_o_contenu_avec_offset;
+        }
+        to_caisse = @to_caisse_model OBJ_Duplicate(@to_caisse_model OBJ_PosGet());
+        if (to_contenu_model)
+        {
+            to_contenu = @to_contenu_model OBJ_Duplicate(@to_contenu_model OBJ_PosGet());
+            @to_contenu OBJ_HierarchySet(to_caisse);
+            @to_caisse g_object_14 = to_contenu;  // g_object_14 is des_o_contenu_avec_offset
+        }
+        @to_caisse g_object_BC = OBJ_Me();  // g_object_BC is o_generateur
+        @to_caisse g_object_8 = des_start_waypoint;  // g_object_8 is des_start_waypoint
+        @to_caisse g_int_84 = des_vitesse_aleatoire;  // g_int_84 is des_vitesse_aleatoire
+        @to_caisse OBJ_PosSet(@des_start_waypoint OBJ_PosGet());
+        @to_caisse OBJ_BankingGeneralSet(v_my_sight, cvector(0, 0, 1));
+        f_time = TIME_Get();
+    }
+}
+else
+{
+    if (!des_gen_one_by_one)
+    {
+        OBJ_CapaSet(0, 32);
+    }
+}
+if (des_vitesse_aleatoire && des_o_obj_get_mat)
+{
+    if (OBJ_CapaTest(32))
+    {
+        f_MAT_MT_cur_speed = MATH_FloatBlend(f_MAT_MT_cur_speed, des_f_MAT_speed_ON, TIME_GetDt());
+    }
+    else
+    {
+        f_MAT_MT_cur_speed = MATH_FloatBlend(f_MAT_MT_cur_speed, des_f_MAT_speed_OFF, TIME_GetDt());
+    }
+    f_MAT_MT_pos += f_MAT_MT_cur_speed * TIME_GetDt();
+    while (f_MAT_MT_pos > 1)
+    {
+        f_MAT_MT_pos -= 1;
+    }
+    @des_o_obj_get_mat MAT_MT_SetUV(des_i_num_mat, des_i_num_couche, 0, f_MAT_MT_pos);
+}

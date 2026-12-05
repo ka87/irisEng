@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_mvt_target_dif;
+vector tv_mvt_vecteur;
+float tf_mvt_float;
+
+tv_mvt_target_dif = v_mvt_target_pos - OBJ_PosGet();
+OBJ_BankingSet(cvector(0, 0, 1));
+tv_mvt_vecteur = MATH_VecGlobalToLocal(tv_mvt_target_dif);
+tv_mvt_vecteur.x = MATH_FloatLimit(tv_mvt_vecteur.x, -70, 70);
+tf_mvt_float = MATH_AbsFloat(tv_mvt_vecteur.x / 70);
+if (tv_mvt_vecteur.x > 0)
+{
+    tv_mvt_vecteur = MATH_VecBlend(@"_PJ_Camera.gao" OBJ_BankingGet(), @"_PJ_Camera.gao" OBJ_HorizonGet(), tf_mvt_float);  // _PJ_Camera.gao = 0x71003F56
+}
+else
+{
+    tv_mvt_vecteur = MATH_VecBlend(@"_PJ_Camera.gao" OBJ_BankingGet(), -@"_PJ_Camera.gao" OBJ_HorizonGet(), tf_mvt_float);  // _PJ_Camera.gao = 0x71003F56
+}
+OBJ_BankingSet(MATH_VecBlend(OBJ_BankingGet(), tv_mvt_vecteur, 0.85));
+MATH_VecSetNorm(tv_mvt_target_dif, f_mvt_proj_speed);
+DYN_TractionSet(tv_mvt_target_dif);

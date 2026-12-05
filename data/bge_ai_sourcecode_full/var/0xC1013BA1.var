@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_Lune_base.gao";  // SND_Ambiance_Lune_base.gao = 0x87000F36
+object des_sally = "_PJ_Sally.gao";  // flags 0x0724; _PJ_Sally.gao = 0x71003F5A
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES_2_vers_boss_pieds_E_target.gao";  // flags 0x0724; ES_2_vers_boss_pieds_E_target.gao = 0xC1013BA3
+object des_targetdeplacement_sortie_ = "ES_2_vers_boss_pieds_S_target.gao";  // ES_2_vers_boss_pieds_S_target.gao = 0xC1013BA4
+int des_Carte_Etage = 3;  // flags 0x06CA
+object des_pos_camera = "CAM_ES_2.gao";  // CAM_ES_2.gao = 0xC1013BA5
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x0724; _PJ_Militaire.gao = 0x7100596B
+float des_distance_je_rend_le_contr = 3.0;
+int des_numero_de_l_entree = 2;  // flags 0x06CA
+int des_vers_entree_numero = 2;
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x06CA; _PJ_Sally.gao = 0x71003F5A
+int i_Collision_Pivot = 1;
+int des_vers_map_numero = 182;

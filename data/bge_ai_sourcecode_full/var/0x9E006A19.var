@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_etage = 1;
+int des_i_posaleat;
+object o_WP_safe_de_reinit = "Wp_reinit_rat_2.gao";  // Wp_reinit_rat_2.gao = 0x9E005C4D

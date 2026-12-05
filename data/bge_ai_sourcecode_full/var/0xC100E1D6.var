@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x4F78
+int SF_qui_me_commande = 3712;  // flags 0x6961
+object Capa_qui_me_commande1 = "DEC_porte_auto_enterprise.gao";  // flags 0x7874; DEC_porte_auto_enterprise.gao = 0xC100E1DA
+int ne_touche_pas_aux_colmaps = 1;  // flags 0x7461
+int snd_le_son_douverture_boucle = 1;

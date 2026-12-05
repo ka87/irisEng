@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_capa_switch = "WP_Ultra_Tag_Patte_Boss.gao";  // WP_Ultra_Tag_Patte_Boss.gao = 0x02007A87
+optim int nb_cases_x = 2;
+int nb_cases_y = 3;
+int SF_activation = 2033;

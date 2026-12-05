@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_Radius = 5.0;
+optim float des_f_Angle;
+float des_f_Extrude = 10.0;
+float des_i_Number = 3.0;

@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (GFX_Airtrace != -1)
+{
+    GFX_Del(GFX_Airtrace);
+    GFX_Airtrace = -1;
+}
+if (GFX_Halo != -1)
+{
+    GFX_Del(GFX_Halo);
+    GFX_Halo = -1;
+}
+if (GFX_Fire != -1)
+{
+    GFX_Del(GFX_Fire);
+    GFX_Fire = -1;
+}
+if (GFX_Smoke != -1)
+{
+    GFX_Del(GFX_Smoke);
+    GFX_Smoke = -1;
+}
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(0.1);
+OBJ_Destroy();

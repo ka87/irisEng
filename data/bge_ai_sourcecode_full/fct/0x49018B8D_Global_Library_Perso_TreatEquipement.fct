@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+for (ti_i = 0; ti_i < 12; ti_i++)
+{
+    if (ti_i < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[ti_i] = (@"univers.oin" objet_inventaire[ti_i][28] + 2) * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_max[ti_i] < @"univers.oin" Perso_ID_Energie_courante[ti_i])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[ti_i] = @"univers.oin" Perso_ID_Energie_max[ti_i];
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[ti_i] = (@"univers.oin" objet_inventaire[ti_i][14] + 2) * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Energie_max[ti_i] < @"univers.oin" Perso_ID_Energie_courante[ti_i])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[ti_i] = @"univers.oin" Perso_ID_Energie_max[ti_i];
+        }
+    }
+}

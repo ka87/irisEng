@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 30 model variable(s)
+
+// declaration order: 22 6 23 26 1 13 2 20 19 24 3 4 5 7 10 15 21 8 25 11 27 29 9 30 16 14 17 18 12 28
+
+object des_o_Camera;
+object des_o_Pelloch;
+object des_o_Icones;
+object des_o_Texte;
+object des_o_DescBackground;
+object des_o_Photo;
+int des_ai_AnimalsOrder[64];
+private int ai_AnimalsPhoto[65];
+private int animal_new;
+private int animal_cur;
+private int cursor_X;
+private int cursor_Y;
+private float cursor_transX;
+private float cursor_transY;
+private vector v_IconePos;
+private vector v_IconeOffset;
+private vector v_DescPos;
+private vector v_DescOffset;
+private vector v_PhotoPos;
+private vector v_PhotoOffset;
+private float joy_TimerX;
+private float joy_TimerY;
+private text txt_Report;
+private text txt_Animals;
+private text txt_Gen;
+private float f_Timer;
+private int i_State;
+private int ai_Effect[3];
+private int i_RotateEffect;
+private int i_TexPro;
+
+function track0 = "MDiskAnimaux_Init";  // MDiskAnimaux_Init = 0x4901F717

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 3 9 8 7 4 5 6 1 2
+
+int des_activation = 1;  // flags 0x0002
+int des_mode = 1;  // flags 0x0002
+float des_f_morph_init_prog;
+float des_f_morph_final_prog = 1.0;
+float des_f_delai_morph = 1.0;
+int des_SF_activation;
+object des_colmap_init;
+object des_colmap_final;
+private float f_morph_progression;
+
+function track0 = "Morph_Progressator_Morph_P_init";  // Morph_Progressator_Morph_P_init = 0x72002B9C

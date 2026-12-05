@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_halo_extrude = 5.0;  // flags 0x7300
+text des_t_take = text(2650800130, 2);  // flags 0x7561
+int des_i_saute_dans_linventaire;  // flags 0x5F66
+saveal reinit int des_SF_active_on_destroy = 2046;  // flags 0x0074
+saveal reinit int des_i_object = 10;  // flags 0x00FC
+float des_f_dist_action = 0.8500000238418579;  // flags 0x5F72
+vector des_v_halo_offset = cvector(0.0, -0.03, -0.1);  // flags 0x6F69
+int des_SF_destroy_on_load = 2046;  // flags 0x5F69
+int des_halo = 1;  // flags 0x6974
+saveal reinit int des_i_choix = 1;  // flags 0x00FC
+float des_halo_radius = 1.0;  // flags 0x5F72
+int des_generer_un_magnet;  // flags 0xFCFC
+text des_t_put = text(2650800130, 2);  // flags 0x5F69
+int des_halo_extrude_axe = 2;  // flags 0x736E
+color des_halo_couleur = 0x00410863;

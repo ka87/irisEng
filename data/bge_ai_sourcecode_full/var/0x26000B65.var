@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 1 3 2
+
+int i_snd_pas_nutrille = -1;
+int i_snd_play;
+float f_snd_vol;
+
+function track2 = "SND_Eau_Eau_Init";  // SND_Eau_Eau_Init = 0x26000B63

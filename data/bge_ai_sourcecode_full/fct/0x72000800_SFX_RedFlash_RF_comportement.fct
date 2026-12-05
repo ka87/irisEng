@@ -1,0 +1,80 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fade;
+
+if (@des_o_object OBJ_CapaTest(des_i_capa))
+{
+    if (TIME_Elapsed(f_time_alarme, 3.0))
+    {
+        if (i_mdf_play)
+        {
+            i_mdf_play = 0;
+            SND_MdFStop(-1);
+            if (o_alarme_distante)
+            {
+                @o_alarme_distante SND_MdFStop(0);
+            }
+        }
+        if (TIME_Elapsed(f_time_alarme, 13.0))
+        {
+            f_time_alarme = TIME_Get();
+        }
+    }
+    else
+    {
+        if (!i_mdf_play)
+        {
+            i_mdf_play = 1;
+            SND_MdFPlay(-1);
+            if (o_alarme_distante)
+            {
+                @o_alarme_distante SND_MdFPlay(0);
+            }
+        }
+    }
+    if (TIME_Elapsed(f_time_start_fade, 1.0))
+    {
+        if (100 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+        {
+            @"GST_Global.gao" f_fade_start_time = TIME_Get();
+            @"GST_Global.gao" f_fade_delay = 0 + 0.21 + 0.1 + 0.2 + 0;
+            @"GST_Global.gao" i_fade_priority = 100;
+            GFX_Del(10);
+            ti_fade = GFX_AddSorted(11, 10);
+            @"univers.oin" i_fade_fx = ti_fade;  // univers.oin = 0x71003FF9
+            GFX_FlagSet(ti_fade, 0, 1);
+            GFX_FlagSet(ti_fade, 2, 1);
+            GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+            GFX_Seti(ti_fade, 11100, 0);
+            GFX_Seti(ti_fade, 11101, 0x400000FF);
+            GFX_Setf(ti_fade, 11000, 0.0);
+            GFX_Setf(ti_fade, 11001, 0.21);
+            GFX_Setf(ti_fade, 11002, 0.1);
+            GFX_Setf(ti_fade, 11003, 0.2);
+            GFX_Setf(ti_fade, 11004, 0.0);
+        }
+        else
+        {
+            ti_fade = -1;
+        }
+        if (ti_fade != -1)
+        {
+            f_time_start_fade = TIME_Get();
+        }
+    }
+}
+else
+{
+    if (i_mdf_play)
+    {
+        i_mdf_play = 0;
+        SND_MdFStop(-1);
+        if (o_alarme_distante)
+        {
+            @o_alarme_distante SND_MdFStop(0);
+        }
+    }
+    f_time_alarme = TIME_Get();
+}

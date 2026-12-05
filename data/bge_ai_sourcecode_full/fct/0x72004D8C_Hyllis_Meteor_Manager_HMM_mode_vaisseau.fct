@@ -1,0 +1,118 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_nb_meteor_actifs;
+int ti_val;
+vector tv_pos;
+vector tv_dir;
+float tf_coef;
+float tf_focale;
+float tf_cos_focale;
+object to_camera;
+message tm_msg;
+
+if (i_current_mode != 2)
+{
+    i_current_mode = 2;
+    tv_pos = @o_aircraft OBJ_PosGet();
+    to_camera = VIEW_GetObject(0);
+    tf_focale = VIEW_FocaleGet(0) * 0.5;
+    tf_cos_focale = MATH_Cos(tf_focale);
+    f_Z_hors_champ[0] = 200.0;
+    tv_dir = tv_pos;
+    tv_dir += cvector(0, 0, f_Z_hors_champ[0]);
+    tv_dir -= @to_camera OBJ_PosGet();
+    MATH_VecSetNormalize(tv_dir);
+    while (MATH_VecDotProduct(@to_camera OBJ_SightGet(), tv_dir) > tf_cos_focale)
+    {
+        f_Z_hors_champ[0] += MATH_RandFloat(100.0, 200.0);
+        tv_dir = tv_pos;
+        tv_dir += cvector(0, 0, f_Z_hors_champ[0]);
+        tv_dir -= @to_camera OBJ_PosGet();
+        MATH_VecSetNormalize(tv_dir);
+    }
+    tv_pos += cvector(0, 0, f_Z_hors_champ[0]);
+    for (ti_i = 0; ti_i < 1; ti_i++)
+    {
+        if (ti_i == 1)
+        {
+            v_offset[ti_i] = MATH_RandFloat(100.0, 250.0) * MATH_FloatSign(MATH_RandFloat(-1.0, 1.0)) * cvector(1, 0, 0);
+            f_Z_hors_champ[ti_i] = f_Z_hors_champ[0] + MATH_RandFloat(30.0, 60.0);
+        }
+        else
+        {
+            if (ti_i == 2)
+            {
+                v_offset[ti_i] = MATH_RandFloat(100.0, 250.0) * MATH_FloatSign(MATH_RandFloat(-1.0, 1.0)) * cvector(0, 1, 0);
+                f_Z_hors_champ[ti_i] = f_Z_hors_champ[0] + MATH_RandFloat(60.0, 120.0);
+            }
+        }
+        f_Z_hors_champ_save[ti_i] = f_Z_hors_champ[ti_i];
+        o_meteor[ti_i] = @des_meteor OBJ_Duplicate(tv_pos + (v_offset[ti_i] + cvector(0, 0, f_Z_hors_champ[ti_i])));
+        OBJ_RegisterKill(o_meteor[ti_i], o_meteor[ti_i]);
+        @o_meteor[ti_i] OBJ_CapaSet(256, 0);
+    }
+    returntrack;
+}
+tv_pos = @o_aircraft OBJ_PosGet();
+tv_pos += @o_aircraft DYN_SpeedGetVector() * TIME_GetDt();
+tv_pos += @o_aircraft OBJ_SightGet() * 2.0;
+ti_nb_meteor_actifs = 0;
+for (ti_i = 0; ti_i < 1; ti_i++)
+{
+    if (f_Z_hors_champ[ti_i] <= 15.0)
+    {
+        f_Z_hors_champ[ti_i] = 0.0;
+        if (!ti_i)
+        {
+            tv_dir = cvector(0.0, 0.0, -1.0);
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = 3;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = tv_dir;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = 0.0;
+            tm_msg.msg_float2 = 1000;
+            @o_aircraft MSG_Send(tm_msg);
+        }
+        if (o_meteor[ti_i])
+        {
+            ti_nb_meteor_actifs++;
+            @o_meteor[ti_i] OBJ_PosSet(tv_pos + v_offset[ti_i]);
+            @o_meteor[ti_i] OBJ_CapaSet(0, 256);
+        }
+    }
+    else
+    {
+        f_Z_hors_champ[ti_i] -= 250.0 * TIME_GetDt();
+        ti_nb_meteor_actifs++;
+        tf_coef = 1.0 - (f_Z_hors_champ[ti_i] / f_Z_hors_champ_save[ti_i]);
+        tf_coef *= 0.5;
+        tf_coef += 0.5;
+        @o_meteor[ti_i] OBJ_PosSet(tv_pos + (tf_coef * v_offset[ti_i] + cvector(0.0, 0.0, f_Z_hors_champ[ti_i])));
+    }
+}
+if (!ti_nb_meteor_actifs)
+{
+    AI_CBDel(o_aircraft, 2, "Hyllis_Meteor_Manager_HMM_mode_vaisseau");  // Hyllis_Meteor_Manager_HMM_mode_vaisseau = 0x72004D8C
+    if (2789 > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (!ti_val)
+    {
+        AI_TrackChange(0, "Hyllis_Meteor_Manager_HMM_mode_reinit");  // Hyllis_Meteor_Manager_HMM_mode_reinit = 0x72004D90
+    }
+    else
+    {
+        AI_TrackChange(0, "Hyllis_Meteor_Manager_HMM_init");  // Hyllis_Meteor_Manager_HMM_init = 0x72004D7A
+    }
+}

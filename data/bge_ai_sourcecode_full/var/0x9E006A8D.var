@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("FIGHT_Spectre_Col.gao", nobody, nobody, nobody, nobody);  // flags 0x0BC1; FIGHT_Spectre_Col.gao = 0x9E006A24
+int SF_activation = 2198;  // flags 0x0BBE
+int i_active_ou_desactive = 2;

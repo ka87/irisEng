@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_id_req;
+
+f_rebours = des_i_comptarebours;
+f_temps_rebours = des_f_delai_rebours / des_i_comptarebours;
+GFX_AddSorted(17, 90 + 1);
+GFX_FlagSet(90 + 1, 0, 1);
+GFX_FlagSet(90 + 1, 2, 1);
+OBJ_TextFlagSet(0, 16 + 5);
+OBJ_TextFloatSet(0, f_rebours, 0);
+OBJ_TextPivotSet(0, cvector(0.5, 0.1, 0));
+OBJ_TextColorSet(0, 0, -1, 0xFF00BBFF);
+OBJ_TextPageSet(0, 0, -1, 1, -1);
+OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+f_time_bip = TIME_Get();
+i_id_req = -1;
+OBJ_CapaSet(0, -1);
+OBJ_CapaSet(1 << f_rebours, 0);
+AI_TrackCurChangeNow("ReboursCasa_Reb_rebours");  // ReboursCasa_Reb_rebours = 0xE80013BF

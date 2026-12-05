@@ -1,0 +1,97 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+float tf_delta;
+
+if (i_can_exit)
+{
+    i_mdisk_deja_lu = 1;
+}
+tv_pos = MATH_VecLocalToGlobal(cvector(des_f_offset * -i_cur_photo - f_cur_h, 0, f_cur_v));
+tv_pos += @des_o_camera_PHOTO OBJ_PosGet();
+tf_delta = tv_pos.x;
+if (des_i_move_smooth)
+{
+    if (i_can_smooth)
+    {
+        tv_pos = MATH_VecBlend(OBJ_PosGet(), tv_pos, TIME_GetDt() * des_i_speed_smooth);
+    }
+}
+tf_delta -= tv_pos.x;
+OBJ_PosSet(tv_pos);
+OBJ_SightGeneralSet(@des_o_camera_PHOTO OBJ_SightGet(), @des_o_camera_PHOTO OBJ_BankingGet());
+if (i_curphotovalue != des_ai_photovalue[i_cur_photo])
+{
+    if (des_f_offset / 2 > MATH_AbsFloat(tf_delta))
+    {
+        i_curphotovalue = des_ai_photovalue[i_cur_photo];
+        @des_o_phototexture g_int_C = 1;
+        @des_o_phototexture g_int_0 = i_curphotovalue;
+    }
+}
+vmovejoy = IO_JoyGetMove1();
+if (MATH_AbsFloat(vmovejoy.x) < 0.5)
+{
+    vmovejoy.x = 0;
+    f_waitjoyzero = 0;
+}
+else
+{
+    if (f_waitjoyzero > 0)
+    {
+        f_waitjoyzero -= TIME_GetDt();
+        vmovejoy.x = 0;
+    }
+    else
+    {
+        f_waitjoyzero = 0.5;
+    }
+}
+OBJ_TextFlagSet(5, 1024);
+OBJ_TextFlagSet(6, 1024);
+OBJ_TextFlagSet(1, 1024);
+i_mask_photo |= 1 << i_cur_photo;
+i_can_smooth = 1;
+if (i_cur_photo)
+{
+    OBJ_TextFlagSet(5, 21);
+    if (vmovejoy.x < 0 || IO_ButtonJustPressed(3))
+    {
+        if (des_o_snd_mdf)
+        {
+            @des_o_snd_mdf SND_MdFStop(1);
+            @des_o_snd_mdf SND_MdFPlay(1);
+        }
+        i_cur_photo -= 1;
+        AI_Execute("MDisk_MD_Photos_SetNewPage");  // MDisk_MD_Photos_SetNewPage = 0x49022819
+    }
+}
+if (i_cur_photo == des_i_max_photos - 1)
+{
+    i_can_exit = 1;
+    OBJ_TextFlagSet(1, 21);
+    OBJ_TextFlagSet(8, 21);
+}
+else
+{
+    OBJ_TextFlagSet(6, 21);
+}
+if (vmovejoy.x > 0 || IO_ButtonJustPressed(0))
+{
+    if (i_cur_photo < des_i_max_photos - 1)
+    {
+        if (des_o_snd_mdf)
+        {
+            @des_o_snd_mdf SND_MdFStop(1);
+            @des_o_snd_mdf SND_MdFPlay(1);
+        }
+        i_cur_photo += 1;
+        AI_Execute("MDisk_MD_Photos_SetNewPage");  // MDisk_MD_Photos_SetNewPage = 0x49022819
+    }
+    else
+    {
+        i_force_exit = 1;
+    }
+}

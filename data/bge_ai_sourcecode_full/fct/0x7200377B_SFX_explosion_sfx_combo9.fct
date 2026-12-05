@@ -1,0 +1,135 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+vector tv_pos;
+float tf_coef;
+
+if (GFX == -1)
+{
+    AI_Execute("SFX_explosion_sfx_effect4");  // SFX_explosion_sfx_effect4 = 0x7100F3AF
+    GFX = GFX_Add(13);
+    GFX_Seti(GFX, 13100, 60);
+    GFX_Seti(GFX, 13106, 60);
+    GFX_MaterialSet(GFX, o_sfx_explode, 0);
+    GFX_Seti(GFX, 13101, 0);
+    GFX_Setv(GFX, 13200, FFR);
+    GFX_Seti(GFX, 13103, table_color[0]);
+    GFX_Seti(GFX, 13104, table_color[1]);
+    GFX_Seti(GFX, 13105, 0);
+    GFX_Setf(GFX, 13000, 0.0 * f_size_coef * OoSpeedcoef);
+    GFX_Setf(GFX, 13001, 0.0 * f_size_coef * OoSpeedcoef);
+    GFX_Setf(GFX, 13002, OoSpeedcoef * 0.1);
+    GFX_Setf(GFX, 13003, 2.0 * f_speed_coef);
+    GFX_Setf(GFX, 13004, 2.0 * f_speed_coef);
+    GFX_Setf(GFX, 13005, 0.01 * f_size_coef);
+    GFX_Setf(GFX, 13006, 0.02 * f_size_coef);
+    GFX_Setf(GFX, 13007, -8);
+    GFX_Setf(GFX, 13008, 0.001);
+    GFX_Setf(GFX, 13009, 3);
+    GFX_Setf(GFX, 13010, 5);
+    GFX_Setf(GFX, 13011, f_particules_Z);
+    GFX_Seti(GFX, 13107, 1);
+    GFX_Setv(GFX, 13201, cvector(-2, -2, 5));
+    GFX_Setv(GFX, 13202, cvector(2, 2, 2));
+    GFX_Setv(GFX, 13203, cvector(0.01, 0.01, 0.0001));
+    GFX_Setv(GFX, 13204, cvector(0, 0, 0));
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    GFX_Setf(GFX, 13012, 5);
+    if (GFX_Spark_1 == -1)
+    {
+        GFX_Spark_1 = GFX_Add(9);
+        GFX_FlagSet(GFX_Spark_1, 0, 1);
+        GFX_FlagSet(GFX_Spark_1, 2, 1);
+        GFX_MaterialSet(GFX_Spark_1, o_sfx_explode, 2);
+        GFX_Setf(GFX_Spark_1, 9000, 0);
+        GFX_Setf(GFX_Spark_1, 9003, 0.98);
+        GFX_Setf(GFX_Spark_1, 9005, 2 * f_speed_coef);
+        GFX_Setf(GFX_Spark_1, 9006, 4 * f_speed_coef);
+        GFX_Setf(GFX_Spark_1, 9007, 5);
+        GFX_Setf(GFX_Spark_1, 9008, 0.01);
+        GFX_Seti(GFX_Spark_1, 9100, 100);
+        GFX_Seti(GFX_Spark_1, 9101, table_color[3]);
+        GFX_Seti(GFX_Spark_1, 9102, 8);
+        GFX_Setv(GFX_Spark_1, 9201, cvector(0, 0, 1));
+        GFX_Setv(GFX_Spark_1, 9202, cvector(0, 0, 0));
+        f_time_start = TIME_Get();
+    }
+    GFX = GFX_Add(13);
+    GFX_Seti(GFX, 13100, 200);
+    GFX_Seti(GFX, 13106, 200);
+    GFX_MaterialSet(GFX, o_sfx_explode, -1);
+    GFX_Seti(GFX, 13101, 0);
+    GFX_Setf(GFX, 13003, 1);
+    GFX_Setf(GFX, 13004, 1);
+    GFX_Seti(GFX, 13103, table_color[3]);
+    GFX_Seti(GFX, 13104, table_color[2]);
+    GFX_Seti(GFX, 13105, 0);
+    GFX_Seti(GFX, 13107, 0);
+    GFX_Setf(GFX, 13000, 0.2);
+    GFX_Setf(GFX, 13001, 0.2);
+    GFX_Setf(GFX, 13002, 0.1);
+    GFX_Setf(GFX, 13008, 0.01);
+    GFX_Setv(GFX, 13203, cvector(0.1, 0.1, 0.1));
+    GFX_Setv(GFX, 13204, cvector(0, 0, 0));
+    GFX_FlagSet(GFX, 0, 1);
+    GFX_FlagSet(GFX, 2, 1);
+    GFX_Setf(GFX, 13012, 0.1);
+    OBJ_BankingSet(cvector(0, 0, 1));
+}
+if (TIME_Elapsed(f_time_start, 3))
+{
+    GFX_Setf(GFX, 13009, 0);
+    GFX_Setf(GFX, 13010, 0);
+    GFX_Setf(GFX, 13005, 0);
+    GFX_Setf(GFX, 13006, 0);
+    GFX_Setv(GFX, 13201, cvector(-0.5, -0.5, 5));
+    GFX_Setv(GFX, 13202, cvector(0.5, 0.5, 6));
+    GFX_Del(GFX_Spark_1);
+    TIME_Wait(10);
+    OBJ_Destroy();
+}
+else
+{
+    OBJ_PosSet(OBJ_PosGet() + cvector(0, 0, 1.5 * f_size_coef * f_speed_coef * TIME_GetDt()));
+    OBJ_RotateLocalZ(16 * TIME_GetDt());
+    if (GFX_Spark_1 != -1)
+    {
+        if (TIME_Elapsed(f_time_start, 1))
+        {
+            GFX_Setf(GFX_Spark_1, 9008, 10);
+        }
+        else
+        {
+            tv_pos = cvector(MATH_RandFloat(-f_size_coef, f_size_coef), MATH_RandFloat(-f_size_coef, f_size_coef), 0);
+            tf_coef = 1.42 * f_size_coef - MATH_VecNorm(tv_pos);
+            tf_coef += 0.1 * f_size_coef;
+            tv_pos += OBJ_PosInitGet();
+            GFX_Setv(GFX_Spark_1, 9200, tv_pos);
+            GFX_Setf(GFX_Spark_1, 9004, f_size_coef * 0.4 * tf_coef);
+            GFX_Setf(GFX_Spark_1, 9001, f_speed_coef * f_size_coef * 3 * tf_coef);
+            GFX_Setf(GFX_Spark_1, 9002, f_speed_coef * f_size_coef * 6 * tf_coef);
+        }
+    }
+    tf_coef = TIME_Get() - f_time_start / 3;
+    tv_point_A = OBJ_HorizonGet() * (0.5 * f_size_coef);
+    tv_point_A += OBJ_SightGet() * (5 * f_size_coef);
+    tv_point_A -= OBJ_BankingGet() * (0.5 * f_size_coef);
+    tv_point_B = -OBJ_HorizonGet() * (0.5 * f_size_coef);
+    tv_point_B += OBJ_SightGet() * (6 * f_size_coef);
+    tv_point_B += OBJ_BankingGet() * (0.5 * f_size_coef);
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX, 13201, tv_vol_min);
+    GFX_Setv(GFX, 13202, tv_vol_max);
+    GFX_Setf(GFX, 13009, f_size_coef * 5 * (1 - tf_coef));
+    GFX_Setf(GFX, 13010, f_size_coef * 10 * (1 - tf_coef));
+    GFX_Setf(GFX, 13005, f_size_coef * 0.2 * (1 - tf_coef));
+    GFX_Setf(GFX, 13006, f_size_coef * 0.3 * (1 - tf_coef));
+    GFX_Setv(GFX, 13200, OBJ_PosGet());
+}

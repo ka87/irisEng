@@ -1,0 +1,133 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int option;
+int i;
+int helper;
+int n;
+float x;
+float y;
+float fval;
+float fval2;
+vector pos;
+
+option = 0;
+if (i_OptionsCur >= 5)
+{
+    option = 5;
+}
+i_OptionsFirst = option;
+@o_CadreSound OBJ_MorphProgSet(5, 1);
+y = 0.31;
+x = 0.31;
+for (i = 0; i < 6; i++)
+{
+    @o_PhotoText OBJ_TextSet(i, "");
+    @o_PhotoText OBJ_TextSet(10 + i, "");
+    if (i == 5)
+    {
+        @o_CadreSound OBJ_MorphProgSet(13, 0);
+    }
+    else
+    {
+        @o_CadreSound OBJ_MorphProgSet(6 + i, 0);
+    }
+    if (ai_Options[option] == 0)
+    {
+        if (i == 5)
+        {
+            @o_CadreSound OBJ_MorphProgSet(13, 1);
+        }
+        else
+        {
+            @o_CadreSound OBJ_MorphProgSet(6 + i, 1);
+        }
+    }
+    if (ai_Options[option] == 1)
+    {
+        helper = @"univers.oin" i_INV_OptionsFlags & 2 >> 1;  // univers.oin = 0x71003FF9
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 65);
+        @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + (63 + helper));
+    }
+    if (ai_Options[option] == 2)
+    {
+        helper = @"univers.oin" i_INV_OptionsFlags & 4 >> 2;  // univers.oin = 0x71003FF9
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 68);
+        @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + (66 + helper));
+    }
+    if (ai_Options[option] == 3)
+    {
+        helper = IO_PifPafEnable(-1);
+        if (helper == -1)
+        {
+            @o_PhotoText OBJ_TextSet(i, txt_Gen + 59);
+        }
+        else
+        {
+            @o_PhotoText OBJ_TextSet(i, txt_Gen + 62);
+            @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + (69 + (1 - helper)));
+        }
+    }
+    if (ai_Options[option] == 4)
+    {
+        @o_CadreSound OBJ_MorphProgSet(5, 0);
+        @o_CadreSound OBJ_MorphProgSet(11, i + 1);
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 110);
+        @o_CadreSound OBJ_MorphProgSet(option - i_OptionsFirst + 2, @"univers.oin" f_volume_inventaire[0]);  // univers.oin = 0x71003FF9
+        fval = @"univers.oin" f_volume_inventaire[0] * 10000;  // univers.oin = 0x71003FF9
+        @"univers.oin" tmp_save_pour_pas_killer_les_[1] = fval;  // univers.oin = 0x71003FF9
+    }
+    if (ai_Options[option] == 5)
+    {
+        helper = @"univers.oin" i_INV_OptionsFlags & 1;  // univers.oin = 0x71003FF9
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 113);
+        @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + (69 + helper));
+    }
+    if (ai_Options[option] == 6)
+    {
+        helper = ConsoleSpecificOption(1);
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 117);
+        if (helper)
+        {
+            @"univers.oin" i_INV_OptionsFlags = @"univers.oin" i_INV_OptionsFlags & ~16;  // univers.oin = 0x71003FF9
+            @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + 119);
+        }
+        else
+        {
+            @"univers.oin" i_INV_OptionsFlags = @"univers.oin" i_INV_OptionsFlags | 16;  // univers.oin = 0x71003FF9
+            @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + 118);
+        }
+    }
+    if (ai_Options[option] == 7)
+    {
+        helper = ConsoleSpecificOption(16);
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 122);
+        @o_PhotoText OBJ_TextSet(10 + i, txt_Gen + (70 - helper));
+    }
+    if (ai_Options[option] == 8)
+    {
+        @o_CadreSound OBJ_MorphProgSet(14, 1);
+        fval2 = @"univers.oin" tmp_save_pour_pas_killer_les_[2];  // univers.oin = 0x71003FF9
+        fval2 /= 10000;
+        @o_CadreSound OBJ_MorphProgSet(2, fval2);
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 85);
+    }
+    if (ai_Options[option] == 100)
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 79);
+    }
+    if (ai_Options[option] == 101)
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 80);
+    }
+    if (ai_Options[option] == 102)
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 61);
+    }
+    @o_PhotoText OBJ_TextSetExt(i, 1441812, "", cvector(x, y, 0));
+    @o_PhotoText OBJ_TextSetExt(10 + i, 1441814, "", cvector(0.93, y, 0));
+    y += 0.095;
+    x += 0.02;
+    option++;
+}

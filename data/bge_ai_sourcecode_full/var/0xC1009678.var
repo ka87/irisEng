@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_actor_capa[10] = ("OBJ_Interrupteur_fusible.gao", "OBJ_Interrupteur_fusible_CINE.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // OBJ_Interrupteur_fusible.gao = 0xC1001509; OBJ_Interrupteur_fusible_CINE.gao = 0xC1009676

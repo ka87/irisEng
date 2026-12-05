@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private vector des_v_gravity = cvector(0.0, 0.0, -5.0);
+private int des_i_nb = 20;
+private float des_f_friction = 0.75;
+private float des_f_length_multiplifier = 5.0;
+private float des_f_speed_min = 5.0;
+private color des_c_color_1 = 0x05E272C4;
+private float des_f_speed_max = 10.0;
+private color des_c_color_2 = 0x01F8DFAB;
+float des_f_epaisseur = 0.10000000149011612;

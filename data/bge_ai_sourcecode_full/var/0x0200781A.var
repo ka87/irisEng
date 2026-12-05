@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+vector des_v_sight = cvector(0.0, 0.0, -0.4);  // flags 0x3FE6
+int des_i_mode = 3;
+float des_f_idealdist = 5.0;
+int des_ai_special_flags_off[5] = (3345, 0, 0, 0, 0);
+float des_f_trans_factor = 2.0;
+object des_o_actor_sight = "LD_CD_Transfo_Fusible_GetObject.gao";  // LD_CD_Transfo_Fusible_GetObject.gao = 0x020067E2
+object des_o_actor_followed = "LD_CD_Transfo_Fusible_GetObject.gao";  // LD_CD_Transfo_Fusible_GetObject.gao = 0x020067E2
+int des_i_user_cut = 1;

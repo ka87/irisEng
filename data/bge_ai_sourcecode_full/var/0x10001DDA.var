@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_contenu = "OBJ_Bidon_mili+nutriles_Illusion00.gao";  // OBJ_Bidon_mili+nutriles_Illusion00.gao = 0x10001DED
+optim object des_start_waypoint = "WP_net_caisses00.gao";  // WP_net_caisses00.gao = 0x62001500
+float des_time = 7.5;
+float des_vitesse_caisse = 1.0;

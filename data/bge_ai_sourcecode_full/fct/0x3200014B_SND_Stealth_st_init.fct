@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(200);
+i_snd_stealthstress = SND_MdFInstanceGet(1);
+f_vol_stealthstress = 1;
+i_snd_stealthfight = SND_MdFInstanceGet(2);
+f_vol_stealthfight = 1;
+@"univers.oin" i_stealthID++;  // univers.oin = 0x71003FF9
+if (@"univers.oin" i_stealthID > 3)
+{
+    @"univers.oin" i_stealthID = 0;
+}
+i_inst = SND_MdFInstanceGet(0);
+AI_TrackCurChangeNow("SND_Stealth_st_go");  // SND_Stealth_st_go = 0x3200014A

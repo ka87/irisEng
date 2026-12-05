@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int i_mode_de_deplacement = 1;  // flags 0x6974
+int i_Mili_vala = 1;  // flags 0x0B00
+object o_actor_a_detecter = "_PJ_Sally.gao";  // flags 0x745F; _PJ_Sally.gao = 0x71003F5A
+int i_cancel_vala = 1;  // flags 0x746E
+object o_destinationVala[5] = (nobody, "Wp_Zone_Mili_Wait.gao", nobody, nobody, nobody);  // Wp_Zone_Mili_Wait.gao = 0x59002ED1

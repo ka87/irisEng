@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_niveau = 15;  // flags 0x0002
+text at_questionsReponses[20][2] = (text(3489671150, 34), text(3489671150, 35), text(3489671150, 40), text(3489671150, 41), text(4294967295, 0), text(4294967295, 0), text(3489671150, 93), text(3489671150, 94), text(3489671150, 95), text(3489671150, 96), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(1912604245, 152), text(0, 0));  // flags 0x0002
+int ai_conditions[20] = (218, 224, 0, 1454, 306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 906);
+int ai_grisage[20] = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 907);
+int des_i_companion = 1;  // flags 0x0002
+text at_question_reponse_OK[2] = (text(3489671150, 15), text(4294967295, 0));

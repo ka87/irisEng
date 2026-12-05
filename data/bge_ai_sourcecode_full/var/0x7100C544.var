@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 6 3 4 1 5 2
+
+int des_actor;  // flags 0x0002
+float des_speed_min = 50.0;
+float des_speed_max = 100.0;
+int des_saut_autorise;  // flags 0x0002
+int des_boost_autorise;  // flags 0x0002
+int des_shoot_autorise = 1;  // flags 0x0002
+
+function track0 = "vehicule_speed_max_vsm_test";  // vehicule_speed_max_vsm_test = 0x7100C543

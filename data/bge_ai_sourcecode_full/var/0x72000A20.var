@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+vector des_v_offset = cvector(0.0, 0.0, 0.5);
+object des_o_message_transfer = "_The_Boss.gao";  // _The_Boss.gao = 0x7200098A
+float des_f_rayon = 2.0;
+object des_o_target = "_The_Boss.gao";  // _The_Boss.gao = 0x7200098A
+int des_i_1st_bone = 1;
+int des_i_nb_bones = 14;
+int des_mode = 1;

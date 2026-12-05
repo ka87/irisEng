@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_demi_tour_axis = @"GST_Global.gao" v_joy_camera_normalized;  // GST_Global.gao = 0x710047BC
+meta (ANI_IsInBlend())
+{
+}
+v_demi_tour_startaxis = OBJ_SightGet();
+f_demi_tour_angle = MATH_VecAngle(v_demi_tour_startaxis, v_demi_tour_axis, cvector(0, 0, 1.0));
+ACT_ActionSet(i_demi_tour_anim);
+AI_TrackCurChange("Sally_sa_2D");  // Sally_sa_2D = 0x71000CDB
+returntrack;

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_ao_groupe_vrai[10][3] = ("Passants_00_sAziatik.gao", "Passants_00_British.gao", "Passants_00_sAdo.gao", "Passants_00_sMorsus.gao", "Passants_00_sAdo2.gao", "Passants_00_sAdo1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Passants_00_sAziatik.gao = 0x26000EF2; Passants_00_British.gao = 0x26000BA4; Passants_00_sAdo.gao = 0x26000EED; Passants_00_sMorsus.gao = 0x26000F60; Passants_00_sAdo2.gao = 0x26000F15; Passants_00_sAdo1.gao = 0x26000F06
+object des_ao_pos_discussion[10] = ("HLP_PosDiscussion1.gao", "HLP_PosDiscussion2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // HLP_PosDiscussion1.gao = 0x3D003B4B; HLP_PosDiscussion2.gao = 0x3D003B6B
+object des_ao_groupe[10][3] = ("Discussion_Aziatik.gao", "Discussion_British.gao", "Discussion_Ado.gao", "Discussion_00_Morsus.gao", "Discussion_S_Ado2.gao", "Discussion_00_Ado1.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Discussion_Aziatik.gao = 0x3D003B40; Discussion_British.gao = 0x3D003B50; Discussion_Ado.gao = 0x3D003B56; Discussion_00_Morsus.gao = 0x3D003B9E; Discussion_S_Ado2.gao = 0x3D003B65; Discussion_00_Ado1.gao = 0x3D003B60

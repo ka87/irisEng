@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+TIME_Wait(0.000001);
+if (des_companion_status_objectif == 0)
+{
+    des_companion_status_objectif = 0;
+}
+else
+{
+    if (des_companion_status_objectif == 1)
+    {
+        des_companion_status_objectif = 4;
+    }
+}
+if (des_companion_ID == -1 && @"univers.oin" Perso_ID_Companion != -1)  // univers.oin = 0x71003FF9
+{
+    i_ind_compagnon = @"univers.oin" Perso_ID_Companion;
+    if (i_ind_compagnon >= 5)
+    {
+        return;
+    }
+}
+else
+{
+    if (des_companion_ID != -1 && @"univers.oin" Perso_ID_actor[des_companion_ID])
+    {
+        i_ind_compagnon = des_companion_ID;
+    }
+    else
+    {
+        i_ind_compagnon = -1;
+        return;
+    }
+}
+o_compagnon = @"univers.oin" Perso_ID_actor[i_ind_compagnon];
+AI_TrackCurChange("Zone_ChangeStatus_zcs_wait");  // Zone_ChangeStatus_zcs_wait = 0x9E002F71

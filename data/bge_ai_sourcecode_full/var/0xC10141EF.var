@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_activation_delay = 0.10000000149011612;  // flags 0x05F4
+object des_o_objet_a_tester = "Detect_capa_garde.gao";  // Detect_capa_garde.gao = 0xC1013C95
+int des_capa_a_tester = 256;
+int des_mode_test3;
+object des_o_perso_localisation = "OBJ_Barriere_Alarme_spider2.gao";  // OBJ_Barriere_Alarme_spider2.gao = 0xC10141F2
+object des_o_acteur_a_repousser[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // _PJ_Sally.gao = 0x71003F5A
+int des_puissance = 3;
+float des_f_largeur = 3.0;

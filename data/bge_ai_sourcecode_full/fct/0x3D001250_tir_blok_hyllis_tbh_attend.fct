@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DBG_RenderCircle(OBJ_PosGet(), MATH_FloatSqrt(des_f_dist), cvector(0, 0, 1), 255);
+DBG_RenderCircle(OBJ_PosGet(), MATH_FloatSqrt(des_f_dist_shoot), cvector(0, 0, 1), 65280);
+DBG_RenderCircle(OBJ_PosGet(), MATH_FloatSqrt(des_f_dist_text2), cvector(0, 0, 1), 16711680);
+o_obj_detect = AI_MainActorGet(0);
+if (des_f_dist > OBJ_SqrDistHorz(o_obj_detect))
+{
+    OBJ_DrawMaskSet(8, 0);
+    f_morph = 1;
+    AI_TrackCurChangeNow("tir_blok_hyllis_tbh_sort");  // tir_blok_hyllis_tbh_sort = 0x3D00126B
+}

@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_val;
+vector tv_pos;
+
+n_net = @des_o_network_root WAY_NetOfObj();
+n_climb_net = @des_o_climb_wp WAY_NetOfObj();
+n_balade_net = @des_o_balade_wp WAY_NetOfObj();
+des_f_taille_du_paf_rayon *= des_f_taille_du_paf_rayon;
+ti_i = 0;
+ao_wp_tab[ti_i] = des_o_network_root;
+while (ao_wp_tab[ti_i])
+{
+    ao_wp_tab[ti_i + 1] = WAY_NetNextWP(n_net, ao_wp_tab[ti_i], 3, 0);
+    ti_i++;
+    if (ao_wp_tab[ti_i])
+    {
+        tv_pos = @ao_wp_tab[ti_i] OBJ_PosGet() - @ao_wp_tab[ti_i - 1] OBJ_PosGet();
+        MATH_VecSetHorzNormalize(tv_pos);
+        @ao_wp_tab[ti_i - 1] OBJ_SightSet(tv_pos);
+    }
+}
+des_f_angle *= 0.5 * 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+des_f_ho_size /= 3.141593;  // gold's constant; pi rounded, not the nearest float
+des_f_hi_size /= 3.141593;  // gold's pi
+OBJ_ScaleSet(cvector(96, 96, 96));
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_FlagsTypeSet(2, 0);
+DYN_On();
+DYN_FlagsSet(4 + 32768 + 16777216, 0);
+DYN_FrictionSet(des_f_interception_friction);
+o_laser = ANI_CanalObjectGet(2);
+COL_RayObject_Dist(OBJ_PosGet(), -cvector(0, 0, 1), 1000, -1, 0, 0, 2);
+f_ground_Z = COL_RayObject_PosGet().z;
+f_ground_Z += 120;
+i_snd_arac_loop = SND_Request(0, 402653184);
+SND_PlayLooped(i_snd_arac_loop);
+i_snd_arac_laser_loop = SND_Request(6, 402653184);
+if (des_SF_jump > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_jump);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    o_next_wp = ao_wp_tab[0];
+    tv_pos = @o_next_wp OBJ_PosGet();
+    tv_pos.z = f_ground_Z;
+    OBJ_PosSet(tv_pos);
+    AI_TrackChange(2, "Aracnoblast_Ara_mode_stop_wp");  // Aracnoblast_Ara_mode_stop_wp = 0x720011DE
+}
+else
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos.z = f_ground_Z;
+    OBJ_PosSet(tv_pos);
+    AI_TrackChange(2, "Aracnoblast_Ara_mode_wait");  // Aracnoblast_Ara_mode_wait = 0x72000F3F
+}
+AI_TrackCurChangeNow("Aracnoblast_Ara_reflex");  // Aracnoblast_Ara_reflex = 0x72000F3E

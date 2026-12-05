@@ -1,0 +1,194 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int sound;
+float f_Blend;
+float x;
+float y;
+float time;
+vector v;
+text txt;
+
+f_Timer -= TIME_GetDt();
+if (i_SelAnimalCollect == 7)
+{
+    i_Send_State = 0;
+    return;
+}
+if (i_Send_State == 1)
+{
+    v = VIEW_2dTo3d(0, cvector(0.7, 0.4, 20));
+    if (o_CurObject)
+    {
+        @o_CurObject OBJ_PosSet(v);
+        @o_CurObject OBJ_SightSet(cvector(-1, -1, -1));
+        if (i_SelAnimalCollect != 0)
+        {
+            @o_CurObject OBJ_FlagInvisibleSet(1);
+            @"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(1);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+        }
+    }
+    i_SecundoVoice = @o_PhotoText SND_Request(86, 128);
+    SND_Play(i_SecundoVoice);
+    SND_VolSet(i_SecundoVoice, 0.8 * 0.15);
+    time = MATH_FloatMax(1.0, SND_InstanceGetf(i_SecundoVoice, 4116));
+    @o_PhotoText OBJ_TextSetExt(7, 1507328 + 16, txt_ReportAnimals + 146, cvector(0.1, 0.25, 0));
+    i = @o_PhotoText OBJ_TextEffectAdd(8, 7, 0, -1);
+    @o_PhotoText OBJ_TextEffectSetf(i, 750, time / 2);
+    @o_PhotoText OBJ_TextEffectSetf(i, 751, 0.1);
+    @o_PhotoText OBJ_TextFlagSet(3, 1024);
+    f_Timer = time + 0.5;
+    i_Send_State = 2;
+    return;
+}
+if (i_Send_State == 2)
+{
+    if (f_Timer < 0)
+    {
+        i_Send_State = 3;
+    }
+    return;
+}
+if (i_Send_State == 3)
+{
+    i_SecundoVoice = @o_PhotoText SND_Request(90 + i_SelAnimalCollect, 128);
+    SND_Play(i_SecundoVoice);
+    SND_VolSet(i_SecundoVoice, 0.8 * 0.15);
+    time = MATH_FloatMax(1.0, SND_InstanceGetf(i_SecundoVoice, 4116));
+    @o_PhotoText OBJ_TextSetExt(8, 1507328 + 20, txt_ReportAnimals + (150 + i_SelAnimalCollect), cvector(0.1, 0.435, 0));
+    i = @o_PhotoText OBJ_TextEffectAdd(8, 8, 0, -1);
+    @o_PhotoText OBJ_TextEffectSetf(i, 750, time / 2);
+    @o_PhotoText OBJ_TextEffectSetf(i, 751, 0.1);
+    f_Timer = time + 0.5;
+    i_Send_State = 4;
+    return;
+}
+if (i_Send_State == 4)
+{
+    if (f_Timer < 0)
+    {
+        i_Send_State = 5;
+        f_Timer = 0.5;
+        if (i_SelAnimalCollect == 0)
+        {
+            SND_Request(17, 128 + 2048);
+        }
+        else
+        {
+            if (i_SelAnimalCollect != 6)
+            {
+                @o_CurObject OBJ_FlagInvisibleSet(0);
+                @"INV_OBJ45_PerleHalo.gao" OBJ_FlagInvisibleSet(0);  // INV_OBJ45_PerleHalo.gao = 0x49022DFF
+                f_Zoom = 0.01;
+                i_SndPhoto1 = SND_Request(8, 0);
+                SND_PlayLooped(i_SndPhoto1);
+                SND_VolSet(i_SndPhoto1, 0.01);
+            }
+        }
+    }
+    return;
+}
+if (i_Send_State == 5)
+{
+    if (f_Timer <= 0)
+    {
+        i_Send_State = 6;
+        f_Blend = 0;
+    }
+    else
+    {
+        f_Blend = f_Timer * 2;
+    }
+    if (i_SelAnimalCollect == 0)
+    {
+        @o_CurObject OBJ_MorphFactorSet(0, f_Blend * 2 - 1);
+    }
+    else
+    {
+        f_Zoom = 3 * (1 - f_Blend);
+        SND_VolSet(i_SndPhoto1, 1 - f_Blend);
+    }
+    return;
+}
+if (i_Send_State == 6)
+{
+    if (i_SelAnimalCollect == 6)
+    {
+        i = 147;
+        sound = 10 + 2;
+    }
+    else
+    {
+        i = 145;
+        sound = 85;
+    }
+    i_SecundoVoice = @o_PhotoText SND_Request(sound, 128);
+    SND_Play(i_SecundoVoice);
+    SND_VolSet(i_SecundoVoice, 0.8 * 0.15);
+    time = MATH_FloatMax(1.0, SND_InstanceGetf(i_SecundoVoice, 4116));
+    @o_PhotoText OBJ_TextSetExt(9, 1507328 + 16, txt_ReportAnimals + i, cvector(0.1, 0.59, 0));
+    i = @o_PhotoText OBJ_TextEffectAdd(8, 9, 0, -1);
+    @o_PhotoText OBJ_TextEffectSetf(i, 750, time / 2);
+    @o_PhotoText OBJ_TextEffectSetf(i, 751, 0.1);
+    f_Timer = time + 0.5;
+    i_Send_State = 7;
+    return;
+}
+if (i_Send_State == 7)
+{
+    if (i_SelAnimalCollect == 6)
+    {
+        @o_AnimauxIcone OBJ_PosSet(@o_AnimauxIcone OBJ_PosGet() - cvector(40 * TIME_GetDt(), 0, 0));
+        @o_AnimauxSelecteur OBJ_PosSet(@o_AnimauxSelecteur OBJ_PosGet() - cvector(40 * TIME_GetDt(), 0, 0));
+        if (f_Timer < 0)
+        {
+            @o_AnimauxIcone OBJ_FlagInvisibleSet(1);
+            @o_AnimauxSelecteur OBJ_FlagInvisibleSet(1);
+            i_Send_State = 0;
+            return;
+        }
+    }
+    if (f_Timer < 0)
+    {
+        i_Send_State = 8;
+        f_Timer = 0.2;
+    }
+    return;
+}
+if (i_Send_State == 8)
+{
+    if (f_Timer <= 0)
+    {
+        OBJ_TextSet(20, "aaaaaaaa");
+        txt = txt_Gen + 136;
+        OBJ_Text2Text(20, 0, -1, txt);
+        OBJ_TextSet(20, "");
+        OBJ_3DText(o_AnimauxIcone, txt);
+        f_Blend = 0;
+        f_Timer = 0.4;
+        i_Send_State = 9;
+    }
+    else
+    {
+        f_Blend = f_Timer * 5;
+    }
+    x = 10 - (f_Blend * 8);
+}
+else
+{
+    if (i_Send_State == 9)
+    {
+        if (f_Timer <= 0)
+        {
+            f_Blend = 0;
+            i_Send_State = 0;
+        }
+        else
+        {
+            f_Blend = f_Timer * 2.5;
+        }
+        x = 2 + (f_Blend * 8);
+    }
+}

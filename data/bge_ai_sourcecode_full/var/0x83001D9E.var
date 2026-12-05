@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x3DCC
+object Capa_qui_me_commande1 = "OBJ_Interrupteur_Grp_Laser02.gao";  // flags 0x4040; OBJ_Interrupteur_Grp_Laser02.gao = 0x8300037F
+int i_nbr_track_ouverture = 1;

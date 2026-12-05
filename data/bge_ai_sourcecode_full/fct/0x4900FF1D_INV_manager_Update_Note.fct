@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_x;
+
+if (i_NoteLock)
+{
+    i_NoteLocked = 1;
+    f_NoteTimeLeft = f_NoteTime;
+}
+else
+{
+    if (i_NoteLocked)
+    {
+        if (i_NoteModif)
+        {
+            i_NoteNext = -1;
+        }
+        else
+        {
+            i_NoteNext = i_NoteCur;
+        }
+        return;
+    }
+}
+ti_x = 0;
+if (i_NotePrev != i_NoteCur)
+{
+    OBJ_TextEffectSeti(1, -1, 21);
+    ti_x = 1;
+}
+if (i_NotePrev == i_NoteCur && i_NoteModif == 0)
+{
+    return;
+}
+i_NotePrev = i_NoteCur;
+if (i_NoteCur < 0)
+{
+    OBJ_TextSet(21, "");
+    return;
+}
+OBJ_TextPivotSet(21, cvector(0.5, 0.840000033, 0));
+OBJ_TextFlagSet(21, 21);
+if (i_NoteCur < 1000)
+{
+    OBJ_TextSet(21, txt_Gen t+ i_NoteCur);
+}
+else
+{
+    OBJ_TextSet(21, txt_ObjectInfo t+ (i_NoteCur - 1000));
+}
+if (!i_NoteModif)
+{
+    OBJ_TextSizeSet(21, 0, -1, cvector(-1.0, 0, 0));
+    OBJ_TextAlign(21, 0, -1, 1);
+}
+if (ti_x)
+{
+    ti_x = OBJ_TextEffectAdd(12, 21, 0, -1);
+    OBJ_TextEffectSetf(ti_x, 1150, 0.200000003);
+    OBJ_TextEffectSetf(ti_x, 1151, 4);
+}

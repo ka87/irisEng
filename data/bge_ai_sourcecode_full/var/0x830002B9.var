@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_speed = 2.0;
+float des_f_inertie = 2.0;  // flags 0x0BE7
+float des_f_distance = 0.949999988079071;  // flags 0x0ACA
+object des_o_point_A = "MOVE_SL_Axe_Double_G_A.gao";  // MOVE_SL_Axe_Double_G_A.gao = 0x830002B7
+color des_Halo_color = 0x0089C95E;
+object des_o_point_B = "MOVE_SL_Axe_Double_G_B.gao";  // MOVE_SL_Axe_Double_G_B.gao = 0x830002B8

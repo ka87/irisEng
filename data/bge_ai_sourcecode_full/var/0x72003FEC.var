@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 35 model variable(s)
+
+// declaration order: 30 13 19 22 24 28 31 14 17 7 10 32 33 5 11 18 20 8 25 21 23 26 12 15 1 34 2 3 6 27 4 35 16 9 29
+
+object des_o_BV;
+object des_mat_gao;
+int des_mat_1 = 7;
+int des_mat_2 = -1;
+int des_mat_3 = -1;
+int des_mat_4 = -1;
+int des_particules_buffer = 200;
+float des_f_time_phase_1 = 0.5;
+float des_f_time_phase_2 = 1.5;
+vector des_v_friction = cvector(0.05, 0.05, 0.05);
+float des_f_gravity = 5.0;
+float des_f_wind = 5.0;
+color des_c_1st_color = 0x00202020;
+color des_c_2nd_color = 0x80202020;
+color des_c_3rd_color = 0x00202020;
+float des_f_growing_speed_min = 0.4000000059604645;
+float des_f_growing_speed_max = 0.800000011920929;
+float des_f_growing_speed_friction = 0.009999999776482582;
+float des_f_time_random = 0.5;
+float des_f_gen_rate_ON = 0.009999999776482582;
+float des_f_ON_size_min = 0.4000000059604645;
+float des_f_ON_size_max = 1.0;
+float des_f_ON_speed_min = 2.0;
+float des_f_ON_speed_max = 10.0;
+float des_f_gen_rate_OFF = 0.009999999776482582;
+float des_f_OFF_size_min = 0.4000000059604645;
+float des_f_OFF_size_max = 0.800000011920929;
+float des_f_OFF_speed_min = 5.0;
+float des_f_OFF_speed_max = 10.0;
+private color table_color[5];
+private int GFX = -1;
+private float f_time_start;
+private object o_me;
+private int i_snd_flamme = -1;
+int des_i_sf_jesuisla;
+
+function track0 = "SFX_Smoke_SFX_Smoke_init";  // SFX_Smoke_SFX_Smoke_init = 0x72003FF1

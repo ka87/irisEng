@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_capa;
+
+ti_capa = OBJ_CapaGet();
+if (i_type == 0)
+{
+}
+else
+{
+    if (i_type == 2)
+    {
+        AI_TrackCurChangeNow("Light_PAF_lp_FarUp_ColorDown");  // Light_PAF_lp_FarUp_ColorDown = 0x9E006105
+    }
+    else
+    {
+        if (i_type == 1)
+        {
+            AI_TrackCurChangeNow("Light_PAF_C_Light_mode_FarDown");  // Light_PAF_C_Light_mode_FarDown = 0x9E006103
+        }
+    }
+}
+LIGHT_NearFarSet(f_near, f_far);
+LIGHT_ColorSet(i_color);
+OBJ_FlagInvisibleSet(0);
+AI_TrackCurChangeNow("Light_PAF_lp_FarUp_FarDown");  // Light_PAF_lp_FarUp_FarDown = 0x9E005BD9

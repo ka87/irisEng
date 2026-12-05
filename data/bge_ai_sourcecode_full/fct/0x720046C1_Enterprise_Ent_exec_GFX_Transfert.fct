@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_GFX_transfert;
+float tf_sign;
+vector tv_pos;
+vector tv_wind;
+
+tf_sign = 0;
+if (!TIME_Elapsed(f_time_GFX_Particules, 0.3))
+{
+    return;
+}
+f_time_GFX_Particules = TIME_Get();
+if (i_current_mode == 4)
+{
+    tf_sign = -1;
+}
+else
+{
+    if (i_current_mode == 1)
+    {
+        tf_sign = 1;
+    }
+}
+if (tf_sign)
+{
+    f_time_GFX_Particules = TIME_Get();
+    ti_GFX_transfert = GFX_Add(13);
+    GFX_MaterialSet(ti_GFX_transfert, "SFX_light&smoke.gao", -1);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_FlagSet(ti_GFX_transfert, 0, 1);
+    GFX_FlagSet(ti_GFX_transfert, 2, 1);
+    GFX_Setf(ti_GFX_transfert, 13000, 0.05);
+    GFX_Setf(ti_GFX_transfert, 13001, 0.2);
+    GFX_Setf(ti_GFX_transfert, 13002, 0.01);
+    GFX_Setf(ti_GFX_transfert, 13003, 0.05);
+    GFX_Setf(ti_GFX_transfert, 13004, 1.2);
+    GFX_Setf(ti_GFX_transfert, 13005, 0.15);
+    GFX_Setf(ti_GFX_transfert, 13006, 0.25);
+    GFX_Setf(ti_GFX_transfert, 13007, 0);
+    GFX_Setf(ti_GFX_transfert, 13008, 0.0002);
+    GFX_Setf(ti_GFX_transfert, 13009, 10);
+    GFX_Setf(ti_GFX_transfert, 13010, 10);
+    GFX_Setf(ti_GFX_transfert, 13012, 0);
+    GFX_Seti(ti_GFX_transfert, 13100, 50);
+    GFX_Seti(ti_GFX_transfert, 13101, 0);
+    GFX_Seti(ti_GFX_transfert, 13103, 0x40C08080);
+    GFX_Seti(ti_GFX_transfert, 13104, 0x80C08080);
+    GFX_Seti(ti_GFX_transfert, 13105, 0);
+    GFX_Seti(ti_GFX_transfert, 13106, 50);
+    GFX_Seti(ti_GFX_transfert, 13107, 0);
+    tv_pos = @"univers.oin" Perso_ID_pos[9];  // univers.oin = 0x71003FF9
+    tv_pos += @"univers.oin" Perso_ID_sight[9] * 3;  // univers.oin = 0x71003FF9
+    tv_pos.z = f_Z_ground + 0.25;
+    if (tf_sign == 1)
+    {
+        tv_wind = MATH_VecBlendRotate(OBJ_SightGet(), OBJ_BankingGet(), 0.85);
+        tv_wind *= 4;
+    }
+    else
+    {
+        tv_pos -= v_beam * 1.33;
+        tv_wind = v_beam;
+    }
+    GFX_Setv(ti_GFX_transfert, 13200, tv_pos);
+    GFX_Setv(ti_GFX_transfert, 13201, cvector(-1, -1, 0));
+    GFX_Setv(ti_GFX_transfert, 13202, cvector(1, 1, 0));
+    GFX_Setv(ti_GFX_transfert, 13203, cvector(0.2, 0.2, 0));
+    GFX_Setv(ti_GFX_transfert, 13204, tv_wind);
+    GFX_Setv(ti_GFX_transfert, 13205, cvector(0, 0, 0));
+    GFX_Setv(ti_GFX_transfert, 13206, cvector(0, 0, 0));
+}

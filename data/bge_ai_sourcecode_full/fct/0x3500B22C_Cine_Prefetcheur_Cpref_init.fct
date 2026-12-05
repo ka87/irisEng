@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_o_player_cine)
+{
+    if (des_o_acteur_detecte)
+    {
+        if (ARR_GlobalIntFlagTest(des_i_Sflag_VRAI) && !ARR_GlobalIntFlagTest(des_i_Sflag_FAUX))
+        {
+            OBJ_Destroy();
+            return;
+        }
+        AI_TrackCurChange("Cine_Prefetcheur_cpref_standby_BV");  // Cine_Prefetcheur_cpref_standby_BV = 0x3500B678
+    }
+    else
+    {
+        f_temps = TIME_Get();
+        AI_TrackCurChange("Cine_Prefetcheur_cpref_standby");  // Cine_Prefetcheur_cpref_standby = 0x3500B230
+    }
+}
+else
+{
+    OBJ_Destroy();
+}

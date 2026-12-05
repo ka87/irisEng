@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_Lune_base.gao";  // SND_Ambiance_Lune_base.gao = 0x87000F36
+object o_mdf_son1_V = "SND_Ambiance_Salle_Peyj.gao";  // SND_Ambiance_Salle_Peyj.gao = 0x87000F38
+float f_taille_hysteresis = 1.0;

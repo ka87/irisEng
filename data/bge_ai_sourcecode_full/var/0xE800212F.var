@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_laser = "DUP_Gardien_Laser.gao";  // DUP_Gardien_Laser.gao = 0xC100DFE2
+float des_sally_min_dist = 8.0;  // flags 0x3FC0
+object des_wp_of_net = "NET_pours_garde2_WP00.gao";  // NET_pours_garde2_WP00.gao = 0xC100E261

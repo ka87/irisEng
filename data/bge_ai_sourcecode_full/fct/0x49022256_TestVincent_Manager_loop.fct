@@ -1,0 +1,165 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_mode;
+object o_PaletCam;
+object o_Sound;
+int txt;
+
+if (2835 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2835);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    if (2835 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2835);
+    }
+    AI_Execute("TestVincent_Manager_update_sfandgrisage");  // TestVincent_Manager_update_sfandgrisage = 0x49022267
+}
+if (2834 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2834);
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    ti_mode = 1;
+}
+else
+{
+    ti_mode = 0;
+}
+if (ti_mode != @o_Palet g_int_2C)
+{
+    if (ti_mode == 1)
+    {
+        @"GST_Board_panel.gao" Gen_Show = 0;  // GST_Board_panel.gao = 0x6C00AD97
+        @"univers.oin" f_volume_inventaire[2] = 0.5;
+        @o_Palet g_int_3C8 = 1;
+        @o_Palet g_function_3CC = "TestVincent_Manager_fct4paletmain";  // TestVincent_Manager_fct4paletmain = 0x490250D5
+        if (2836 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2836);
+        }
+        o_PaletCam = @o_Palet g_object_0;
+        @o_PaletCam VIEW_AssignObject(0);
+        @"_PJ_Camera_Target.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera_Target.gao = 0x35006499
+        @"_PJ_Camera.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera_Speciale.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        @"_PJ_Camera_Derriere.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+        @"_PJ_Sally.gao" OBJ_FlagInactiveSet(1);  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" OBJ_PosSet(cvector(-22.3, -28.35, 10));  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" OBJ_SightSet(cvector(0, 1, 0));  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" OBJ_FlagInvisibleSet(1);  // _PJ_Sally.gao = 0x71003F5A
+        @o_Palet g_int_2C = ti_mode;
+        o_Sound = "SND_Musiques_jeu_palets.gao";  // SND_Musiques_jeu_palets.gao = 0x26000A11
+        @o_Palet g_object_C = o_Sound;
+        @o_Sound SND_MdFStop(0);
+    }
+    else
+    {
+        @"GST_Board_panel.gao" Gen_Show = 1;  // GST_Board_panel.gao = 0x6C00AD97
+        @"univers.oin" f_volume_inventaire[2] = 1;
+        @o_Palet g_int_2C = ti_mode;
+        @o_Palet g_int_3C8 = 0;
+        win = @o_Palet g_int_34;
+        bet = @o_Palet g_int_30;
+        @o_Palet OBJ_CapaSet(0, 256);
+        AI_Execute("TestVincent_Manager_reward");  // TestVincent_Manager_reward = 0x49022265
+        if (bet)
+        {
+            TIME_Wait(0.2);
+        }
+        o_Sound = "SND_Musiques_jeu_palets.gao";  // SND_Musiques_jeu_palets.gao = 0x26000A11
+        @o_Sound SND_MdFPlay(0);
+        if (bet != 0)
+        {
+            if (win)
+            {
+                txt = MATH_RandInt(17, 23);
+                local_message_14.msg_id = 30;
+                local_message_14.msg_int1 = txt;
+                local_message_14.msg_int2 = 10;
+                local_message_14.msg_float1 = 2;
+                local_message_14.msg_vec1 = cvector(0, 0, 0);
+                local_message_14.msg_vec2 = cvector(0, 0, 0);
+                local_message_14.msg_sender = 0;
+                local_message_14.msg_gao = o_Text;
+                @o_Text MSG_Send(local_message_14);
+            }
+            else
+            {
+                txt = MATH_RandInt(0, 5);
+                local_message_14.msg_id = 30;
+                local_message_14.msg_int1 = txt;
+                local_message_14.msg_int2 = 10;
+                local_message_14.msg_float1 = 2;
+                local_message_14.msg_vec1 = cvector(0, 0, 0);
+                local_message_14.msg_vec2 = cvector(0, 0, 0);
+                local_message_14.msg_sender = 0;
+                local_message_14.msg_gao = o_Text;
+                @o_Text MSG_Send(local_message_14);
+            }
+        }
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(0, 256);  // GST_Board_panel.gao = 0x6C00AD97
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(0, 512);  // GST_Board_panel.gao = 0x6C00AD97
+        @"_PJ_Camera.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera_Target.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera_Target.gao = 0x35006499
+        @"_PJ_Camera_Speciale.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        @"_PJ_Camera_Derriere.gao" OBJ_FlagInactiveSet(0);  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+        @"_PJ_Sally.gao" OBJ_FlagInactiveSet(0);  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" OBJ_FlagInvisibleSet(0);  // _PJ_Sally.gao = 0x71003F5A
+    }
+}
+if (@o_Palet g_int_28 == 1)
+{
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    if (@o_Palet OBJ_CapaTest(256))
+    {
+        @o_Palet OBJ_CapaSet(0, 256);
+        if (TIME_Elapsed(f_time_replique, 15))
+        {
+            f_time_replique = TIME_Get();
+            local_message_14.msg_id = 30;
+            local_message_14.msg_int1 = 8 + i_replique;
+            local_message_14.msg_int2 = 10;
+            local_message_14.msg_float1 = 2;
+            local_message_14.msg_vec1 = cvector(0, 0, 0);
+            local_message_14.msg_vec2 = cvector(0, 0, 0);
+            local_message_14.msg_sender = 0;
+            local_message_14.msg_gao = o_Text;
+            @o_Text MSG_Send(local_message_14);
+            i_replique++;
+            if (i_replique == 8)
+            {
+                i_replique = 0;
+            }
+        }
+    }
+    if (@o_Palet g_int_64 == 999)
+    {
+        if (2841 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2841);
+        }
+    }
+    else
+    {
+        if (2841 > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2841);
+        }
+    }
+}

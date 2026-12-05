@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_vol_min;
+vector tv_vol_max;
+float tf_coef;
+float tf_speed;
+float tf_size;
+float tf_val;
+float tf_gen_rate;
+int ripple;
+int ti_i;
+
+if (GFX_2 == -1)
+{
+    tv_pos = cvector(f_size_coef * 5.0, f_size_coef * 5.0, f_size_coef * 5.0);
+    BV_MinSet(-tv_pos);
+    BV_MaxSet(tv_pos);
+    GFX_2 = GFX_Add(13);
+    GFX_Seti(GFX_2, 13100, 100);
+    GFX_Seti(GFX_2, 13106, 100);
+    GFX_MaterialSet(GFX_2, o_sfx_explode, -1);
+    GFX_Seti(GFX_2, 13101, 4);
+    GFX_Seti(GFX_2, 13103, 0xFF806040);
+    GFX_Seti(GFX_2, 13104, 0xFF806040);
+    GFX_Seti(GFX_2, 13105, 0);
+    GFX_Seti(GFX_2, 13107, 0);
+    GFX_Setf(GFX_2, 13011, -100000000000000.0);
+    GFX_Setf(GFX_2, 13000, 0);
+    GFX_Setf(GFX_2, 13001, 0);
+    GFX_Setf(GFX_2, 13002, 0.1);
+    GFX_Setf(GFX_2, 13003, 1.0);
+    GFX_Setf(GFX_2, 13004, 1.0);
+    GFX_Setf(GFX_2, 13005, f_size_coef * 0.1);
+    GFX_Setf(GFX_2, 13006, f_size_coef * 0.2);
+    GFX_Setf(GFX_2, 13007, -15.0 * f_size_coef);
+    GFX_Setf(GFX_2, 13008, 0.002 / Detail);
+    GFX_Setf(GFX_2, 13009, f_size_coef * 4.0);
+    GFX_Setf(GFX_2, 13010, f_size_coef * 12.0);
+    GFX_Setf(GFX_2, 13011, OBJ_PosGet().z);
+    GFX_Setv(GFX_2, 13201, cvector(-1.0, -1.0, 1.0));
+    GFX_Setv(GFX_2, 13202, cvector(1.0, 1.0, 2.0));
+    GFX_Setv(GFX_2, 13204, cvector(0, 0, -0.2));
+    GFX_FlagSet(GFX_2, 0, 1);
+    GFX_FlagSet(GFX_2, 2, 1);
+    GFX_Setf(GFX_2, 13012, 2.0);
+    GFX_Setv(GFX_2, 13200, OBJ_PosGet());
+    GFX_Setv(GFX_2, 13203, cvector(0.01, 0.01, 0.01));
+    f_time_start = TIME_Get();
+    OBJ_SightGeneralSet(cvector(0, 0, -1.0), cvector(0, 1.0, 0));
+    if (f_size_coef < 1.0)
+    {
+    }
+    else
+    {
+        TIME_Wait(0.3);
+        for (ti_i = 0; ti_i < 10; ti_i++)
+        {
+            tv_pos = BV_RandomPosGet(1);
+            tv_pos += cvector(0, 0, 1.0);
+            ripple = GFX_Add(20);
+            GFX_MaterialSet(ripple, "SFX_light&smoke.gao", 16);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(ripple, 20000, MATH_RandFloat(0.75, 1.5));
+            GFX_Setf(ripple, 20001, MATH_RandFloat(2.0, 3.0));
+            GFX_Setf(ripple, 20002, 0);
+            GFX_Setf(ripple, 20003, 0);
+            GFX_Setf(ripple, 20004, MATH_RandFloat(f_size_coef / 20.0, f_size_coef / 10.0));
+            GFX_Seti(ripple, 20100, 1);
+            GFX_Seti(ripple, 20100, -2);
+            GFX_Seti(ripple, 20101, 0x808080);
+            GFX_Seti(ripple, 20102, 0);
+            GFX_Setv(ripple, 20200, tv_pos);
+        }
+    }
+}
+if (TIME_Elapsed(f_time_start, 3.0))
+{
+    GFX_Del(GFX_2);
+    OBJ_Destroy();
+}

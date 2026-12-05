@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 13 23 3 14 18 11 16 5 12 22 6 7 9 8 17 10 1 20 2 4 15 19 21
+
+int des_i_sin = 1;
+private int GFX_Plasma = -1;
+private vector v_last_pos;
+private float f_z_halo = -4.0;
+private float f_speed = 1.0;
+private float f_rad_plasma = 10.0;
+private int i_play;
+private int i_playing;
+object des_ao_pause[5];
+private int i_idhalo;
+private int i_idhalo1 = -1;
+private int i_idhalo2 = -1;
+float des_f_Radius = 1.0;
+float des_f_Offset;
+float des_f_Extrude = 20.0;
+float des_f_Angle;
+color des_c_color = 0xFF9DB5B4;
+float des_i_Number = 2.0;
+float f_rand1;
+float f_rand2;
+float f_time0;
+private int i_canaux = 1;
+private int i_play_rank;
+
+function track0 = "pod_propagande_pp_init";  // pod_propagande_pp_init = 0x3D003D3A

@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+int des_triche_aircraft_status = 1;
+color WTR_water_color = 0x00124D42;  // flags 0x06E6
+float sfx_SC_Intensity = 0.05999999865889549;
+color WTR_sky_color = 0x00103040;  // flags 0x06E6
+saveal reinit private int des_SF_a_mettre_a_1[10] = (2423, 2169, 916, 917, 0, 0, 0, 0, 0, 0);  // flags 0x0063
+reinit int des_triche_mili_status = 2;  // flags 0x00A8
+reinit int i_PLAN_liste_des_SF[31] = (550, 551, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00AE
+save reinit float SND_FX_Pourcentage = 0.5;  // flags 0x00B4
+save optim float WTR_Tiling = 0.05999999865889549;  // flags 0x0116
+save optim float sfx_SC_spectre = 0.28999999165534973;  // flags 0x011C
+save reinit private optim int SND_FX_Mode = 8;
+saveal private optim color i_Ambiant = 0xFF12334F;  // flags 0x0147
+saveal private optim color i_Ambiant2 = 0xFF246169;  // flags 0x014D
+saveal private optim int i_disable_throttle_toggle = 1;  // flags 0x0153
+saveal reinit optim int WTR_activation = 1;  // flags 0x016A
+saveal reinit private optim color WTR_bottom_color = 0x000A151B;  // flags 0x0175
+saveal reinit private optim object o_PLAN_liste_des_zones[31] = ("DEC_3_9_tunnel_passeur.gao", "WP_CartePiece_2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x017B; DEC_3_9_tunnel_passeur.gao = 0xDF000AFA; WP_CartePiece_2.gao = 0x49027229
+private optim int des_numero_de_l_entree = 3;  // flags 0x0181
+private optim int sfx_SC = 1;  // flags 0x0187
+save optim int des_triche_aircraft_passenger = 258;  // flags 0x019A
+save reinit private optim float sfx_Fog_near = 0.20999999344348907;  // flags 0x01B9
+saveal optim int des_triche_peyj_status = 2;  // flags 0x01CE
+saveal reinit optim int des_triche_domz_status = 1;  // flags 0x01EA
+float sfx_Fog_far = 2.0880000591278076;

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_activation_delay = 0.10000000149011612;  // flags 0x05F8
+object des_o_objet_a_tester = "FACE_MORT_WP.gao";  // FACE_MORT_WP.gao = 0xC1015EA7
+int des_capa_a_tester = 256;
+object des_o_objet_actif = "FACE_MORT_WP.gao";  // FACE_MORT_WP.gao = 0xC1015EA7
+object des_o_acteur_a_repousser[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // _PJ_Sally.gao = 0x71003F5A
+int des_i_mort_immediate = 1;
+int des_puissance = 3;
+float des_f_largeur = 3.0;

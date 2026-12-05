@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+des_f_distance *= des_f_distance;
+if (!des_o_object_capa)
+{
+    des_o_object_capa = OBJ_Me();
+}
+AI_TrackCurChangeNow("detect_o_dist_detect_o_dist_comportement");  // detect_o_dist_detect_o_dist_comportement = 0x720048E9

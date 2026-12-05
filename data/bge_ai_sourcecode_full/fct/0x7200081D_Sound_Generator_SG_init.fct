@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_f_sound_rayon)
+{
+    DBG_Error("Pas de rayon spécifié");
+}
+if (!des_f_sound_delay)
+{
+    DBG_Error("Pas de durée pour le son à jouer");
+}
+if (!des_o_objet_a_tester)
+{
+    DBG_Error("Pas d'Objet à tester");
+}
+if (!des_mode)
+{
+    AI_TrackCurChangeNow("Sound_Generator_SG_une_fois_si_capa_vrai");   // Sound_Generator_SG_une_fois_si_capa_vrai = 0x7200081E
+}
+else
+{
+    if (des_mode == 1)
+    {
+        AI_TrackCurChangeNow("Sound_Generator_SG_tant_que_capa_vrai");   // Sound_Generator_SG_tant_que_capa_vrai = 0x7200081F
+    }
+    else
+    {
+        if (des_mode == 2)
+        {
+            AI_TrackCurChangeNow("Sound_Generator_SG_une_fois_si_capa_faux");   // Sound_Generator_SG_une_fois_si_capa_faux = 0x72000820
+        }
+        else
+        {
+            AI_TrackCurChangeNow("Sound_Generator_SG_tant_que_capa_faux");   // Sound_Generator_SG_tant_que_capa_faux = 0x72000821
+        }
+    }
+}

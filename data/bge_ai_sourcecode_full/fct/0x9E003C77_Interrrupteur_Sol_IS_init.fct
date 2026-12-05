@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+OBJ_FlagsIdentitySet(32768, 0);
+DYN_On();
+v_banking_leger = MATH_VecBlendRotate(cvector(0, 0, 1), -OBJ_SightGet(), 0.03);
+v_banking_lourd = MATH_VecBlendRotate(cvector(0, 0, 1), -OBJ_SightGet(), 0.15);
+v_banking_lim = cvector(0, 0, 1);
+if (SF_appareil_casse > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_appareil_casse);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (!ti_SF && OBJ_FlagsIdentityTest(33554432))
+{
+    EVT_SetEnd(1);
+}
+AI_TrackChange(1, "Interrrupteur_Sol_IS_reflex");  // Interrrupteur_Sol_IS_reflex = 0x9E003C7B
+AI_TrackCurChange("Interrrupteur_Sol_IS_positionement");  // Interrrupteur_Sol_IS_positionement = 0x9E003C7D
+f_lambda = 0;

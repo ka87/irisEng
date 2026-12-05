@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_best_index;
+object to_main_actor;
+object to_start_wp;
+object to_dest_wp;
+float tf_dist;
+float tf_best_dist;
+
+to_main_actor = AI_MainActorGet(0);
+if (!to_main_actor)
+{
+    return;
+}
+o_aircraft = 0;
+tf_best_dist = 100000000000000.0;
+ti_best_index = -1;
+for (ti_i = 0; ti_i < 20; ti_i++)
+{
+    if (des_aircraft[ti_i])
+    {
+        if (!(@des_aircraft[ti_i] OBJ_FlagsControlGet() & 2097152))
+        {
+            if (@des_aircraft[ti_i] OBJ_CapaGet() & (1024 + 2048))
+            {
+                if (!@des_aircraft[ti_i] OBJ_CapaTest(4096))
+                {
+                    tf_dist = @to_main_actor OBJ_SqrDist(des_aircraft[ti_i]);
+                    if (tf_dist < tf_best_dist)
+                    {
+                        ti_best_index = ti_i;
+                        tf_best_dist = tf_dist;
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        break;
+    }
+}
+if (ti_best_index != -1)
+{
+    v_start_pos = OBJ_PosGet();
+    f_rot_blend_speed = 0.0;
+    o_aircraft = des_aircraft[ti_best_index];
+    to_start_wp = WAY_WPNearestOfOBJ(n_net, -1, 0, 0);
+    to_dest_wp = @o_aircraft WAY_WPNearestOfOBJ(n_net, -1, 0, 0);
+    i_wp_nb = WAY_ShortWay(n_net, ao_wp[0], to_start_wp, to_dest_wp);
+    if (i_wp_nb > 1)
+    {
+        if (MATH_VecDotProduct(@ao_wp[i_wp_nb - 1] OBJ_PosGet() - OBJ_PosGet(), @ao_wp[i_wp_nb - 2] OBJ_PosGet() - OBJ_PosGet()) < 0.0)
+        {
+            ao_wp[i_wp_nb - 1] = 0;
+            i_wp_nb--;
+        }
+    }
+}
+else
+{
+    if (o_next_wp == 0 && i_current_mode != 0)
+    {
+        to_start_wp = WAY_WPNearestOfOBJ(n_net, -1, 0, 0);
+        to_dest_wp = @o_start_pos_wp WAY_WPNearestOfOBJ(n_net, -1, 0, 0);
+        i_wp_nb = WAY_ShortWay(n_net, ao_wp[0], to_start_wp, to_dest_wp);
+        if (i_wp_nb > 1)
+        {
+            v_start_pos = OBJ_PosGet();
+            f_rot_blend_speed = 0.0;
+            if (MATH_VecDotProduct(@ao_wp[i_wp_nb - 1] OBJ_PosGet() - OBJ_PosGet(), @ao_wp[i_wp_nb - 2] OBJ_PosGet() - OBJ_PosGet()) < 0.0)
+            {
+                ao_wp[i_wp_nb - 1] = 0;
+                i_wp_nb--;
+            }
+        }
+    }
+}

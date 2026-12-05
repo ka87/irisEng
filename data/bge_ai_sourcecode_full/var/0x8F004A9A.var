@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_ao_virer_les_secteurs[40] = ("SCT_1.gao", "SCT_1_bis.gao", "SCT_2.gao", "SCT_3.gao", "SCT_4.gao", "SCT_5.gao", "SCT_6.gao", "SCT_Escalier.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_1.gao = 0x8F00242D; SCT_1_bis.gao = 0x8F002811; SCT_2.gao = 0x8F002430; SCT_3.gao = 0x8F00242F; SCT_4.gao = 0x8F00242E; SCT_5.gao = 0x8F002431; SCT_6.gao = 0x8F002432; SCT_Escalier.gao = 0x8F00280E

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_delai = 1.0;
+optim int des_i_qui = -1;
+int des_i_nbWps = 5;
+object des_o_tabWps[5] = ("ZON_S05_OT_ZONE2_compagnon_00.gao", "ZON_S05_OT_ZONE2_compagnon_01.gao", "ZON_S05_OT_ZONE2_compagnon_02.gao", "ZON_S05_OT_ZONE2_compagnon_03.gao", "ZON_S05_OT_ZONE2_compagnon_04.gao");  // ZON_S05_OT_ZONE2_compagnon_00.gao = 0xD900577B; ZON_S05_OT_ZONE2_compagnon_01.gao = 0xD900577C; ZON_S05_OT_ZONE2_compagnon_02.gao = 0xD900577D; ZON_S05_OT_ZONE2_compagnon_03.gao = 0xD900577E; ZON_S05_OT_ZONE2_compagnon_04.gao = 0xD900577F

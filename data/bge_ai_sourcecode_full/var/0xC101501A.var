@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object object_a_activer[5] = ("HLP_sortie_araignee_evt.gao", nobody, nobody, nobody, nobody);  // HLP_sortie_araignee_evt.gao = 0xC1015014
+int SF_activation = 3680;

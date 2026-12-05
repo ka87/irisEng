@@ -1,0 +1,104 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_mat;
+int ti;
+object to_main;
+object to_sender;
+object to_gao;
+
+if (OBJ_FlagsIdentityTest(4) && !o_plug_to)
+{
+    DYN_Off();
+}
+to_main = AI_MainActorGet(0);
+if (i_SND_loop == -1 && f_dist_sound > OBJ_SqrDist(to_main))
+{
+    i_SND_loop = SND_Request(0, 402653184);
+    SND_PlayLooped(i_SND_loop);
+}
+else
+{
+    if (i_SND_loop != -1 && f_dist_sound < OBJ_SqrDist(to_main))
+    {
+        SND_Destroy(i_SND_loop);
+        i_SND_loop = -1;
+    }
+}
+if (des_i_SF_jesuisla)
+{
+    if (des_i_SF_jesuisla > 0)
+    {
+        ti = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_jesuisla);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti = 0;
+    }
+    if (!ti)
+    {
+        if (i_SND_loop != -1)
+        {
+            SND_Destroy(i_SND_loop);
+            i_SND_loop = -1;
+        }
+        if (gotoz)
+        {
+            OBJ_CapaSet(4, 0);
+        }
+        OBJ_Destroy();
+    }
+}
+else
+{
+    if (!OBJ_CapaTest(4))
+    {
+        gotoz = 0;
+    }
+}
+if (des_i_special_flag > 0)
+{
+    ti = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_special_flag);
+}
+else
+{
+    ti = 0;
+}
+if (ti)
+{
+    if (i_SND_loop != -1)
+    {
+        SND_Destroy(i_SND_loop);
+        i_SND_loop = -1;
+    }
+    OBJ_Destroy();
+    return;
+}
+TIME_Wait(0.1);
+if (des_o_plug_to)
+{
+    ti_mat = @des_o_plug_to OBJ_FlagsControlGet();
+    if (ti_mat & 2097152)
+    {
+        return;
+    }
+}
+if (OBJ_CapaTest(1))
+{
+    AI_TrackChange(0, "perle_perle_meurt");  // perle_perle_meurt = 0x3D00191A
+    i_mort = 1;
+}
+if (des_f_mode_z)
+{
+    to_gao = @"_PJ_Sally.gao" o_take_put_on;  // _PJ_Sally.gao = 0x71003F5A
+    if (@"_PJ_Sally.gao" current_pm_mode == 24 && to_gao != OBJ_Me() && @to_gao AI_IsModel("<0x3D001911>"))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        if (des_Perle_ID == @to_gao des_Perle_ID)
+        {
+            AI_CBDel(o_afterrec_gao, 2, "perle_perle_afterrec");  // perle_perle_afterrec = 0x3D001913
+            o_afterrec_gao = 0;
+            AI_TrackCurChange("perle_perle_goto_sally");  // perle_perle_goto_sally = 0x2600382A
+        }
+    }
+}

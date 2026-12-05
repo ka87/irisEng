@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+color des_c_color = 0xFCC5D79F;  // flags 0x41A0
+float des_f_Radius = 150.0;

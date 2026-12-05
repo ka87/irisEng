@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_sv;
+
+if (!OBJ_FlagsIdentityTest(32768))
+{
+    DBG_Error("je veux la struct message :)");
+}
+f_time_paf = TIME_Get() - 500;
+if (SV_objet_orientation_ID != -1)
+{
+    tv_sv = @"univers.oin" Special_vectors[SV_objet_orientation_ID];  // univers.oin = 0x71003FF9
+    if (!MATH_VecNull(tv_sv))
+    {
+        OBJ_SightSet(tv_sv);
+    }
+}
+AI_TrackCurChangeNow("ventilateur_ve_go");   // ventilateur_ve_go = 0x7100BEB3

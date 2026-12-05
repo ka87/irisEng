@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+for (i = 0; i < i_PlayerNb; i++)
+{
+    if (o_Orient[i] != 0)
+    {
+        if ((i_Display[i] & 1) && (i_PaletSel[i] != -1))
+        {
+            @o_Orient[i] OBJ_FlagInvisibleSet(0);
+            @o_Orient[i] OBJ_PosSet(v_ChoosePos[i]);
+            @o_Orient[i] OBJ_SightSet(v_Orient[i]);
+        }
+        else
+        {
+            @o_Orient[i] OBJ_FlagInvisibleSet(1);
+        }
+    }
+}
+while (i < i_PlayerNb)
+{
+    @o_Orient[i] OBJ_FlagInvisibleSet(1);
+    i++;
+}

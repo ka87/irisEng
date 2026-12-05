@@ -1,0 +1,232 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_last_grav_pos;
+vector tv_caisse_speed;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_temp;
+float tf_coef;
+float tf_dist;
+float tf_delai_contact;
+float tf_dot_product1;
+float tf_dot_product2;
+
+if (des_mode)
+{
+    return;
+}
+if (des_caisse_lourde)
+{
+    if (o_next_wp == o_waypoint_pop)
+    {
+        tf_delai_contact = f_interception_delai;
+    }
+    else
+    {
+        tf_delai_contact = 100000000000000.0;
+    }
+    if (i_current_mode == 3 && tf_delai_contact < 0.3)
+    {
+        f_blend_speed = 0.0;
+        tv_new_sight = @o_caisse OBJ_SightGet();
+        tv_new_banking = MATH_VecBlend(OBJ_BankingGet(), -@o_caisse OBJ_BankingGet(), 12.0 * TIME_GetDt());
+        OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+        v_grav_pos = @o_caisse OBJ_PosGet();
+        v_grav_speed = cvector(0, 0, 0);
+    }
+    else
+    {
+        if (i_current_mode == 3)
+        {
+            f_blend_speed = 1.0 - (f_interception_delai / f_1st_interception_delai);
+            f_blend_speed = MATH_FloatLimit(f_blend_speed, 0.0, 1.0);
+            if (o_caisse)
+            {
+                tv_new_sight = @o_caisse OBJ_SightGet();
+            }
+            else
+            {
+                tv_new_sight = @o_waypoint_pop OBJ_SightGet();
+            }
+            tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, f_blend_speed);
+        }
+        else
+        {
+            if (i_current_mode == 1)
+            {
+                f_blend_speed = MATH_FloatBlend(f_blend_speed, 12.0, 2.0 * TIME_GetDt());
+                if (i_orientation_mode == -1 && @"_PJ_Sally.gao" OBJ_HierarchyGet() == o_caisse)  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    tf_dot_product1 = MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet(), OBJ_SightGet());  // _PJ_Sally.gao = 0x71003F5A
+                    tf_dot_product2 = MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet(), OBJ_HorizonGet());  // _PJ_Sally.gao = 0x71003F5A
+                    if (MATH_AbsFloat(tf_dot_product1) > MATH_AbsFloat(tf_dot_product2))
+                    {
+                        if (tf_dot_product1 > 0.0)
+                        {
+                            i_orientation_mode = 0;
+                        }
+                        else
+                        {
+                            i_orientation_mode = 1;
+                        }
+                    }
+                    else
+                    {
+                        if (tf_dot_product2 > 0.0)
+                        {
+                            i_orientation_mode = 2;
+                        }
+                        else
+                        {
+                            i_orientation_mode = 3;
+                        }
+                    }
+                }
+                if (!i_orientation_mode)
+                {
+                    tv_new_sight = @o_waypoint_push OBJ_SightGet();
+                }
+                else
+                {
+                    if (i_orientation_mode == 1)
+                    {
+                        tv_new_sight = -@o_waypoint_push OBJ_SightGet();
+                    }
+                    else
+                    {
+                        if (i_orientation_mode == 2)
+                        {
+                            tv_new_sight = @o_waypoint_push OBJ_HorizonGet();
+                        }
+                        else
+                        {
+                            if (i_orientation_mode == 3)
+                            {
+                                tv_new_sight = -@o_waypoint_push OBJ_HorizonGet();
+                            }
+                            else
+                            {
+                                tv_new_sight = @o_waypoint_push OBJ_SightGet();
+                            }
+                        }
+                    }
+                }
+                if (!f_time_move)
+                {
+                    f_time_move = TIME_Get();
+                    v_pop_sight = OBJ_SightGet();
+                    f_delay_move = MATH_VecNorm(@o_waypoint_repos OBJ_PosGet() - OBJ_PosGet());
+                    f_delay_move += MATH_VecNorm(@o_waypoint_push OBJ_PosGet() - @o_waypoint_repos OBJ_PosGet());
+                    f_delay_move /= des_grue_speed;
+                    f_delay_move -= 0.1;
+                    tf_coef = 0.0;
+                }
+                else
+                {
+                    tf_coef = (TIME_Get() - f_time_move) / f_delay_move;
+                    tf_coef = MATH_FloatMin(tf_coef, 1.0);
+                }
+                if (tf_coef < 1.0)
+                {
+                    if (MATH_VecDotProduct(v_pop_sight, tv_new_sight) > 0.0)
+                    {
+                        tv_new_sight = MATH_VecBlendRotate(v_pop_sight, tv_new_sight, tf_coef);
+                    }
+                    else
+                    {
+                        tv_new_sight = MATH_VecRotate(v_pop_sight, OBJ_BankingGet(), MATH_VecAngle(v_pop_sight, tv_new_sight, OBJ_BankingGet()) * tf_coef);
+                    }
+                }
+            }
+            else
+            {
+                tv_new_sight = @o_next_wp OBJ_SightGet();
+                tv_new_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_new_sight, f_blend_speed * TIME_GetDt());
+            }
+        }
+        v_grav_pos += cvector(0.0, 0.0, OBJ_PosGet().z - v_last_pos.z);
+        tv_last_grav_pos = v_grav_pos;
+        if (i_current_mode == 1 && o_caisse)
+        {
+            if (f_time_push)
+            {
+                tv_caisse_speed = 0.9 * v_grav_speed;
+                tv_caisse_speed.z -= 10.0;
+            }
+            else
+            {
+                tv_caisse_speed = 0.95 * v_grav_speed;
+                tv_caisse_speed.z -= 2.0;
+            }
+        }
+        else
+        {
+            tv_caisse_speed = 0.99 * v_grav_speed;
+            tv_caisse_speed.z -= 5.0;
+        }
+        tv_caisse_speed *= TIME_GetDt();
+        v_grav_pos += tv_caisse_speed;
+        if (o_caisse && i_current_mode == 1)
+        {
+            if (@"_PJ_Sally.gao" OBJ_HierarchyGet() == o_caisse)  // _PJ_Sally.gao = 0x71003F5A
+            {
+                i_flag_sally_etait_acrrochee = 1;
+                tv_temp = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+                tv_temp.z = 0;
+                v_grav_pos -= tv_temp * 0.02;
+            }
+            else
+            {
+                if (i_flag_sally_etait_acrrochee)
+                {
+                    i_flag_sally_etait_acrrochee = 0;
+                    tv_temp = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+                    tv_temp.z = 0;
+                    v_grav_pos -= tv_temp * 0.3;
+                }
+            }
+        }
+        v_grav_pos -= OBJ_PosGet();
+        tf_dist = MATH_VecNorm(v_grav_pos);
+        if (tf_dist)
+        {
+            tv_new_banking = v_grav_pos / tf_dist;
+            OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+            if (o_caisse)
+            {
+                tv_new_banking *= f_caisse_offset;
+                v_grav_pos = OBJ_PosGet() + tv_new_banking;
+            }
+            else
+            {
+                tv_new_banking *= 5.0;
+                v_grav_pos = OBJ_PosGet() + tv_new_banking;
+            }
+            v_grav_speed = (v_grav_pos - tv_last_grav_pos) / TIME_GetDt();
+        }
+        else
+        {
+            v_grav_pos = OBJ_PosGet() + (OBJ_BankingGet() * f_caisse_offset);
+            v_grav_speed = cvector(0, 0, 0);
+            OBJ_BankingGeneralSet(tv_new_sight, OBJ_BankingGet());
+        }
+    }
+    if (o_caisse && i_current_mode == 1)
+    {
+        @o_caisse OBJ_PosSet(v_grav_pos);
+        @o_caisse OBJ_BankingGeneralSet(OBJ_SightGet(), -OBJ_BankingGet());
+    }
+}
+else
+{
+    tv_last_grav_pos = v_grav_pos;
+    v_grav_pos = OBJ_PosGet() + (OBJ_BankingGet() * f_caisse_offset);
+    v_grav_speed = (v_grav_pos - v_grav_pos) / TIME_GetDt();
+    if (o_caisse && i_current_mode == 1)
+    {
+        @o_caisse OBJ_PosSet(v_grav_pos);
+    }
+}
+v_last_pos = OBJ_PosGet();

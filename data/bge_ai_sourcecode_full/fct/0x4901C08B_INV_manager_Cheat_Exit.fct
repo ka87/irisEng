@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_Camera = ao_Camera[0];
+@o_Camera VIEW_AssignObject(0);
+if (i_Allocated == 0)
+{
+    return;
+}
+local_int_0 = 0;
+while (local_int_0 < 16 - 1)
+{
+    if (ao_Case[local_int_0] != 0)
+    {
+        @ao_Case[local_int_0] OBJ_FlagInvisibleSet(0);
+    }
+    local_int_0++;
+}
+if (ai_Slice2Case[12] != 1000)
+{
+    @o_ButtonNext OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[4] != 1000)
+{
+    @o_ButtonPrevious OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[8] != 1000)
+{
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(0);
+}
+local_int_0 = 2;
+while (local_int_0 <= 12)
+{
+    OBJ_TextFlagSet(local_int_0, OBJ_TextFlagGet(local_int_0) & ~1024);
+    local_int_0++;
+}
+@o_Cursor OBJ_FlagInvisibleSet(0);
+@o_SelCursor OBJ_FlagInvisibleSet(0);
+if (i_Exit)
+{
+    AI_Execute("INV_manager_INV_Exit");  // INV_manager_INV_Exit = 0x4900FF66
+    return;
+}
+i_Mode = 0;
+if (i_Technology == -1)
+{
+    AI_Execute("INV_manager_INV_InitStartGame");  // INV_manager_INV_InitStartGame = 0x4900FE21
+}
+AI_Execute("INV_manager_INV_InitSpecialMode");  // INV_manager_INV_InitSpecialMode = 0x4901889E

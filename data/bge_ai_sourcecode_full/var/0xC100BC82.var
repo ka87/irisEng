@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_test_actor = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+optim float des_f_speed = 1200.0;
+object des_o_start_wp = "PNJ_Aracnoblast.gao";  // PNJ_Aracnoblast.gao = 0x72000F36
+object des_o_target = "LD_explose_2_WP0001.gao";  // LD_explose_2_WP0001.gao = 0xC100BC9B

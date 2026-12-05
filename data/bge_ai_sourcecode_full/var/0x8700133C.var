@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+saveal reinit private object o_BV = "SND_Musique_Bassin_Mines.gao";  // flags 0x00ED; SND_Musique_Bassin_Mines.gao = 0x8700133E
+float f_delay = 1.0;  // flags 0x3F00
+float f_delay_add_min = 1.0;
+float f_delay_add_max = 1.0;
+int i_SF_Stop = 3683;
+float f_delay_min = 40.0;
+float f_delay_max = 50.0;
+int i_SF = 3740;
+int i_rand_play;
+float f_delay_init_max = 1.0;
+int i_inout;

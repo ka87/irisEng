@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_actor_activate[5] = ("CAM_sortie_tapis.gao", nobody, nobody, nobody, nobody);  // CAM_sortie_tapis.gao = 0xC1015E49
+int des_i_mode = 1;  // flags 0x06BF
+int des_i_cut_enter = 1;

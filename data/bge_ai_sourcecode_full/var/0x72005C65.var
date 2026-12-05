@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_i_reward_force = 10;  // flags 0x5BBC
+float des_f_dist_centre_grav = 60.0;  // flags 0x8384
+float des_f_archimede_offset = -4.0;  // flags 0xADAD
+int des_resistance = 3;  // flags 0x8080
+float des_f_rot_speed_water = 2.0;  // flags 0x7F7F
+int des_wait_until_sf = 1;  // flags 0x9FA8
+int des_SF_destruction = 4137;  // flags 0x292A
+vector des_v_water_friction = cvector(4.0, 4.0, 6.0);  // flags 0x1567
+int des_i_sf_je_suis_la = 3740;  // flags 0x6D1A
+float des_f_ApplyRecFactor = 0.5;  // flags 0x5556
+int des_i_settings = 1;  // flags 0x483F
+float des_f_water_gravity = -80.0;  // flags 0x1C43
+float des_f_water_friction = 0.949999988079071;  // flags 0x6D94
+int des_mode = 1;

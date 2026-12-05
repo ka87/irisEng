@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_canal;
+
+if (!@"_PJ_Sally.gao" ACT_DesignFlagTest(32))  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_TrackCurChangeNow("SFX_Sally_AddAno_SFX_delete");  // SFX_Sally_AddAno_SFX_delete = 0x26002457
+}
+f_coef_opacite = MATH_FloatBlend(f_coef_opacite, 0, 5.0 * TIME_GetDt());
+OBJ_RotateLocalZ(TIME_GetDt() + TIME_GetDt());
+f_noise -= 750.0 * TIME_GetDt();
+if (f_noise < 5.0)
+{
+    f_coef_opacite = 1.0;
+    meta (haloG_size > 0.05)
+    {
+        haloG_size = MATH_FloatBlend(haloG_size, 0, 5.0 * TIME_GetDt());
+        GFX_Setf(haloG, 21000, haloG_size);
+    }
+    GFX_Del(haloG);
+    OBJ_Destroy();
+}
+to_canal = @"_PJ_Sally.gao" ANI_CanalObjectGet(2);  // _PJ_Sally.gao = 0x71003F5A
+OBJ_PosSet(@to_canal OBJ_PosGet());

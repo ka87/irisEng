@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_Traction;
+vector tv_mypos;
+vector tv_currWP_sight;
+vector tv_nextWP_sight;
+vector tv_sight_blend;
+float tf_coeff_blend;
+float tf_1;
+float tf_2;
+float tf_distance_actor;
+float tf_distance_diff;
+float tf_multiplier;
+
+if (!des_o_tracked_object2)
+{
+    tv_Traction = @des_o_tracked_object OBJ_PosGet() - v_mypos;
+    tf_distance_actor = MATH_VecNorm(tv_Traction);
+    tv_Traction = MATH_VecNormalize(tv_Traction);
+}
+else
+{
+    tv_Traction = @des_o_tracked_object OBJ_PosGet() + @des_o_tracked_object2 OBJ_PosGet() * 0.5;
+    tv_Traction = tv_Traction - v_mypos;
+    tf_distance_actor = MATH_VecNorm(tv_Traction);
+    tv_Traction = MATH_VecNormalize(tv_Traction);
+}
+if (des_i_orientation == 1)
+{
+    tv_currWP_sight = @ao_WP[i_indice_O] OBJ_SightGet();
+    if (i_ProjType == 1)
+    {
+        tv_nextWP_sight = @ao_WP[i_indice_A] OBJ_SightGet();
+        tf_coeff_blend = MATH_VecNorm(v_Obis - v_mypos) / MATH_VecNorm(v_Obis - v_A);
+    }
+    else
+    {
+        if (i_ProjType == 2)
+        {
+            tv_nextWP_sight = @ao_WP[i_indice_B] OBJ_SightGet();
+            tf_coeff_blend = MATH_VecNorm(v_Obis - v_mypos) / MATH_VecNorm(v_Obis - v_B);
+        }
+        else
+        {
+            tv_mypos = v_mypos - v_O;
+            tf_1 = MATH_VecDotProduct(v_u, tv_mypos);
+            tf_2 = MATH_VecDotProduct(v_v, tv_mypos);
+            if (tf_2 > tf_1)
+            {
+                tv_nextWP_sight = @ao_WP[i_indice_B] OBJ_SightGet();
+                tf_coeff_blend = MATH_VecNorm(v_Obis - v_mypos) / MATH_VecNorm(v_Obis - v_B);
+            }
+            else
+            {
+                tv_nextWP_sight = @ao_WP[i_indice_A] OBJ_SightGet();
+                tf_coeff_blend = MATH_VecNorm(v_Obis - v_mypos) / MATH_VecNorm(v_Obis - v_A);
+            }
+        }
+    }
+    tv_sight_blend = MATH_VecBlend(tv_currWP_sight, tv_nextWP_sight, tf_coeff_blend);
+    tv_sight_blend = MATH_VecBlend(OBJ_SightGet(), tv_sight_blend, 0.1);
+    OBJ_SightGeneralSet(tv_sight_blend, cvector(0, 0, 1));
+}
+else
+{
+    if (des_i_orientation == 2)
+    {
+        tv_sight_blend = @des_o_tracked_object OBJ_SightGet();
+        tv_sight_blend.z = tv_Traction.z;
+        tv_sight_blend = MATH_VecBlend(OBJ_SightGet(), tv_sight_blend, 0.25);
+        OBJ_SightGeneralSet(tv_sight_blend, cvector(0, 0, 1));
+    }
+    else
+    {
+        if (des_i_orientation == 0)
+        {
+            OBJ_SightGeneralSet(tv_Traction, cvector(0, 0, 1));
+        }
+    }
+}
+tf_distance_diff = tf_distance_actor - f_distance_old;
+tf_distance_diff = tf_distance_diff * 0.2 + 1;
+tf_multiplier = des_f_speed_multiplier * tf_distance_diff;
+tv_Traction = MATH_VecNormalize(tv_Traction);
+DYN_TractionSet(tv_Traction * tf_multiplier);
+f_distance_old = tf_distance_actor;

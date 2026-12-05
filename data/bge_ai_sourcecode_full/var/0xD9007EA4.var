@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_dist_near = 30.0;  // flags 0x3FCC
+float des_f_traction = 60.0;  // flags 0x3EB3
+float des_f_dist_far = 60.0;
+int des_caisse;

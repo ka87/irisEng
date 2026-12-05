@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 2 5 3 6 1 4
+
+object o_perso_detecter = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+float f_vitesse_ralenti = 0.5;
+float f_blend_passage_ralenti = 20.0;
+float f_blend_retour_normale = 10.0;
+float i_flag;  // flags 0x0002
+private float f_speed = 1.0;
+
+function track2 = "Zone_SlowDown_Game_Zn_go";  // Zone_SlowDown_Game_Zn_go = 0x320001B1

@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+if (!o_Gao_Fade)
+{
+    o_Gao_Fade = OBJ_Me();
+}
+AI_CBAdd(o_Gao_Fade, 0, "SFX_Fadator_Fad_Bdisp");  // SFX_Fadator_Fad_Bdisp = 0x2600358C
+AI_CBAdd(o_Gao_Fade, 1, "SFX_Fadator_Fad_Adisp");  // SFX_Fadator_Fad_Adisp = 0x2600358D
+if (SF_On > 0)
+{
+    if (SF_On >= 10000)
+    {
+        ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_On - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_On);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    c_constant = c_color_on;
+}
+else
+{
+    c_constant = c_color_off;
+}
+AI_TrackCurChange("SFX_Fadator_Fad_go");  // SFX_Fadator_Fad_go = 0x2600358B

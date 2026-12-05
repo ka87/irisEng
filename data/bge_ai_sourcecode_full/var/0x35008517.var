@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 2 11 6 7 12 3 4 9 13 10 8 1 5
+
+private object o_acteur_traque;  // flags 0x0009
+private float f_vitesse_rayon;
+private vector v_depart_rayon;
+private vector v_visee;
+private float f_dist;
+private int i_destruction;
+private float f_vitesse_sphere;
+private object o_sphere_base;
+private object o_sphere_instance;
+private float f_distance_parcourue_par_la_s;
+private float f_taille_max_sphere;
+private int i_destruction_sphere;
+private int i_creation_sphere = 1;
+
+function track2 = "Rayon_Traqueur_rayt_init";  // Rayon_Traqueur_rayt_init = 0x040007FA

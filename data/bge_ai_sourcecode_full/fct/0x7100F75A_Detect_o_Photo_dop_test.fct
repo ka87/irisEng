@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_Max;
+int ti_Value;
+int ti_Type0;
+int ti_Type1;
+int ti_Mask;
+int ti_Ind;
+int ti_Res;
+int ti_unused1;  // pool is 36; six locals are used, and ti_Max and these two
+int ti_unused2;  // are declared and never read, so their names are not recoverable
+
+if (!TIME_Elapsed(f_time, f_frequence_du_test))
+{
+    return;
+}
+f_time = TIME_Get();
+ti_Mask = 0;
+for (ti_Ind = 0; ti_Ind < 8; ti_Ind++)
+{
+    ti_Value = @"univers.oin" ai_Photos[70 + ti_Ind];  // univers.oin = 0x71003FF9
+    ti_Type0 = ti_Value & 31;
+    ti_Type1 = ti_Value >> 8 & 31;
+    ti_Mask |= 1 << ti_Type0 | (1 << ti_Type1);
+}
+ti_Mask &= i_mask;
+ti_Res = 0;
+if (i_mode == 0)
+{
+    if (ti_Mask == i_mask)
+    {
+        ti_Res = 1;
+    }
+    else
+    {
+        if (ti_Mask)
+        {
+            ti_Res = 1;
+        }
+    }
+}
+if (ti_Res)
+{
+    if (SF_a_passer_a_vrai > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_a_passer_a_vrai);  // univers.oin = 0x71003FF9
+    }
+    OBJ_Destroy();
+}

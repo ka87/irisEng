@@ -1,0 +1,215 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int test;
+object obj;
+
+if (i_Mode != 0 && i_GameState < 2000)
+{
+    @"univers.oin" i_PALET_Mode = 1;  // univers.oin = 0x71003FF9
+    IO_SetControlMode(128);
+}
+if (i_Mode != i_ModeAsked)
+{
+    if (i_UseTrack4)
+    {
+        AI_TrackChange(4, fct_Track4);
+    }
+    else
+    {
+        AI_TrackStop(4);
+    }
+    AI_TrackStop(1);
+    AI_TrackCurChange("TestVincent_Init_main");  // TestVincent_Init_main = 0x4902103B
+    AI_Execute("TestVincent_Palet_Destroy");  // TestVincent_Palet_Destroy = 0x49021048
+    i_Mode = i_ModeAsked;
+    @o_Texte OBJ_TextReset();
+    returntrack;
+}
+if (ai_Pad[1] == 1)
+{
+    i = IO_PadSet(1);
+    if (i == -1)
+    {
+        ConsoleSpecificOption(256);
+    }
+    else
+    {
+        IO_PadSet(0);
+    }
+}
+if (i_GameState == 999 && i_Mode != 0)
+{
+    if (IO_ButtonJustPressed(9))
+    {
+        WOR_Pause(WOR_CurIndexGet(), 0xFFFFFFFF);
+        i_GameState = 2000;
+    }
+}
+if (i_GameState >= 2000)
+{
+    AI_Execute("TestVincent_game2_menu");  // TestVincent_game2_menu = 0x49021079
+    return;
+}
+if (i_GameState == 999)
+{
+    f_GameTime += TIME_GetDt();
+}
+i_PaletNb0 = 0;
+for (i = 0; i < i_PaletNb; i++)
+{
+    test = 0;
+    if (0 == 0 && (av_Pos[i].y - v_Offset.y) < 0.2)
+    {
+        test = 1;
+    }
+    if (0 == 1 && (av_Pos[i].y - v_Offset.y) > -0.2)
+    {
+        test = 1;
+    }
+    if (test)
+    {
+        i_PaletNb0++;
+    }
+    if (@ao_Palet[i] COL_CollideType(128))
+    {
+        obj = @ao_Palet[i] COL_ObjectGet(128);
+        test = 0;
+        if (obj == o_Obstacle)
+        {
+            test = 1;
+        }
+        local_float_10 = @ao_Palet[i] DYN_SpeedGet();
+        if (local_float_10 > 0.1)
+        {
+            local_float_10 = MATH_FloatMin(local_float_10, 1.1) - 0.1;
+            local_int_C = SND_Request(1 + test, 128 + 402653184);
+            @ao_Palet[i] SND_Play(local_int_C);
+            SND_VolSet(local_int_C, local_float_10 * SND_VolGet(local_int_C));
+        }
+    }
+}
+if (i_PaletNb0 < i_OldPaletNb0)
+{
+    OBJ_CapaSet(256, 0);
+    obj = OBJ_Me();
+    local_int_C = SND_Request(3, 128 + 402653184);
+    @obj SND_Play(local_int_C);
+}
+i_OldPaletNb0 = i_PaletNb0;
+for (i_Player = 0; i_Player < 2; i_Player++)
+{
+    if (i_PlayerState[i_Player] == 0)
+    {
+        i_Display[i_Player] = 2;
+        AI_Execute("TestVincent_PaletChoose_Nearest");  // TestVincent_PaletChoose_Nearest = 0x49021064
+        if (Palet_choosen == -1)
+        {
+            test = 0;
+            if (i_Player == 0 && (av_Pos[i_PaletOldSel[i_Player]].y - v_Offset.y) < -0.32)
+            {
+                test = 1;
+            }
+            if (i_Player == 1 && (av_Pos[i_PaletOldSel[i_Player]].y - v_Offset.y) > 0.32)
+            {
+                test = 1;
+            }
+            if (test)
+            {
+                Palet_choosen = i_PaletOldSel[i_Player];
+            }
+        }
+        if (Palet_choosen == -1)
+        {
+            AI_Execute("TestVincent_PaletChoose_NearestExt");  // TestVincent_PaletChoose_NearestExt = 0x4902107E
+        }
+        if (Palet_choosen == -1)
+        {
+            for (test = 0; test < i_PaletNb; test++)
+            {
+                if (test == i_PaletOldSel[i_Player])
+                {
+                    @ao_Palet[test] DYN_FlagsSet(0, 33554432);
+                }
+                else
+                {
+                    @ao_Palet[test] DYN_FrictionSet(5);
+                }
+            }
+            i_GameState = 1000 + i_Player;
+            AI_TrackCurChange("TestVincent_game2_menu");  // TestVincent_game2_menu = 0x49021079
+            return;
+        }
+        i_PaletSel[i_Player] = Palet_choosen;
+        f_ChooseSpeed[i_Player] = 2;
+        i_PlayerState[i_Player] = 1;
+        if (Palet_choosen == -1)
+        {
+            v_ChooseEndPos[0] = cvector(0, -1, 0) + v_Offset;
+            v_ChooseEndPos[1] = cvector(0, 1, 0) + v_Offset;
+        }
+    }
+    else
+    {
+        if (i_PaletSel[i_Player] != -1)
+        {
+            test = 0;
+            if (i_Player == 0 && (av_Pos[i_PaletSel[i_Player]].y - v_Offset.y) < 0.2)
+            {
+                test = 1;
+            }
+            if (i_Player == 1 && (av_Pos[i_PaletSel[i_Player]].y - v_Offset.y) > -0.2)
+            {
+                test = 1;
+            }
+            if (!test)
+            {
+                i_PlayerState[i_Player] = 0;
+            }
+        }
+        if (i_PlayerState[i_Player] == 1)
+        {
+            @o_LightSwap[i_Player] OBJ_FlagInvisibleSet(1);
+            i_Display[i_Player] = 2;
+            f_Delay[i_Player] -= TIME_GetDt();
+            if (f_Delay[i_Player] < 0)
+            {
+                if (i_PaletSel[i_Player] == -1)
+                {
+                    i_PlayerState[i_Player] = 0;
+                }
+                else
+                {
+                    i_PlayerState[i_Player] = 2;
+                }
+            }
+        }
+        else
+        {
+            if (i_PlayerState[i_Player] == 2)
+            {
+                if (i_GameState != 999)
+                {
+                    if (i_Player == 0)
+                    {
+                        AI_Execute("TestVincent_game2_menu");  // TestVincent_game2_menu = 0x49021079
+                    }
+                }
+                else
+                {
+                    i_Display[i_Player] = 1 | 2;
+                    if (i_PlayerType[i_Player] == 0)
+                    {
+                        AI_Execute("TestVincent_Player_Human1");  // TestVincent_Player_Human1 = 0x4902106F
+                    }
+                    else
+                    {
+                        AI_Execute("TestVincent_Player_Computer2");  // TestVincent_Player_Computer2 = 0x4902232F
+                    }
+                }
+            }
+        }
+    }
+}

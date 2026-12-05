@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+text des_t_take = text(4294967295, 0);  // flags 0xAAAA
+int des_SF_active_on_destroy = 3363;  // flags 0x8888
+int des_i_object = 2;  // flags 0x9999
+float des_f_dist_action = 0.800000011920929;  // flags 0xDDDD
+int des_SF_destroy_on_load = 3363;  // flags 0xCCDD
+object des_o_valide_take = "S4_LD_DEC_lampe_Fusible.gao";  // flags 0x5545; S4_LD_DEC_lampe_Fusible.gao = 0x02006BBE
+text des_t_put = text(4294967295, 0);

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float des_f_idealzangle = 0.4000000059604645;  // flags 0x3E4D
+float des_f_entering_angle = 3.1415929794311523;  // flags 0x3E4A
+int des_i_calc_vis = 1;  // flags 0x3F22
+object des_o_actor_detected = "_PJ_Sally.gao";  // flags 0x3F80; _PJ_Sally.gao = 0x71003F5A
+object des_o_actor_activate[5] = ("CAM_cut_acces_passerelle.gao", nobody, nobody, nobody, nobody);  // flags 0x3F5C; CAM_cut_acces_passerelle.gao = 0xD90079F8
+object des_o_actor_disactivate[5] = ("CAM_cut_sortie_passerelle.gao", nobody, nobody, nobody, nobody);  // flags 0x3F09; CAM_cut_sortie_passerelle.gao = 0xD90078D1
+float des_f_idealdist = 7.5;  // flags 0x3F58
+float des_f_trans_factor = 3.0;  // flags 0x3F00
+int des_i_user_to_mario;  // flags 0x3F00
+object des_o_actor_followed = "_PJ_Sally.gao";  // flags 0x3EAE; _PJ_Sally.gao = 0x71003F5A
+int des_i_user_ctrl = 1;
+int des_i_user_cut = 1;

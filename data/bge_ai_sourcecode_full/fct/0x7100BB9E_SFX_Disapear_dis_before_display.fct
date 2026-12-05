@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_old_flag_value = MAT_MT_FlagGet(des_i_mat_id, -1);
+MAT_MT_FlagSet(des_i_mat_id, -1, i_on_mat_flags, i_off_mat_flags);

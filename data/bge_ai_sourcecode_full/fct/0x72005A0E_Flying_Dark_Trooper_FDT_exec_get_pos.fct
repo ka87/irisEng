@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+object to_current_wp;
+object to_next_wp;
+object to_nearest_wp;
+
+f_sally_dist = 0.0;
+if (@"_PJ_Sally.gao" OBJ_CapaTest(16384))  // _PJ_Sally.gao = 0x71003F5A
+{
+    to_nearest_wp = @"_PJ_Sally.gao" WAY_WPNearestOfOBJ(n_net, 16384, 0, 3);  // _PJ_Sally.gao = 0x71003F5A
+}
+else
+{
+    to_nearest_wp = @"_PJ_Sally.gao" WAY_WPNearestOfOBJ(n_net, -1, 16384, 3);  // _PJ_Sally.gao = 0x71003F5A
+}
+to_current_wp = des_wp_of_net;
+to_next_wp = WAY_NetNextWP(n_net, to_current_wp, 0, 0);
+if (to_nearest_wp == to_current_wp)
+{
+    f_sally_dist += MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_PosGet() - @to_current_wp OBJ_PosGet(), MATH_VecNormalize(@to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet()));  // _PJ_Sally.gao = 0x71003F5A
+}
+else
+{
+    while (to_next_wp != to_nearest_wp)
+    {
+        f_sally_dist += WAY_LinkWeightGet(n_net, to_current_wp, to_next_wp);
+        to_current_wp = to_next_wp;
+        to_next_wp = WAY_NetNextWP(n_net, to_current_wp, 0, 0);
+    }
+    if (MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_PosGet() - @to_next_wp OBJ_PosGet(), @to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet()) > 0.0)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        f_sally_dist += WAY_LinkWeightGet(n_net, to_current_wp, to_next_wp);
+        to_current_wp = to_next_wp;
+        to_next_wp = WAY_NetNextWP(n_net, to_current_wp, 0, 0);
+        if (to_next_wp)
+        {
+            v_link_dir = MATH_VecNormalize(@to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet());
+            f_sally_dist += MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_PosGet() - @to_current_wp OBJ_PosGet(), v_link_dir);  // _PJ_Sally.gao = 0x71003F5A
+            DBG_RenderVector(@to_current_wp OBJ_PosGet(), @to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet(), 16777215);
+        }
+        else
+        {
+            f_sally_dist += MATH_VecNorm(@"_PJ_Sally.gao" OBJ_PosGet() - @to_current_wp OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+    else
+    {
+        v_link_dir = MATH_VecNormalize(@to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet());
+        DBG_RenderVector(@to_current_wp OBJ_PosGet(), @to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet(), 16777215);
+        f_sally_dist += MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_PosGet() - @to_current_wp OBJ_PosGet(), v_link_dir);  // _PJ_Sally.gao = 0x71003F5A
+    }
+    f_sally_speed = MATH_VecDotProduct(@"_PJ_Sally.gao" DYN_SpeedGetVector(), v_link_dir);  // _PJ_Sally.gao = 0x71003F5A
+    DBG_RenderVector(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1), f_sally_speed * v_link_dir, 65535);  // _PJ_Sally.gao = 0x71003F5A
+}
+f_my_dist = 0.0;
+to_nearest_wp = o_next_wp;
+to_current_wp = des_wp_of_net;
+to_next_wp = WAY_NetNextWP(n_net, to_current_wp, 0, 0);
+if (to_nearest_wp == to_current_wp)
+{
+    f_my_dist += MATH_VecDotProduct(OBJ_PosGet() - @to_current_wp OBJ_PosGet(), MATH_VecNormalize(@to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet()));
+}
+else
+{
+    while (to_next_wp != to_nearest_wp)
+    {
+        f_my_dist += WAY_LinkWeightGet(n_net, to_current_wp, to_next_wp);
+        to_current_wp = to_next_wp;
+        to_next_wp = WAY_NetNextWP(n_net, to_current_wp, 0, 0);
+    }
+    if (MATH_VecDotProduct(OBJ_PosGet() - @to_next_wp OBJ_PosGet(), @to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet()) > 0.0)
+    {
+        f_my_dist += WAY_LinkWeightGet(n_net, to_current_wp, to_next_wp);
+        to_current_wp = to_next_wp;
+        to_next_wp = WAY_NetNextWP(n_net, to_current_wp, 0, 0);
+        if (to_next_wp)
+        {
+            f_my_dist += MATH_VecDotProduct(OBJ_PosGet() - @to_current_wp OBJ_PosGet(), MATH_VecNormalize(@to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet()));
+        }
+        else
+        {
+            f_my_dist += MATH_VecNorm(OBJ_PosGet() - @to_current_wp OBJ_PosGet());
+        }
+    }
+    else
+    {
+        f_my_dist += MATH_VecDotProduct(OBJ_PosGet() - @to_current_wp OBJ_PosGet(), MATH_VecNormalize(@to_next_wp OBJ_PosGet() - @to_current_wp OBJ_PosGet()));
+    }
+}

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+private int des_i_SPFlag_associe_vrai = 2061;
+private int des_i_cine_type = 7;
+int des_i_blocage_joy = 1;
+object des_o_actor_zone1 = "CINE_ARRIVEE_SALLE_EVENTS.gao";  // flags 0x0002; CINE_ARRIVEE_SALLE_EVENTS.gao = 0x040015B4
+private object des_o_actor_zone2 = "CINE_ARRIVEE_SALLE_EVENTS.gao";  // CINE_ARRIVEE_SALLE_EVENTS.gao = 0x040015B4
+private object des_o_actor_zone_exit1 = "Cine_01_01_textes.gao";  // Cine_01_01_textes.gao = 0x35009E4F
+private int des_i_SndMdf_Ambiance;
+private float des_f_Fadergroup = 1.0;
+private float des_f_aire_visibilite = 1.0;
+object des_o_actor_detec_exit1 = 1;
+object des_o_actor_detec2 = "OBJ_Caisse01.gao";  // OBJ_Caisse01.gao = 0x2000000A

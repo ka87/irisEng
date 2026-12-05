@@ -1,0 +1,189 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+int ti_sec;
+int ti_snd;
+int ti_Effect;
+float tf_time;
+float tf_speed;
+float tf_volume;
+vector tv_vct;
+
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (!ti_SF)
+{
+    if (4140 > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 4140);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        if (3800 > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3800);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+}
+if (!ti_SF)
+{
+    @"univers.oin" f_Delai_Avant_Mort_Mili = 0;  // univers.oin = 0x71003FF9
+}
+if (ti_SF && !@"GST_Board_panel.gao" OBJ_CapaTest(256) && !MATH_FloatNullEpsilon(@"univers.oin" f_Delai_Avant_Mort_Mili))  // univers.oin = 0x71003FF9; GST_Board_panel.gao = 0x6C00AD97
+{
+    if (@"univers.oin" world_ID != 170 && @"univers.oin" world_ID != 173)  // univers.oin = 0x71003FF9
+    {
+        @"univers.oin" f_volume_infodesign[2] = 0;  // univers.oin = 0x71003FF9
+    }
+    if (OBJ_TextEffectGeti(-1, 14) == -1)
+    {
+        tf_time = @"univers.oin" f_Delai_Avant_Mort_Mili;  // univers.oin = 0x71003FF9
+        ti_sec = tf_time - 0.5;
+        ti_sec = MATH_Modulo(ti_sec, 60);
+        OBJ_TextFlagSet(14, 8 + 16);
+        OBJ_TextPivotSet(14, cvector(0, 0, 0));
+        OBJ_TextFloatSet(14, ti_sec, 0);
+        if (ti_sec < 10)
+        {
+            OBJ_TextInsert(14, 0, "0");
+        }
+        OBJ_TextFlagSet(15, 2 + 8 + 16);
+        OBJ_TextPivotSet(15, cvector(0, 0, 0));
+        OBJ_TextSet(15, ":");
+        if (tf_time >= 60)
+        {
+            tf_speed = tf_time / 60;
+            tf_speed = tf_speed - 0.5;
+        }
+        else
+        {
+            tf_speed = 0;
+        }
+        OBJ_TextFloatInsert(15, 0, tf_speed, 0);
+        OBJ_TextPageSet(15, 0, -1, 1, -1);
+        OBJ_TextPageSet(14, 0, -1, 1, -1);
+        if (@"univers.oin" world_ID != 170 && @"univers.oin" world_ID != 173)  // univers.oin = 0x71003FF9
+        {
+            if (i_snd_loopchrono1 == -1)
+            {
+                i_snd_loopchrono1 = SND_Request(16, 0);
+                SND_PlayLooped(i_snd_loopchrono1);
+                SND_PanSet(i_snd_loopchrono1, -10000, 0);
+                f_snd_loopchrono_vol = SND_VolGet(i_snd_loopchrono1);
+            }
+            if (i_snd_loopchrono2 == -1)
+            {
+                i_snd_loopchrono2 = SND_Request(17, 0);
+                SND_PlayLooped(i_snd_loopchrono2);
+                SND_PanSet(i_snd_loopchrono2, 10000, 0);
+            }
+            tf_volume = 1 + MATH_Cos(ti_sec * 6.283185 / 30) / 2;  // gold's constant; 2*pi rounded, not the nearest float
+            SND_VolSet(i_snd_loopchrono1, f_snd_loopchrono_vol * tf_volume);
+            SND_VolSet(i_snd_loopchrono2, f_snd_loopchrono_vol * tf_volume);
+        }
+        if (ti_sec != i_old_sec)
+        {
+            tf_volume = 1 - (MATH_Sin(ti_sec * 3.141593 / 60) * 0.8);  // gold's constant; pi rounded, not the nearest float
+            ti_snd = SND_Request(15, 128);
+            SND_Play(ti_snd);
+            SND_VolSet(ti_snd, tf_volume * SND_VolGet(ti_snd));
+            if (ti_sec == 1)
+            {
+                SND_Play(SND_Request(18, 128));
+            }
+        }
+        i_old_sec = ti_sec;
+        ti_SF = 0;
+        if (3800 > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3800);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (!ti_SF)
+        {
+            tv_vct = cvector(0.775, 0.23, 0);
+        }
+        else
+        {
+            tv_vct = cvector(0.5, 0.23, 0);
+        }
+        if (i_compte_a_rebourd && f_time_chrono_before_effect - @"univers.oin" f_Delai_Avant_Mort_Mili > 3.0)  // univers.oin = 0x71003FF9
+        {
+            v_pos_chrono = MATH_VecBlend(v_pos_chrono, tv_vct, 4.0 * TIME_GetDt());
+        }
+        else
+        {
+            if (!i_compte_a_rebourd)
+            {
+                v_pos_chrono = cvector(0.5, 0.5, 0);
+                f_time_chrono_before_effect = tf_time;
+            }
+            else
+            {
+                v_pos_chrono = cvector(0.5, 0.5, 0);
+            }
+        }
+        OBJ_TextPivotSet(15, v_pos_chrono);
+        OBJ_TextPivotSet(14, v_pos_chrono + cvector(0.003, 0, 0));
+        OBJ_TextSizeSet(15, 0, -1, cvector(-1, 0, 0));
+        OBJ_TextSizeSet(14, 0, -1, cvector(-1, 0, 0));
+        if (!i_compte_a_rebourd)
+        {
+            OBJ_TextEffectSeti(1, -1, 14);
+            ti_Effect = OBJ_TextEffectAdd(12, 14, 0, -1);
+            OBJ_TextEffectSetf(ti_Effect, 1150, 0.75);
+            OBJ_TextEffectSetf(ti_Effect, 1151, 8);
+            OBJ_TextEffectSeti(1, -1, 15);
+            ti_Effect = OBJ_TextEffectAdd(12, 15, 0, -1);
+            OBJ_TextEffectSetf(ti_Effect, 1150, 0.75);
+            OBJ_TextEffectSetf(ti_Effect, 1151, 8);
+        }
+        i_compte_a_rebourd = 1;
+    }
+    else
+    {
+        @"univers.oin" f_Delai_Avant_Mort_Mili = f_time_chrono_before_effect + 0.1;  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    if (i_snd_loopchrono1 != -1)
+    {
+        SND_Destroy(i_snd_loopchrono1);
+        i_snd_loopchrono1 = -1;
+    }
+    if (i_snd_loopchrono2 != -1)
+    {
+        SND_Destroy(i_snd_loopchrono2);
+        i_snd_loopchrono2 = -1;
+    }
+    if (i_compte_a_rebourd)
+    {
+        i_compte_a_rebourd = 0;
+        OBJ_TextDelete(15, 0, -1);
+        OBJ_TextDelete(14, 0, -1);
+    }
+}

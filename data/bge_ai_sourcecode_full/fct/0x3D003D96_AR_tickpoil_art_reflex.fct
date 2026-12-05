@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+vector tv_temp;
+int i;
+
+msg = MSG_Get();
+if (msg.msg_id == 37)
+{
+    for (i = 0; i < 3; i++)
+    {
+        tv_temp = cvector(MATH_RandFloat(-2, 2), MATH_RandFloat(-1, 1), 3);
+        local_object_44 = @"univers.oin" objet_liste_gao[3];  // univers.oin = 0x71003FF9
+        local_object_48 = @local_object_44 OBJ_Duplicate(OBJ_PosGet());
+        local_message_4C.msg_id = 1;
+        local_message_4C.msg_int1 = 1;
+        local_message_4C.msg_int2 = 1;
+        local_message_4C.msg_float1 = 5;
+        local_message_4C.msg_float2 = 1.5;
+        local_message_4C.msg_vec1 = tv_temp;
+        @local_object_48 MSG_Send(local_message_4C);
+        @local_object_48 COL_ColSetActivationSet(0, 1);
+    }
+    AI_TrackStop(0);
+    AI_TrackCurChangeNow("AR_tickpoil_art_meurt");  // AR_tickpoil_art_meurt = 0x3D003D9A
+    return;
+}

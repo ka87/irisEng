@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_objet_a_tester = "OBJ_Interrupteur_machinebing.gao";  // flags 0x0642; OBJ_Interrupteur_machinebing.gao = 0xC10021C7
+int des_capa_a_tester = 256;
+float des_f_sound_delay = 3.0;
+int des_f_sound_rayon = 30;

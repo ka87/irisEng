@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_bone_a_suivre = 20;  // flags 0x07A2
+object des_perso_a_suivre = "Discussion_S_Taximan_revol.gao";  // flags 0x07A2; Discussion_S_Taximan_revol.gao = 0x3D004F70
+vector des_v_offset = cvector(0.0, -0.2, 0.0);

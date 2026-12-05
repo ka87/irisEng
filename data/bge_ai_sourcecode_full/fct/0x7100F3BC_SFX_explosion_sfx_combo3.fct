@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+FFR = OBJ_PosGet();
+AI_Execute("SFX_explosion_sfx_effect6");  // SFX_explosion_sfx_effect6 = 0x7100F3B1

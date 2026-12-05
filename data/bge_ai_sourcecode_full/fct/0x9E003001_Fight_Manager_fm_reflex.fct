@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_time;
+int ti_i;
+
+AI_Execute("Fight_Manager_fm_exec_get_msg");  // Fight_Manager_fm_exec_get_msg = 0x260014D1
+i_msg_number = 0;
+if (i_Evil_NbActor)
+{
+    OBJ_CapaSet(0x100, 0);
+    if (!i_Evil_NbActor_old)
+    {
+        tf_time = TIME_Get();
+        for (ti_i = 0; ti_i < 12; ti_i++)
+        {
+            ai_Good_NbHit[ti_i] = 0;
+            af_Good_Last_Paf[ti_i] = tf_time;
+            i_attaque_compagnon[ti_i] = 0;
+        }
+    }
+}
+else
+{
+    OBJ_CapaSet(0, 0x100);
+}
+AI_Execute("Fight_Manager_fm_exec_music");  // Fight_Manager_fm_exec_music = 0x260014D2
+i_Evil_NbActor_old = i_Evil_NbActor;

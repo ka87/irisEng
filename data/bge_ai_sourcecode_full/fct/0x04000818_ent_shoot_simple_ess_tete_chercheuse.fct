@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector t_vector;
+message tm_msg;
+vector v_1;
+
+v_1 = @o_locked_perso OBJ_PosGet() - OBJ_PosGet();
+if (TIME_Elapsed(f_time, 1.5))
+{
+    if (TIME_Elapsed(f_time, 6))
+    {
+        OBJ_Destroy();
+    }
+    else
+    {
+        if (MATH_VecDotProduct(v_1, v_1) < MATH_VecDotProduct(v_1, OBJ_SightGet()) * (DYN_SpeedGet() * TIME_GetDt()))
+        {
+            DYN_SpeedSet(0);
+            tm_msg.msg_id = 12;
+            @o_locked_perso MSG_Send(tm_msg);
+            OBJ_Destroy();
+        }
+        else
+        {
+            v_1 = MATH_VecNormalize(v_1);
+            DYN_SpeedSetVector(400 * v_1);
+            OBJ_SightSet(DYN_SpeedGetVector());
+        }
+    }
+}
+else
+{
+    OBJ_SightSet(MATH_VecBlend(OBJ_SightGet(), v_1, 10 * TIME_GetDt()));
+}

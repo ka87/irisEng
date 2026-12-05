@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object o_acteur_musique = "SND_musiques_course_01.gao";  // flags 0x3E80; SND_musiques_course_01.gao = 0x75002709
+int i_course_numero = 4;
+int i_pogne_1er = 1000;
+int SF_1ereVictoire = 1030;
+int i_item_aircraft = 40;
+int SF_2ndVictoire = 1041;
+network des_n_network = "waylink_NET_A_Course01_WP00.gao";  // flags 0x3EE6; waylink_NET_A_Course01_WP00.gao = 0x75002735
+object o_liste_concurants[10] = ("PNJ_Dark_aircraft_02_Course01.gao", "PNJ_Dark_aircraft_03_Course01.gao", "PNJ_Dark_aircraft_04_Course01.gao", "PNJ_Dark_aircraft_05_Course01.gao", "PNJ_Dark_aircraft_06_Course01.gao", "PNJ_Dark_aircraft_07_Course01.gao", "PNJ_Dark_aircraft_08_Course01.gao", nobody, nobody, nobody);  // PNJ_Dark_aircraft_02_Course01.gao = 0x750026DC; PNJ_Dark_aircraft_03_Course01.gao = 0x750026E1; PNJ_Dark_aircraft_04_Course01.gao = 0x750026E6; PNJ_Dark_aircraft_05_Course01.gao = 0x750026EB; PNJ_Dark_aircraft_06_Course01.gao = 0x750026F0; PNJ_Dark_aircraft_07_Course01.gao = 0x750026F5; PNJ_Dark_aircraft_08_Course01.gao = 0x750026FA
+float f_Speed_Up_Race = 1.2000000476837158;
+object des_o_fin_course = "WP_course01_fin_course.gao";  // WP_course01_fin_course.gao = 0x75002880

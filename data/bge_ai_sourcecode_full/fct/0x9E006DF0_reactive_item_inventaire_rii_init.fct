@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb;
+int ti_ind;
+int ti_SF;
+
+if (SF_OFF > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_OFF);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    OBJ_Destroy();
+}
+if (SF_Activation > 0)
+{
+    if (SF_Activation >= 10000)
+    {
+        ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Activation - 10000);
+    }
+    else
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Activation);
+    }
+}
+else
+{
+    ti_SF = 0;
+}
+if (!ti_SF)
+{
+    return;
+}
+ti_nb = @"univers.oin" objet_inventaire[i_acteur][i_item];
+if (ti_nb > 6)
+{
+    ti_nb = 6;
+}
+for (ti_ind = 0; ti_ind < ti_nb; ti_ind++)
+{
+    @ao_gao_activer[ti_ind] OBJ_FlagInactiveSet(0);
+    @ao_gao_activer[ti_ind] OBJ_FlagInvisibleSet(0);
+}
+if (i_item >= 1100)
+{
+    @"univers.oin" mdisk_possessionflags |= 1 << (i_item - 1100);
+    @"univers.oin" objet_valeur1[27] = i_item - 1100;
+}
+else
+{
+    @"univers.oin" objet_inventaire[i_acteur][i_item] = MATH_FloatMin(0, 99);
+    local_object_10 = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+    @local_object_10 g_int_1C0 = i_item;
+    local_int_C = @"univers.oin" objet_status[i_item] & 117440512;
+    local_int_C >>= 24;
+    if (local_int_C != 7)
+    {
+        if (@"univers.oin" objet_status[i_item] & 65535 & (1 << i_acteur))
+        {
+            @"univers.oin" Perso_ID_equipement[i_acteur][local_int_C] = i_item;
+            @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << i_acteur;  // GST_Global.gao = 0x710047BC
+        }
+    }
+}
+if (i_item == 28 && i_acteur < 9 || (i_item == 14 && i_acteur >= 9))
+{
+    if (i_acteur < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[i_acteur] = (2 + @"univers.oin" objet_inventaire[i_acteur][28]) * (@"univers.oin" objet_valeur1[28] - 1000);
+        if (@"univers.oin" Perso_ID_Energie_courante[i_acteur] > @"univers.oin" Perso_ID_Energie_max[i_acteur])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[i_acteur] = @"univers.oin" Perso_ID_Energie_max[i_acteur];
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[i_acteur] = (2 + @"univers.oin" objet_inventaire[i_acteur][14]) * (@"univers.oin" objet_valeur1[14] - 1000);
+        if (@"univers.oin" Perso_ID_Energie_courante[i_acteur] > @"univers.oin" Perso_ID_Energie_max[i_acteur])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[i_acteur] = @"univers.oin" Perso_ID_Energie_max[i_acteur];
+        }
+    }
+}
+if (SF_OFF > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_OFF);
+}
+OBJ_Destroy();

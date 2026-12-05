@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x745F
+int des_i_mode = 1;  // flags 0xFFE8
+int des_i_control_Z = 1;  // flags 0x5F6F
+float des_f_idealdist = 6.0;  // flags 0x7065
+saveal reinit float des_f_trans_factor = 2.0;  // flags 0x00E8
+object des_o_actor_sight = "grue_2_WP_detect_actors_sol.gao";  // flags 0x636E; grue_2_WP_detect_actors_sol.gao = 0x10006062
+int des_i_axis_sens;  // flags 0x5DE8
+int des_i_cut_enter = 1;  // flags 0x5F66
+int des_i_cut_leave = 1;  // flags 0x6563
+int des_i_user_ctrl = 1;

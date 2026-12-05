@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_play_dist *= f_play_dist;
+f_stop_dist *= f_stop_dist;
+AI_TrackCurChangeNow("SND_MDF_PlayInVol_TrackFree_SND_Go");   // SND_MDF_PlayInVol_TrackFree_SND_Go = 0x26000C88

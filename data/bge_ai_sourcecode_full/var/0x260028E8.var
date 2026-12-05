@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_camera = "Cam_Monstroplante_Insert.gao";  // Cam_Monstroplante_Insert.gao = 0x2600292B
+object o_gros_pere = "MontroPrison2.gao";  // MontroPrison2.gao = 0x3D0028ED
+object o_pag = "PAG_Tentac.gao";  // PAG_Tentac.gao = 0x3D002A0D

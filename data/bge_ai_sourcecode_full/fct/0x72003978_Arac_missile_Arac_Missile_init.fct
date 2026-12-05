@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (!des_i_DontTouchBV)
+{
+    BV_MinSet(cvector(-50, -50, -50));
+    BV_MaxSet(cvector(50, 50, 50));
+}
+if (des_SF_done > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_done);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    if (@des_o_target OBJ_FlagsIdentityTest(33554432))
+    {
+        @des_o_target EVT_PlayAll();
+    }
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    return;
+}
+else
+{
+    OBJ_FlagInvisibleSet(1);
+    XMEN_OnOff(0, 0);
+    f_init_size = des_f_size;
+    AI_TrackCurChangeNow("Arac_missile_Arac_Missile_mode_wait");  // Arac_missile_Arac_Missile_mode_wait = 0x7200397F
+}

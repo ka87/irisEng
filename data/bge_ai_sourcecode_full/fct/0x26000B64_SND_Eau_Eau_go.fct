@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_in_water;
+vector tv_speed;
+float tf_speed;
+
+ti_in_water = 0;
+if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (@"_PJ_Sally.gao" COL_GMAT_SoundGet(64) == 20)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        ti_in_water = 1;
+    }
+}
+if (ti_in_water)
+{
+    tv_speed = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+    tv_speed.z = 0;
+    tf_speed = MATH_VecNorm(tv_speed);
+    if (i_snd_pas_nutrille != -1)
+    {
+        if (!i_snd_play)
+        {
+            @"_PJ_Sally.gao" SND_PlayLooped(i_snd_pas_nutrille);  // _PJ_Sally.gao = 0x71003F5A
+            i_snd_play = 1;
+        }
+        f_snd_vol = MATH_FloatBlend(f_snd_vol, tf_speed / 20, 3 * TIME_GetDt());
+        SND_VolSet(i_snd_pas_nutrille, f_snd_vol * 2);
+    }
+}
+else
+{
+    if (i_snd_pas_nutrille != -1)
+    {
+        if (i_snd_play)
+        {
+            f_snd_vol = MATH_FloatBlend(f_snd_vol, 0, 3 * TIME_GetDt());
+            SND_VolSet(i_snd_pas_nutrille, f_snd_vol * 2);
+            if (f_snd_vol < 0.01)
+            {
+                SND_Stop(i_snd_pas_nutrille);
+                i_snd_play = 0;
+            }
+        }
+    }
+}

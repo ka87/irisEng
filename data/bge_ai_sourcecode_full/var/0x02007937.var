@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float f_time_attente = 5.0;  // flags 0x5F72
+int i_Detect = 1;
+int i_Mili_vala = 1;  // flags 0x5F69
+object o_actor_a_detecter = "_PJ_Militaire.gao";  // flags 0x746E; _PJ_Militaire.gao = 0x7100596B
+object o_destinationVala[5] = (nobody, "WP_VALA_HH02.gao", nobody, nobody, nobody);  // WP_VALA_HH02.gao = 0x0200793E

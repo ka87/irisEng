@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 3 11 4 13 5 1 6 10 8 9 2 12 7
+
+private int GFX_Halo = -1;
+private int i_flag_init_done;
+private int i_flag_zdm_activation;
+private float f_time_start;
+private float f_vol_coef = 1.0;
+private float f_pitch_coef;
+private vector v_dest_pos;
+private vector v_bone_offset;
+private object o_target;
+private object o_flash_object[20];
+private object o_bone;
+private object o_sender;
+private message m_msg;
+
+function track0 = "grenade_grenade_init";  // grenade_grenade_init = 0x72004DE9

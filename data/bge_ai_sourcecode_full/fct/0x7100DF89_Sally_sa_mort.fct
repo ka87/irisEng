@@ -1,0 +1,125 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_fade;
+object to_actor;
+int ti_int;
+int ti_fx;
+int ti_SF;
+
+current_pm_mode = 23;
+COL_ColSetActivationSet(1, 0);
+OBJ_CapaSet(512, 0);
+AI_TrackStop(1);
+i_shield_on = 0;
+f_time_sortie_shield = TIME_Get();
+@"GST_Global.gao" i_mort_en_cours = 8;  // GST_Global.gao = 0x710047BC
+if (current_pm_mode == 20 || i_sally_est_force_accroupi)
+{
+    ACT_ActionSet(114);
+}
+else
+{
+    if (MATH_VecNull(v_paf_lastvector))
+    {
+        v_paf_lastvector = OBJ_SightGet();
+    }
+    OBJ_BankingGeneralSet(-v_paf_lastvector, cvector(0, 0, 1.0));
+    ACT_ActionSet(31);
+}
+f_time_fight = TIME_Get();
+meta (!TIME_Elapsed(f_time_fight, 0.175))
+{
+    @"GST_Global.gao" f_game_speed = 0.25;  // GST_Global.gao = 0x710047BC
+    if (i_reflex_action_courante == 31)
+    {
+        if (TIME_Elapsed(f_time_fight, 0.1))
+        {
+            to_actor = COL_BestWallGaoGet(DYN_SpeedGetVector(), ti_int);
+            if (to_actor)
+            {
+                ACT_ActionSet(32);
+            }
+        }
+    }
+    @"_PJ_Camera_Target.gao" f_rot_local_y -= TIME_GetDt() * 0.5;  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256 + 512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    IO_PafSet(MATH_RandInt(100, 250), 4);
+}
+if (5000 >= @"GST_Global.gao" i_fade_priority || TIME_Elapsed(@"GST_Global.gao" f_fade_start_time, @"GST_Global.gao" f_fade_delay))  // GST_Global.gao = 0x710047BC
+{
+    @"GST_Global.gao" f_fade_start_time = TIME_Get();  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" f_fade_delay = 0 + 0.8 + 10 + 0 + 0;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_fade_priority = 5000;  // GST_Global.gao = 0x710047BC
+    GFX_Del(10);
+    ti_fade = GFX_AddSorted(11, 10);
+    @"univers.oin" i_fade_fx = ti_fade;  // univers.oin = 0x71003FF9
+    GFX_FlagSet(ti_fade, 0, 1);
+    GFX_FlagSet(ti_fade, 2, 1);
+    GFX_MaterialSet(ti_fade, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_fade, 11100, 0);
+    GFX_Seti(ti_fade, 11101, 0xFF000000);
+    GFX_Setf(ti_fade, 11000, 0.0);
+    GFX_Setf(ti_fade, 11001, 0.8);
+    GFX_Setf(ti_fade, 11002, 10.0);
+    GFX_Setf(ti_fade, 11003, 0.0);
+    GFX_Setf(ti_fade, 11004, 0.0);
+}
+else
+{
+    ti_fade = -1;
+}
+f_meta_wait = 0.8;
+meta (f_meta_wait != 0.0 && !i_abort_mort)
+{
+    f_meta_wait = MATH_FloatMax(0, f_meta_wait - TIME_GetDt());
+    if (!i_abort_mort)
+    {
+        if (IO_ButtonPressed(0))
+        {
+            i_abort_mort = 1;
+            ti_fx = @"univers.oin" i_fade_fx;  // univers.oin = 0x71003FF9
+            GFX_Setf(ti_fx, 11001, 0.8 + 0.2 - f_meta_wait);
+        }
+    }
+    @"GST_Global.gao" f_game_speed = 0.25;  // GST_Global.gao = 0x710047BC
+    if (i_reflex_action_courante == 31)
+    {
+        to_actor = COL_BestWallGaoGet(DYN_SpeedGetVector(), ti_int);
+        if (to_actor)
+        {
+            ACT_ActionSet(32);
+        }
+    }
+    @"_PJ_Camera_Target.gao" f_rot_local_y -= TIME_GetDt() * 0.5;  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 256);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    @"GST_Board_panel.gao" OBJ_CustomBitsSet(256 + 512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+    IO_PafSet(MATH_RandInt(100, 250), 4);
+}
+if (i_abort_mort)
+{
+    TIME_Wait(0.25);
+}
+else
+{
+    TIME_Wait(0.025);
+}
+@"univers.oin" Perso_ID_cran_de_vie_nini = 8;  // univers.oin = 0x71003FF9
+if (2083 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2083);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    if (@"univers.oin" f_Delai_Avant_Mort_Mili < @"GST_Global.gao" f_time_reinit)  // univers.oin = 0x71003FF9
+    {
+        @"univers.oin" f_Delai_Avant_Mort_Mili = @"GST_Global.gao" f_time_reinit;  // univers.oin = 0x71003FF9
+    }
+}
+WOR_Reinit();

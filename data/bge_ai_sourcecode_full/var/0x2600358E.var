@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 4 1 2 8 7 6 5 3
+
+object o_Gao_Fade;  // flags 0x0008
+key k_materiel;  // flags 0x0008
+int SF_On;  // flags 0x0008
+color c_color_off = 0x000000FF;  // flags 0x0008
+color c_color_on = 0x0000FF00;  // flags 0x0008
+float f_fade_speed = 5.0;  // flags 0x0008
+private color c_constant_old;
+private color c_constant;
+
+function track2 = "SFX_Fadator_Fad_init";  // SFX_Fadator_Fad_init = 0x2600358A

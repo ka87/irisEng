@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+int SND_stereo_souffle;  // flags 0x6761
+int des_triche_mili_status = 2;  // flags 0x6172
+int i_PLAN_liste_des_SF[31] = (1351, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x5F69
+float SND_FX_Pourcentage = 0.20000000298023224;  // flags 0x6964
+saveal reinit int SND_FX_Mode = 2;  // flags 0x00F0
+color i_Ambiant = 0xFF61516B;  // flags 0x6664
+color i_Ambiant2 = 0xFF665454;  // flags 0x6F69
+object des_perso_qui_centre_la_grill = "GST_MAP_MANAGER.gao";  // flags 0x5F69; GST_MAP_MANAGER.gao = 0xD900583C
+saveal reinit private float sfx_contrast = 0.44999998807907104;  // flags 0x0079
+object des_triche_mili_position = "ES-32_02_sortie_Sally.gao";  // ES-32_02_sortie_Sally.gao = 0xD9005844
+object o_PLAN_liste_des_zones[31] = ("MAP_Zone_1351.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x6169; MAP_Zone_1351.gao = 0x10006287
+save reinit private int des_numero_de_l_entree = 2;
+float sfx_Fog_near = 0.41999998688697815;  // flags 0x5F69
+int des_triche_peyj_status = 3;  // flags 0x5F67
+float sfx_Fog_far = 0.3019999861717224;

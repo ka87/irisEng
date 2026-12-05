@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(f_time_life, 0.0199999996))
+{
+    GFX_Setv(GFX_Halo, 21200, OBJ_PosGet() + v_sens);
+    f_size = MATH_FloatBlend(f_size, 0.150000006, 5 * TIME_GetDt());
+    GFX_Setf(GFX_Halo, 21000, f_size);
+}
+else
+{
+    f_size = 0;
+}

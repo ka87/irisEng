@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@des_o_env OBJ_RotateLocalZ(@"univers.oin" Planetes_CurRotation[des_i_numplanete]);  // univers.oin = 0x71003FF9
+AI_TrackCurChangeNow("planete_rotation_pr_loop");  // planete_rotation_pr_loop = 0x5E00021E

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int SF_END = 2781;  // flags 0x0734
+int i_script_indice = 8;  // flags 0x0735
+object Actors[30] = ("FIGHT_SarcoBas_1.gao", "FIGHT_SarcoBas_2.gao", "FIGHT_SarcoBas_3.gao", "FIGHT_SarcoBas_4.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0735; FIGHT_SarcoBas_1.gao = 0x9E006800; FIGHT_SarcoBas_2.gao = 0x9E006806; FIGHT_SarcoBas_3.gao = 0x9E00680C; FIGHT_SarcoBas_4.gao = 0x9E006812
+int SF_INIT = 2652;

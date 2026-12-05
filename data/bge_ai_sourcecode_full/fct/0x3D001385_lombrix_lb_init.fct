@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+local_int_8 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_4 = 0; local_int_4 < @"INV_manager.gao" i_Animals_Nb; local_int_4++)
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_4] == OBJ_Me())
+        {
+            break;
+        }
+    }
+    if (local_int_4 == @"INV_manager.gao" i_Animals_Nb)
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 290;
+        @"INV_manager.gao" i_Animals_Nb++;
+    }
+}
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+to_obj.des_int3 = 4 << 24 + 34;
+to_obj.des_flags |= 1 << 6;
+to_obj.des_float1 = 0;
+to_obj.des_float2 = 1;
+OBJ_FlagInvisibleSet(1);
+OBJ_PosSet(@des_o_firstwp OBJ_PosGet());
+OBJ_SightGeneralSet(@des_o_firstwp OBJ_SightGet(), @des_o_firstwp OBJ_BankingGet());
+o_cur_wp = des_o_firstwp;
+OBJ_CapaSet(0, 256);
+meta (!OBJ_CapaTest(256))
+{
+}
+i_first_init = 1;
+OBJ_FlagInvisibleSet(0);
+AI_TrackCurChangeNow("lombrix_lb_loop");  // lombrix_lb_loop = 0x3D001389

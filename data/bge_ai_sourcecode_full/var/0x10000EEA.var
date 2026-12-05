@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_start_waypoint = "NET_Caisse_Arriere_Plan00.gao";  // flags 0x06DF; NET_Caisse_Arriere_Plan00.gao = 0x10000ED7
+float des_time = 3.0;

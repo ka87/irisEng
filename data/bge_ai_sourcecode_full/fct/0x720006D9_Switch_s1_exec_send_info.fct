@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg_texte;
+int ti_flag;
+object to_comp;
+object to_text;
+
+SND_RequestPlay(1, -1);
+if (!TIME_Elapsed(f_time_last_info, 4))
+{
+    return;
+}
+f_time_last_info = TIME_Get();
+if (des_i_SF_allow_special_text)
+{
+    if (des_i_SF_allow_special_text > 0)
+    {
+        if (des_i_SF_allow_special_text >= 10000)
+        {
+            ti_flag = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_allow_special_text - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_flag = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_allow_special_text);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_flag = 0;
+    }
+}
+else
+{
+    ti_flag = 1;
+}
+if (m_msg.msg_sender == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (ti_flag && des_i_sally_text_index >= 0)
+    {
+        i_index_message = des_i_sally_text_index;
+    }
+    local_message_40.msg_id = 30;
+    local_message_40.msg_int1 = i_index_message;
+    local_message_40.msg_int2 = 0;
+    local_message_40.msg_float1 = 4;
+    local_message_40.msg_vec1 = cvector(0, 0, 0);
+    local_message_40.msg_vec2 = cvector(0, 0, 0);
+    local_message_40.msg_sender = 0;
+    local_message_40.msg_gao = 0;
+    @"TXT_Sally.gao" MSG_Send(local_message_40);  // TXT_Sally.gao = 0x7200064E
+    return;
+}
+else
+{
+    if (@"univers.oin" Perso_ID_actor[0] && m_msg.msg_sender == @"univers.oin" Perso_ID_actor[0])  // univers.oin = 0x71003FF9
+    {
+        if (ti_flag && des_i_peyj_text_index >= 0)
+        {
+            i_index_message = des_i_peyj_text_index;
+        }
+    }
+    else
+    {
+        if (@"univers.oin" Perso_ID_actor[1] && m_msg.msg_sender == @"univers.oin" Perso_ID_actor[1])  // univers.oin = 0x71003FF9
+        {
+            if (ti_flag && des_i_militaire_text_index >= 0)
+            {
+                i_index_message = des_i_militaire_text_index;
+            }
+        }
+        else
+        {
+            i_index_message = -1;
+        }
+    }
+}
+if (i_index_message != -1)
+{
+    to_comp = m_msg.msg_sender;
+    to_text = @to_comp g_object_1C;  // the companion model's des_o_acteur_text
+    local_message_40.msg_id = 30;
+    local_message_40.msg_int1 = i_index_message;
+    local_message_40.msg_int2 = 0;
+    local_message_40.msg_float1 = 4;
+    local_message_40.msg_vec1 = cvector(0, 0, 0);
+    local_message_40.msg_vec2 = cvector(0, 0, 0);
+    local_message_40.msg_sender = 0;
+    local_message_40.msg_gao = 0;
+    @to_text MSG_Send(local_message_40);
+}

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+network n_net = "waylink_NET_Pompier_Ilot_00.gao";  // waylink_NET_Pompier_Ilot_00.gao = 0x720053B6
+object des_aircraft[20] = ("PNJ_Aircraft_chalut_03.gao", "PNJ_Aircraft_Gros_ilot_01.gao", "PNJ_Aircraft_Gros_ilot_02.gao", "PNJ_Aircraft_Gros_ilot_03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x41F0; PNJ_Aircraft_chalut_03.gao = 0x3D001A81; PNJ_Aircraft_Gros_ilot_01.gao = 0x3D001A96; PNJ_Aircraft_Gros_ilot_02.gao = 0x3D001A91; PNJ_Aircraft_Gros_ilot_03.gao = 0x3D001A8B
+int des_mode = 1;

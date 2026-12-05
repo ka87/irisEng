@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_taille_plaque_sortie = 20.0;
+int des_ES_HH_malade = 1;
+object des_targetdeplacement_entree_ = "ES_9_in.gao";  // ES_9_in.gao = 0x0200011D
+vector des_offset_aircraft = cvector(0.0, -12.0, 0.0);
+object des_targetdeplacement_sortie_ = "ES_9_out.gao";  // ES_9_out.gao = 0x020000FC
+float des_force_du_joy_init = 0.10000000149011612;
+object des_pos_camera = "CAM_aircraft_ES9_First_Time.gao";  // CAM_aircraft_ES9_First_Time.gao = 0x020007E9
+float des_distance_je_rend_le_contr = 5.0;
+int des_numero_de_l_entree = 9;
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 9;
+object des_o_perso_detect = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+float des_distance_je_change_de_map = 10.0;
+int des_vers_map_numero = 90;

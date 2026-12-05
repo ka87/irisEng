@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_flash_phase1)
+{
+    if (!i_flash_encours)
+    {
+        AI_CBAdd(o_objet_cible, 0, "SFX_FlashTexture_Fla_BeDisplay");  // SFX_FlashTexture_Fla_BeDisplay = 0x35009407
+        AI_CBAdd(o_objet_cible, 1, "SFX_FlashTexture_Fla_AfDisplay");  // SFX_FlashTexture_Fla_AfDisplay = 0x35009408
+        @o_objet_cible OBJ_MaterialAdd(OBJ_Me(), des_i_submat);
+        i_flash_encours = 1;
+    }
+    if (des_f_temps_deb <= 0.0 || f_coeff_courant >= des_f_opacite)
+    {
+        i_flash_phase1 = 0;
+        if (!des_f_temps_deb)
+        {
+            f_coeff_courant = des_f_opacite;
+        }
+    }
+    else
+    {
+        f_coeff_courant += TIME_GetDt() * des_f_opacite / des_f_temps_deb;
+    }
+}
+if (!i_flash_phase1)
+{
+    if (!des_i_type_effet)
+    {
+        if (!des_f_temps_fin || f_coeff_courant <= 0.0)
+        {
+            AI_CBDel(o_objet_cible, 0, "SFX_FlashTexture_Fla_BeDisplay");  // SFX_FlashTexture_Fla_BeDisplay = 0x35009407
+            AI_CBDel(o_objet_cible, 1, "SFX_FlashTexture_Fla_AfDisplay");  // SFX_FlashTexture_Fla_AfDisplay = 0x35009408
+            @o_objet_cible OBJ_MaterialAdd(OBJ_Me(), -1);
+            OBJ_Destroy();
+        }
+        else
+        {
+            f_coeff_courant -= TIME_GetDt() * des_f_opacite / des_f_temps_fin;
+        }
+    }
+    else
+    {
+        f_coeff_courant = des_f_opacite;
+        if (des_f_opacite <= 0.0)
+        {
+            AI_CBDel(o_objet_cible, 0, "SFX_FlashTexture_Fla_BeDisplay");  // SFX_FlashTexture_Fla_BeDisplay = 0x35009407
+            AI_CBDel(o_objet_cible, 1, "SFX_FlashTexture_Fla_AfDisplay");  // SFX_FlashTexture_Fla_AfDisplay = 0x35009408
+            @o_objet_cible OBJ_MaterialAdd(OBJ_Me(), -1);
+            OBJ_Destroy();
+        }
+    }
+}
+f_coeff_courant = MATH_FloatLimit(f_coeff_courant, 0.0, des_f_opacite);
+c_couleur_courante = COLOR_Blend(COLOR_Black(), des_c_couleur, f_coeff_courant);

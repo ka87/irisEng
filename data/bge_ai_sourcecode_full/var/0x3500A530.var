@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 5 6 8 1 2 4 3 9 7
+
+int des_i_lance_cine = -1;
+object o_players_cine[15];
+private float f_tempo[15];
+private object o_desactives[15][5];
+private int i_SPflags[15][10];
+private int i_cheat = -1;
+private vector v_Pos_Sally[15];
+private vector v_Sight_Sally[15];
+private int i_Appui_bouton;
+
+function track2 = "Lanceur_cinematiques_lac_init";  // Lanceur_cinematiques_lac_init = 0x3500A52F

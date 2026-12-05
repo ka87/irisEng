@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_amplitude;
+vector tv_oldpos;
+
+if (TIME_Elapsed(f_angle, des_f_periode))
+{
+    tv_oldpos = OBJ_PosGet() - v_last_amp;
+    f_angle = TIME_Get();
+    v_last_amp = MATH_VecLocalToGlobal(cvector(MATH_RandFloat(-des_v_amplitude.x, des_v_amplitude.x), MATH_RandFloat(-des_v_amplitude.y, des_v_amplitude.y), MATH_RandFloat(-des_v_amplitude.z, des_v_amplitude.z)));
+    OBJ_PosSet(tv_oldpos + v_last_amp);
+}

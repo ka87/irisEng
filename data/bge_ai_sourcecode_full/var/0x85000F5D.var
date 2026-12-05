@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("WP_Active_Porte@c28ca8c.gao", nobody, nobody, nobody, nobody);  // flags 0x3DCC; WP_Active_Porte@c28ca8c.gao = 0x85000F52
+int SF_activation = 4081;  // flags 0x4040
+int i_active_ou_desactive = 2;

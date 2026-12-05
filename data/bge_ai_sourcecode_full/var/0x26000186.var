@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object o_perso_a_activer_si_jai_lapp = "WafWaf_Le_Chien_Post_Jeu.gao";  // flags 0x3F80; WafWaf_Le_Chien_Post_Jeu.gao = 0x10002FC9
+float f_dist_propose_attrape = 10.0;  // flags 0x3F80
+int SF_joue = 2239;  // flags 0x3F80
+int SF_attrape = 2301;  // flags 0x3F80
+float f_mon_rayon_daction = 6.0;  // flags 0x3F80
+object o_app_photo_debut = "OBJ_KBupsPeyj1.gao";  // flags 0x3F80; OBJ_KBupsPeyj1.gao = 0x3D001C99
+float f_distance_fight = 15.0;  // flags 0x3F80
+int SF_app_photo = 120;  // flags 0x3F80
+object o_app_photo = "OBJ_KBupsPeyj1.gao";  // flags 0x3F80; OBJ_KBupsPeyj1.gao = 0x3D001C99
+object o_center = "WafWaf_center.gao";  // flags 0x3F80; WafWaf_center.gao = 0x26000545
+object o_point_attente = "Gamin_WP_Attente_Exterieur.gao";  // Gamin_WP_Attente_Exterieur.gao = 0x26000228

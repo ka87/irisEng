@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!OBJ_CapaTest(256))
+{
+    f_coeff = MATH_FloatLimit(f_coeff - (TIME_GetDt() * des_f_duree_Off), 0, 1.0);
+}
+else
+{
+    f_coeff = MATH_FloatLimit(f_coeff + (TIME_GetDt() * des_f_duree), 0, 1.0);
+}
+if (f_coeff < 1.0)
+{
+    if (des_i_method == 1)
+    {
+        c_temp_color = COLOR_Blend(des_c_start_color, des_c_end_color, f_coeff);
+        @des_o_actor_material MAT_ConstantSet(c_temp_color, 0);
+    }
+    if (des_i_method == 2)
+    {
+        i_valeur = MATH_FloatBlend(des_i_start_alphavalue, des_i_end_alphavalue, f_coeff);
+        @des_o_actor_material MAT_MT_SetLocalAlpha(des_i_No_Mat, des_i_No_Layer, i_valeur);
+    }
+    else
+    {
+        c_temp_color = COLOR_Blend(des_c_start_color, des_c_end_color, f_coeff);
+        @des_o_actor_material MAT_DiffuseSet(c_temp_color, 0);
+    }
+}
+else
+{
+    if (des_i_jemetue)
+    {
+        OBJ_Destroy();
+    }
+}

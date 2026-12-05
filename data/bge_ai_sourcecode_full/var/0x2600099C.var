@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_etage = 100;
+int I_Speak = 1;
+text at_questionsReponses[20][2] = (text(3489673258, 252), text(3489673258, 253), text(3489673258, 254), text(3489673258, 255), text(3489673258, 346), text(3489673258, 347), text(3489673258, 348), text(3489673258, 349), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int i_occupation_type[30] = (3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 46;
+int ai_conditions[20][4] = (12033, 0, 0, 0, 2033, 0, 0, 0, 2178, 12033, 0, 0, 2178, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (503, 504, 1523, 1524, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+network n_occupation_network = "waylink_Net_Pass_47.gao";  // flags 0x0604; waylink_Net_Pass_47.gao = 0x26000968
+float f_ma_vitesse = 2.4000000953674316;  // flags 0x0604
+object o_occupation_pos[30] = ("Net_Pass_Exit_Parking.gao", "Net_Pass_AttGamin.gao", "Net_Pass_Att_Pont_00.gao", "Net_Pass_PosteRonde00.gao", "Net_Pass_AttGamin.gao", "Net_Pass_Exit_Parking.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Net_Pass_Exit_Parking.gao = 0x26000A89; Net_Pass_AttGamin.gao = 0x260034E0; Net_Pass_Att_Pont_00.gao = 0x26000A82; Net_Pass_PosteRonde00.gao = 0x26000CB2
+float f_occupation_hour[30] = (2.5, 6.0, 10.0, 14.0, 17.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x40A0
+int des_i_sf_jesuisla = 10057;
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

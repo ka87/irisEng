@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+reinit object o_gamin[15] = ("FIGHT_SarcoT_1.gao", "FIGHT_SarcoT_2.gao", "FIGHT_SarcoT_3.gao", "FIGHT_SarcoT_4.gao", "FIGHT_Sarco01.gao", "FIGHT_Sarco02.gao", "FIGHT_Sarco03.gao", "FIGHT_SarcoT_1Bis.gao", "FIGHT_SarcoT_3Bis.gao", nobody, "FIGHT_SarcoBas_2.gao", "FIGHT_SarcoBas_4.gao", "FIGHT_SarcoBas_3.gao", "FIGHT_SarcoBas_1.gao", nobody);  // flags 0x002C; FIGHT_SarcoT_1.gao = 0x3D002DA1; FIGHT_SarcoT_2.gao = 0x3D002DA6; FIGHT_SarcoT_3.gao = 0x3D002DAB; FIGHT_SarcoT_4.gao = 0x3D002DB0; FIGHT_Sarco01.gao = 0x9E0062A1; FIGHT_Sarco02.gao = 0x9E00628F; FIGHT_Sarco03.gao = 0x9E0062A6; FIGHT_SarcoT_1Bis.gao = 0x9E00676A; FIGHT_SarcoT_3Bis.gao = 0x9E00676F; FIGHT_SarcoBas_2.gao = 0x9E006806; FIGHT_SarcoBas_4.gao = 0x9E006812; FIGHT_SarcoBas_3.gao = 0x9E00680C; FIGHT_SarcoBas_1.gao = 0x9E006800
+saveal object o_perle_dist = "WP_Perle_Pos.gao";  // flags 0x0044; WP_Perle_Pos.gao = 0x26002925
+saveal object o_socle_bas = "MontroPrison2.gao";  // flags 0x005A; MontroPrison2.gao = 0x3D0028ED
+saveal reinit private network n_list_of_pos = "waylink_WP_Tentacules_S1a.gao";  // flags 0x0063; waylink_WP_Tentacules_S1a.gao = 0x260028D6
+saveal reinit private object o_qui_je_detecte = 1;  // flags 0x0069
+saveal network n_list_of_pos_bas = "waylink_NET_MonstroBas01.gao";  // flags 0x00D0; waylink_NET_MonstroBas01.gao = 0x3D002900
+saveal reinit object des_o_arrivee_peyj = "CINE_INCANTATION_ARRIVEE_PEYJ_EVENTS.gao";  // flags 0x00E2; CINE_INCANTATION_ARRIVEE_PEYJ_EVENTS.gao = 0xBF001FFA
+saveal reinit object o_txt_cine = "HLP_Txt_Intro.gao";  // flags 0x00F6; HLP_Txt_Intro.gao = 0x3D00333A
+reinit optim float f_fight_distance = 15.0;  // flags 0x0128
+reinit optim object o_tentacule = "PNJ_Monstroplante_T.gao";  // flags 0x012E; PNJ_Monstroplante_T.gao = 0x260028E7
+save reinit optim object o_gamin_target = "WP_Gamin_Tentacule_Target.gao";  // flags 0x0134; WP_Gamin_Tentacule_Target.gao = 0x26002914
+save reinit private optim float f_distance_react = 8.0;  // flags 0x013F
+saveal optim object o_musique_phase_1 = "SND_phase_1.gao";  // flags 0x0156; SND_phase_1.gao = 0xBD0001BF
+saveal optim object o_gamin_target2 = "WP_Gamin_Tentacule_Target2.gao";  // flags 0x01C2; WP_Gamin_Tentacule_Target2.gao = 0x26002936
+saveal optim int SF_debut = 2650;  // flags 0x01DE
+saveal reinit private optim object o_gros_pere = "MontroPrison2.gao";  // flags 0x01EF; MontroPrison2.gao = 0x3D0028ED
+object o_objet_network_bas = "NET_MonstroBas03.gao";  // flags 0x0219; NET_MonstroBas03.gao = 0x3D0028FD
+object o_gamin_wait = "WP_Gamin_Tentacule_Wait.gao";  // flags 0x0236; WP_Gamin_Tentacule_Wait.gao = 0x26002948
+object o_objet_network = "WP_Tentacules_S1a.gao";  // flags 0x023F; WP_Tentacules_S1a.gao = 0x260028D0
+object o_perle = "WP_Perle_intro.gao";  // flags 0x024F; WP_Perle_intro.gao = 0x020045AB
+object o_cine_2blob = "CINE_2BlobEnPlus.gao";  // CINE_2BlobEnPlus.gao = 0x26002944

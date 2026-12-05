@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_ripley = 2;  // flags 0x0008
+reinit private int des_i_specialFlag_test1 = 3306;  // flags 0x002D
+int des_i_specialFlag_test2 = 3305;

@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF_value;
+int ti_capa_test_value;
+vector tv_BV_size;
+
+if (des_SF_mort > 0)
+{
+    ti_SF_value = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF_value = 0;
+}
+if (ti_SF_value)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+@"GST_Global.gao" o_tesla_recepteur[@"GST_Global.gao" i_nb_tesla_recepteurs] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+@"GST_Global.gao" i_nb_tesla_recepteurs++;  // GST_Global.gao = 0x710047BC
+if (!des_i_life)
+{
+    des_i_life = des_i_resistance * 2;
+}
+ti_capa_test_value = 0;
+if (des_o_capa_obj)
+{
+    if (@des_o_capa_obj OBJ_CapaTest(256))
+    {
+        ti_capa_test_value++;
+    }
+}
+else
+{
+    ti_capa_test_value++;
+}
+if (des_o_capa_obj2)
+{
+    if (@des_o_capa_obj2 OBJ_CapaTest(256))
+    {
+        ti_capa_test_value++;
+    }
+}
+else
+{
+    ti_capa_test_value++;
+}
+if (!ti_capa_test_value)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+n_net = @des_o_wp_of_net WAY_NetOfObj();
+o_current_wp = des_o_wp_of_net;
+o_next_wp = WAY_NetNextWP(n_net, o_current_wp, 3, 0);
+o_aile_av_g = ANI_CanalObjectGet(13);
+o_aile_av_d = ANI_CanalObjectGet(14);
+o_aile_ar_g = ANI_CanalObjectGet(11);
+o_aile_ar_d = ANI_CanalObjectGet(12);
+o_queue = ANI_CanalObjectGet(des_i_numbones - 1);
+o_aircraft_visual = @"_PJ_Aircraft.gao" ANI_CanalObjectGet(0);  // _PJ_Aircraft.gao = 0x7100BBDC
+des_f_dist_plug *= des_f_dist_plug;
+f_scale = des_f_taille;
+OBJ_ZoomSet(f_scale);
+tv_BV_size = cvector(8, 8, 8);
+BV_MinSet(-f_scale * tv_BV_size);
+BV_MaxSet(f_scale * tv_BV_size);
+f_angle_sight_speed = 1.570796 + MATH_RandFloat(-0.785398, 1.570796);  // gold's constants; pi/2 and pi/4 rounded, not the nearest floats
+f_angle_banking_speed = 0.785398 + MATH_RandFloat(-0.523599, 0.785398);  // gold's pi/4 and pi/6
+f_angle_ailes_speed = 3.141593 + MATH_RandFloat(-1.047198, 1.570796);  // gold's pi, pi/3 and pi/2
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+COL_CrossableSet(25 + 16, 4096);
+i_resistance = des_i_resistance;
+i_sound_vol = SND_Request(0, 402653184 + 4096);
+SND_PlayLooped(i_sound_vol);
+i_sound_vol_freq = SND_FreqGet(i_sound_vol) * f_vol_freq;
+SND_FreqSet(i_sound_vol, i_sound_vol_freq);
+AI_Execute("Crochax_2_Cro_exec_init_snake");  // Crochax_2_Cro_exec_init_snake = 0x72001CCD
+AI_TrackChange(1, "Crochax_2_Cro_mode_balade");  // Crochax_2_Cro_mode_balade = 0x72001C44
+AI_TrackCurChangeNow("Crochax_2_Cro_reflex");  // Crochax_2_Cro_reflex = 0x72001C46

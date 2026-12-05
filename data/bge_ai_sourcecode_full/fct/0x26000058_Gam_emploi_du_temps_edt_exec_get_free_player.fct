@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nbr_de_joueur;
+int ti_loop;
+
+ti_nbr_de_joueur = @o_manager g_int_60;
+ti_loop = 0;
+while (ti_loop < ti_nbr_de_joueur)
+{
+    o_perso_a_attraper = @o_manager g_object_C[ti_loop];
+    if (!@o_perso_a_attraper OBJ_CustomBitsTest(512))
+    {
+        break;
+    }
+    ti_loop++;
+    o_perso_a_attraper = 0;
+}

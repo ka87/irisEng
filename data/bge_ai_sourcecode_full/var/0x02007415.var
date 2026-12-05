@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_capa_switch = "WP_UltraTag_flamme.gao";  // WP_UltraTag_flamme.gao = 0x02007414
+optim int nb_cases_x = 4;
+int nb_cases_y = 1;
+int SF_activation = 2396;

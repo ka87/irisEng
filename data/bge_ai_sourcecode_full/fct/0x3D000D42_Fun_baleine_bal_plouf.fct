@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int Gfx;
+vector tv_temp;
+object to_obj;
+
+if (!i_can_plonge)
+{
+    return;
+}
+if (!o_explo_com)
+{
+    return;
+}
+if (i_count_plouf != 3)
+{
+    SND_RequestPlayRandomFreq(1, -1.0, 0.85, 1.25);
+    to_obj = @o_explo_com OBJ_Duplicate(OBJ_PosGet());
+    tv_temp = v_queue;
+    tv_temp.z = des_f_water_Z;
+    @to_obj OBJ_PosSet(tv_temp);
+    @to_obj OBJ_ZoomSet(MATH_RandFloat(6, 8));
+    i_count_plouf++;
+}
+return;
+i_can_plonge = 0;
+tv_temp = v_queue;
+tv_temp.z = des_f_water_Z * 2;
+Gfx = GFX_Add(9);
+GFX_FlagSet(Gfx, 0, 1);
+GFX_FlagSet(Gfx, 2, 1);
+GFX_MaterialSet(Gfx, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setv(Gfx, 9200, tv_temp);
+GFX_Setv(Gfx, 9201, cvector(0, 0, 1));
+GFX_Setv(Gfx, 9202, cvector(0, 0, -100));
+GFX_Seti(Gfx, 9100, 150);
+GFX_Seti(Gfx, 9101, 5259328);
+GFX_Seti(Gfx, 9102, 24 + 2);
+GFX_Setf(Gfx, 9000, 0.8);
+GFX_Setf(Gfx, 9001, 150);
+GFX_Setf(Gfx, 9002, 200);
+GFX_Setf(Gfx, 9003, 0.99);
+GFX_Setf(Gfx, 9004, 20);
+GFX_Setf(Gfx, 9005, 0.5);
+GFX_Setf(Gfx, 9006, 1.0);
+GFX_Setf(Gfx, 9007, 10);
+GFX_Setf(Gfx, 9008, 0.0);
+GFX_Setf(Gfx, 9009, 0.2);
+GFX_Setf(Gfx, 9010, 0.4);

@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+// declaration order: 1 6 7 11 18 9 16 2 17 5 8 3 4 12 20 10 13 19 14 15
+
+object o_camera;
+object o_cur_wp;
+network des_o_net;
+text o_first_page;
+object o_cine;
+object des_o_peyj;
+vector des_v_pos_page = cvector(0.5, 0.5, -0.1);
+float des_f_Nearblur = 8.0;
+object des_o_WP_fin;
+int des_i_my_page;
+private float f_time_AFX = 1.0;
+private float f_time_app;
+private float zz = 10.0;
+private float f_speed_cam;
+private float f_blendrot_cam;
+private vector v_speed = cvector(1.0, 0.0, 0.0);
+private int i_disparait;
+private int i_eff_app;
+private float f_wait_fin;
+private float f_time_end;
+
+function track0 = "main_credit_mc_init";  // main_credit_mc_init = 0x3D003A43

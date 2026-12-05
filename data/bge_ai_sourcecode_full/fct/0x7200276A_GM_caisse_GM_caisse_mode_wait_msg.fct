@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+vector tv_me_to_next_waypoint;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+}
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 49)
+    {
+        des_start_waypoint = tm_msg.msg_gao;
+        OBJ_FlagInvisibleSet(0);
+        if (des_o_contenu)
+        {
+            @des_o_contenu OBJ_FlagInvisibleSet(0);
+        }
+        if (des_o_contenu_avec_offset)
+        {
+            @des_o_contenu_avec_offset OBJ_FlagInvisibleSet(0);
+        }
+        o_current_waypoint = des_start_waypoint;
+        o_next_waypoint = WAY_NetNextWP(n_net, o_current_waypoint, 0, 0);
+        OBJ_PosSet(@des_start_waypoint OBJ_PosGet());
+        if (OBJ_FlagsIdentityTest(2))
+        {
+            i_anim_num = @o_current_waypoint OBJ_CapaGet() & 32767;
+            AI_Execute("GM_caisse_GM_caisse_banking_set");  // GM_caisse_GM_caisse_banking_set = 0x7200055E
+            OBJ_BankingGeneralSet(v_my_sight, cvector(0, 0, 1));
+            ACT_ActionSet(i_anim_num);
+            AI_TrackCurChange("GM_caisse_GM_caisse_mode_personnage");  // GM_caisse_GM_caisse_mode_personnage = 0x720008FA
+        }
+        else
+        {
+            AI_Execute("GM_caisse_GM_caisse_banking_set");
+            if (!o_generateur)
+            {
+                f_caisse_speed = des_vitesse_caisse;
+            }
+            else
+            {
+                if (@o_generateur OBJ_CapaTest(32))
+                {
+                    f_caisse_speed = des_vitesse_caisse;
+                }
+                else
+                {
+                    f_caisse_speed = 0;
+                }
+            }
+            tv_me_to_next_waypoint = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+            if (!MATH_VecNull(tv_me_to_next_waypoint))
+            {
+                v_speed = MATH_VecNormalize(tv_me_to_next_waypoint);
+            }
+            AI_TrackCurChange("GM_caisse_GM_caisse_mode_sol");  // GM_caisse_GM_caisse_mode_sol = 0x720004BD
+        }
+    }
+    tm_msg = MSG_Get();
+}

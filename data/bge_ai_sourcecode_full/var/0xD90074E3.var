@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.20000000298023224;  // flags 0x7A6C
+saveal private int des_i_detect_anim;  // flags 0x005B
+float des_f_step = 0.15000000596046448;  // flags 0x5F69
+object des_o_linked = "LD_OBJ_miroir03_ventilo.gao";  // flags 0x676E; LD_OBJ_miroir03_ventilo.gao = 0xD90074E7
+save reinit private int des_i_transfert_auto;  // flags 0x00B3
+saveal reinit object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x0074; SFX_light&smoke.gao = 0x62000F8F
+saveal float f_first_wait;  // flags 0x00C4
+float des_i_samples = 1.0;  // flags 0x5F66
+save reinit private optim int des_i_detect_all = 1;  // flags 0x01B1
+save reinit private int des_i_move = 2;  // flags 0x00B7
+int des_i_numdest = 2;  // flags 0x735F
+saveal private optim float des_f_radius;  // flags 0x01C3
+int des_i_detect_meca;  // flags 0x5F69
+int des_i_forceinerte;  // flags 0x6972
+int des_i_detect_ai;  // flags 0x008A
+object des_o_Wall_GAO = "DEC_10_02_salle_gen.gao";  // flags 0x635F; DEC_10_02_salle_gen.gao = 0x43005567
+float des_f_angletoler = 0.007000000216066837;  // flags 0x02B1
+int des_i_canreflect = 1;  // flags 0x5F69
+float i_coef_de_best_sight;  // flags 0x0306
+object des_ao_dest[20] = ("LD_OBJ_miroir02.gao", "LD_OBJ_miroir04.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_OBJ_miroir02.gao = 0xD900742E; LD_OBJ_miroir04.gao = 0xD90074EC

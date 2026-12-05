@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+saveal reinit float des_f_OFF_size_max;  // flags 0x0072
+color des_c_OFF_flamme_2 = 0x80000003;  // flags 0x7561
+int des_rand_BV = 1;  // flags 0x5F6F
+float des_f_OFF_speed_min;  // flags 0x6E6F
+saveal reinit float des_f_OFF_speed_max;  // flags 0x00FC
+float des_f_detail = 5.0;  // flags 0x7465
+float des_f_gravity = 15.0;  // flags 0x6F69
+float des_f_ON_speed_min = 5.0;  // flags 0x5F66
+float des_f_ON_speed_max = 25.0;  // flags 0x6569
+saveal reinit float des_f_ON_size_min = 0.25;  // flags 0x006C
+float des_f_ON_size_max = 0.5;  // flags 0x6475
+object des_o_BV = "SFX_Flamme_BV.gao";  // flags 0xFC00; SFX_Flamme_BV.gao = 0x7200463D
+float des_f_wind = 1.0;  // flags 0x5F69
+color des_c_ON_flamme_2 = 0x8000226F;  // flags 0x7478
+float des_f_OFF_size_min;

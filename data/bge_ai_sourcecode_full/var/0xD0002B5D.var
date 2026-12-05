@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+
+text txt_Bt4 = text(1224801733, 13);  // flags 0x3E1D
+object des_o_snd_mdf = "MDisk_Board.gao";  // flags 0x3F9F; MDisk_Board.gao = 0x49018E96
+float des_f_maxdist_droite;
+object des_o_camera_PHOTO = "CAM_MDisk.gao";  // flags 0xBF70; CAM_MDisk.gao = 0xD0002B60
+vector des_av_pos[50] = (cvector(0.5, 0.28, 49.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.88, 0.235, 2.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x3E1D
+int SF_Mdisk_lu = 2032;
+int des_i_can_change_focal;  // flags 0xBF70
+float des_f_maxdist_haut;  // flags 0x3E1D
+float des_f_maxdist_bas;
+int des_i_can_pane;  // flags 0xBF70
+int des_i_single_pos;  // flags 0x3E1D
+int des_i_sfx_level0;
+int des_i_sfx_level1;  // flags 0xBF70
+text des_ao_text[50] = (text(3489672107, 17), text(3489672107, 2), text(3489672107, 3), text(3489672107, 4), text(3489672107, 5), text(3489672107, 10), text(3489672107, 12), text(3489672107, 22), text(3489672107, 16), text(3489672107, 13), text(3489672107, 20), text(3489672107, 21), text(3489672107, 23), text(3489672107, 24), text(3489672107, 25), text(3489672107, 26), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x3E1D
+int des_i_sfx_level2;
+int des_i_sfx_scanlines;  // flags 0x3E1D
+vector des_v_position_text = cvector(0.48, 0.235, 0.2);  // flags 0x3F9F
+text txt_Bt0 = text(1224801733, 2);
+int des_i_type = 1;  // flags 0x3E1D
+text txt_Bt1 = text(1224801733, 12);  // flags 0x3F9F
+int des_i_max_photos = 16;
+text txt_Bt2 = text(1224801733, 12);  // flags 0x3E1D
+float des_f_maxdist_gauche;  // flags 0x3F9F
+text txt_Bt3 = text(1224801733, 3);

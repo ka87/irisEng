@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_GFX = GFX_Add(18);
+GFX_MaterialSet(i_GFX, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_FlagSet(i_GFX, 2, 1);
+GFX_Setv(i_GFX, 18200, OBJ_PosGet() + cvector(0, 0, FX4_Ht));
+GFX_Setf(i_GFX, 18010, 3.0);
+GFX_Setf(i_GFX, 18013, 10.0);
+GFX_Seti(i_GFX, 18102, table_color[1]);
+GFX_Setf(i_GFX, 18011, 0.2);
+GFX_Setf(i_GFX, 18012, 0.2);
+GFX_Setf(i_GFX, 18000, 0.2);
+GFX_Setf(i_GFX, 18001, 2.0);
+GFX_Setf(i_GFX, 18002, 5.0);
+GFX_Setf(i_GFX, 18003, 1.0);
+GFX_Setf(i_GFX, 18004, 0.1);
+GFX_Setf(i_GFX, 18005, 2.0);
+GFX_Setf(i_GFX, 18006, 0.5);
+GFX_Setf(i_GFX, 18007, 1.0);
+GFX_Setf(i_GFX, 18008, 0.2);
+GFX_Setf(i_GFX, 18009, 20.0);
+GFX_Seti(i_GFX, 18101, 16);
+GFX_Seti(i_GFX, 18103, 8);
+GFX_Seti(i_GFX, 18100, 1);

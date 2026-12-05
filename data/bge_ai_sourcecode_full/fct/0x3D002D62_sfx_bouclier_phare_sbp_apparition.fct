@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int j;
+int i_Gfx;
+color col;
+
+AI_Execute("sfx_bouclier_phare_sbp_exec_pos");  // sfx_bouclier_phare_sbp_exec_pos = 0x3D002D64
+if (!des_f_time1)
+{
+    col = c_col_plaques;
+}
+else
+{
+    col = COLOR_Blend(0, c_col_plaques, TIME_Get() - f_time / des_f_time1);
+}
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    j = i_idhalo[ti_i];
+    GFX_Seti(j, 21101, col);
+    GFX_Setv(i_idhalo[ti_i], 21200, des_v_pos[ti_i]);
+    GFX_Setf(i_idhalo[ti_i], 21000, MATH_RandFloat(12.0, 15.0));
+}
+if (!des_f_time1)
+{
+    col = 16777215;
+}
+else
+{
+    col = COLOR_Blend(4473924, 16777215, TIME_Get() - f_time / des_f_time1);
+}
+MAT_ConstantSet(col, 1124076171);
+if (i_cine && !OBJ_CapaTest(1) || (!i_cine && !TIME_Elapsed(f_time, des_f_time1)))
+{
+    return;
+}
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    des_ai_eclaire[ti_i] = GFX_Add(2);
+    GFX_FlagSet(des_ai_eclaire[ti_i], 0, 1);
+    GFX_FlagSet(des_ai_eclaire[ti_i], 2, 1);
+    GFX_MaterialSet(des_ai_eclaire[ti_i], "SFX_light&smoke.gao", 4);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(des_ai_eclaire[ti_i], 2100, 32);
+    GFX_Seti(des_ai_eclaire[ti_i], 2101, 2);
+    GFX_Setf(des_ai_eclaire[ti_i], 2000, 2.0);
+    GFX_Setf(des_ai_eclaire[ti_i], 2001, 2.0);
+    GFX_Seti(des_ai_eclaire[ti_i], 2102, c_col_plaques);
+}
+c_col_plaques1 = COLOR_Blend(c_col_plaques, 0, 0.6);
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    i_idhalo1[ti_i] = GFX_Add(21);
+    j = i_idhalo1[ti_i];
+    GFX_FlagSet(j, 4, 1);
+    GFX_MaterialSet(j, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(j, 21002, 15.0);
+    GFX_Seti(j, 21104, 20);
+    GFX_Seti(j, 21101, 0);
+    GFX_Seti(j, 21103, 1);
+    GFX_Seti(j, 21101, c_col_plaques1);
+}
+if (des_f_time1)
+{
+    for (ti_i = 0; ti_i < 6; ti_i++)
+    {
+        i_Gfx = GFX_Add(9);
+        GFX_FlagSet(i_Gfx, 0, 1);
+        GFX_FlagSet(i_Gfx, 2, 1);
+        GFX_MaterialSet(i_Gfx, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setv(i_Gfx, 9200, des_v_pos[ti_i]);
+        GFX_Setv(i_Gfx, 9201, cvector(0, 0, 0.1));
+        GFX_Setv(i_Gfx, 9202, cvector(0, 0, -10.0));
+        GFX_Seti(i_Gfx, 9100, 20);
+        GFX_Seti(i_Gfx, 9101, 0xFFA09040);
+        GFX_Seti(i_Gfx, 9102, 24);
+        GFX_Setf(i_Gfx, 9000, 0.1);
+        GFX_Setf(i_Gfx, 9001, MATH_RandInt(100, 130));
+        GFX_Setf(i_Gfx, 9002, MATH_RandInt(100, 140));
+        GFX_Setf(i_Gfx, 9003, 0.99);
+        GFX_Setf(i_Gfx, 9004, 20.0);
+        GFX_Setf(i_Gfx, 9005, 0.5);
+        GFX_Setf(i_Gfx, 9006, 1.0);
+        GFX_Setf(i_Gfx, 9007, 2.0);
+        GFX_Setf(i_Gfx, 9008, 0.01);
+        GFX_Setf(i_Gfx, 9009, 0.5);
+        GFX_Setf(i_Gfx, 9010, 1.0);
+    }
+}
+f_time = TIME_Get();
+AI_TrackCurChangeNow("sfx_bouclier_phare_sbp_apparition1");  // sfx_bouclier_phare_sbp_apparition1 = 0x3D002D72

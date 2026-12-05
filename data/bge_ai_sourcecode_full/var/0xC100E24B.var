@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object acteur_musique_fight = "_PJ_Sally.gao";  // flags 0x0B22; _PJ_Sally.gao = 0x71003F5A
+float des_f_dist_propose_fight = 2.0;  // flags 0x0BB9
+network n_way_net = "waylink_NET_pours_garde2_WP00.gao";  // waylink_NET_pours_garde2_WP00.gao = 0xC100E268
+object des_o_zone_safe[10] = ("ZONE_teleporte_A_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ZONE_teleporte_A_WP.gao = 0xC100DF31
+object des_o_laser = "SFX_laser_garde_noir.gao";  // SFX_laser_garde_noir.gao = 0xC100DD83
+object des_o_cinetexte = "TXT_Garde.gao";  // TXT_Garde.gao = 0x72004CD2

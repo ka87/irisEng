@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private int des_i_auto = 1;  // flags 0x0069
+int des_i_vala_allowed = 1;
+float des_f_vala_distmax = 12.0;  // flags 0x5F69
+float des_f_time_on = 0.10000000149011612;
+int des_i_SF_mecanisme_en_fonctio = 12396;
+saveal reinit private int des_i_action_type_peyj = 13;  // flags 0x0073
+int des_i_action_type_mili = 13;
+int i_valide_courant_aussi = 1;  // flags 0x5F6F
+float des_f_distmax_sally = 12.0;  // flags 0x0919
+object o_vala_visee = "OBJ_Interrupteur_grue.gao";  // OBJ_Interrupteur_grue.gao = 0xC100AC8D

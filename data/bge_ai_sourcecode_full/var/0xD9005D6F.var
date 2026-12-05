@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x3F00; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ZON_OTcompagnion03_0_2_WP.gao";  // flags 0x3F00; ZON_OTcompagnion03_0_2_WP.gao = 0xD9005A90
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3F00; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_play_snk_recup_disk = 1;  // flags 0x3F00
+object des_mode_mdisk_regarde_la = "TXT_lecteur.gao";  // flags 0x3F00; TXT_lecteur.gao = 0xD0002F8C
+object des_pos_target = "TXT_lecteur.gao";  // flags 0x3F00; TXT_lecteur.gao = 0xD0002F8C
+object des_pos_camera = "CAM_sortie_Mdisk.gao";  // flags 0x3F00; CAM_sortie_Mdisk.gao = 0xC1009AF0
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x3F00; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 1;  // flags 0x3F00
+object des_pos_sally = "ES_MDisk_0_2_PosSally.gao";  // flags 0x3F00; ES_MDisk_0_2_PosSally.gao = 0x26000602
+object des_pos_peyj = "Zone_Pey'j_retour_Mdisk.gao";  // flags 0x3F00; Zone_Pey'j_retour_Mdisk.gao = 0xC100944A
+int i_play_snk_insert_disk;  // flags 0x3F00
+int des_mode_mdisk = 1;
+object des_mode_mdisk_put_here = "ES_MDisk_0_2_WP.gao";  // ES_MDisk_0_2_WP.gao = 0xD9005D71

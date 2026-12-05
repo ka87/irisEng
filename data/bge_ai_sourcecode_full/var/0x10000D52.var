@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_vala_allowed = 1;  // flags 0x08CA
+int des_i_carte_d_access = 21;
+float des_f_vala_distmax = 3.0;
+float des_f_time_on = 0.10000000149011612;
+int des_SF_on_off = 2056;
+object des_o_target = "OBJ_porte_haut_CouloirAscenc_Et1.gao";  // OBJ_porte_haut_CouloirAscenc_Et1.gao = 0xA900255D
+float des_f_offset_vala = 0.30000001192092896;
+object o_vala_visee = "OBJ_BNK_Interrupteur_Et1.gao";  // OBJ_BNK_Interrupteur_Et1.gao = 0x10000D51

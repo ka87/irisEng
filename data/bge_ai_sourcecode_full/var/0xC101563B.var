@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+save reinit float des_f_activation_delay = 0.10000000149011612;  // flags 0x0032
+save reinit object des_o_objet_a_tester = "Detect_capa_alarme.gao";  // flags 0x003A; Detect_capa_alarme.gao = 0xC1014AD8
+saveal private int des_capa_a_tester = 256;  // flags 0x004F
+saveal private object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x0057
+saveal reinit private int des_puissance = 3;  // flags 0x0075
+float des_f_largeur = 4.650000095367432;

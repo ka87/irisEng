@@ -1,0 +1,109 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int sf;
+
+if (des_i_sf_jesuis_la)
+{
+    if (des_i_sf_jesuis_la > 0)
+    {
+        if (des_i_sf_jesuis_la >= 10000)
+        {
+            sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuis_la - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuis_la);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (!sf)
+    {
+        OBJ_Destroy();
+    }
+}
+if (des_o_jesuisla_desactive)
+{
+    @des_o_jesuisla_desactive OBJ_FlagInactiveSet(1);
+    @des_o_jesuisla_desactive OBJ_FlagInvisibleSet(1);
+}
+if (des_o_jesuisla_active)
+{
+    @des_o_jesuisla_active OBJ_FlagInactiveSet(0);
+    @des_o_jesuisla_active OBJ_FlagInvisibleSet(0);
+}
+if (des_i_animaux != -1)
+{
+    OBJ_InfoPhotoParamSet(4, des_i_animaux, 0, 0, 0.15, 5.0, 0.3, 0.5);
+    if (des_i_etage != -1)
+    {
+        if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_etage << 8) + des_i_animaux;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+        }
+    }
+    OBJ_Me().des_flags = 1 << 6;
+}
+for (i = 0; i < 10; i++)
+{
+    if (!des_ai_sf_pos[i])
+    {
+        break;
+    }
+    if (des_ai_sf_pos[i] > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_ai_sf_pos[i]);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf)
+    {
+        OBJ_PosSet(@des_ao_sf_pos[i] OBJ_PosGet());
+        OBJ_BankingGeneralSet(@des_ao_sf_pos[i] OBJ_SightGet(), cvector(0, 0, 1.0));
+    }
+}
+o_papa = OBJ_HierarchyGet();
+if (i_compotement_specifique == 1)
+{
+    AI_CBAdd(OBJ_Me(), 3, "JeTeParle_jtp_rottete");  // JeTeParle_jtp_rottete = 0x26003094
+    AI_TrackChange(1, "JeTeParle_jtp_mamago_presente_objets");  // JeTeParle_jtp_mamago_presente_objets = 0x2600308D
+}
+else
+{
+    if (i_compotement_specifique == 2)
+    {
+        AI_CBAdd(OBJ_Me(), 3, "JeTeParle_jtp_mamago_bricole_AB");  // JeTeParle_jtp_mamago_bricole_AB = 0x2600308F
+        AI_TrackChange(1, "JeTeParle_jtp_mamago_bricole");  // JeTeParle_jtp_mamago_bricole = 0x26003089
+    }
+    else
+    {
+        if (i_compotement_specifique == 3)
+        {
+            AI_CBAdd(OBJ_Me(), 3, "JeTeParle_jtp_palet_posperle");  // JeTeParle_jtp_palet_posperle = 0x490289B8
+            AI_TrackChange(1, "JeTeParle_jtp_palet");  // JeTeParle_jtp_palet = 0x3D0034BD
+        }
+        else
+        {
+            if (i_compotement_specifique == 4)
+            {
+                AI_CBAdd(OBJ_Me(), 3, "JeTeParle_jtp_revol_AB");  // JeTeParle_jtp_revol_AB = 0x3D0052CE
+                AI_TrackChange(1, "JeTeParle_jtp_revol");  // JeTeParle_jtp_revol = 0x3D0052CC
+            }
+            else
+            {
+                AI_CBAdd(OBJ_Me(), 3, "JeTeParle_jtp_rottete");  // JeTeParle_jtp_rottete = 0x26003094
+            }
+        }
+    }
+}
+des_f_angle_talk = MATH_Cos(des_f_angle_talk * 0.017453);  // gold's constant; pi/180 rounded, not the nearest float
+AI_TrackCurChange("JeTeParle_jtp_reflex");  // JeTeParle_jtp_reflex = 0x9E0035A9

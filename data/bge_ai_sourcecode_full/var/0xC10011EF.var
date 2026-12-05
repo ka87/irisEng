@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_bone_a_suivre = 6;  // flags 0x0832
+object des_perso_a_suivre = "obj_cable1.gao";  // obj_cable1.gao = 0xC10011E1

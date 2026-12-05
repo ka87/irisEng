@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_canal;
+
+to_canal = ANI_CanalObjectGet(i_shape_main_revol);
+@des_o_panneau OBJ_PosSet(@to_canal OBJ_PosGet());

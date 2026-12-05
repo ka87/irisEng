@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_actor_zone1 = "HLP_RappelDetecteur_Peyj.gao";  // flags 0x3C23; HLP_RappelDetecteur_Peyj.gao = 0x3D005447
+float des_f_tempo = 5.0;  // flags 0x41A0
+object des_ai_perso_localisation[5] = ("_PJ_Aircraft.gao", nobody, nobody, nobody, nobody);  // flags 0x4220; _PJ_Aircraft.gao = 0x7100BBDC
+int des_ai_son_associe[5] = (28, 0, 0, 0, 0);  // flags 0x40C0
+int des_i_specialFlag_test1 = 3797;  // flags 0x3F40
+text des_at_lignes_texte[5] = (text(3489673298, 71), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x086F
+int des_i_specialFlag_test2 = 3725;

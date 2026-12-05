@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_o_aircraft && COL_BV_PivotCollide(des_o_aircraft))
+{
+    if (des_o_colmap)
+    {
+        @des_o_colmap COL_ColMapActivationSet(-1, 0);
+    }
+    @des_o_ToLanceEvent EVT_PlayAll();
+    AI_TrackStop(0);
+}

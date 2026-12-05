@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int ai_nb_min[4] = (15, 22, 0, 0);
+int ai_nb_max[4] = (20, 28, 0, 0);
+float af_pause_min[4] = (0.10000000149011612, 1.0, 0.0, 0.0);
+float af_pause_max[4] = (0.18000000715255737, 2.0, 0.0, 0.0);
+float af_heure_deb[4] = (7.0, 17.0, 0.0, 0.0);
+int ai_nb_bis_min[4] = (5, 22, 0, 0);
+int ai_nb_bis_max[4] = (7, 28, 0, 0);  // flags 0xFFFF
+int ai_indice[4] = (0, 1, 0, 0);
+float af_pause_bis_min[4] = (4.0, 1.0, 0.0, 0.0);
+float af_heure_fin[4] = (17.0, 23.0, 0.0, 0.0);
+float af_pause_bis_max[4] = (6.0, 2.0, 0.0, 0.0);
+float af_duree[4] = (0.06989999860525131, 0.06666500121355057, 0.0, 0.0);

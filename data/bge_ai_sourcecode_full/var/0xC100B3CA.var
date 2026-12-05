@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_acteur_a_desactiver_si_saut = "OBJ_Interrupteur_grue.gao";  // flags 0x06D7; OBJ_Interrupteur_grue.gao = 0xC100AC8D
+object o_acteur_saut = "LD_grue_pince.gao";  // LD_grue_pince.gao = 0xC100AC6E

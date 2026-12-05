@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_f_time_active_contenu = 0.5;  // flags 0x6D00
+saveal reinit private float des_f_dist_open = 1.0;  // flags 0x0065
+int i_desactive_qd_ferme_contenu1;  // flags 0x6769
+int i_desactive_qd_ferme_contenu;  // flags 0x7075
+saveal int i_desactive_qd_ferme_contenu2;  // flags 0x005E
+float des_f_close_speed = -0.19269900023937225;  // flags 0x645F
+int des_SF_porte_ouverte = 2638;  // flags 0x6F00
+int i_desactive_qd_ferme_contenu3;  // flags 0x5F66
+float des_f_angle_max = 3.0999999046325684;  // flags 0x7861
+save reinit object o_regarde_la = "Armoire2_Regarde_La.gao";  // flags 0x0036; Armoire2_Regarde_La.gao = 0x260031AB
+object des_o_contenu = "Mouche4_placard.gao";  // flags 0x6E6F; Mouche4_placard.gao = 0x3D001327
+float des_f_cone = 180.0;  // flags 0x0F00
+float des_f_rebound_speed = 1.0;  // flags 0x616C
+float des_f_open_speed = -5.883184909820557;  // flags 0x6E65
+int des_axe = 2;

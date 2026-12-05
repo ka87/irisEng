@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object a_activer_a_louverture1 = "ACC_Nutrile_Appat.gao";  // ACC_Nutrile_Appat.gao = 0x200079A5
+int switch_SF_reste_ouverte = 2028;
+object a_activer_a_louverture2 = "CAM_Armoire.gao";  // CAM_Armoire.gao = 0x0200033E
+object switch_condition_ouverture = "OBJ_1_7_armoire_debarras_Switch.gao";  // OBJ_1_7_armoire_debarras_Switch.gao = 0x2000799E

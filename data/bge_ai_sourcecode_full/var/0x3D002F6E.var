@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 5 6 2 3 1 4
+
+object des_o_pag1;
+object des_o_pag2;
+object des_o_brume;
+private float f_time;
+private float f_rand = 2.0;
+private int i_mode;
+
+function track0 = "SFX_colpag_cam_scp_loop";  // SFX_colpag_cam_scp_loop = 0x3D002F6D

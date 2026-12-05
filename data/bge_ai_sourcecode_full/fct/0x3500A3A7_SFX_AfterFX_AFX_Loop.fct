@@ -1,0 +1,89 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float elapsed_DT;
+
+elapsed_DT = 0;
+if (OBJ_CustomBitsTest(16384))
+{
+    elapsed_DT += TIME_GetDt() * 2;
+    if (f_temps_debut || (f_temps_fixe || f_temps_fin))
+    {
+        OBJ_CustomBitsSet(8192, 0);
+    }
+    else
+    {
+        f_p0_val_fin = f_p0_val_dest;
+        OBJ_CustomBitsSet(0, 8192);
+    }
+    if (f_temps_fin)
+    {
+        if (f_p0_val_fin >= 0)
+        {
+            f_p0_val_coeff2 = f_p0_val_dest - f_p0_val_fin;
+        }
+        else
+        {
+            f_p0_val_coeff2 = f_p0_val_dest - f_p0_val_cour;
+        }
+        f_p0_val_coeff2 /= f_temps_fin;
+    }
+    if (f_temps_debut)
+    {
+        f_p0_val_coeff = f_p0_val_cour - f_p0_val_dest;
+        f_p0_val_coeff /= f_temps_debut;
+    }
+    else
+    {
+        f_p0_val_cour = f_p0_val_dest;
+    }
+    OBJ_CapaSet(256, 0);
+    OBJ_CustomBitsSet(0, 16384);
+}
+if (!OBJ_CapaTest(256))
+{
+    GSP_Set_After_Effct(i_AFX_type, 0, 0, 0);
+    GSP_Set_After_Effct(i_AFX_type, 0, 1, 0);
+    GSP_Set_After_Effct(i_AFX_type, 0, 2, 0);
+    OBJ_Destroy();
+}
+elapsed_DT += TIME_GetDt();
+if (f_temps_debut > 0)
+{
+    f_temps_debut = MATH_FloatLimit(f_temps_debut - elapsed_DT, 0, 100000000000000.0);
+    f_p0_val_cour = f_p0_val_coeff * f_temps_debut + f_p0_val_dest;
+}
+else
+{
+    if (f_temps_fixe > 0)
+    {
+        f_temps_fixe = MATH_FloatLimit(f_temps_fixe - elapsed_DT, 0, 100000000000000.0);
+    }
+    else
+    {
+        if (f_temps_fin > 0)
+        {
+            f_temps_fin = MATH_FloatLimit(f_temps_fin - elapsed_DT, 0, 100000000000000.0);
+            f_p0_val_cour = f_p0_val_coeff2 * f_temps_fin + f_p0_val_fin;
+        }
+        else
+        {
+            if (!f_p0_val_fin && (OBJ_CustomBitsTest(8192) || !f_p0_val_cour))
+            {
+                GSP_Set_After_Effct(i_AFX_type, 0, 0, 0);
+                GSP_Set_After_Effct(i_AFX_type, 0, 1, 0);
+                GSP_Set_After_Effct(i_AFX_type, 0, 2, 0);
+                OBJ_Destroy();
+            }
+            else
+            {
+                f_p0_val_cour = f_p0_val_fin;
+                OBJ_FlagInactiveSet(1);
+            }
+        }
+    }
+}
+GSP_Set_After_Effct(i_AFX_type, 1, 0, f_p0_val_cour);
+GSP_Set_After_Effct(i_AFX_type, 1, 1, f_p1_val_cour);
+GSP_Set_After_Effct(i_AFX_type, 1, 2, f_p2_val_cour);

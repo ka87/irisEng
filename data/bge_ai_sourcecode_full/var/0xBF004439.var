@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0x5F6F
+int des_ai_special_flags_off[5] = (2535, 0, 0, 0, 0);  // flags 0x6964
+int des_ai_special_flags[5] = (2046, 0, 0, 0, 0);  // flags 0x5F6F
+float des_f_trans_factor = 2.0;  // flags 0x6472
+int des_i_axis_sens;

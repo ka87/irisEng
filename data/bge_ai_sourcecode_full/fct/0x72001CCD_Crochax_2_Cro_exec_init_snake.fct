@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+vector tv_temp;
+
+for (i = 0; i < des_i_numbones; i++)
+{
+    ao_obj[i] = ANI_CanalObjectGet(i);
+}
+for (i = 1; i < des_i_numbones; i++)
+{
+    tv_temp = @ao_obj[i] OBJ_PosGet() - @ao_obj[i - 1] OBJ_PosGet();
+    af_lenos[i] = MATH_VecNorm(tv_temp);
+    if (!@ao_obj[i] OBJ_FlagsIdentityTest(4194304))
+    {
+        af_lenos[i] *= f_scale;
+    }
+}
+for (i = 1; i < des_i_numbones; i++)
+{
+    @ao_obj[i] OBJ_FlagsIdentitySet(0, 4194304);
+    @ao_obj[i] OBJ_ZoomSet(f_scale);
+}

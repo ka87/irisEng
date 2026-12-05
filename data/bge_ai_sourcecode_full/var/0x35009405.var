@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 5 6 3 11 12 8 7 1 9 2 4 10
+
+int des_i_submat;  // flags 0x0002
+color des_c_couleur = 0xFFFFFFFF;
+float des_f_temps_deb;
+float des_f_temps_fin = 0.5;
+float des_f_opacite = 1.0;
+int des_i_type_effet;
+private object o_objet_cible;  // flags 0x0009
+private int i_flash_phase1 = 1;  // flags 0x000B
+private int i_flash_encours;  // flags 0x000B
+private float f_coeff_courant;  // flags 0x0009
+private color c_couleur_courante;  // flags 0x0009
+private color c_constant_backup;  // flags 0x0009
+
+function track2 = "SFX_FlashTexture_Fla_Flash_constant";  // SFX_FlashTexture_Fla_Flash_constant = 0x35009409

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+save private object o_ObjWithPro = "Cine_DEC_06_01_ecran.gao";  // flags 0x0015; Cine_DEC_06_01_ecran.gao = 0xBF003E70
+object o_Photo = "INV_Photo.gao";  // INV_Photo.gao = 0x4900FF29

@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 25 model variable(s)
+
+// declaration order: 7 11 12 13 14 15 19 22 4 8 23 1 20 3 5 6 9 24 21 2 17 18 10 25 16
+
+float des_X_min = -1.0;
+float des_X_max = 1.0;
+float des_Y_min = -1.0;
+float des_Y_max = 1.0;
+float des_Z_min = -1.0;
+float des_Z_max = 1.0;
+float des_move_delai_min = 0.5;
+float des_move_delai_max = 1.0;
+float des_stop_delai_min = 0.5;
+float des_stop_delai_max = 1.0;
+int des_coord;  // flags 0x0002
+int des_amorti;  // flags 0x0002
+int des_je_suis_une_light;  // flags 0x0002
+float des_light_near_min;
+float des_light_near_max;
+float des_light_far_min;
+float des_light_far_max;
+private int i_mode_phase;
+private int i_nb_phases;
+private int i_flag_activated;
+private float f_time_phase;
+private float f_duree_phase;
+private vector v_init_pos;
+private vector v_start_pos;
+private vector v_dest_pos;
+
+function track0 = "GAO_Shaker_GAOS_init";  // GAO_Shaker_GAOS_init = 0x72004F27

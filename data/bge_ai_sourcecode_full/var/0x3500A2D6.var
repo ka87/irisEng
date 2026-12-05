@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+private float des_f_epaisseur_faisceau = 0.5;  // flags 0x0005
+private int des_i_submat_halo = 2;  // flags 0x000B
+save private int des_i_detect_anim;
+save private int des_i_decors = 1;  // flags 0x0017
+save private object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x001D; SFX_light&smoke.gao = 0x62000F8F
+reinit private float des_i_samples = 2.0;  // flags 0x0023
+reinit private int des_i_forcechaleur;  // flags 0x0029
+reinit private int des_i_numdest = 1;  // flags 0x002F
+save reinit private float des_f_maxlen = 50.0;  // flags 0x0035
+save reinit private float des_f_radius = 0.5;  // flags 0x003B
+saveal private int des_i_detect_meca;  // flags 0x0041
+saveal private int des_i_forcelum;  // flags 0x0047
+saveal private int des_i_forceinerte;  // flags 0x004D
+saveal private int des_i_generator = 1;  // flags 0x0053
+saveal private int des_i_canreflect = 1;  // flags 0x0059
+saveal private int des_i_alone = 2;  // flags 0x005F
+saveal reinit private int des_i_type = 1;  // flags 0x0065
+saveal reinit private int des_i_forceelec;  // flags 0x006B
+object des_ao_dest[20] = ("Cine_0109_Regards.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Cine_0109_Regards.gao = 0x3500A297

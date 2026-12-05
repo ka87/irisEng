@@ -1,0 +1,145 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_explosion_data;
+vector tv_me_to_enemy;
+vector tv_ini_sens;
+float tf_hauteur_saut;
+message tm_msg;
+
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 16777216, 0);
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 1 || tm_msg.msg_id == 4)
+    {
+        if (tm_msg.msg_id == 4)
+        {
+            i_flag_fragment = 1;
+        }
+        if (tm_msg.msg_gao)
+        {
+            des_o_target = tm_msg.msg_gao;
+        }
+        if (tm_msg.msg_float1 >= 0)
+        {
+            des_f_life_time = tm_msg.msg_float1;
+        }
+        if (tm_msg.msg_float2 >= 0)
+        {
+            des_f_delai_explosion = tm_msg.msg_float2;
+        }
+        if (tm_msg.msg_int1 >= 0)
+        {
+            des_i_nb_segments = tm_msg.msg_int1;
+        }
+        if (tm_msg.msg_int2 >= 0)
+        {
+            des_i_num_explosion = tm_msg.msg_int2;
+        }
+        if (!MATH_VecNull(tm_msg.msg_vec1))
+        {
+            tv_explosion_data = tm_msg.msg_vec1;
+            if (tv_explosion_data.x >= 0)
+            {
+                des_f_explosion_size = tv_explosion_data.x;
+            }
+            if (tv_explosion_data.y >= 0)
+            {
+                des_f_explosion_size_rand = tv_explosion_data.y;
+            }
+            if (tv_explosion_data.z >= 0)
+            {
+                des_f_explosion_detail = tv_explosion_data.z;
+            }
+        }
+        if (!MATH_VecNull(tm_msg.msg_vec2))
+        {
+            tv_explosion_data = tm_msg.msg_vec2;
+            if (tv_explosion_data.x >= 0)
+            {
+                des_i_nb_fragments = tv_explosion_data.x;
+            }
+            if (tv_explosion_data.y >= 0)
+            {
+                des_f_rayon = tv_explosion_data.y;
+            }
+            if (tv_explosion_data.z >= 0)
+            {
+                des_f_coef_hauteur = tv_explosion_data.z;
+            }
+        }
+    }
+    else
+    {
+        if (tm_msg.msg_id == 2)
+        {
+            des_i_mode = 1;
+            i_drop_nrj = 0;
+            if (tm_msg.msg_int1)
+            {
+                i_drop_nrj = tm_msg.msg_int1;
+            }
+            f_drop_nrj = tm_msg.msg_int2;
+            if (tm_msg.msg_float1 >= 0)
+            {
+                des_f_speed = tm_msg.msg_float1;
+            }
+            if (tm_msg.msg_float2 >= 0)
+            {
+                des_f_rotation_speed = tm_msg.msg_float2;
+            }
+            tv_ini_sens = @des_o_target OBJ_PosGet() - OBJ_PosGet();
+            if (!MATH_VecNull(tm_msg.msg_vec1))
+            {
+                tv_ini_sens = tm_msg.msg_vec1;
+            }
+        }
+        else
+        {
+            if (tm_msg.msg_id == 3)
+            {
+                des_i_mode = 2;
+                i_drop_nrj = 0;
+                if (!MATH_VecNull(tm_msg.msg_vec1))
+                {
+                    des_v_chute_pos = tm_msg.msg_vec1;
+                }
+                if (!MATH_VecNull(tm_msg.msg_vec2))
+                {
+                    des_v_gravity = tm_msg.msg_vec2;
+                }
+            }
+        }
+    }
+    tm_msg = MSG_Get();
+}
+f_time_start = TIME_Get();
+if (des_i_mode == 2)
+{
+    OBJ_SightSet(@des_o_target OBJ_PosGet() - OBJ_PosGet());
+    if (MATH_VecNull(des_v_chute_pos))
+    {
+        des_v_chute_pos = @des_o_target OBJ_PosGet();
+    }
+    if (MATH_VecNull(des_v_gravity))
+    {
+        des_v_gravity = cvector(0, 0, -20);
+    }
+    DYN_GravitySet(des_v_gravity);
+    tv_me_to_enemy = des_v_chute_pos - OBJ_PosGet();
+    tf_hauteur_saut = des_f_coef_hauteur * MATH_VecNorm(tv_me_to_enemy);
+    DYN_Impulsion(OBJ_PosGet() + tv_me_to_enemy, tf_hauteur_saut);
+    AI_TrackChange(2, "Missile_mis_comportement_bombe");  // Missile_mis_comportement_bombe = 0x720009FF
+}
+else
+{
+    OBJ_SightSet(tv_ini_sens);
+    DYN_GravitySet(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(1, 1, 1));
+    DYN_SpeedSetVector(-tv_ini_sens * des_f_speed);
+    AI_TrackChange(2, "Missile_mis_comportement_missile");  // Missile_mis_comportement_missile = 0x720009F3
+}
+AI_TrackCurChangeNow("Missile_mis_reflex");  // Missile_mis_reflex = 0x720009F2

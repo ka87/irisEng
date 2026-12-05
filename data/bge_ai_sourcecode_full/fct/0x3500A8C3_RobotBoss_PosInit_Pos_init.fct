@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@des_o_epauleD OBJ_HierarchyReset();
+@des_o_epauleG OBJ_HierarchyReset();
+@des_o_cuisseD OBJ_HierarchyReset();
+@des_o_cuisseG OBJ_HierarchyReset();
+@des_o_tete OBJ_RestoreInitMatrix();
+@des_o_epauleD OBJ_RestoreInitMatrix();
+@des_o_epauleG OBJ_RestoreInitMatrix();
+@des_o_cuisseD OBJ_RestoreInitMatrix();
+@des_o_cuisseG OBJ_RestoreInitMatrix();
+@des_o_piedG OBJ_RestoreInitMatrix();
+@des_o_piedD OBJ_RestoreInitMatrix();
+@des_o_epauleD OBJ_HierarchySet(des_o_tete);
+@des_o_epauleG OBJ_HierarchySet(des_o_tete);
+@des_o_cuisseD OBJ_HierarchySet(des_o_epauleD);
+@des_o_cuisseG OBJ_HierarchySet(des_o_epauleG);
+OBJ_Destroy();

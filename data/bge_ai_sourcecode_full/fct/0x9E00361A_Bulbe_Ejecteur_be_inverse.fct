@@ -1,0 +1,94 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+float tf_offset;
+float tf_coef;
+
+i_mode = 1;
+if (i_init_inverse)
+{
+    i_init_inverse = 0;
+    i_SND = SND_Request(0, 402653184 + 128);
+    if (i_ejection)
+    {
+        SND_FreqSet(i_SND, SND_FreqGet(i_SND) * 1.5);
+    }
+    @o_bulbe_haut SND_Play(i_SND);
+}
+if (i_ejection)
+{
+    tv_pos = cvector(0, 0, des_f_offset * 12.0 * TIME_GetDt());
+}
+else
+{
+    tv_pos = cvector(0, 0, des_f_offset * 1.5 * TIME_GetDt());
+}
+if (i_b1_lvl)
+{
+    @des_o_bulbe_1 OBJ_PosSet(@des_o_bulbe_1 OBJ_PosGet() - tv_pos);
+    @des_o_bulbe_2 OBJ_PosSet(@des_o_bulbe_2 OBJ_PosGet() + tv_pos);
+    tv_pos = v_pos_1_lim_max - @des_o_bulbe_1 OBJ_PosGet();
+    tf_offset = tv_pos.z;
+    if (des_f_offset < tf_offset)
+    {
+        if (des_o_aiguille && f_aiguille_angle > -1)
+        {
+            f_aiguille_angle = -1;
+            @des_o_aiguille OBJ_RestoreInitMatrix();
+            @des_o_aiguille OBJ_RotateLocalY(f_aiguille_angle * des_f_aiguille_angle);
+        }
+        @des_o_bulbe_1 OBJ_PosSet(v_pos_1_lim_min);
+        @des_o_bulbe_2 OBJ_PosSet(v_pos_2_lim_max);
+    }
+    else
+    {
+        if (des_o_aiguille)
+        {
+            tf_coef = tf_offset / des_f_offset;
+            tf_coef = MATH_FloatMin(tf_coef, 1);
+            f_aiguille_angle = MATH_FloatBlend(1, -1, tf_coef);
+            @des_o_aiguille OBJ_RestoreInitMatrix();
+            @des_o_aiguille OBJ_RotateLocalY(f_aiguille_angle * des_f_aiguille_angle);
+        }
+        return;
+    }
+    i_b1_lvl = 0;
+    i_b2_lvl = 1;
+}
+else
+{
+    @des_o_bulbe_1 OBJ_PosSet(@des_o_bulbe_1 OBJ_PosGet() + tv_pos);
+    @des_o_bulbe_2 OBJ_PosSet(@des_o_bulbe_2 OBJ_PosGet() - tv_pos);
+    tv_pos = @des_o_bulbe_1 OBJ_PosGet() - v_pos_1_lim_min;
+    tf_offset = tv_pos.z;
+    if (des_f_offset < tf_offset)
+    {
+        if (des_o_aiguille && f_aiguille_angle < 1)
+        {
+            f_aiguille_angle = 1;
+            @des_o_aiguille OBJ_RestoreInitMatrix();
+            @des_o_aiguille OBJ_RotateLocalY(f_aiguille_angle * des_f_aiguille_angle);
+        }
+        @des_o_bulbe_1 OBJ_PosSet(v_pos_1_lim_max);
+        @des_o_bulbe_2 OBJ_PosSet(v_pos_2_lim_min);
+    }
+    else
+    {
+        if (des_o_aiguille)
+        {
+            tf_coef = tf_offset / des_f_offset;
+            tf_coef = MATH_FloatMin(tf_coef, 1);
+            f_aiguille_angle = MATH_FloatBlend(-1, 1, tf_coef);
+            @des_o_aiguille OBJ_RestoreInitMatrix();
+            @des_o_aiguille OBJ_RotateLocalY(f_aiguille_angle * des_f_aiguille_angle);
+        }
+        return;
+    }
+    i_b1_lvl = 1;
+    i_b2_lvl = 0;
+}
+@o_colmap_anti_saut_b1 COL_ColMapActivationSet(0, -1);
+@o_colmap_anti_saut_b2 COL_ColMapActivationSet(0, -1);
+AI_TrackCurChange("Bulbe_Ejecteur_be_wait");  // Bulbe_Ejecteur_be_wait = 0x9E003618

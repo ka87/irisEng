@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nbr_of_paf;
+message tm_msg;
+object to_perso;
+object tao_overlap_actor[5];
+vector tv_vector_recul;
+
+ti_nbr_of_paf = COL_ZDE_ZDEListGet(tao_overlap_actor[0], 5, 5, 2 + 1, 0, 1);
+if (ti_nbr_of_paf)
+{
+    ti_nbr_of_paf--;
+    while (ti_nbr_of_paf >= 0)
+    {
+        to_perso = tao_overlap_actor[ti_nbr_of_paf];
+        tv_vector_recul = OBJ_SightGet();
+        MATH_VecSetHorzNormalize(tv_vector_recul);
+        if (MATH_VecDotProduct(@to_perso OBJ_PosGet() - OBJ_PosGet(), OBJ_SightGet()) > 0)
+        {
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = 2;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = tv_vector_recul;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = 0;
+            tm_msg.msg_float2 = 1000.0;
+            @to_perso MSG_Send(tm_msg);
+        }
+        ti_nbr_of_paf--;
+    }
+}

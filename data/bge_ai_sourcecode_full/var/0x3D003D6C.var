@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2345;  // flags 0xFFFF
+object des_o_actor_zone1 = "HLP_Interieur.gao";  // flags 0xFFFF; HLP_Interieur.gao = 0x3D003D6E
+object des_ai_perso_localisation[5] = ("PNJ_Garagiste_boy1.gao", nobody, nobody, nobody, nobody);  // flags 0xFFFF; PNJ_Garagiste_boy1.gao = 0xC100DB75
+float des_f_duree_dialogues[5] = (5.0, 0.0, 0.0, 0.0, 0.0);  // flags 0xFFFF
+int des_ai_son_associe[5] = (35, 0, 0, 0, 0);  // flags 0xFFFF
+text des_at_lignes_texte[5] = (text(3489675514, 35), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

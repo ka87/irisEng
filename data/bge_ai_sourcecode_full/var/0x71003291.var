@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 3 1 4 2
+
+private object o_list[15];
+private float f_time;
+private object o_perso_cible;
+private float f_speed;
+private object o_locked_perso;
+
+function track2 = "ent_shoot_simple_ess_init";  // ent_shoot_simple_ess_init = 0x7100328E

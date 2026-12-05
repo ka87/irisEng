@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_dir;
+
+OBJ_FlagInvisibleSet(1);
+ACT_ActionSet(0);
+COL_ColSetActivationSet(0, -1);
+COL_ColMapActivationSet(0, -1);
+meta (!OBJ_CapaTest(256))
+{
+}
+COL_ColSetActivationSet(1, 0);
+COL_ColMapActivationSet(-1, 0);
+DYN_On();
+DYN_FlagsSet(4100, 0);
+DYN_GravitySet(cvector(0, 0, -9.0));
+DYN_FrictionVectorSet(cvector(10.0, 5.0, 0));
+tv_dir = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+tv_dir.z = 0;
+MATH_VecSetNormalize(tv_dir);
+tv_dir = MATH_VecCrossProduct(tv_dir, cvector(0, 0, 1.0));
+tv_dir *= 2.0;
+tv_dir = tv_dir + OBJ_PosGet();
+tv_dir.z = @o_z_ground OBJ_PosGet().z;
+DBG_RenderVector(tv_dir, cvector(0, 0, 0.01), 16711680);
+ACT_ActionSet(5);
+DYN_Impulsion(tv_dir, 0.01);
+AI_TrackCurChangeNow("Monstroplante_Gamin_MPG_Jump");  // Monstroplante_Gamin_MPG_Jump = 0x260028FA

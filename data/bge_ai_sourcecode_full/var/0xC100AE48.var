@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_f_laser_life_time = 1.0;  // flags 0x6172
+object ao_traverse[10] = ("_PJ_Peyj_le_petit_cochon.gao", "_PJ_Militaire.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x206E; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75; _PJ_Militaire.gao = 0x7100596B
+float des_f_life = 20.0;  // flags 0x2F20
+float des_f_realhalo_size = 0.30000001192092896;  // flags 0x2020
+reinit float des_f_laser_length = 3.0;
+int des_i_submat_beam = 22;  // flags 0x6E5C
+float des_f_sizemax = 10.0;  // flags 0x2020
+float f_freq_min = 0.8999999761581421;  // flags 0x2029
+float f_freq_max = 1.100000023841858;  // flags 0x5A6D
+int des_i_halo_submat = 29;  // flags 0x4258
+float des_f_laser_width = 0.30000001192092896;  // flags 0x2900
+saveal reinit private int des_puissance = 3;  // flags 0x0065
+float des_f_laser_speed = 50.0;  // flags 0x2900
+int des_i_submat_ripple = 20;

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_BV = "Cine_Zone_Segundo_Rentre_SAC.gao";  // flags 0x735F; Cine_Zone_Segundo_Rentre_SAC.gao = 0xBF003969
+int des_SF = 2165;  // flags 0x6F69
+int i_test_dist = 1;  // flags 0x6570
+int one_shot = 1;  // flags 0x6572
+object des_secundo = "Cine_PNJ_Secundo.gao";  // Cine_PNJ_Secundo.gao = 0x3500BDC4

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 5)
+{
+    i_current_mode = 5;
+    if (ACT_ActionGet() == 3)
+    {
+        ACT_ActionSet(10);
+    }
+    else
+    {
+        ACT_ActionSet(3);
+    }
+    OBJ_BankingGeneralSet(v_paf_bullet, cvector(0, 0, 1));
+}
+if (ACT_ActionFinished())
+{
+    AI_TrackCurChangeNow("PNJ_EVIL_Peyj_ep_mode_fight_CoupCle");  // PNJ_EVIL_Peyj_ep_mode_fight_CoupCle = 0x9E006CA7
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_cine_type = 2;
+int des_i_look_EJECT = 1;
+int des_i_blocage_joy = 1;
+object des_o_actor_zone1 = "EVT_entree_salle2_cam.gao";  // EVT_entree_salle2_cam.gao = 0xC1011B19
+int des_i_ripley = 2;
+int des_i_specialFlag_test2 = 2916;

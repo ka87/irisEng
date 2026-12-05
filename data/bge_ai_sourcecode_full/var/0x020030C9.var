@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int i_Mission_ID = 1;
+private int i_Photo1_ID = 16;  // flags 0x0005
+float f_frequence_du_test = 2.0;  // flags 0x5F69
+saveal reinit private int i_mode;  // flags 0x0065
+int SF_a_passer_a_vrai = 2550;

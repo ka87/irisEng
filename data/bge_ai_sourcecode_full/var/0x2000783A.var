@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_triche_mili_status = 2;  // flags 0x3BA2
+int i_PLAN_liste_des_SF[31] = (1229, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F35
+color i_Ambiant = 0xFF1C252B;  // flags 0x3C58
+color i_Ambiant2 = 0xFF27333C;  // flags 0xBF29
+object o_PLAN_liste_des_zones[31] = ("CAM_ES6.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F2B; CAM_ES6.gao = 0x20007842
+float sfx_Fog_near = 1.2000000476837158;  // flags 0x3EE5
+int des_triche_peyj_status = 2;  // flags 0x3F15
+float sfx_Fog_far = 5.0;

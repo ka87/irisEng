@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_occupation_dest = @o_nearest WAY_WPNearestOfOBJ(n_occupation_network, 1 << i_occupation_courante, 0, 3);
+if (o_occupation_dest)
+{
+    i_occupation_cherche_nouvelle = 0;
+    if (o_occupation_wp_intermediaire)
+    {
+        o_occupation_source = o_occupation_wp_intermediaire;
+    }
+    else
+    {
+        o_occupation_source = WAY_WPNearestOfOBJ(n_occupation_network, -1, 0, 0);
+    }
+    i_occupation_nbr_de_wp = WAY_ShortWay(n_occupation_network, o_occupation_network_list[0], o_occupation_source, o_occupation_dest);
+    if (COL_BVObjectObject(o_occupation_network_list[i_occupation_nbr_de_wp - 1]))
+    {
+        i_occupation_nbr_de_wp--;
+        if (i_occupation_nbr_de_wp)
+        {
+            o_occupation_source = o_occupation_network_list[i_occupation_nbr_de_wp - 1];
+        }
+        else
+        {
+            if (!@o_occupation_dest OBJ_CustomBitsTest(256))
+            {
+                AI_TrackChange(2, "Gam_emploi_du_temps_edt_exec_track_occupation");  // Gam_emploi_du_temps_edt_exec_track_occupation = 0x7100F7BB
+                return;
+            }
+            v_memo_axe = @o_occupation_dest OBJ_PosGet() - OBJ_PosGet();
+            AI_TrackChange(2, "Gam_emploi_du_temps_edt_deplacement_direct");  // Gam_emploi_du_temps_edt_deplacement_direct = 0x7100F7B9
+            return;
+        }
+    }
+    AI_TrackChange(2, "Gam_emploi_du_temps_edt_deplacement");  // Gam_emploi_du_temps_edt_deplacement = 0x7100F794
+}

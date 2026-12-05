@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+current_pm_mode = 18;
+current_pm_priority = 500;
+if (current_pm_mode != old_pm_mode)
+{
+    old_pm_mode = current_pm_mode;
+    @"GST_Board_panel.gao" f_matrix_duree = 100.0;  // GST_Board_panel.gao = 0x6C00AD97
+    @"GST_Global.gao" i_mode_matrix_aborted = 1;  // GST_Global.gao = 0x710047BC
+    COL_ColSetActivationSet(1, 16);
+    OBJ_HierarchyReset();
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    if (o_objet_en_main)
+    {
+        @o_objet_en_main OBJ_Destroy();
+        o_objet_en_main = 0;
+    }
+    if (o_objet_en_main_AP)
+    {
+        @o_objet_en_main_AP OBJ_Destroy();
+        o_objet_en_main_AP = 0;
+    }
+    i_fight_action = 0;
+    i_fight_kick_enchainement_id = 0;
+    local_int_0 = OBJ_Me().des_flags;
+    local_int_0 &= ~(268435456 + 536870912);
+    local_int_0 |= 0;
+    OBJ_Me().des_flags = local_int_0;
+}
+i_SFX_Ano = 0;
+if (!ACT_DesignFlagTest(512))
+{
+    OBJ_BankingSet(MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+}
+if (OBJ_FlagsControlGet() & 2097152)
+{
+    @"GST_Global.gao" OBJ_CapaSet(32, 0);  // GST_Global.gao = 0x710047BC
+}
+if (i_fight_on)
+{
+    i_fight_on = 0;
+    i_shield_on = 0;
+    OBJ_Me().des_object1 = 0;
+    o_fight_look_and_cam = 0;
+    i_SFX_Ano = 0;
+}

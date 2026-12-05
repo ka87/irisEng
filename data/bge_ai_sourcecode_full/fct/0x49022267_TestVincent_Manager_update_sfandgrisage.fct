@@ -1,0 +1,80 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int sf;
+
+@o_Palet g_int_38[1] = 0;  // 0x4902103F i_MenuGrisage
+@o_Palet g_int_38[2] = 0;
+if (@"univers.oin" i_PALET_TrainingLevel == 0)  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" i_PALET_TrainingLevel = 5;
+}
+@o_Palet g_int_4C[0] = MATH_FloatMax(2, MATH_FloatMin(10, @"univers.oin" i_PALET_TrainingLevel));  // 0x4902103F i_MenuLevel
+if (@"univers.oin" i_PALET_fric == 0)
+{
+    if (2837 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2837);
+    }
+    @o_Palet g_int_38[1] = 70;
+}
+else
+{
+    @o_Palet g_int_4C[1] = MATH_FloatMax(6, MATH_FloatMin(11, 13 - (@"univers.oin" i_PALET_fric / 100)));
+    if (2837 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2837);
+    }
+    if (@"univers.oin" f_sally_fric < 100)
+    {
+        @o_Palet g_int_38[1] = 71;
+    }
+}
+if (2838 > 0)
+{
+    sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2838);
+}
+else
+{
+    sf = 0;
+}
+@o_Palet g_int_4C[2] = 12;
+if (sf)
+{
+    if (2839 > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2839);
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf)
+    {
+        @o_Palet g_int_4C[2] = 15;
+        if (2840 > 0)
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2840);
+        }
+        else
+        {
+            sf = 0;
+        }
+        if (sf)
+        {
+            @o_Palet g_int_38[2] = 73;
+        }
+    }
+    else
+    {
+        @o_Palet g_int_38[2] = 72;
+    }
+}
+if (@o_Palet g_int_38[2] == 0)
+{
+    if (@"univers.oin" f_sally_fric < 1000)
+    {
+        @o_Palet g_int_38[2] = 74;
+    }
+}

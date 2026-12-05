@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+float des_af_near_associe[5] = (1.0, 0.0, 0.0, 0.0, 0.0);  // flags 0xFCFC
+object des_o_actor_zone1 = "HLP_Revolte_2033_1.gao";  // flags 0xFCFC; HLP_Revolte_2033_1.gao = 0x3D0051A3
+object des_ai_perso_localisation[5] = ("Discussion_S_Ado2_revol.gao", nobody, nobody, nobody, nobody);  // flags 0xFC7C; Discussion_S_Ado2_revol.gao = 0x3D004F65
+int des_ai_son_associe[5] = (17, 18, 0, 0, 0);  // flags 0xFCFC
+int des_i_ripley = 1;  // flags 0xFCFC
+int i_Sound_Localisation_type = 402653184;  // flags 0xFCFC
+float f_dist_abort = 7.0;  // flags 0xFCFC
+int des_i_specialFlag_test1 = 2033;  // flags 0xFCFC
+text des_at_lignes_texte[5] = (text(3489673276, 13), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0xFCFC
+int des_i_specialFlag_test2 = 57;  // flags 0xFCFC
+float des_af_far_associe[5] = (7.0, 0.0, 0.0, 0.0, 0.0);

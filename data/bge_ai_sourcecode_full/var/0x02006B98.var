@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_CoteGarde.gao";  // flags 0x0B57; SND_Ambiance_CoteGarde.gao = 0x26000E17
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (13754, 13755, 13756, 13760, 13761, 13762, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_targetdeplacement_entree_ = "ES_6_new_out.gao";  // flags 0x4040; ES_6_new_out.gao = 0x02006B9B
+object des_targetdeplacement_sortie_ = "ES_6_new_out.gao";  // flags 0x3F00; ES_6_new_out.gao = 0x02006B9B
+int des_Carte_Etage = 1;
+int des_entree_cine_auto;
+object des_pos_camera = "S4_CAM_ES.gao";  // S4_CAM_ES.gao = 0x02006BC3
+float des_distance_je_rend_le_contr = 1.0;
+int des_numero_de_l_entree = 6;
+int des_vers_entree_numero = 6;
+object des_o_perso_detect = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+float des_distance_je_change_de_map = 20.0;
+int des_vers_map_numero = 125;

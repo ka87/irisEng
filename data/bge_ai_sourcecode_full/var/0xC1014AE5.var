@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_wp_1_sortie_sally = "OBJ_asc_nazh_secret_HS.gao";  // flags 0x6564; OBJ_asc_nazh_secret_HS.gao = 0xC1014AE7
+int des_wp_1_sortie_auto = 1;  // flags 0x0608
+object o_wp_2_sortie_sally = "OBJ_asc_nazh_secret_BS.gao";  // OBJ_asc_nazh_secret_BS.gao = 0xC1014AE8
+int des_wp_2_sortie_auto = 1;
+object o_wp_1 = "OBJ_asc_nazh_secret_haut.gao";  // OBJ_asc_nazh_secret_haut.gao = 0xC1014AE4
+object o_wp_2 = "OBJ_asc_nazh_secret_bas.gao";  // OBJ_asc_nazh_secret_bas.gao = 0xC1014AE9

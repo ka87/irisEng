@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_fake_beluga = "CINE_Vaisseau_Fake_Beluga.gao";  // flags 0x3F80; CINE_Vaisseau_Fake_Beluga.gao = 0xBF004338
+int des_cine_speed_min = 400;  // flags 0x3F80
+int des_cine_speed_max = 570;  // flags 0x3F80
+int des_gentil = 1;  // flags 0x3F80
+int des_num_modules = 8;  // flags 0x3F80
+object des_gen_pos = "CINE_Vaisseau_Fake_Beluga.gao";  // CINE_Vaisseau_Fake_Beluga.gao = 0xBF004338
+object o_center = "_________center.gao";  // _________center.gao = 0x26004CA5

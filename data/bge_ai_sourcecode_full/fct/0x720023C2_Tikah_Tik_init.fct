@@ -1,0 +1,145 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+object to_obj;
+
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+to_obj.des_int1 = 0;
+to_obj.des_int2 = 0;
+to_obj.des_int3 = 0;
+to_obj.des_flags = 0;
+to_obj.des_float1 = 0;
+to_obj.des_float2 = 0;
+des_i_max_attaque_nb = 10;
+if (des_SF_mort > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_Me().des_int2 = 32768;
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+if (des_SF_activation)
+{
+    if (des_SF_activation > 0)
+    {
+        if (des_SF_activation >= 10000)
+        {
+            ti_val = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_activation - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_activation);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (!ti_val)
+    {
+        returntrack;
+    }
+}
+i_FM_already_in = -1;
+if (OBJ_Me())
+{
+    i_FM_already_in = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+}
+if (i_FM_already_in != -1)
+{
+    i_FM_already_in = 1;
+}
+else
+{
+    i_FM_already_in = 0;
+}
+BV_MinSet(cvector(-1, -1, -1));
+BV_MaxSet(cvector(1, 1, 1));
+OBJ_FlagInvisibleSet(0);
+XMEN_OnOff(0, 0);
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_FlagsTypeSet(2, 0);
+f_scale = 1;
+OBJ_ZoomSet(f_scale);
+o_body = ANI_CanalObjectGet(0);
+@o_body OBJ_RestoreInitMatrix();
+if (!o_body)
+{
+    o_body = OBJ_Me();
+}
+COL_CrossableSet(0, 16 + 16);
+COL_ZonePosSet(1, cvector(0, 0, 0.25));
+COL_ZoneSizeSet(0, cvector(0.5, 0.5, 0.5));
+COL_ZonePosSet(0, cvector(0.0, 0.0, 0.550000011920929));
+f_morph_factor = 1;
+f_morph_progression = MATH_RandFloat(0, 10);
+f_traction_force = MATH_RandFloat(6, 16);
+if (des_o_wp_attente)
+{
+    v_init_pos = @des_o_wp_attente OBJ_PosGet();
+    if (des_SF_teleporte_on_WP > 0)
+    {
+        if (des_SF_teleporte_on_WP >= 10000)
+        {
+            ti_val = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_teleporte_on_WP - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_teleporte_on_WP);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val && i_FM_already_in)
+    {
+        OBJ_PosSet(v_init_pos);
+        OBJ_BankingSet(@des_o_wp_attente OBJ_BankingGet());
+        COL_StartMatrixSet(v_init_pos);
+    }
+    v_init_pos -= @des_o_wp_attente OBJ_BankingGet();
+}
+else
+{
+    v_init_pos = OBJ_PosInitGet();
+}
+v_normale_sol = OBJ_BankingGet();
+v_new_normale_sol = v_normale_sol;
+if (des_i_max_attaque_nb > 7)
+{
+    des_i_max_attaque_nb = 7;
+}
+i_snd_marche = SND_Request(0, 402653184);
+SND_FreqSet(i_snd_marche, SND_FreqGet(i_snd_marche) * MATH_RandFloat(0.8999999761581421, 1.100000023841858));
+local_int_8 = OBJ_Me().des_flags;
+local_int_8 &= ~0xFFFFF000;
+local_int_8 |= 0;
+OBJ_Me().des_flags = local_int_8;
+f_energie_max = f_energie_courante;
+f_shield_max = f_shield_courant;
+AI_CBAdd(OBJ_Me(), 2, "Tikah_Tik_exec_do_snap");  // Tikah_Tik_exec_do_snap = 0x720023DC
+AI_CBAdd(OBJ_Me(), 3, "Tikah_Tik_exec_do_snap");
+AI_TrackChange(2, "Tikah_Tik_exec_set_morph");  // Tikah_Tik_exec_set_morph = 0x720023C7
+AI_TrackChange(1, "Tikah_Tik_mode_attaque");  // Tikah_Tik_mode_attaque = 0x720023C5
+DYN_On();
+DYN_FlagsSet(4 + 16777216 + 32768 + 131072 + 33554432, 0);
+DYN_GravitySet(cvector(0, 0, -10));
+DYN_ApplyRecFactorSet(0.8999999761581421);
+DYN_FrictionSet(0);
+i_flag_dyn_on = 1;
+f_time_ground_col = TIME_Get();
+v_normale_sol = OBJ_BankingGet();
+DYN_StreamSet(v_normale_sol * -20);
+DYN_SpeedSetVector(v_normale_sol * -20);
+AI_TrackCurChangeNow("Tikah_Tik_reflex");  // Tikah_Tik_reflex = 0x720023C3

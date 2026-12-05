@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    @"_PJ_Sally.gao" i_force_shadow = i_shadow_type;  // _PJ_Sally.gao = 0x71003F5A
+}

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "_PJ_Aircraft.gao";  // flags 0x6F20; _PJ_Aircraft.gao = 0x7100BBDC
+object object_a_activer[5] = ("CAM_AC_abordage_0_1.gao", nobody, nobody, nobody, nobody);  // flags 0x616C; CAM_AC_abordage_0_1.gao = 0xD900652D
+int SF_activation = 2098;

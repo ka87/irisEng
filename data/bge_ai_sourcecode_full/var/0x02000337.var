@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_cine_independante = 1;
+optim int des_i_SPFlag_associe_vrai = 2058;
+object des_o_actor_zone1 = "EVT_Detect Sally et Mili_SF 2058 a Vrai.gao";  // EVT_Detect Sally et Mili_SF 2058 a Vrai.gao = 0x02000336
+object des_o_actor_detec1 = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B

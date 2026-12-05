@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_unused;
+
+to_obj = ANI_CanalObjectGet(0);
+if (to_obj)
+{
+    @to_obj OBJ_MorphProgSet(0, 0);
+    @to_obj OBJ_MorphFactorSet(0, 1);
+}
+AI_TrackCurChange("monstroplante_death_mpd_waitfordeath");  // monstroplante_death_mpd_waitfordeath = 0x49020E9B

@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+if (@"GST_Global.gao" i_exit_the_map)  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+if (i_auto_reactivate_checkpoint_)
+{
+    if (!COL_BVObjectObject(des_o_perso_detect))
+    {
+        OBJ_CustomBitsSet(512, 0);
+    }
+}
+if (!i_must_checkpoint && ((((@"univers.oin" world_entrance_ID != des_numero_de_l_entree) || OBJ_CustomBitsTest(512)) && COL_BVObjectObject(des_o_perso_detect)) || OBJ_CustomBitsTest(256)))  // univers.oin = 0x71003FF9
+{
+    i_must_checkpoint = 1;
+}
+if (!@"GST_Global.gao" i_CheckpointDesable && i_must_checkpoint)  // GST_Global.gao = 0x710047BC
+{
+    if (@"GST_Global.gao" i_mort_en_cours != -1)  // GST_Global.gao = 0x710047BC
+    {
+        return;
+    }
+    if (!i_lance_checkpoint_meme_en_fi)
+    {
+        if (@"GST_Fight_Manager.gao" i_Evil_NbActor || @"_PJ_Sally.gao" i_fight_on)  // GST_Fight_Manager.gao = 0x9E002FFA; _PJ_Sally.gao = 0x71003F5A
+        {
+            return;
+        }
+    }
+    OBJ_CustomBitsSet(0, 256 + 512);
+    i_must_checkpoint = 0;
+    @"univers.oin" world_entrance_ID = des_numero_de_l_entree;  // univers.oin = 0x71003FF9
+    @"INV_manager.gao" i_SaveDisable = 0;  // INV_manager.gao = 0x4900FDB4
+    @"univers.oin" i_special_init = 0;  // univers.oin = 0x71003FF9
+    if (i_SF_a_valider_apres_CP)
+    {
+        if (i_SF_a_valider_apres_CP > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], i_SF_a_valider_apres_CP);  // univers.oin = 0x71003FF9
+        }
+    }
+    SAVE_Validate();
+    DBG_TraceString("");
+    DBG_TraceString("CheckPoint VALIDé... GAO: ");
+    DBG_TraceObject(OBJ_Me());
+    DBG_TraceString("");
+    if (i_destroy_after_checkpoint)
+    {
+        OBJ_Destroy();
+    }
+}

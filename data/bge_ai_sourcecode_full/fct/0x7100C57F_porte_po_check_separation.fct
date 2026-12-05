@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+object to_text;
+int ti_ind;
+object to_principal_companion;
+
+to_principal_companion = 0;
+if (TIME_Elapsed(f_last_separation_time, 1))
+{
+    local_object_10 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+    ti_ind = 0;
+    while (ti_ind < 5)
+    {
+        if (@"univers.oin" Perso_ID_status[ti_ind] == 0)  // univers.oin = 0x71003FF9
+        {
+            break;
+        }
+        ti_ind++;
+    }
+    if (ti_ind == 5)
+    {
+        i_separation = 0;
+    }
+    else
+    {
+        i_separation = 1;
+    }
+    if (i_separation)
+    {
+        if (o_BV_test_separation == 0)
+        {
+            o_BV_test_separation = OBJ_Me();
+        }
+        i_separation = 0;
+        ti_ind = 0;
+        while (ti_ind < 5)
+        {
+            to_principal_companion = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+            if (to_principal_companion && @"univers.oin" Perso_ID_status[ti_ind] == 0)  // univers.oin = 0x71003FF9
+            {
+                if (@o_BV_test_separation COL_BV_PivotCollide(local_object_10))
+                {
+                    if (!@o_BV_test_separation COL_BV_PivotCollide(to_principal_companion))
+                    {
+                        i_separation = 1;
+                        break;
+                    }
+                }
+                else
+                {
+                    if (@o_BV_test_separation COL_BV_PivotCollide(to_principal_companion))
+                    {
+                        i_separation = 1;
+                        break;
+                    }
+                }
+            }
+            ti_ind++;
+        }
+    }
+    if (i_separation)
+    {
+        ti_int = MATH_RandInt(0, 2);
+        to_text = @to_principal_companion g_object_1C;
+        local_message_14.msg_id = 30;
+        local_message_14.msg_int1 = 11 + ti_int;
+        local_message_14.msg_int2 = 0;
+        local_message_14.msg_float1 = 2;
+        local_message_14.msg_vec1 = cvector(0, 0, 0);
+        local_message_14.msg_vec2 = cvector(0, 0, 0);
+        local_message_14.msg_sender = 0;
+        local_message_14.msg_gao = 0;
+        @to_text MSG_Send(local_message_14);
+        f_last_separation_time = TIME_Get();
+    }
+}
+else
+{
+    i_separation = 1;
+}

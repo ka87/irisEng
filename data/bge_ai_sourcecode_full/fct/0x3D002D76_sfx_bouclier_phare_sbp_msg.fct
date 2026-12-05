@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+
+if (!MSG_GetCount())
+{
+    return;
+}
+msg = MSG_Get();
+des_f_time1 = msg.msg_float1;
+des_f_time2 = msg.msg_float2;
+i_cine = 1;

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("TestVincent_Init_defaultvalue_round");  // TestVincent_Init_defaultvalue_round = 0x49022643
+i_PaletNb = 8;
+av_Pos[0] = cvector(0.399, -1.4, 0);
+av_Pos[1] = cvector(0.4, -0.6, 0);
+av_Pos[2] = cvector(-0.4, -0.6, 0);
+av_Pos[3] = cvector(-0.4, -1.4, 0);
+av_Pos[4] = cvector(0.4, 0.6, 0);
+av_Pos[5] = cvector(0.4, 1.4, 0);
+av_Pos[6] = cvector(-0.4, 0.6, 0);
+av_Pos[7] = cvector(-0.399, 1.4, 0);
+i_Display[0] = 2;
+i_Display[1] = 2;
+AI_Execute("TestVincent_Palet_Reinit");  // TestVincent_Palet_Reinit = 0x4902263F
+i_PaletNb0 = 4;
+i_OldPaletNb0 = 4;
+OBJ_CapaSet(0, 256);
+AI_TrackChange(1, "TestVincent_MoveAndSet");  // TestVincent_MoveAndSet = 0x4902103E
+AI_TrackCurChange("TestVincent_game2_loop");  // TestVincent_game2_loop = 0x4902105D

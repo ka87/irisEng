@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object des_o_aircraft = 1;  // flags 0x40A0
+object des_o_ToLanceEvent = "WP_signal00.gao";  // WP_signal00.gao = 0x6500028C

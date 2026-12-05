@@ -1,0 +1,96 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 87 model variable(s)
+
+// declaration order: 10 81 20 70 27 21 71 46 22 52 40 82 33 47 5 48 53 64 23 11 1 12 34 54 72 35 76 55 6 49 13 56 85 36 2 37 16 62 17 24 7 57 38 86 43 65 44 41 28 58 63 42 77 73 66 8 14 78 59 3 25 60 29 79 45 50 18 61 83 51 84 30 80 67 39 68 9 4 87 15 69 31 26 74 19 75 32
+
+int des_seb_mode;  // flags 0x0002
+int des_mode;  // flags 0x0002
+int des_mine_mode = 1;  // flags 0x0002
+int des_propulsion;  // flags 0x0002
+int des_water_type;  // flags 0x0002
+int des_mine_infinie;  // flags 0x0002
+int des_puissance;  // flags 0x0002
+int des_i_point_de_vie = 20;  // flags 0x0008
+float des_f_mine_time;  // flags 0x0008
+float des_f_min_attraction = 20.0;
+float des_f_stream_force = 10.0;
+int des_i_force_suicide;  // flags 0x0002
+int des_i_ripple = 1;  // flags 0x0002
+int des_visuel;  // flags 0x0002
+float des_f_visuel_rotation_speed = 10.0;
+float des_f_gravity = -80.0;
+float des_f_archimede = 70.0;
+int des_wall_collision = 1;  // flags 0x000A
+int des_ground_collision = 1;  // flags 0x000A
+int des_torpille_collision = 1;  // flags 0x000A
+int des_i_sound_id_nb;  // flags 0x0008
+int des_i_sound_id[10];  // flags 0x0008
+int des_paf_resitance;  // flags 0x0002
+object des_o_target;  // flags 0x0008
+int des_lock_target_mode;  // flags 0x0002
+float des_f_speed = 60.0;  // flags 0x0008
+float des_f_rotation_speed = 20.0;  // flags 0x0008
+vector des_v_water_friction = cvector(2.0, 1.5, 6.0);
+vector des_v_air_friction = cvector(2.0, 1.5, 4.0);
+object des_o_target_lock[50];
+float des_f_target_lock_dist = 20.0;
+float des_angle_lock = 60.0;
+int des_SF_ID;
+private int i_flag_in_water;
+private int i_flag_reaction_en_chaine;
+private int i_current_mode = -1;
+private int i_flag_paf_send;
+private int i_flag_engine_on;
+private int i_flag_mode_mer;
+private int i_flag_mode_air;
+private int i_flag_mode_explosion;
+private int i_flag_activation;
+private float f_sight_rotspeed;
+private float f_time_start;
+private float f_time_change_mode;
+private float f_water_Z;
+private float f_angle;
+private float f_rotation_speed;
+private float f_oscillation_speed;
+private float f_main_actor_dist;
+private float f_radar_activation_coef;
+private float f_radar_rot_angle;
+private float f_time_send_paf;
+private float f_target_lock_sqr_dist;
+private vector v_init_speed;
+private vector v_water_force;
+private vector v_last_pos;
+private vector v_last_speed;
+private object o_me;
+private object o_collide_object;
+private object ao_obj[20];
+private object o_sfx_explosion;
+private object o_visuel;
+private object o_radar;
+private object o_last_target;
+private message m_msg;
+private float f_time_explosion;
+private int GFX_Airtrace = -1;
+private int i_flag_trace_on;
+private float f_time_gfx_trace;
+private float f_last_valid_water_Z = -100000000376832.0;
+private int i_sound_loop = -1;
+private int i_sound_loop_bis = -1;
+private float f_sound_freq_coef;
+private int i_snd_rotor = -1;
+private float f_snd_rotor_volref;
+private float f_snd_rotor_vol;
+private int i_snd_rotor_freqref;
+private float f_ripple_sign;
+private float f_color_angle;
+private float f_color_sin_angle;
+private color c_color_pointe;
+private color c_color_oeil;
+private int halo = -1;
+private float halo_size;
+private int i_flag_real_water;
+private int GFX_Halo = -1;
+
+function track1 = "torpille_tor_init";  // torpille_tor_init = 0x7200067F

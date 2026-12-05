@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_taille_plaque_sortie = 20.0;  // flags 0x6F72
+object o_mdf_son1 = "SND_Ambiance_C_01_01.gao";  // flags 0x6100; SND_Ambiance_C_01_01.gao = 0xB3000296
+int des_ES_HH_malade = 1;  // flags 0x5F66
+object des_targetdeplacement_entree_ = "ES_6_in.gao";  // flags 0x676E; ES_6_in.gao = 0x020018E6
+object des_targetdeplacement_sortie_ = "ES_6_out.gao";  // ES_6_out.gao = 0x020018E7
+int des_i_SF_a_Changer[20] = (12630, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x735F
+object des_pos_camera = "CAM_ES_6.gao";  // flags 0x6F69; CAM_ES_6.gao = 0x020018DE
+float des_distance_je_rend_le_contr = 5.0;  // flags 0x5F69
+int des_numero_de_l_entree = 6;  // flags 0x6564
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 6;  // flags 0x635F
+save reinit private object des_o_perso_detect = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_pos_aircraft = "ES_6.gao";  // flags 0x5F69; ES_6.gao = 0x020018E1
+float des_distance_je_change_de_map = 20.0;  // flags 0x6974
+int des_vers_map_numero = 49;

@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_camera;
+
+if (GFX_Flash == -1)
+{
+    GFX_Flash = GFX_Add(18);
+    GFX_MaterialSet(GFX_Flash, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_FlagSet(GFX_Flash, 2, 1);
+    GFX_Setf(GFX_Flash, 18010, 3.0);
+    GFX_Setf(GFX_Flash, 18012, 10000.0);
+    if (OBJ_CapaTest(256))
+    {
+        GFX_Setf(GFX_Flash, 18000, 0.2);
+        GFX_Setf(GFX_Flash, 18001, 10.0);
+        GFX_Setf(GFX_Flash, 18002, 25.0);
+        GFX_Setf(GFX_Flash, 18003, 6.0);
+        GFX_Setf(GFX_Flash, 18004, 12.0);
+        GFX_Setf(GFX_Flash, 18005, 0.2);
+        GFX_Setf(GFX_Flash, 18006, 6.0);
+        GFX_Setf(GFX_Flash, 18007, 12.0);
+        GFX_Setf(GFX_Flash, 18008, 8.0);
+        GFX_Setf(GFX_Flash, 18009, 16.0);
+        GFX_Setf(GFX_Flash, 18011, 0.0);
+        GFX_Seti(GFX_Flash, 18101, 16);
+        GFX_Seti(GFX_Flash, 18102, 0xFFFFFFFF);
+        GFX_Seti(GFX_Flash, 18103, 4);
+        GFX_Seti(GFX_Flash, 18100, 1);
+    }
+    else
+    {
+        GFX_Setf(GFX_Flash, 18000, 0.2);
+        GFX_Setf(GFX_Flash, 18001, 4.0);
+        GFX_Setf(GFX_Flash, 18002, 5.0);
+        GFX_Setf(GFX_Flash, 18003, 1.5);
+        GFX_Setf(GFX_Flash, 18004, 3.0);
+        GFX_Setf(GFX_Flash, 18005, 0.2);
+        GFX_Setf(GFX_Flash, 18006, 1.5);
+        GFX_Setf(GFX_Flash, 18007, 3.0);
+        GFX_Setf(GFX_Flash, 18008, 2.0);
+        GFX_Setf(GFX_Flash, 18009, 4.0);
+        GFX_Setf(GFX_Flash, 18011, 0.0);
+        GFX_Seti(GFX_Flash, 18101, 16);
+        GFX_Seti(GFX_Flash, 18102, 0x80FFFFFF);
+        GFX_Seti(GFX_Flash, 18103, 4);
+        GFX_Seti(GFX_Flash, 18100, 1);
+    }
+}
+to_camera = VIEW_GetObject(0);
+GFX_Setf(GFX_Flash, 18013, MATH_VecNorm(@to_camera OBJ_PosGet() - OBJ_PosGet()));
+GFX_Setv(GFX_Flash, 18200, OBJ_PosGet());

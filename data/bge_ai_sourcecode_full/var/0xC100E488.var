@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object acteur_musique_fight = "_PJ_Sally.gao";  // flags 0xB400; _PJ_Sally.gao = 0x71003F5A
+float des_f_dist_propose_fight = 0.10000000149011612;  // flags 0x3400
+network n_way_net = "waylink_NET_vers_toit2_WP00.gao";  // waylink_NET_vers_toit2_WP00.gao = 0xC1011337
+object des_o_wp_bv_garde = "PNJ_garde_matrix1_BV.gao";  // flags 0x3F80; PNJ_garde_matrix1_BV.gao = 0xC100E4E3
+object des_o_laser = "SFX_laser_garde_noir_matrix.gao";  // SFX_laser_garde_noir_matrix.gao = 0xC100E482
+object des_o_cinetexte = "TXT_Garde.gao";  // TXT_Garde.gao = 0x72004CD2

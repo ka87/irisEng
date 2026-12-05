@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+LIGHT_RLIFactorSet(old_center_factor);
+LIGHT_RLIDestColorSet(old_center_color);

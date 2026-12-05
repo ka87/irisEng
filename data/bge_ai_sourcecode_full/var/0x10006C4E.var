@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_BV_zone = "ZONE_combat_XB24.gao";  // flags 0x3F95; ZONE_combat_XB24.gao = 0x020006C3
+int des_resistance = 3;  // flags 0x336A
+object des_o_PlanCamSur = "ACC_Pass_triangle.gao";  // flags 0xC000; ACC_Pass_triangle.gao = 0x020006BD
+int des_i_PlanCamSur_SF = 2077;  // flags 0x40A0
+object des_o_WP_fuite = "WP_XB_POS_01.gao";  // flags 0x3E99; WP_XB_POS_01.gao = 0x160030A7
+float des_f_degat_rouge = 10.0;  // flags 0x3BA3
+float des_f_degat_baffe = 10.0;
+float des_f_fight_distance = 10.0;
+float des_f_degat_roulade = 10.0;

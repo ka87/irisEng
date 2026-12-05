@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 32 model variable(s)
+
+int SL_triche_xb26_status = 2;  // flags 0xBADB
+int SL_triche_aircraft_passengers = 259;  // flags 0x3896
+color WTR_water_color = 0x006F7B49;  // flags 0xBADB
+int SL_Use_SL = 1;  // flags 0x3896
+color WTR_sky_color = 0x0097FADF;  // flags 0xBE82
+int des_triche_xb26_status = 2;  // flags 0x3896
+object des_acteur_eau = "WP_Water_Level.gao";  // flags 0xBE3C; WP_Water_Level.gao = 0x020000FD
+int des_SF_a_mettre_a_1[10] = (2253, 2040, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBE3E
+int i_PLAN_liste_des_SF[31] = (1236, 1203, 1200, 1201, 1202, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBE6F
+float WTR_Tiling = 0.15000000596046448;  // flags 0xBE75
+float WTR_Speed = 0.44999998807907104;  // flags 0xBDC4
+object SL_triche_aircraft_dock = "WP_Water_Level.gao";  // flags 0xBDD0; WP_Water_Level.gao = 0x020000FD
+int SL_triche_xb27_status = 2;  // flags 0x3907
+float WTR_Choppy = 0.4000000059604645;  // flags 0x3907
+color i_Ambiant = 0xFF3C462E;  // flags 0xBE7F
+color i_Ambiant2 = 0xFF4B5739;  // flags 0x3907
+object des_triche_aircraft_dock = "WP_Water_Level.gao";  // flags 0xBE37; WP_Water_Level.gao = 0x020000FD
+int WTR_activation = 1;  // flags 0xBE39
+color WTR_bottom_color = 0x00252819;  // flags 0xBE6A
+float WTR_Waves_Height = 0.15000000596046448;  // flags 0xBE70
+int des_triche_xb27_status = 2;  // flags 0xBDBA
+int SL_triche_domz_status = 2;  // flags 0xBDC6
+int SL_triche_peyj_status = 2;  // flags 0xBE4B
+int SL_triche_xb25_status = 2;  // flags 0xBEAD
+object o_PLAN_liste_des_zones[31] = ("ES_9_in.gao", "WP_CarteChangePiece_4.gao", "WP_CarteChangeEtage_0-1.gao", "WP_CarteChangeEtage_1-2.gao", "WP_CarteChangePiece_3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xBE4B; ES_9_in.gao = 0x0200011D; WP_CarteChangePiece_4.gao = 0x0200135D; WP_CarteChangeEtage_0-1.gao = 0x490265E7; WP_CarteChangeEtage_1-2.gao = 0x490265EC; WP_CarteChangePiece_3.gao = 0x490265ED
+int des_numero_de_l_entree = 1;  // flags 0xBA89
+int SL_triche_aircraft_status = 1;  // flags 0xBA89
+int des_triche_peyj_status = 2;  // flags 0xBE4B
+int des_triche_domz_status = 2;  // flags 0xBEAC
+int des_triche_xb25_status = 2;  // flags 0xBE4A
+object o_musique_fight = "SND_Musique_Fight_Crochax.gao";  // flags 0x3896; SND_Musique_Fight_Crochax.gao = 0x260009D5
+float WTR_Wave_dir = 0.5;

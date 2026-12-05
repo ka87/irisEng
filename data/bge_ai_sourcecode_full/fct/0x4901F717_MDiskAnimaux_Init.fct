@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int type;
+
+if (des_o_Camera)
+{
+    @des_o_Camera VIEW_AssignObject(0);
+}
+VIEW_FocaleSet(0, 1);
+@des_o_Pelloch OBJ_FlagInvisibleSet(0);
+@des_o_Pelloch OBJ_MorphProgSet(2, 0);
+@des_o_Icones OBJ_FlagInvisibleSet(0);
+@des_o_Icones GFX_AddSorted(17, 52);
+GFX_FlagSet(52, 0, 1);
+@des_o_Icones OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+v_IconePos = cvector(-2.2, -14.3, 1.05);
+@des_o_Icones OBJ_PosSet(v_IconePos);
+@des_o_Photo GFX_AddSorted(17, 40);
+GFX_FlagSet(40, 0, 1);
+@des_o_Photo OBJ_SightGeneralSet(cvector(0, 1, 0), cvector(0, 0, 1));
+@des_o_Photo OBJ_ZoomSet(1);
+@des_o_Photo OBJ_FlagInvisibleSet(0);
+v_PhotoPos = cvector(-0.1, -2, -0.2);
+@des_o_Photo OBJ_PosSet(v_PhotoPos + v_PhotoOffset);
+@des_o_DescBackground OBJ_FlagInvisibleSet(0);
+v_DescPos = @des_o_DescBackground OBJ_PosGet();
+@des_o_DescBackground OBJ_PosSet(v_DescPos + v_DescOffset);
+@des_o_Texte GFX_AddSorted(17, 50);
+GFX_FlagSet(50, 0, 1);
+GFX_FlagSet(50, 2, 1);
+@des_o_Texte OBJ_FlagInvisibleSet(0);
+i_TexPro = @des_o_Photo MAT_ProGet(1, 0);
+for (i = 0; i < 65; i++)
+{
+    ai_AnimalsPhoto[i] = -1;
+}
+for (i = 0; i < 70; i++)
+{
+    type = @"univers.oin" ai_Photos[0 + i] & 255;  // univers.oin = 0x71003FF9
+    if (type == 0)
+    {
+        break;
+    }
+    ai_AnimalsPhoto[type] = i;
+}
+@des_o_Texte OBJ_TextSet(0, "");
+for (i = 0; i < 56; i++)
+{
+    @des_o_Texte OBJ_TextInsert(0, -1, " ");
+    @des_o_Texte OBJ_TextCharSet(0, i, des_ai_AnimalsOrder[i] + 31);
+}
+OBJ_3DTextFromStrObj(des_o_Icones, des_o_Texte, 0, 56, 0);
+@des_o_Texte OBJ_TextSet(0, "");
+txt_Gen = TEXT_Get(1224801733, 0);
+txt_Report = TEXT_Get(1224836942, 0);
+txt_Animals = TEXT_Get(1224837814, 0);
+@des_o_Texte OBJ_TextSet(0, txt_Report + 1);
+@des_o_Texte OBJ_TextToUpper(0, 0, -1);
+@des_o_Texte OBJ_TextPageSet(0, 0, -1, 1, -1);
+@des_o_Texte OBJ_TextSetExt(0, 1441792 + 21, "", cvector(0.1, 0.45, 0));
+i = @des_o_Texte OBJ_TextEffectAdd(3, 0, 0, -1);
+@des_o_Texte OBJ_TextEffectSeti(i, 300, 0xFFFFFF00);
+@des_o_Texte OBJ_TextEffectSeti(i, 301, 0xFFFFFF00);
+@des_o_Texte OBJ_TextEffectSeti(i, 302, 0xFFFFFFFF);
+@des_o_Texte OBJ_TextEffectSeti(i, 303, 0xFFFFFFFF);
+i_RotateEffect = @des_o_Texte OBJ_TextEffectAdd(15, 0, 0, -1);
+@des_o_Texte OBJ_TextEffectSetf(i_RotateEffect, 1550, 1.5708);  // gold's constant; pi/2 rounded, not the nearest float
+@des_o_Texte OBJ_TextSetExt(3, 2031616 + 16777216 + 20, txt_Gen + 166, cvector(0.05, 0.84, 0));
+@des_o_Texte OBJ_TextSetExt(4, 2031616 + 16777216 + 22, txt_Gen + 160, cvector(0.95, 0.84, 0));
+@des_o_Texte OBJ_TextSetExt(5, 2031616 + 16777216 + 1044, txt_Gen + 171, cvector(0.05, 0.84, 0));
+cursor_X = 0;
+cursor_Y = 0;
+cursor_transX = 0;
+cursor_transY = 0;
+joy_TimerX = 0;
+joy_TimerY = 0;
+animal_cur = -1;
+animal_new = 0;
+AI_TrackCurChange("MDiskAnimaux_Loop_Grid");  // MDiskAnimaux_Loop_Grid = 0x4901F71D

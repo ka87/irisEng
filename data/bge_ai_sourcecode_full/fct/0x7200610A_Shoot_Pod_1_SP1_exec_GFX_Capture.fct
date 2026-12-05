@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+float tf_coef;
+int ti_flag_destroy;
+
+tf_coef = TIME_Get() - (f_time_tractor_beam + f_delay_tractor_beam);
+tf_coef = MATH_FloatMin(tf_coef, 1.0);
+if (GFX_Capture_Line == -1)
+{
+    GFX_Capture_Line = GFX_Add(1);
+    GFX_FlagSet(GFX_Capture_Line, 0, 1);
+    GFX_FlagSet(GFX_Capture_Line, 2, 1);
+    GFX_MaterialSet(GFX_Capture_Line, "SFX_light&smoke.gao", 25);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Capture_Line, 1000, 6.0);
+    GFX_Seti(GFX_Capture_Line, 1100, 16777215);
+    v_GFX_line_start_pos = @des_fake_beluga_old OBJ_PosGet();
+    v_GFX_line_start_pos.z -= 800.0;
+    v_GFX_line_start_pos.x += MATH_RandFloat(-500.0, 500.0);
+    v_GFX_line_start_pos.y += MATH_RandFloat(-500.0, 500.0);
+}
+tv_pos = MATH_VecBlend(v_GFX_line_start_pos, OBJ_PosGet(), tf_coef);
+GFX_Setv(GFX_Capture_Line, 1200, v_GFX_line_start_pos);
+GFX_Setv(GFX_Capture_Line, 1201, tv_pos);
+if (GFX_Capture_Halo == -1)
+{
+    GFX_Capture_Halo = GFX_Add(21);
+    GFX_FlagSet(GFX_Capture_Halo, 4, 1);
+    GFX_MaterialSet(GFX_Capture_Halo, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Capture_Halo, 21002, 0.0);
+    GFX_Seti(GFX_Capture_Halo, 21103, 1);
+    GFX_Setf(GFX_Capture_Halo, 21000, 20.0);
+    GFX_Seti(GFX_Capture_Halo, 21101, 16777215);
+}
+GFX_Setv(GFX_Capture_Halo, 21200, tv_pos);
+ti_flag_destroy = 0;
+if (OBJ_FlagsControlGet() & 2097152)
+{
+    ti_flag_destroy = 1;
+}
+else
+{
+    if (o_daddy_cool && @o_daddy_cool OBJ_FlagsControlGet() & 2097152)
+    {
+        ti_flag_destroy = 1;
+    }
+}
+if (ti_flag_destroy)
+{
+    if (GFX_Capture_Halo != -1)
+    {
+        GFX_Del(GFX_Capture_Halo);
+        GFX_Capture_Halo = -1;
+    }
+    if (GFX_Capture_Line != -1)
+    {
+        GFX_Del(GFX_Capture_Line);
+        GFX_Capture_Line = -1;
+    }
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+    if (GFX_AirSmoke != -1)
+    {
+        GFX_Del(GFX_AirSmoke);
+        GFX_AirSmoke = -1;
+    }
+    if (GFX_Sphere != -1)
+    {
+        GFX_Del(GFX_Sphere);
+        GFX_Sphere = -1;
+    }
+}

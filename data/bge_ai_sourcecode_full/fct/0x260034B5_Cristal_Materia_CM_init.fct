@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_loop;
+object to_gao;
+
+if (SF_Destruction)
+{
+    if (SF_Destruction > 0)
+    {
+        if (SF_Destruction >= 10000)
+        {
+            ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Destruction - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_Destruction);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        for (ti_loop = 0; ti_loop < 8; ti_loop++)
+        {
+            to_gao = o_visuels[ti_loop];
+            if (to_gao)
+            {
+                @to_gao OBJ_Destroy();
+            }
+        }
+        OBJ_Destroy();
+    }
+}
+OBJ_FlagsIdentitySet(32768 + 64 + 65536, 0);
+OBJ_FlagsTypeSet(2, 0);
+COL_ColSetActivationSet(2, 0);
+if (!o_zone_chute_materia)
+{
+    o_zone_chute_materia = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+}
+i_nbr_de_cristal /= 2;
+OBJ_DrawMaskSet(8, 0);
+AI_TrackCurChangeNow("Cristal_Materia_CM_go");  // Cristal_Materia_CM_go = 0x260034B1

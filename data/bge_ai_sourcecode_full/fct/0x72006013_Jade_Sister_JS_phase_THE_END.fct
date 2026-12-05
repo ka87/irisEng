@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 12)
+{
+    i_current_mode = 12;
+    i_flag_mili_captured = 0;
+    OBJ_CapaSet(0, 8);
+    @des_plateforme OBJ_BankingGeneralSet(@des_plateforme OBJ_SightGet(), cvector(0, 0, 1));
+    AI_TrackStop(1);
+    AI_CBDel("_PJ_Sally.gao", 2, "Jade_Sister_JS_exec_camera");   // Jade_Sister_JS_exec_camera; _PJ_Sally.gao = 0x71003F5A; Jade_Sister_JS_exec_camera = 0x72005F56
+}
+if (OBJ_CapaTest(512))
+{
+    WTR_SetF(0, 0.1);
+    WTR_SetF(1, WTR_Choppy);
+    WTR_SetF(2, WTR_Tiling);
+    WTR_SetF(3, 0.3);
+    WTR_SetF(5, WTR_Wave_dir);
+    WTR_SetF(6, WTR_Wave_Prop);
+    WTR_SetF(4, 8);
+    OBJ_CapaSet(0, 512);
+}
+else
+{
+    if (OBJ_CapaTest(1024))
+    {
+        WTR_SetF(0, 0.05);
+        WTR_SetF(3, 0.05);
+        WTR_SetF(4, 3);
+        OBJ_CapaSet(0, 1024);
+    }
+    else
+    {
+        if (OBJ_CapaTest(2048))
+        {
+            WTR_SetF(0, 0.02);
+            WTR_SetF(3, 0.025);
+            WTR_SetF(4, -2);
+            OBJ_CapaSet(0, 2048);
+        }
+    }
+}

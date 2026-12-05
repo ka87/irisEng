@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit private float des_f_dist_open = 1.0;  // flags 0x0069
+float des_f_close_speed = -0.19269900023937225;
+int des_SF_porte_ouverte = 2635;  // flags 0x5F69
+float des_f_angle_acceleration = 3.7633159160614014;  // flags 0x7265
+float des_f_angle_max = 2.7827610969543457;
+saveal reinit private object o_regarde_la = "Armoire1_Regarde_La.gao";  // flags 0x0073; Armoire1_Regarde_La.gao = 0x260031AA
+float des_f_rebound_speed = 1.0;  // flags 0x6574
+int des_angle_sign = -1;  // flags 0x7165
+save reinit private float des_f_open_speed = -6.083185195922852;
+int des_axe = 2;

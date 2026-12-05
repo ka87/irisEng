@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_flash_nb = 5;  // flags 0x0B8F
+int des_i_carte_d_access = 21;
+int des_SF_on_off = 3361;
+int i_prio_action = 1;

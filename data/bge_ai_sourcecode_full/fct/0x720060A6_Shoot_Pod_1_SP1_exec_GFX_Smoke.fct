@@ -1,0 +1,46 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_temp;
+
+tv_pos = OBJ_PosGet() - (OBJ_SightGet() * 5.0);
+if (GFX_AirSmoke == -1)
+{
+    GFX_AirSmoke = GFX_Add(13);
+    GFX_Seti(GFX_AirSmoke, 13100, 50);
+    GFX_Seti(GFX_AirSmoke, 13106, 9999999999);  // gold's immediate 0x540BE3FF is the low word of 9999999999
+    GFX_MaterialSet(GFX_AirSmoke, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_AirSmoke, 13101, 8);
+    GFX_Seti(GFX_AirSmoke, 13110, 9);
+    GFX_Seti(GFX_AirSmoke, 13111, 10);
+    GFX_Seti(GFX_AirSmoke, 13112, 8);
+    GFX_Setf(GFX_AirSmoke, 13003, 0.305);
+    GFX_Setf(GFX_AirSmoke, 13004, 0.45);
+    GFX_Setf(GFX_AirSmoke, 13005, 10.0);
+    GFX_Setf(GFX_AirSmoke, 13006, 18.0);
+    GFX_Setf(GFX_AirSmoke, 13009, 20.0);
+    GFX_Setf(GFX_AirSmoke, 13010, 50.0);
+    GFX_Seti(GFX_AirSmoke, 13103, 33562754);
+    GFX_Seti(GFX_AirSmoke, 13104, 16785538);
+    GFX_Seti(GFX_AirSmoke, 13105, 8322);
+    GFX_Seti(GFX_AirSmoke, 13107, 0);
+    GFX_Setf(GFX_AirSmoke, 13008, 0.01);
+    GFX_Setf(GFX_AirSmoke, 13000, 10.01);
+    GFX_Setf(GFX_AirSmoke, 13001, 10.2);
+    GFX_Setf(GFX_AirSmoke, 13002, 1.0);
+    GFX_Setv(GFX_AirSmoke, 13201, cvector(-1.0, -1.0, -1.0));
+    GFX_Setv(GFX_AirSmoke, 13202, cvector(1.0, 1.0, 1.0));
+    GFX_Setv(GFX_AirSmoke, 13203, cvector(0.1, 0.1, 0.0));
+    GFX_FlagSet(GFX_AirSmoke, 0, 1);
+    GFX_FlagSet(GFX_AirSmoke, 2, 1);
+    GFX_Setf(GFX_AirSmoke, 13012, 0.75);
+    GFX_Setv(GFX_AirSmoke, 13204, cvector(0, 0, 0));
+}
+tv_temp = v_last_pos;
+tv_temp -= tv_pos;
+tv_temp *= 0.5;
+GFX_Setv(GFX_AirSmoke, 13200, tv_pos - tv_temp);
+GFX_Setv(GFX_AirSmoke, 13207, tv_temp);
+v_last_pos = tv_pos;

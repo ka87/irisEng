@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float f_Interval = 4.0;
+float BLMin = 4.0;  // flags 0x07E4
+float BLMax = 8.0;
+float SLMax = 3.0;  // flags 0x07E4
+float f_Time = 0.20000000298023224;
+color c_Color = 0xFFFFDCC8;  // flags 0x07E4
+float SWMin = 3.0;
+int i_Number = 10;

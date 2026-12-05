@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_nb;
+object to_perso;
+
+ti_nb = 0;
+for (ti_i = 0; ti_i < Scr_Actor_Nbr; ti_i++)
+{
+    to_perso = Scr_Slot[ti_i];
+    if ((to_perso.des_int1 == (to_perso.des_int2 & to_perso.des_int1)) || (to_perso.des_int2 & 32768))
+    {
+        ti_nb++;
+    }
+}
+if (ti_nb == Scr_Actor_Nbr)
+{
+    Scr_Indice++;
+}

@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_lockable = 1;
+optim float des_f_point_de_vie;
+int des_halo = 1;
+object des_paf_transfert = "_Arac_Walking.gao";  // _Arac_Walking.gao = 0x720044E4

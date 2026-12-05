@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_sally_pos;
+vector tv_sally_posZ;
+vector tv_recal_pos;
+float tf_dot;
+float tf_h;
+
+if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    tv_pos = OBJ_PosGet();
+    tv_sally_pos = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+    v_recal_axis = OBJ_SightGet() * -MATH_FloatSign(MATH_VecDotProduct(OBJ_SightGet(), tv_pos - tv_sally_pos));
+    tf_h = 1.5;
+    if (@"_PJ_Sally.gao" i_stealth_accroupi)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        tf_h = 0.9;
+    }
+    else
+    {
+        if (@"_PJ_Sally.gao" ACT_ActionGet() == 158)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (@"_PJ_Sally.gao" ACT_ActionItemGet() || (!@"_PJ_Sally.gao" ACT_ActionItemGet() && @"_PJ_Sally.gao" ANI_CurrentFrameGet(0) > 24))  // _PJ_Sally.gao = 0x71003F5A
+            {
+                tf_h = 0.9;
+            }
+        }
+    }
+    tv_recal_pos = OBJ_PosGet() - (OBJ_BankingGet() * tf_h);
+    tf_dot = MATH_VecDotProduct(tv_recal_pos - tv_sally_pos, OBJ_BankingGet());
+    if (tf_dot < 0)
+    {
+        if (MATH_VecNull(v_memo_indy_sens))
+        {
+            v_memo_indy_sens = v_recal_axis;
+        }
+        tv_recal_pos = tv_pos + (v_memo_indy_sens * (f_epaisseur_porte * (MATH_FloatMin(-tf_dot, 0.1) / 0.1)));
+        tv_sally_posZ = tv_sally_pos;
+        tv_sally_posZ.z = tv_recal_pos.z;
+        tf_dot = MATH_VecDotProduct(tv_sally_posZ - tv_recal_pos, v_memo_indy_sens);
+        if (tf_dot < 0)
+        {
+            @"_PJ_Sally.gao" OBJ_PosSet(tv_sally_pos - (v_memo_indy_sens * tf_dot));  // _PJ_Sally.gao = 0x71003F5A
+        }
+    }
+    else
+    {
+        v_memo_indy_sens = cvector(0, 0, 0);
+    }
+}

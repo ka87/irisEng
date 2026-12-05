@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_spectre = "FIGHT_Spectre_Clone5.gao";  // flags 0x7865; FIGHT_Spectre_Clone5.gao = 0x9E006CBF
+object acteur_musique_fight;  // flags 0x0661
+object des_o_wp_bv_garde = "DEC_salle_boss_mur.gao";  // flags 0x7570; DEC_salle_boss_mur.gao = 0xC1013B63
+object des_o_laser = "DUP_Garde_Laser.gao";  // DUP_Garde_Laser.gao = 0x72005EBA
+object des_o_cinetexte = "TXT_Garde.gao";  // TXT_Garde.gao = 0x72004CD2

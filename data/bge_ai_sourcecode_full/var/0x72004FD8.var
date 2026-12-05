@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object des_o_missile = "DUP_Ent_missile.gao";  // flags 0x7561; DUP_Ent_missile.gao = 0x7200131D
+object des_tourbillon = "ENV_HIL_Spirale_domz_Exterieur.gao";  // flags 0x6F69; ENV_HIL_Spirale_domz_Exterieur.gao = 0x3200018D
+object des_o_dogfight_manager = "GST_Dogfight_Manager.gao";  // flags 0x656D; GST_Dogfight_Manager.gao = 0x72004FDA
+object des_o_zone = 1;  // flags 0x6569
+float des_f_zone_max_dist = 1000.0;  // flags 0x0080
+float des_f_speed_min = 50.0;  // flags 0x7961
+float des_f_Z_min = 30.0;  // flags 0x3F00
+float des_f_speed_max = 150.0;  // flags 0x6961
+float des_f_Z_max = 3000.0;  // flags 0x6569
+object des_o_laser = "DUP_Ent_laser.gao";  // DUP_Ent_laser.gao = 0x72001ED3

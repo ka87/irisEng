@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_photo;
+int ti_min;
+int ti_max;
+int ti_nb;
+int ti_ind;
+int ti_val;
+type47 ti_pro;
+
+OBJ_FlagsIdentitySet(32768, 0);
+MAT_ConstantSet(0, 0);
+if (des_o_Object == 0)
+{
+    ti_pro = MAT_ProGet(0, 0);
+}
+else
+{
+    ti_pro = @des_o_Object MAT_ProGet(0, 0);
+}
+if (ti_pro && des_i_Value >= 0)
+{
+    ti_photo = -1;
+    if (des_i_Type == 0 || des_i_Type == 1)
+    {
+        if (des_i_Value < 90)
+        {
+            ti_photo = des_i_Value;
+        }
+    }
+    else
+    {
+        if (des_i_Type == 2)
+        {
+            if (des_i_Value < 15)
+            {
+                ti_photo = des_i_Value + 70;
+            }
+        }
+    }
+    if (ti_photo >= 0)
+    {
+        MAT_ProSeti(ti_pro, 0, ti_photo);
+        MAT_ProSeti(ti_pro, 1, 0);
+    }
+}
+des_i_Reinit = 0;
+if (des_i_Desactive)
+{
+    OBJ_FlagInactiveSet(1);
+}
+else
+{
+    AI_TrackCurChange("Photo_Displayer_loop");  // Photo_Displayer_loop = 0x4901A150
+}

@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+if (des_i_wait_a_little)
+{
+    TIME_Wait(0.1);
+}
+to_obj = AI_MainActorGet(0);
+if (des_o_forcevisibleinit && @to_obj COL_BVObjectObject(des_o_forcevisibleinit))
+{
+    GRP_SectInvisibleSet(-1, 0);
+}
+else
+{
+    if (des_o_forcevisibleinit1 && @to_obj COL_BVObjectObject(des_o_forcevisibleinit1))
+    {
+        GRP_SectInvisibleSet(-1, 0);
+    }
+    else
+    {
+        if (des_o_forcevisibleinit2 && @to_obj COL_BVObjectObject(des_o_forcevisibleinit2))
+        {
+            GRP_SectInvisibleSet(-1, 0);
+        }
+        else
+        {
+            if (des_o_forceinvisibleinit && @to_obj COL_BVObjectObject(des_o_forceinvisibleinit))
+            {
+                GRP_SectInvisibleSet(-1, 1);
+            }
+            else
+            {
+                if (des_o_forceinvisibleinit_not && !@to_obj COL_BVObjectObject(des_o_forceinvisibleinit_not))
+                {
+                    GRP_SectInvisibleSet(-1, 1);
+                }
+                else
+                {
+                    if (des_i_visible_init)
+                    {
+                        GRP_SectInvisibleSet(-1, 0);
+                    }
+                    else
+                    {
+                        GRP_SectInvisibleSet(-1, 1);
+                    }
+                }
+            }
+        }
+    }
+}
+AI_TrackCurChangeNow("activator_door_ad_loop");  // activator_door_ad_loop = 0x5E007D1D

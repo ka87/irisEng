@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int tf_test;
+
+if (COL_BVObjectObject(o_personnage))
+{
+    v_perso_vers_chargeur = OBJ_PosGet() - @o_personnage OBJ_PosGet();
+    f_distance_courante = MATH_VecNorm(v_perso_vers_chargeur);
+    if (f_distance_courante < des_f_distance_max)
+    {
+        AI_Execute("mana_chargeur_mc_exec_send");  // mana_chargeur_mc_exec_send = 0x7200015D
+    }
+    tf_test = SND_FreqGet(i_snd_req_mana);
+    if (OBJ_CapaTest(256))
+    {
+        if (f_snd_mana_vol != 0.25)
+        {
+            f_snd_mana_vol = MATH_FloatMin(0.25, f_snd_mana_vol + (0.35 * TIME_GetDt()));
+            SND_VolSet(i_snd_req_mana, f_snd_mana_vol * 1.2);
+            SND_FreqSet(i_snd_req_mana, (f_snd_mana_vol - 0.05) * 1507 / 0.2 + 25343);
+        }
+    }
+    else
+    {
+        if (f_snd_mana_vol != 0.05)
+        {
+            f_snd_mana_vol = MATH_FloatMax(0.05, f_snd_mana_vol - (0.2 * TIME_GetDt()));
+            SND_VolSet(i_snd_req_mana, f_snd_mana_vol * 1.2);
+            SND_FreqSet(i_snd_req_mana, (f_snd_mana_vol - 0.05) * 1507 / 0.2 + 25343);
+        }
+    }
+}

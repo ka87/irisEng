@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 46 model variable(s)
+
+// declaration order: 44 25 12 19 30 1 8 34 40 13 32 6 26 35 36 9 41 37 38 27 23 42 4 33 28 5 10 43 14 7 31 2 45 20 15 16 11 21 17 3 22 46 29 18 24 39
+
+int des_mode = 1;  // flags 0x0002
+private int des_i_point_de_vie = 10;  // flags 0x0009
+float des_f_longueur = 5.0;  // flags 0x0008
+float des_f_dist_action = 3.0;  // flags 0x0008
+float des_f_dist_super_action = 3.0;  // flags 0x0008
+object des_o_BV_zone;  // flags 0x0008
+object des_o_Colmap_Object;  // flags 0x0008
+int des_SF_kick_once = 2252;  // flags 0x0008
+int des_SF_mort;  // flags 0x0008
+int des_SF_super_action;
+object des_o_cine;
+int des_i_etage;
+int des_i_mapetage;
+color des_c_color_1 = 0x40FF8080;
+color des_c_color_2 = 0x4080FF80;
+float des_f_freq_modifier = 1.0;
+private int i_sound_instance = -1;
+private float f_resp_volume;
+private float f_resp_volume_ref;
+private int i_sound_bulles = -1;
+private int i_current_mode = -1;
+private int i_nb_case_tag = 1;
+private int i_mode_sol_phase;
+private int i_nb_actor_on_me;
+private int i_nb_materia_gen;
+private float f_time_start_mode;
+private float f_time_paf;
+private float f_time_send_paf;
+private float f_longueur;
+private float f_time_reinit;
+private float f_delay_before_reinit;
+private float f_time_set_SF_super_action;
+private float f_morph_coef;
+private vector v_virtual_hor_horizon;
+private object o_morph_object;
+private float f_morph_progression_memory;
+private float f_morph_body_progression = 1.0;
+private float f_morph_body_factor = 1.0;
+private float f_morph_tentacle_progression = 1.0;
+private float f_morph_tentacle_factor = 1.0;
+private float f_morph_tentacle_freq;
+private float f_morph_body_freq;
+private message m_msg;
+private int GFX = -1;
+private float f_morph_tentacle_progression_;
+private int i_tag;  // flags 0x0003
+
+function track1 = "Anemone_Anemone_init";  // Anemone_Anemone_init = 0x72000DE7

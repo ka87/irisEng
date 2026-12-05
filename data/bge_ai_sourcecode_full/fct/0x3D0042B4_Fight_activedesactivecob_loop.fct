@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main;
+
+COL_ColMapActivationSet(0, -1);
+to_main = AI_MainActorGet(0);
+if (!to_main)
+{
+    return;
+}
+if (!COL_BVObjectObject(to_main))
+{
+    return;
+}
+if (!@"_PJ_Camera.gao" o_perso_fight)  // _PJ_Camera.gao = 0x71003F56
+{
+    return;
+}
+COL_ColMapActivationSet(-1, 0);

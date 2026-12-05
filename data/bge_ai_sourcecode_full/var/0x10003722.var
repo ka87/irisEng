@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object a_activer_a_louverture1 = "WP_Info_Photo_Ecran.gao";  // flags 0x0002; WP_Info_Photo_Ecran.gao = 0x10003720
+int switch_SF_reste_ouverte = 2451;
+object a_activer_a_louverture2 = "WP_Lecteur_Code.gao";  // flags 0x0002; WP_Lecteur_Code.gao = 0x1000371F
+object switch_condition_ouverture = "WP_Inter_Tableau.gao";  // WP_Inter_Tableau.gao = 0x1000371E

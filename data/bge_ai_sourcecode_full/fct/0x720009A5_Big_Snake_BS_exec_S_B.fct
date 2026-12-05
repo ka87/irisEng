@@ -1,0 +1,198 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_hor_horizon;
+vector tv_speed_dir;
+float tf_coef;
+float tf_time;
+
+tv_hor_horizon = MATH_VecCrossProduct(v_hor_sight, cvector(0, 0, 1));
+if (MATH_VecNull(v_last_banking))
+{
+    v_last_banking = OBJ_BankingGet();
+}
+if (!i_flag_rotation && !f_rotation_speed && i_flag_instant_orient)
+{
+    tv_new_sight = MATH_VecBlend(cvector(0, 0, 1), tv_hor_horizon, 0.001);
+    tv_new_banking = -v_hor_sight;
+    OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+    v_last_banking = tv_new_banking;
+}
+else
+{
+    if (i_current_mode == 2)
+    {
+        tv_new_sight = MATH_VecBlend(cvector(0, 0, 1), tv_hor_horizon, 0.001);
+        tv_new_banking = MATH_VecBlendRotate(v_last_banking, -v_me_to_enemy, 4 * TIME_GetDt());
+        OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+        v_last_banking = tv_new_banking;
+    }
+    else
+    {
+        if (i_current_mode == 5)
+        {
+            if (v_speed.z)
+            {
+                OBJ_RotateLocalY(2 * TIME_GetDt());
+                tv_new_banking = v_last_banking;
+                if (OBJ_PosGet().z < v_dest_wp_pos.z + 3)
+                {
+                    f_time_sight_vert = TIME_Get();
+                    f_angle = 0;
+                    f_coef_oscillation = 0;
+                    tv_new_sight = -cvector(0, 0, 1);
+                    tv_new_sight = MATH_VecBlend(OBJ_SightGet(), tv_new_sight, 2 * TIME_GetDt());
+                }
+                else
+                {
+                    f_angle += 1.570796 * TIME_GetDt();  // gold's constant; pi/2 rounded, not the nearest float
+                    if (f_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+                    {
+                        f_angle -= 6.283185;  // gold's 2*pi
+                    }
+                    f_coef_oscillation = MATH_Sin(f_angle) * 0.25;
+                    tv_new_sight = MATH_VecBlend(tv_speed_dir, MATH_FloatSign(f_coef_oscillation) * tv_hor_horizon, MATH_AbsFloat(f_coef_oscillation));
+                }
+                OBJ_SightGeneralSet(tv_new_sight, tv_new_banking);
+                v_last_banking = OBJ_BankingGet();
+            }
+        }
+        else
+        {
+            if (v_speed.z)
+            {
+                OBJ_RotateLocalY(2 * TIME_GetDt());
+                tv_speed_dir = DYN_SpeedGetVector() / DYN_SpeedGet();
+                tv_new_banking = v_last_banking;
+                if (OBJ_PosGet().z < v_dest_wp_pos.z + 3)
+                {
+                    f_time_sight_vert = TIME_Get();
+                    f_angle = 0;
+                    f_coef_oscillation = 0;
+                    if (v_speed.z > 0)
+                    {
+                        tv_new_sight = tv_speed_dir;
+                    }
+                    else
+                    {
+                        tv_new_sight = -cvector(0, 0, 1);
+                    }
+                    tv_new_sight = MATH_VecBlend(OBJ_SightGet(), tv_new_sight, 2 * TIME_GetDt());
+                }
+                else
+                {
+                    if (TIME_Elapsed(f_time_sight_vert, 0.2))
+                    {
+                        f_angle += 3.141593 * TIME_GetDt();  // gold's constant; pi rounded, not the nearest float
+                        if (f_angle >= 6.283185)  // gold's 2*pi
+                        {
+                            f_angle -= 6.283185;  // gold's 2*pi
+                        }
+                        f_coef_oscillation = MATH_Sin(f_angle) * 0.5;
+                        tv_new_sight = MATH_VecBlend(tv_speed_dir, MATH_FloatSign(f_coef_oscillation) * tv_hor_horizon, MATH_AbsFloat(f_coef_oscillation));
+                    }
+                    else
+                    {
+                        tf_coef = (TIME_Get() - f_time_sight_vert) / 0.2;
+                        tv_new_sight = MATH_VecBlend(OBJ_SightGet(), tv_speed_dir, tf_coef);
+                    }
+                }
+                OBJ_SightGeneralSet(tv_new_sight, tv_new_banking);
+                v_last_banking = OBJ_BankingGet();
+            }
+        }
+    }
+}
+if (i_flag_rotation)
+{
+    local_int_38 = o_me.des_flags;
+    local_int_38 &= ~0;
+    local_int_38 |= 1073741824;
+    o_me.des_flags = local_int_38;
+    i_flag_last_turn = 0;
+    if (f_rotation_speed < 2 * 6.283185)  // gold's 2*pi
+    {
+        f_rotation_speed += 4 * 6.283185 * TIME_GetDt();  // gold's 2*pi
+        if (f_rotation_speed > 2 * 6.283185)  // gold's 2*pi
+        {
+            f_rotation_speed = 2 * 6.283185;  // gold's 2*pi
+        }
+    }
+    f_rotation_angle += f_rotation_speed * TIME_GetDt();
+    if (f_rotation_angle >= 6.283185)  // gold's 2*pi
+    {
+        f_rotation_angle -= 6.283185;  // gold's 2*pi
+    }
+    OBJ_RotateLocalY(f_rotation_angle);
+    f_rotation_dec_time = TIME_Get();
+}
+else
+{
+    if (f_rotation_speed)
+    {
+        if (!i_flag_last_turn)
+        {
+            if (f_rotation_speed < 6.283185)  // gold's 2*pi
+            {
+                f_rotation_speed += 4 * 6.283185 * TIME_GetDt();  // gold's 2*pi
+                if (f_rotation_speed > 2 * 6.283185)  // gold's 2*pi
+                {
+                    f_rotation_speed = 2 * 6.283185;  // gold's 2*pi
+                }
+                f_rotation_angle += f_rotation_speed * TIME_GetDt();
+                if (f_rotation_angle >= 6.283185)  // gold's 2*pi
+                {
+                    f_rotation_angle -= 6.283185;  // gold's 2*pi
+                }
+                OBJ_RotateLocalY(f_rotation_angle);
+                f_rotation_dec_time = TIME_Get();
+                return;
+            }
+            local_int_38 = o_me.des_flags;
+            local_int_38 &= ~1073741824;
+            local_int_38 |= 0;
+            o_me.des_flags = local_int_38;
+            i_flag_last_turn = 1;
+            f_rotation_dec_speed = f_rotation_speed;
+            f_rotation_dec_angle = f_rotation_angle;
+            f_rotation_dec_delay = f_rotation_dec_speed / (2 * 6.283185);  // gold's 2*pi
+            f_rotation_dec_angle_compl = f_rotation_dec_speed * f_rotation_dec_delay;
+            f_rotation_dec_angle_compl -= 6.283185 * (f_rotation_dec_delay * f_rotation_dec_delay);  // gold's 2*pi
+            f_rotation_dec_angle_compl += f_rotation_dec_angle;
+            while (f_rotation_dec_angle_compl > 6.283185)  // gold's 2*pi
+            {
+                f_rotation_dec_angle_compl -= 6.283185;  // gold's 2*pi
+            }
+            f_rotation_dec_angle_compl = 6.283185 - f_rotation_dec_angle_compl;  // gold's 2*pi
+        }
+        if (TIME_Elapsed(f_rotation_dec_time, f_rotation_dec_delay))
+        {
+            f_rotation_speed = 0;
+            f_angle = 0;
+            f_rotation_dec_time = 0;
+            f_rotation_dec_speed = 0;
+            f_rotation_dec_angle = 0;
+            f_rotation_dec_delay = 0;
+            f_rotation_dec_angle_compl = 0;
+        }
+        else
+        {
+            tf_time = TIME_Get() - f_rotation_dec_time;
+            tf_coef = tf_time / f_rotation_dec_delay;
+            f_rotation_angle = f_rotation_dec_speed * tf_time;
+            f_rotation_angle -= 6.283185 * (tf_time * tf_time);  // gold's 2*pi
+            f_rotation_angle += f_rotation_dec_angle;
+            while (f_rotation_angle > 6.283185)  // gold's 2*pi
+            {
+                f_rotation_angle -= 6.283185;  // gold's 2*pi
+            }
+            f_rotation_speed = f_rotation_dec_speed * (1 - tf_coef);
+            f_rotation_angle += f_rotation_dec_angle_compl * MATH_Sin(tf_coef * 1.570796);  // gold's pi/2
+            OBJ_RotateLocalY(f_rotation_angle);
+            return;
+        }
+    }
+}

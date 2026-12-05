@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ripple;
+vector tv_temp;
+vector tv_temp1;
+
+if (TIME_Elapsed(f_last_gen, f_next_freq))
+{
+    f_last_gen = TIME_Get();
+    ripple = GFX_Add(20);
+    GFX_MaterialSet(ripple, "SFX_light&smoke.gao", 16);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(ripple, 20000, MATH_RandFloat(des_f_minlife, des_f_maxlife));
+    GFX_Setf(ripple, 20001, 1.5 + MATH_RandFloat(0.8, 1.2));
+    GFX_Setf(ripple, 20002, 0);
+    GFX_Setf(ripple, 20003, 0);
+    GFX_Seti(ripple, 20100, 1);
+    GFX_Seti(ripple, 20100, -2);
+    GFX_Seti(ripple, 20101, des_c_ripple);
+    GFX_Seti(ripple, 20102, 0);
+    tv_temp = OBJ_PosGet();
+    tv_temp1 = BV_RandomPosGet(0);
+    tv_temp1.z = tv_temp.z;
+    GFX_Setv(ripple, 20200, tv_temp1);
+}

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+MAT_MT_EnableLevel(369115038, 0, 0);
+MAT_MT_EnableLevel(369115038, 1, 0);
+MAT_MT_EnableLevel(369115038, 2, 0);
+MAT_MT_EnableLevel(369115038, 3, 0);
+MAT_MT_EnableLevel(369115038, 4, 0);
+MAT_MT_EnableLevel(369115038, i_num_mat, 1);

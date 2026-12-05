@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object des_o_BV_zone = "ZON_Sparazites_Boss.gao";  // flags 0x6500; ZON_Sparazites_Boss.gao = 0x72002C2F
+float des_f_attack_speed = 15.0;  // flags 0xFCFC
+object des_o_COL_MODEL = "PNJ_Crochax_COL.gao";  // flags 0x5F6F; PNJ_Crochax_COL.gao = 0x7200483D
+saveal reinit float f_energie_courante = 30.0;  // flags 0x0074
+saveal reinit float des_f_base_speed = 8.0;  // flags 0x00FC
+float des_i_comportement_simplifie = 1.0;  // flags 0x5F72
+float des_f_max_speed = 23.0;  // flags 0x6574
+float f_energie_max = 30.0;  // flags 0x5F69
+int des_mode;  // flags 0x735F
+object des_o_BV_detect_zone = "ZON_Sparazites_Boss.gao";  // ZON_Sparazites_Boss.gao = 0x72002C2F

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int i_mode_de_deplacement = 1;  // flags 0x40E0
+object o_cases_interrupteurs[5] = ("OBJ_inter_ascenseur_WP00.gao", "OBJ_inter_ascenseur_WP01.gao", "ES_2_posP.gao", nobody, nobody);  // OBJ_inter_ascenseur_WP00.gao = 0xC101391B; OBJ_inter_ascenseur_WP01.gao = 0xC101391C; ES_2_posP.gao = 0xC1013919
+int SF_Fonctionne = 1587;

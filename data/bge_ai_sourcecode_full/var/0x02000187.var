@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2001;  // flags 0x3E00
+int des_i_cine_type = 2;  // flags 0x3E80
+int des_i_look_interdit;  // flags 0x3EC0
+object des_o_actor_zone2 = "EVT_Caisse01_SF.gao";  // flags 0x3F00; EVT_Caisse01_SF.gao = 0x02000185
+object des_o_actor_detec2 = "OBJ_Caisse01.gao";  // flags 0x3F20; OBJ_Caisse01.gao = 0x2000000A
+int des_i_specialFlag_test2 = 2001;  // flags 0x3F40
+int des_i_inventaire_interdit;

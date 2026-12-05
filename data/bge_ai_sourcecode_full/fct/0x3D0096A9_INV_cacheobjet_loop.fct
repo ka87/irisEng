@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+local_int_4 = -1;
+for (local_int_0 = 0; local_int_0 < 8; local_int_0++)
+{
+    if (!@"INV_manager.gao" ao_GameText[local_int_0])  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_4 = local_int_0;
+        break;
+    }
+    if (@"INV_manager.gao" ao_GameText[local_int_0] == des_o_obj)  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_4 = local_int_0;
+        break;
+    }
+}
+if (local_int_4 != -1)
+{
+    @"INV_manager.gao" ao_GameText[local_int_4] = des_o_obj;  // INV_manager.gao = 0x4900FDB4
+}
+OBJ_FlagInactiveSet(1);

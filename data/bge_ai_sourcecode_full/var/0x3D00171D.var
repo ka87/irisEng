@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int i_SF_a_Changer[20] = (2677, 4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x06A2
+object des_targetdeplacement_entree_ = "ES_31_minimap_VF2_out.gao";  // flags 0x0634; ES_31_minimap_VF2_out.gao = 0xF40027DC
+object des_targetdeplacement_sortie_ = "ES_31_minimap_VF2_in.gao";  // ES_31_minimap_VF2_in.gao = 0x3D001720
+int des_i_SF_a_Changer[20] = (14114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x4096
+object des_pos_camera = "CAM_ES_31_VF2.gao";  // CAM_ES_31_VF2.gao = 0x3D001721
+float des_distance_je_rend_le_contr = 14.580000877380371;
+int des_numero_de_l_entree = 31;
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 1;
+object des_o_perso_detect = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_pos_aircraft = "ES_31_minimap_VF2.gao";  // ES_31_minimap_VF2.gao = 0x3D00171C
+float des_distance_je_change_de_map = 30.0;
+int des_vers_map_numero = 221;

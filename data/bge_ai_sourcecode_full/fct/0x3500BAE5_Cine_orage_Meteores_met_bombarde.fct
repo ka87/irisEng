@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_direction;
+vector tv_posdepart;
+vector tv_decalage;
+object to_moi;
+object to_meteor_envoye;
+object to_rayon_meteor;
+float tf_trou_ozone;
+float tf_coef;
+
+if (OBJ_CapaTest(256) && TIME_Elapsed(f_temps, f_delai))
+{
+    f_delai = des_f_intervalle + MATH_RandFloat(0.0, des_f_intervalle * 0.4);
+    tv_posdepart = OBJ_PosGet();
+    tv_decalage.x = MATH_RandFloat(-des_v_zone_depart.x, des_v_zone_depart.x);
+    if (OBJ_CapaTest(512))
+    {
+        tf_trou_ozone = des_v_zone_depart.x * 0.15;
+        tv_decalage.x += tf_trou_ozone * MATH_FloatSign(tv_decalage.x);
+    }
+    tv_decalage.y = MATH_RandFloat(-des_v_zone_depart.y, des_v_zone_depart.y);
+    tv_decalage.z = 0.0;
+    tv_decalage = MATH_VecLocalToGlobal(tv_decalage);
+    tv_posdepart += tv_decalage;
+    tv_direction = MATH_VecNormalize(@des_o_cible OBJ_PosGet() + (tv_decalage * 1.15) - tv_posdepart);
+    if (des_o_rayon)
+    {
+        to_rayon_meteor = @des_o_rayon OBJ_Duplicate(tv_posdepart);
+        @to_rayon_meteor OBJ_SightSet(tv_direction);
+    }
+    tf_coef = MATH_RandFloat(0.0, 1.0);
+    to_meteor_envoye = @des_o_meteore_base OBJ_Duplicate(tv_posdepart);
+    @to_meteor_envoye OBJ_SightSet(tv_direction);
+    @to_meteor_envoye OBJ_FlagsIdentitySet(4, 0);
+    @to_meteor_envoye DYN_SpeedSetVector(tv_direction * des_f_vitesse * (0.8 + tf_coef));
+    @to_meteor_envoye OBJ_ZoomSet(@to_meteor_envoye OBJ_ZoomGet() * (1.0 + (tf_coef * 4.0)));
+    f_temps = TIME_Get();
+}

@@ -1,0 +1,158 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_vert_speed;
+float tf_dist;
+int ti_id;
+vector tv_new_banking;
+vector tv_hor_normalized_speed;
+vector tv_new_sight;
+vector tv_NMI_pos;
+vector tv_my_sight;
+vector tv_my_hor;
+vector tv_evil_sight;
+int ti_nb_evil;
+int ti_decalage;
+int ti_ind;
+object to_evil;
+
+float taf_cos[30];
+if (VIEW_Culled(0))
+{
+    f_traction_force = 7.5;
+}
+else
+{
+    f_traction_force = 3.5;
+}
+if (o_FM_enemy)
+{
+    tv_NMI_pos = @o_FM_enemy OBJ_PosGet();
+    tv_my_sight = MATH_VecNormalize(OBJ_PosGet() - tv_NMI_pos);
+    ti_nb_evil = 0;
+    ti_decalage = 0;
+    for (ti_ind = 0; ti_ind < 30; ti_ind++)
+    {
+        to_evil = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_ind];  // GST_Fight_Manager.gao = 0x9E002FFA
+        if (to_evil && (to_evil != OBJ_Me() && @to_evil AI_IsModel("0x720023C9")))
+        {
+            ti_nb_evil++;
+            tv_evil_sight = MATH_VecNormalize(@to_evil OBJ_PosGet() - tv_NMI_pos);
+            taf_cos[ti_ind] = MATH_VecDotProduct(tv_my_sight, tv_evil_sight);
+            if (taf_cos[ti_ind] > 0.939693)
+            {
+                if (MATH_VecAngle(tv_my_sight, tv_evil_sight, cvector(0, 0, 1)) > 0)
+                {
+                    ti_decalage = 1;
+                }
+                else
+                {
+                    ti_decalage = -1;
+                }
+            }
+        }
+        else
+        {
+            taf_cos[ti_ind] = -1;
+        }
+    }
+    if (ti_decalage)
+    {
+        for (ti_ind = 0; ti_ind < 30; ti_ind++)
+        {
+            if (taf_cos[ti_ind] > 0.906308)
+            {
+                to_evil = @"GST_Fight_Manager.gao" ao_Evil_Actor[ti_ind];  // GST_Fight_Manager.gao = 0x9E002FFA
+                tv_evil_sight = @to_evil OBJ_PosGet() - tv_NMI_pos;
+                if (MATH_VecAngle(tv_my_sight, tv_evil_sight, cvector(0, 0, 1)) * ti_decalage < 0)
+                {
+                    break;
+                }
+            }
+        }
+        if (ti_ind < 30)
+        {
+            ti_decalage = 0;
+        }
+    }
+    if (ti_decalage)
+    {
+        tv_my_hor.x = tv_my_sight.y;
+        tv_my_hor.y = -tv_my_sight.x;
+        tv_my_hor.z = tv_my_sight.z;
+        if (ti_decalage < 0)
+        {
+            v_new_sight = -tv_my_hor;
+        }
+        else
+        {
+            v_new_sight = tv_my_hor;
+        }
+    }
+    else
+    {
+        v_new_sight = v_cam_hor_sight;
+    }
+}
+else
+{
+    tv_my_sight = cvector(0, 0, 0);
+    v_new_sight = v_init_pos - OBJ_PosGet();
+    if (MATH_VecNull(v_new_sight))
+    {
+        v_new_sight = OBJ_SightGet();
+    }
+    else
+    {
+        MATH_VecSetNormalize(v_new_sight);
+    }
+}
+if (OBJ_SqrDist("_PJ_Sally.gao") > 28)  // _PJ_Sally.gao = 0x71003F5A
+{
+    v_new_sight -= tv_my_sight;
+}
+else
+{
+    if (OBJ_SqrDist("_PJ_Sally.gao") < 12)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        v_new_sight += tv_my_sight;
+    }
+}
+tv_new_sight = v_new_sight;
+tv_new_sight -= MATH_VecDotProduct(tv_new_sight, v_normale_sol) * v_normale_sol;
+if (!MATH_VecNull(tv_new_sight))
+{
+    v_new_sight = MATH_VecNormalize(tv_new_sight);
+}
+if (o_collide_obj == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    v_new_sight = MATH_VecBlend(OBJ_SightGet(), v_new_sight, 20 * TIME_GetDt());
+}
+else
+{
+    v_new_sight = MATH_VecBlend(OBJ_SightGet(), v_new_sight, 10 * TIME_GetDt());
+}
+if (TIME_Elapsed(f_time_ground_col, 0.10000000149011612))
+{
+    tv_hor_normalized_speed = DYN_SpeedGetVector();
+    tf_vert_speed = tv_hor_normalized_speed.z;
+    tv_hor_normalized_speed.z = 0;
+    if (MATH_VecNull(tv_hor_normalized_speed))
+    {
+        tv_new_banking = cvector(0, 0, 1);
+    }
+    else
+    {
+        MATH_VecSetNormalize(tv_hor_normalized_speed);
+        tv_new_banking = MATH_VecBlendRotate(cvector(0, 0, 1), MATH_FloatSign(tf_vert_speed) * tv_hor_normalized_speed, MATH_FloatLimit(MATH_AbsFloat(tf_vert_speed * 3), 0, 0.75));
+    }
+}
+else
+{
+    tv_new_banking = v_normale_sol;
+}
+if (!MATH_VecNull(v_new_sight))
+{
+    OBJ_BankingGeneralSet(v_new_sight, MATH_VecBlend(OBJ_BankingGet(), tv_new_banking, 6 * TIME_GetDt()));
+}

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+
+o_follow = des_o_follow;
+tv_temp1 = OBJ_PosGet() - @o_follow OBJ_PosGet();
+if (MATH_VecNorm(tv_temp1) > (des_f_maxfollow * 1.5))
+{
+    cur_wp = WAY_WPNearestOfOBJ(des_network, -1, 0, 0);
+    v_postogo = @cur_wp BV_RandomPosGet(0);
+    i_attwp = 1;
+    f_delayattwp = TIME_Get();
+    o_follow = 0;
+    AI_TrackCurChangeNow("Fun_Mouette_mouette_gotonext");  // Fun_Mouette_mouette_gotonext = 0x5B0004DF
+}
+v_postogo = @des_o_follow OBJ_PosGet() + @des_o_follow MATH_VecLocalToGlobal(v_posfollow);

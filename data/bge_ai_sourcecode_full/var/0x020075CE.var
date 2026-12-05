@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0xB591
+float des_f_entering_angle = 4.0;  // flags 0x35A8
+float des_f_angle_fightfight = 0.30000001192092896;  // flags 0x3ED9
+int des_i_calc_vis = 1;  // flags 0x3ED7
+int des_i_mode = 3;  // flags 0x3D8E
+float des_f_idealdist = 12.0;  // flags 0xB5F2
+float des_f_inertie_tgt = 10.0;  // flags 0x3F64
+float des_f_distfight;  // flags 0xBEBF
+float des_f_trans_factor = 1.5;  // flags 0x3D0E
+int des_i_axis_sens = 10;  // flags 0xBCF2
+int des_i_cut_enter = 1;  // flags 0x35F3
+float des_f_dist_max = 10.0;  // flags 0x3D2F
+int des_i_user_ctrl = 1;  // flags 0x3D31
+int des_i_user_cut = 1;

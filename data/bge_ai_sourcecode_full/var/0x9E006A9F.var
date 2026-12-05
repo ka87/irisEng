@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+color des_color_2 = 0x00046517;  // flags 0x0BFE
+int i_morph_min = 2;
+int i_morph_max = 6;
+object des_light = "LD_B_DEC_pointphoto_Light.gao";  // LD_B_DEC_pointphoto_Light.gao = 0x72005DE7

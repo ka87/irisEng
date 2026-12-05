@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_mode)
+{
+    des_f_zone_max_dist = 500.0;
+    des_f_speed_min = 75.0;
+    des_f_speed_max = 150.0;
+    des_f_speed_retour = 200.0;
+    des_f_Z_min = 30.0;
+    des_f_Z_max = 800.0;
+    des_f_laser_delay_min = 0.2;
+    des_f_laser_delay_max = 0.5;
+}
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_BankingSet(cvector(0, 0, 1));
+v_vert_banking = OBJ_BankingGet();
+OBJ_CapaSet(0, 2048);
+i_energie = des_i_energie;
+f_target_size = 90;
+if (!des_f_Z_max)
+{
+    des_f_Z_max = @des_o_zone OBJ_PosGet().z + des_f_zone_max_dist;
+}
+des_f_zone_max_dist *= des_f_zone_max_dist;
+BV_MinSet(cvector(-100.0, -100.0, -100.0));
+BV_MaxSet(cvector(100.0, 100.0, 100.0));
+XMEN_SetSize(0, -1, 10.0);
+AI_TrackCurChangeNow("Twin_Ion_Engine_TIE_mode_wait_for_target");  // Twin_Ion_Engine_TIE_mode_wait_for_target = 0x720020A8

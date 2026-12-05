@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message t_msg;
+int ti_paf;
+int ti_ind;
+object to_flammes;
+message tm_msg;
+
+if (des_i_special_flag > 0)
+{
+    ti_paf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_special_flag);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_paf = 0;
+}
+if (ti_paf)
+{
+    for (ti_ind = 0; ti_ind < 5; ti_ind++)
+    {
+        if (o_caisse_enchaine[ti_ind])
+        {
+            @o_caisse_enchaine[ti_ind] OBJ_FlagInvisibleSet(1);
+            @o_caisse_enchaine[ti_ind] OBJ_FlagInactiveSet(1);
+        }
+    }
+    OBJ_Destroy();
+}
+t_msg = MSG_Get();
+if (t_msg.msg_id == 37 || OBJ_CapaTest(1))
+{
+    ti_paf = t_msg.msg_int1;
+    if ((ti_paf & 96) || OBJ_CapaTest(1))
+    {
+        if (o_paf_qui)
+        {
+            t_msg.msg_id = 37;
+            t_msg.msg_sender = OBJ_Me();
+            t_msg.msg_gao = 0;
+            t_msg.msg_int1 = 131072;
+            t_msg.msg_int2 = 0;
+            t_msg.msg_vec1 = cvector(0, 0, 0);
+            t_msg.msg_vec2 = OBJ_PosGet();
+            t_msg.msg_float1 = 0;
+            t_msg.msg_float2 = 1000;
+            @o_paf_qui MSG_Send(t_msg);
+        }
+        to_flammes = @"DUP_SFX_Flammes.gao" OBJ_Duplicate(OBJ_PosGet());  // DUP_SFX_Flammes.gao = 0x9E006507
+        tm_msg.msg_id = 16;
+        tm_msg.msg_gao = OBJ_Me();
+        tm_msg.msg_float1 = MATH_RandFloat(1.2, 2.0);
+        tm_msg.msg_float2 = MATH_RandFloat(0.5, 1.0);
+        tm_msg.msg_int1 = -1;
+        tm_msg.msg_int2 = 1;
+        tm_msg.msg_vec1 = cvector(0, 0, 0);
+        @to_flammes MSG_Send(tm_msg);
+        OBJ_CapaSet(2, 0);
+        f_time_start_explode = TIME_Get();
+        AI_TrackCurChangeNow("caisse_explo_ce_explode");  // caisse_explo_ce_explode = 0x3D0014DC
+    }
+}

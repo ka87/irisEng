@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+int Je_Suis_1_Entree_Radar = 1;
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_targetdeplacement_entree_ = "ES_33_mamago_entree.gao";  // ES_33_mamago_entree.gao = 0xC100D38F
+object des_targetdeplacement_sortie_ = "ES_33_mamago_sortie.gao";  // ES_33_mamago_sortie.gao = 0xC100D390
+int des_i_SF_a_Changer[20] = (14114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+text Nom_De_L_Entree_Radar = text(3489673253, 6);
+object des_pos_camera = "CAM_ES_33_mamago.gao";  // CAM_ES_33_mamago.gao = 0xC100D391
+float des_distance_je_rend_le_contr = 50.0;
+int des_numero_de_l_entree = 33;
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 33;
+object des_o_perso_detect = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_pos_aircraft = "ES_33_mamago.gao";  // ES_33_mamago.gao = 0xC100D38E
+int i_Collision_Pivot = 1;  // flags 0x0BC5
+float des_distance_je_change_de_map = 30.0;
+int des_vers_map_numero = 72;

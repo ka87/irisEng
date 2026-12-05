@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+float tf_norm;
+float tf_norm1;
+object to_obj1;
+float tf_hauteur;
+
+tv_temp = OBJ_PosGet();
+tv_temp1 = @o_test_gen OBJ_PosGet() - OBJ_PosGet();
+tv_temp1.z = 0;
+tf_norm = MATH_VecNorm(tv_temp1);
+to_obj1 = ANI_CanalObjectGet(7);
+tv_temp1 = @o_test_gen OBJ_PosGet() - @to_obj1 OBJ_PosGet();
+tv_temp1.z = 0;
+tf_norm1 = MATH_VecNorm(tv_temp1);
+if (tf_norm1 < tf_norm)
+{
+    tf_norm = tf_norm1;
+}
+tf_hauteur = des_f_hauteur * 4;
+tf_norm1 = tf_hauteur / (tf_hauteur * 2);
+tf_norm = (tf_norm * tf_norm1) - tf_hauteur;
+if (tf_norm > 0)
+{
+    tf_norm = 0;
+}
+if (tv_temp.z > tf_norm)
+{
+    tv_temp.z = tf_norm;
+    OBJ_PosSet(tv_temp);
+}

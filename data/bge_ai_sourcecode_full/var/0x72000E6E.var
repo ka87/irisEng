@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 89 model variable(s)
+
+// declaration order: 63 66 29 13 76 25 56 48 49 57 1 85 77 78 50 39 58 19 2 41 59 3 51 20 14 67 79 30 31 64 86 80 21 34 81 35 9 10 52 36 68 69 15 37 32 82 42 53 60 87 70 16 26 73 4 65 83 38 27 54 43 17 5 61 44 71 55 62 18 6 7 22 45 46 11 47 74 28 8 84 72 23 12 88 24 40 33 75 89
+
+int des_i_settings;  // flags 0x0002
+int des_mobilite;  // flags 0x0002
+int des_rotation = 1;  // flags 0x0002
+object des_o_obj_list[5];
+float des_f_dist_max;
+private int i_optim_VF;  // flags 0x0003
+int des_i_sf_je_suis_la;
+int des_wait_until_sf;  // flags 0x0002
+int des_SF_destruction;
+vector des_v_init_speed;
+vector des_v_grav_init_speed;
+float des_f_base_gravity = -80.0;  // flags 0x0008
+float des_f_perso_gravity = -20.0;  // flags 0x0008
+float des_f_aircraft_gravity = -40.0;  // flags 0x0008
+vector des_v_water_friction = cvector(0.5, 0.5, 6.0);  // flags 0x0008
+vector des_v_ground_friction = cvector(4.0, 4.0, 0.0);  // flags 0x0008
+float des_f_ApplyRecFactor = 0.8999999761581421;
+float des_f_rebound_coef = 0.5;
+float des_f_rot_speed_ground = 0.39269909262657166;  // flags 0x0008
+float des_f_rot_speed_water = 3.1415927410125732;  // flags 0x0008
+float des_f_rot_friction_ground = 0.8999999761581421;  // flags 0x0008
+float des_f_rot_friction_water = 0.4000000059604645;  // flags 0x0008
+float des_f_archimede = 45.0;  // flags 0x0008
+float des_f_archimede_offset;  // flags 0x0008
+float des_f_dist_centre_grav = 10.0;  // flags 0x0008
+float des_f_water_gravity = -20.0;  // flags 0x0008
+float des_f_water_friction = 0.8999999761581421;  // flags 0x0008
+float des_f_air_gravity = -5.0;  // flags 0x0008
+float des_f_air_friction = 0.5;  // flags 0x0008
+float des_f_coef_banking_perso = 0.05000000074505806;  // flags 0x0008
+float des_f_coef_banking_aircraft = 0.5;  // flags 0x0008
+int des_mode;  // flags 0x0002
+int des_resistance;  // flags 0x0002
+int des_energie;
+int des_i_explosion_type = 34;
+int des_i_explosion_size = 3;
+int des_i_reward_force = 3;  // flags 0x0002
+int des_i_GFX_Smoke;  // flags 0x0002
+int des_Perle_ID;
+vector des_v_offset_reward;
+object o_explode_me[5];  // flags 0x0008
+object o_shoot_hover;
+int des_SF_mort_ID;  // flags 0x0008
+int SV_objet_position_ID = -1;  // flags 0x0008
+private int i_flag_in_water;
+private int i_flag_ignore_hierachy;
+private int i_nb_fils;
+private int GFX_Airtrace = -1;
+private int i_obj_sup_nb;
+private int i_flag_LOD;
+private int i_flag_real_water;
+private int i_id_reward;
+private int GFX_Halo = -1;
+private int i_flag_1st_ground_col;
+private int i_flag_ejection_allowed;
+private float f_water_Z = -100000000376832.0;
+private float f_last_valid_water_Z = -100000000376832.0;
+private float f_rotation_speed;
+private float f_last_speed;
+private float f_time_ground_col;
+private float f_time_air;
+private float f_time_paf;
+private float f_time_ignore_hier;
+private float f_time_dyn_ground_col;
+private float f_time_dyn_hier[10];
+private float f_time_water_col;
+private float f_zdm_rayon;
+private float f_sqr_dist_max;
+private float f_time_main_col;
+private float f_time_ref;
+private vector v_water_force;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_normale_sol;
+private vector v_last_pos;
+private vector v_last_collide_pos;
+private vector v_last_speed;
+private vector v_reward_ref_pos;
+vector v_offset_water;  // flags 0x0008
+private object ao_hierarchy_object[10];
+private object o_reward_dup_gao;  // flags 0x0009
+float f_snd_coef_vol_choc = 17.5;
+private float f_snd_time_choc;
+private int GFX_Fire = -1;
+private int GFX_Smoke = -1;
+private int i_expulse_special;  // flags 0x0003
+int i_max_gen_materia = 5;
+private int i_flag_msg_send;
+private object o_reward_dup_gao_extra;
+
+function track0 = "Objet_Flottant_OF_init";  // Objet_Flottant_OF_init = 0x72000E6C

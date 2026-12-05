@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_time_2 = 0.5;  // flags 0x3F80
+int i_pif = 1;  // flags 0x3F00
+int des_num_particules = 20;  // flags 0x3F00
+color des_color_1 = 0xFFB8F6F3;  // flags 0x3F80
+color des_color_2 = 0xFFB8F6F3;  // flags 0x3EAB
+float des_size_min = 0.10000000149011612;  // flags 0x3E80
+float des_Z_sol = -10.0;  // flags 0x3F80
+float des_size_max = 0.10000000149011612;  // flags 0x3F00
+float des_X = 0.10000000149011612;  // flags 0x3F00
+float des_Y = 0.10000000149011612;  // flags 0x3F00
+float des_speed_min = 1.0;  // flags 0x3EAA
+float des_speed_max = 10.0;  // flags 0x3F80
+float des_f_gravity = -15.0;
+object des_o_BV = "DEC_06_18_loupiote5_vitre.gao";  // DEC_06_18_loupiote5_vitre.gao = 0xC1011A34

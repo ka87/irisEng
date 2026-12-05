@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main;
+message tm_msg;
+
+to_main = AI_MainActorGet(0);
+if (!to_main)
+{
+    return;
+}
+if (!des_actor && !@to_main AI_IsModel("<0x7100BBCC>"))
+{
+    return;
+}
+if (des_actor && !@to_main AI_IsModel("<0x72001EC9>"))
+{
+    return;
+}
+if (COL_BVObjectObject(to_main))
+{
+    tm_msg.msg_id = 56;
+    tm_msg.msg_float1 = des_speed_max;
+    tm_msg.msg_float2 = des_speed_min;
+    tm_msg.msg_int1 = des_saut_autorise;
+    tm_msg.msg_int2 = des_boost_autorise;
+    tm_msg.msg_vec1 = cvector(des_shoot_autorise, 0.0, 0.0);
+    @to_main MSG_Send(tm_msg);
+}

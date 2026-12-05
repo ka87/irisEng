@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+vector v_direction = cvector(10.0, 10.0, 20.0);  // flags 0x7265
+float f_speed_min = 10.0;  // flags 0x6F00
+object o_MDF = "LD_Caisse01_Top.gao";  // flags 0x5F69; LD_Caisse01_Top.gao = 0x59002F8A
+float f_speed_max = 10.0;  // flags 0x746E
+vector v_gravity = cvector(0.0, 0.0, 10.0);

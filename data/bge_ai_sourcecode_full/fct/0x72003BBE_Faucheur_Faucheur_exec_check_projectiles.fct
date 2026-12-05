@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+float tf_dist;
+float tf_speed;
+float tf_time;
+object to_obj;
+object to_ray_obj;
+vector tv_pos;
+vector tv_speed_dir;
+vector tv_oeil_pos;
+vector tv_temp;
+
+i_flag_protege_ton_oeil = 0;
+if (i_current_mode == 10 && (i_mode_phase > 1 && i_mode_phase < 4))
+{
+    tv_oeil_pos = v_jump_dest_pos;
+    tv_oeil_pos.z += 1.5;
+}
+else
+{
+    tv_oeil_pos = @o_tete OBJ_PosGet();
+    tv_oeil_pos += @o_tete OBJ_BankingGet() * 0.3;
+}
+for (ti_i = 0; ti_i < @"GST_Global.gao" i_projectile_ami_nbr; ti_i++)  // GST_Global.gao = 0x710047BC
+{
+    to_obj = @"GST_Global.gao" oa_projectile_ami[ti_i];
+    if (@to_obj AI_IsModel("<0x9E001C0B>"))
+    {
+        tv_pos = @to_obj OBJ_PosGet();
+        tf_speed = @to_obj DYN_SpeedGet();
+        tv_temp = tv_oeil_pos - tv_pos;
+        tf_dist = MATH_VecNorm(tv_temp);
+        tv_temp /= tf_dist;
+        tv_speed_dir = @to_obj DYN_SpeedGetVector() / tf_speed;
+        if (MATH_VecNorm(tv_oeil_pos - (tv_pos + (tv_speed_dir * tf_dist))) < 1.0)
+        {
+            if (DYN_SpeedGet() < 1.0)
+            {
+                tv_speed_dir = tv_temp;
+                @to_obj DYN_SpeedSetVector(tv_speed_dir * tf_speed);
+            }
+            if (i_flag_en_haut)
+            {
+                if (i_nb_hit == 8 - 1)
+                {
+                    tf_time = tf_dist / tf_speed;
+                    if (tf_time > 0.75)
+                    {
+                        i_flag_protege_ton_oeil = 1;
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                if (tf_dist / tf_speed < 1.0)
+                {
+                    i_flag_protege_ton_oeil = 1;
+                    return;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,106 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 97 model variable(s)
+
+// declaration order: 82 91 26 80 8 83 84 62 9 78 41 10 79 23 1 92 27 37 63 70 47 64 17 42 71 18 28 29 85 38 86 87 55 7 24 56 30 48 93 57 49 31 32 72 94 95 58 25 65 43 15 81 33 73 11 34 59 74 2 3 19 60 75 88 44 76 45 12 89 66 50 51 4 67 13 35 36 39 16 20 5 96 77 21 52 53 54 68 69 61 90 6 14 46 97 40 22
+
+object des_o_wp_of_net;
+object des_o_BV;
+object des_o_BV_2;
+int des_SF_mort;  // flags 0x0008
+object des_o_capa_obj;
+object des_o_capa_obj2;
+float des_f_taille = 1.0;
+float des_f_base_speed = 20.0;
+float des_f_attack_speed = 40.0;
+float des_f_max_speed = 100.0;
+float des_f_dist_plug = 10.0;
+int des_impact = 6;  // flags 0x000A
+int des_puissance = 4;  // flags 0x000A
+int des_i_dommage = 1;  // flags 0x0008
+int des_i_resistance = 50;
+int des_i_life;
+float des_frequence_min = 0.5;  // flags 0x0008
+float des_frequence_max = 1.0;
+float des_f_delai_min = 1.0;
+float des_f_delai_max = 3.0;
+object des_o_INFO_PHOTO;
+float des_f_friction = 20.0;
+float des_f_banking_amplitude = 0.30000001192092896;
+float des_f_sight_amplitude = 0.4000000059604645;
+private int des_i_numbones = 11;  // flags 0x0009
+private object ao_obj[11];
+private float af_lenos[11];
+private int i_current_mode = -1;
+private int i_pod_index = -1;
+private int i_flag_ground_col;
+private int i_flag_impact;
+private int i_flag_big_impact;
+private int i_flag_pod_reserved;
+private int i_resistance;
+private int i_flag_devant_aircraft;
+private int i_FM_already_in;
+private int i_flag_do_snake;
+private int i_num_1st_bone;
+private int i_flag_mode_plug;
+private int i_flag_mode_snap;
+private int i_flag_ailes_bzzz;
+private float f_rot_speed_coef;
+private float f_angle_sight;
+private float f_angle_ailes;
+private float f_angle_banking;
+private float f_sin_angle_sight;
+private float f_sin_angle_banking;
+private float f_sin_angle_ailes;
+private float f_angle_ailes_speed;
+private float f_time_change_mode;
+private float f_time_paf;
+private float f_scale;
+private float f_time_bend;
+private float f_sight_inertie;
+private float f_banking_inertie;
+private float f_delai;
+private float f_time_ground_col;
+private float f_water_Z = -100000000376832.0;
+private float f_paf_delai;
+private float f_cam_horizon_offset;
+private float f_time_enter_in_FM;
+private float f_vert_offset;
+private float f_hor_offset;
+private float f_angle_sight_speed;
+private float f_angle_banking_speed;
+private float f_time_ailes_bzzz;
+private float f_delai_ailes_bzzz;
+private vector v_me_to_target;
+private vector v_hor_me_to_target;
+private vector v_init_offset;
+private vector v_init_banking;
+private vector v_normale_sol;
+private vector v_collide_point;
+private object o_target;
+private object o_current_wp;
+private object o_next_wp;
+private object o_aircraft_visual;
+private object o_aile_av_g;
+private object o_aile_ar_g;
+private object o_aile_av_d;
+private object o_aile_ar_d;
+private object o_plug;
+private object o_queue;
+private network n_net;
+private message m_msg;
+private float f_time_phase;
+private float f_light_dist;
+private float f_light_near;
+private float f_light_far;
+private float f_light_middle;
+private int i_mode_phase;
+private int i_flag_teleporte_light;
+private int i_flag_dont_use_normal_mat;
+private vector v_sfx_disp_revelateur_pos;
+float f_vol_freq = 1.0;
+private int i_sound_vol = -1;
+private int i_sound_vol_freq;
+
+function track0 = "Crochax_2_Cro_init";  // Crochax_2_Cro_init = 0x72001C43

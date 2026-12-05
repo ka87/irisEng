@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int note;
+int nomap;
+vector v;
+float x;
+float y;
+object carte;
+
+carte = @"univers.oin" Carte3D_o_Object;  // univers.oin = 0x71003FF9
+nomap = 0;
+if (!carte)
+{
+    nomap = 1;
+}
+else
+{
+    if (@carte g_int_30 == 0)
+    {
+        nomap = 1;
+    }
+}
+if (nomap)
+{
+    @o_PhotoText OBJ_TextSetExt(2, 1507328 + 21, txt_Mail + 9, cvector(0.675, 0.54, 0));
+    return;
+}
+if (@carte OBJ_FlagsControlGet() & 4194304)
+{
+    @carte OBJ_PosSet(cvector(5000.0, 5000.0, 0));
+    @carte OBJ_FlagInactiveSet(0);
+    v = @o_Camera OBJ_PosGet();
+    v += 50.0 * @o_Camera OBJ_SightGet();
+    @carte OBJ_PosSet(v);
+}
+if (@carte g_int_30 == 0)
+{
+    return;
+}
+i_CarteCur = @carte g_int_60;
+@o_CadreMap OBJ_MorphProgSet(1, i_CarteCur + 1);

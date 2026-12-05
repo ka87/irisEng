@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+float des_f_distance_talk = 1.0;  // flags 0x0728
+int des_i_etage = 100;
+int I_Speak = 1;
+float f_distance_trop_loin = 4.0;
+text at_questionsReponses[20][2] = (text(3489672734, 19), text(3489672734, 20), text(3489672734, 21), text(3489672734, 22), text(3489672734, 23), text(3489672734, 24), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int i_occupation_type[30] = (0, 3, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 55;
+int i_action_trot = 1;
+int ai_conditions[20][4] = (12138, 0, 0, 0, 2138, 12033, 0, 0, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0728
+int ai_grisage[20] = (407, 409, 411, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float f_speed_coef = 80.0;
+network n_occupation_network = "waylink_Unnamed31.gao";  // waylink_Unnamed31.gao = 0x10002C23
+float f_distance_trop_proche = 2.0;
+object o_occupation_pos[30] = ("NET_Occ_Dodo_Phare_Fenh.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occ_MangerOFrigo.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occ_Dodo_Phare_Fenh.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // NET_Occ_Dodo_Phare_Fenh.gao = 0x10002BF0; NET_Occ_Att_Radio_00.gao = 0x10002D80; NET_Occ_MangerOFrigo.gao = 0x10002F37
+float f_occupation_hour[30] = (7.0, 17.0, 19.0, 23.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+text at_question_reponse_OK[2] = (text(3489672734, 12), text(1224836942, 27));

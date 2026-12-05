@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object des_ao_objets_source[16] = ("Cine_Tentacule_Jade.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F80; Cine_Tentacule_Jade.gao = 0x3500BB62
+object des_ao_objet_dest = "_PJ_Sally.gao";  // flags 0x3F80; _PJ_Sally.gao = 0x71003F5A
+int des_i_max = 6;  // flags 0x3F80
+int des_ai_canaux_dest[16] = (6, 98, 99, 101, 12, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F80
+int des_ai_canaux_source[16] = (2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F80
+int des_i_objet_anime = 1;

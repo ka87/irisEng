@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object TAG_WP_extremite_1 = "OBJ_porte2_tag1.gao";  // flags 0x2073; OBJ_porte2_tag1.gao = 0x9E006D0B
+object TAG_WP_extremite_2 = "OBJ_porte2_tag2.gao";  // flags 0x7320; OBJ_porte2_tag2.gao = 0x9E006D0C
+int SF_qui_me_commande = 1000;  // flags 0x7361
+object Capa_qui_me_commande1 = "OBJ_Interrupteur_porte2.gao";  // flags 0x6570; OBJ_Interrupteur_porte2.gao = 0x20007037
+object o_BV_test_separation = "CAM_ES_2.gao";  // CAM_ES_2.gao = 0x20000003

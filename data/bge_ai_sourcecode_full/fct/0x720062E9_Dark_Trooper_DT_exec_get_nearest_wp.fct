@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+int ti_i;
+float tf_dist;
+float tf_best_dist;
+
+if (i_nb_planton_wp)
+{
+    tf_best_dist = 100000000000000.0;
+    i_mon_etage = OBJ_CapaGet() & 16384;
+    i_index_planton_wp = -1;
+    for (ti_i = 0; ti_i < i_nb_planton_wp; ti_i++)
+    {
+        @des_o_planton_wp[ti_i] OBJ_FlagsIdentitySet(8192, 0);
+        if (@des_o_planton_wp[ti_i] OBJ_CapaGet() & 16384 == i_mon_etage)
+        {
+            tf_dist = OBJ_SqrDist(des_o_planton_wp[ti_i]);
+            if (tf_dist < tf_best_dist)
+            {
+                i_index_planton_wp = ti_i;
+                tf_best_dist = tf_dist;
+            }
+        }
+    }
+    if (i_index_planton_wp == -1)
+    {
+        if (i_mon_etage)
+        {
+            i_mon_etage = 0;
+        }
+        else
+        {
+            i_mon_etage = 16384;
+        }
+        for (ti_i = 0; ti_i < i_nb_planton_wp; ti_i++)
+        {
+            @des_o_planton_wp[ti_i] OBJ_FlagsIdentitySet(8192, 0);
+            if (@des_o_planton_wp[ti_i] OBJ_CapaGet() & 16384 == i_mon_etage)
+            {
+                tf_dist = OBJ_SqrDist(des_o_planton_wp[ti_i]);
+                if (tf_dist < tf_best_dist)
+                {
+                    i_index_planton_wp = ti_i;
+                    tf_best_dist = tf_dist;
+                }
+            }
+        }
+    }
+    v_init_sight = @des_o_planton_wp[i_index_planton_wp] OBJ_SightGet();
+    v_init_pos = @des_o_planton_wp[i_index_planton_wp] OBJ_PosGet();
+    i_init_pos_etage = @des_o_planton_wp[i_index_planton_wp] OBJ_CapaGet() & 16384;
+}
+else
+{
+    if (n_net && o_next_wp == 0)
+    {
+        if (i_mon_etage)
+        {
+            o_next_wp = WAY_WPNearestOfOBJ(n_net, 16384, 0, 3);
+        }
+        else
+        {
+            o_next_wp = WAY_WPNearestOfOBJ(n_net, -1, 16384, 3);
+        }
+        if (o_next_wp)
+        {
+            i_dest_etage = i_mon_etage;
+        }
+        else
+        {
+            if (i_mon_etage)
+            {
+                i_dest_etage = 0;
+            }
+            else
+            {
+                i_dest_etage = 16384;
+            }
+            if (i_dest_etage)
+            {
+                o_next_wp = WAY_WPNearestOfOBJ(n_net, 16384, 0, 3);
+            }
+            else
+            {
+                o_next_wp = WAY_WPNearestOfOBJ(n_net, -1, 16384, 3);
+            }
+        }
+        GRID_CurrentSet(@o_next_wp OBJ_CapaGet() & 16384);
+        tv_temp = GRID_PosGet(@o_next_wp OBJ_PosGet());
+        tv_temp.z = @o_next_wp OBJ_PosGet().z;
+        @o_next_wp OBJ_PosSet_Teleport(tv_temp);
+        v_init_pos = @o_next_wp OBJ_PosGet();
+        i_init_pos_etage = @o_next_wp OBJ_CapaGet() & 16384;
+    }
+}

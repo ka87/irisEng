@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float f_frequence_test = 0.05000000074505806;
+optim int des_i_specialFlag_vrai1 = 2187;
+int des_i_specialFlag_vrai2 = 1582;
+int des_i_nbre_conditions = 2;

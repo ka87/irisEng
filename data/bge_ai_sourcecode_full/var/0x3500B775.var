@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+// declaration order: 9 12 7 13 10 3 5 11 1 2 4 8 6 14
+
+object des_o_acteur;
+int des_i_type_acteur;  // flags 0x0002
+private int i_shape_canal_tete;
+private int i_canal_tete_ouverture_bouche = 4;
+private int i_expr_bouche_auto;
+private int i_expr_bouche_blabla_id;
+private float f_expr_factor_target[5];
+private float f_expr_prog_current[5];
+private float f_expr_factor_current[5];
+private float f_expr_forme[5];
+private float f_expr_flag[5];
+private float f_expr_speed[5];
+private message m_blink;
+private int ai_expr_bouche_blabla_liste[32];
+
+function track1 = "Cine_lipsynch_auto_Lips_init";  // Cine_lipsynch_auto_Lips_init = 0x3500B774

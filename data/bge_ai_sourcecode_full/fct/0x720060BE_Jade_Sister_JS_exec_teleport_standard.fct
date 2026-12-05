@@ -1,0 +1,120 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_snd_instance;
+object to_main_actor;
+vector tv_pos;
+vector tv_temp;
+float tf_dist;
+float tf_coef;
+
+to_main_actor = AI_MainActorGet(0);
+if (f_time_phase == TIME_Get())
+{
+}
+else
+{
+    if (i_mode_phase == 3)
+    {
+        tv_temp = @to_main_actor OBJ_PosGet();
+        tv_temp -= @des_avatar OBJ_PosGet();
+        tv_temp.z = 0.0;
+        tf_dist = MATH_VecNorm(tv_temp);
+        if (tf_dist)
+        {
+            tv_temp /= tf_dist;
+        }
+        else
+        {
+            tv_temp = OBJ_SightGet();
+        }
+        tv_pos = @to_main_actor OBJ_PosGet();
+        tv_pos -= tv_temp * 4.0;
+        tv_pos.z += 2.5;
+        v_dest_pos = MATH_VecBlend(v_dest_pos, tv_pos, 8.0 * TIME_GetDt());
+        @des_avatar OBJ_PosSet(v_dest_pos);
+        tv_temp = @to_main_actor OBJ_PosGet();
+        tv_temp -= v_dest_pos;
+        tf_dist = MATH_VecNorm(tv_temp);
+        if (tf_dist)
+        {
+            tv_temp /= tf_dist;
+            @des_avatar OBJ_SightGeneralSet(MATH_VecBlendRotate(@des_avatar OBJ_SightGet(), tv_temp, 4.0 * TIME_GetDt()), cvector(0, 0, 1));
+        }
+        if (TIME_Elapsed(f_time_tempo, f_delai_tempo))
+        {
+            i_mode_phase = 0;
+            f_time_phase = TIME_Get();
+            @des_avatar OBJ_FlagInvisibleSet(1);
+            @des_avatar COL_ColSetActivationSet(0, 2);
+        }
+    }
+    else
+    {
+        if (i_mode_phase == 4)
+        {
+            tv_temp = @to_main_actor OBJ_PosGet();
+            tv_temp -= @des_avatar OBJ_PosGet();
+            tv_temp.z = 0.0;
+            tf_dist = MATH_VecNorm(tv_temp);
+            if (tf_dist)
+            {
+                tv_temp /= tf_dist;
+            }
+            else
+            {
+                tv_temp = OBJ_SightGet();
+            }
+            tv_pos = @to_main_actor OBJ_PosGet();
+            tv_pos -= tv_temp * 1.5;
+            tv_pos.z += 2.0;
+            v_dest_pos = MATH_VecBlend(v_dest_pos, tv_pos, 8.0 * TIME_GetDt());
+            @des_avatar OBJ_PosSet(v_dest_pos);
+            tv_temp = @to_main_actor OBJ_PosGet();
+            tv_temp -= v_dest_pos;
+            tf_dist = MATH_VecNorm(tv_temp);
+            if (tf_dist)
+            {
+                tv_temp /= tf_dist;
+                @des_avatar OBJ_SightGeneralSet(MATH_VecBlendRotate(@des_avatar OBJ_SightGet(), tv_temp, 4.0 * TIME_GetDt()), cvector(0, 0, 1));
+            }
+            if (TIME_Elapsed(f_time_phase, 1.0) && !@to_main_actor OBJ_CapaTest(512))
+            {
+                i_mode_phase = 0;
+                f_time_phase = TIME_Get();
+                i_pos_index = 0;
+                f_delai_tempo = 2.0;
+                @des_avatar OBJ_FlagInvisibleSet(1);
+                @des_avatar COL_ColSetActivationSet(0, 2);
+            }
+        }
+    }
+}
+if (1)
+{
+    OBJ_CustomBitsSet(4096, 0);
+    @"_PJ_Sally.gao" ao_Fight_list_of_actors[@"_PJ_Sally.gao" i_Fight_list_nbr] = des_avatar;  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" af_Fight_list_of_distances[@"_PJ_Sally.gao" i_Fight_list_nbr] = 64;  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" ai_Fight_list_of_bits[@"_PJ_Sally.gao" i_Fight_list_nbr] = 0;  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" i_Fight_list_nbr++;  // _PJ_Sally.gao = 0x71003F5A
+}
+if (i_mode_phase && i_mode_phase < 3)
+{
+    tv_temp = @to_main_actor OBJ_PosGet();
+    tv_temp.z += 1.5;
+    tv_temp -= @des_avatar OBJ_PosGet();
+    tf_dist = MATH_VecNorm(tv_temp);
+    if (tf_dist)
+    {
+        tv_temp /= tf_dist;
+        if (!i_mode_phase)
+        {
+            @des_avatar OBJ_SightGeneralSet(tv_temp, cvector(0, 0, 1));
+        }
+        else
+        {
+            @des_avatar OBJ_SightGeneralSet(MATH_VecBlendRotate(@des_avatar OBJ_SightGet(), tv_temp, 4.0 * TIME_GetDt()), cvector(0, 0, 1));
+        }
+    }
+}

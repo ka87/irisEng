@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_duree = 3.0;  // flags 0x0661
+int des_i_end_alphavalue = 70;  // flags 0x06B3
+int des_i_start_alphavalue;  // flags 0x06B3
+int des_i_method = 2;  // flags 0x06B3
+int des_i_jemetue;  // flags 0x06B2
+color des_c_end_color = 0x7F39AE3A;

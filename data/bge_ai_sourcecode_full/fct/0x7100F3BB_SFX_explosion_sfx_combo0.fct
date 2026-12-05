@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_request;
+
+AI_Execute("SFX_explosion_sfx_effect0");  // SFX_explosion_sfx_effect0 = 0x9E0031DE
+AI_Execute("SFX_explosion_sfx_effect4");  // SFX_explosion_sfx_effect4 = 0x7100F3AF
+pos_alea = cvector(MATH_RandFloat(-0.3, 0.3), MATH_RandFloat(-0.3, 0.3), f_size_coef * 0.2 + MATH_RandFloat(-0.3, 0.1));
+AI_Execute("SFX_explosion_sfx_effect2");  // SFX_explosion_sfx_effect2 = 0x7100F3AD
+AI_Execute("SFX_explosion_sfx_effect5");  // SFX_explosion_sfx_effect5 = 0x7100F3B0
+if (des_play_sound)
+{
+    ti_request = SND_RequestPlay(SND_explode_sound0, -1.0);
+    SND_FreqSet(ti_request, SND_FreqGet(ti_request) * MATH_RandFloat(SND_random_sound, 1.0));
+}
+TIME_Wait(MATH_RandFloat(0.05, 0.15));
+pos_alea = cvector(MATH_RandFloat(-0.3, 0.3), MATH_RandFloat(-0.3, 0.3), f_size_coef * 0.2 + MATH_RandFloat(0.0, 0.3));
+AI_Execute("SFX_explosion_sfx_effect2");  // SFX_explosion_sfx_effect2 = 0x7100F3AD
+AI_Execute("SFX_explosion_sfx_effect5");  // SFX_explosion_sfx_effect5 = 0x7100F3B0
+TIME_Wait(MATH_RandFloat(0.05, 0.15));
+pos_alea = cvector(MATH_RandFloat(-0.3, 0.3), MATH_RandFloat(-0.3, 0.3), f_size_coef * 0.2 + MATH_RandFloat(0.2, 0.4));
+AI_Execute("SFX_explosion_sfx_effect2");  // SFX_explosion_sfx_effect2 = 0x7100F3AD
+f_size_coef++;
+TIME_Wait(MATH_RandFloat(0.1, 0.15));
+if (des_play_sound)
+{
+    ti_request = SND_RequestPlay(SND_explode_sound0b, 0.7);
+    SND_FreqSet(ti_request, SND_FreqGet(ti_request) * (0.8 * MATH_RandFloat(SND_random_sound, 1.0)));
+}
+pos_alea = cvector(MATH_RandFloat(-0.3, 0.3), MATH_RandFloat(-0.3, 0.3), f_size_coef * 0.2 + MATH_RandFloat(0.3, 0.6));
+AI_Execute("SFX_explosion_sfx_effect2");  // SFX_explosion_sfx_effect2 = 0x7100F3AD
+TIME_Wait(2.0 * f_speed_coef);
+OBJ_FlagsControlSet(0, 0x8000000 | 0x10000000);
+OBJ_Destroy();

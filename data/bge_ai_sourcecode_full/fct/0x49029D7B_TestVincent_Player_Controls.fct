@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int player;
+
+ai_Pad[0] = 0;
+ai_Stick[0] = 0;
+ai_Pad[1] = 0;
+ai_Stick[1] = 0;
+ai_Bt[0][0] = 0;
+ai_Bt[0][1] = 1;
+ai_Bt[1][0] = 0;
+ai_Bt[1][1] = 1;
+if (i_PlayerType[0] == i_PlayerType[1])
+{
+    ai_Pad[0] = 0;
+    ai_Stick[0] = 0;
+    ai_Pad[1] = 0;
+    if (i_PlayerType[0] == 0)
+    {
+        if (IO_PadSet(1) != -1)
+        {
+            IO_PadSet(0);
+            ai_Pad[1] = 1;
+            i_PadError = 0;
+        }
+        else
+        {
+            ai_Stick[1] = 1;
+            ai_Bt[1][0] = 5;
+            ai_Bt[1][1] = 7;
+            ai_Bt[0][0] = 4;
+            ai_Bt[0][1] = 6;
+        }
+    }
+}

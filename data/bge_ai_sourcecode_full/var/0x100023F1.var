@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+saveal int des_i_bouffable;  // flags 0x0056
+int des_i_type_magnet = -1;
+save int des_i_poussable = 1;  // flags 0x001A
+int des_i_TailleX = 1;
+save int des_i_TailleY = 1;  // flags 0x001A
+saveal private int SV_objet_position_ID = 54;  // flags 0x005F
+int i_snd_freq_solo = 15000;

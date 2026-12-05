@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int paf_pendant_fermeture = 1;
+optim int SF_qui_me_commande = 2742;
+object Capa_qui_me_commande1 = "LD_Porte_1er_etage_esc_INTER.gao";  // LD_Porte_1er_etage_esc_INTER.gao = 0x02004659
+int i_nbr_track_ouverture = 2;

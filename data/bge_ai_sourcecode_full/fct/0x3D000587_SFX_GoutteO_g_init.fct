@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_SightGeneralSet(cvector(0, 0, -1), cvector(0, 1, 0));
+f_last_gen = TIME_Get();
+f_next_freq = MATH_RandFloat(des_f_freq_min, des_f_freq_max);
+if (des_i_ripple)
+{
+    AI_TrackCurChangeNow("SFX_GoutteO_g_ripple");  // SFX_GoutteO_g_ripple = 0x3D0009E5
+}
+else
+{
+    AI_TrackCurChangeNow("SFX_GoutteO_g_gener");  // SFX_GoutteO_g_gener = 0x3D00058D
+}

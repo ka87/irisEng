@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_course_mgr = "GST_Course_Manager.gao";  // flags 0x7265; GST_Course_Manager.gao = 0x020004A8
+int des_i_numconcurrents = 7;  // flags 0x0B00
+object des_ao_concurrents[20] = ("PNJ_Aircraft01.gao", "PNJ_Aircraft02.gao", "PNJ_Aircraft03.gao", "PNJ_Aircraft04.gao", "PNJ_Aircraft05.gao", "PNJ_Aircraft06.gao", "PNJ_Aircraft07.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x6F61; PNJ_Aircraft01.gao = 0x0200051D; PNJ_Aircraft02.gao = 0x02000522; PNJ_Aircraft03.gao = 0x0200052C; PNJ_Aircraft04.gao = 0x02000527; PNJ_Aircraft05.gao = 0x02000C41; PNJ_Aircraft06.gao = 0x02000C46; PNJ_Aircraft07.gao = 0x02000C4B
+network des_o_network = "waylink_NET_Fly21.gao";  // flags 0x735F; waylink_NET_Fly21.gao = 0x3D001018
+object des_o_text_3D = "WP_FlyTexte.gao";  // WP_FlyTexte.gao = 0x3D001052

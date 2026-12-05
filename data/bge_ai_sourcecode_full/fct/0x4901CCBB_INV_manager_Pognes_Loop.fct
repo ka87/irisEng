@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+float blend;
+
+IO_SetControlSubmode(9);
+if (i_Exit)
+{
+    AI_Execute("INV_manager_Pognes_Close");  // INV_manager_Pognes_Close = 0x4901C2E5
+}
+if (IO_ButtonJustPressed(3))
+{
+    if (i_SndPognes != -1)
+    {
+        SND_Destroy(i_SndPognes);
+        i_SndPognes = -1;
+    }
+    @"univers.oin" f_sally_fric += i_Fric2Add;  // univers.oin = 0x71003FF9
+    i_Fric2Add = 0;
+    i_AskExit = 1;
+}
+if (i_Send_State == 0)
+{
+    AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+    if (f_PogneAppearTime == 0.0)
+    {
+        f_Timer = 0.0;
+        j = MATH_AbsInt(i_Fric2Add);
+        while (j != 0)
+        {
+            f_Timer += 1.0;
+            j /= 10;
+        }
+        i_Send_State = 1;
+        if (i_SndPognes == -1)
+        {
+            i_SndPognes = SND_Request(4, 0);
+            SND_PlayLooped(i_SndPognes);
+        }
+    }
+    return;
+}
+f_Timer -= TIME_GetDt();
+if (i_Fric2Add)
+{
+    if (f_Timer <= 0.0)
+    {
+        i = i_Fric2Add;
+    }
+    else
+    {
+        blend = TIME_GetDt() / (f_Timer * 0.8);
+        i = blend * i_Fric2Add;
+    }
+    i_Fric2Add -= i;
+    if (i_Fric2Add == 0)
+    {
+        if (i_SndPognes != -1)
+        {
+            SND_Destroy(i_SndPognes);
+            i_SndPognes = -1;
+        }
+    }
+    @"univers.oin" f_sally_fric += i;  // univers.oin = 0x71003FF9
+    AI_Execute("INV_manager_Pognes_Display");  // INV_manager_Pognes_Display = 0x4901C2DE
+    return;
+}

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("G_PNJ_Garde_00.gao", "G_PNJ_Garde_01.gao", "G_PNJ_Garde_03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3FF6; G_PNJ_Garde_00.gao = 0x10006CC1; G_PNJ_Garde_01.gao = 0x10006CC6; G_PNJ_Garde_03.gao = 0x10006CD1
+int des_i_type_test = 1;

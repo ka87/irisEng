@@ -1,0 +1,135 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 10)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 10;
+    i_way_moving = 0;
+    i_way_force_recompute = 0;
+    DYN_FrictionVectorSet(cvector(5.0, 5.0, 0));
+    f_time = TIME_Get();
+    f_time_change_mode = f_time;
+    i_flag_dangereux = 0;
+    XMEN_OnOff(0, 0);
+    if (i_last_mode == 11)
+    {
+        ACT_ActionSet(8);
+        COL_CrossableSet(2097152, 128);
+    }
+    else
+    {
+        ACT_ActionSet(7);
+    }
+    if (i_sound_rotation_instance != -1)
+    {
+        SND_Destroy(i_sound_rotation_instance);
+        i_sound_rotation_instance = -1;
+    }
+    if (i_sound_roule_instance != -1)
+    {
+        SND_Destroy(i_sound_roule_instance);
+        i_sound_roule_instance = -1;
+    }
+    SND_RequestPlay(1, -1);
+}
+AI_Execute("XB24_g1_XB24_g1_exec_detection");   // XB24_g1_XB24_g1_exec_detection = 0x720002DB
+if (o_collision)
+{
+    i_last_mode = -1;
+    DYN_FrictionVectorSet(cvector(5.0, 5.0, 0));
+    DYN_GravitySet(cvector(0, 0, -20));
+}
+else
+{
+    if (i_last_mode == 11)
+    {
+        DYN_FrictionVectorSet(cvector(0, 0, 0));
+        DYN_GravitySet(cvector(0.0, 0.0, -5.0));
+    }
+}
+if (ACT_ActionIsTransition())
+{
+    return;
+}
+if (i_flag_super_action_Sally)
+{
+    AI_TrackCurChangeNow("XB24_g1_XB24_g1_mode_protection");   // XB24_g1_XB24_g1_mode_protection = 0x7200462F
+}
+if (f_Energie_courante <= 0.0 || i_flag_mort_electrique)
+{
+    f_Energie_courante = 0.0;
+    if (i_enemy_index != -1)
+    {
+        o_mon_ennemi = 0;
+        i_enemy_index = -1;
+        local_int_0 = -1;
+        if (0)
+        {
+            local_int_0 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, 0);  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        local_int_8 = -1;
+        if (OBJ_Me())
+        {
+            local_int_8 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, OBJ_Me());  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (local_int_8 != -1 && @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_8])  // GST_Fight_Manager.gao = 0x9E002FFA
+        {
+            local_int_4 = -1;
+            if (@"GST_Fight_Manager.gao" ao_Evil_Target[local_int_8])  // GST_Fight_Manager.gao = 0x9E002FFA
+            {
+                local_int_4 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Good_Actor[0], 12, @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_8]);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (local_int_4 != -1)
+            {
+                @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_4]--;  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+        }
+        if (local_int_0 != -1)
+        {
+            @"GST_Fight_Manager.gao" ai_Good_Targeted[local_int_0]++;  // GST_Fight_Manager.gao = 0x9E002FFA
+        }
+        if (local_int_8 != -1)
+        {
+            @"GST_Fight_Manager.gao" ao_Evil_Target[local_int_8] = 0;  // GST_Fight_Manager.gao = 0x9E002FFA
+            OBJ_Me().des_object1 = 0;
+        }
+    }
+    if (ACT_ActionGet() != 5)
+    {
+        ACT_ActionSet(5);
+    }
+    if (i_flag_mort_electrique)
+    {
+        DYN_FrictionVectorSet(cvector(5.0, 5.0, 0));
+        AI_TrackCurChangeNow("XB24_g1_XB24_g1_mode_explosion");   // XB24_g1_XB24_g1_mode_explosion = 0x7200036D
+    }
+    else
+    {
+        if (!ACT_ActionIsTransition())
+        {
+            DYN_FrictionVectorSet(cvector(5.0, 5.0, 0));
+            AI_TrackCurChange("XB24_g1_XB24_g1_mode_before_explosion");   // XB24_g1_XB24_g1_mode_before_explosion = 0x72002683
+        }
+    }
+}
+else
+{
+    if (i_last_mode == 11)
+    {
+        COL_CrossableSet(0, 2097152 + 128);
+    }
+    else
+    {
+        if (ACT_ActionGet() != 6)
+        {
+            ACT_ActionSet(6);
+        }
+        if (ACT_ActionFinished())
+        {
+            DYN_FrictionVectorSet(cvector(5.0, 5.0, 0));
+            AI_TrackCurChange("XB24_g1_XB24_g1_mode_stop");   // XB24_g1_XB24_g1_mode_stop = 0x72000370
+        }
+    }
+}

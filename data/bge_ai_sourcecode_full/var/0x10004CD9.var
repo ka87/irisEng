@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object acteur_a_detecter = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int ne_fait_qu_activer = 1;  // flags 0x40A0
+int i_bv_pivot = 1;
+object object_a_activer1 = "LD_OBJ_grille_fond_5_1_VALA.gao";  // LD_OBJ_grille_fond_5_1_VALA.gao = 0xD9006444

@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_test_sens;
+float tf_dot_product;
+vector tv_shoot_horizon;
+vector tv_me_to_next_wp;
+
+if (MATH_RandInt(0, 2))
+{
+    ti_test_sens = 1;
+}
+else
+{
+    ti_test_sens = -1;
+}
+i_next_wp_index = i_wp_index + ti_test_sens;
+i_next_wp_index = MATH_Modulo(i_next_wp_index + i_nb_wp, i_nb_wp);
+o_next_wp = des_o_wp[i_next_wp_index];
+tv_me_to_next_wp = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+MATH_VecSetHorzNormalize(tv_me_to_next_wp);
+tv_shoot_horizon = MATH_VecCrossProduct(cvector(0, 0, 1), v_me_to_enemy);
+tf_dot_product = MATH_VecDotProduct(tv_me_to_next_wp, tv_shoot_horizon);
+f_strafe_sens = MATH_FloatSign(tf_dot_product);
+if (MATH_AbsFloat(tf_dot_product) < 0.5)
+{
+    i_next_wp_index = i_wp_index - ti_test_sens;
+    i_next_wp_index = MATH_Modulo(i_next_wp_index + i_nb_wp, i_nb_wp);
+    o_next_wp = des_o_wp[i_next_wp_index];
+    tv_me_to_next_wp = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+    MATH_VecSetHorzNormalize(tv_me_to_next_wp);
+    tf_dot_product = MATH_VecDotProduct(tv_me_to_next_wp, tv_shoot_horizon);
+    f_strafe_sens = MATH_FloatSign(tf_dot_product);
+    if (MATH_AbsFloat(tf_dot_product) < 0.5)
+    {
+        o_next_wp = 0;
+    }
+}
+return;

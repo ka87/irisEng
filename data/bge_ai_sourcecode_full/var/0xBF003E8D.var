@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float f_rad_plasma = 5.0;
+optim int des_i_sin;
+float f_z_halo = -1.5;
+float f_speed = 2.0;

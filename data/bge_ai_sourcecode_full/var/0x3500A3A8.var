@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 7 4 9 5 10 2 3 6 11 1 8
+
+int i_AFX_type;  // flags 0x0008
+float f_temps_debut;  // flags 0x0008
+float f_temps_fixe;  // flags 0x0008
+float f_temps_fin;  // flags 0x0008
+float f_p0_val_dest;  // flags 0x0008
+float f_p0_val_fin;  // flags 0x0008
+float f_p0_val_cour;
+float f_p1_val_cour;  // flags 0x0008
+float f_p2_val_cour;  // flags 0x0008
+private float f_p0_val_coeff;
+private float f_p0_val_coeff2;
+
+function track2 = "SFX_AfterFX_AFX_Loop";  // SFX_AfterFX_AFX_Loop = 0x3500A3A7

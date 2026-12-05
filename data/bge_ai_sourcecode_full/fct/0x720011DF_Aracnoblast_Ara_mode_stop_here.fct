@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_aircraft_pos;
+vector tv_virtual_horizon;
+vector tv_traction;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+}
+if (f_me_to_aircraft_net_dist < des_f_dist_max)
+{
+    ACT_ActionSet(0);
+    OBJ_RotateLocalZ(TIME_GetDt());
+    i_flag_shoot = 1;
+}
+else
+{
+    ACT_ActionSet(3);
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_my_axe, 6 * TIME_GetDt()), cvector(0, 0, 1));
+    i_flag_shoot = 0;
+}
+tv_aircraft_pos = @des_o_aircraft OBJ_PosGet();
+tv_virtual_horizon = MATH_VecCrossProduct(v_my_axe, cvector(0, 0, 1));
+f_largeur_dist = MATH_VecDotProduct(tv_aircraft_pos - @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet(), tv_virtual_horizon);
+tv_traction = @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet();
+tv_traction += f_me_to_wp_dist * v_my_axe;
+tv_traction += MATH_FloatMin(MATH_AbsFloat(f_largeur_dist), des_f_largeur_max) * MATH_FloatSign(f_largeur_dist) * tv_virtual_horizon;
+tv_traction.z += 120;
+tv_traction -= OBJ_PosGet();
+DYN_TractionSet(tv_traction * des_f_interception_traction);
+if (MATH_VecDotProduct(@des_o_aircraft DYN_SpeedGetVector(), v_aircraft_axe) < 5)
+{
+    AI_TrackCurChangeNow("Aracnoblast_Ara_mode_reach");  // Aracnoblast_Ara_mode_reach = 0x72000F58
+}

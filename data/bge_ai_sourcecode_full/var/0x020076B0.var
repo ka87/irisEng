@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3837;  // flags 0x0687
+int des_i_look_interdit;  // flags 0x05FF
+object des_o_actor_zone1 = "HLP_Peyj_sas_victoire02.gao";  // HLP_Peyj_sas_victoire02.gao = 0x020076B2
+object des_ai_perso_localisation[5] = ("_PJ_Camera.gao", nobody, nobody, nobody, nobody);  // flags 0x4013; _PJ_Camera.gao = 0x71003F56
+float des_f_duree_dialogues[5] = (4.0, 0.0, 0.0, 0.0, 0.0);
+int des_ai_son_associe[5] = (4, 0, 0, 0, 0);
+object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_i_specialFlag_test1 = 1019;  // flags 0xFFFF
+text des_at_lignes_texte[5] = (text(3489674278, 30), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int des_i_specialFlag_test2 = 1501;  // flags 0xFFFF
+int des_i_inventaire_interdit;

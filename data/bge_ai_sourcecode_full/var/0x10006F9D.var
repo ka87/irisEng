@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x0652
+object Capa_qui_me_commande1 = "H_Capa_Porte.gao";  // H_Capa_Porte.gao = 0x10007AD0
+int i_nbr_track_ouverture = 1;

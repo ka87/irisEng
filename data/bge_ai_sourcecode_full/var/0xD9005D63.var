@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_time_on = 0.10000000149011612;  // flags 0x7620
+float offset_z_regard = 0.22499999403953552;  // flags 0x746E
+float des_f_agit_distmax = 0.5;

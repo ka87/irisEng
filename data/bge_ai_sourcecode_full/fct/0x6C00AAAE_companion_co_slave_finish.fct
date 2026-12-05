@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_CustomBitsSet(0x400, 0);
+f_time_OT_wait = TIME_Get();
+AI_TrackCurChangeNow("companion_co_slave_wait");  // companion_co_slave_wait = 0x6C00AADB

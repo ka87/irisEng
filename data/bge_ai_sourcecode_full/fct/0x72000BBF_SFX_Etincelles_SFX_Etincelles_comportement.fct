@@ -1,0 +1,111 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_capa;
+color tc_color;
+
+if (!des_mode)
+{
+    ti_capa = @des_o_actor_capa OBJ_CapaTest(des_i_capa_test);
+    if (i_flag_ON != ti_capa)
+    {
+        f_time = TIME_Get();
+        i_flag_ON = ti_capa;
+    }
+}
+else
+{
+    if (des_mode == 1)
+    {
+        if (TIME_Elapsed(f_time, f_delai))
+        {
+            f_time = TIME_Get();
+            if (i_flag_ON)
+            {
+                i_flag_ON = 0;
+                f_delai = MATH_RandFloat(des_f_delai_OFF_min, des_f_delai_OFF_max);
+            }
+            else
+            {
+                i_flag_ON = 1;
+                f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+            }
+        }
+    }
+    else
+    {
+        if (@des_o_actor_capa OBJ_CapaTest(des_i_capa_test))
+        {
+            if (TIME_Elapsed(f_time, f_delai))
+            {
+                f_time = TIME_Get();
+                if (i_flag_ON)
+                {
+                    i_flag_ON = 0;
+                    f_delai = MATH_RandFloat(des_f_delai_OFF_min, des_f_delai_OFF_max);
+                }
+                else
+                {
+                    i_flag_ON = 1;
+                    f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+                }
+            }
+        }
+        else
+        {
+            f_time = -100000000000000.0;
+            i_flag_ON = 0;
+        }
+    }
+}
+if (i_flag_ON)
+{
+    if (GFX_spark == -1)
+    {
+        GFX_spark = GFX_Add(9);
+        GFX_FlagSet(GFX_spark, 0, 1);
+        GFX_FlagSet(GFX_spark, 2, 1);
+        GFX_MaterialSet(GFX_spark, des_o_gmat_gao, des_i_gmat_nb);
+        GFX_Setf(GFX_spark, 9000, des_f_angle);
+        GFX_Setf(GFX_spark, 9001, des_f_speed_min);
+        GFX_Setf(GFX_spark, 9002, des_f_speed_max);
+        GFX_Setf(GFX_spark, 9003, des_f_friction);
+        GFX_Setf(GFX_spark, 9004, des_f_epaisseur);
+        GFX_Setf(GFX_spark, 9005, des_f_life_time_min);
+        GFX_Setf(GFX_spark, 9006, des_f_life_time_max);
+        GFX_Setf(GFX_spark, 9007, des_f_length_multiplifier);
+        GFX_Setf(GFX_spark, 9008, des_f_generation_period);
+        GFX_Seti(GFX_spark, 9100, des_i_nb);
+        GFX_Seti(GFX_spark, 9102, 0);
+        GFX_Setv(GFX_spark, 9202, des_v_gravity);
+    }
+    if (des_halo && GFX_Halo == -1)
+    {
+        GFX_Halo = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo, 4, 1);
+        GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_Halo, 21002, des_f_halo_extrude);
+        GFX_Seti(GFX_Halo, 21103, 1);
+        GFX_Setf(GFX_Halo, 21000, des_f_halo_radius);
+    }
+    tc_color = COLOR_Blend(des_c_color_1, des_c_color_2, MATH_RandFloat(0, 1));
+    GFX_Seti(GFX_spark, 9101, tc_color);
+    if (GFX_Halo != -1)
+    {
+        GFX_Seti(GFX_Halo, 21101, tc_color);
+    }
+}
+else
+{
+    if (GFX_spark != -1)
+    {
+        GFX_Del(GFX_spark);
+        GFX_spark = -1;
+    }
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+}

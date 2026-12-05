@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 13 8 7 10 15 21 11 12 22 9 16 17 14 1 2 23 3 18 20 19 4 6 5
+
+network des_o_network;
+float des_f_water_Z = -1.5;
+private object o_curwp;
+private int i_etat;
+private float f_speed;
+private float f_time_etat;
+private float z_pos;
+private float f_time_jet;
+private int i_Gfx;
+private vector v_speed_saut;
+private float f_alea_etat;
+private float f_time_saut;
+private float f_time_plonge;
+private vector v_queue;
+private int i_can_queue;
+private int i_can_plonge;
+private float f_time_ripple;
+private float f_inertia;
+private float f_reqinertia;
+private float f_dist_to_air;
+private int i_count_plouf;
+object o_explo_com;
+private int i_snd_loop = -1;
+
+function track0 = "Fun_baleine_bal_init";  // Fun_baleine_bal_init = 0x3D00099D

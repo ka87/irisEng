@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!o_disappear)
+{
+    SND_Destroy(i_instance);
+    i_instance = -1;
+    OBJ_Destroy();
+}
+else
+{
+    if (TIME_Elapsed(f_temps, 8))
+    {
+        COL_ColSetActivationSet(0, 2);
+        COL_ColMapActivationSet(0, 1);
+        OBJ_FlagsControlSet(16777216, 0);
+        AI_TrackStop(0);
+        AI_TrackStop(2);
+        AI_TrackStop(4);
+        f_temps = TIME_Get();
+    }
+}

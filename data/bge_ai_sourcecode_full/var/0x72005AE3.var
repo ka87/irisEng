@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+// declaration order: 22 23 16 6 24 25 3 26 13 14 17 20 15 27 8 11 18 19 28 1 9 4 7 5 12 2 29 10 21
+
+int des_test;  // flags 0x0002
+object des_o_BV;
+object des_o_snap_actor;
+int des_activation;  // flags 0x0002
+int des_actif_si = 1;  // flags 0x0002
+float des_f_wind_current_speed_coef;
+int des_num_particules = 100;
+float des_delai_generation = 0.10000000149011612;
+float des_X = 4.0;
+float des_Y = 4.0;
+float des_Z;
+float des_f_gravity = -10.0;
+vector des_v_friction = cvector(0.02, 0.02, 0.01);
+float des_f_wind;
+float des_size_min = 0.20000000298023224;
+float des_size_max = 0.4000000059604645;
+float des_speed_min = 10.0;
+float des_speed_max = 20.0;
+float des_time_1 = 2.0;
+float des_time_2 = 0.20000000298023224;
+float des_Z_sol = -4.0;
+color des_color_1 = 0xFFFFFFFF;
+color des_color_2 = 0xFFFFFFFF;
+float des_dist_activation = 10.0;
+private int GFX = -1;
+int i_pif;  // flags 0x0002
+private float f_time_start;
+private vector v_offset;
+private object o_me;
+
+function track0 = "SFX_Brise_Glace_SFX_BG_init";  // SFX_Brise_Glace_SFX_BG_init = 0x72005AE1

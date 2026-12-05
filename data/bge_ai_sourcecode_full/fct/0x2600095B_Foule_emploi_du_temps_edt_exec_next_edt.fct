@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_target_in_bv = cvector(0, 0, 0);
+i_occupation_indice++;
+if (i_occupation_indice == 30 || !f_occupation_hour[i_occupation_indice])
+{
+    i_occupation_indice = 0;
+}
+f_edt_hour = f_occupation_hour[i_occupation_indice];
+i_occupation_courante = i_occupation_type[i_occupation_indice];
+o_nearest = o_occupation_pos[i_occupation_indice];
+i_occupation_capa = i_occupation_capa_zero[i_occupation_indice];
+i_occupation_flagz = i_occupation_flags[i_occupation_indice];
+if (!o_nearest)
+{
+    o_nearest = OBJ_Me();
+}
+f_time_last_occupation = TIME_Get();
+if (o_nearest != o_nearest_old || i_occupation_courante != i_occupation_courante_old || i_occupation_capa != i_occupation_capa_old)
+{
+    if (@o_nearest OBJ_CapaTest(16) && i_cache && i_occupation_courante_old == 7 && i_occupation_courante != 7)
+    {
+        OBJ_PosSet(@o_nearest OBJ_PosGet());
+        OBJ_SightSet(@o_nearest OBJ_SightGet());
+        COL_StartMatrixSet(OBJ_PosGet());
+        o_occupation_wp_intermediaire = o_nearest;
+    }
+    else
+    {
+        i_occup_cherche_nouvelle_dest = 1;
+        @"univers.oin" i_foule_entrance[i_perso_foule_id] = 0;  // univers.oin = 0x71003FF9
+    }
+}
+if (o_caisse_a_livrer && !o_ma_caisse && i_occupation_courante == 6)
+{
+    @"univers.oin" i_foule_flags[i_perso_foule_id] |= 1;  // univers.oin = 0x71003FF9
+}
+o_nearest_old = o_nearest;
+i_occupation_courante_old = i_occupation_courante;
+i_occupation_capa_old = i_occupation_capa;

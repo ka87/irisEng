@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+// declaration order: 13 10 1 15 12 8 2 16 5 11 14 7 3 9 6 4
+
+float des_f_friction = 8.0;
+float des_f_sight_blend_speed = 4.0;
+float des_f_banking_blend_speed = 4.0;
+object des_o_wp_of_net;
+object des_o_BV_detection;
+private int i_current_mode = -1;
+private float f_time_start_mode;
+private float f_sight_blend_coef;
+private float f_banking_blend_coef;
+private float f_angle;
+private float f_angle_2;
+private float f_oscillation_speed;
+private object o_current_wp;
+private object o_next_wp;
+private network n_net;
+int des_i_etage = -1;
+
+function track0 = "Jumping_Snake_JS_firstinit";  // Jumping_Snake_JS_firstinit = 0x490273BC

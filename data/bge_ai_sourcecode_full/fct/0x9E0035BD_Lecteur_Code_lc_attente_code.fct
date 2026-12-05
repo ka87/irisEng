@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti;
+int ti_SF;
+int ti_sf_code;
+int ti_pseudo;
+int ti_code_valide;
+
+if (@"INV_manager.gao" i_OpeningMode != 0)  // INV_manager.gao = 0x4900FDB4
+{
+    return;
+}
+ti_code_valide = 0;
+if (des_i_code == 11)
+{
+    for (ti = 0; ti < 5; ti++)
+    {
+        if (des_SF_Indice_1er_Journal + ti > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_Indice_1er_Journal + ti);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF)
+        {
+            ti_pseudo = ti + 1;
+            if (2272 + ti > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2272 + ti);  // univers.oin = 0x71003FF9
+            }
+            @"univers.oin" f_sally_fric -= prix_abonnement;  // univers.oin = 0x71003FF9
+        }
+    }
+    for (ti = 0; ti < 5; ti++)
+    {
+        if (des_SF_Indice_1er_Journal + ti > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_SF_Indice_1er_Journal + ti);  // univers.oin = 0x71003FF9
+        }
+    }
+}
+if (@"INV_manager.gao" i_Code == des_i_code)  // INV_manager.gao = 0x4900FDB4
+{
+    ti_code_valide = 1;
+}
+if (ti_code_valide)
+{
+    OBJ_CapaSet(256, 0);
+    if (o_other_capa)
+    {
+        @o_other_capa OBJ_CapaSet(256, 0);
+    }
+    if (des_SF_valide < 10000)
+    {
+        if (des_SF_valide > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_valide);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        des_SF_valide -= 10000;
+        if (des_SF_valide > 0)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_SF_valide);  // univers.oin = 0x71003FF9
+        }
+    }
+}
+@"INV_manager.gao" i_Code = -1;  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" i_Allocated = 0;  // INV_manager.gao = 0x4900FDB4
+MSG_Clear();
+AI_TrackCurChange("Lecteur_Code_lc_reflex");  // Lecteur_Code_lc_reflex = 0x9E0035B8

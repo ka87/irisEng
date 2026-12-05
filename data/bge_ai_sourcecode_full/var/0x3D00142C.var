@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_unbreakable = 1;  // flags 0x3636
+int des_f_offsetZ_regard_sally = 3;  // flags 0x5D5D
+object des_o_transfert_PafUniv = "PNJ_Knaki.gao";  // flags 0x5D5D; PNJ_Knaki.gao = 0x3D001287
+int des_i_nb_kick_for_break = -1;  // flags 0x375E
+float des_i_distance_action = 1.5;  // flags 0x365E
+int des_i_action = 22;

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+network n_traptrap_loup_wait = "waylink_NET_Lupus_Phare00.gao";  // flags 0x0534; waylink_NET_Lupus_Phare00.gao = 0x100030AF
+network n_traptrap_safe_point = "waylink_NET_Safe_Phare00.gao";  // waylink_NET_Safe_Phare00.gao = 0x100030A7

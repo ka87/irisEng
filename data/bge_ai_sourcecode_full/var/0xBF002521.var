@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+color des_c_color = 0x803E2E22;  // flags 0x0880
+vector des_v_offset = cvector(0.07, -0.3, -0.08);
+int des_i_nb_rayons = 32;
+float des_f_delai_apparition = 0.5;
+float des_f_small_length_min = 0.10000000149011612;
+float des_f_delai_disparition = 10.0;  // flags 0x06B4
+float des_f_small_length_max = 0.20000000298023224;  // flags 0x0880
+object des_o_snap_actor = "Cine_OBJ_Eclairage_TV.gao";  // Cine_OBJ_Eclairage_TV.gao = 0xBF00240C
+float des_f_small_width_min = 0.10000000149011612;  // flags 0x0800
+float des_f_small_width_max = 0.20000000298023224;
+float des_f_big_length_min = 0.20000000298023224;  // flags 0x0080
+float des_f_big_width_min = 0.10000000149011612;  // flags 0x06B4
+float des_f_big_length_max = 0.4000000059604645;  // flags 0x0880
+float des_f_big_width_max = 0.20000000298023224;

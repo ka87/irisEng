@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object ao_aircraft[30] = ("PNJ_Aircraft_chalut_02.gao", "PNJ_Aircraft_chalut_04.gao", "PNJ_Aircraft_Gros_home_02.gao", "PNJ_Aircraft_chalut_01.gao", "PNJ_Aircraft_Gros_home_01.gao", "PNJ_Aircraft_Moyen_home_01.gao", "PNJ_Aircraft_Gros_ilot_01.gao", "PNJ_Aircraft_Gros_ilot_02.gao", "PNJ_Aircraft_chalut_03.gao", "PNJ_Aircraft_Gros_ilot_03.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Aircraft_chalut_02.gao = 0x3D001A6F; PNJ_Aircraft_chalut_04.gao = 0x3D001A6A; PNJ_Aircraft_Gros_home_02.gao = 0x3D001A5B; PNJ_Aircraft_chalut_01.gao = 0x3D001A56; PNJ_Aircraft_Gros_home_01.gao = 0x3D001A38; PNJ_Aircraft_Moyen_home_01.gao = 0x3D001A51; PNJ_Aircraft_Gros_ilot_01.gao = 0x3D001A96; PNJ_Aircraft_Gros_ilot_02.gao = 0x3D001A91; PNJ_Aircraft_chalut_03.gao = 0x3D001A81; PNJ_Aircraft_Gros_ilot_03.gao = 0x3D001A8B

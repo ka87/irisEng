@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_temp;
+object to_camera;
+
+tv_pos = @o_main_ar_D OBJ_PosGet();
+tv_pos += @o_main_ar_D OBJ_BankingGet() * 2.0;
+tv_pos -= @o_main_ar_D OBJ_HorizonGet() * 0.5;
+if (OBJ_CapaTest(8))
+{
+    to_camera = VIEW_GetObject(0);
+    @o_peyj OBJ_BankingGeneralSet(@o_main_ar_D OBJ_SightGet(), -@o_main_ar_D OBJ_HorizonGet());
+    @o_peyj OBJ_PosSet(tv_pos);
+    tv_temp = @to_camera OBJ_PosGet() - tv_pos;
+    if (!@"GST_Global.gao" o_acteur_cine_actif)  // GST_Global.gao = 0x710047BC
+    {
+        @o_peyj OBJ_FlagInvisibleSet(1);
+    }
+    else
+    {
+        @o_peyj OBJ_FlagInvisibleSet(0);
+    }
+    if (GFX_Halo_Peyj == -1)
+    {
+        GFX_Halo_Peyj = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo_Peyj, 4, 1);
+        GFX_MaterialSet(GFX_Halo_Peyj, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Halo_Peyj, 21100, 8);
+        GFX_Setf(GFX_Halo_Peyj, 21002, 3.0);
+        GFX_Seti(GFX_Halo_Peyj, 21103, 1);
+        GFX_Seti(GFX_Halo_Peyj, 21102, 0);
+        GFX_Seti(GFX_Halo_Peyj, 21101, 15239746);
+        GFX_Setf(GFX_Halo_Peyj, 21005, 0.3);
+        f_halo_size = 0;
+    }
+    GFX_Setf(GFX_Halo_Peyj, 21000, 2.0 + MATH_RandFloat(1.0, 2.0));
+    tv_pos -= @o_main_ar_D OBJ_HorizonGet();
+    GFX_Setv(GFX_Halo_Peyj, 21200, tv_pos);
+    if (GFX_Halo_Peyj2 == -1)
+    {
+        GFX_Halo_Peyj2 = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo_Peyj2, 4, 1);
+        GFX_MaterialSet(GFX_Halo_Peyj2, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Halo_Peyj2, 21100, 8);
+        GFX_Setf(GFX_Halo_Peyj2, 21002, 3.0);
+        GFX_Seti(GFX_Halo_Peyj2, 21103, 1);
+        GFX_Seti(GFX_Halo_Peyj2, 21102, 0);
+        GFX_Seti(GFX_Halo_Peyj2, 21101, 16777215);
+        GFX_Setf(GFX_Halo_Peyj2, 21005, 0.3);
+    }
+    GFX_Setf(GFX_Halo_Peyj2, 21000, 1.75);
+    GFX_Setv(GFX_Halo_Peyj2, 21200, tv_pos + (@o_main_ar_D OBJ_HorizonGet() * 0.7));
+}
+AI_Execute("Jade_Sister_JS_exec_GFX_Capture_Peyj");   // Jade_Sister_JS_exec_GFX_Capture_Peyj; Jade_Sister_JS_exec_GFX_Capture_Peyj = 0x720060F4

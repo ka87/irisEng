@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object acteur_a_detecter = "_PJ_Militaire.gao";  // flags 0x5F72; _PJ_Militaire.gao = 0x7100596B
+object object_a_activer1 = "LD_E_ZFA_WP_FEU01.gao";  // flags 0x0006; LD_E_ZFA_WP_FEU01.gao = 0x020058A4
+object object_a_activer2 = "LD_E_ZFA_WP_FEU02.gao";  // flags 0x5F69; LD_E_ZFA_WP_FEU02.gao = 0x020058A7
+object object_a_activer3 = "LD_E_ZFA_WP_FEU03.gao";  // flags 0x7478; LD_E_ZFA_WP_FEU03.gao = 0x020058AA
+object o_BV_a_qui = "LD_E_EVT_Flammes_Actives_INACTIVE.gao";  // LD_E_EVT_Flammes_Actives_INACTIVE.gao = 0x02005970

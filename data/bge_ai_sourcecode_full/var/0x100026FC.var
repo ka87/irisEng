@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+private float f_scale_coef = 1.149999976158142;  // flags 0x0005
+save private int des_i_etage = 100;  // flags 0x0019
+save private int I_Speak = 1;  // flags 0x001F
+reinit private float f_distance_trop_loin = 4.0;  // flags 0x0025
+reinit private text at_questionsReponses[20][2] = (text(3489672734, 31), text(3489672734, 32), text(3489672734, 33), text(3489672734, 34), text(3489672734, 35), text(3489672734, 36), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x002F
+save reinit private int i_occupation_type[30] = (0, 4, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0035
+save reinit private int des_i_animaux = 46;  // flags 0x003B
+saveal private int i_action_trot = 1;  // flags 0x0041
+saveal private int SF_plage_reserve = 2355;  // flags 0x0047
+saveal int ai_conditions[20][4] = (12138, 0, 0, 0, 2138, 12033, 0, 0, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+saveal reinit int ai_grisage[20] = (419, 421, 423, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0064
+saveal reinit float f_speed_coef = 75.0;  // flags 0x006A
+saveal reinit private network n_occupation_network = "waylink_Unnamed31.gao";  // flags 0x0073; waylink_Unnamed31.gao = 0x10002C23
+saveal reinit private float f_distance_trop_proche = 2.0;  // flags 0x0079
+object o_occupation_pos[30] = ("NET_Occ_Dodo_Phare_Kip.gao", "NET_Occ_MangerOFrigo.gao", "NET_Occ_Att_Yoa2.gao", "NET_Occ_Att_Radio_01.gao", "NET_Occ_Dodo_Phare_Kip.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0080; NET_Occ_Dodo_Phare_Kip.gao = 0x10002B9B; NET_Occ_MangerOFrigo.gao = 0x10002F37; NET_Occ_Att_Yoa2.gao = 0x26003276; NET_Occ_Att_Radio_01.gao = 0x10002F3B
+float f_occupation_hour[30] = (6.699999809265137, 10.0, 15.0, 19.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x0088
+text at_question_reponse_OK[2] = (text(3489672734, 12), text(1224836942, 27));

@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object o_open_max = "porte_indy_haut.gao";  // flags 0x6863; porte_indy_haut.gao = 0x10007071
+object o_close_max = "porte_indy_bas.gao";  // flags 0x7561; porte_indy_bas.gao = 0x10007072
+float f_epaisseur_porte = 1.2999999523162842;  // flags 0x6163
+saveal reinit int interdire_separation_equipe;  // flags 0x0072
+saveal reinit int i_sound_BR = 1;  // flags 0x006E
+int type_de_fonctionnement = 2;  // flags 0x7275
+object o_halo_simple = "SFX_01_12_clignotent01.gao";  // flags 0x7265; SFX_01_12_clignotent01.gao = 0xB7000749
+int paf_pendant_fermeture = 1;  // flags 0x7570
+object Capa_qui_me_commande1 = "Porte_Indy_Inter.gao";  // flags 0x6569; Porte_Indy_Inter.gao = 0x10005BB2
+saveal reinit float f_gravity_close_max = 0.5;  // flags 0x006E
+int ne_touche_pas_aux_colmaps = 1;  // flags 0x7565
+int i_nbr_track_ouverture = 2;  // flags 0x6C6C
+int snd_le_son_douverture_boucle = 1;  // flags 0x5F69
+float f_coef_volume = 2.0;  // flags 0x6C61
+object o_halo_simple_supl[3] = ("SFX_01_12_clignotent02.gao", "SFX_01_12_clignotent03.gao", "SFX_01_12_clignotent04.gao");  // SFX_01_12_clignotent02.gao = 0xB700074E; SFX_01_12_clignotent03.gao = 0xB7000751; SFX_01_12_clignotent04.gao = 0xB7000754

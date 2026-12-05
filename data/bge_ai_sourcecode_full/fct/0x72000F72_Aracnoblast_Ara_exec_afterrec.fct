@@ -1,0 +1,166 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_fin_laser_pos;
+vector tv_my_pos;
+vector tv_pos;
+float tf_length;
+float tf_coef;
+object to_object;
+message tm_msg;
+
+if (ACT_ActionGet() == 1 && (!ACT_ActionIsTransition() && i_current_mode != 6))
+{
+    tv_my_pos = OBJ_PosGet();
+    if (i_link_capa & 32768)
+    {
+        tv_pos = @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet();
+        tv_pos += MATH_VecDotProduct(tv_my_pos - tv_pos, v_my_axe) * v_my_axe;
+        tv_my_pos.z = tv_pos.z + 100;
+    }
+    else
+    {
+        tv_my_pos.z = MATH_FloatBlend(tv_my_pos.z, f_ground_Z, 6 * TIME_GetDt());
+    }
+    OBJ_PosSet(tv_my_pos);
+}
+if (@"_PJ_Aircraft.gao" OBJ_CapaTest(4096))  // _PJ_Aircraft.gao = 0x7100BBDC
+{
+    f_time_aircraft_ground_col = TIME_Get();
+}
+if (i_flag_shoot && (MATH_AbsFloat(f_largeur_dist) < des_f_largeur_max + 10 && !TIME_Elapsed(f_time_aircraft_ground_col, 2)))
+{
+    if (GFX_Halo_origine == -1)
+    {
+        SND_RequestPlay(5, -1);
+        GFX_Halo_origine = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo_origine, 4, 1);
+        GFX_MaterialSet(GFX_Halo_origine, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_Halo_origine, 21002, 0);
+        GFX_Seti(GFX_Halo_origine, 21103, 1);
+        GFX_Setf(GFX_Halo_origine, 21004, 0);
+        GFX_Seti(GFX_Halo_origine, 21101, des_c_ho_color);
+        GFX_Setv(GFX_Halo_origine, 21201, -cvector(0, 0, 1));
+    }
+    f_ho_size = MATH_FloatBlend(f_ho_size, des_f_ho_size, 6 * TIME_GetDt());
+    GFX_Setf(GFX_Halo_origine, 21000, f_ho_size);
+    GFX_Setv(GFX_Halo_origine, 21200, @o_laser OBJ_PosGet() + cvector(0, 0, -6));
+    if (TIME_Elapsed(f_time_shoot, 0.75))
+    {
+        SND_PlayLooped(i_snd_arac_laser_loop);
+        if (GFX_spark == -1)
+        {
+            GFX_spark = GFX_Add(9);
+            GFX_FlagSet(GFX_spark, 0, 1);
+            GFX_FlagSet(GFX_spark, 2, 1);
+            GFX_MaterialSet(GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(GFX_spark, 9000, 1.570796);  // gold's constant; pi/2 rounded, not the nearest float
+            GFX_Setf(GFX_spark, 9001, des_f_speed_min);
+            GFX_Setf(GFX_spark, 9002, des_f_speed_max);
+            GFX_Setf(GFX_spark, 9003, des_f_friction);
+            GFX_Setf(GFX_spark, 9004, des_f_epaisseur);
+            GFX_Setf(GFX_spark, 9005, des_f_life_time_min);
+            GFX_Setf(GFX_spark, 9006, des_f_life_time_max);
+            GFX_Setf(GFX_spark, 9007, des_f_length_multiplifier);
+            GFX_Setf(GFX_spark, 9008, des_f_generation_period);
+            GFX_Seti(GFX_spark, 9100, des_i_nb);
+            GFX_Seti(GFX_spark, 9102, 0);
+            GFX_Setv(GFX_spark, 9202, des_v_gravity);
+            GFX_Seti(GFX_spark, 9101, des_c_color);
+        }
+        if (GFX_Halo_impact == -1)
+        {
+            GFX_Halo_impact = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo_impact, 4, 1);
+            GFX_MaterialSet(GFX_Halo_impact, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(GFX_Halo_impact, 21002, 0);
+            GFX_Setf(GFX_Halo_impact, 21004, 6);
+            GFX_Seti(GFX_Halo_impact, 21101, des_c_hi_color);
+            GFX_Setv(GFX_Halo_impact, 21201, cvector(0, 0, 1));
+        }
+        f_hi_size = MATH_FloatBlend(f_hi_size, des_f_hi_size, 6.0 * TIME_GetDt());
+        GFX_Setf(GFX_Halo_impact, 21000, f_hi_size);
+        tf_coef = 1;
+        f_morph_progression = 2.5;
+    }
+    else
+    {
+        tf_coef = (TIME_Get() - f_time_shoot) / 0.75;
+        f_morph_progression = tf_coef * 2.5;
+    }
+    to_object = COL_RayObject_Dist(@o_laser OBJ_PosGet(), -cvector(0, 0, 1), 200, -1, 0, 0, 2);
+    if (to_object)
+    {
+        tv_fin_laser_pos = COL_RayObject_PosGet();
+        v_normale_sol = COL_RayObject_NormalGet();
+        tf_length = MATH_VecDistance(tv_fin_laser_pos, @o_laser OBJ_PosGet());
+        f_morph_factor = tf_length / 19;
+    }
+    else
+    {
+        tv_fin_laser_pos = @o_laser OBJ_PosGet();
+        tv_fin_laser_pos -= cvector(0, 0, 1) * (f_morph_factor * 19);
+    }
+    if (OBJ_SqrDistHorz(des_o_aircraft) < des_f_taille_du_paf_rayon && @des_o_aircraft OBJ_PosGet().z > tv_fin_laser_pos.z - 10)
+    {
+        if (TIME_Elapsed(f_time_paf, 0.5) && TIME_Elapsed(f_time_shoot, 0.2))
+        {
+            f_time_paf = TIME_Get();
+            tm_msg.msg_id = 37;
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_gao = 0;
+            tm_msg.msg_int1 = 5 + 131072 + 32;
+            tm_msg.msg_int2 = 0;
+            tm_msg.msg_vec1 = v_my_axe;
+            tm_msg.msg_vec2 = OBJ_PosGet();
+            tm_msg.msg_float1 = 20;
+            tm_msg.msg_float2 = 1000;
+            @des_o_aircraft MSG_Send(tm_msg);
+            i_flag_play_paf_sound = 1;
+        }
+    }
+    GFX_Setv(GFX_Halo_impact, 21200, tv_fin_laser_pos + cvector(0, 0, 0.5));
+    GFX_Setv(GFX_spark, 9200, tv_fin_laser_pos);
+    GFX_Setv(GFX_spark, 9201, v_normale_sol);
+    SND_InstPosUpdate(i_snd_arac_laser_loop, tv_fin_laser_pos);
+    @des_o_sfx_tir OBJ_PosSet(@o_laser OBJ_PosGet() - cvector(0, 0, 1));
+    @des_o_sfx_tir OBJ_BankingGeneralSet(-cvector(0, 0, 1), OBJ_SightGet());
+}
+else
+{
+    if (f_morph_progression)
+    {
+        f_morph_progression += TIME_GetDt();
+        if (f_morph_progression >= 4)
+        {
+            f_morph_progression = 0;
+        }
+    }
+    if (GFX_spark != -1)
+    {
+        GFX_Del(GFX_spark);
+        GFX_spark = -1;
+    }
+    if (GFX_Halo_origine != -1)
+    {
+        SND_Stop(i_snd_arac_laser_loop);
+        f_ho_size = 0.0;
+        GFX_Del(GFX_Halo_origine);
+        GFX_Halo_origine = -1;
+    }
+    if (GFX_Halo_impact != -1)
+    {
+        GFX_Setf(GFX_Halo_impact, 21000, f_hi_size);
+        GFX_Seti(GFX_Halo_impact, 21004, f_hi_size);
+        f_hi_size -= TIME_GetDt() * (des_f_hi_size * 2.0);
+        if (f_hi_size < 0.0)
+        {
+            f_hi_size = 0.0;
+            GFX_Del(GFX_Halo_impact);
+            GFX_Halo_impact = -1;
+        }
+    }
+}
+@des_o_sfx_tir OBJ_MorphProgSet(0, f_morph_progression);
+@des_o_sfx_tir OBJ_MorphFactorSet(0, f_morph_factor);

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x655F
+int paf_pendant_fermeture = 1;  // flags 0x6F69
+int SF_qui_me_commande = 23;  // flags 0x5F79
+object Capa_qui_me_commande1 = "OBJ_Interrupteur_laser_2.gao";  // flags 0x6E65; OBJ_Interrupteur_laser_2.gao = 0xC100E165
+int i_nbr_track_ouverture = 2;

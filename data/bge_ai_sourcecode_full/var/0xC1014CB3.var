@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x6974
+int type_de_fonctionnement = 1;  // flags 0x05BA
+object Capa_qui_me_commande1 = "LD_OBJ_prisminit.gao";  // flags 0x745F; LD_OBJ_prisminit.gao = 0xC1013A07
+int ne_touche_pas_aux_colmaps = 1;
+int i_nbr_track_ouverture = 1;

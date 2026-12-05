@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 2 3 1
+
+int des_use_initial_offset = 1;  // flags 0x000A
+object des_acteur;  // flags 0x0008
+private vector v_offset;  // flags 0x0009
+
+function track2 = "snap_on_actor_soa_init";  // snap_on_actor_soa_init = 0x71005C75

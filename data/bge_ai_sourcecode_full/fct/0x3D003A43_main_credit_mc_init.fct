@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int temp_int;
+
+WOR_BackColSet(0, 0x555736);
+for (temp_int = 0; temp_int < 20; temp_int++)
+{
+    GSP_Set_After_Effct(temp_int, 0, 0, 0);
+}
+GSP_Set_After_Effct(8, 0, 0, 0.5);
+GSP_Set_After_Effct(9, 0, 0, 0.5);
+GSP_Set_After_Effct(7, 1, 0, 0.25);
+GSP_Set_After_Effct(14, 1, 0, des_f_Nearblur);
+GSP_Set_After_Effct(1, 0, 0, 0);
+@"univers.oin" i_INV_OptionsFlags |= 0x20000;  // univers.oin = 0x71003FF9
+SND_EnableMute(3, 0);
+SND_EnableMute(0, 0);
+SND_EnableMute(10, 0);
+SND_EnableMute(11, 0);
+SND_TrackSeti(1020, 2, 0);
+SND_TrackSetf(1020, 3, 1.0);
+SND_TrackSeti(1040, 2, 0);
+SND_TrackSetf(1040, 3, 1.0);
+SND_Seti(7, 0);
+SND_Seti(8, 0);
+SND_Seti(10, 1);
+GFX_Del(10);
+temp_int = GFX_AddSorted(11, 10);
+GFX_FlagSet(temp_int, 0, 1);
+GFX_FlagSet(temp_int, 2, 1);
+GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(temp_int, 11100, 0xFF000000);
+GFX_Seti(temp_int, 11101, 0);
+GFX_Setf(temp_int, 11000, 0);
+GFX_Setf(temp_int, 11001, 1.0);
+GFX_Setf(temp_int, 11002, 12.0);
+GFX_Setf(temp_int, 11003, 0);
+GFX_Setf(temp_int, 11004, 0);
+@o_camera VIEW_AssignObject(0);
+@o_camera OBJ_PosSet(@o_cur_wp OBJ_PosGet());
+VIEW_FocaleSet(0, 1.0);
+GFX_AddSorted(17, 35);
+GFX_FlagSet(35, 0, 1);
+GFX_FlagSet(35, 2, 1);
+OBJ_TextEffectSeti(1, -2, 5);
+OBJ_TextEffectSeti(2, -2, 5);
+OBJ_TextSet(0, o_first_page t+ des_i_my_page);
+OBJ_TextFlagSet(0, 21);
+OBJ_TextPivotSet(0, des_v_pos_page);
+OBJ_TextSizeSet(0, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextAlign(0, 0, -1, 0);
+OBJ_TextAlign(0, 0, -1, 2);
+i_eff_app = OBJ_TextEffectAdd(4, 0, 0, -1);
+OBJ_TextEffectSeti(i_eff_app, 400, 0);
+OBJ_TextEffectSeti(i_eff_app, 401, 0xFFFFFFFF);
+OBJ_TextEffectSetf(i_eff_app, 450, 1.0);
+f_time_app = TIME_Get();
+TIME_Wait(3.0);
+if (@"univers.oin" i_show_credits)  // univers.oin = 0x71003FF9
+{
+}
+AI_TrackCurChangeNow("main_credit_mc_loop");  // main_credit_mc_loop = 0x3D003A44

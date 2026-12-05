@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_capa_actor = "LD_Detect_Sally_Alarm.gao";  // LD_Detect_Sally_Alarm.gao = 0x83000C0C
+int des_snap_sally_Z;
+float des_oscillation = 2.0;
+object des_o_borne_Z_min = "WP_Tourelle_Mini.gao";  // WP_Tourelle_Mini.gao = 0x100073D6
+object des_o_borne_Z_max = "WP_Tourelle_Maxi.gao";  // WP_Tourelle_Maxi.gao = 0x100073D7
+float des_delai_activation = 0.5;
+object des_o_laser = "DUP_Gardien_Laser@b968818.gao";  // DUP_Gardien_Laser@b968818.gao = 0x83000FCB
+float des_zoom = 0.11999999731779099;
+float des_oscillation_speed = 0.5;

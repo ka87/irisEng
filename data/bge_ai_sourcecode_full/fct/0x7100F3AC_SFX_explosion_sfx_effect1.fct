@@ -1,0 +1,45 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_multi_coeff;
+
+tf_multi_coeff = f_size_coef * OoSpeedcoef;
+GFX = GFX_Add(13);
+GFX_Seti(GFX, 13100, 5);
+GFX_Seti(GFX, 13106, 5);
+GFX_MaterialSet(GFX, o_sfx_explode, -1);
+GFX_Seti(GFX, 13101, 0);
+GFX_Setv(GFX, 13200, FFR + pos_alea);
+GFX_Seti(GFX, 13103, 0xFFFFFFFF);
+GFX_Seti(GFX, 13104, table_color[0]);
+GFX_Seti(GFX, 13105, 0);
+GFX_Seti(GFX, 13107, 1);
+GFX_Setf(GFX, 13000, 0.15 * tf_multi_coeff);
+GFX_Setf(GFX, 13001, 0.2 * tf_multi_coeff);
+GFX_Setf(GFX, 13002, OoSpeedcoef * 0.03);
+GFX_Setf(GFX, 13003, f_speed_coef * 0.7);
+GFX_Setf(GFX, 13004, f_speed_coef * 2.3);
+GFX_Setf(GFX, 13005, f_size_coef * 0.02);
+GFX_Setf(GFX, 13006, f_size_coef * 0.022);
+GFX_Setf(GFX, 13007, OoSpeedcoef * 0.02 * OoSpeedcoef);
+GFX_Setf(GFX, 13008, f_speed_coef * 0.004);
+GFX_Setf(GFX, 13009, 0.0 * tf_multi_coeff);
+GFX_Setf(GFX, 13010, 0.5 * tf_multi_coeff);
+if (!MATH_VecNull(v_vecteur))
+{
+    GFX_Setv(GFX, 13201, v_vecteur * tf_multi_coeff);
+    GFX_Setv(GFX, 13202, v_vecteur * tf_multi_coeff);
+}
+else
+{
+    GFX_Setv(GFX, 13201, cvector(1, 1, 1.2));
+    GFX_Setv(GFX, 13202, cvector(-1, -1, 0.0));
+}
+GFX_Setv(GFX, 13203, OoSpeedcoef * cvector(0.04, 0.04, 0.03));
+GFX_Setv(GFX, 13204, OoSpeedcoef * cvector(0.0, 0, 0));
+GFX_Setv(GFX, 13205, OoSpeedcoef * cvector(0, 0, 0.4));
+GFX_Setv(GFX, 13206, OoSpeedcoef * cvector(0.0, 0, 0.02));
+GFX_FlagSet(GFX, 0, 1);
+GFX_FlagSet(GFX, 2, 1);
+GFX_Setf(GFX, 13012, 3);

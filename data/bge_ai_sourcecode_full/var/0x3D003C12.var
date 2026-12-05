@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+vector des_v_sight = cvector(0.0, 0.0, 0.001);
+optim int des_i_mode = 1;
+object des_o_actor_sight = "CAM_EcranTgt.gao";  // CAM_EcranTgt.gao = 0x3D003C14
+int des_i_cut_enter = 1;

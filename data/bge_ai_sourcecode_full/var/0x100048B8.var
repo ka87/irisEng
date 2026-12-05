@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_mine_infinie = 2;
+float des_f_speed = 50.0;
+int des_visuel = 2;
+int des_puissance = 3;
+float des_f_rotation_speed = 50.0;
+int des_SF_ID = 2212;

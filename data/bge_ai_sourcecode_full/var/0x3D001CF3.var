@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 51 model variable(s)
+
+// declaration order: 46 2 34 29 47 3 22 10 35 4 1 30 31 11 38 7 39 5 23 32 6 40 41 49 15 16 12 24 17 50 42 13 18 25 26 33 8 43 27 19 48 14 20 9 28 44 36 37 51 45 21
+
+object des_o_obj_cam;
+float des_f_freq_super = 5.0;
+float des_f_freq_spec = 5.0;
+object o_disable_FX_SuperAction_Sall;  // flags 0x0008
+private float f_debut_plan;  // flags 0x0009
+private float f_debut_plan_spec;  // flags 0x0009
+private float f_debut_plan_super;  // flags 0x0009
+private int i_cancel_plan;  // flags 0x0009
+private int i_plan_en_cours;  // flags 0x0009
+private int i_demarrage_plan;  // flags 0x0009
+private object o_perso_qui_fight;  // flags 0x0009
+private vector v_sight_sortie;  // flags 0x0009
+private float f_duree_plan;  // flags 0x0009
+private float f_ralentit_plan;  // flags 0x0009
+private int i_next_plan;  // flags 0x0009
+private int i_next_plan_super;  // flags 0x0009
+private int i_attend_super_action;  // flags 0x0009
+private int i_attend_mode_5;
+private int i_att_fin_snap;
+private float f_ancien_ralentit;
+private int i_nb_evil;  // flags 0x0009
+private int i_cur_evil;  // flags 0x0009
+private vector v_pos_check;
+private int i_res_check;
+private float f_rotation_speed;
+private object o_rotation_cible;
+private float f_dist_speed;
+private float f_matrix_joy;
+private int i_mode_spara;
+private float f_time_start;
+private float f_z_speed;
+private vector v_sight_speed;
+private vector v_sight_camera;
+private vector v_cam_pos_target;
+int i_tuto_souleveetlance;  // flags 0x0002
+private int i_retour_simple;
+private vector v_joy;
+private float f_time_init_matrix;
+private float f_snd_ref;
+private float f_start_mode;
+private vector v_position_camera;
+private vector v_lim_inf_camera;
+private vector v_lim_sup_camera;
+private float f_blend_rotation_camera;
+private float f_blend_retard_camera;
+private vector v_position_camera_ini;
+private vector v_sight_camera_ini;
+private vector v_position_camera_current;
+private vector v_sight_camera_current;
+private float f_mus_ref;
+private float f_mus_ref_ref;
+
+function track0 = "cam_fight_manager_cfm_init";  // cam_fight_manager_cfm_init = 0x3D001CF8

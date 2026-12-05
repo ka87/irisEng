@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+tv_pos = @o_body OBJ_PosGet();
+tv_pos -= @o_body OBJ_BankingGet() * 0.22;
+tv_pos -= @o_body OBJ_SightGet() * 0.08;
+GFX_Setv(GFX_Halo_4, 21200, tv_pos);

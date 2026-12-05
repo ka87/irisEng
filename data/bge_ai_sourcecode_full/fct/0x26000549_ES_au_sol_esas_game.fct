@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+object to_bp;
+int ti_allowed;
+int ti_SF;
+
+if (COL_BVObjectObject(des_o_perso_detect))
+{
+    if (SF_validation > 0)
+    {
+        if (SF_validation >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_validation - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_validation);
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!SF_validation || (SF_validation && ti_SF))
+    {
+        if (f_mode_game_distance_active > OBJ_SqrDistHorz(des_o_perso_detect))
+        {
+            if (!(@"_PJ_Sally.gao" OBJ_FlagsStatusGet() & 1))  // _PJ_Sally.gao = 0x71003F5A
+            {
+                ti_allowed = 0;
+            }
+            else
+            {
+                if (@"_PJ_Sally.gao" current_pm_mode == 20 >> 8 || @"_PJ_Sally.gao" current_pm_priority < 20 & 255)  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    ti_allowed = 1;
+                }
+                else
+                {
+                    ti_allowed = 0;
+                }
+            }
+            if (ti_allowed && 21.0 > @"GST_Board_panel.gao" i_sally_priority)  // GST_Board_panel.gao = 0x6C00AD97
+            {
+                @"GST_Board_panel.gao" o_sally_contextuel = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" i_sally_priority = 21.0;  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" i_sally_action = 4;  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" v_sally_offset = cvector(0, 0, 0);  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+            }
+            i_objet_mdisk_map = des_vers_map_numero;
+        }
+    }
+    if (i_reflex_prio_contextuel == 21)
+    {
+        tm_msg.msg_id = 7;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = 1;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_float1 = 0;
+        tm_msg.msg_float2 = 0;
+        tm_msg.msg_vec1 = cvector(0, 0, 0);
+        tm_msg.msg_vec2 = cvector(0, 0, 0);
+        @des_o_perso_detect MSG_Send(tm_msg);
+        @"GST_Global.gao" i_freeze_joy = 1;  // GST_Global.gao = 0x710047BC
+        AI_TrackCurStop();
+    }
+}

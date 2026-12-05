@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_actor_capa)
+{
+    des_o_actor_capa = OBJ_Me();
+}
+des_f_angle *= 0.017453;  // gold's constant; pi/180 rounded, not the nearest float
+i_flag_ON = 1;
+f_time = TIME_Get();
+f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+if (!des_o_object_pos)
+{
+    des_o_object_pos = OBJ_Me();
+}
+if (des_i_object_canal != -1)
+{
+    o_object_pos = @des_o_object_pos ANI_CanalObjectGet(des_i_object_canal);
+}
+else
+{
+    o_object_pos = des_o_object_pos;
+}
+if (OBJ_FlagsIdentityTest(32768))
+{
+    AI_TrackChange(1, "SFX_Etincelles_SFX_Etincelles_comportement");  // SFX_Etincelles_SFX_Etincelles_comportement = 0x72000BBF
+    AI_TrackCurChangeNow("SFX_Etincelles_SFX_Etincelles_reflex");  // SFX_Etincelles_SFX_Etincelles_reflex = 0x72001516
+}
+else
+{
+    AI_TrackCurChangeNow("SFX_Etincelles_SFX_Etincelles_comportement");
+}

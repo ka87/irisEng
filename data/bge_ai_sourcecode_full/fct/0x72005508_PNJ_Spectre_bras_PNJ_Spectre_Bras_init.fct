@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_nb_spectre_hs;
+int ti_flag_bras_ok;
+object to_obj;
+
+OBJ_FlagInvisibleSet(1);
+for (ti_i = 0; ti_i < 5; ti_i++)
+{
+    GFX_Halo[ti_i] = -1;
+}
+for (ti_i = 0; ti_i < des_i_numbones; ti_i++)
+{
+    ao_obj[ti_i] = ANI_CanalObjectGet(ti_i);
+}
+f_time_start = 0.0;
+if (des_bras == -1)
+{
+    o_bras = @des_papa ANI_CanalObjectGet(13);
+    o_avant_bras = @des_papa ANI_CanalObjectGet(15);
+    o_main = @des_papa ANI_CanalObjectGet(50);
+}
+else
+{
+    o_bras = @des_papa ANI_CanalObjectGet(14);
+    o_avant_bras = @des_papa ANI_CanalObjectGet(16);
+    o_main = @des_papa ANI_CanalObjectGet(51);
+}
+o_gmat_gao = ANI_CanalObjectGet(0);
+AI_CBAdd(des_papa, 3, "PNJ_Spectre_bras_PNJ_Spectre_Bras_afterblend_init");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_afterblend_init = 0x72005509
+AI_CBAdd(OBJ_Me(), 0, "PNJ_Spectre_bras_PNJ_Spectre_Bras_exec_before_display");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_exec_before_display = 0x72005572
+AI_CBAdd(OBJ_Me(), 1, "PNJ_Spectre_bras_PNJ_Spectre_Bras_exec_after_display");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_exec_after_display = 0x72005571
+AI_TrackCurChangeNow("PNJ_Spectre_bras_PNJ_Spectre_Bras_reflex");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_reflex = 0x720056C8

@@ -1,0 +1,57 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flags;
+vector tv_pos;
+object to_module_tete;
+float tf_speed;
+
+if (OBJ_HasBeenKilled(des_o_acteur_suividesyeux))
+{
+    des_o_acteur_suividesyeux = 0;
+}
+tf_speed = des_f_RT_vitesse_de_rotation;
+if (des_f_RT_vitesse_de_rotation < 1.0)
+{
+    tf_speed *= TIME_GetDt() * 20.0;
+}
+if (des_o_acteur_suividesyeux && ACT_CustomBitTest(4))
+{
+    if (des_i_RT_flags & 65536)
+    {
+        ti_flags = des_i_RT_flags & ~65536;
+        to_module_tete = @des_o_acteur_suividesyeux ANI_CanalObjectGet(0);
+        if (to_module_tete)
+        {
+            if (des_v_hauteur_cible.z > 10000.0)
+            {
+                des_v_hauteur_cible.z -= 10000.0;
+                tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+            }
+            else
+            {
+                tv_pos = @to_module_tete OBJ_PosGet() + cvector(0, 0, 0.25);
+                if (des_o_acteur_suividesyeux != OBJ_Me())
+                {
+                    des_v_hauteur_cible = cvector(0, 0, 0);
+                }
+            }
+        }
+        else
+        {
+            tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+        }
+    }
+    else
+    {
+        ti_flags = des_i_RT_flags;
+        tv_pos = @des_o_acteur_suividesyeux OBJ_PosGet();
+    }
+    OBJ_EyeFollow(tv_pos + des_v_hauteur_cible, MATH_FloatLimit(tf_speed, 0.0, 1.0), des_i_type_acteur + ti_flags);
+}
+else
+{
+    ti_flags = des_i_RT_flags & ~65536;
+    OBJ_EyeFollow(cvector(0, 0, 0), MATH_FloatLimit(tf_speed, 0.0, 1.0), des_i_type_acteur + ti_flags);
+}

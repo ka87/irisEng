@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+
+if (!MSG_GetCount())
+{
+    return;
+}
+msg = MSG_Get();
+if (msg.msg_id == 1)
+{
+    if (msg.msg_int1 > 0)
+    {
+        i_remanence_on = 1;
+        f_remanence_deb = msg.msg_float1;
+        f_remanence_fin = msg.msg_float2;
+        i_remanence_delay = msg.msg_int1;
+        f_remanence_cur = f_remanence_deb;
+    }
+    else
+    {
+        i_remanence_on = 0;
+    }
+}
+if (msg.msg_id == 2)
+{
+    if (msg.msg_int1 > 0)
+    {
+        i_Motion_blur_on = 1;
+        f_Motion_blur_deb = msg.msg_float1;
+        f_Motion_blur_fin = msg.msg_float2;
+        i_Motion_blur_delay = msg.msg_int1;
+        f_Motion_blur_cur = f_Motion_blur_deb;
+    }
+    else
+    {
+        i_Motion_blur_on = 0;
+    }
+}
+if (msg.msg_id == 3)
+{
+    if (msg.msg_float1 > 0 || msg.msg_float2 > 0)
+    {
+        i_Depth_Blur_on = 1;
+        f_Depth_Blur_cur_near = msg.msg_float1;
+        f_Depth_Blur_cur_far = msg.msg_float2;
+        i_Depth_Blur_type = msg.msg_int1;
+    }
+    else
+    {
+        i_Depth_Blur_on = 0;
+    }
+}
+if (msg.msg_id == 3)
+{
+    if (msg.msg_int1 > 0)
+    {
+        i_Screen_Smooth_on = 1;
+        f_Screen_Smooth_deb = msg.msg_float1;
+        f_Screen_Smooth_fin = msg.msg_float2;
+        i_Screen_Smooth_delay = msg.msg_int1;
+        f_Screen_Smooth_cur = f_Screen_Smooth_deb;
+    }
+    else
+    {
+        i_Screen_Smooth_on = 0;
+    }
+}

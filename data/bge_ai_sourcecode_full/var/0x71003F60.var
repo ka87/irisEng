@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+vector stress_sequence_vec[20] = (cvector(0.643, -0.761, 0.075), cvector(-0.5, -0.859, 0.243), cvector(-0.5, -0.859, 0.1), cvector(0.635, -0.48, 0.2), cvector(0.084, -0.969, 0.228), cvector(-0.611, -0.674, 0.413), cvector(0.0, -1.0, 0.0), cvector(0.209, -0.86, 0.465), cvector(-0.05, -0.877, 0.477), cvector(0.24, -0.938, 0.053), cvector(0.0, -1.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));  // flags 0x656A
+float stress_sequence_delay[20] = (1.2000000476837158, 0.6000000238418579, 1.7000000476837158, 1.5, 0.6000000238418579, 2.5, 3.0, 0.800000011920929, 1.899999976158142, 2.0, 6.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x6420
+color colora = 0x00713767;  // flags 0x6564
+color colorb = 0x002E3A71;

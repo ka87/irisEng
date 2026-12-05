@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(0x100))
+{
+    f_coeff = des_f_duree * TIME_GetDt();
+    if (!des_i_effetgeneral)
+    {
+        AI_CBAdd(des_o_actor_material, 0, "Material_modificator_Matmod_Fade_BD");  // Material_modificator_Matmod_Fade_BD = 0x3500BAF6
+        AI_CBAdd(des_o_actor_material, 1, "Material_modificator_Matmod_Fade_AD");  // Material_modificator_Matmod_Fade_AD = 0x3500BAF7
+        AI_TrackCurChangeNow("Material_modificator_Matmod_Fade_CB");  // Material_modificator_Matmod_Fade_CB = 0x3500BAFB
+    }
+    else
+    {
+        AI_TrackCurChangeNow("Material_modificator_Matmod_Fade");  // Material_modificator_Matmod_Fade = 0x3500B7C3
+    }
+}

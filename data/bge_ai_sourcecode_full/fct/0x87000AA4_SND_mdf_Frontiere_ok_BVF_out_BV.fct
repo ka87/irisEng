@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_state == 0)
+{
+    if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+    {
+        i_state = 1;
+    }
+}
+else
+{
+    if (i_state == 1)
+    {
+        if (!COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+        {
+            i_state = 0;
+            if (MATH_VecDotProduct(OBJ_SightGet(), @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet()) < 0)  // _PJ_Sally.gao = 0x71003F5A
+            {
+                AI_TrackCurChange("SND_mdf_Frontiere_ok_BVF_in_BV_cotevert");  // SND_mdf_Frontiere_ok_BVF_in_BV_cotevert = 0x87000AA1
+            }
+            else
+            {
+                AI_TrackCurChange("SND_mdf_Frontiere_ok_BVF_in_BV_pascotevert");  // SND_mdf_Frontiere_ok_BVF_in_BV_pascotevert = 0x87000AA2
+            }
+        }
+    }
+}

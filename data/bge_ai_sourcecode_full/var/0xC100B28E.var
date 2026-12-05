@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int i_Peyj_vala = 1;  // flags 0x3E00
+float f_time_attente = 600.0;  // flags 0x3E80
+int i_mode_de_deplacement = 1;  // flags 0x3EC0
+int i_Detect = 1;  // flags 0x3F00
+int i_Mili_vala = 1;  // flags 0x3F20
+object o_actor_a_detecter = "OBJ_cable1_generateur_WP.gao";  // flags 0x3F40; OBJ_cable1_generateur_WP.gao = 0xC10011F3
+object o_destinationVala[5] = ("ZONE_vala_cable1.gao", "ZONE_vala_cable1.gao", nobody, nobody, nobody);  // ZONE_vala_cable1.gao = 0xC100B28D

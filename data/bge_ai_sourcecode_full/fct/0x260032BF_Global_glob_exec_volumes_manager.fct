@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (o_micro)
+{
+    @o_micro SND_MicroPosSet();
+    o_micro = 0;
+}
+else
+{
+    @"_PJ_Sally.gao" SND_MicroPosSet();  // _PJ_Sally.gao = 0x71003F5A
+}
+if (@"univers.oin" i_engine_mode == 0)  // univers.oin = 0x71003FF9
+{
+    if (@"univers.oin" f_volume_infodesign[0] >= 0)
+    {
+        SND_SetGlobalVol(@"univers.oin" f_volume_infodesign[0]);
+        @"univers.oin" f_volume_infodesign[0] = -1;
+    }
+    else
+    {
+        SND_SetGlobalVol(@"univers.oin" f_volume_inventaire[0]);
+    }
+    SND_EnableMute(7, 1);
+    SND_EnableMute(8, 1);
+    if (@"univers.oin" f_volume_infodesign[1] >= 0)
+    {
+        SND_SetUpMute(7, @"univers.oin" f_volume_infodesign[1], 1);
+        SND_SetUpMute(8, @"univers.oin" f_volume_infodesign[1], 1);
+        @"univers.oin" f_volume_infodesign[1] = -1;
+    }
+    else
+    {
+        SND_SetUpMute(7, @"univers.oin" f_volume_inventaire[1], 1);
+        SND_SetUpMute(8, @"univers.oin" f_volume_inventaire[1], 1);
+    }
+    SND_EnableMute(9, 1);
+    if (@"univers.oin" f_volume_infodesign[2] >= 0)
+    {
+        SND_SetUpMute(9, @"univers.oin" f_volume_infodesign[2], 1);
+        @"univers.oin" f_volume_infodesign[2] = -1;
+    }
+    else
+    {
+        SND_SetUpMute(9, @"univers.oin" f_volume_inventaire[2], 1);
+    }
+}

@@ -1,0 +1,295 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 286 model variable(s)
+
+// declaration order: 198 222 241 35 121 122 271 249 1 90 36 242 139 73 123 272 177 250 17 37 56 74 38 160 199 124 18 178 243 140 125 57 39 58 19 20 91 110 141 200 59 223 201 161 149 111 21 162 60 202 244 2 150 92 203 126 151 163 127 224 142 22 179 128 180 75 251 93 164 273 94 76 40 181 204 3 41 205 206 112 42 43 95 44 4 61 113 77 23 274 129 225 96 62 130 275 252 226 253 5 182 254 152 114 24 255 227 183 276 184 97 185 98 63 245 131 153 78 207 277 278 186 64 256 257 165 45 99 228 25 26 246 100 166 167 79 115 6 65 279 208 258 101 209 280 229 116 143 80 27 28 187 7 132 81 102 46 103 210 281 104 247 154 82 29 144 155 66 67 47 105 259 188 211 48 282 212 117 168 156 133 134 189 230 8 106 30 49 283 135 157 260 231 213 50 136 9 83 51 214 52 232 215 10 68 216 145 169 233 31 190 84 284 285 261 53 146 191 170 248 262 217 69 263 192 218 70 11 85 219 264 265 234 107 12 32 235 236 193 237 171 238 220 172 194 33 108 54 118 286 71 195 158 266 13 14 119 55 86 173 267 34 72 120 137 15 138 147 239 159 268 174 87 240 175 88 148 221 89 269 196 176 270 197 109 16
+
+private object ao_listofobjects[10];  // flags 0x0009
+private int ai_listofbutton[10];  // flags 0x0009
+private int ai_listofpriority[10];  // flags 0x0009
+private int ai_action[10];  // flags 0x0009
+private object ao_listoftargets[10];  // flags 0x0009
+private object ao_targets[20];  // flags 0x0009
+private float af_targetsoffsets[20];  // flags 0x0009
+private object o_sally_contextuel;  // flags 0x0009
+private object o_sally_contextuel_old;  // flags 0x0009
+private float i_sally_priority;  // flags 0x0009
+private vector v_sally_offset;  // flags 0x0009
+private int i_sally_action;  // flags 0x0009
+private int i_sally_priority_old;  // flags 0x0009
+private int i_current_nb_of_object;  // flags 0x0009
+private int i_current_nb_of_target;  // flags 0x0009
+private int i_old_nb_of_object;  // flags 0x0009
+private object o_saut_object;
+private object o_saut_object_old;
+private int i_saut_prio;
+private int i_saut_action;
+private int i_objet_inventaire;  // flags 0x0009
+private int i_objet_inventaire_prec;  // flags 0x0009
+private int i_objet_inventaire_suiv;  // flags 0x0009
+private int i_objet_inventaire_prec_old;  // flags 0x0009
+private int i_objet_inventaire_suiv_old;  // flags 0x0009
+private int i_objet_inventaire_old;  // flags 0x0009
+private object o_principal_object;  // flags 0x0009
+private object o_contextuel_object;  // flags 0x0009
+private object o_contextuel_target;
+private int i_contextuel_prio;  // flags 0x0009
+private object o_use_object;  // flags 0x0009
+private object o_use_object_old;
+private int i_use_prio;  // flags 0x0009
+private int i_use_action;
+private float f_use_offset;  // flags 0x0009
+private int i_action_selected;  // flags 0x000B
+private object o_contextuel_saut_object;  // flags 0x0009
+private int i_current_mode;  // flags 0x0009
+private int i_old_mode;  // flags 0x0009
+private int i_init_look;  // flags 0x0009
+private int i_init_inventaire;  // flags 0x0009
+private int i_init_enterprise;  // flags 0x0009
+private int i_init_aircraft;  // flags 0x0009
+private function f_old_mode;  // flags 0x0009
+private int ai_ind_dialog_phr[5] = (-1, -1, -1, -1, -1);  // flags 0x0009
+private int i_ind_pointeur = -1;
+private vector v_fight_target_vision;  // flags 0x0009
+private int i_fight_index_NMI = -1;  // flags 0x0009
+private float f_fight_time_jauge_NMI;  // flags 0x0009
+private float f_fight_time_jauge_NMI_old;  // flags 0x0009
+private object o_evil_jauge;
+private object o_look_object;  // flags 0x0009
+private object o_look_object_old;
+private object ao_look_object_mission[10];  // flags 0x0009
+private int ai_look_validite_mission[20];  // flags 0x0009
+private int i_look_object_nb;  // flags 0x0009
+private vector v_look_jeter_destination;  // flags 0x0009
+private vector v_look_pos_center;
+private int i_look_aircraft;  // flags 0x0003
+private int i_look_enterprise;  // flags 0x0003
+private int i_look_aircraft_photo;  // flags 0x0003
+private int i_look_enterprise_photo;  // flags 0x0003
+private int i_look_info_on;  // flags 0x0003
+private int i_look_PhotoIndex;
+private int i_look_photo_border;
+private float f_look_time_flash;
+private float f_look_time_info;
+private int i_look_loading;  // flags 0x000B
+private vector v_look_before_inv;
+private int i_look_jauge_load_on;  // flags 0x0003
+private float f_time_en_mode_look;  // flags 0x0009
+private float f_time_hors_mode_look;
+private int i_exit_look;  // flags 0x0003
+private float f_time_entre_look;
+private int i_look_tir_freesby;  // flags 0x0003
+private int i_look_objet_mission;  // flags 0x0003
+private int i_look_photo_affiche_info;  // flags 0x0003
+private float f_time_photo_prise;
+private int i_look_start_fade_on;  // flags 0x000B
+private int i_look_start_fade_off;  // flags 0x000B
+private int i_look_object_valide;  // flags 0x0003
+private int i_look_photo_text_affiche;
+private int i_look_mode_toggle;  // flags 0x0003
+private float f_look_prog_viseur = 1.5499999523162842;
+private float f_look_prog_cadrage = 2.0;
+private float f_look_u_jauge;
+private float f_look_time_change_target;
+private float f_look_morph_apparition;
+private int i_look_photo_target;
+object objet_liste_gao[50];  // flags 0x0008
+private object o_dialogue_actor;
+private text at_dialog_questions[20];  // flags 0x0009
+private text at_dialog_reponses[20];  // flags 0x0009
+private int ai_dialog_consequences[20];  // flags 0x0009
+private int ai_dialog_grisage[20];
+private int i_dialog_act_pos;  // flags 0x0009
+private int i_dialog_phase;  // flags 0x0009
+private int i_dialog_init_choix = 1;  // flags 0x000B
+private int i_dialog_ind_questions_max = 2;  // flags 0x0009
+private int i_dialog_page_actu;  // flags 0x0009
+private int i_dialog_page_nb;
+private int i_dialog_1_question;  // flags 0x000B
+private object o_acteur_pointe;  // flags 0x0009
+private int i_acteur_pointe_prio;  // flags 0x0009
+private float f_acteur_pointe_offset;  // flags 0x0009
+private int i_acteur_pointe_button;  // flags 0x0009
+private int i_acteur_pointe_text;  // flags 0x0009
+private object o_acteur_pointe_target;
+private int i_acteur_pointe_visible;  // flags 0x000B
+private int i_acteur_pointe_new = 1;  // flags 0x000B
+private int i_swap_button_sens = -1;  // flags 0x0009
+private int i_swap_button_used;  // flags 0x000B
+private int i_swap_button_1tramebis;  // flags 0x000B
+private float f_swap_button_time;  // flags 0x0009
+private float f_swap_button_DT;  // flags 0x0009
+private int i_swap_button_1trame;  // flags 0x000B
+private float f_swap_button_time_press;  // flags 0x0009
+private int i_swap_button_pos = 1;  // flags 0x0009
+private int i_swap_nb_obj_hide;
+private float Interface_Time_fade_OFF_C;
+private float Interface_Time_fade_OFF_T;
+private float Interface_Time_fade_OFF_O;
+private float Interface_Time_fade_OFF_X;
+private int Interface_Afficher_C;
+private int Interface_Afficher_T;
+private int Interface_Afficher_O;
+private int Interface_Afficher_X;
+private int i_button_swap_fadeX;  // flags 0x0009
+private int i_button_swap_fadeO;  // flags 0x0009
+private int i_button_swap_fadeC;  // flags 0x0009
+private int i_button_swap_fadeT;  // flags 0x0009
+private int i_button_swap_alphaX;  // flags 0x0009
+private int i_button_swap_alphaO;  // flags 0x0009
+private int i_button_swap_alphaC;  // flags 0x0009
+private int i_button_swap_alphaT;  // flags 0x0009
+private int Boutonces_CurInv;  // flags 0x0009
+private int Boutonces_NbInv;  // flags 0x0009
+private int Boutonces_Inv2Char[50];  // flags 0x0009
+private int Boutonces_ActionNeeded = -1;  // flags 0x0009
+private int Boutonces_CurAction = -1;  // flags 0x0009
+private int Boutonces_OldAction = -1;
+private int Boutonces_ActionBeforeEffect;
+private int Boutonces_FriendActionNeeded = -1;  // flags 0x0009
+private int Boutonces_FriendCurAction = -1;  // flags 0x0009
+private int Boutonces_FriendBeforeEffect;
+private int Boutonces_UseActionNeeded = -1;  // flags 0x0009
+private int Boutonces_UseCurAction = -1;  // flags 0x0009
+private int Boutonces_UseBeforeEffect;
+private int Boutonces_JumpCurAction = -1;
+private int Boutonces_JumpOldAction = -1;
+private int Boutonces_JumpBeforeEffect;
+private int i_joje_fade[6];
+private float f_joje_fade_time[6];
+private int i_new_action;  // flags 0x0003
+private int i_new_action_use;  // flags 0x0003
+private int i_time_refresh_color[3];
+private float f_time_chiant[3];
+private float f_time_refresh_color[3];
+private float f_time_init;  // flags 0x0009
+private float f_time_on_sort_de_linventaire;  // flags 0x0009
+private float f_time_INTF_on_sort_de_linven;  // flags 0x0009
+private int i_MainActor_ID;
+private int i_MainActor_ID_old;
+private int i_CompActor_ID;
+private int Perso_ID_Sprite[12];  // flags 0x0009
+private int i_commerce_tune;  // flags 0x0009
+private int i_commerce_perle;  // flags 0x0009
+private int i_commerce_tune_old = -1;  // flags 0x0009
+private int i_nb_perle = -1;
+private float f_time_perle;
+private float f_time_tune;
+private int i_commercer_tune_deja_affiche;  // flags 0x0003
+private int i_commerce_tune_change;  // flags 0x0003
+private float f_time_commerce;
+private int i_commerce_non_vendeur;  // flags 0x0003
+private int i_commercer_perle_deja_affich;  // flags 0x0003
+private int i_commerce_perle_change;  // flags 0x0003
+int Gen_Show;
+private int Gen_OldShow;
+private int Gen_SaveShow;
+private float Gen_Time;
+private int Gen_ForceShow;
+private int i_inv_in;  // flags 0x0003
+private int i_Obj_On_Radar_Nb;  // flags 0x0009
+private object ao_Obj_On_Radar[20];  // flags 0x0009
+private text at_Obj_On_Radar_Desc[20];  // flags 0x0009
+private int i_Obj_On_Radar_Display;  // flags 0x000B
+private float f_angle_Radar_Display;
+private vector v_sight_RadarDisplay;
+private text at_actions[38];
+private text at_photo[3];
+private float f_time_superaction;
+private int I_delai_superaction;
+private int i_done_superaction;  // flags 0x0003
+private int i_load_init;  // flags 0x0003
+private int i_indice_texte_synchro;  // flags 0x0009
+private vector v_pos_viseur;  // flags 0x0009
+private float f_alfa_viseur;  // flags 0x0009
+private object ao_selected_target[10];
+private int i_selected_target_nb;
+private int i_fast_look;  // flags 0x000B
+private int i_swap_auto;  // flags 0x0003
+private float f_time_swap_auto;
+private int i_compte_a_rebourd;  // flags 0x0003
+private int i_PhotoCheat_CurLine;
+private int i_alpha_bad_photoi_mana_add;  // flags 0x0003
+private float f_alpha_bad_photo;  // flags 0x0009
+private int i_photo_blok_sorti_look;  // flags 0x0003
+private int i_texte_vala;
+private int i_texte_synchro_SAFight;
+private int mode_matrix_on;  // flags 0x0003
+private float mode_matrix_f_speed;
+private float mode_matrix_f_start;
+private vector mode_matrix_v_pos_viseur;
+private vector mode_matrix_v_sight_viseur;
+private float f_matrix_duree;
+private float f_matrix_joy;
+private int i_cpt;
+private object o_map_manager;
+private int i_ambiant;
+private int i_ambiant2;
+private float f_life_main;
+private float f_life_main_old;
+private float f_life_main_max;
+private float f_life_main_alfa;
+private float f_life_main_time_cran_change;
+private float f_life_main_time_cran_on;
+private float f_life_main_life_blend;
+private int i_life_main_effect_finish;
+private float f_life_main_life_blend_delai;
+private float f_life_main_delai_vis;
+private float f_life_main_color;
+private int i_life_main;
+private float f_life_main_delai_ondule_vie;
+private float f_life_comp;
+private float f_life_comp_old;
+private float f_life_comp_max;
+private float f_life_comp_alfa;
+private float f_life_comp_time_cran_change;
+private float f_life_comp_time_cran_on;
+private float f_life_comp_life_blend;
+private int i_life_comp_effect_finish;
+private float f_life_comp_life_blend_delai;
+private float f_life_comp_delai_vis;
+private float f_life_comp_color;
+private int i_life_comp;
+private float f_life_comp_delai_ondule_vie;
+private int i_life_min_nb_bip;
+private float f_life_time_bip;
+private int i_life_min_nb_bip2;
+private float f_life_time_bip2;
+private vector v_size_effet_matrix;
+private int i_var_sorti_inv_de_merde_pour;
+private int i_snd_matrix;  // flags 0x0009
+private int i_bip_off;  // flags 0x0009
+object ao_INTF_lock_target[10];
+private int i_INTF_lock_target_nb;
+private int i_affiche_encart_photo;
+private float f_color_blend_viseur;
+private float f_color_blend_reticule;
+private float f_color_blend_photo_0;
+private float f_INTF_alfa = 0.800000011920929;  // flags 0x0009
+private float f_INTF_time_08;  // flags 0x0009
+private int i_force_interface;  // flags 0x0003
+private float f_time_chrono_before_effect;
+private vector v_pos_chrono;
+private int i_snd_loopchrono1 = -1;
+private int i_snd_loopchrono2 = -1;
+private int i_old_sec;
+private float f_snd_loopchrono_vol;
+private float f_time_txt_on;
+private float f_time_mode_look_end;
+private int i_TXT_info_ON;  // flags 0x0003
+private text txt_ReportAnimals;
+private int i_fuck_goyo_blindage;  // flags 0x0003
+private float f_time_life_max_main;
+private int i_snd_vendeur_loop = -1;  // flags 0x0009
+private vector v_pos_locking_target;  // flags 0x0009
+float sfx_MBlur;
+float sfx_punch;
+float sfx_ZSmooth;
+float sfx_REM_Intensity;
+private int i_unpause;  // flags 0x0003
+private int i_pause;  // flags 0x0003
+private int XBOX_O;
+private float XBOX_O_time_init = -1.0;
+
+function track2 = "board_panel_bp_init_trame1";  // board_panel_bp_init_trame1 = 0x6C00AD9D

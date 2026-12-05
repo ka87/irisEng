@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int SF_OFF;  // flags 0x3F00
+object ao_gao_activer[6] = ("Dup_Peyj_AP_00.gao", "Dup_Peyj_AP_01.gao", "Dup_Peyj_AP_02.gao", "Dup_Peyj_AP_03.gao", "Dup_Peyj_AP_04.gao", "Dup_Peyj_AP_05.gao");  // flags 0x0B91; Dup_Peyj_AP_00.gao = 0x9E006DD6; Dup_Peyj_AP_01.gao = 0x9E006DDC; Dup_Peyj_AP_02.gao = 0x9E006DD9; Dup_Peyj_AP_03.gao = 0x9E006DDF; Dup_Peyj_AP_04.gao = 0x9E006DE2; Dup_Peyj_AP_05.gao = 0x9E006DE5
+int SF_Activation = 11500;  // flags 0x0B75
+int i_item = 28;

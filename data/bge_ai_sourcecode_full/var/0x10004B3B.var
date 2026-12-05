@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int i_compagnon_status_objectif = 4;  // flags 0x7565
+saveal reinit private int i_Mili_change_status = 1;  // flags 0x006B
+object OT_a_activer_en_attente[5] = ("ZONE_OT_Compagnon.gao", nobody, nobody, nobody, nobody);  // flags 0x5F69; ZONE_OT_Compagnon.gao = 0x10004B53
+object des_o_pos_reinit_perso[5] = ("WP_Attente_Compagnon_00.gao", nobody, nobody, nobody, nobody);  // flags 0x6900; WP_Attente_Compagnon_00.gao = 0x10004B3F
+int i_Peyj_change_status = 1;

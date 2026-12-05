@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+// declaration order: 14 4 12 21 20 5 15 19 13 10 1 11 8 18 6 17 16 7 9 2 3
+
+network des_o_network;
+network des_o_network_appel;
+object des_o_first_wp;
+object des_o_first_wp_appel;
+object des_o_first_wp_appel_fin;
+float des_f_speedmax = 4.0;
+float des_f_taille_gener = 1.0;
+float des_f_taille_bulles = 1.0;
+float des_f_taille_halo = 2.0;
+color des_c_color_halo = 0x00AAAAAA;
+private network o_current_net;
+private object o_next_wp;
+private vector v_speed;
+private float f_speed;
+private float f_blend_speed;
+private int i_mode;
+private vector v_grav;
+private int GFX = -1;
+private int GFX_Halo;
+private int i_snd_bulle = -1;
+private float f_volume;
+
+function track0 = "nautile_naut_init";  // nautile_naut_init = 0x3D0011BA

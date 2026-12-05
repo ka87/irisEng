@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_MsgPhotoTextStatus)
+{
+    @o_PhotoText OBJ_TextReset();
+    @o_PhotoText OBJ_FlagInvisibleSet(1);
+}
+else
+{
+    @o_PhotoText OBJ_TextSet(20, "");
+    @o_PhotoText OBJ_TextSet(21, "");
+}

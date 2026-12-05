@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"_PJ_Sally.gao" current_pm_priority == 60)  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (@"_PJ_Sally.gao" o_jump_on_actor == o_acteur_saut)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        @o_acteur_a_desactiver_si_saut OBJ_FlagInactiveSet(1);
+    }
+    else
+    {
+        @o_acteur_a_desactiver_si_saut OBJ_FlagInactiveSet(0);
+    }
+}
+else
+{
+    @o_acteur_a_desactiver_si_saut OBJ_FlagInactiveSet(0);
+}

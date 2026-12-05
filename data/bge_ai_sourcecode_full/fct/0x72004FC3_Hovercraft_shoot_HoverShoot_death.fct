@@ -1,0 +1,103 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+float tf_delai;
+object to_camera;
+object to_obj;
+
+to_camera = VIEW_GetObject(0);
+if (!f_time_impact)
+{
+    f_time_impact = TIME_Get();
+}
+if (o_Target)
+{
+    OBJ_PosSet(@o_Target OBJ_PosGet());
+}
+if (f_XMEN_width)
+{
+    f_XMEN_width -= 16.0 * TIME_GetDt();
+    f_XMEN_width = MATH_FloatMax(f_XMEN_width, 0.0);
+    XMEN_SetSize(0, -1, f_XMEN_width);
+}
+else
+{
+    XMEN_OnOff(0, 0);
+}
+if (i_Halo != -1)
+{
+    GFX_Del(i_Halo);
+    i_Halo = -1;
+}
+if (GFX_Halo != -1)
+{
+    GFX_Del(GFX_Halo);
+    GFX_Halo = -1;
+}
+if (GFX_Halo_2 != -1)
+{
+    GFX_Del(GFX_Halo_2);
+    GFX_Halo_2 = -1;
+}
+if (f_line_length)
+{
+    if (GFX_Line != -1)
+    {
+        GFX_Setv(GFX_Line, 1200, OBJ_PosGet());
+        GFX_Setv(GFX_Line, 1201, OBJ_PosGet() - (OBJ_SightGet() * f_line_length));
+        GFX_Setv(GFX_Line, 1202, -OBJ_SightGet());
+    }
+    f_line_length -= f_speed * TIME_GetDt();
+    f_line_length = MATH_FloatMax(f_line_length, 0.0);
+}
+else
+{
+    if (GFX_Line != -1)
+    {
+        GFX_Del(GFX_Line);
+        GFX_Line = -1;
+    }
+}
+if (OBJ_CapaTest(256))
+{
+    tf_delai = 0.5;
+}
+else
+{
+    tf_delai = 0.1;
+}
+if (TIME_Elapsed(f_time_impact, tf_delai))
+{
+    if (GFX_Flash != -1)
+    {
+        GFX_Del(GFX_Flash);
+        GFX_Flash = -1;
+    }
+}
+else
+{
+    if (GFX_Flash != -1)
+    {
+        tf_coef = (TIME_Get() - f_time_impact) / tf_delai;
+        GFX_Setf(GFX_Flash, 18013, MATH_VecNorm(@to_camera OBJ_PosGet() - OBJ_PosGet()));
+        GFX_Setv(GFX_Flash, 18200, OBJ_PosGet());
+        if (OBJ_CapaTest(256))
+        {
+            GFX_Seti(GFX_Flash, 18102, COLOR_Blend(0xFFC280BE, 0, tf_coef));
+        }
+        else
+        {
+            GFX_Seti(GFX_Flash, 18102, COLOR_Blend(0x80C280BE, 0, tf_coef));
+        }
+    }
+}
+if (GFX_Line == -1 && GFX_Flash == -1)
+{
+    XMEN_OnOff(0, 0);
+    if (TIME_Elapsed(f_time_start, 1.0))
+    {
+        OBJ_Destroy();
+    }
+}

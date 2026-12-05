@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float f_vol_min = 0.07999999821186066;
+optim float f_vol_speed_coef = 0.004999999888241291;
+float f_speed_min = 20.0;
+float f_dist_max = 75.0;

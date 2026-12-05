@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_aircraft = "WP_signal02.gao";  // flags 0x40A0; WP_signal02.gao = 0x65000294
+object des_o_ToLanceEvent = "OBJ_Portail_kahf02_bis.gao";  // OBJ_Portail_kahf02_bis.gao = 0x650002A3

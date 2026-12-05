@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int SF_destruction_apres_ES = 4076;
+int i_SF_a_Changer[20] = (4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_SF_a_valider_apres_CP = 4076;
+object des_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_i_SF_a_Changer[20] = (14114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_mode_checkpoint = 1;
+object des_pos_enterprise = "ES_37_CheckPoint_BelougaFinCine.gao";  // ES_37_CheckPoint_BelougaFinCine.gao = 0x9E006FD4
+int des_numero_de_l_entree = 37;
+int i_Collision_Pivot = 1;

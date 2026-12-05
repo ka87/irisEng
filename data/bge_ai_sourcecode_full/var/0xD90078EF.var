@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_actor_detected = "_PJ_Sally.gao";  // flags 0x0B3F; _PJ_Sally.gao = 0x71003F5A
+object des_o_actor_activate[5] = ("CAM_transition_grille_cut_OUT.gao", nobody, nobody, nobody, nobody);  // flags 0x0B42; CAM_transition_grille_cut_OUT.gao = 0xD90078F3
+int des_i_mode = 1;  // flags 0x0B42
+int des_i_auto_desactive = 1;  // flags 0x0B31
+int des_i_user_to_mario;  // flags 0x0B40
+object des_o_actor_followed = "_PJ_Sally.gao";  // flags 0x0B40; _PJ_Sally.gao = 0x71003F5A
+int des_i_cut_enter = 1;  // flags 0x0B44
+int des_i_user_ctrl = 1;
+int des_i_user_cut = 1;

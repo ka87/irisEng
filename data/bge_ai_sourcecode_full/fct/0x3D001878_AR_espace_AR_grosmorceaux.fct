@@ -1,0 +1,89 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+object to_obj;
+vector tv_speed;
+vector tv_temp;
+float tf_zoom;
+float tf_dot;
+color c_col;
+message msg;
+message msgc;
+float tf_dist;
+int ti_rand;
+int ti_ind;
+
+tf_dot = -2 * MATH_VecDotProduct(OBJ_SightGet(), @"_PJ_Camera.gao" OBJ_SightGet());  // _PJ_Camera.gao = 0x71003F56
+tf_dot += 2;
+c_col = COLOR_Blend(des_c_colpagmin, des_c_colpag, tf_dot);
+@des_o_pag OBJ_PagSetColor(c_col);
+for (i = 0; i < i_num_gros; i++)
+{
+    to_obj = ao_gros_obj[i];
+    tf_zoom = @to_obj OBJ_ZoomGet();
+    tf_zoom -= 0.05 * TIME_GetDt();
+    msgc = @to_obj MSG_Get();
+    if (msgc.msg_id == 37)
+    {
+        ti_rand = MATH_RandInt(70, 90);
+        local_object_A0 = @"SFX_explosion.gao" OBJ_Duplicate(@to_obj OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+        local_message_A4.msg_id = 1;
+        local_message_A4.msg_int1 = 22;
+        local_message_A4.msg_float1 = ti_rand;
+        local_message_A4.msg_float2 = 2;
+        local_message_A4.msg_vec1 = cvector(0, 0, 0);
+        @local_object_A0 MSG_Send(local_message_A4);
+        ti_ind = SND_Request(4, 402653184 + 128);
+        @local_object_A0 SND_Play(ti_ind);
+        SND_FreqSet(ti_ind, SND_FreqGet(ti_ind) * MATH_RandFloat(0.95, 1.05));
+        tf_zoom = 0.1;
+    }
+    v_speed_gros[i] *= 1 + TIME_GetDt();
+    @to_obj OBJ_PosSet(@to_obj OBJ_PosGet() + v_speed_gros[i]);
+    DBG_RenderVector(@to_obj OBJ_PosGet(), v_speed_gros[i], 16711680);  // dropped by the release generator; only the first argument's evaluation survives
+    @to_obj OBJ_RotateLocalX(f_rand_tourne[i] * TIME_GetDt());
+    @to_obj OBJ_RotateLocalY(f_rand_tourne[i] * TIME_GetDt());
+    @to_obj OBJ_RotateLocalZ(f_rand_tourne[i] * TIME_GetDt());
+    tv_temp = @to_obj OBJ_PosGet() - @"_PJ_Enterprise.gao" OBJ_PosGet();  // _PJ_Enterprise.gao = 0x71003F3E
+    tf_dist = 50 * @to_obj OBJ_ZoomGet();
+    tf_dist *= 2;
+    if (MATH_VecNorm(tv_temp) < tf_dist)
+    {
+        msg.msg_id = 37;
+        msg.msg_sender = OBJ_Me();
+        msg.msg_float1 = 20;
+        msg.msg_float2 = 1000;
+        msg.msg_int1 = 3;
+        msg.msg_vec1 = -MATH_VecNormalize(tv_temp);
+        @"_PJ_Enterprise.gao" MSG_Send(msg);  // _PJ_Enterprise.gao = 0x71003F3E
+    }
+    if (ao_pag_obj[i])
+    {
+        tv_temp = -MATH_VecNormalize(tv_speed);
+        tf_dot = -2 * MATH_VecDotProduct(tv_temp, @"_PJ_Camera.gao" OBJ_SightGet());  // _PJ_Camera.gao = 0x71003F56
+        tf_dot += 2;
+        c_col = COLOR_Blend(des_c_colpagmin1, des_c_colpag1, tf_dot);
+        @ao_pag_obj[i] OBJ_PagGeneratorFreqSet(1, f_freq * tf_zoom * 3);
+        @ao_pag_obj[i] OBJ_PagSetColor(c_col);
+    }
+    if (tf_zoom <= 0.1)
+    {
+        if (ao_pag_obj[i])
+        {
+            @ao_pag_obj[i] OBJ_Destroy();
+        }
+        @to_obj OBJ_Destroy();
+        SND_Destroy(i_sound_gros[i_num_gros]);
+        i_sound_gros[i_num_gros] = -1;
+        ao_gros_obj[i] = ao_gros_obj[i_num_gros - 1];
+        ao_pag_obj[i] = ao_pag_obj[i_num_gros - 1];
+        v_speed_gros[i] = v_speed_gros[i_num_gros - 1];
+        i_num_gros--;
+    }
+    else
+    {
+        @to_obj OBJ_ZoomSet(tf_zoom);
+    }
+}

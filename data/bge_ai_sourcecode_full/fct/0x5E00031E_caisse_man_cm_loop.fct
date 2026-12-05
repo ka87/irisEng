@@ -1,0 +1,178 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+object to_obj;
+object to_me;
+object to_sally;
+object to_pied;
+float tf_dot;
+float tf_sin;
+float tf_iner;
+int ti_allowed;
+object to_col_obj;
+message tm_msg;
+vector tv_bank;
+vector tv_old_bank;
+
+i_chute = 0;
+if (i_remonte_grille)
+{
+    @des_o_grille1 OBJ_CapaSet(0, 256);
+    @des_o_grille2 OBJ_CapaSet(0, 256);
+    tv_bank = MATH_VecRotate(@des_o_grille1 OBJ_BankingGet(), @des_o_grille1 OBJ_SightGet(), f_alfa_rot);
+    f_alfa_rot += 1.3 * TIME_GetDt();
+    @des_o_grille1 OBJ_BankingGeneralSet(@des_o_grille1 OBJ_SightGet(), tv_bank);
+    tv_bank = MATH_VecRotate(@des_o_grille2 OBJ_BankingGet(), @des_o_grille2 OBJ_SightGet(), f_alfa_rot);
+    @des_o_grille2 OBJ_BankingGeneralSet(@des_o_grille2 OBJ_SightGet(), tv_bank);
+    tf_dot = MATH_VecDotProduct(@des_o_grille1 OBJ_HorizonGet(), OBJ_BankingGet());
+    if (f_dot * tf_dot < 0 && f_dot < 0)
+    {
+        @des_o_grille1 OBJ_BankingGeneralSet(@des_o_grille1 OBJ_SightGet(), OBJ_BankingGet());
+        @des_o_grille2 OBJ_BankingGeneralSet(@des_o_grille2 OBJ_SightGet(), OBJ_BankingGet());
+        i_remonte_grille = 0;
+        i_je_peux_prendre_paf = 1;
+        @des_o_sphere MSG_Clear();
+    }
+    f_dot = tf_dot;
+}
+tf_sin = MATH_Sin(TIME_Get() - f_delaysin);
+tv_temp = OBJ_PosGet();
+tv_temp.z += tf_sin / 4 * TIME_GetDt();
+OBJ_PosSet(tv_temp);
+to_obj = AI_MainActorGet(0);
+tv_temp = @to_obj OBJ_PosGet() + cvector(0, 0, 1) - OBJ_PosGet();
+tv_temp1 = tv_temp;
+tv_temp1.z = 0;
+i_peutshoot = 1;
+if (ai_etat[0] && ai_etat[0] < 3 || (ai_etat[1] && ai_etat[1] < 3))
+{
+    tv_temp = OBJ_SightInitGet();
+    i_peutshoot = 0;
+}
+tf_iner = ((i_cpt_sphere * 0.3) + 1) * TIME_GetDt();
+tv_temp = MATH_VecNormalize(tv_temp);
+tf_dot = MATH_VecDotProduct(tv_temp, cvector(0, -1, 0));
+if (tf_dot < -0.5 || tf_dot > 0)
+{
+    i_shoot_follow = 0;
+    if (tf_dot < -0.258819)   // gold's constant; -sin 15 degrees rounded, not the nearest float
+    {
+        tv_temp = -tv_temp;
+        if (!i_sallyderriere)
+        {
+            SND_RequestPlay(22, -1);
+        }
+        i_sallyderriere = 1;
+    }
+    else
+    {
+        tv_temp = tv_temp;
+        if (i_sallyderriere)
+        {
+            SND_RequestPlay(22, -1);
+        }
+        i_sallyderriere = 0;
+    }
+    f_lim_down = MATH_AbsFloat(OBJ_SightGet().z);
+}
+else
+{
+    if (i_sallyderriere)
+    {
+        i_shoot_follow = 1;
+        if (MATH_VecDotProduct(tv_temp, v_lim_left_der) < -0.258819)   // gold's -sin 15 degrees
+        {
+            tv_temp = v_lim_left_der;
+        }
+        else
+        {
+            tv_temp = v_lim_right_der;
+        }
+        tv_temp.z = f_lim_down;
+    }
+    else
+    {
+        i_shoot_follow = 1;
+        if (MATH_VecDotProduct(tv_temp, v_lim_left_dev) < -0.258819)   // gold's -sin 15 degrees
+        {
+            tv_temp = v_lim_right_dev;
+        }
+        else
+        {
+            tv_temp = v_lim_left_dev;
+        }
+        tv_temp.z = -f_lim_down;
+    }
+}
+tv_temp = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 2.5 * tf_iner);
+OBJ_SightGeneralSet(tv_temp, OBJ_BankingGet());
+tv_temp.z = 0;
+tv_temp = MATH_VecNormalize(tv_temp);
+tf_dot = MATH_AbsFloat(MATH_VecDotProduct(tv_temp, OBJ_SightInitGet()));
+tv_temp1 = OBJ_PosInitGet();
+tv_temp1.z -= 1 - tf_dot;
+tv_temp = tv_temp1 - OBJ_PosGet();
+DYN_FrictionSet(2);
+DYN_TractionSet(tv_temp * 2);
+if (ai_etat[0] <= 0 && ai_etat[1] <= 0)
+{
+    tv_temp = MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), 4 * TIME_GetDt());
+    tv_temp1 = OBJ_SightGet();
+    OBJ_SightGeneralSet(tv_temp1, tv_temp);
+}
+if (COL_CollideType(64))
+{
+    to_col_obj = COL_ObjectGet(64);
+    if (to_col_obj == des_o_sol)
+    {
+        DYN_GravitySet(cvector(0, 0, 0));
+    }
+}
+if (ai_etat[0] != 3 && ai_etat[1] != 3 && ai_etat[0] && ai_etat[1] || i_must_die)
+{
+    tv_temp = OBJ_PosInitGet() - OBJ_PosGet();
+    tv_temp.z = 0;
+    tv_temp *= 10;
+    tv_temp += cvector(0, 0, -70);
+    DYN_GravitySet(tv_temp);
+    af_speedmonte[0] = des_f_speedmontefort;
+    av_gravity[0] = des_v_gravityfort;
+    af_speedmonte[1] = des_f_speedmontefort;
+    av_gravity[1] = des_v_gravityfort;
+    if (COL_CollideType(64))
+    {
+        if (to_col_obj == des_o_sol)
+        {
+            tm_msg.msg_id = 60;
+            tm_msg.msg_int1 = 3;
+            tm_msg.msg_float1 = 0.5;
+            tm_msg.msg_vec1 = cvector(0, 0, 0.2);
+            @"_PJ_Camera.gao" MSG_Send(tm_msg);  // _PJ_Camera.gao = 0x71003F56
+            i_coups_rates++;
+            if (i_coups_rates >= 4 && !i_cpt_sphere)
+            {
+                OBJ_CapaSet(128, 0);
+            }
+            SND_RequestPlay(20, -1);
+            IO_PafSet(250, 8);
+            IO_PifSet(6);
+            f_delay_autre = TIME_Get();
+            AI_TrackCurChangeNow("caisse_man_cm_chute");   // caisse_man_cm_chute = 0x5E000335
+        }
+    }
+}
+else
+{
+    DYN_GravitySet(cvector(0, 0, 0));
+}
+to_pied = des_o_piedg;
+GRID_Tag(v_gauche_pos, 0, -64);
+v_gauche_pos = @des_o_piedg OBJ_PosGet();
+GRID_Tag(v_gauche_pos, 0, 64);
+to_pied = des_o_piedd;
+GRID_Tag(v_droite_pos, 0, -64);
+v_droite_pos = @des_o_piedd OBJ_PosGet();
+GRID_Tag(v_droite_pos, 0, 64);

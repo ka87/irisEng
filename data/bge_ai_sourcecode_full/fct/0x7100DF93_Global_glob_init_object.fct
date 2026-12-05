@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+@"univers.oin" objet_status[0] = 1 << 8 + 83886080;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[1] = 1 << 0 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[2] = 1 << 8 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[4] = 1 << 8 + 1048576 + 100663296;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[5] = 1 << 8 + 1048576 + 67108864;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[6] = 65535 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[8] = 1 << 0 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[9] = 65535 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[10] = 1 << 8 + 33554432 + 4194304;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[10] = 5;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[11] = 65535 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[12] = 1 << 8 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[13] = 1 << 8 + (1 << 1) + (1 << 0) + 131072 + 268435456 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[13] = 40 * 2;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[14] = 1 << 10 + (1 << 9) + 117440512;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[14] = 40 + 1000;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[15] = 1 << 10 + (1 << 9) + 131072 + 268435456 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[15] = 40;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[16] = 1 << 10 + (1 << 9) + 131072 + 268435456 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[16] = 20 * 49;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[17] = 1 << 8 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[18] = 1 << 8 + 1048576 + 50331648;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[19] = 1 << 8 + 1048576 + 16777216;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[21] = 65535 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[22] = 65535 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[23] = 1 << 8 + (1 << 1) + (1 << 0) + 131072 + 268435456 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[23] = 20 * 49;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[24] = 65535 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[25] = 1 << 1 + 50331648;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[26] = 65535 + 0 + 65536;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[27] = 1 << 8 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[28] = 1 << 8 + (1 << 1) + (1 << 0) + 117440512;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[28] = 40 + 1000;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[29] = 1 << 0 + 16777216;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[30] = 1 << 8 + (1 << 1) + (1 << 0) + 131072 + 268435456 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[30] = 40;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[31] = 1 << 8 + 117440512;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[32] = 1 << 8 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[33] = 1 << 8 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[34] = 1 << 8 + 1048576 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[35] = 1 << 1 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[36] = 1 << 10 + 33554432;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[37] = 1 << 10;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[38] = 1 << 10 + 100663296;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[39] = 1 << 10 + 83886080;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[40] = 1 << 10 + (1 << 9) + 117440512;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_valeur1[40] = 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[41] = 1 << 10 + 50331648;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[42] = 1 << 10 + 16777216;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[43] = 1 << 9 + 0;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[44] = 1 << 9 + 50331648;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[45] = 1 << 8 + 0;  // univers.oin = 0x71003FF9
+for (i = 0; i < 50; i++)
+{
+    if (!(@"univers.oin" objet_status[i] & 117440512))  // univers.oin = 0x71003FF9
+    {
+        @"univers.oin" objet_status[i] |= 2097152;  // univers.oin = 0x71003FF9
+    }
+}
+@"univers.oin" objet_status[32] &= ~2097152;  // univers.oin = 0x71003FF9
+@"univers.oin" objet_status[33] &= ~2097152;  // univers.oin = 0x71003FF9

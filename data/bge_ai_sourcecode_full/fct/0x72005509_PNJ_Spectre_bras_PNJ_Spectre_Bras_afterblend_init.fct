@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dot_result;
+float tf_dist;
+float tf_coef;
+
+if (!f_time_start)
+{
+    f_time_start = TIME_Get();
+    OBJ_FlagInvisibleSet(0);
+}
+OBJ_PosSet(@o_bras OBJ_PosGet());
+OBJ_BankingGeneralSet(@o_bras OBJ_SightGet(), @o_bras OBJ_BankingGet());
+@ao_obj[0] OBJ_PosSet(@o_bras OBJ_PosGet());
+@ao_obj[0] OBJ_BankingGeneralSet(@o_bras OBJ_SightGet(), @o_bras OBJ_BankingGet());
+@ao_obj[1] OBJ_PosSet(@o_avant_bras OBJ_PosGet());
+@ao_obj[1] OBJ_BankingGeneralSet(@o_avant_bras OBJ_SightGet(), @o_avant_bras OBJ_BankingGet());
+@ao_obj[2] OBJ_PosSet(@o_main OBJ_PosGet());
+@ao_obj[2] OBJ_BankingGeneralSet(@o_main OBJ_SightGet(), @o_main OBJ_BankingGet());
+if (TIME_Elapsed(f_time_start, 0.05))
+{
+    f_time_start = TIME_Get();
+    AI_Execute("PNJ_Spectre_bras_PNJ_Spectre_Bras_exec_init_snake");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_exec_init_snake = 0x72005528
+    i_flag_dyn_on = 1;
+    AI_CBDel(des_papa, 3, "PNJ_Spectre_bras_PNJ_Spectre_Bras_afterblend_init");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_afterblend_init = 0x72005509
+    AI_CBAdd(OBJ_Me(), 2, "PNJ_Spectre_bras_PNJ_Spectre_Bras_afterrec_move");  // PNJ_Spectre_bras_PNJ_Spectre_Bras_afterrec_move = 0x7200554E
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_canal;
+
+AI_Execute("JeTeParle_jtp_rottete");  // JeTeParle_jtp_rottete = 0x26003094
+to_canal = ANI_CanalObjectGet(0);
+if (f_angle != 0)
+{
+    @to_canal OBJ_RotateLocalZ(f_angle * MATH_FloatSign(MATH_VecDotProduct(OBJ_HorizonGet(), (@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet()))));  // _PJ_Sally.gao = 0x71003F5A
+}

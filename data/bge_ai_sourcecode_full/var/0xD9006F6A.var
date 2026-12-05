@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;
+object Capa_qui_me_commande1 = "LD_OBJ_shuttle_WP0.gao";  // flags 0x3DCC; LD_OBJ_shuttle_WP0.gao = 0xD9006F67
+object o_BV_test_separation = "LD_OBJ_shuttle.gao";  // LD_OBJ_shuttle.gao = 0xD9006F07

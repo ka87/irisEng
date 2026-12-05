@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (o_eau_acteur)
+{
+    f_eau_hauteurZ = @o_eau_acteur OBJ_PosGet().z + 0.0;
+}
+else
+{
+    f_eau_hauteurZ = -100000000000000.0;
+}
+if (o_ciel_acteur)
+{
+    f_ciel_hauteurZ = @o_ciel_acteur OBJ_PosGet().z;
+}
+else
+{
+    f_ciel_hauteurZ = 100000000000000.0;
+}

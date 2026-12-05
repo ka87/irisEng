@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 15 13 1 5 12 10 6 2 9 11 3 4 7 8 14
+
+float f_distance_propose = 1.0;  // flags 0x0008
+float f_offset_z_max;  // flags 0x0008
+object o_acteur_a_tourner;  // flags 0x0008
+float f_vitesse_rotation = 1.0;  // flags 0x0008
+float f_offsetZ_regard_sally = 1.0;  // flags 0x0008
+int SV_objet_orientation_ID = -1;  // flags 0x0008
+private float f_time;  // flags 0x0009
+private int i_snd_loop = -1;
+private float f_snd_vol;
+private float f_snd_cur_vol;
+int i_SF_Piller_en_Haut;  // flags 0x0008
+object o_event;
+object o_mirror;
+int i_track_deb;
+int i_nbr_track = 3;
+
+function track2 = "Propose_Tourne_pt_init";  // Propose_Tourne_pt_init = 0x26000884

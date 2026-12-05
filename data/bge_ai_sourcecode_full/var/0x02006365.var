@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object acteur_a_detecter = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+object object_a_activer1 = "LD_A_ZON_BV_Safe_Fight.gao";  // LD_A_ZON_BV_Safe_Fight.gao = 0x0200636C

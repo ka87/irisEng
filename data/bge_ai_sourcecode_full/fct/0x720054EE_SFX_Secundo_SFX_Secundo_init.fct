@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_rand;
+object to_obj;
+
+OBJ_FlagsIdentitySet(32768, 0);
+o_bassin = @"_PJ_Sally.gao" ANI_CanalObjectGet(9);  // _PJ_Sally.gao = 0x71003F5A
+o_secundo_gmat = @des_secundo ANI_CanalObjectGet(0);
+XMEN_OnOff(0, 0);
+if (OBJ_FlagsIdentityTest(131072))
+{
+    f_time_gen = TIME_Get();
+    BV_MinSet(cvector(-10.0, -10.0, -10.0));
+    BV_MaxSet(cvector(10.0, 10.0, 10.0));
+    if (OBJ_CapaTest(2))
+    {
+        v_final_axe = cvector(0.0, 0.1, 0.0);
+        ti_rand = MATH_RandInt(0, 19);
+        to_obj = @des_secundo ANI_CanalObjectGet(ti_rand);
+        while (ti_rand == 10 || to_obj == 0)
+        {
+            ti_rand = MATH_Modulo(ti_rand + 1, 18);
+            to_obj = @des_secundo ANI_CanalObjectGet(ti_rand);
+        }
+        o_dest_pos = to_obj;
+    }
+    else
+    {
+        v_final_axe = @"_PJ_Sally.gao" OBJ_HorizonGet();  // _PJ_Sally.gao = 0x71003F5A
+        v_final_axe = MATH_VecBlendRotate(v_final_axe, cvector(0, 0, 1.0), MATH_RandFloat(0.0, 1.0));
+        v_final_axe = MATH_VecRotate(v_final_axe, cvector(0, 0, 1.0), MATH_RandFloat(-1.047198, 1.047198));  // gold's constants; pi/3 rounded, not the nearest float
+        v_final_axe = @"_PJ_Sally.gao" MATH_VecGlobalToLocal(v_final_axe);  // _PJ_Sally.gao = 0x71003F5A
+    }
+    AI_CBAdd("_PJ_Sally.gao", 2, "SFX_Secundo_SFX_Secundo_exec_afterrec");  // SFX_Secundo_SFX_Secundo_exec_afterrec = 0x720054F7; _PJ_Sally.gao = 0x71003F5A
+    AI_CBAdd("_PJ_Sally.gao", 3, "SFX_Secundo_SFX_Secundo_exec_afterblend");  // SFX_Secundo_SFX_Secundo_exec_afterblend = 0x720054EF; _PJ_Sally.gao = 0x71003F5A
+    AI_TrackCurStop();
+}
+else
+{
+    AI_CBAdd(des_secundo, 0, "SFX_Secundo_SFX_Secundo_exec_beforedisplay");  // SFX_Secundo_SFX_Secundo_exec_beforedisplay = 0x720054FC
+    AI_CBAdd(des_secundo, 1, "SFX_Secundo_SFX_Secundo_exec_afterdisplay");  // SFX_Secundo_SFX_Secundo_exec_afterdisplay = 0x720054FD
+    AI_CBAdd("_PJ_Sally.gao", 2, "SFX_Secundo_SFX_Secundo_exec_afterrec");  // _PJ_Sally.gao = 0x71003F5A
+    AI_CBAdd("_PJ_Sally.gao", 3, "SFX_Secundo_SFX_Secundo_exec_afterblend");  // _PJ_Sally.gao = 0x71003F5A
+    AI_TrackCurChangeNow("SFX_Secundo_SFX_Secundo_Reflex");  // SFX_Secundo_SFX_Secundo_Reflex = 0x720055F7
+}

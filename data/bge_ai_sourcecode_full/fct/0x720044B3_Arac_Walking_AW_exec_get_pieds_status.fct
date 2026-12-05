@@ -1,0 +1,108 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_flag_pied_hs;
+float tf_dist_1;
+float tf_dist_2;
+float tf_dot_product;
+float tf_speed;
+float tf_impulsion_coef;
+vector tv_pos;
+vector tv_temp;
+vector tv_new_ground_normal;
+vector tv_new_ground_pos;
+vector tv_new_banking;
+vector tv_speed;
+vector tv_traction;
+
+if (!MATH_VecNull(v_ground_pos))
+{
+    f_target_speed = des_base_speed * f_zoom;
+}
+i_nb_pieds_au_sol = 0;
+i_nb_pieds_qui_montent = 0;
+i_nb_pieds_linked = 0;
+tv_new_ground_normal = cvector(0, 0, 0);
+tv_new_ground_pos = cvector(0, 0, 0);
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    if (ai_pied_status[ti_i] == 2)
+    {
+        i_nb_pieds_linked++;
+    }
+    else
+    {
+        av_axes[ti_i] = MATH_VecLocalToGlobal(av_init_axes[ti_i]);
+        if (ai_pied_status[ti_i] == 1)
+        {
+            i_nb_pieds_au_sol++;
+            tv_new_ground_normal += av_ground_normal[ti_i];
+            tv_new_ground_pos += av_ground_pos[ti_i];
+            tv_temp = @ao_attaches[ti_i] OBJ_BankingGet();
+            tv_temp -= MATH_VecDotProduct(tv_temp, OBJ_BankingGet()) * OBJ_BankingGet();
+            MATH_VecSetNormalize(tv_temp);
+            f_cos_angle[ti_i] = MATH_VecDotProduct(av_axes[ti_i], tv_temp);
+            if (f_cos_angle[ti_i] < 0.819152)  // gold's constant; cos 35 degrees rounded, not the nearest float
+            {
+                i_flag_dont_turn = 1;
+            }
+        }
+        else
+        {
+            f_cos_angle[ti_i] = 1;
+            if (@des_pieds[ti_i] DYN_SpeedGetVector().z > 0.0)
+            {
+                i_nb_pieds_qui_montent++;
+            }
+        }
+    }
+    @des_pieds[ti_i] MSG_Clear();
+    @ao_attaches_COL[ti_i] MSG_Clear();
+}
+if (i_nb_pieds_linked == 4)
+{
+    return;
+}
+if (i_nb_pieds_au_sol)
+{
+    tv_new_ground_normal += cvector(0, 0, 2);
+    tv_new_ground_normal /= i_nb_pieds_au_sol + 2;
+    MATH_VecSetNormalize(tv_new_ground_normal);
+    v_ground_normal = tv_new_ground_normal;
+    tv_new_ground_pos /= i_nb_pieds_au_sol;
+    v_ground_pos = tv_new_ground_pos;
+}
+else
+{
+    v_ground_normal = cvector(0, 0, 1);
+    v_ground_pos = cvector(0, 0, 0);
+    for (ti_i = 0; ti_i < 4; ti_i++)
+    {
+        v_ground_pos += @des_pieds[ti_i] OBJ_PosGet();
+    }
+    v_ground_pos /= 4;
+}
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    @des_pieds[ti_i] DYN_FlagsSet(8388608, 0);
+    push(ti_i);
+    if (ai_pied_status[ti_i] == 0)
+    {
+        AI_Execute("Arac_Walking_AW_exec_pied_en_l_air");  // Arac_Walking_AW_exec_pied_en_l_air = 0x72004529
+    }
+    else
+    {
+        if (ai_pied_status[ti_i] == 1)
+        {
+            AI_Execute("Arac_Walking_AW_exec_pied_au_sol");  // Arac_Walking_AW_exec_pied_au_sol = 0x72004528
+        }
+    }
+}
+if (f_time_jump && (i_flag_stop_grav && i_nb_pieds_au_sol == 4))
+{
+    f_time_jump = 0.0;
+    i_flag_jump_done = 0;
+    i_flag_stop_grav = 0;
+}

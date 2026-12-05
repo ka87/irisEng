@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_perso_a_tester = "OBJ_Tete_generat_aimant.gao";  // flags 0x0B73; OBJ_Tete_generat_aimant.gao = 0x160024D5
+int i_mdf[5] = (1, -1, 0, 0, 0);
+object o_mdf[5] = ("SND_Generator_Fuzzz.gao", nobody, nobody, nobody, nobody);  // SND_Generator_Fuzzz.gao = 0x260003BD

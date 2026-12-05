@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_jump_petitbond = 0;
+ACT_ActionSet(46);
+v_jump_start_pos = OBJ_PosGet();
+v_jump_zdm_reactivation_pos = v_jump_ray1posdeb + ((v_jump_ray1posfin - v_jump_ray1posdeb) * 2.0);
+COL_ColSetActivationSet(0, 1 + 16);
+f_jump_timming2 = 32.0;
+ANI_FrequencySet(0, f_jump_timming2);
+i_jump_up = 1;
+DYN_GravitySet(cvector(0, 0, -20.0));
+DYN_FrictionVectorSet(cvector(0.5, 0.5, 0));
+if (!i_jump_do_not_change_speed)
+{
+    DYN_SpeedSetVector((OBJ_SightGet() * (3.0 + (f_reflex_speed_courant / 2.5))) + cvector(0, 0, 0.5));
+}
+old_pm_mode = current_pm_mode;
+current_pm_mode = 4;
+f_time_jump = TIME_Get();
+AI_TrackCurChange("Sally_sa_rayjump_air");  // Sally_sa_rayjump_air = 0x7100B725

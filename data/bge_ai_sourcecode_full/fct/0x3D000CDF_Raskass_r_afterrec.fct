@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_obj1;
+vector tv_temp;
+vector tv_temp1;
+vector tv_pos;
+float tf_norm;
+float tf_norm1;
+float tf_dist;
+float tf_hauteur;
+object tao_gens[50];
+int ti_numgens;
+
+AI_Execute("Raskass_r_reflexe");  // Raskass_r_reflexe = 0x3D000CDD
+if (!des_i_constraint)
+{
+    if (i_etat <= 1)
+    {
+        to_obj = des_o_followed;
+        if (!to_obj)
+        {
+            to_obj = AI_MainActorGet(0);
+        }
+        o_test_gen = to_obj;
+        AI_Execute("Raskass_r_exec_testgens");  // Raskass_r_exec_testgens = 0x3D001D8B
+        ti_numgens = COL_BVGetAllOverlaps(tao_gens[0], 2, 0, 1);
+        while (ti_numgens)
+        {
+            ti_numgens--;
+            o_test_gen = tao_gens[ti_numgens];
+            AI_Execute("Raskass_r_exec_testgens");
+        }
+    }
+}
+AI_Execute("Raskass_r_tracepos");  // Raskass_r_tracepos = 0x3D000CE4
+v_pos_trace.z = f_water_Z;
+GFX_Setv(GFX_Airtrace, 12206, v_pos_trace);

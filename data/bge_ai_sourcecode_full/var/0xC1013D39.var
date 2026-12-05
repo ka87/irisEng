@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+private object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x0009; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_sortie_ = "ES_4_vers_boss_target.gao";  // flags 0x0002; ES_4_vers_boss_target.gao = 0xC1013D27
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x0008; _PJ_Enterprise.gao = 0x71003F3E
+int des_je_fais_entree_de_map;  // flags 0x0008
+int des_entree_cine_auto;  // flags 0x0008
+private object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+private int des_numero_de_l_entree = 4;
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0008; _PJ_Aircraft.gao = 0x7100BBDC
+private int des_vers_entree_numero = 4;
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x0008; _PJ_Sally.gao = 0x71003F5A
+int i_Collision_Pivot = 1;  // flags 0x000A
+float des_distance_je_change_de_map = 15.0;  // flags 0x0002
+int des_vers_map_numero = 181;

@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+// declaration order: 6 10 14 12 7 27 19 24 20 1 16 8 2 15 25 17 29 21 18 9 22 4 3 23 5 28 26 11 13
+
+network des_network;
+float des_f_speed = 85.0;
+object des_o_follow;
+object des_o_coucher;
+float des_f_maxfollow = 40.0;
+int des_i_always_visible;  // flags 0x0002
+float des_f_zoom = 1.0;
+float des_f_friction = 4.0;
+private object o_follow;
+private int i_attwp;
+private float f_delayattwp;
+private float f_sinfactor = 1.0;
+private float f_speedfactor = 1.0;
+private int i_state;
+private float f_speed;
+private object cur_wp;
+private vector v_postogo;
+private float f_delaybeg;
+private float af_angleailes[4];
+private float f_delay;
+private int i_forcehide;
+private vector v_posfollow;
+private int i_ishere;
+private int i_washere;
+private int i_MapEtage;
+private float f_snd_delay;
+private float f_snd_time;
+private float f_time_leve;
+private float f_time_couche;
+
+function track0 = "Fun_Mouette_mouette_init";  // Fun_Mouette_mouette_init = 0x5B0004DC

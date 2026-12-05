@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_indice_col_report;
+
+if (!o_magnet || (f_dot_magnet_sight < 0.5 || f_dot_magnet_pos < 0.96))
+{
+    return;
+}
+o_push_object = COL_BestWallGaoGet(OBJ_SightGet(), ti_indice_col_report);
+if (f_reflex_speed_courant < 2.5 && o_push_object)
+{
+    if (@o_push_object OBJ_CapaTest(32768) && o_push_object == @o_magnet OBJ_HierarchyGet())
+    {
+        o_push_object = @o_magnet OBJ_HierarchyGet();
+        if (@o_push_object OBJ_CapaTest(4096))
+        {
+            i_push_turn = 1;
+        }
+        else
+        {
+            i_push_turn = 0;
+        }
+        AI_TrackCurChangeNow("Sally_sa_action_push");  // Sally_sa_action_push = 0x6C004BB6
+    }
+}

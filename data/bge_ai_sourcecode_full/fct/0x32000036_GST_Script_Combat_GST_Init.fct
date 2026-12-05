@@ -1,0 +1,172 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+
+if (SF_END)
+{
+    if (SF_END > 0)
+    {
+        ti_ind = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_END);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_ind = 0;
+    }
+    if (ti_ind)
+    {
+        OBJ_FlagInactiveSet(1);
+    }
+}
+if (SF_INIT)
+{
+    if (SF_INIT > 0)
+    {
+        ti_ind = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_INIT);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_ind = 0;
+    }
+}
+else
+{
+    ti_ind = 1;
+}
+if (!o_ZONE_Fight)
+{
+    o_ZONE_Fight = OBJ_Me();
+}
+if (!ti_ind || !@o_ZONE_Fight COL_BV_PivotCollide("_PJ_Sally.gao") || OBJ_CapaTest(1))  // _PJ_Sally.gao = 0x71003F5A
+{
+    return;
+}
+f_time_wait = TIME_Get();
+meta (!TIME_Elapsed(f_time_wait, f_time_delai_avant_debut))
+{
+    @"_PJ_Sally.gao" i_Fight_dymmy = 1;  // _PJ_Sally.gao = 0x71003F5A
+}
+@"_PJ_Sally.gao" i_Fight_dymmy = 1;  // _PJ_Sally.gao = 0x71003F5A
+for (ti_ind = 0; ti_ind < 30; ti_ind++)
+{
+    if (Actors[ti_ind])
+    {
+        if (i_active_actor_on_init)
+        {
+            @Actors[ti_ind] OBJ_Reinit(1);
+            @Actors[ti_ind] OBJ_FlagInactiveSet(0);
+            if (i_invisible_actor_on_init)
+            {
+                @Actors[ti_ind] OBJ_FlagInvisibleSet(1);
+            }
+            else
+            {
+                @Actors[ti_ind] OBJ_FlagInvisibleSet(0);
+            }
+        }
+        Actors[ti_ind].des_int2 = 0;
+        Actors[ti_ind].des_object2 = OBJ_Me();
+    }
+    else
+    {
+        break;
+    }
+}
+Scr_Function[1] = "GST_Script_Combat_GST_Macro_AChoixPerso";  // GST_Script_Combat_GST_Macro_AChoixPerso = 0x32000037
+Scr_Function[2] = "GST_Script_Combat_GST_Macro_AForceComportement";  // GST_Script_Combat_GST_Macro_AForceComportement = 0x3200003C
+Scr_Function[3] = "GST_Script_Combat_GST_Macro_TestContinue";  // GST_Script_Combat_GST_Macro_TestContinue = 0x3200003D
+Scr_Function[4] = "GST_Script_Combat_GST_Macro_Pause";  // GST_Script_Combat_GST_Macro_Pause = 0x9E0060C4
+Scr_Function[5] = "GST_Script_Combat_GST_Macro_Label";  // GST_Script_Combat_GST_Macro_Label = 0x9E0060C6
+Scr_Function[6] = "GST_Script_Combat_GST_Macro_Goto";  // GST_Script_Combat_GST_Macro_Goto = 0x9E0060C8
+Scr_Function[7] = "GST_Script_Combat_GST_Macro_ActionAlternee";  // GST_Script_Combat_GST_Macro_ActionAlternee = 0x9E0060CA
+Scr_Function[8] = "GST_Script_Combat_GST_Macro_ActiveCP";  // GST_Script_Combat_GST_Macro_ActiveCP = 0x9E0060D9
+Scr_Function[9] = "GST_Script_Combat_GST_Macro_ActionEnchaine";  // GST_Script_Combat_GST_Macro_ActionEnchaine = 0x9E0060DB
+Scr_Function[10] = "GST_Script_Combat_GST_Macro_ExecMacroSimul";  // GST_Script_Combat_GST_Macro_ExecMacroSimul = 0x9E006135
+Scr_Function[11] = "GST_Script_Combat_GST_Macro_ExecMacroAlterne";  // GST_Script_Combat_GST_Macro_ExecMacroAlterne = 0x9E00614C
+Scr_Function[12] = "GST_Script_Combat_GST_Macro_DesactiveCP";  // GST_Script_Combat_GST_Macro_DesactiveCP = 0x9E006150
+Scr_Function[13] = "GST_Script_Combat_GST_ComportementSpeciaux";  // GST_Script_Combat_GST_ComportementSpeciaux = 0x9E006183
+Scr_Function[14] = "GST_Script_Combat_GST_Macro_SendMessage";  // GST_Script_Combat_GST_Macro_SendMessage = 0x9E006465
+Scr_FunctionCondition[1] = "GST_Script_Combat_GST_CP_Minumum";  // GST_Script_Combat_GST_CP_Minumum = 0x9E0060CC
+Scr_FunctionCondition[2] = "GST_Script_Combat_GST_CP_AttendPaf";  // GST_Script_Combat_GST_CP_AttendPaf = 0x9E0060D7
+Scr_FunctionCondition[3] = "GST_Script_Combat_GST_CP_FightSallyOn";  // GST_Script_Combat_GST_CP_FightSallyOn = 0x9E00645C
+Scr_FunctionCondition[4] = "GST_Script_Combat_GST_CP_RefreshActors";  // GST_Script_Combat_GST_CP_RefreshActors = 0x9E006BD7
+i_Macro_Ind[0] = -1;
+Scr_Labels[0] = -1;
+Scr_Label_Indice = 0;
+if (i_script_indice == 1)
+{
+    AI_Execute("GST_Script_Combat_GST_Script_Order_Sarko");  // GST_Script_Combat_GST_Script_Order_Sarko = 0x9E006159
+}
+else
+{
+    if (i_script_indice == 2)
+    {
+        AI_Execute("GST_Script_Combat_GST_Script_Order_Sauterelle");  // GST_Script_Combat_GST_Script_Order_Sauterelle = 0x9E0063C3
+    }
+    else
+    {
+        if (i_script_indice == 3)
+        {
+            AI_Execute("GST_Script_Combat_GST_Script_Order_Crevette");  // GST_Script_Combat_GST_Script_Order_Crevette = 0x9E0063C2
+        }
+        else
+        {
+            if (i_script_indice == 4)
+            {
+                AI_Execute("GST_Script_Combat_GST_Script_Order_DireWorm");  // GST_Script_Combat_GST_Script_Order_DireWorm = 0x9E006443
+            }
+            else
+            {
+                if (i_script_indice == 5)
+                {
+                    AI_Execute("GST_Script_Combat_GST_Script_Order_Tikha");  // GST_Script_Combat_GST_Script_Order_Tikha = 0x9E006555
+                }
+                else
+                {
+                    if (i_script_indice == 6)
+                    {
+                        AI_Execute("GST_Script_Combat_GST_Script_Order_CaveCrawler");  // GST_Script_Combat_GST_Script_Order_CaveCrawler = 0x9E006629
+                    }
+                    else
+                    {
+                        if (i_script_indice == 7)
+                        {
+                            AI_Execute("GST_Script_Combat_GST_Script_Order_Spectre");  // GST_Script_Combat_GST_Script_Order_Spectre = 0x9E0066CA
+                        }
+                        else
+                        {
+                            if (i_script_indice == 8)
+                            {
+                                AI_Execute("GST_Script_Combat_GST_Script_Order_SpectreBas");  // GST_Script_Combat_GST_Script_Order_SpectreBas = 0x9E006818
+                            }
+                            else
+                            {
+                                if (i_script_indice == 9)
+                                {
+                                    AI_Execute("GST_Script_Combat_GST_Script_Order_SpectrePlus");  // GST_Script_Combat_GST_Script_Order_SpectrePlus = 0x9E006859
+                                }
+                                else
+                                {
+                                    if (i_script_indice == 10)
+                                    {
+                                        AI_Execute("GST_Script_Combat_GST_Script_Order_SpectreProche");  // GST_Script_Combat_GST_Script_Order_SpectreProche = 0x9E006890
+                                    }
+                                    else
+                                    {
+                                        if (i_script_indice == 11)
+                                        {
+                                            AI_Execute("GST_Script_Combat_GST_Script_Order_SpectreContinu");  // GST_Script_Combat_GST_Script_Order_SpectreContinu = 0x9E006CAB
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+AI_TrackChange(1, "GST_Script_Combat_GST_ConditionPermanente");  // GST_Script_Combat_GST_ConditionPermanente = 0x9E0060C1
+AI_TrackCurChange("GST_Script_Combat_GST_main");  // GST_Script_Combat_GST_main = 0x9E0060C2

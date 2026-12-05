@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 33 model variable(s)
+
+// declaration order: 19 17 28 20 3 10 13 7 15 16 26 33 23 1 2 29 30 24 11 18 31 4 8 14 21 5 22 25 27 32 6 9 12
+
+object des_o_mine_base;
+object des_o_wp_de_base;
+float des_f_dist_att = 100.0;
+float des_f_dist_retour = 150.0;
+int des_i_special_flag;  // flags 0x0008
+float des_f_hour_min = 6.0;
+float des_f_hour_max = 12.0;
+float des_f_dist_centre_grav = 20.0;  // flags 0x0008
+float des_f_air_gravity = -15.0;  // flags 0x0008
+float des_f_air_friction = 0.9800000190734863;  // flags 0x0008
+int des_i_sf_mort;
+int des_i_life = 4;
+private int i_mode_arrdep;
+private int i_num_mine;
+private float f_time_mine;
+private float f_time_mine1;
+private float f_alea_mine;
+private float f_alea_mine1;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_pos_togo;
+private float f_time_pos;
+private vector v_add_pos;
+private vector v_add_pos_blend;
+private int i_attaque;
+private object o_corps;
+private object o_motor_1;
+private object o_motor_2;
+private object o_motor_3;
+private object o_gyro;
+private int GFX_Reacteur_1 = -1;
+private int GFX_Reacteur_2 = -1;
+private int GFX_Reacteur_3 = -1;
+
+function track0 = "Garde_Barriere_Mine_GBM_init";  // Garde_Barriere_Mine_GBM_init = 0x3D000D9C
+function track4 = "Garde_Barriere_Mine_GBM_reflex";  // Garde_Barriere_Mine_GBM_reflex = 0x3D000DA7

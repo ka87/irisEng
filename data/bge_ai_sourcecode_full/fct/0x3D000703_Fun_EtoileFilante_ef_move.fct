@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(time, 2 * alea))
+{
+    size *= 0.8;
+    if (size < 0.1)
+    {
+        OBJ_FlagsControlSet(0, 268435456);
+        speed.x = MATH_RandFloat(-1, 1) * 100;
+        speed.y = MATH_RandFloat(-1, 1) * 100;
+        speed.z = 0;
+        OBJ_FlagInvisibleSet(1);
+        time = TIME_Get();
+        AI_TrackCurChangeNow("Fun_EtoileFilante_ef_loop");  // Fun_EtoileFilante_ef_loop = 0x3D0006FA
+    }
+}
+else
+{
+    size = TIME_Get() - time;
+    if (espace)
+    {
+        if (size > 50)
+        {
+            size = 50;
+        }
+    }
+    else
+    {
+        if (size > 5)
+        {
+            size = 5;
+        }
+    }
+}
+XMEN_SetSize(0, -1, size);
+OBJ_PosSet(OBJ_PosGet() + (speed * TIME_GetDt()));

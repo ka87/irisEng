@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_num_doors = 1;
+object des_o_forceinvisibleinit_not = "ES_1_QPietons.gao";  // flags 0x0785; ES_1_QPietons.gao = 0x8300152F
+object des_ao_doors[20] = ("SCT_floor0.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_floor0.gao = 0x590027FD

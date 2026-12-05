@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_sally_text_index = 53;  // flags 0x9D00
+saveal float des_f_time_on = 0.10000000149011612;  // flags 0x005A
+saveal object des_o_target = "LD_OBJ_inter_emetteur.gao";  // flags 0x0048; LD_OBJ_inter_emetteur.gao = 0xD9006FD4
+saveal int des_i_SF_allow_special_text = 2367;  // flags 0x0054
+int des_i_action_type_peyj = 13;
+saveal float des_f_vala_offset_cible = 0.10000000149011612;  // flags 0x005A
+int i_prio_action = 1;  // flags 0x9D00
+int des_i_action_type_mili = 13;  // flags 0x9D00
+object o_vala_visee = "LD_OBJ_inter_emetteur.gao";  // LD_OBJ_inter_emetteur.gao = 0xD9006FD4

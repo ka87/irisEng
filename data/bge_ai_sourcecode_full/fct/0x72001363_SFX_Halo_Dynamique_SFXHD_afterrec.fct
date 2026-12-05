@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (GFX_Halo != -1)
+{
+    if (des_perso_a_suivre)
+    {
+        if (des_bone_a_suivre >= 0)
+        {
+            local_object_0 = @des_perso_a_suivre ANI_CanalObjectGet(des_bone_a_suivre);
+            if (local_object_0)
+            {
+                OBJ_PosSet(@local_object_0 OBJ_PosGet());
+            }
+            else
+            {
+                OBJ_PosSet(@des_perso_a_suivre OBJ_PosGet());
+            }
+        }
+        else
+        {
+            OBJ_PosSet(@des_perso_a_suivre OBJ_PosGet());
+        }
+    }
+    GFX_Setv(GFX_Halo, 21200, OBJ_PosGet());
+    GFX_Setv(GFX_Halo, 21201, OBJ_SightGet());
+}

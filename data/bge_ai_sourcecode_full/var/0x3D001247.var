@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 1 8 4 6 9 5 10 2 7 11 12 3
+
+object o_obj_detect;
+float des_f_dist = 2000.0;
+float des_f_dist_text2 = 1800.0;
+float des_f_dist_shoot = 1500.0;
+float des_f_factor_sight = 1.0;
+private int GFX_Halo = -1;
+private float f_morph;
+private object o_laser;
+private float f_time_tir;
+private object o_obj1;
+private object o_obj2;
+object o_gao_axis_paf;  // flags 0x0008
+
+function track0 = "tir_blok_hyllis_tbh_init";  // tir_blok_hyllis_tbh_init = 0x3D001246

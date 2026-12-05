@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+private object o_principal_actor;
+private object o_principal_companion;
+
+function track1 = "zone_detect_sally_and_principal_companion_zdspc_reflex";  // zone_detect_sally_and_principal_companion_zdspc_reflex = 0x7200037B

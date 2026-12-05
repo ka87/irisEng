@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+int ti_allowed;
+int ti_prio;
+vector tv_pos;
+vector tv_camera_to_me;
+vector tv_sens;
+float tf_dot_product;
+float tf_sin;
+object to_main_actor;
+object to_camera;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    if (i_snd_loop == -1)
+    {
+        i_snd_loop = SND_Request(0, 402653184);
+        SND_PlayLooped(i_snd_loop);
+        f_snd_loop_volref = SND_VolGet(i_snd_loop);
+        f_snd_loop_freqref = SND_FreqGet(i_snd_loop);
+    }
+}
+OBJ_RotateLocalZ(f_rotation_speed * TIME_GetDt());
+to_main_actor = AI_MainActorGet(0);
+if (2670 > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2670);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    if (wp_of_network && (to_main_actor == @"univers.oin" Perso_ID_actor[8] && OBJ_SqrDistHorz(to_main_actor) < 4.0))
+    {
+        AI_TrackCurChangeNow("Drone_Mdisk_Drone_Mdisk_mode_deplacement");  // Drone_Mdisk_Drone_Mdisk_mode_deplacement = 0x720050FA
+    }
+}
+else
+{
+    if (ai_grisage[0])
+    {
+        if (des_f_distance_talk > OBJ_SqrDistHorz("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (!(@"_PJ_Sally.gao" OBJ_FlagsStatusGet() & 1))  // _PJ_Sally.gao = 0x71003F5A
+            {
+                ti_allowed = 0;
+            }
+            else
+            {
+                if (@"_PJ_Sally.gao" current_pm_mode == 20 >> 8 || @"_PJ_Sally.gao" current_pm_priority < 20 & 255)  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    ti_allowed = 1;
+                }
+                else
+                {
+                    ti_allowed = 0;
+                }
+            }
+            tv_sens = MATH_VecNormalize(OBJ_PosGet() - @"_PJ_Sally.gao" OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+            tf_dot_product = MATH_VecDotProduct(@"_PJ_Sally.gao" OBJ_SightGet(), tv_sens) * 5.0;  // _PJ_Sally.gao = 0x71003F5A
+            ti_prio = tf_dot_product + -10;
+            if (ti_allowed && ti_prio > @"GST_Board_panel.gao" i_sally_priority)  // GST_Board_panel.gao = 0x6C00AD97
+            {
+                @"GST_Board_panel.gao" o_sally_contextuel = OBJ_Me();  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" i_sally_priority = ti_prio;  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" i_sally_action = 5;  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" v_sally_offset = cvector(0, 0, 1);  // GST_Board_panel.gao = 0x6C00AD97
+                @"GST_Board_panel.gao" i_force_interface = 1;  // GST_Board_panel.gao = 0x6C00AD97
+            }
+        }
+        m_msg = MSG_Get();
+        while (m_msg.msg_id)
+        {
+            if (m_msg.msg_id == 10 || m_msg.msg_id == 20)
+            {
+                m_dialogue = m_msg;
+                AI_Execute("Drone_Mdisk_Drone_Mdisk_exec_check_dialog");  // Drone_Mdisk_Drone_Mdisk_exec_check_dialog = 0x72005458
+            }
+            m_msg = MSG_Get();
+        }
+    }
+}
+tf_sin = MATH_Sin(TIME_Get());
+tv_pos = OBJ_PosGet();
+tv_pos.z = v_init_pos.z;
+tv_pos += cvector(0.0, 0.0, tf_sin * 0.25);
+OBJ_PosSet(tv_pos);
+tf_sin = 1.0 - MATH_AbsFloat(tf_sin);
+tf_sin = (tf_sin * 0.5) + 0.5;
+SND_VolSet(i_snd_loop, f_snd_loop_volref * tf_sin);
+AI_Execute("Drone_Mdisk_Drone_Mdisk_exec_GFX_Halo");  // Drone_Mdisk_Drone_Mdisk_exec_GFX_Halo = 0x720050F7
+AI_Execute("Drone_Mdisk_Drone_Mdisk_exec_GFX_Plasma");  // Drone_Mdisk_Drone_Mdisk_exec_GFX_Plasma = 0x720050F6

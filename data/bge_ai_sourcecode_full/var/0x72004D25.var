@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 3 7 5 2 4 8 1 6
+
+object des_o_acteur;
+int des_num_action[10];
+int des_paf_if_diff;  // flags 0x0002
+int des_paf_force = 1;  // flags 0x0002
+float des_point_de_vie = 20.0;
+private int i_nb_actions;
+private float f_time_paf;
+private vector v_paf_dir;
+
+function track0 = "action_pafeur_action_pafeur_init";  // action_pafeur_action_pafeur_init = 0x72004D23

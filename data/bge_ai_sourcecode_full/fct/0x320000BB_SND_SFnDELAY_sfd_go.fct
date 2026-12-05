@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_instance;
+object to_main;
+
+to_main = AI_MainActorGet(0);
+if (!o_BV || (o_BV && (i_inout && @o_BV COL_BV_PivotCollide(to_main) || (!i_inout && !@o_BV COL_BV_PivotCollide(to_main)))))
+{
+    if (TIME_Elapsed(f_time_start, f_delay))
+    {
+        if (!SND_TrackStatusGet(1020))
+        {
+            ti_instance = SND_MdFInstanceGet(0);
+            if (i_rand_play && f_rand_pos != -1)
+            {
+                SND_InstanceSetf(ti_instance, 4117, f_rand_pos);
+            }
+            else
+            {
+                SND_InstanceSetf(ti_instance, 4117, 0);
+                f_rand_pos = MATH_RandFloat(0, 30.0);
+            }
+            SND_MdFPlay(0);
+            f_delay = MATH_RandFloat(f_delay_min, f_delay_max);
+            f_time_start = TIME_Get();
+        }
+        else
+        {
+            f_delay += MATH_RandFloat(f_delay_add_min, f_delay_add_max);
+        }
+    }
+}
+else
+{
+    SND_MdFStop(0);
+    f_delay = MATH_RandFloat(f_delay_init_min, f_delay_init_max);
+    f_time_start = TIME_Get();
+}
+if (i_SF_Stop > 0)
+{
+    if (i_SF_Stop >= 10000)
+    {
+        ti_sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Stop - 10000);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Stop);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf || (o_capa && @o_capa OBJ_CapaTest(256)))
+{
+    SND_MdFStop(0);
+    TIME_Wait(15);
+    OBJ_Destroy();
+}

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_entering_onetime = 1;  // flags 0xFFFF
+float des_f_entering_angle = 1.570796012878418;  // flags 0xFFFF
+int des_i_mode = 1;  // flags 0xFFFF
+int des_i_auto_desactive = 1;  // flags 0xFFFF
+object des_o_entering_reference = "ES-54_02.gao";  // flags 0xFFFF; ES-54_02.gao = 0xD9005566
+int des_i_cut_enter = 1;

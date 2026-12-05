@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@o_porte_prisme OBJ_CapaTest(256) || IO_KeyPressed(65))
+{
+    @o_porte_center COL_ColMapActivationSet(0, -1);
+    if (!i_step)
+    {
+        f_color_rouge_tgt = COLOR_GetR(c_color_openmax);
+        f_color_vert_tgt = COLOR_GetG(c_color_openmax);
+        f_color_bleu_tgt = COLOR_GetB(c_color_openmax);
+        f_color_speed = 5.0;
+        f_color_rouge_tgt_C = COLOR_GetR(c_color_openmax_C);
+        f_color_vert_tgt_C = COLOR_GetG(c_color_openmax_C);
+        f_color_bleu_tgt_C = COLOR_GetB(c_color_openmax_C);
+        f_color_speed_C = 5.0;
+        AI_Execute("Porte_Prisme_PP_exec_fade");  // Porte_Prisme_PP_exec_fade = 0x26003A6F
+        if (MATH_AbsFloat(f_color_bleu_tgt_C - f_color_bleu_C) < 10.0)
+        {
+            i_step = 1;
+        }
+    }
+    else
+    {
+        if (i_snd)
+        {
+            SND_RequestPlayRandomFreq(0, -1, 0.95, 1.05);
+            i_snd = 0;
+        }
+        f_color_rouge_tgt = COLOR_GetR(c_color_open);
+        f_color_vert_tgt = COLOR_GetG(c_color_open);
+        f_color_bleu_tgt = COLOR_GetB(c_color_open);
+        f_color_speed = 1.5;
+        f_color_rouge_tgt_C = COLOR_GetR(c_color_open_C);
+        f_color_vert_tgt_C = COLOR_GetG(c_color_open_C);
+        f_color_bleu_tgt_C = COLOR_GetB(c_color_open_C);
+        f_color_speed_C = 1.5;
+        AI_Execute("Porte_Prisme_PP_exec_fade");
+        if (MATH_AbsFloat(f_color_bleu_tgt_C - f_color_bleu_C) < 5.0)
+        {
+            @o_porte_center OBJ_FlagInvisibleSet(1);
+        }
+    }
+}
+else
+{
+    @o_porte_center COL_ColMapActivationSet(-1, 0);
+    @o_porte_center OBJ_FlagInvisibleSet(0);
+    i_snd = 1;
+    i_step = 0;
+    f_color_rouge_tgt = COLOR_GetR(c_color_closed);
+    f_color_vert_tgt = COLOR_GetG(c_color_closed);
+    f_color_bleu_tgt = COLOR_GetB(c_color_closed);
+    f_color_speed = 2.0;
+    f_color_rouge_tgt_C = COLOR_GetR(c_color_closed_C);
+    f_color_vert_tgt_C = COLOR_GetG(c_color_closed_C);
+    f_color_bleu_tgt_C = COLOR_GetB(c_color_closed_C);
+    f_color_speed_C = 2.0;
+    AI_Execute("Porte_Prisme_PP_exec_fade");
+}

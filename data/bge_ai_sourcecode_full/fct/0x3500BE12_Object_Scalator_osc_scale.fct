@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coeff;
+float tf_sinus;
+
+f_cur_coeff += TIME_GetDt() * f_delai;
+if (f_cur_coeff < 1)
+{
+    tf_sinus = MATH_Cos(MATH_FloatBlend(1.570796, 0, f_cur_coeff)) * MATH_Sin(MATH_FloatBlend(0, 3.141593, f_cur_coeff));  // gold's constants; pi/2 and pi rounded, not the nearest floats
+    tf_sinus *= f_squash;
+    tf_coeff = f_cur_coeff + tf_sinus;
+    v_cur_scale = v_old_scale + (v_delta_scale * tf_coeff);
+    OBJ_ScaleSet(v_cur_scale);
+}
+else
+{
+    v_cur_scale = v_next_scale;
+    OBJ_ScaleSet(v_cur_scale);
+    AI_TrackCurChange("Object_Scalator_osc_wait");  // Object_Scalator_osc_wait = 0x3500BE11
+}

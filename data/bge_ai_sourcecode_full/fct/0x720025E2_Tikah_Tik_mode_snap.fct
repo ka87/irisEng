@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_des_flags;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    i_mode_phase = 0;
+    if (!des_type)
+    {
+        o_snap = @o_FM_enemy ANI_CanalObjectGet(10);
+    }
+    COL_ZoneSizeSet(1, cvector(0.6000000238418579, 0.6000000238418579, 0.6000000238418579));
+    COL_CrossableSet(0, 16 + 16);
+    f_time_start_mode = TIME_Get();
+    local_int_4 = o_FM_enemy.des_flags;
+    local_int_4 &= ~536870912;
+    local_int_4 |= 0;
+    o_FM_enemy.des_flags = local_int_4;
+    SND_Stop(i_snd_marche);
+    SND_RequestPlayRandomFreq(5, -1, 0.949999988079071, 1.0499999523162842);
+    if (des_type)
+    {
+        if (!@o_FM_enemy OBJ_CapaTest(512))
+        {
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_int1 = 2;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_float1 = 0;
+            m_msg.msg_float2 = 0;
+            m_msg.msg_vec1 = OBJ_BankingGet();
+            m_msg.msg_vec2 = cvector(0, 0, 0);
+            MSG_Send(m_msg);
+        }
+    }
+}
+f_morph_progression += 16 * TIME_GetDt();
+if (f_morph_progression > 10)
+{
+    f_morph_progression -= 10;
+}
+if (des_type)
+{
+    if (TIME_Elapsed(f_time_start_mode, 0.4000000059604645))
+    {
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_int1 = 2;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_float1 = 0;
+        m_msg.msg_float2 = 0;
+        m_msg.msg_vec1 = OBJ_BankingGet();
+        m_msg.msg_vec2 = cvector(0, 0, 0);
+        MSG_Send(m_msg);
+    }
+}
+else
+{
+    ti_des_flags = o_FM_enemy.des_flags;
+    if (!(ti_des_flags & 268435456))
+    {
+        m_msg.msg_id = 37;
+        m_msg.msg_sender = OBJ_Me();
+        m_msg.msg_int1 = 2;
+        m_msg.msg_int2 = 0;
+        m_msg.msg_float1 = 0;
+        m_msg.msg_float2 = 0;
+        m_msg.msg_vec1 = -OBJ_SightGet();
+        m_msg.msg_vec2 = cvector(0, 0, 0);
+        MSG_Send(m_msg);
+    }
+}

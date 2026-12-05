@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int i_flag_calcul_horizontal_aide;  // flags 0x4003
+object o_SFX_onde = "DUP_SFX_Garde_.gao";  // flags 0x8000; DUP_SFX_Garde_.gao = 0x72004FC7
+object o_spectre_a_activer_a_ma_mort = "FIGHT_Spectre_Clone1.gao";  // flags 0xBF80; FIGHT_Spectre_Clone1.gao = 0x9E006C84
+int i_flag_aide_au_tir = 1;  // flags 0x4120
+object ao_wp_aide_au_tir[10] = ("_PNJ_Boss_Avatar.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3E4C; _PNJ_Boss_Avatar.gao = 0x72005F24
+float f_delai_attaque = 0.5;
+object o_Oeil = "_PNJ_Boss_Avatar.gao";  // _PNJ_Boss_Avatar.gao = 0x72005F24
+object o_mon_NMI = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+float f_angle_plug_aide_au_tir = 0.9659000039100647;

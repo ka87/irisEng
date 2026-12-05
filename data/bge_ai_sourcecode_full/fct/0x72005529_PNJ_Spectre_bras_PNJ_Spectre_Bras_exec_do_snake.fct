@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_bone_sight;
+vector tv_bone_banking;
+vector tv_previous_bone_sight;
+vector tv_previous_bone_banking;
+float tf_dot_result;
+float tf_dist;
+float tf_coef;
+
+for (ti_i = 1; ti_i < des_i_numbones; ti_i++)
+{
+    tv_bone_sight = MATH_VecBlend(@ao_obj[ti_i] OBJ_SightGet(), @ao_obj[ti_i - 1] OBJ_SightGet(), 1.5 * (TIME_GetDt() * 20.0));
+    tv_bone_banking = @ao_obj[ti_i] OBJ_PosGet() - @ao_obj[ti_i - 1] OBJ_PosGet();
+    MATH_VecSetNormalize(tv_bone_banking);
+    tv_previous_bone_banking = @ao_obj[ti_i - 1] OBJ_BankingGet();
+    tv_bone_banking = MATH_VecBlendRotate(tv_bone_banking, tv_previous_bone_banking, 0.3 * (TIME_GetDt() * 20.0));
+    tv_bone_banking *= af_lenos[ti_i];
+    @ao_obj[ti_i] OBJ_BankingGeneralSet(tv_bone_sight, tv_bone_banking);
+    tv_bone_banking += @ao_obj[ti_i - 1] OBJ_PosGet();
+    @ao_obj[ti_i] OBJ_PosSet(tv_bone_banking);
+}

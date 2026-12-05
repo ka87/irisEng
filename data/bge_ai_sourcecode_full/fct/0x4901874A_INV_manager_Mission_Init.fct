@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int ti_Points;
+int ti_Prog;
+int i_Reward;
+int pro;
+
+IO_SetControlSubmode(5);
+o_Camera = ao_Camera[3];
+@o_AnimauxIcone OBJ_FlagInvisibleSet(0);
+@o_AnimauxSelecteur OBJ_FlagInvisibleSet(0);
+@o_Camera VIEW_AssignObject(0);
+o_RewardCurObject = 0;
+i_SubMode = 0;
+local_int_1C = 0;
+while (local_int_1C < 16 - 1)
+{
+    if (ao_Case[local_int_1C] != 0)
+    {
+        @ao_Case[local_int_1C] OBJ_FlagInvisibleSet(1);
+    }
+    local_int_1C++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+for (local_int_1C = 2; local_int_1C <= 12; local_int_1C++)
+{
+    OBJ_TextFlagSet(local_int_1C, OBJ_TextFlagGet(local_int_1C) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+OBJ_TextFlagSet(13, 1044);
+if (-1 != -2)
+{
+    i_NoteCur = -1;
+    i_NoteModif = 0;
+    i_NoteLock = 0;
+    f_NoteTime = 0.0;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}
+OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) | 1024);
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+av_PosAnimaux[0] = cvector(0.95, 0.18, 0.0);
+av_PosAnimaux[1] = cvector(0.5, 0.6, 0.0);
+av_PosAnimaux[2] = cvector(0.147, 0.844, 0.0);
+av_PosAnimaux[3] = cvector(0.852, 0.844, 0.0);
+av_PosAnimaux[4] = cvector(0.0, -2.0, 0.1);
+av_PosAnimaux[6] = cvector(0.825, 0.743, 0.0);
+av_PosAnimaux[7] = cvector(0.1, 0.25, 0.0);
+av_PosAnimaux[8] = cvector(0.1, 0.44, 0.0);
+av_PosAnimaux[9] = cvector(0.1, 0.63, 0.0);
+push(3);
+push(0);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+@o_Photo MAT_ConstantSet(0, 0);
+pro = @o_Photo MAT_ProGet(0, 0);
+MAT_ProSeti(pro, 0, i_SelPhoto);
+@o_PhotoText OBJ_TextReset();
+AI_Execute("INV_manager_Mission_DisplayAnimalCollect");  // INV_manager_Mission_DisplayAnimalCollect = 0x4901B8B4
+@o_Photo OBJ_PosSet(av_PosAnimaux[4]);
+i_Mode = 7;
+i_Send_State = -1;
+i_CanSel = 0;
+f_RepeatTime = 0.0;
+f_Timer = 100000.0;
+i_must_zero_joy = 1;
+AI_TrackCurChangeNow("INV_manager_Mission_Loop");  // INV_manager_Mission_Loop = 0x4901874C

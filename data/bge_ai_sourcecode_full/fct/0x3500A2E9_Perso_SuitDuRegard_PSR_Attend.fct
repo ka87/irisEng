@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+m_kijeregarde = MSG_GetById(46);
+if (m_kijeregarde.msg_id == 46)
+{
+    des_o_acteur_suividesyeux = m_kijeregarde.msg_sender;
+    des_o_pupille_acteur = m_kijeregarde.msg_gao;
+    if (m_kijeregarde.msg_float1 > 0)
+    {
+        des_f_RT_vitesse_de_rotation = m_kijeregarde.msg_float1;
+    }
+    else
+    {
+        des_f_RT_vitesse_de_rotation = 1;
+    }
+}

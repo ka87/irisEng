@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float f_coef_taille;
+
+if (i_destruction)
+{
+    AI_TrackCurChange("Rayon_Traqueur_rayt_fin");  // Rayon_Traqueur_rayt_fin = 0x04000745
+}
+f_coef_taille = OBJ_ScaleGet().x;
+if (f_coef_taille < 1)
+{
+    f_coef_taille += f_vitesse_rayon * (TIME_GetDt() * 60);
+}
+else
+{
+    f_coef_taille = 1;
+    AI_TrackCurChange("Rayon_Traqueur_rayt_traque");   // Rayon_Traqueur_rayt_traque = 0x3500851F
+}
+OBJ_ScaleSet(cvector(1, f_dist, 1) * f_coef_taille);

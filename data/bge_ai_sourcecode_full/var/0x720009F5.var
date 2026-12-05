@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 27 model variable(s)
+
+// declaration order: 7 20 16 18 3 8 9 19 4 25 1 23 10 21 5 22 24 11 6 14 12 13 26 27 15 2 17
+
+int des_i_mode = 1;  // flags 0x0002
+int des_puissance;  // flags 0x0002
+int des_i_point_de_vie = 10;  // flags 0x0008
+object des_o_target;  // flags 0x0008
+float des_f_life_time = 5.0;  // flags 0x0008
+int des_i_nb_segments = 3;  // flags 0x0008
+int des_i_num_explosion = 20;  // flags 0x0008
+float des_f_explosion_size = 1.0;  // flags 0x0008
+float des_f_explosion_size_rand = 0.10000000149011612;  // flags 0x0008
+float des_f_explosion_detail = 1.0;  // flags 0x0008
+float des_f_coef_hauteur = 0.5;  // flags 0x0008
+float des_f_delai_explosion = 2.0;  // flags 0x0008
+float des_f_speed = 60.0;  // flags 0x0008
+float des_f_rotation_speed = 4.0;  // flags 0x0008
+vector des_v_gravity;  // flags 0x0008
+vector des_v_chute_pos;  // flags 0x0008
+int des_i_nb_fragments = 8;  // flags 0x0008
+float des_f_rayon = 2.0;  // flags 0x0008
+private int GFX = -1;
+private int i_flag_fragment;
+private int i_current_mode = -1;
+private int i_drop_nrj;  // flags 0x0009
+private float f_time_start;
+private float f_time_col;
+private float f_drop_nrj;  // flags 0x0009
+private object o_hit_object;
+private message m_msg;
+
+function track1 = "Missile_mis_init";  // Missile_mis_init = 0x720009F1

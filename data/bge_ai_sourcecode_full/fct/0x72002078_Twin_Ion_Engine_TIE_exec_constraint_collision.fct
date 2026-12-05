@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (COL_CollideType(64))
+{
+    f_time_ground_col = TIME_Get();
+    v_normale_sol = COL_NormalGet(64);
+}
+if (!TIME_Elapsed(f_time_ground_col, 0.2))
+{
+    v_new_banking = MATH_VecBlend(v_new_banking, v_normale_sol, 2 * TIME_GetDt());
+    f_coef_vert = MATH_VecDotProduct(v_new_banking, v_hor_sight);
+    f_coef_vert_sign = MATH_FloatSign(f_coef_vert);
+    f_coef_vert = MATH_AbsFloat(f_coef_vert);
+}
+if (COL_CollideType(128))
+{
+    f_time_wall_col = TIME_Get();
+    v_normale_wall = COL_NormalGet(128);
+}
+if (!TIME_Elapsed(f_time_wall_col, 0.2))
+{
+    v_new_sight = MATH_VecBlend(v_new_sight, v_normale_wall, 2 * TIME_GetDt());
+}

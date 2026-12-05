@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 25 model variable(s)
+
+// declaration order: 15 2 1 18 10 16 21 19 6 24 11 17 20 7 25 12 22 13 3 9 4 5 14 8 23
+
+private object o_Target;
+private float f_Distance;
+private int i_Halo = -1;
+private vector v_Sight;
+private int i_flag_1st_trame;
+private int i_flag_target;
+private int i_flag_init_done;
+private int GFX_Line = -1;
+private int GFX_Halo = -1;
+private int GFX_Halo_2 = -1;
+private int GFX_Flash = -1;
+private float f_speed;
+private float f_line_length;
+private float f_time_impact;
+private float f_time_start;
+private float f_XMEN_width;
+private float f_delay_inertie;
+private vector v_rand_bv_pos;
+private vector v_last_pos;
+private vector v_aircraft_start_speed;
+private object o_main_actor;
+private object o_aircraft;
+private float f_shoot_vol = 1.0;
+private int i_flag_perfect_shoot;
+private int i_flag_sight_set;
+
+function track0 = "Hovercraft_shoot_HoverShoot_init";  // Hovercraft_shoot_HoverShoot_init = 0x49020711

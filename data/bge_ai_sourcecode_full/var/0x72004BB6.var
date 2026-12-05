@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private int des_SF_porte_ouverte = 2731;
+private float des_f_angle_min;
+private float des_f_angle_max = 2.5;
+private float des_f_porte_largeur = 1.0;
+private object des_o_contenu = "OBJ_StarcosFour.gao";  // OBJ_StarcosFour.gao = 0x3D001C88
+private int des_angle_sign = -1;
+int des_axe = 2;

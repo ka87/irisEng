@@ -1,0 +1,101 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag;
+int ti_loop;
+vector tv_sight;
+vector tv_vec;
+
+AI_CBAdd(OBJ_Me(), 3, "Sally_sa_after_blend");  // Sally_sa_after_blend = 0x9E00049B
+OBJ_FlagsTypeSet(32, 0);
+OBJ_FlagsControlSet(0, 0x8000000 | 0x10000000);
+@"univers.oin" Perso_ID_actor[8] = OBJ_Me();  // univers.oin = 0x71003FF9
+f_time_before_anim_attente = TIME_Get();
+for (ti_loop = 0; ti_loop < 7; ti_loop++)
+{
+    f_expr_flag[ti_loop] = 2;
+}
+ai_expr_bouche_blabla_liste[0] = 50;
+ai_expr_bouche_blabla_liste[1] = 31;
+ai_expr_bouche_blabla_liste[2] = 50;
+ai_expr_bouche_blabla_liste[3] = 31;
+ai_expr_bouche_blabla_liste[4] = 31;
+ai_expr_bouche_blabla_liste[5] = 54;
+ai_expr_bouche_blabla_liste[6] = 31;
+ai_expr_bouche_blabla_liste[7] = 50;
+ai_expr_bouche_blabla_liste[8] = 51;
+ai_expr_bouche_blabla_liste[9] = 31;
+ai_expr_bouche_blabla_liste[10] = 52;
+ai_expr_bouche_blabla_liste[11] = 31;
+ai_expr_bouche_blabla_liste[12] = 50;
+ai_expr_bouche_blabla_liste[13] = 51;
+ai_expr_bouche_blabla_liste[14] = 31;
+ai_expr_bouche_blabla_liste[15] = 52;
+ai_expr_bouche_blabla_liste[16] = 50;
+ai_expr_bouche_blabla_liste[17] = 50;
+ai_expr_bouche_blabla_liste[18] = 31;
+ai_expr_bouche_blabla_liste[19] = 31;
+ai_expr_bouche_blabla_liste[20] = 51;
+ai_expr_bouche_blabla_liste[21] = 52;
+ai_expr_bouche_blabla_liste[22] = 31;
+ai_expr_bouche_blabla_liste[23] = 52;
+ai_expr_bouche_blabla_liste[24] = 31;
+ai_expr_bouche_blabla_liste[25] = 50;
+ai_expr_bouche_blabla_liste[26] = 51;
+ai_expr_bouche_blabla_liste[27] = 54;
+ai_expr_bouche_blabla_liste[28] = 31;
+ai_expr_bouche_blabla_liste[29] = 31;
+ai_expr_bouche_blabla_liste[30] = 52;
+ai_expr_bouche_blabla_liste[31] = 31;
+tag_change_size = 0.2;
+f_time_before_regard_aleatoir = TIME_Get();
+tv_vec = OBJ_SightGet();
+for (ti_loop = 0; ti_loop < 36; ti_loop++)
+{
+    v_table_around[ti_loop] = tv_vec;
+    tv_vec = MATH_VecRotate(tv_vec, cvector(0, 0, 1), 0.17453);  // gold's constant; 10 degrees in radians, rounded, not the nearest float
+}
+i_expression_oldkit = -1;
+i_joy_action_kit_old = -1;
+old_pm_mode = -1;
+AI_Execute("Sally_sa_exec_get_modules");  // Sally_sa_exec_get_modules = 0x26003A64
+ANI_ShapeSelect(8, 254);
+ANI_ShapeSelect(0, 0);
+ANI_ShapeSelect(8, 0);
+ANI_ShapeSelect(12, 1);
+ANI_ShapeSelect(3, 1);
+ANI_ShapeSelect(2, 1);
+f_expr_speed[6] = 4;
+f_expr_speed[5] = 4;
+OBJ_Me().des_object1 = 0;
+f_paf_time = TIME_Get() - 5000;
+COL_CrossableSet(128, 2);
+local_int_20 = OBJ_Me().des_flags;
+local_int_20 = local_int_20 & ~0xFFFFF000;
+local_int_20 |= 0;
+OBJ_Me().des_flags = local_int_20;
+COL_ZoneSizeSet(1, cvector(0.27, 0.27, 0.27));
+f_blink_delai = MATH_RandFloat(0.5, 1.2);
+f_blink_time = TIME_Get();
+f_fight_look_time = TIME_Get();
+f_time_repoussing = TIME_Get() - 100;
+f_fight_time_action = TIME_Get() - 100;
+f_time_last_cine = TIME_Get() - 100;
+f_time_before_anim_attente = TIME_Get();
+f_time_before_anim_attente_ch = TIME_Get();
+@"univers.oin" Carte_ao_Object[0] = OBJ_Me();  // univers.oin = 0x71003FF9
+@"univers.oin" Carte_ai_Flags[0] = 1 + 16;  // univers.oin = 0x71003FF9
+if (@"univers.oin" Carte_i_NbSpot == 0)  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" Carte_i_NbSpot = 1;  // univers.oin = 0x71003FF9
+}
+AI_TrackChange(0, "Sally_sa_exec_tag_off");  // Sally_sa_exec_tag_off = 0x71004BD9
+AI_TrackChange(4, "Sally_sa_exec_tag_on");  // Sally_sa_exec_tag_on = 0x71004BD8
+ACT_ActionSet(0);
+OBJ_CustomBitsSet(0, 65280);
+AI_TrackChange(1, "Sally_sa_reflex");  // Sally_sa_reflex = 0x71005CE1
+tv_sight = -@o_module_tete OBJ_SightGet();
+@o_module_pupG OBJ_SightSet(tv_sight);
+@o_module_pupD OBJ_SightSet(tv_sight);
+AI_TrackCurChangeNow("Sally_sa_init_select_mode");  // Sally_sa_init_select_mode = 0x7100AED2

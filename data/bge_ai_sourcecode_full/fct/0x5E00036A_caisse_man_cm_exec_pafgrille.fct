@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+object to_bp;
+object to_grille;
+int ti_allowed;
+int ti_state;
+vector tv_bank;
+vector tv_old_bank;
+
+ti_state = pop();
+to_grille = pop();
+@to_grille OBJ_CapaSet(256, 0);
+return;
+if (!ai_grillemorte[ti_state])
+{
+    f_delaygrid = TIME_Get();
+    ai_grillemorte[ti_state] = 1;
+    af_grillemorph[ti_state] = 0;
+}
+else
+{
+    tv_old_bank = @to_grille OBJ_BankingGet();
+    tv_bank = MATH_VecRotate(@to_grille OBJ_BankingGet(), @to_grille OBJ_SightGet(), -f_alfa_rot * (TIME_GetDt() * 30));
+    f_alfa_rot += 0.05;
+    if (tv_bank.z >= tv_old_bank.z)
+    {
+        @to_grille OBJ_SightGeneralSet(@to_grille OBJ_SightGet(), cvector(0, 0, -1));
+    }
+    else
+    {
+        @to_grille OBJ_SightGeneralSet(@to_grille OBJ_SightGet(), tv_bank);
+    }
+}

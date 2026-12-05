@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float Detail = 0.5;  // flags 0x7574
+float f_size_coef = 1.7999999523162842;  // flags 0x3DCC
+function table_fonction[50] = ("SFX_explosion_sfx_combo21", nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc);  // flags 0x5F6F; SFX_explosion_sfx_combo21 = 0x7200542E
+float f_speed_coef = 0.5;  // flags 0x4300
+color table_color[5] = (0x811E371D, 0xFF22411D, 0x1C132314, 0xFF9B87AD, 0xFF818181);

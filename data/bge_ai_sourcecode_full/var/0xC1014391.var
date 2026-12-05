@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object o_colmap_activation = "COL_porte_funiculaire.gao";  // flags 0x0614; COL_porte_funiculaire.gao = 0xC1014398
+object des_o_actor_capa[10] = ("ZONE_ordre_vala_funi_M.gao", "ZONE_ordre_vala_funi_P.gao", "ZONE_presence_sally.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ZONE_ordre_vala_funi_M.gao = 0xC1011C4B; ZONE_ordre_vala_funi_P.gao = 0xC1011C4C; ZONE_presence_sally.gao = 0xC1014397

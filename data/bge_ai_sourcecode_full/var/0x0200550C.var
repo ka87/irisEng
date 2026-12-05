@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+save reinit int des_triche_mili_status = 4;
+save reinit int i_PLAN_liste_des_SF[31] = (1241, 1242, 1243, 1244, 1245, 1246, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0036
+saveal private color i_Ambiant = 0xFF343111;  // flags 0x0059
+saveal private color i_Ambiant2 = 0xFF32301E;  // flags 0x005F
+save object des_triche_mili_position = "ES_8_POSHH.gao";  // flags 0x009A; ES_8_POSHH.gao = 0x02005611
+save reinit private object o_PLAN_liste_des_zones[31] = ("ES_8_TGT.gao", "C_WP_Force_Accroupi.gao", "C_LD_DEC_Porte_sas.gao", "SCT_Porte_3_4__4.gao", "E_OBJ_Barriere_Alarme.gao", "WP_CarteChangeEtage_46-4-2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x00BB; ES_8_TGT.gao = 0x10005D05; C_WP_Force_Accroupi.gao = 0x0200558F; C_LD_DEC_Porte_sas.gao = 0x10005DAE; SCT_Porte_3_4__4.gao = 0x3D0041A2; E_OBJ_Barriere_Alarme.gao = 0x020055FB; WP_CarteChangeEtage_46-4-2.gao = 0x49026608
+saveal private int des_numero_de_l_entree = 8;  // flags 0x00CF
+saveal reinit private float sfx_Fog_near = 1.2000000476837158;  // flags 0x00F7
+float sfx_Fog_far = 5.0;

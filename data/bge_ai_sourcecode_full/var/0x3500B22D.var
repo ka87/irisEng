@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 5 6 4 3 7 2 1
+
+object des_o_acteur_detecte;
+int des_i_Sflag_VRAI;
+int des_i_Sflag_FAUX;
+object des_o_player_cine;
+int des_i_num_SNDmodifier;
+float des_f_periode_tests = 0.5;
+private float f_temps;
+
+function track2 = "Cine_Prefetcheur_Cpref_init";  // Cine_Prefetcheur_Cpref_init = 0x3500B22C

@@ -1,0 +1,113 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_snd_instance;
+vector tv_dest_pos;
+vector tv_next_pos;
+object to_hit_object;
+
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+if (!i_phase_companion)
+{
+    o_companion = 0;
+    for (i_companion_id = 0; i_companion_id < 8; i_companion_id++)
+    {
+        if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << i_companion_id))  // univers.oin = 0x71003FF9
+        {
+            o_companion = @"univers.oin" Perso_ID_actor[i_companion_id];  // univers.oin = 0x71003FF9
+            if (o_companion)
+            {
+                tv_dest_pos = @"univers.oin" Perso_ID_pos[9];  // univers.oin = 0x71003FF9
+                tv_dest_pos += @"univers.oin" Perso_ID_sight[9] * 4;  // univers.oin = 0x71003FF9
+                tv_dest_pos += cvector(0, 0, 3);
+                if (@o_companion OBJ_HierarchyGet())
+                {
+                    @o_companion OBJ_HierarchyReset();
+                }
+                @o_companion OBJ_PosSet_Teleport(tv_dest_pos);
+                @o_companion COL_StartMatrixSet(tv_dest_pos);
+                @o_companion OBJ_SightSet(-@"univers.oin" Perso_ID_sight[9]);  // univers.oin = 0x71003FF9
+                ti_snd_instance = SND_Request(11, 402653184 + 128);
+                @o_companion SND_Play(ti_snd_instance);
+                @o_companion MSG_Clear();
+                @o_companion OBJ_FlagsControlSet(0, 2097152 + 4194304);
+                m_mes.msg_id = 49;
+                m_mes.msg_gao = 0;
+                m_mes.msg_int1 = 4;
+                m_mes.msg_int2 = 0;
+                m_mes.msg_float1 = 0;
+                m_mes.msg_float2 = 0;
+                m_mes.msg_vec1 = cvector(0, 0, 0);
+                m_mes.msg_vec2 = cvector(0, 0, 0);
+                @o_companion MSG_Send(m_mes);
+                @"univers.oin" Perso_ID_passengers_list[9] &= ~(1 << i_companion_id);  // univers.oin = 0x71003FF9
+                tv_dest_pos = @"univers.oin" Perso_ID_pos[9];  // univers.oin = 0x71003FF9
+                tv_dest_pos += @"univers.oin" Perso_ID_sight[9] * 3.0;  // univers.oin = 0x71003FF9
+                tv_dest_pos.z = f_Z_ground;
+                v_beam = MATH_VecNormalize(tv_dest_pos - @o_companion OBJ_PosGet());
+                v_beam *= 4;
+                DBG_RenderVector(@o_companion OBJ_PosGet(), v_beam, 65535);
+                i_phase_companion++;
+                break;
+            }
+        }
+    }
+    if (i_companion_id == 8)
+    {
+        i_flag_debarquement_done = 1;
+        @"GST_Global.gao" i_CheckpointDesable = 0;  // GST_Global.gao = 0x710047BC
+    }
+}
+else
+{
+    if (i_phase_companion == 1)
+    {
+        AI_Execute("Enterprise_Ent_exec_GFX_Transfert");  // Enterprise_Ent_exec_GFX_Transfert = 0x720046C1
+        if (@o_companion COL_CollideType(128))
+        {
+            to_hit_object = @o_companion COL_ObjectGet(128);
+            m_mes.msg_id = 37;
+            m_mes.msg_sender = OBJ_Me();
+            m_mes.msg_gao = 0;
+            m_mes.msg_int1 = 3;
+            m_mes.msg_int2 = 0;
+            m_mes.msg_vec1 = -OBJ_SightGet();
+            m_mes.msg_vec2 = OBJ_PosGet();
+            m_mes.msg_float1 = 0;
+            m_mes.msg_float2 = 1000;
+            @to_hit_object MSG_Send(m_mes);
+        }
+        if (@o_companion COL_CollideType(64))
+        {
+            i_phase_companion++;
+            @o_companion DYN_FlagsSet(0, 262144);
+            @"univers.oin" Perso_ID_status[i_companion_id] = 0;  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            if (@o_companion OBJ_FlagsIdentityTest(4))
+            {
+                @o_companion DYN_FlagsSet(262144, 0);
+                @o_companion DYN_SpeedSetVector(v_beam);
+            }
+        }
+    }
+    else
+    {
+        if (i_phase_companion == 2)
+        {
+            i_phase_companion = 0;
+            local_message_20.msg_id = 6;
+            local_message_20.msg_int1 = 6;
+            local_message_20.msg_int2 = 0;
+            local_message_20.msg_float1 = 0.0;
+            local_message_20.msg_float2 = 10;
+            local_message_20.msg_vec1 = @o_vala_wp[i_companion_id] OBJ_PosGet();
+            local_message_20.msg_vec2 = cvector(0, 0, 0);
+            local_message_20.msg_sender = OBJ_Me();
+            local_message_20.msg_gao = o_vala_wp[i_companion_id];
+            @o_companion MSG_Send(local_message_20);
+        }
+    }
+}

@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 51 model variable(s)
+
+// declaration order: 42 29 3 20 46 33 25 8 24 26 4 30 9 17 18 1 10 11 27 47 43 39 21 48 22 15 5 12 23 44 49 31 7 50 36 37 6 40 2 16 38 45 35 32 34 51 41 19 13 14 28
+
+int des_mode;  // flags 0x0002
+float des_delai_before_push;
+float des_delai_before_pop;
+int des_caisse_lourde = 1;  // flags 0x0002
+int des_interdit_lachage;  // flags 0x0002
+object des_n_ecrase_pas[10];
+int des_stop_generation_caisse;  // flags 0x0002
+object des_pag;  // flags 0x0008
+float des_grue_speed = 5.0;
+object o_waypoint_repos;  // flags 0x0008
+object o_waypoint_pop;  // flags 0x0008
+object o_waypoint_push;  // flags 0x0008
+private object o_caisse;
+private object o_next_wp;
+private int i_current_mode;
+private int i_flag_compute_new_caisse;
+private int i_flag_pop_ok;
+private int i_flag_wait_for_push;
+private int i_flag_sally_etait_acrrochee;
+private int i_orientation_mode;
+private int i_flag_je_stope_la_generation;
+private float f_time_compute;
+private float f_interception_delai;
+private float f_1st_interception_delai;
+private float f_caisse_offset;
+private float f_angle_remplissage;
+private float f_time_start_mode;
+private float f_blend_speed;
+private float f_time_push;
+private float f_time_move;
+private float f_delay_move;
+private vector v_interception_pos;
+private vector v_interception_dir;
+private vector v_caisse_last_pos;
+private vector v_caisse_last_speed;
+private vector v_axe_last_pos;
+private vector v_last_pos;
+private vector v_pop_sight;
+float f_vol_mini;
+private float f_sound_grue_curvol;
+private int i_sound_grue = -1;
+private float f_sound_grue_vol;
+private int i_sound_grue_freqref;
+private int i_sound_grue_freq;
+private int i_sound_nutrille = -1;
+private int i_sound_frequence;
+private int i_sound_frequence_ref;
+private vector v_last_pivot_pos;
+private float f_time_start_wait;
+private vector v_grav_pos;
+private vector v_grav_speed;
+
+function track0 = "Grue_Magnetique_GM_init";  // Grue_Magnetique_GM_init = 0x720004A1

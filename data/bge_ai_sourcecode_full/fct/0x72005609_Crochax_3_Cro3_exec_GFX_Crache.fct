@@ -1,0 +1,102 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_temp;
+float tf_coef;
+vector tv_temp;
+object to_camera;
+
+if (i_current_mode == 2 && i_mode_phase == 2 && o_FM_enemy == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    f_time_halo = TIME_Get();
+    if (GFX_Crache == -1)
+    {
+        GFX_Crache = GFX_Add(18);
+        GFX_MaterialSet(GFX_Crache, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_FlagSet(GFX_Crache, 2, 1);
+        GFX_Setf(GFX_Crache, 18010, 3.0);
+        GFX_Setf(GFX_Crache, 18012, 10000.0);
+        GFX_Setf(GFX_Crache, 18011, 0.25);
+        GFX_Seti(GFX_Crache, 18101, 16);
+        GFX_Seti(GFX_Crache, 18103, 4);
+        GFX_Setf(GFX_Crache, 18000, 0.3);
+        GFX_Setf(GFX_Crache, 18001, 1.0);
+        GFX_Setf(GFX_Crache, 18002, 2.0);
+        GFX_Setf(GFX_Crache, 18003, 0.25);
+        GFX_Setf(GFX_Crache, 18004, 0.5);
+        GFX_Setf(GFX_Crache, 18005, 0.3);
+        GFX_Setf(GFX_Crache, 18006, 0.5);
+        GFX_Setf(GFX_Crache, 18007, 1.0);
+        GFX_Setf(GFX_Crache, 18008, 0.25);
+        GFX_Setf(GFX_Crache, 18009, 0.5);
+        GFX_Seti(GFX_Crache, 18100, 1);
+    }
+    to_camera = VIEW_GetObject(0);
+    tv_temp = @to_camera OBJ_PosGet() - OBJ_PosGet();
+    tf_temp = MATH_VecNorm(tv_temp);
+    if (tf_temp)
+    {
+        tv_temp /= tf_temp;
+        tv_temp = OBJ_PosGet() + (tv_temp * 0.5);
+    }
+    else
+    {
+        tv_temp = OBJ_PosGet();
+    }
+    tf_coef = TIME_Get() - f_time_phase / 2.0;
+    tf_coef *= tf_coef;
+    GFX_Seti(GFX_Crache, 18102, COLOR_Blend(0, 0xFFB040B0, tf_coef));
+    GFX_Setf(GFX_Crache, 18013, tf_temp - 0.5);
+    GFX_Setv(GFX_Crache, 18200, tv_temp);
+}
+else
+{
+    if (TIME_Elapsed(f_time_halo, 0.5))
+    {
+        tf_coef = 1.0;
+    }
+    else
+    {
+        tf_coef = TIME_Get() - f_time_halo / 0.5;
+    }
+    if (GFX_Crache != -1)
+    {
+        if (tf_coef == 1.0)
+        {
+            GFX_Del(GFX_Crache);
+            GFX_Crache = -1;
+        }
+        else
+        {
+            to_camera = VIEW_GetObject(0);
+            tv_temp = @to_camera OBJ_PosGet() - OBJ_PosGet();
+            tf_temp = MATH_VecNorm(tv_temp);
+            if (tf_temp)
+            {
+                tv_temp /= tf_temp;
+                tv_temp = OBJ_PosGet() + (tv_temp * 0.5);
+            }
+            else
+            {
+                tv_temp = OBJ_PosGet();
+            }
+            GFX_Seti(GFX_Crache, 18102, COLOR_Blend(0xFFB040B0, 0, tf_coef * tf_coef));
+            GFX_Setf(GFX_Crache, 18013, tf_temp - 0.5);
+            GFX_Setv(GFX_Crache, 18200, tv_temp);
+        }
+    }
+    if (GFX_Halo != -1)
+    {
+        if (tf_coef == 1.0)
+        {
+            GFX_Del(GFX_Halo);
+            GFX_Halo = -1;
+        }
+        else
+        {
+            GFX_Seti(GFX_Halo, 21101, COLOR_Blend(0x2020FF, 0, tf_coef));
+            GFX_Setf(GFX_Halo, 21000, MATH_RandFloat(2.0, 3.0));
+        }
+    }
+}

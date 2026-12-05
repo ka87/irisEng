@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+// declaration order: 9 2 8 4 6 10 7 5 1 3
+
+object o_cine;
+float f_time_wait;
+float f_near_dist = 1.0;
+float f_far_dist = 5.0;
+float f_RemamenceMax = 0.30000001192092896;
+float f_MotionBlurMax = 0.30000001192092896;
+private int i_enable;
+private float f_value;
+private int i_cancel;
+int SF_Destroy;
+
+function track2 = "sfx_FXdistance_sfx_go";  // sfx_FXdistance_sfx_go = 0x26004CED

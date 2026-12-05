@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@"univers.oin" Perso_ID_status[10] == 1)  // univers.oin = 0x71003FF9
+{
+    COL_ColMapActivationSet(-1, 0);
+}
+else
+{
+    COL_ColMapActivationSet(0, -1);
+}

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x06F7; _PJ_Sally.gao = 0x71003F5A
+int i_SF_a_Changer[20] = (2401, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_pos_militaire = "OBJ_porte_inter_multi_WP00.gao";  // OBJ_porte_inter_multi_WP00.gao = 0xC10138B6
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_enterprise = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_Carte_Etage = 4;
+int des_entree_cine_auto;
+int des_je_fais_aussi_sortie_de_m;
+int SF_validation = 12396;  // flags 0x06F7
+int des_mode_checkpoint = 1;
+object des_pos_camera = "CAM_ouverture_porte.gao";  // CAM_ouverture_porte.gao = 0xC1013FDD
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+object des_pos_enterprise = "POS_enterprise_triche.gao";  // POS_enterprise_triche.gao = 0xC100ABCA
+int des_numero_de_l_entree = 3;
+object des_pos_sally = "OBJ_porte_inter_multi_WP02.gao";  // OBJ_porte_inter_multi_WP02.gao = 0xC10138B8
+object des_pos_peyj = "OBJ_porte_inter_multi_WP01.gao";  // OBJ_porte_inter_multi_WP01.gao = 0xC10138B7

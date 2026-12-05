@@ -1,0 +1,84 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 75 model variable(s)
+
+// declaration order: 8 39 31 32 73 16 9 42 54 3 55 64 70 13 56 62 51 71 1 40 43 52 27 33 17 57 18 34 48 23 24 28 14 65 10 74 41 11 49 50 35 44 58 25 45 15 53 4 66 46 67 5 59 6 72 29 19 36 26 63 68 47 30 69 37 60 12 20 2 61 7 21 38 75 22
+
+object des_o_aircraft;
+object des_o_sfx_tir;
+int des_SF_jump;
+float des_f_interception_traction = 50.0;
+float des_f_interception_friction = 6.0;
+float des_f_taille_du_paf_rayon = 3.5;
+object des_o_network_root;
+object des_o_balade_wp;
+object des_o_climb_wp;
+object des_o_wp_detection;
+float des_f_largeur_max = 45.0;
+float des_f_dist_min = 200.0;
+float des_f_dist_max = 350.0;
+float des_f_angle = 60.0;  // flags 0x0008
+float des_f_speed_min = 40.0;  // flags 0x0008
+float des_f_speed_max = 80.0;  // flags 0x0008
+float des_f_friction = 0.949999988079071;  // flags 0x0008
+float des_f_epaisseur = 1.0;  // flags 0x0008
+color des_c_color = 0x00FFFFFF;  // flags 0x0008
+float des_f_life_time_min = 0.4000000059604645;  // flags 0x0008
+float des_f_life_time_max = 0.800000011920929;  // flags 0x0008
+float des_f_length_multiplifier = 2.799999952316284;  // flags 0x0008
+float des_f_generation_period = 0.004999999888241291;  // flags 0x0008
+int des_i_nb = 100;  // flags 0x0008
+vector des_v_gravity = cvector(0.0, 0.0, -10.0);
+color des_c_ho_color = 0x00FFFFFF;
+float des_f_ho_size = 100.0;
+color des_c_hi_color = 0x00FFFFFF;
+float des_f_hi_size = 10.0;
+int i_cine_fin_fight_id;  // flags 0x0002
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+private int i_current_mode = -1;
+private int i_aircraft_pos_wp_index = -1;
+private int i_my_pos_wp_index = -1;
+private int i_jump_pos_wp_index = -1;
+private int i_stop_wp_index = -1;
+private int i_jump_phase;
+private int i_link_capa;
+private int i_flag_shoot;
+private int i_FM_already_in;
+private int i_flag_play_paf_sound;
+private float f_ground_Z;
+private float f_me_to_aircraft_net_dist;
+private float f_me_to_wp_dist;
+private float f_aircraft_to_wp_dist;
+private float f_time_paf;
+private float f_time_shoot;
+private float f_morph_progression;
+private float f_morph_factor;
+private float f_energie_courante = 1.0;
+private float f_energie_max = 1.0;
+private float f_hi_size;
+private float f_ho_size;
+private float f_largeur_dist;
+private float f_time_aircraft_ground_col;
+private float f_time_ray_ON;
+private vector v_me_to_aircraft;
+private vector v_shoot_pos;
+private vector v_aircraft_axe;
+private vector v_my_axe;
+private vector v_jump_wp_pos;
+private vector v_normale_sol;
+private object o_next_wp;
+private object o_jump_wp;
+private object o_stop_wp;
+private object ao_wp_tab[60];
+private object o_laser;
+private network n_net;
+private network n_climb_net;
+private network n_balade_net;
+private int GFX_spark = -1;
+private int GFX_Halo_origine = -1;
+private int GFX_Halo_impact = -1;
+private int i_snd_arac_loop = -1;
+private int i_snd_arac_laser_loop = -1;
+
+function track1 = "Aracnoblast_Ara_init";  // Aracnoblast_Ara_init = 0x72000F3D

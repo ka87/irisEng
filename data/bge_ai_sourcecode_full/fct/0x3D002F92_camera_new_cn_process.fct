@@ -1,0 +1,240 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_cible_pos;
+vector tv_tgt_pos;
+vector tv_cam_pos;
+float tf_angle;
+float tf_z;
+float tf_temp;
+vector tv_temp;
+vector tv_temp1;
+object to_mur_devant;
+vector tv_pos_ray;
+vector tv_pos_cible;
+vector tv_cible_pos_real;
+
+AI_Execute("camera_new_cn_select_mode");  // camera_new_cn_select_mode = 0x3D002F99
+AI_Execute("camera_new_cn_extern");  // camera_new_cn_extern = 0x3D002FB6
+if (!o_request_cible)
+{
+    return;
+}
+if (i_was_cine == 2)
+{
+    o_plugto = "_PJ_Camera.gao";  // _PJ_Camera.gao = 0x71003F56
+    i_was_cine = 0;
+    tv_temp = @o_request_cible OBJ_PosGet() - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+    tv_temp.z = 0;
+    f_request_dist = MATH_VecNorm(tv_temp);
+    f_curdist = f_request_dist;
+    v_request_axis = -MATH_VecNormalize(tv_temp);
+    v_curaxis = v_request_axis;
+    f_request_z = @"_PJ_Camera.gao" OBJ_PosGet().z - @o_request_cible OBJ_PosGet().z;  // _PJ_Camera.gao = 0x71003F56
+    f_cur_z = @"_PJ_Camera.gao" OBJ_PosGet().z;  // _PJ_Camera.gao = 0x71003F56
+    tv_temp = @"_PJ_Camera_Target.gao" OBJ_PosGet() - @o_request_cible OBJ_PosGet();  // _PJ_Camera_Target.gao = 0x35006499
+    v_request_tgt = @o_request_cible MATH_VecGlobalToLocal(tv_temp);
+    v_curpos_tgt = @"_PJ_Camera_Target.gao" OBJ_PosGet();  // _PJ_Camera_Target.gao = 0x35006499
+    i_request_cut = 1;
+}
+if (o_plugto)
+{
+    OBJ_PosSet(@o_plugto OBJ_PosGet());
+    OBJ_BankingGeneralSet(@o_plugto OBJ_SightGet(), @o_plugto OBJ_BankingGet());
+}
+else
+{
+    if (i_disable)
+    {
+    }
+    else
+    {
+        tv_pos_cible = v_request_pos_cible;
+        if (MATH_VecNull(tv_pos_cible))
+        {
+            tv_pos_cible = @o_request_cible OBJ_PosGet();
+        }
+        tv_cible_pos = tv_pos_cible;
+        tv_cible_pos_real = @o_request_cible OBJ_PosGet();
+        if (!MATH_VecNull(v_request_pos_tgt))
+        {
+            tv_tgt_pos = v_request_pos_tgt;
+            v_wantedpos_tgt = tv_tgt_pos;
+            v_request_pos_tgt = cvector(0, 0, 0);
+        }
+        else
+        {
+            tv_tgt_pos = @o_request_cible MATH_VecLocalToGlobal(v_request_tgt);
+            tv_tgt_pos += tv_cible_pos;
+            v_wantedpos_tgt = tv_tgt_pos;
+        }
+        if (i_request_cut)
+        {
+            v_curpos_tgt = tv_tgt_pos;
+        }
+        else
+        {
+            tv_temp = v_wantedpos_tgt - v_curpos_tgt;
+            tv_temp.z = 0;
+            tf_temp = f_request_blend_tgtposXY;
+            if (!MATH_VecNull(tv_temp))
+            {
+                MATH_VecSetNorm(tv_temp, MATH_FloatMin(MATH_VecNorm(tv_temp), tf_temp * TIME_GetDt()));
+            }
+            tv_temp1 = v_wantedpos_tgt - v_curpos_tgt;
+            tv_temp1.x = 0;
+            tv_temp1.y = 0;
+            tf_temp = f_request_blend_tgtposZ * MATH_AbsFloat(tv_temp1.z);
+            if (!MATH_VecNull(tv_temp1))
+            {
+                MATH_VecSetNorm(tv_temp1, MATH_FloatMin(MATH_VecNorm(tv_temp1), tf_temp * TIME_GetDt()));
+            }
+            tv_temp.z = tv_temp1.z;
+            v_curpos_tgt += tv_temp;
+        }
+        if (i_request_cut)
+        {
+            f_curdist = f_request_dist;
+        }
+        else
+        {
+            tf_z = f_request_dist - f_curdist;
+            tf_temp = f_request_blend_dist;
+            tf_temp = MATH_FloatMin(MATH_AbsFloat(tf_z), tf_temp * TIME_GetDt());
+            f_curdist += tf_temp * MATH_FloatSign(tf_z);
+        }
+        MATH_VecSetHorzNormalize(v_request_axis);
+        v_curaxis = v_request_axis;
+        if (i_request_cut)
+        {
+            tf_z = f_request_z + tv_cible_pos.z;
+            f_cur_z = tf_z;
+        }
+        else
+        {
+            tf_z = f_request_z + tv_cible_pos.z;
+            tf_temp = f_request_blend_z;
+            tv_temp = cvector(0, 0, tf_z - f_cur_z);
+            if (!MATH_VecNull(tv_temp))
+            {
+                MATH_VecSetNorm(tv_temp, MATH_FloatMin(MATH_VecNorm(tv_temp), tf_temp * TIME_GetDt()));
+            }
+            f_cur_z += tv_temp.z;
+        }
+        tv_cam_pos = tv_cible_pos + (v_curaxis * f_curdist);
+        tv_cam_pos.z = f_cur_z;
+        to_mur_devant = 0;
+        if (!i_gencam_notestray && !i_request_cut)
+        {
+            @o_request_cible OBJ_FlagsControlSet(16777216, 0);
+            tv_temp = tv_cible_pos_real;
+            tv_temp.z += f_request_hauteur_cible;
+            tv_pos_ray = tv_temp;
+            tv_temp1 = tv_cam_pos - tv_temp;
+            tv_temp1.x = MATH_FloatRound(tv_temp1.x, 0.001);
+            tv_temp1.y = MATH_FloatRound(tv_temp1.y, 0.001);
+            tv_temp1.z = MATH_FloatRound(tv_temp1.z, 0.001);
+            to_mur_devant = COL_RayObject_Vector(tv_temp, tv_temp1, -1, 2, 1, 1);
+            @o_request_cible OBJ_FlagsControlSet(0, 16777216);
+            if (COL_GMAT_IDGet(65535) == 26)
+            {
+                to_mur_devant = 0;
+            }
+            if (to_mur_devant)
+            {
+                if (i_request_ray_tgt)
+                {
+                    tv_temp = v_curpos_tgt;
+                    tv_temp.x = tv_cible_pos_real.x;
+                    tv_temp.y = tv_cible_pos_real.y;
+                    tv_pos_ray = tv_temp;
+                    @o_request_cible OBJ_FlagsControlSet(16777216, 0);
+                    tv_temp1 = tv_cam_pos - tv_temp;
+                    tv_temp1.x = MATH_FloatRound(tv_temp1.x, 0.001);
+                    tv_temp1.y = MATH_FloatRound(tv_temp1.y, 0.001);
+                    tv_temp1.z = MATH_FloatRound(tv_temp1.z, 0.001);
+                    to_mur_devant = COL_RayObject_Vector(tv_temp, tv_temp1, -1, 2, 1, 1);
+                    @o_request_cible OBJ_FlagsControlSet(0, 16777216);
+                    if (COL_GMAT_IDGet(65535) == 26)
+                    {
+                        to_mur_devant = 0;
+                    }
+                }
+                if (to_mur_devant && to_mur_devant != AI_MainActorGet(0))
+                {
+                    tv_cam_pos = COL_RayObject_PosGet() - tv_pos_ray;
+                    MATH_VecSetNorm(tv_cam_pos, MATH_VecNorm(tv_cam_pos) - 0.2);
+                    tv_cam_pos += tv_pos_ray;
+                }
+            }
+        }
+        i_gencam_notestray = 0;
+        o_last_mur_courant = to_mur_devant;
+        if (i_request_cut)
+        {
+        }
+        else
+        {
+            if (f_request_big_blend_until_rea)
+            {
+                tv_temp = tv_cam_pos - OBJ_PosGet();
+                tf_temp = f_request_big_blend_until_rea * TIME_GetDt();
+                if (MATH_VecNorm(tv_temp) < tf_temp)
+                {
+                    f_request_big_blend_until_rea = 0;
+                }
+                else
+                {
+                    MATH_VecSetNorm(tv_temp, tf_temp);
+                    tv_cam_pos = OBJ_PosGet() + tv_temp;
+                }
+            }
+            else
+            {
+                if (f_request_big_blend)
+                {
+                    tv_cam_pos = MATH_VecBlend(OBJ_PosGet(), tv_cam_pos, f_request_big_blend * TIME_GetDt());
+                    f_request_big_blend = 0;
+                }
+            }
+        }
+        OBJ_PosSet(tv_cam_pos);
+        tv_tgt_pos = v_curpos_tgt;
+        tv_temp = tv_pos_cible - OBJ_PosGet();
+        tv_temp.z = 0;
+        tf_temp = MATH_VecNorm(tv_temp);
+        if (tf_temp)
+        {
+            MATH_VecSetNormalize(tv_temp);
+            tv_temp *= 2;
+            tv_temp.z = 0;
+            tv_temp /= tf_temp * 2;
+            tv_tgt_pos += tv_temp;
+        }
+        if (!MATH_VecNull(v_request_force_sight))
+        {
+            OBJ_SightGeneralSet(v_request_force_sight, cvector(0, 0, 1));
+            v_request_force_sight = cvector(0, 0, 0);
+        }
+        else
+        {
+            tv_cam_pos -= tv_tgt_pos;
+            OBJ_SightGeneralSet(-tv_cam_pos, cvector(0, 0, 1));
+        }
+    }
+}
+if (!o_plugto)
+{
+    @"_PJ_Camera.gao" OBJ_PosSet(OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" OBJ_SightGeneralSet(OBJ_SightGet(), OBJ_BankingGet());  // _PJ_Camera.gao = 0x71003F56
+}
+o_plugto = 0;
+i_request_cut = 0;
+i_request_ray_tgt = 0;
+i_disable = 0;
+if (i_can_assign)
+{
+    VIEW_AssignObject(0);
+}
+i_can_assign = 1;

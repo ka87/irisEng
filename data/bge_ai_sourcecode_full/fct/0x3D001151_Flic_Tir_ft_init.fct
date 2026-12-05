@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_temp;
+
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 32768 + 16777216 + 33554432 + 131072, 0);
+DYN_GravitySet(cvector(0, 0, 0));
+COL_ColSetActivationSet(-1, 0);
+OBJ_FlagInvisibleSet(0);
+XMEN_SetSize(0, -1, 15);
+GFX_Halo = GFX_Add(21);
+GFX_FlagSet(GFX_Halo, 4, 1);
+GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(GFX_Halo, 21000, 10);
+GFX_Setf(GFX_Halo, 21002, 0);
+GFX_Seti(GFX_Halo, 21101, 255);
+GFX_Seti(GFX_Halo, 21103, 1);
+to_obj = AI_MainActorGet(0);
+v_speed = @to_obj DYN_SpeedGetVector();
+DYN_SpeedSetVector(v_speed);
+f_time_live = TIME_Get();
+AI_TrackCurChangeNow("Flic_Tir_ft_loop");  // Flic_Tir_ft_loop = 0x3D00115D

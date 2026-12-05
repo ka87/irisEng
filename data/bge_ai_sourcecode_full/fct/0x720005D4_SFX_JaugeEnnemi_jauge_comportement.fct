@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+int ti_alpha;
+
+tf_coef = 1.0 - ((TIME_Get() - f_time) / 2.0);
+ti_alpha = tf_coef * 255.0;
+if (TIME_Elapsed(f_time, 2.0))
+{
+    OBJ_TextSet(1, "");
+    OBJ_Destroy();
+}
+DYN_SpeedSetVector(cvector(0, 0, 1.0));
+OBJ_TextColorSet(1, 0, -1, ti_alpha * 65793);
+OBJ_TextPosSet(1, 0, -1, VIEW_3dWorldTo2d(0, OBJ_PosGet()));

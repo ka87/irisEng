@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+current_pm_mode = 9;
+current_pm_priority = 10;
+old_pm_mode = current_pm_mode;
+f_look_hauteur_tete = 1.35;
+f_look_disthoriz_tete = 0;
+i_joy_action_kit_old = -1;
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+ACT_ActionSet(0);
+if (i_speak_fini)
+{
+    DYN_GravitySet(cvector(0, 0, -20));
+    AI_TrackCurChange("Sally_sa_2D");  // Sally_sa_2D = 0x71000CDB
+}

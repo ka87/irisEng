@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+saveal reinit int des_i_auto = 1;  // flags 0x0072
+save reinit private int des_i_vala_allowed = 1;
+int des_i_carte_d_access = 21;  // flags 0x5F6F
+float des_f_time_on = 0.10000000149011612;  // flags 0x756F
+private int des_i_interdire_en_fight = 1;  // flags 0x0009
+object des_o_target = "WP_Inter_Armoire.gao";  // flags 0x7375; WP_Inter_Armoire.gao = 0x10000F8D
+save reinit int des_generer_un_magnet;  // flags 0x0032
+int des_i_action_type_peyj = 13;  // flags 0x5F69
+int des_i_action_type_mili = 13;  // flags 0x6F5F
+object o_vala_visee = "WP_Inter_Armoire.gao";  // WP_Inter_Armoire.gao = 0x10000F8D

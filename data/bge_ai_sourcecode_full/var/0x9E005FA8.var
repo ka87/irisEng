@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float f_vol_min = 0.10000000149011612;  // flags 0xFCCE
+int SF_ON_OFF = 2164;  // flags 0xFCB0
+float f_vol_max = 0.800000011920929;  // flags 0xFCF8
+int i_nb_son_simul = 2;  // flags 0xFC78
+float f_freq_min = 0.800000011920929;  // flags 0xFCFC
+float f_freq_max = 1.2000000476837158;

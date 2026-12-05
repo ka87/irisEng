@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+SND_Seti(-2, 0);
+for (i = 1; i <= 4; i++)
+{
+    SND_Fade(i, 0.0, 1.0, 1.0);
+}
+o_Camera = ao_Camera[0];
+@o_Camera VIEW_AssignObject(0);
+OBJ_TextFlagSet(17, OBJ_TextFlagGet(17) & ~1024);
+OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) & ~1024);
+@o_Cursor OBJ_FlagInvisibleSet(0);
+@o_SelCursor OBJ_FlagInvisibleSet(0);
+@o_Photo OBJ_ZoomSet(1.0);
+@o_Photo OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_TextReset();
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+AI_Execute("INV_manager_Update_Mail");  // INV_manager_Update_Mail = 0x49019640
+if (!i_Allocated)
+{
+    return;
+}
+local_int_4 = 0;
+while (local_int_4 < 16 - 1)
+{
+    if (ao_Case[local_int_4] != 0)
+    {
+        @ao_Case[local_int_4] OBJ_FlagInvisibleSet(0);
+    }
+    local_int_4++;
+}
+if (ai_Slice2Case[12] != 1000)
+{
+    @o_ButtonNext OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[4] != 1000)
+{
+    @o_ButtonPrevious OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[8] != 1000)
+{
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(0);
+}
+local_int_4 = 2;
+while (local_int_4 <= 12)
+{
+    OBJ_TextFlagSet(local_int_4, OBJ_TextFlagGet(local_int_4) & ~1024);
+    local_int_4++;
+}
+AI_Execute("INV_manager_Perso_DisplayMenu");  // INV_manager_Perso_DisplayMenu = 0x49018B50
+AI_Execute("INV_manager_Select_Back");  // INV_manager_Select_Back = 0x4900FE5F
+i_NoEffect = 1;
+AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+i_NoEffect = 0;
+AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+if (i_Mode == 6)
+{
+    i_CurCase = 5;
+    AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+    return;
+}
+else
+{
+    i_Mode = 0;
+    if (i_Exit)
+    {
+        AI_TrackCurChangeNow("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0
+    }
+    else
+    {
+        AI_TrackCurChange("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0
+    }
+}

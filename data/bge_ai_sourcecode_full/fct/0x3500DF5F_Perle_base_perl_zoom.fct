@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_unused;
+vector tv_unused;
+float tf_zoom;
+float tf_coeff;
+
+f_temps += TIME_GetDt();
+tf_coeff = des_f_vitesse * f_temps;
+if (tf_coeff < 0.98)
+{
+    tf_zoom = MATH_FloatBlend(f_zoom_start, f_zoom_end, tf_coeff);
+}
+else
+{
+    tf_zoom = OBJ_ZoomGet();
+    if (!f_zoom_end)
+    {
+        OBJ_Destroy();
+    }
+    else
+    {
+        AI_TrackCurStop();
+    }
+}
+OBJ_ZoomSet(tf_zoom);
+if (des_haloperie)
+{
+    @des_haloperie OBJ_ZoomSet(tf_zoom);
+}

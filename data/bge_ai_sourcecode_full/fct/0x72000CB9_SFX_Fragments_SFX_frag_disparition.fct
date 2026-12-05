@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+
+f_rotation_speed = MATH_FloatBlend(f_rotation_speed, 0, 0.25 * TIME_GetDt());
+if (i_rotate_axis == 3)
+{
+    OBJ_RotateGlobal(v_axe * (TIME_GetDt() * 30.0));
+}
+else
+{
+    if (i_rotate_axis == 2)
+    {
+        OBJ_RotateLocalZ(-f_rotation_speed * TIME_GetDt());
+    }
+    else
+    {
+        if (i_rotate_axis)
+        {
+            OBJ_RotateLocalY(-f_rotation_speed * TIME_GetDt());
+        }
+        else
+        {
+            OBJ_RotateLocalX(-f_rotation_speed * TIME_GetDt());
+        }
+    }
+}
+if (o_MDF)
+{
+    @o_MDF SND_MdFStop(-1);
+}
+if (TIME_Elapsed(f_time_start, f_speed_zoom))
+{
+    OBJ_CapaSet(256, 0);
+    OBJ_FlagInvisibleSet(1);
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    TIME_Wait(0.001);
+    OBJ_Destroy();
+}
+else
+{
+    tf_coef = f_zoom_init * (1.0 - ((TIME_Get() - f_time_start) / f_speed_zoom));
+    OBJ_ZoomSet(tf_coef);
+}

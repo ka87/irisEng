@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 5 1 6 8 7 3 9 4 2
+
+object des_ao_allzones[50];  // flags 0x0008
+int des_i_numzones;  // flags 0x0008
+object des_ao_allgp[50];  // flags 0x0008
+int des_i_numgp;  // flags 0x0008
+float des_f_freq = 50.0;
+private int i_last_gp = -1;  // flags 0x0009
+private int i_wait_sf;
+private float f_time;
+private int i_with_time;
+
+function track0 = "hyllis_gp_manager_hgm_init";  // hyllis_gp_manager_hgm_init = 0x3D001AE5

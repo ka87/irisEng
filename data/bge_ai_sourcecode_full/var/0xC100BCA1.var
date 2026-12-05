@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+int i_life_time = 50;  // flags 0x7365
+int des_water_smoke = 1;  // flags 0x7561
+vector v_friction = cvector(0.5, 0.5, 0.5);  // flags 0x6566
+int des_detect_water = 1;  // flags 0x6E6F
+float des_f_smoke_size = 100.0;
+saveal reinit float f_rebound = 0.8999999761581421;  // flags 0x0066
+float des_f_smoke_speed = 120.0;  // flags 0x6F69
+vector v_direction = cvector(2.0, 5.0, 10.0);  // flags 0x5F65
+float f_speed_min = 150.0;  // flags 0x6569
+float f_init_rot_speed_min = 5.0;
+float f_speed_max = 151.0;  // flags 0x6665
+reinit float f_init_rot_speed_max = 10.0;  // flags 0x0026
+vector v_gravity = cvector(0.0, 0.0, -70.0);  // flags 0x5F65
+float des_f_smoke_detail = 2.0;  // flags 0x7478
+int direction_mode = 1;

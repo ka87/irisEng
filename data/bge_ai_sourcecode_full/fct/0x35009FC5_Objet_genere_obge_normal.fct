@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_snd;
+
+OBJ_RotateGlobalX(-0.45);
+if (COL_CollideType(64))
+{
+    if (!f_duree_vie)
+    {
+        f_duree_vie = TIME_Get();
+    }
+    ti_snd = SND_RequestPlayRandomFreq(i_snd, -1, 0.95, 1.05);
+    SND_VolSet(ti_snd, f_snd_vol * SND_VolGet(ti_snd));
+    f_snd_vol *= f_snd_blend;
+}
+else
+{
+    if (f_duree_vie && TIME_Elapsed(f_duree_vie, 1.75) || DYN_SpeedGet() < 0.2)
+    {
+        OBJ_Destroy();
+    }
+}

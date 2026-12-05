@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_zone1 = "EVT_CHEAT@c1c088c.gao";  // flags 0x0781; EVT_CHEAT@c1c088c.gao = 0x83001790
+int des_i_ripley = 1;

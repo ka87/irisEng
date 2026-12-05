@@ -1,0 +1,480 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_water_pos;
+vector tv_temp;
+vector tv_new_banking;
+vector tv_speed;
+vector tv_new_speed;
+vector tv_virtual_horizon;
+vector tv_new_normale_sol;
+vector tv_zdm_pos;
+vector tv_friction;
+vector tv_bras_de_levier;
+vector tv_barycentre;
+vector tv_water_grav_pos;
+vector tv_stream;
+int ti_i;
+int ti_index;
+int ti_indice_gmat;
+int ti_flag_LOD;
+int ti_snd_plouf;
+int ti_val;
+float tf_speed_coef;
+float tf_bras_de_levier;
+float tf_speed;
+float tf_dist;
+float tf_Z_real_water;
+float tf_vol;
+object to_hit_object;
+object to_companion;
+object to_main_actor;
+object to_camera;
+vector tv_vec;
+int ti_snd_inst;
+float tf_snd_coef;
+
+if (des_SF_destruction)
+{
+    if (des_SF_destruction > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_destruction);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        AI_TrackCurChangeNow("Objet_Flottant_OF_destroy");  // Objet_Flottant_OF_destroy = 0x72006309
+    }
+}
+to_camera = VIEW_GetObject(0);
+if (i_optim_VF)
+{
+    ti_flag_LOD = 1;
+    AI_Execute("Objet_Flottant_OF_Message_Read");  // Objet_Flottant_OF_Message_Read = 0x26003700
+}
+else
+{
+    tf_Z_real_water = WTR_GetDif(OBJ_PosGet()).z + v_offset_water.z;
+    ti_flag_LOD = 0;
+    if (OBJ_FlagsControlGet() & 131072)
+    {
+        ti_flag_LOD = 1;
+    }
+    else
+    {
+        if (OBJ_SqrDist(to_camera) > 160000.0)
+        {
+            ti_flag_LOD = 1;
+        }
+        else
+        {
+            if (i_flag_real_water && tf_Z_real_water == -1000000000.0)
+            {
+                ti_flag_LOD = 1;
+            }
+        }
+    }
+}
+if (ti_flag_LOD)
+{
+    MSG_Clear();
+    if (!i_flag_LOD)
+    {
+        i_flag_LOD = 1;
+        DYN_Off();
+        COL_ColSetActivationSet(0, 1);
+    }
+    return;
+}
+else
+{
+    if (i_flag_LOD)
+    {
+        i_flag_LOD = 0;
+        DYN_On();
+        DYN_FlagsSet(4 + 4096 + 16777216 + 33554432 + 131072, 0);
+        COL_ColSetActivationSet(1, 0);
+        v_grav_pos = OBJ_PosGet() - (des_f_dist_centre_grav * OBJ_BankingGet());
+        v_grav_speed = MATH_VecLocalToGlobal(des_v_grav_init_speed);
+        v_last_pos = OBJ_PosGet();
+    }
+}
+DYN_FlagsSet(8388608, 0);
+DYN_ReboundSet(des_f_rebound_coef);
+DYN_ApplyRecFactorSet(des_f_ApplyRecFactor);
+DYN_GravitySet(cvector(0, 0, des_f_base_gravity));
+DYN_StreamSet(cvector(0, 0, 0));
+if (des_f_dist_max)
+{
+    tv_temp = OBJ_PosInitGet() - OBJ_PosGet();
+    tv_temp.z = 0.0;
+    tf_dist = MATH_VecDotProduct(tv_temp, tv_temp);
+    if (tf_dist > f_sqr_dist_max)
+    {
+        tf_dist = MATH_FloatSqrt(tf_dist);
+        tv_temp /= tf_dist;
+        tf_dist -= des_f_dist_max;
+        tv_stream = tf_dist * tv_temp;
+        DYN_StreamSet(tv_stream * DYN_FrictionGet());
+    }
+}
+to_main_actor = AI_MainActorGet(0);
+ti_indice_gmat = @to_main_actor COL_GMatReportGet(16);
+if (ti_indice_gmat != -1)
+{
+    f_time_water_col = TIME_Get();
+}
+AI_Execute("Objet_Flottant_OF_Message_Read");  // Objet_Flottant_OF_Message_Read = 0x26003700
+if (to_main_actor != "_PJ_Sally.gao" && (MATH_VecDotProduct(OBJ_BankingGet(), cvector(0, 0, 1)) <= 0.866025 || !TIME_Elapsed(f_time_water_col, 0.3)))  // gold's constant; cos 30 degrees rounded, not the nearest float; _PJ_Sally.gao = 0x71003F5A
+{
+    i_flag_ignore_hierachy = 1;
+    f_time_ignore_hier = TIME_Get();
+    DYN_FlagsSet(32768, 0);
+    for (ti_i = 0; ti_i < i_nb_fils; ti_i++)
+    {
+        if (@ao_hierarchy_object[ti_i] OBJ_HierarchyGet() == OBJ_Me())
+        {
+            @ao_hierarchy_object[ti_i] OBJ_HierarchyReset();
+        }
+        ao_hierarchy_object[ti_i] = 0;
+        f_time_dyn_hier[ti_i] = 0;
+    }
+    i_nb_fils = 0;
+}
+else
+{
+    i_flag_ignore_hierachy = 0;
+    DYN_FlagsSet(0, 32768);
+}
+if (!i_flag_ignore_hierachy)
+{
+    ti_index = ARR_ObjSearch(ao_hierarchy_object[0], 10, to_main_actor);
+    if (ti_index == -1 && @to_main_actor OBJ_HierarchyGet() == OBJ_Me())
+    {
+        ao_hierarchy_object[i_nb_fils] = to_main_actor;
+        i_nb_fils++;
+    }
+    else
+    {
+        v_last_speed = cvector(0, 0, 0);
+    }
+    for (ti_i = 0; ti_i < 10; ti_i++)
+    {
+        to_companion = @"univers.oin" Perso_ID_actor[ti_i];  // univers.oin = 0x71003FF9
+        ti_index = ARR_ObjSearch(ao_hierarchy_object[0], 10, to_companion);
+        if (ti_index == -1 && @to_companion OBJ_HierarchyGet() == OBJ_Me())
+        {
+            ao_hierarchy_object[i_nb_fils] = to_companion;
+            i_nb_fils++;
+        }
+    }
+    if (i_obj_sup_nb)
+    {
+        for (ti_i = 0; ti_i < i_obj_sup_nb; ti_i++)
+        {
+            ti_index = ARR_ObjSearch(ao_hierarchy_object[0], 10, des_o_obj_list[ti_i]);
+            if (ti_index == -1 && @des_o_obj_list[ti_i] OBJ_HierarchyGet() == OBJ_Me())
+            {
+                ao_hierarchy_object[i_nb_fils] = des_o_obj_list[ti_i];
+                i_nb_fils++;
+            }
+        }
+    }
+}
+tf_speed = DYN_SpeedGetVector().z;
+for (ti_i = 0; ti_i < i_nb_fils; ti_i++)
+{
+    if (@ao_hierarchy_object[ti_i] COL_ObjectGet(64) == OBJ_Me())
+    {
+        f_time_dyn_hier[ti_i] = TIME_Get();
+        f_time_ground_col = TIME_Get();
+        f_time_dyn_ground_col = TIME_Get();
+    }
+    if (TIME_Elapsed(f_time_dyn_hier[ti_i], 0.3))
+    {
+        if (@ao_hierarchy_object[ti_i] OBJ_HierarchyGet() == OBJ_Me())
+        {
+            @ao_hierarchy_object[ti_i] OBJ_HierarchyReset();
+        }
+        i_nb_fils--;
+        if (i_nb_fils > ti_i)
+        {
+            ao_hierarchy_object[ti_i] = ao_hierarchy_object[i_nb_fils];
+            f_time_dyn_hier[ti_i] = f_time_dyn_hier[i_nb_fils];
+            ao_hierarchy_object[i_nb_fils] = 0;
+            f_time_dyn_hier[i_nb_fils] = 0;
+            ti_i--;
+        }
+        else
+        {
+            ao_hierarchy_object[ti_i] = 0;
+            f_time_dyn_hier[ti_i] = 0;
+        }
+    }
+}
+if (COL_CollideType(64))
+{
+    to_hit_object = COL_ObjectGet(64);
+    if (!@to_hit_object OBJ_FlagsIdentityTest(4))
+    {
+        f_time_ground_col = TIME_Get();
+        tv_new_normale_sol = COL_CollidedPointGet(64);
+        if (!MATH_VecNull(tv_new_normale_sol))
+        {
+            tv_new_normale_sol = COL_ZonePosGet(0) - tv_new_normale_sol;
+            tv_new_normale_sol /= COL_ZoneSizeGet(0);
+            if (tv_new_normale_sol.z > 0)
+            {
+                v_normale_sol = tv_new_normale_sol;
+            }
+            else
+            {
+                v_normale_sol = -tv_new_normale_sol;
+            }
+        }
+    }
+}
+tv_speed = DYN_SpeedGetVector();
+tv_zdm_pos = COL_ZonePosGet(0);
+ti_indice_gmat = COL_GMatReportGet(16);
+if (ti_indice_gmat != -1)
+{
+    tv_water_pos = COL_CollidedPointGet(0x80000000 + ti_indice_gmat);
+    f_water_Z = tv_water_pos.z;
+    f_last_valid_water_Z = f_water_Z;
+    i_flag_in_water = 1;
+}
+else
+{
+    tv_water_grav_pos = OBJ_PosGet();
+    tv_water_grav_pos += OBJ_BankingGet() * des_f_archimede_offset;
+    if (tv_water_grav_pos.z < f_water_Z)
+    {
+        if (!i_flag_in_water && tv_speed.z < -5.0)
+        {
+            tf_vol = MATH_FloatMin(-tv_speed.z / 80.0, 1.0);
+            ti_snd_plouf = SND_RequestPlay(2, tf_vol);
+            SND_FreqSet(ti_snd_plouf, SND_FreqGet(ti_snd_plouf) * MATH_RandFloat(0.9, 1.0));
+        }
+        i_flag_in_water = 1;
+    }
+    else
+    {
+        if (tv_water_grav_pos.z < tf_Z_real_water)
+        {
+            if (!i_flag_in_water && tv_speed.z < -5.0)
+            {
+                tf_vol = MATH_FloatMin(-tv_speed.z / 80.0, 1.0);
+                ti_snd_plouf = SND_RequestPlay(2, tf_vol);
+                SND_FreqSet(ti_snd_plouf, SND_FreqGet(ti_snd_plouf) * MATH_RandFloat(0.9, 1.0));
+            }
+            i_flag_real_water = 1;
+            f_water_Z = tf_Z_real_water;
+            f_last_valid_water_Z = f_water_Z;
+            i_flag_in_water = 1;
+        }
+        else
+        {
+            i_flag_in_water = 0;
+            f_water_Z = -100000000000000.0;
+        }
+    }
+}
+if (COL_CollideType(128))
+{
+    if (TIME_Elapsed(f_snd_time_choc, 0.35))
+    {
+        f_snd_time_choc = TIME_Get();
+        tv_vec = DYN_SpeedGetVector() - v_last_speed;
+        if (MATH_VecNorm(tv_vec) > 5.0)
+        {
+            tf_snd_coef = MATH_VecNorm(tv_vec) / f_snd_coef_vol_choc;
+            if (tf_snd_coef >= 0.1)
+            {
+                ti_snd_inst = SND_RequestPlayRandomFreq(0, -1.0, 0.95, 1.05);
+                SND_VolSet(ti_snd_inst, SND_VolGet(ti_snd_inst) * tf_snd_coef);
+            }
+        }
+    }
+    to_hit_object = COL_ObjectGet(128);
+    if (to_hit_object == to_main_actor && to_main_actor != "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+    {
+        f_time_main_col = TIME_Get();
+    }
+    tv_bras_de_levier = COL_CollidedPointGet(128);
+    if (!MATH_VecNull(tv_bras_de_levier) && !@to_hit_object AI_IsModel("<0x7100108B>"))
+    {
+        tv_bras_de_levier -= OBJ_PosGet();
+        if (MATH_VecNull(tv_speed))
+        {
+            tv_speed = @to_hit_object DYN_SpeedGetVector();
+        }
+        if (!MATH_VecNull(tv_speed))
+        {
+            if (@to_hit_object OBJ_FlagsIdentityTest(4 + 512))
+            {
+                tf_bras_de_levier = MATH_FloatLimit(-MATH_VecDotProduct(OBJ_BankingGet(), tv_bras_de_levier), -3, 3);
+            }
+            else
+            {
+                tf_bras_de_levier = 0;
+            }
+            tv_new_speed = tv_speed;
+            if (TIME_Elapsed(f_time_ground_col, 0.1) || !TIME_Elapsed(f_time_paf, 0.1))
+            {
+                v_grav_speed += tf_bras_de_levier * tv_new_speed;
+            }
+            if (tf_bras_de_levier > 0 && (@to_hit_object OBJ_FlagsIdentityTest(4 + 512) && !TIME_Elapsed(f_time_ground_col, 0.1)))
+            {
+                tv_new_speed -= tf_bras_de_levier * MATH_FloatLimit(DYN_SpeedGet() - f_last_speed, 0, 20) * OBJ_BankingGet();
+            }
+            DYN_SpeedSetVector(tv_new_speed);
+            if (des_rotation && @to_hit_object OBJ_FlagsIdentityTest(4 + 512))
+            {
+                tv_virtual_horizon = MATH_VecCrossProduct(tv_speed, OBJ_BankingGet());
+                if (!MATH_VecNull(tv_virtual_horizon))
+                {
+                    if (TIME_Elapsed(f_time_ground_col, 0.1))
+                    {
+                        f_rotation_speed = MATH_FloatLimit(MATH_VecDotProduct(tv_virtual_horizon, tv_bras_de_levier), -3, 3) * des_f_rot_speed_water;
+                    }
+                    else
+                    {
+                        f_rotation_speed = MATH_FloatLimit(MATH_VecDotProduct(tv_virtual_horizon, tv_bras_de_levier), -3, 3) * des_f_rot_speed_ground;
+                    }
+                    f_rotation_speed *= MATH_FloatLimit(DYN_SpeedGet() - f_last_speed / 100, 0, 1);
+                }
+            }
+        }
+    }
+}
+else
+{
+    if (des_rotation)
+    {
+        if (TIME_Elapsed(f_time_ground_col, 0.1))
+        {
+            f_rotation_speed -= f_rotation_speed * des_f_rot_friction_water * TIME_GetDt();
+        }
+        else
+        {
+            f_rotation_speed -= f_rotation_speed * des_f_rot_friction_ground * TIME_GetDt();
+        }
+        OBJ_RotateLocalZ(f_rotation_speed * TIME_GetDt());
+    }
+}
+if (i_flag_in_water)
+{
+    v_last_collide_pos = cvector(0, 0, 0);
+    tf_dist = MATH_AbsFloat(MATH_VecDotProduct(OBJ_BankingGet(), cvector(0, 0, 1)));
+    tv_friction.x = MATH_FloatBlend(des_v_water_friction.z, des_v_water_friction.x, tf_dist);
+    tv_friction.y = tv_friction.x;
+    tv_friction.z = MATH_FloatBlend(des_v_water_friction.x, des_v_water_friction.z, tf_dist);
+    DYN_FrictionVectorSet(tv_friction);
+    tv_water_grav_pos = OBJ_PosGet();
+    tv_water_grav_pos += OBJ_BankingGet() * des_f_archimede_offset;
+    v_water_force = cvector(0, 0, MATH_FloatMax(f_water_Z - tv_water_grav_pos.z, 0) * des_f_archimede);
+    DYN_TractionSet(v_water_force);
+    if (i_nb_fils && (!i_flag_ignore_hierachy && !TIME_Elapsed(f_time_dyn_ground_col, 0.1)))
+    {
+        tv_barycentre = cvector(0, 0, 0);
+        for (ti_i = 0; ti_i < i_nb_fils; ti_i++)
+        {
+            tv_barycentre += @ao_hierarchy_object[ti_i] OBJ_PosGet() - OBJ_PosGet();
+        }
+        tv_barycentre /= i_nb_fils;
+        if (to_main_actor == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+        {
+            DYN_GravitySet(cvector(0, 0, des_f_base_gravity + (i_nb_fils * des_f_perso_gravity)));
+            tv_barycentre.x *= des_f_coef_banking_perso * i_nb_fils;
+            tv_barycentre.y *= des_f_coef_banking_perso * i_nb_fils;
+        }
+        else
+        {
+            DYN_GravitySet(cvector(0, 0, des_f_base_gravity + des_f_aircraft_gravity));
+            tv_barycentre.x *= des_f_coef_banking_aircraft;
+            tv_barycentre.y *= des_f_coef_banking_aircraft;
+        }
+        MATH_VecSetNormalize(tv_barycentre);
+        tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_barycentre, 2 * TIME_GetDt());
+        DYN_SpeedSetVector(DYN_SpeedGetVector() + cvector(0, 0, 0.8 * v_last_speed.z));
+        tv_temp = v_grav_pos;
+        v_grav_pos = OBJ_PosGet() - (des_f_dist_centre_grav * OBJ_BankingGet());
+        v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+    }
+    else
+    {
+        if (TIME_Elapsed(f_time_ground_col, 0.1))
+        {
+            tv_speed = DYN_SpeedGetVector();
+            tv_temp = v_grav_pos;
+            v_grav_pos += v_grav_speed * des_f_water_friction * TIME_GetDt();
+            v_grav_pos += cvector(0, 0, des_f_water_gravity) * TIME_GetDt();
+            v_grav_pos = v_grav_pos - OBJ_PosGet();
+            MATH_VecSetNorm(v_grav_pos, des_f_dist_centre_grav);
+            v_grav_pos += OBJ_PosGet();
+            v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+            tv_new_banking = MATH_VecNormalize(OBJ_PosGet() - v_grav_pos);
+            tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 8 * TIME_GetDt());
+        }
+        else
+        {
+            tf_speed_coef = MATH_FloatMin(DYN_SpeedGet() / 10, 6);
+            tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), v_normale_sol, tf_speed_coef * TIME_GetDt());
+            tv_temp = v_grav_pos;
+            v_grav_pos = OBJ_PosGet() - (des_f_dist_centre_grav * tv_new_banking);
+            v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+        }
+    }
+    f_time_air = TIME_Get();
+}
+else
+{
+    if (TIME_Elapsed(f_time_ground_col, 0.1) || !TIME_Elapsed(f_time_paf, 0.3))
+    {
+        v_last_collide_pos = cvector(0, 0, 0);
+        DYN_TractionSet(cvector(0, 0, 0));
+        DYN_FrictionVectorSet(cvector(0, 0, 0));
+        tv_temp = v_grav_pos;
+        v_grav_pos += v_grav_speed * des_f_air_friction * TIME_GetDt();
+        v_grav_pos += cvector(0, 0, des_f_air_gravity) * TIME_GetDt();
+        v_grav_pos = v_grav_pos - OBJ_PosGet();
+        MATH_VecSetNorm(v_grav_pos, des_f_dist_centre_grav);
+        v_grav_pos += OBJ_PosGet();
+        v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+        tv_new_banking = MATH_VecNormalize(OBJ_PosGet() - v_grav_pos);
+        tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 8 * TIME_GetDt());
+    }
+    else
+    {
+        if (!TIME_Elapsed(f_time_air, 0.5))
+        {
+            DYN_ReboundSet(0);
+        }
+        DYN_TractionSet(cvector(0, 0, 0));
+        tf_dist = MATH_AbsFloat(MATH_VecDotProduct(OBJ_BankingGet(), cvector(0, 0, 1)));
+        tv_friction.x = MATH_FloatBlend(des_v_ground_friction.z, des_v_ground_friction.x, tf_dist);
+        tv_friction.y = tv_friction.x;
+        tv_friction.z = MATH_FloatBlend(des_v_ground_friction.x, des_v_ground_friction.z, tf_dist);
+        DYN_FrictionVectorSet(tv_friction);
+        f_time_air = TIME_Get();
+        tf_speed_coef = MATH_FloatLimit(DYN_SpeedGet() / 10, 2, 6);
+        tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), v_normale_sol, tf_speed_coef * TIME_GetDt());
+        tv_temp = tv_new_banking;
+        tv_temp.z = 0;
+        tv_temp *= 10;
+        DYN_TractionSet(tv_temp * DYN_FrictionGet());
+        tv_temp = v_grav_pos;
+        v_grav_pos = OBJ_PosGet() - (des_f_dist_centre_grav * tv_new_banking);
+        v_grav_pos -= DYN_SpeedGetVector() * TIME_GetDt();
+        v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+    }
+}
+OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+v_last_pos = OBJ_PosGet();
+f_last_speed = DYN_SpeedGet();
+v_last_speed = @to_main_actor DYN_SpeedGetVector();

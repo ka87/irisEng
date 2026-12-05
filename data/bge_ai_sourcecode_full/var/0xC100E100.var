@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_speedrotation = -1.2000000476837158;
+optim float des_f_bullrush_proposition = 10.0;
+int i_random_rotation;
+int des_bullrush_allowed;

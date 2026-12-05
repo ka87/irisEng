@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 3 4 5 6 2 1 7
+
+object des_hyllis;
+float des_hyllis_rayon = 8000.0;
+object des_sellen;
+float des_sellen_rayon = 4000.0;
+private float f_sqr_hyllis_rayon;
+private float f_sqr_sellen_rayon;
+private object o_enterprise;
+
+function track0 = "Space_limiter_SL_init";  // Space_limiter_SL_init = 0x720062C1

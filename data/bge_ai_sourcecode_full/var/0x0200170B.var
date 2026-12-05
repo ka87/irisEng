@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x6574
+int des_i_SPFlag_associe_vrai = 1010;
+object des_o_actor_zone2 = "EVT_DetectSally_SF2054aV.gao";  // flags 0x5F6F; EVT_DetectSally_SF2054aV.gao = 0x020002F6
+object des_o_actor_detec1;  // flags 0x7075
+object des_o_actor_detec2 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_actor;
+
+v_joy_1 = MATH_VecBlendRotate(v_joy_1, IO_JoyGetMove1(), 8 * TIME_GetDt());
+to_actor = AI_MainActorGet(0);
+if (@to_actor AI_IsModel("<0x71000CDD>"))
+{
+    AI_Execute("camera_new_cn_mode_sally");  // camera_new_cn_mode_sally = 0x3D002F97
+}
+else
+{
+    if (@to_actor AI_IsModel("<0x7100BBCC>"))
+    {
+        AI_Execute("camera_new_cn_mode_aircraft");  // camera_new_cn_mode_aircraft = 0x3D002FBE
+    }
+}

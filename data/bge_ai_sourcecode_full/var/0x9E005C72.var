@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object acteur_a_detecter = 1;
+int ne_fait_qu_activer = 1;  // flags 0x000A
+private int se_desactive_apres = 1;  // flags 0x0009
+int i_bv_pivot = 1;  // flags 0x0008
+private object object_a_activer1 = "Zone_Reactivation_Spara.gao";  // flags 0x0009; Zone_Reactivation_Spara.gao = 0x9E005C74
+object o_BV_a_qui = "CAM_Cut_DebFight.gao";  // CAM_Cut_DebFight.gao = 0x02002714

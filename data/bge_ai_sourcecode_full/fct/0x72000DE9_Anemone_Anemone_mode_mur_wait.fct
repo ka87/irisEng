@@ -1,0 +1,120 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object tao_object[10];
+object to_me;
+float tf_coef;
+int ti_object_nb;
+int ti_i;
+int ti_allowed;
+vector tv_me_to_object;
+vector tv_pos;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    f_morph_body_progression = 2;
+    COL_ColSetActivationSet(-1, 0);
+    f_time_start_mode = TIME_Get();
+}
+if (f_morph_tentacle_progression_ == 4.0)
+{
+    f_morph_tentacle_progression = MATH_FloatBlend(f_morph_tentacle_progression, f_morph_tentacle_progression_, 8.0 * TIME_GetDt());
+    if (i_tag)
+    {
+        SND_RequestPlay(7, -1);
+        i_tag = 0;
+        for (ti_i = i_nb_case_tag; f_longueur > ti_i; ti_i++)
+        {
+            tv_pos = OBJ_PosGet() + (ti_i * OBJ_BankingGet());
+            GRID_CurrentSet(des_i_etage);
+            GRID_Tag(tv_pos + (0.5 * OBJ_HorizonGet()), 1, -64);
+            GRID_Tag(tv_pos - (0.5 * OBJ_HorizonGet()), 1, -64);
+        }
+    }
+}
+else
+{
+    if (!i_tag)
+    {
+        SND_RequestPlay(7, -1);
+        i_tag = 1;
+        for (ti_i = i_nb_case_tag; f_longueur > ti_i; ti_i++)
+        {
+            tv_pos = OBJ_PosGet() + (ti_i * OBJ_BankingGet());
+            GRID_CurrentSet(des_i_etage);
+            GRID_Tag(tv_pos + (0.5 * OBJ_HorizonGet()), 1, 64);
+            GRID_Tag(tv_pos - (0.5 * OBJ_HorizonGet()), 1, 64);
+        }
+    }
+    ti_object_nb = COL_ZDE_ZDEListGet(tao_object[0], 6, 1, 2 + 32768 + 32 + 256 + 1 + 4 + 1024, 0, 0);
+    if (ti_object_nb && TIME_Elapsed(f_time_paf, 0.2))
+    {
+        SND_RequestPlay(5, -1);
+    }
+    for (ti_i = 0; ti_i < MATH_FloatMin(ti_object_nb, 10); ti_i++)
+    {
+        f_time_send_paf = TIME_Get();
+        tv_me_to_object = @tao_object[ti_i] OBJ_PosGet() - OBJ_PosGet();
+        MATH_VecSetHorzNormalize(tv_me_to_object);
+        if (MATH_VecDotProduct(v_virtual_hor_horizon, tv_me_to_object) > 0)
+        {
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 4 + 16;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_vec1 = OBJ_HorizonGet();
+            m_msg.msg_vec2 = OBJ_PosGet();
+            m_msg.msg_float1 = des_i_point_de_vie;
+            m_msg.msg_float2 = 1000;
+            @tao_object[ti_i] MSG_Send(m_msg);
+        }
+        else
+        {
+            m_msg.msg_id = 37;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 4 + 16;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_vec1 = -OBJ_HorizonGet();
+            m_msg.msg_vec2 = OBJ_PosGet();
+            m_msg.msg_float1 = des_i_point_de_vie;
+            m_msg.msg_float2 = 1000;
+            @tao_object[ti_i] MSG_Send(m_msg);
+        }
+    }
+    if (f_morph_tentacle_progression < (f_morph_tentacle_progression_ - 0.01))
+    {
+        f_morph_tentacle_progression = MATH_FloatBlend(f_morph_tentacle_progression, f_morph_tentacle_progression_, 8.0 * TIME_GetDt());
+    }
+    else
+    {
+        f_morph_tentacle_progression_ = 1;
+        if (f_morph_tentacle_progression > 1.75)
+        {
+            f_morph_tentacle_progression = MATH_FloatBlend(f_morph_tentacle_progression, f_morph_tentacle_progression_, 1.5 * TIME_GetDt());
+        }
+        else
+        {
+            f_morph_tentacle_progression = MATH_FloatBlend(f_morph_tentacle_progression, f_morph_tentacle_progression_, 0.3 * TIME_GetDt());
+        }
+    }
+}
+if (TIME_Elapsed(f_time_paf, 1.5))
+{
+    f_morph_body_progression = 2;
+    f_morph_body_freq = MATH_RandFloat(1.5, 4);
+}
+else
+{
+    tf_coef = (TIME_Get() - f_time_paf) / 1.5;
+    tf_coef = MATH_Sin(tf_coef * 6.283185 * f_morph_body_freq) * (1 - (tf_coef * tf_coef));  // gold's constant; 2*pi rounded, not the nearest float
+    f_morph_body_progression = 2 - tf_coef;
+}
+if (f_resp_volume != f_resp_volume_ref)
+{
+    f_resp_volume = MATH_FloatMin(f_resp_volume + TIME_GetDt(), f_resp_volume_ref);
+    SND_VolSet(i_sound_instance, f_resp_volume);
+}

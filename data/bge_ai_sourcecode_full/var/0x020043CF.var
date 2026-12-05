@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 28 model variable(s)
+
+float des_f_vert_offset_inf = 2.0;  // flags 0xBF42
+object des_o_projectile = "_The_Boss_Projectile.gao";  // flags 0xBF5B; _The_Boss_Projectile.gao = 0x720041DB
+int des_i_max_meduses_sim = 6;  // flags 0xBF5B
+int ai_canaux[40] = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xBEF5
+int des_i_text_index = 46;  // flags 0xBF78
+float des_f_cam_dist_saute = 7.0;  // flags 0xBF2C
+int des_i_nb_max_coup_pris = 2;  // flags 0xBF80
+object des_start_wp[10] = ("WP_NET_C_1_00.gao", "WP_NET_C_2_00.gao", "WP_NET_C_3_00.gao", "WP_NET_C_4_00.gao", nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xBF5C; WP_NET_C_1_00.gao = 0x72002C41; WP_NET_C_2_00.gao = 0x72002C3C; WP_NET_C_3_00.gao = 0x72002C4D; WP_NET_C_4_00.gao = 0x72002C48
+float f_Energie_courante = 200.0;  // flags 0xBF60
+object des_o_oeil_droit = "WP_FALSE_INFO.gao";  // flags 0xBF70; WP_FALSE_INFO.gao = 0x020043D4
+float des_f_max_flight_time = 10.0;  // flags 0xBF80
+float f_Energie_max = 200.0;
+object des_o_start_wp = "_WAY_BigSnake_Start1.gao";  // _WAY_BigSnake_Start1.gao = 0x020017A9
+object des_o_actor_text = "TXT_Peyj.gao";  // TXT_Peyj.gao = 0x9E001C8C
+object des_o_nerf = "_The_Boss_Nerfs.gao";  // _The_Boss_Nerfs.gao = 0x72000A11
+float des_f_fight_dist = 5.0;
+object des_wp_tab[20] = ("_WAY_BigSnake_01.gao", "_WAY_BigSnake_02.gao", "_WAY_BigSnake_03.gao", "_WAY_BigSnake_04.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // _WAY_BigSnake_01.gao = 0x02001293; _WAY_BigSnake_02.gao = 0x02001337; _WAY_BigSnake_03.gao = 0x0200133A; _WAY_BigSnake_04.gao = 0x02001334
+object des_o_meduse_model = "_The_Boss_Meduse.gao";  // _The_Boss_Meduse.gao = 0x02001362
+object des_o_Z_ground = "WP_Z3_Tag_Pont.gao";  // WP_Z3_Tag_Pont.gao = 0x02001A23
+object des_o_oeil_gauche = "WP_FALSE_INFO.gao";  // WP_FALSE_INFO.gao = 0x020043D4
+int des_i_numbones = 14;  // flags 0x3F99
+float des_f_vert_offset_sup = 4.0;  // flags 0x3FC0
+int des_SF_mort = 2138;  // flags 0x4040
+float des_f_cam_dist_crache = 5.0;  // flags 0x4000
+object des_o_colmap_saut[20] = ("Z3_Caverne_COL_Trou01.gao", "Z3_Caverne_COL_Trou02.gao", "Z3_Caverne_COL_Trou03.gao", "Z3_Caverne_COL_Trou04.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Z3_Caverne_COL_Trou01.gao = 0x020036B4; Z3_Caverne_COL_Trou02.gao = 0x020036B6; Z3_Caverne_COL_Trou03.gao = 0x020036B3; Z3_Caverne_COL_Trou04.gao = 0x020036B5
+object des_o_crochax_model = "_The_Boss_crochax.gao";  // _The_Boss_crochax.gao = 0x72002C3B
+int des_SF_start_fight = 2330;
+object des_o_colmap_normale[20] = ("Z3_Caverne_COL_Trou01_F.gao", "Z3_Caverne_COL_Trou02_F.gao", "Z3_Caverne_COL_Trou03_F.gao", "Z3_Caverne_COL_Trou04_F.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Z3_Caverne_COL_Trou01_F.gao = 0x020036B7; Z3_Caverne_COL_Trou02_F.gao = 0x020036B9; Z3_Caverne_COL_Trou03_F.gao = 0x020036BA; Z3_Caverne_COL_Trou04_F.gao = 0x020036B8

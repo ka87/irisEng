@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+object to_obj;
+
+to_obj = AI_MainActorGet(0);
+tf_dist = OBJ_SqrDist(to_obj);
+if (tf_dist < 10000)
+{
+    c_col = 0xAAAAAAAA;
+}
+AI_CBAdd(OBJ_Me(), 0, "sfx_plouf_sp_bdis");  // sfx_plouf_sp_bdis = 0x3D002E2D
+AI_CBAdd(OBJ_Me(), 1, "sfx_plouf_sp_adis");  // sfx_plouf_sp_adis = 0x3D002E2E
+OBJ_RotateGlobalZ(MATH_RandFloat(-3, 3));
+i_rand = MATH_RandInt(-1, 2);
+f_speed = MATH_RandFloat(5, 7);
+OBJ_ZoomSet(OBJ_ZoomGet() * 1.5);
+if (des_spark)
+{
+    i_Gfx = GFX_Add(9);
+    GFX_FlagSet(i_Gfx, 0, 1);
+    GFX_FlagSet(i_Gfx, 2, 1);
+    GFX_MaterialSet(i_Gfx, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setv(i_Gfx, 9200, OBJ_PosGet() + cvector(0, 0, -0.5));
+    GFX_Setv(i_Gfx, 9201, cvector(0, 0, 1));
+    GFX_Setv(i_Gfx, 9202, cvector(0, 0, -14));
+    GFX_Seti(i_Gfx, 9100, 20);
+    GFX_Seti(i_Gfx, 9101, 0xFFAAAAAA);
+    GFX_Seti(i_Gfx, 9102, 24);
+    GFX_Setf(i_Gfx, 9000, MATH_RandFloat(0.4, 0.8));
+    if (OBJ_CapaTest(1))
+    {
+        GFX_Setf(i_Gfx, 9001, 10.0 * OBJ_ZoomGet());
+        GFX_Setf(i_Gfx, 9002, 30.0 * OBJ_ZoomGet());
+        GFX_Setf(i_Gfx, 9004, OBJ_ZoomGet());
+    }
+    else
+    {
+        GFX_Setf(i_Gfx, 9001, MATH_RandFloat(20, 40));
+        GFX_Setf(i_Gfx, 9002, MATH_RandFloat(40, 60));
+        GFX_Setf(i_Gfx, 9004, 10.0);
+    }
+    GFX_Setf(i_Gfx, 9003, 0.99);
+    GFX_Setf(i_Gfx, 9005, 0.8);
+    GFX_Setf(i_Gfx, 9006, 1.0);
+    GFX_Setf(i_Gfx, 9007, 0);
+    GFX_Setf(i_Gfx, 9008, 0.01);
+    GFX_Setf(i_Gfx, 9009, 0.4);
+    GFX_Setf(i_Gfx, 9010, 0.5);
+}
+AI_TrackCurChangeNow("sfx_plouf_sfx_loop");  // sfx_plouf_sfx_loop = 0x3D002E26

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+text des_t_take = text(4294967295, 0);  // flags 0x6F72
+int des_SF_active_on_destroy = 2501;  // flags 0xFFFF
+int des_i_object = 11;  // flags 0x5F6F
+float des_f_dist_action = 1.2999999523162842;  // flags 0x7463
+saveal reinit private int des_SF_destroy_on_load = 2501;  // flags 0x00FF
+int des_destroy_after_put = 1;  // flags 0x5F65
+object des_o_valide_take = "LD_OBJ_miroir02.gao";  // flags 0xFF00; LD_OBJ_miroir02.gao = 0xD900742E
+int des_i_choix = 2;  // flags 0x5F6F
+int des_generer_un_magnet;  // flags 0x656D
+int des_SF_inverse_status = 1;

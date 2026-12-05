@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object acteur_a_detecter = "_PJ_Sally.gao";  // flags 0x5F72; _PJ_Sally.gao = 0x71003F5A
+int se_desactive_apres = 1;  // flags 0x6961
+object object_a_activer1 = "F_PNJ_garde_contournement.gao";  // flags 0x5F69; F_PNJ_garde_contournement.gao = 0x100069E1
+int rend_invisible_aussi = 1;  // flags 0x7478
+object o_BV_a_qui = "DEC_3_14_Contournement_Accroche_Main.gao";  // DEC_3_14_Contournement_Accroche_Main.gao = 0xF3000C16

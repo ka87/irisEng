@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+message msg;
+object to_bp;
+object to_obj;
+float tf_allowed;
+
+i_chute = 1;
+if (i_must_die)
+{
+    AI_TrackCurChangeNow("caisse_man_cm_mort");   // caisse_man_cm_mort = 0x5E000370
+}
+OBJ_CapaSet(2, 0);
+f_blend_sight_paf *= 1.4;
+if (f_blend_sight_paf > 8)
+{
+    f_blend_sight_paf = 8;
+}
+tv_temp = MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1), f_blend_sight_paf * TIME_GetDt());
+tv_temp1 = OBJ_SightInitGet();
+tv_temp1.z = 0;
+tv_temp1 = MATH_VecBlendRotate(OBJ_SightGet(), tv_temp1, f_blend_sight_paf * TIME_GetDt());
+OBJ_SightGeneralSet(tv_temp1, tv_temp);
+DYN_TractionSet(cvector(0, 0, 0));
+DYN_GravitySet(cvector(0, 0, 0));
+DYN_SpeedSetVector(cvector(0, 0, 0));
+if (TIME_Elapsed(f_delay_autre, des_f_attentechute - (2.3 * i_cpt_sphere)))
+{
+    @des_o_sphere MSG_Clear();
+    f_alfa_rot = 0.1;
+    i_remonte_grille = 1;
+    SND_RequestPlay(5, -1);
+    SND_RequestPlay(21, -1);
+    ai_numpaf[0] = 0;
+    ai_numpaf[1] = 0;
+    OBJ_CapaSet(0, 2);
+    f_dot = 0;
+    f_blend_sight_paf = 8;
+    AI_TrackCurChangeNow("caisse_man_cm_loop");   // caisse_man_cm_loop = 0x5E00031E
+}
+push(des_o_grille1);
+push(0);
+AI_Execute("caisse_man_cm_exec_pafgrille");   // caisse_man_cm_exec_pafgrille = 0x5E00036A
+push(des_o_grille2);
+push(1);
+AI_Execute("caisse_man_cm_exec_pafgrille");

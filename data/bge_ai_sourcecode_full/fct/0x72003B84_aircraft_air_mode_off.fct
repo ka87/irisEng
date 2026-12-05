@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+int ti_world_ID;
+object to_obj;
+
+AI_Execute("aircraft_air_exec_dont_sink");  // aircraft_air_exec_dont_sink = 0x72005F36
+if (!i_flag_in_water)
+{
+    return;
+}
+ti_world_ID = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+if (ti_world_ID == 31)
+{
+    if (2098 > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2098);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+}
+else
+{
+    ti_val = 1;
+}
+if (ti_val)
+{
+    @"PJ_aircraft_col.gao" COL_ColMapActivationSet(-1, 0);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_col.gao" OBJ_FlagInactiveSet(0);  // PJ_aircraft_col.gao = 0x72000622
+    COL_ColMapActivationSet(0, -1);
+    COL_ColSetActivationSet(0, 1 + 16);
+    if (@"univers.oin" Perso_ID_passengers_list[10] & (1 << 8))  // univers.oin = 0x71003FF9
+    {
+        AI_TrackChange(2, "aircraft_air_mode_debarquement_init");  // aircraft_air_mode_debarquement_init = 0x7100D956
+    }
+    else
+    {
+        AI_TrackChange(2, "aircraft_air_mode_a_quai_init");  // aircraft_air_mode_a_quai_init = 0x7100C4EC
+    }
+}
+else
+{
+    if (2197 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+    }
+    if (2721 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2721);  // univers.oin = 0x71003FF9
+    }
+    if (2720 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2720);  // univers.oin = 0x71003FF9
+    }
+    if (126 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 126);  // univers.oin = 0x71003FF9
+    }
+    to_obj = ANI_CanalObjectGet(14);
+    @to_obj OBJ_FlagInvisibleSet(1);
+}
+AI_Execute("aircraft_air_exec_landing_effect");  // aircraft_air_exec_landing_effect = 0x7100D954
+AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907

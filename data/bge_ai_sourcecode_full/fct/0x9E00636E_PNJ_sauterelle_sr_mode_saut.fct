@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector v_jump_dir;
+
+if (i_mode != 2)
+{
+    DYN_FrictionVectorSet(cvector(5, 5, 5));
+    DYN_SpeedLimitSet(30);
+    f_morph_progression = 0.0;
+    COL_ColSetActivationSet(0, 1 + 2);
+    @o_body OBJ_PosSet(OBJ_PosGet());
+    GFX_Seti(GFX_Halo_4, 21101, 2545619);
+    if (!OBJ_CapaTest(2))
+    {
+        f_saut_time_last = TIME_Get();
+        v_jump_dir = @o_NMI_a_esquiver OBJ_PosGet() - OBJ_PosGet();
+        MATH_VecSetNorm(v_jump_dir, MATH_VecNorm(v_jump_dir) + 1.5);
+        v_jump_dir += OBJ_PosGet();
+        DYN_Impulsion(v_jump_dir, 2.0);
+    }
+    else
+    {
+        v_jump_dir = OBJ_SightGet();
+        MATH_VecSetNorm(v_jump_dir, MATH_RandFloat(2.0, 4.0));
+        v_jump_dir = MATH_VecRotate(v_jump_dir, cvector(0, 0, 1), MATH_RandFloat(-0.392699, 0.392699));  // gold's constant; pi/8 rounded, not the nearest float
+        v_jump_dir += OBJ_PosGet();
+        DYN_GravitySet(cvector(0, 0, -20) * MATH_RandFloat(0.9, 1.3));
+        DYN_Impulsion(v_jump_dir, MATH_RandFloat(1.0, 2.0));
+    }
+    i_mode = 2;
+    OBJ_Me().des_vec1 = v_jump_dir;
+    v_jump_speed = DYN_SpeedGetVector();
+    f_xmen_size_target = 0.35;
+}
+v_jump_speed.z = DYN_SpeedGetVector().z;
+DYN_SpeedSetVector(v_jump_speed);
+if (DYN_SpeedGetVector().z < 1.0)
+{
+    COL_ColSetActivationSet(1 + 2, 0);
+    DYN_FlagsSet(8388608, 0);
+    if (COL_CollideType(64))
+    {
+        f_xmen_size_target = 0.0;
+        SND_RequestPlay(2, -1);
+        OBJ_Me().des_vec1 = cvector(0, 0, 0);
+        DYN_FrictionVectorSet(cvector(7.5, 7.5, 1) * 1.0);
+        DYN_TractionSet(cvector(0, 0, 0));
+        f_yoyo_sin = 0;
+        f_yoyo_amplitude = 0.2;
+        COL_ColSetActivationSet(2, 0);
+        if (!OBJ_CapaTest(2))
+        {
+            f_saut_time_last = TIME_Get();
+            f_time_last_attaque = TIME_Get();
+            OBJ_Me().des_int1 = 64;
+            AI_TrackCurChange("PNJ_sauterelle_sr_mode_fight");  // PNJ_sauterelle_sr_mode_fight = 0x9E006365
+        }
+        else
+        {
+            OBJ_CapaSet(0, 2);
+            v_init_pos_sol = OBJ_PosGet();
+            AI_TrackCurChange("PNJ_sauterelle_sr_mode_attaque");  // PNJ_sauterelle_sr_mode_attaque = 0x9E0063AC
+        }
+    }
+}

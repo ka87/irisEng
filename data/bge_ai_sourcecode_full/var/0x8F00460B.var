@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_detail = 1.2000000476837158;  // flags 0xFFFF
+object des_o_snap_actor = "_PJ_Sally.gao";  // flags 0xFFFF; _PJ_Sally.gao = 0x71003F5A
+vector des_v_bone_offset = cvector(0.45, 0.0, 0.15);  // flags 0xFFFF
+float des_f_size_coef = 0.30000001192092896;  // flags 0xFFFF
+object o_materiaux_fire = "SFX_explosion.gao";  // flags 0xFFFF; SFX_explosion.gao = 0x9E0031D5
+int des_move;

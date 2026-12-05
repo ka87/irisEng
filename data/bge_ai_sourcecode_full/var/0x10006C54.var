@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_max_object_nb = 3;  // flags 0x04FF
+object des_o_wp[10] = ("WP_Z1_POS_XB_00.gao", "WP_Z1_POS_XB_01.gao", "WP_Z1_POS_XB_02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x04FF; WP_Z1_POS_XB_00.gao = 0x10006C4B; WP_Z1_POS_XB_01.gao = 0x10006C4C; WP_Z1_POS_XB_02.gao = 0x10006C4D
+int des_i_gen_object_nb = 2;  // flags 0x04FF
+float des_f_delai_min = 0.5;  // flags 0x04FF
+float des_f_delai_max = 1.0;
+object des_o_model = "PNJ_XB24 Génération_Source.gao";  // PNJ_XB24 Génération_Source.gao = 0x10006C52

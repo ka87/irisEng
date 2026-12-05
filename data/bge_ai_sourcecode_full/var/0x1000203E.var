@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int i_type_deplacement = 1;  // flags 0x0BA7
+object des_o_BV_zone = "ZONE_Fight_Medusa.gao";  // flags 0x0BA7; ZONE_Fight_Medusa.gao = 0x1000202B
+int des_i_etage = 1;  // flags 0x0BA7
+object acteur_musique_fight = "SND_Musique_Fight_Meduse.gao";  // flags 0x0BA8; SND_Musique_Fight_Meduse.gao = 0x26000AFC
+float des_f_dist_attack = 6.0;  // flags 0x0BA9
+int des_i_ouverte = 1;  // flags 0x0BAA
+int i_type_meduse = 4;  // flags 0x0BAB
+int des_SF_mort = 3074;
+object des_o_capa_switch = "WP_FLyings_Meduses_OK.gao";  // WP_FLyings_Meduses_OK.gao = 0x1000415D

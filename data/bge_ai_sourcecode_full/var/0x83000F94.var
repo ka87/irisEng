@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object a_activer_a_louverture1 = "OBJ_KBupHover@c49c968.gao";  // flags 0x0B49; OBJ_KBupHover@c49c968.gao = 0x8500100B
+int switch_SF_reste_ouverte = 3274;  // flags 0x0BE5
+object a_activer_a_louverture2 = "OBJ_KBupHover@c49cf68.gao";  // OBJ_KBupHover@c49cf68.gao = 0x85001008
+object switch_condition_ouverture = "LD_G_OBJ_armoire_Switch@ba4fd1c.gao";  // LD_G_OBJ_armoire_Switch@ba4fd1c.gao = 0x83000F9C

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object o_mdf_son1 = "SND_Amb_int_salle_entree.gao";  // SND_Amb_int_salle_entree.gao = 0x87000F87
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_pos_compagnon.gao";  // ES_pos_compagnon.gao = 0xC1014826
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES_127_12_entree_target.gao";  // ES_127_12_entree_target.gao = 0xC1011B05
+object des_targetdeplacement_sortie_ = "ES_127_12_sortie_target.gao";  // ES_127_12_sortie_target.gao = 0xC10148DB
+object des_pos_camera = "CAM_ES_tapis.gao";  // CAM_ES_tapis.gao = 0xC1011ADE
+object des_militaire = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+float des_distance_je_rend_le_contr = 3.0;
+int des_numero_de_l_entree = 12;
+object des_pos_sally = "ES_127_12_qpieton.gao";  // ES_127_12_qpieton.gao = 0xC100F401
+object des_pos_peyj = "ES_pos_compagnon.gao";  // ES_pos_compagnon.gao = 0xC1014826
+int des_vers_entree_numero = 12;
+int des_vers_map_numero = 151;

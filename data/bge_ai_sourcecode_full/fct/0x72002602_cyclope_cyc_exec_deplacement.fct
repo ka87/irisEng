@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_speed;
+float tf_norm;
+
+DYN_FrictionSet(5);
+tv_temp = OBJ_PosInitGet() - OBJ_PosGet();
+if (tv_temp != cvector(0, 0, 0) && (!des_o_BV_tolerance || !COL_Pivot_BVCollide(des_o_BV_tolerance)))
+{
+    tf_speed = des_f_speedtrans;
+    tf_norm = MATH_VecNorm(tv_temp);
+    if (tf_norm > 1)
+    {
+        tf_speed *= tf_norm * 1.5;
+    }
+    if (des_f_maxspeed < tf_speed)
+    {
+        tf_speed = des_f_maxspeed;
+    }
+    if (des_o_objlimit && !COL_Pivot_BVCollide(des_o_objlimit))
+    {
+        tf_speed *= 10;
+    }
+    MATH_VecSetNormalize(tv_temp);
+    DYN_TractionSet(tv_temp * tf_speed);
+}
+else
+{
+    DYN_TractionSet(cvector(0, 0, 0));
+}

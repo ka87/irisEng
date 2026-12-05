@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_flash_nb = 5;  // flags 0x3E00
+int des_i_carte_d_access = 21;  // flags 0x3E80
+float des_f_time_on = 0.10000000149011612;  // flags 0x3EC0
+int des_i_SF_mecanisme_en_fonctio = 13345;  // flags 0x3F00
+int i_prio_action = 1;  // flags 0x3F20
+object des_o_actor_who_allow_it = "LD_CD_Transfo_Kickable_NEW.gao";  // flags 0x3F40; LD_CD_Transfo_Kickable_NEW.gao = 0x02006BDB
+int i_valide_courant_aussi = 1;

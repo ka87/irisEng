@@ -1,0 +1,139 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_cbits;
+int ti_mdroite;
+int ti_mgauche;
+int ti_SF;
+int ti_HD;
+float tf_dist;
+object to_obj;
+object to_gao1inst;
+object to_gao2inst;
+object to_gao3inst;
+object to_gao4inst;
+object to_gao5inst;
+object to_gao1mod;
+object to_gao2mod;
+object to_gao3mod;
+object to_gao4mod;
+object to_gao5mod;
+
+ti_HD = 0;
+if (@"GST_Cheat_Manager.gao" g_int_34)  // GST_Cheat_Manager.gao = 0x7100E3AF
+{
+    ti_HD = 1;
+}
+if (!@"GST_Cheat_Manager.gao" g_int_34 && !MATH_VecNull(@"univers.oin" mem_pos_X))  // GST_Cheat_Manager.gao = 0x7100E3AF; univers.oin = 0x71003FF9
+{
+    ti_HD = 1;
+}
+to_obj = VIEW_GetObject(0);
+tf_dist = @to_obj OBJ_SqrDist(o_module_tete);
+if (ti_HD || tf_dist < 16 || IO_KeyPressed(65) || i_cinematique_mode || ACT_DesignFlagTest(64) || OBJ_CapaTest(8))
+{
+    if (!i_shape_haute_def)
+    {
+        to_gao1inst = ANI_CanalObjectGet(0);
+        to_gao2inst = ANI_CanalObjectGet(2);
+        to_gao3inst = ANI_CanalObjectGet(3);
+        to_gao1mod = ANI_ShapeObjectGet(0, -1);
+        to_gao2mod = ANI_ShapeObjectGet(2, -1);
+        to_gao3mod = ANI_ShapeObjectGet(3, -1);
+        @to_gao1mod OBJ_MorphCopy(to_gao1inst);
+        @to_gao2mod OBJ_MorphCopy(to_gao2inst);
+        @to_gao3mod OBJ_MorphCopy(to_gao3inst);
+        ANI_ShapeSelect(0, ANI_ShapeGet(0) + 1);
+        ANI_ShapeSelect(8, ANI_ShapeGet(8) + 1);
+        ANI_ShapeSelect(2, ANI_ShapeGet(2) + 1);
+        ANI_ShapeSelect(3, ANI_ShapeGet(3) + 1);
+        @to_gao1inst OBJ_MorphCopy(to_gao1mod);
+        @to_gao2inst OBJ_MorphCopy(to_gao2mod);
+        @to_gao3inst OBJ_MorphCopy(to_gao3mod);
+        i_shape_haute_def = 1;
+        i_force_attenuation = 1;
+    }
+}
+else
+{
+    if (i_shape_haute_def)
+    {
+        to_gao1inst = ANI_CanalObjectGet(0);
+        to_gao2inst = ANI_CanalObjectGet(2);
+        to_gao3inst = ANI_CanalObjectGet(3);
+        to_gao1mod = ANI_ShapeObjectGet(0, -1);
+        to_gao2mod = ANI_ShapeObjectGet(2, -1);
+        to_gao3mod = ANI_ShapeObjectGet(3, -1);
+        @to_gao1mod OBJ_MorphCopy(to_gao1inst);
+        @to_gao2mod OBJ_MorphCopy(to_gao2inst);
+        @to_gao3mod OBJ_MorphCopy(to_gao3inst);
+        ANI_ShapeSelect(0, ANI_ShapeGet(0) - 1);
+        ANI_ShapeSelect(8, ANI_ShapeGet(8) - 1);
+        ANI_ShapeSelect(2, ANI_ShapeGet(2) - 1);
+        ANI_ShapeSelect(3, ANI_ShapeGet(3) - 1);
+        @to_gao1inst OBJ_MorphCopy(to_gao1mod);
+        @to_gao2inst OBJ_MorphCopy(to_gao2mod);
+        @to_gao3inst OBJ_MorphCopy(to_gao3mod);
+        i_shape_haute_def = 0;
+        i_force_attenuation = 1;
+    }
+}
+if (2047 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2047);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    if (!i_shape_gant)
+    {
+        ANI_ShapeSelect(2, ANI_ShapeGet(2) + 2);
+        i_shape_gant = 1;
+    }
+}
+else
+{
+    if (i_shape_gant)
+    {
+        ANI_ShapeSelect(2, ANI_ShapeGet(2) - 2);
+        i_shape_gant = 0;
+    }
+}
+if (f_expr_flag[5] != 2)
+{
+    if (f_expr_flag[5] == 1)
+    {
+        @o_module_mainG OBJ_MorphDataSet(0, @o_module_mainG OBJ_MorphDataGet(0, 1), 0);
+        @o_module_mainG OBJ_MorphDataSet(0, f_expr_forme[5], 1);
+        @o_module_mainG OBJ_MorphFactorSet(0, 1);
+        f_expr_prog_current[5] = 1;
+        f_expr_flag[5] = 0;
+    }
+    f_expr_prog_current[5] = MATH_FloatMin(2, f_expr_prog_current[5] + (TIME_GetDt() * f_expr_speed[5]));
+    if (f_expr_prog_current[5] == 2)
+    {
+        f_expr_flag[5] = 2;
+    }
+    @o_module_mainG OBJ_MorphProgSet(0, f_expr_prog_current[5]);
+}
+if (f_expr_flag[6] != 2)
+{
+    if (f_expr_flag[6] == 1)
+    {
+        @o_module_mainD OBJ_MorphDataSet(0, @o_module_mainD OBJ_MorphDataGet(0, 1), 0);
+        @o_module_mainD OBJ_MorphDataSet(0, f_expr_forme[6], 1);
+        @o_module_mainD OBJ_MorphFactorSet(0, 1);
+        f_expr_prog_current[6] = 1;
+        f_expr_flag[6] = 0;
+    }
+    f_expr_prog_current[6] = MATH_FloatMin(2, f_expr_prog_current[6] + (TIME_GetDt() * f_expr_speed[6]));
+    if (f_expr_prog_current[6] == 2)
+    {
+        f_expr_flag[6] = 2;
+    }
+    @o_module_mainD OBJ_MorphProgSet(0, f_expr_prog_current[6]);
+}

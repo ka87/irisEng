@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float speed = 2.5;  // flags 0x615F
+object liste_ordonne_des_etages[5] = ("A_LD_MAP_plot_WP0.gao", "A_LD_MAP_plot_WP1.gao", nobody, nobody, nobody);  // flags 0x6961; A_LD_MAP_plot_WP0.gao = 0x02005562; A_LD_MAP_plot_WP1.gao = 0x02005563
+object perso_interupteur_next_floor1 = "A_OBJ_INTER.gao";  // flags 0x7461; A_OBJ_INTER.gao = 0x02005567
+object perso_col_map = "A_LD_MAP_plot_COL.gao";  // flags 0x7478; A_LD_MAP_plot_COL.gao = 0x02005570
+float delai_max_attente_fermeture;

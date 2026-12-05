@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private object des_o_distrib = "LD_DEC_Distributeur@c021470.gao";  // LD_DEC_Distributeur@c021470.gao = 0xC10140D3
+private int des_ai_prix[6] = (100, 100, 100, 100, 100, 100);
+private text des_at_explication[6] = (text(1912604245, 125), text(1912604245, 125), text(1912604245, 123), text(1912604245, 123), text(1912604245, 125), text(1912604245, 123));
+private object des_ao_contenu[6] = ("OBJ_KBups_08_00.gao", "OBJ_KBups_08_01.gao", "OBJ_KBupHover@c2208dc.gao", nobody, "OBJ_KBups_08_02.gao", "OBJ_AP_08_00.gao");  // OBJ_KBups_08_00.gao = 0xC1015B08; OBJ_KBups_08_01.gao = 0xC1015D25; OBJ_KBupHover@c2208dc.gao = 0xC1015B05; OBJ_KBups_08_02.gao = 0xC1015D28; OBJ_AP_08_00.gao = 0xC1015BF3
+private int des_ai_son[6] = (6, 6, 4, 4, 6, 4);
+private text des_at_prix[6] = (text(3489672350, 43), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43));
+private vector v_rot_plateau = cvector(0.0, 0.0, 2.8e-45);
+private float f_rayon_disque = 0.44999998807907104;
+text des_at_noms[6] = (text(3489672350, 52), text(3489672350, 52), text(3489672350, 59), text(3489672350, 59), text(3489672350, 52), text(3489672350, 59));

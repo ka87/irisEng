@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 38 model variable(s)
+
+// declaration order: 25 20 6 11 1 2 7 33 27 21 16 30 36 12 13 17 14 22 24 29 4 5 37 15 26 34 3 31 23 38 8 28 18 9 10 19 35 32
+
+object o_lv[50];
+object o_lvl_OFF[50];
+int Curent_level = 49;
+int Next_level;
+private object Init_maps;
+object o_camera;
+object Jingle_PB;
+object Jingle_PAF;
+object Jingle_CP;
+object Jingle_Gameover;
+object Jingle_startin;
+object Jingle_startout;
+object Jingle_speedup;
+object Bigintro_out;
+object boule1;
+object boule2;
+object SCOREFOUNE;
+object SCOREVIE;
+int i_master = 1;
+int ARRON;
+float fspeed = 2.0;
+float fspeed2;
+object to_gao;
+int DEMO = 2;
+float Life = 2.0;
+float Founix;
+float Foun;
+int SCORE;
+int SCOREMAX = 99999993;
+int i_master_state;
+int i_master_ingame;
+text TXT;
+text TXT2;
+int i_joyzero;
+int Paf_Jingle;
+object o_SND_stream;
+int i_zic_id;
+object o_micro;
+
+function track0 = "boule_boule_init";  // boule_boule_init = 0x3D001B6A

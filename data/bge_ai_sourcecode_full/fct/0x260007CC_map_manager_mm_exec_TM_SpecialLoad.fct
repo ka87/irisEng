@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"univers.oin" Perso_ID_status[0] = SL_triche_peyj_status;  // univers.oin = 0x71003FF9
+if (SL_triche_peyj_position)
+{
+    @"univers.oin" Perso_ID_pos[0] = @SL_triche_peyj_position OBJ_PosGet();
+    @"univers.oin" Perso_ID_sight[0] = @SL_triche_peyj_position OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[0] = @"univers.oin" world_ID;
+}
+@"univers.oin" Perso_ID_status[1] = SL_triche_mili_status;
+if (SL_triche_mili_position)
+{
+    @"univers.oin" Perso_ID_pos[1] = @SL_triche_mili_position OBJ_PosGet();
+    @"univers.oin" Perso_ID_sight[1] = @SL_triche_mili_position OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[1] = @"univers.oin" world_ID;
+}
+@"univers.oin" Perso_ID_status[2] = SL_triche_domz_status;
+if (SL_triche_domz_position)
+{
+    @"univers.oin" Perso_ID_pos[2] = @SL_triche_domz_position OBJ_PosGet();
+    @"univers.oin" Perso_ID_sight[2] = @SL_triche_domz_position OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[2] = @"univers.oin" world_ID;
+}
+@"univers.oin" Perso_ID_status[3] = SL_triche_xb25_status;
+if (SL_triche_xb25_position)
+{
+    @"univers.oin" Perso_ID_pos[3] = @SL_triche_xb25_position OBJ_PosGet();
+    @"univers.oin" Perso_ID_sight[3] = @SL_triche_xb25_position OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[3] = @"univers.oin" world_ID;
+}
+@"univers.oin" Perso_ID_status[4] = SL_triche_xb26_status;
+if (SL_triche_xb26_position)
+{
+    @"univers.oin" Perso_ID_pos[4] = @SL_triche_xb26_position OBJ_PosGet();
+    @"univers.oin" Perso_ID_sight[4] = @SL_triche_xb26_position OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[4] = @"univers.oin" world_ID;
+}
+@"univers.oin" Perso_ID_status[5] = SL_triche_xb27_status;
+if (SL_triche_xb27_position)
+{
+    @"univers.oin" Perso_ID_pos[5] = @SL_triche_xb27_position OBJ_PosGet();
+    @"univers.oin" Perso_ID_sight[5] = @SL_triche_xb27_position OBJ_SightGet();
+    @"univers.oin" Perso_ID_world_ID[5] = @"univers.oin" world_ID;
+}
+@"univers.oin" Perso_ID_status[9] = SL_triche_ent_status;
+if (SL_triche_ent_status == 0)
+{
+    @"univers.oin" Perso_ID_world_ID[9] = @"univers.oin" world_ID;
+    @"univers.oin" Perso_ID_passengers_list[9] = 0;
+    if (SL_triche_ent_passengers & (1 << 10))
+    {
+        @"univers.oin" Perso_ID_passengers_list[9] |= (1 << 10);
+    }
+    if (SL_triche_ent_dock)
+    {
+        @"univers.oin" Perso_ID_pos[9] = @SL_triche_ent_dock OBJ_PosGet();
+        @"univers.oin" Perso_ID_sight[9] = @SL_triche_ent_dock OBJ_SightGet();
+    }
+}
+else
+{
+    if (SL_triche_ent_status == 1)
+    {
+        @"univers.oin" Perso_ID_passengers_list[9] |= SL_triche_ent_passengers;
+    }
+}
+@"univers.oin" Perso_ID_status[10] = SL_triche_aircraft_status;
+if (SL_triche_aircraft_status == 0)
+{
+    @"univers.oin" Perso_ID_world_ID[10] = @"univers.oin" world_ID;
+    @"univers.oin" Perso_ID_passengers_list[10] = 0;
+    if (SL_triche_aircraft_dock)
+    {
+        @"univers.oin" Perso_ID_pos[10] = @SL_triche_aircraft_dock OBJ_PosGet();
+        @"univers.oin" Perso_ID_sight[10] = @SL_triche_aircraft_dock OBJ_SightGet();
+    }
+}
+else
+{
+    if (SL_triche_aircraft_status == 1)
+    {
+        @"univers.oin" Perso_ID_passengers_list[10] |= SL_triche_aircraft_passengers;
+    }
+}

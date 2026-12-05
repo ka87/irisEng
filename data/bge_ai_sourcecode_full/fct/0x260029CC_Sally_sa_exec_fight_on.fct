@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ID;
+
+IO_SetControlSubmode(-4);
+if (!i_Fight_list_nbr)
+{
+    i_fight_must_sight = 1;
+}
+if (!o_fight_look_and_cam)
+{
+    ti_ID = -1;
+}
+else
+{
+    ti_ID = ARR_ObjSearch(ao_Fight_list_of_actors[0], i_Fight_list_nbr, o_fight_look_and_cam);
+}
+if (ti_ID != -1)
+{
+    if (TIME_Elapsed(f_fight_look_time, 2.0))
+    {
+        if (OBJ_SqrDist(ao_Fight_list_of_actors[ti_ID]) > 16.0)
+        {
+            ti_ID = ARR_ObjNearestOfPoint(ao_Fight_list_of_actors[0], i_Fight_list_nbr, OBJ_PosGet());
+            o_fight_look_and_cam = ao_Fight_list_of_actors[ti_ID];
+            i_fight_flags = ai_Fight_list_of_bits[ti_ID];
+            i_fight_distance = af_Fight_list_of_distances[ti_ID];
+            f_fight_look_time = TIME_Get();
+        }
+    }
+}
+else
+{
+    if (i_Fight_list_nbr)
+    {
+        ti_ID = ARR_ObjNearestOfPoint(ao_Fight_list_of_actors[0], i_Fight_list_nbr, OBJ_PosGet());
+        o_fight_look_and_cam = ao_Fight_list_of_actors[ti_ID];
+        i_fight_flags = ai_Fight_list_of_bits[ti_ID];
+        i_fight_distance = af_Fight_list_of_distances[ti_ID];
+        f_fight_look_time = TIME_Get();
+    }
+    else
+    {
+        o_fight_look_and_cam = 0;
+    }
+}
+i_fight_on = 1;
+f_fight_time = TIME_Get();
+OBJ_Me().des_object1 = o_fight_look_and_cam;
+i_fight_flags &= (256 | 1 | 4);
+i_fight_zone = 1;

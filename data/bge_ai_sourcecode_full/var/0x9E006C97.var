@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_hauteur = 0.20000000298023224;
+optim float des_f_speed = 1.0;
+float des_f_rayon_max = 3.0;
+object o_sound_bank = "SFX_Impact_EvilPeyj.gao";  // SFX_Impact_EvilPeyj.gao = 0x9E006C99

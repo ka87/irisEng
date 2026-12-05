@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+float des_f_vala_distmax = 6.0;
+optim float des_f_time_on = 0.10000000149011612;
+float des_f_agit_distmax = 0.30000001192092896;
+float des_f_vala_angle = 90.0;

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_idealzangle = 0.20000000298023224;  // flags 0x000A
+save int des_i_control_axis = 1;
+saveal private vector des_v_sight_screen = cvector(0.0, 6.0, 0.0);  // flags 0x0049
+saveal private float des_f_idealdist = 8.0;  // flags 0x0053
+saveal private float des_f_trans_factor = 2.0;  // flags 0x005B
+saveal reinit private int des_i_axis_sens;  // flags 0x0061
+saveal reinit int des_i_user_to_mario;  // flags 0x007E
+int des_i_user_cut = 1;

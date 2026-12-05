@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    DYN_On();
+    DYN_FlagsSet(4 + 16777216 + 32768 + 131072 + 33554432, 0);
+    DYN_GravitySet(cvector(0, 0, -10));
+    DYN_ApplyRecFactorSet(0.8999999761581421);
+    DYN_FrictionSet(0);
+    i_flag_dyn_on = 1;
+    COL_ColMapActivationSet(-1, 0);
+    COL_ZoneSizeSet(1, cvector(0.6000000238418579, 0.6000000238418579, 0.6000000238418579));
+    COL_ZoneSizeSet(0, cvector(0.5, 0.5, 0.5));
+    COL_ZonePosSet(0, cvector(0.0, 0.0, 0.550000011920929));
+    COL_CrossableSet(0, 16 + 16);
+    i_flag_lock_enemy = 0;
+}
+if (o_FM_enemy)
+{
+    AI_TrackCurChangeNow("Tikah_Tik_mode_attaque");  // Tikah_Tik_mode_attaque = 0x720023C5
+}

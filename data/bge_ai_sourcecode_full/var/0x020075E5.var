@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+network des_n_network_order = "waylink_NET_Peyj_Laser01.gao";  // waylink_NET_Peyj_Laser01.gao = 0x020075E0
+int des_i_companion = -1;

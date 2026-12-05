@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!o_BV_a_qui)
+{
+    o_BV_a_qui = OBJ_Me();
+}
+if (i_detection_type)
+{
+    AI_TrackCurChangeNow("BV_Active_Desactive_BV_CBits_Out");  // BV_Active_Desactive_BV_CBits_Out = 0x7100F73B
+}
+else
+{
+    if (acteur_a_detecter)
+    {
+        AI_TrackCurChangeNow("BV_Active_Desactive_BV_Out");  // BV_Active_Desactive_BV_Out = 0x7100F571
+    }
+}

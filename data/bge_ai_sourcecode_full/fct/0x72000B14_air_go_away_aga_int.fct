@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(160);
+des_f_bruit /= 2;
+i_nb_gao = ARR_ObjSearch(des_gao_list[0], 30, 0);
+if (i_nb_gao == -1)
+{
+    i_nb_gao = 30;
+}
+AI_TrackCurChangeNow("air_go_away_aga_comportement");  // air_go_away_aga_comportement = 0x72000B0C

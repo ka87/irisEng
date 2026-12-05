@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_mode == 2)
+{
+    f_blend_sight = 15;
+    meta (1)
+    {
+        XMEN_SetSize(0, 0, f_blend_sight);
+        f_blend_sight = MATH_FloatBlend(f_blend_sight, 0, 6 * TIME_GetDt());
+        if (f_blend_sight <= 1)
+        {
+            break;
+        }
+    }
+}
+if (des_dont_destroy)
+{
+    OBJ_FlagInvisibleSet(1);
+    OBJ_FlagInactiveSet(1);
+}
+else
+{
+    LIGHT_NearFarSet(0, 0);
+    TIME_Wait(0.5);
+    OBJ_Destroy();
+}

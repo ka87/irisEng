@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_vala_allowed = 1;  // flags 0x3F3E
+float des_f_vala_distmax = 8.0;  // flags 0x3F34
+int des_i_interdire_en_fight = 1;  // flags 0x3EC0
+int des_SF_on_off = 960;  // flags 0x3F15
+object des_o_target = "OBJ_Interrupteur_Grp_Laser01.gao";  // flags 0x3EAB; OBJ_Interrupteur_Grp_Laser01.gao = 0x83000373
+float des_f_agit_distmax = 0.6000000238418579;  // flags 0x3E90
+float des_f_vala_angle = 80.0;  // flags 0x3EBF
+int des_i_action_type_peyj = 13;  // flags 0x3F32
+int i_prio_action = 1;  // flags 0x3F07
+int des_i_action_type_mili = 13;
+object o_vala_visee = "DUP_Magnet_de_base.gao";  // DUP_Magnet_de_base.gao = 0x3500923D

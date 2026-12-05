@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_numzones = 1;
+int des_i_etage = 4;
+float des_f_hauteur = 0.5;
+float f_lime_va_vite = 10.0;
+int des_i_mode = 1;
+object des_o_followed = "WP_Poissons.gao";  // WP_Poissons.gao = 0x3D0046C3
+float f_water_Z = 5.0;
+float des_f_max_speed = 10.0;
+object des_o_allzones[20] = ("WP_Poissons.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_Poissons.gao = 0x3D0046C3
+int des_i_constraint = 1;
+float des_f_dist_aileron = 3.0;

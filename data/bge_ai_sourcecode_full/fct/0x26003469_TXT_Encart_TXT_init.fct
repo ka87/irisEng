@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (SF_encart_valide != -1)
+{
+    if (SF_encart_valide > 0)
+    {
+        if (SF_encart_valide >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_encart_valide - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_encart_valide);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        OBJ_Destroy();
+    }
+}
+f_delai = f_delai_attente_autre_txt;
+f_time_texte = TIME_Get();
+AI_TrackCurChangeNow("TXT_Encart_TXT_go");  // TXT_Encart_TXT_go = 0x26003462

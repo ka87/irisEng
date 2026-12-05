@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_spot_sight = OBJ_PosGet() - @des_o_spot_target OBJ_PosGet();
+OBJ_SightSet(v_spot_sight);
+@des_o_spot_target DYN_On();
+@des_o_spot_target DYN_FlagsSet(4 + 4096, 0);
+@des_o_spot_target DYN_FrictionVectorSet(cvector(5, 5, 5));
+o_next_waypoint = @des_o_spot_target WAY_WPNearestOfOBJ(des_n_network, 128, 0, 0);
+des_f_angle = MATH_Cos(des_f_angle / 2 * 0.017453);  // gold's constant; pi/180 rounded, not the nearest float
+AI_TrackCurChangeNow("Mirador_MIR_comportement_recherche");  // Mirador_MIR_comportement_recherche = 0x7200073A

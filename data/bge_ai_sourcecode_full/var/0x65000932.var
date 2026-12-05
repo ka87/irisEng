@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_cacher_groupe_de = "MR_WP_GRP_Exterieur2.gao";  // flags 0x3F33; MR_WP_GRP_Exterieur2.gao = 0x6500092E
+int des_i_culldoor;

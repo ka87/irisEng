@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_mdf_son1 = "SND_Amb_int_maison.gao";  // flags 0x3DCC; SND_Amb_int_maison.gao = 0x87000F4F
+object o_mdf_son1_V = "SND_Amb_Puit.gao";  // flags 0x4040; SND_Amb_Puit.gao = 0x87000F5B
+float f_taille_hysteresis = 1.0;

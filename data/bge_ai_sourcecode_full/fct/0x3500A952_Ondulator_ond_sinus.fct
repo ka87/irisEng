@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_amp;
+vector tv_pos;
+float tf_s;
+
+tf_s = 0;
+if (OBJ_CapaTest(256))
+{
+    f_angle = TIME_GetDt() + f_angle;
+    if (des_i_type == 1)
+    {
+        tf_s = MATH_Sin(f_angle * des_f_periode);
+    }
+    else
+    {
+        if (des_i_type == 2)
+        {
+            tf_s = MATH_Cos(f_angle * des_f_periode);
+        }
+    }
+    tv_amp = des_v_amplitude * tf_s;
+    tv_pos = OBJ_PosGet();
+    if (MATH_VecNull(tv_pos - v_prev_pos))
+    {
+        v_prev_pos = tv_pos + (tv_amp - v_last_amp);
+    }
+    else
+    {
+        v_prev_pos = tv_pos + tv_amp;
+    }
+    v_last_amp = tv_amp;
+    OBJ_PosSet(v_prev_pos);
+}

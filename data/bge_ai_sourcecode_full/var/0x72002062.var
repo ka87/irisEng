@@ -1,0 +1,93 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 84 model variable(s)
+
+// declaration order: 70 29 30 53 54 71 59 62 37 60 63 72 78 35 38 1 64 25 31 7 26 79 32 73 74 2 80 50 8 43 44 22 3 19 4 9 55 14 65 15 39 56 10 23 40 57 68 36 45 33 51 41 20 11 12 5 24 81 61 52 75 16 76 66 46 82 27 67 47 28 48 83 42 58 13 84 17 69 77 49 21 6 18 34
+
+int des_mode = 1;  // flags 0x0002
+int des_type = 1;  // flags 0x0002
+object des_o_dogfight_manager;
+object des_o_zone;
+float des_f_zone_max_dist = 4000.0;
+int des_i_energie = 100;
+float des_f_speed_min = 100.0;
+float des_f_speed_max = 200.0;
+float des_f_speed_retour = 300.0;
+float des_f_Z_min;
+float des_f_Z_max;
+object des_o_laser;
+int des_i_laser_max_nb = 10;
+float des_f_laser_delay_min = 0.6000000238418579;
+float des_f_laser_delay_max = 1.2000000476837158;
+object des_o_missile;
+int des_i_missile_max_nb = 1;
+object des_tourbillon;
+private int i_current_mode = -1;
+private int i_flag_esquive;
+private int i_flag_retour;
+private int i_flag_je_suis_un_ennemi;
+private int i_energie;
+private int i_flag_near_death;
+private int i_flag_lock_altitude;
+private int i_laser_color;
+private float f_dist_to_target;
+private float f_engine_traction = 75.0;
+private float f_enfine_traction_cible;
+private float f_target_speed;
+private float f_coef_lacet;
+private float f_coef_tangage;
+private float f_coef_lacet_cible;
+private float f_coef_tangage_cible;
+private float f_Z_min;
+private float f_Z_max;
+private float f_Z_Offset = 200.0;
+private float f_coef_vert;
+private float f_coef_vert_sign;
+private float f_coef_roulis;
+private float f_missile_life_time;
+private float f_friction = 6.0;
+private float f_paf_roulis_sens;
+private float f_zone_sqr_dist;
+private float f_target_size;
+private float f_time_shoot;
+private float f_time_esquive;
+private float f_time_lock;
+private float f_time_target_seen;
+private float f_time_choose_rot;
+private float f_time_ground_col;
+private float f_time_wall_col;
+private float f_time_paf;
+private float f_time_start_mode;
+private float f_time_target_locked;
+private float f_time_missile_shoot;
+private float f_time_sfx_gaz;
+private float f_delay_sfx_gaz;
+private float f_delay_shoot;
+private float f_delay_choose_rot;
+private vector v_target_pos;
+private vector v_me_to_target;
+private vector v_hor_me_to_target;
+private vector v_me_to_retour;
+private vector v_hor_me_to_retour;
+private vector v_new_sight;
+private vector v_new_banking;
+private vector v_vert_banking;
+private vector v_hor_sight;
+private vector v_hor_horizon;
+private vector v_normale_sol;
+private vector v_normale_wall;
+private vector v_retour_pos;
+private object o_target;
+private object o_sfx_explode;
+private object o_missile_lock_on_me;
+private object o_ennemy_lock_on_me;
+private object ao_laser[10];
+private object ao_missile[5];
+private message m_msg;
+private int GFX_Halo_G = -1;
+private int GFX_Halo_D = -1;
+private int GFX_smoke = -1;
+private int GFX_smoke2 = -1;
+
+function track0 = "Twin_Ion_Engine_TIE_init";  // Twin_Ion_Engine_TIE_init = 0x7200205D

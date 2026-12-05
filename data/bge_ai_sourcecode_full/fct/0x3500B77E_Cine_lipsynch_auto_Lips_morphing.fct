@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_objet_tete;
+
+to_objet_tete = @des_o_acteur ANI_CanalObjectGet(i_shape_canal_tete);
+if (f_expr_flag[i_canal_tete_ouverture_bouche] == 2.0)
+{
+    if (i_expr_bouche_auto)
+    {
+        f_expr_forme[i_canal_tete_ouverture_bouche] = ai_expr_bouche_blabla_liste[i_expr_bouche_blabla_id];
+        i_expr_bouche_blabla_id = MATH_Modulo(i_expr_bouche_blabla_id + 1, 32);
+        f_expr_flag[i_canal_tete_ouverture_bouche] = 1.0;
+    }
+    else
+    {
+        return;
+    }
+}
+if (f_expr_flag[i_canal_tete_ouverture_bouche] != 2.0)
+{
+    if (f_expr_flag[i_canal_tete_ouverture_bouche] == 1.0)
+    {
+        @to_objet_tete OBJ_MorphDataSet(i_canal_tete_ouverture_bouche, @to_objet_tete OBJ_MorphDataGet(i_canal_tete_ouverture_bouche, 1), 0);
+        @to_objet_tete OBJ_MorphDataSet(i_canal_tete_ouverture_bouche, f_expr_forme[i_canal_tete_ouverture_bouche], 1);
+        f_expr_prog_current[i_canal_tete_ouverture_bouche] = 1.0;
+        f_expr_flag[i_canal_tete_ouverture_bouche] = 0.0;
+    }
+    f_expr_factor_current[i_canal_tete_ouverture_bouche] = MATH_FloatBlend(f_expr_factor_current[i_canal_tete_ouverture_bouche], f_expr_factor_target[i_canal_tete_ouverture_bouche], TIME_GetDt() * f_expr_speed[i_canal_tete_ouverture_bouche]);
+    f_expr_prog_current[i_canal_tete_ouverture_bouche] = MATH_FloatMin(2.0, f_expr_prog_current[i_canal_tete_ouverture_bouche] + (TIME_GetDt() * f_expr_speed[i_canal_tete_ouverture_bouche]));
+    @to_objet_tete OBJ_MorphFactorSet(i_canal_tete_ouverture_bouche, f_expr_factor_current[i_canal_tete_ouverture_bouche]);
+    @to_objet_tete OBJ_MorphProgSet(i_canal_tete_ouverture_bouche, f_expr_prog_current[i_canal_tete_ouverture_bouche]);
+    if (f_expr_prog_current[i_canal_tete_ouverture_bouche] - 1.99 >= 0.0)
+    {
+        f_expr_flag[i_canal_tete_ouverture_bouche] = 2.0;
+    }
+}

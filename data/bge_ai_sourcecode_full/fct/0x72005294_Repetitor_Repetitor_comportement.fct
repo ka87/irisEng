@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag;
+vector tv_pos;
+vector tv_speed;
+
+if (o_copy)
+{
+    ti_flag = @o_copy OBJ_FlagsControlGet();
+    if (ti_flag & (2097152 + 4194304))
+    {
+        @o_copy OBJ_Reinit(1);
+        @o_copy OBJ_FlagsControlSet(ti_flag, 0);
+        OBJ_Destroy();
+    }
+}
+if (o_generateur && !@o_generateur OBJ_CapaTest(32))
+{
+    f_speed = MATH_FloatBlend(f_speed, 0.0, 5.0 * TIME_GetDt());
+}
+else
+{
+    f_speed = MATH_FloatBlend(f_speed, des_f_speed, 5.0 * TIME_GetDt());
+}
+tv_speed = OBJ_SightGet() * (f_speed * TIME_GetDt());
+OBJ_Move(tv_speed);
+if (MATH_VecDotProduct(v_dest_pos - OBJ_PosGet(), MATH_FloatSign(des_f_length) * OBJ_SightGet()) < 0.0)
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos -= OBJ_SightGet() * (des_f_length * 2.0);
+    OBJ_PosSet(tv_pos);
+}

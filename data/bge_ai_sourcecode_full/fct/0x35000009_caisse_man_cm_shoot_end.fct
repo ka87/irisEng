@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int flag;
+int ti_i;
+
+if (halo_canon != -1)
+{
+    GFX_Del(halo_canon);
+    halo_canon = -1;
+}
+if (!i_shoot)
+{
+    return;
+}
+i_shoot = 0;
+GFX_Del(i_gfx_flare);
+flag = GFX_Geti(i_gfx_spark, 9102);
+GFX_Seti(i_gfx_spark, 9102, flag + 4);
+SND_Stop(i_sound_laser_go);
+SND_Stop(i_sound_laser_charge);
+SND_Stop(i_sound_laser_extremite);

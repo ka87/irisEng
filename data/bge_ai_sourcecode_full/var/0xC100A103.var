@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_epaisseur_faisceau = 2.0;  // flags 0x055D
+int des_i_decors = 1;  // flags 0x055D
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x055D; SFX_light&smoke.gao = 0x62000F8F
+int des_i_numdest = 6;  // flags 0x055D
+int des_i_generator = 1;  // flags 0x055D
+int des_i_canreflect = 1;  // flags 0x055D
+int des_i_type = 1;  // flags 0x055D
+object des_ao_dest[20] = ("Generateur_mobile2_WP1.gao", "Generateur_mobile2_WP2.gao", "Generateur_mobile_interne2_1.gao", "Generateur_mobile2_WP3.gao", "Generateur_mobile_interne2_3.gao", "Generateur_mobile_interne2_2_rec.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x055D; Generateur_mobile2_WP1.gao = 0xC100A0F9; Generateur_mobile2_WP2.gao = 0xC100A102; Generateur_mobile_interne2_1.gao = 0xC100A0FF; Generateur_mobile2_WP3.gao = 0xC100A108; Generateur_mobile_interne2_3.gao = 0xC100A0FC; Generateur_mobile_interne2_2_rec.gao = 0xC100A10B
+int des_i_spark = 3;

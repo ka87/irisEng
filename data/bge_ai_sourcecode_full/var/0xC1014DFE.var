@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object object_a_activer[5] = ("SFX_halo_miroir1.gao", nobody, nobody, nobody, nobody);  // flags 0x0C5F; SFX_halo_miroir1.gao = 0xC1014DF5
+int rend_invisible_aussi = 1;
+int SF_activation = 2499;
+int i_active_ou_desactive = 2;

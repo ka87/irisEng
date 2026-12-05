@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_comp;
+message tm_msg;
+int ti_ind;
+
+i_mode = 0;
+if (o_acteur_declancheur && !i_other_side)
+{
+    ti_ind = 0;
+    while (ti_ind < 5)
+    {
+        to_comp = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+        if (to_comp && to_comp != o_acteur_declancheur && (to_comp.des_object2 == o_bulbe_haut || to_comp.des_object2 == o_bulbe_bas))
+        {
+            tm_msg.msg_id = 6;
+            tm_msg.msg_gao = OBJ_Me();
+            tm_msg.msg_sender = OBJ_Me();
+            tm_msg.msg_int1 = 0;
+            tm_msg.msg_int2 = 0;
+            @to_comp MSG_Send(tm_msg);
+            if (o_colmap_anti_saut_b1)
+            {
+                @o_colmap_anti_saut_b1 COL_ColMapActivationSet(0, -1);
+                @o_colmap_anti_saut_b2 COL_ColMapActivationSet(0, -1);
+            }
+        }
+        ti_ind++;
+    }
+    i_ejection = 0;
+    i_init_inverse = 1;
+    if (o_colmap_anti_saut_b1)
+    {
+        @o_colmap_anti_saut_b1 COL_ColMapActivationSet(0, -1);
+        @o_colmap_anti_saut_b2 COL_ColMapActivationSet(0, -1);
+    }
+    AI_TrackCurChangeNow("Bulbe_Ejecteur_be_inverse");  // Bulbe_Ejecteur_be_inverse = 0x9E00361A
+}

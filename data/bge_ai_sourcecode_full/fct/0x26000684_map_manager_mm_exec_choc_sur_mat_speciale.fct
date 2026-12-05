@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+object to_colmap;
+object to_sender;
+message tm_msg;
+int ti_snd_req;
+
+ti_i = 0;
+while (ti_i < 15)
+{
+    to_colmap = o_objet_colmap[ti_i];
+    if (to_colmap)
+    {
+        tm_msg = @to_colmap MSG_GetById(15);
+        if (tm_msg.msg_id != 0)
+        {
+            to_sender = tm_msg.msg_sender;
+            ti_snd_req = SND_Request(i_sound_index[ti_i], 402653184 + 128);
+            @to_sender SND_Play(ti_snd_req);
+        }
+        ti_i++;
+    }
+    else
+    {
+        break;
+    }
+}

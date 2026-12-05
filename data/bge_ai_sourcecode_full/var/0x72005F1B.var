@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 42 model variable(s)
+
+object o_rayon = "_PNJ_GP_faisc_centre_Boss_Final.gao";  // flags 0xC19F; _PNJ_GP_faisc_centre_Boss_Final.gao = 0xC1014C45
+object des_plateforme = "Boss_Plateforme.gao";  // flags 0xB700; Boss_Plateforme.gao = 0x7200607D
+object o_boss_old_pos = "WP_Old_Boss_Pos.gao";  // WP_Old_Boss_Pos.gao = 0x7200606F
+object des_1st_script = "FIGHT_Spectre_Script_1.gao";  // flags 0xC19F; FIGHT_Spectre_Script_1.gao = 0x72005F1F
+object des_avatar = "_PNJ_Boss_Avatar.gao";  // flags 0xB700; _PNJ_Boss_Avatar.gao = 0x72005F24
+color WTR_water_color = 0x00134D42;
+object des_3th_script = "FIGHT_Spectre_Script_3.gao";  // flags 0xC21F; FIGHT_Spectre_Script_3.gao = 0x9E006E0E
+object o_postion_vala_milit = "_PNJ_GP_vala_milit_WP.gao";  // flags 0xC19F; _PNJ_GP_vala_milit_WP.gao = 0x9E006C34
+object des_evil_peyj[5] = ("_PNJ_Evil_Peyj_01.gao", "_PNJ_Evil_Peyj_02.gao", "_PNJ_Evil_Peyj_03.gao", nobody, nobody);  // _PNJ_Evil_Peyj_01.gao = 0x72005EEB; _PNJ_Evil_Peyj_02.gao = 0x72005EF4; _PNJ_Evil_Peyj_03.gao = 0x72005EF9
+object des_plateforme_init = "DEC_09_01_pouss.gao";  // flags 0xC21F; DEC_09_01_pouss.gao = 0x160044F0
+color WTR_sky_color = 0x00103040;  // flags 0xC19F
+int SF_THE_END = 3695;
+object o_spectre_sup = "FIGHT_Spectre_Mili.gao";  // flags 0xC21F; FIGHT_Spectre_Mili.gao = 0x9E006C44
+vector v_prison_peyj = cvector(20.19, -20.15, 9.0);  // flags 0xC19F
+object des_evil_hh[5] = ("_PNJ_Evil_HH_01.gao", "_PNJ_Evil_HH_02.gao", "_PNJ_Evil_HH_03.gao", "_PNJ_Evil_HH_04.gao", "_PNJ_Evil_HH_05.gao");  // _PNJ_Evil_HH_01.gao = 0x72005EB8; _PNJ_Evil_HH_02.gao = 0x72005EC1; _PNJ_Evil_HH_03.gao = 0x72005EC6; _PNJ_Evil_HH_04.gao = 0x9E006CB0; _PNJ_Evil_HH_05.gao = 0x9E006CB5
+object des_evil_spectre_clone[5] = ("FIGHT_Spectre_Clone1.gao", "FIGHT_Spectre_Clone_Mili.gao", "FIGHT_Spectre_Clone3.gao", nobody, nobody);  // flags 0xC21F; FIGHT_Spectre_Clone1.gao = 0x9E006C84; FIGHT_Spectre_Clone_Mili.gao = 0x9E006C8C; FIGHT_Spectre_Clone3.gao = 0x9E006C91
+object des_plateformea = "Boss_Plateforme_pouss.gao";  // flags 0xC19F; Boss_Plateforme_pouss.gao = 0x26004C90
+float WTR_Speed = 0.3499999940395355;
+object des_checkpoint = "ES_Checkpoint_Combat.gao";  // flags 0xB680; ES_Checkpoint_Combat.gao = 0x72006126
+object des_plateformeb = "Boss_Plateforme_pouss_1a.gao";  // flags 0x421F; Boss_Plateforme_pouss_1a.gao = 0x26004C93
+private object des_plateformed_init = "LD_asc_boss.gao";  // flags 0x0007; LD_asc_boss.gao = 0xC1013B6E
+vector v_prison_mili = cvector(-4.52, -20.75, 9.47);  // flags 0x419F
+object ao_cristaux[5] = ("Mat_Cristal_A.gao", "Mat_Cristal_B.gao", "Mat_Cristal_C.gao", "Mat_Cristal_D.gao", "Mat_Cristal_E.gao");  // flags 0x421F; Mat_Cristal_A.gao = 0x9E006D11; Mat_Cristal_B.gao = 0x9E006D14; Mat_Cristal_C.gao = 0x9E006D15; Mat_Cristal_D.gao = 0x9E006D16; Mat_Cristal_E.gao = 0x9E006D17
+object des_plateformec = "Boss_Plateforme_pouss_1b.gao";  // Boss_Plateforme_pouss_1b.gao = 0x26004C96
+object des_plateformec_init = "DEC_09_01_pouss_1c.gao";  // flags 0x419F; DEC_09_01_pouss_1c.gao = 0x160044FA
+float WTR_Choppy = 0.20000000298023224;  // flags 0x421F
+object des_4th_script = "FIGHT_Spectre_Script_4.gao";  // FIGHT_Spectre_Script_4.gao = 0x9E006F39
+object des_plateformed = "Boss_Plateforme_pouss_1c.gao";  // flags 0x419F; Boss_Plateforme_pouss_1c.gao = 0x26004C99
+object des_plateformeb_init = "DEC_09_01_pouss_1b.gao";  // flags 0x421F; DEC_09_01_pouss_1b.gao = 0x160044FD
+reinit object des_plateformea_init = "DEC_09_01_pouss_1a.gao";  // DEC_09_01_pouss_1a.gao = 0x160044F5
+color WTR_bottom_color = 0x000A151B;  // flags 0xC19F
+object des_acteur_texte = "TXT_Boss.gao";  // flags 0xB700; TXT_Boss.gao = 0x72006121
+save reinit private object o_camera_P1 = "AI_Cine_Cam_Boss_P1_Avatar.gao";  // flags 0x003B; AI_Cine_Cam_Boss_P1_Avatar.gao = 0x26003DA3
+object o_ambiance = "SND_Ambiance.gao";  // flags 0xC19F; SND_Ambiance.gao = 0x87000DD2
+object o_camera_P2 = "AI_Cine_Cam_Boss_P2_Jade.gao";  // flags 0xB700; AI_Cine_Cam_Boss_P2_Jade.gao = 0x26003DA5
+object o_sally_pos_P2 = "AI_Cine_SallyPos_Plan2.gao";  // AI_Cine_SallyPos_Plan2.gao = 0x26003DA7
+object des_2nd_script = "FIGHT_Spectre_Script_2.gao";  // flags 0xC19F; FIGHT_Spectre_Script_2.gao = 0x72005EE4
+float f_delai_laserHH = 2.0;  // flags 0xB700
+object tir_vert = "_PNJ_GP_Missile.gao";  // _PNJ_GP_Missile.gao = 0x9E006C9D
+object o_zone_materia = "Mat_Cristal_Zone.gao";  // flags 0xC11F; Mat_Cristal_Zone.gao = 0x9E006C76
+object des_music_gao = "SND_Musique_FightBossFinal.gao";  // flags 0xB700; SND_Musique_FightBossFinal.gao = 0x87000DD1
+object des_zone_detection = "ZONE_Boss_Activation.gao";  // ZONE_Boss_Activation.gao = 0x72005F17

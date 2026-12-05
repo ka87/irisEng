@@ -1,0 +1,85 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("INV_manager_Pognes_Close");  // INV_manager_Pognes_Close = 0x4901C2E5
+if (i_SndPhoto1 != -1)
+{
+    SND_Destroy(i_SndPhoto1);
+    i_SndPhoto1 = -1;
+}
+if (i_SndPhoto2 != -1)
+{
+    SND_Destroy(i_SndPhoto2);
+    i_SndPhoto2 = -1;
+}
+i_SmallTransfert = 0;
+o_Camera = ao_Camera[0];
+@o_Camera VIEW_AssignObject(0);
+if (i_SndPognes != -1)
+{
+    SND_Destroy(i_SndPognes);
+    i_SndPognes = -1;
+}
+OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) & ~1024);
+@o_Photo OBJ_ZoomSet(1.0);
+@o_Photo OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_TextEffectSeti(0, -1, 0);
+if (i_AnimalReward == 2)
+{
+    i_ModeEmpty_Flags = 1;
+    AI_Execute("INV_manager_Cheat_Init");  // INV_manager_Cheat_Init = 0x4901C08C
+    return;
+}
+if (i_Exit)
+{
+    AI_Execute("INV_manager_INV_Exit");  // INV_manager_INV_Exit = 0x4900FF66
+}
+if (i_Allocated == 0)
+{
+    return;
+}
+local_int_0 = 0;
+while (local_int_0 < 16 - 1)
+{
+    if (ao_Case[local_int_0] != 0)
+    {
+        @ao_Case[local_int_0] OBJ_FlagInvisibleSet(0);
+    }
+    local_int_0++;
+}
+if (ai_Slice2Case[12] != 1000)
+{
+    @o_ButtonNext OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[4] != 1000)
+{
+    @o_ButtonPrevious OBJ_FlagInvisibleSet(0);
+}
+if (ai_Slice2Case[8] != 1000)
+{
+    @o_ButtonNextPerso OBJ_FlagInvisibleSet(0);
+}
+local_int_0 = 2;
+while (local_int_0 <= 12)
+{
+    OBJ_TextFlagSet(local_int_0, OBJ_TextFlagGet(local_int_0) & ~1024);
+    local_int_0++;
+}
+@o_Cursor OBJ_FlagInvisibleSet(0);
+@o_SelCursor OBJ_FlagInvisibleSet(0);
+AI_Execute("INV_manager_Perso_DisplayMenu");  // INV_manager_Perso_DisplayMenu = 0x49018B50
+AI_Execute("INV_manager_Select_Back");  // INV_manager_Select_Back = 0x4900FE5F
+i_NoEffect = 1;
+AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+i_NoEffect = 0;
+AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+if (i_Mode == 6)
+{
+    i_CurCase = 5;
+    AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+    return;
+}
+i_Mode = 0;
+AI_TrackCurChange("INV_manager_Loop");  // INV_manager_Loop = 0x4900FDC0

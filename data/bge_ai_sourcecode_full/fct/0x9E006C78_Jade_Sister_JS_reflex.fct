@@ -1,0 +1,248 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_flag_move_avatar;
+int ti_flag_moving;
+float tf_coef;
+float tf_coef2;
+float tf_delay;
+vector tv_pos;
+vector tv_dest_pos;
+vector tv_dest_sight;
+object to_obj;
+
+ti_flag_moving = 0;
+AI_Execute("Jade_Sister_JS_exec_plateforme_s_b");   // Jade_Sister_JS_exec_plateforme_s_b; Jade_Sister_JS_exec_plateforme_s_b = 0x72006081
+@"_PJ_Sally.gao" i_Fight_dymmy = 1;  // _PJ_Sally.gao = 0x71003F5A
+if (TIME_Elapsed(@"_PJ_Sally.gao" f_fight_esquive_time, 0.2))  // _PJ_Sally.gao = 0x71003F5A
+{
+    i_flag_sally_pafable = 1;
+}
+else
+{
+    i_flag_sally_pafable = 0;
+}
+ti_flag_move_avatar = 1;
+if (i_current_mode < 5)
+{
+    @"univers.oin" Perso_ID_Companion = 1;  // univers.oin = 0x71003FF9
+}
+if (i_current_mode == 13 && i_mode_phase < 2)
+{
+    ti_flag_move_avatar = 0;
+}
+else
+{
+    if (i_current_mode == 5 && TIME_Elapsed(f_time_start_mode, f_delai_teleport_1))
+    {
+        ti_flag_move_avatar = 0;
+    }
+    else
+    {
+        if (i_current_mode == 7 && TIME_Elapsed(f_time_start_mode, f_delai_teleport_4))
+        {
+            ti_flag_move_avatar = 0;
+        }
+    }
+}
+if (ti_flag_move_avatar)
+{
+    tf_delay = 2.0;
+    if (i_current_mode == 13)
+    {
+        tf_coef = f_time_phase;
+    }
+    else
+    {
+        tf_coef = f_time_start_mode;
+    }
+    if (TIME_Elapsed(tf_coef, tf_delay))
+    {
+        tv_dest_pos = @des_avatar OBJ_PosInitGet();
+        if (WTR_Water_Height != -100000000000000.0)
+        {
+            tv_dest_pos.z = MATH_FloatMax(tv_dest_pos.z, WTR_Water_Height + 1.5);
+        }
+        if (i_cine_avatar)
+        {
+            tv_dest_pos = v_cine_avatar_dest_pos;
+            f_avatar_light_attenuation = f_cine_avatar_light_attenuati;
+        }
+        else
+        {
+            if (i_current_mode == 3)
+            {
+                tv_dest_pos.z -= 2.0;
+                tv_dest_pos += OBJ_SightGet() * 3.0;
+                f_avatar_light_attenuation = 0.0;
+            }
+            else
+            {
+                if (i_current_mode == 5 || i_current_mode == 7)
+                {
+                    tv_dest_pos.z += 2.0;
+                    tv_dest_pos += OBJ_SightGet() * 5.0;
+                    f_avatar_light_attenuation = 0.0;
+                }
+                else
+                {
+                    if (i_current_mode == 8)
+                    {
+                        tv_pos = tv_dest_pos - (OBJ_SightGet() * 4.0);
+                        tv_dest_pos = MATH_VecBlend(@des_avatar OBJ_PosGet(), tv_pos, 1.0 * TIME_GetDt());
+                        f_avatar_light_attenuation = MATH_FloatBlend(f_avatar_light_attenuation, 1.0, TIME_GetDt());
+                    }
+                    else
+                    {
+                        if (i_current_mode == 1 || (i_current_mode == 9 || (i_current_mode == 10 || i_current_mode == 2)))
+                        {
+                            tv_dest_pos -= OBJ_SightGet() * 4.0;
+                            f_avatar_light_attenuation = 1.0;
+                        }
+                        else
+                        {
+                            f_avatar_light_attenuation = 0.0;
+                        }
+                    }
+                }
+            }
+        }
+        tf_coef2 = TIME_Get() - f_time_paf_avatar;
+        tf_coef2 = MATH_FloatMin(tf_coef2, 1.0);
+        if (tf_coef2 < 1.0)
+        {
+            tf_coef2 = 2.0 * tf_coef2 - (tf_coef2 * tf_coef2);
+            tf_coef2 = MATH_Sin(tf_coef2 * 3.141593);   // gold's constant; pi rounded, not the nearest float
+            tv_dest_pos -= @des_avatar OBJ_SightGet() * tf_coef2;
+        }
+        @des_avatar OBJ_PosSet(tv_dest_pos);
+        if (i_current_mode == 4)
+        {
+            tv_dest_sight = OBJ_SightGet();
+        }
+        else
+        {
+            tv_dest_sight = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+            tv_dest_sight.z += 1.0;
+            tv_dest_sight = MATH_VecNormalize(tv_dest_sight - tv_dest_pos);
+        }
+        @des_avatar OBJ_SightGeneralSet(tv_dest_sight, cvector(0, 0, 1));
+        v_avatar_paf_pos = @des_avatar OBJ_PosGet();
+        v_avatar_paf_sight = @des_avatar OBJ_SightGet();
+    }
+    else
+    {
+        ti_flag_moving = 1;
+        tv_dest_pos = @des_avatar OBJ_PosInitGet();
+        if (WTR_Water_Height != -100000000000000.0)
+        {
+            tv_dest_pos.z = MATH_FloatMax(tv_dest_pos.z, WTR_Water_Height + 1.5);
+        }
+        if (i_current_mode == 13)
+        {
+            tf_coef = f_time_phase;
+        }
+        else
+        {
+            tf_coef = f_time_start_mode;
+        }
+        tf_coef = TIME_Get() - tf_coef / 2.0;
+        tf_coef = (1.0 + MATH_Cos(3.141593 + (tf_coef * 3.141593))) * 0.5;   // gold's pi
+        if (i_current_mode == 3)
+        {
+            tv_dest_pos.z -= 2.0;
+            tv_dest_pos += OBJ_SightGet() * 3.0;
+            f_avatar_light_attenuation = MATH_FloatBlend(f_avatar_light_attenuation, 0.0, tf_coef);
+        }
+        else
+        {
+            if (i_current_mode == 5 || i_current_mode == 7)
+            {
+                tv_dest_pos.z += 2.0;
+                tv_dest_pos += OBJ_SightGet() * 5.0;
+                f_avatar_light_attenuation = MATH_FloatBlend(f_avatar_light_attenuation, 0.0, tf_coef);
+            }
+            else
+            {
+                if (i_current_mode == 1 || (i_current_mode == 9 || (i_current_mode == 10 || i_current_mode == 2)))
+                {
+                    tv_dest_pos -= OBJ_SightGet() * 4.0;
+                    f_avatar_light_attenuation = MATH_FloatBlend(f_avatar_light_attenuation, 1.0, tf_coef);
+                }
+                else
+                {
+                    f_avatar_light_attenuation = MATH_FloatBlend(f_avatar_light_attenuation, 0.0, tf_coef);
+                }
+            }
+        }
+        tf_coef2 = TIME_Get() - f_time_paf_avatar;
+        tf_coef2 = MATH_FloatMin(tf_coef2, 1.0);
+        if (tf_coef2 < 1.0)
+        {
+            tf_coef2 = 2.0 * tf_coef2 - (tf_coef2 * tf_coef2);
+            tf_coef2 = MATH_Sin(tf_coef2 * 3.141593);   // gold's pi
+            tv_dest_pos -= @des_avatar OBJ_SightGet() * tf_coef2;
+        }
+        tv_pos = MATH_VecBlendRotate(v_avatar_paf_pos - OBJ_PosGet(), tv_dest_pos - OBJ_PosGet(), tf_coef);
+        tv_pos += OBJ_PosGet();
+        @des_avatar OBJ_PosSet(tv_pos);
+        if (i_current_mode == 4)
+        {
+            tv_dest_sight = OBJ_SightGet();
+        }
+        else
+        {
+            tv_dest_sight = @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+            tv_dest_sight.z += 1.0;
+            tv_dest_sight = MATH_VecNormalize(tv_dest_sight - tv_pos);
+        }
+        @des_avatar OBJ_SightGeneralSet(MATH_VecBlendRotate(v_avatar_paf_sight, tv_dest_sight, tf_coef), MATH_VecBlend(@des_avatar OBJ_BankingGet(), cvector(0, 0, 1), tf_coef));
+    }
+}
+else
+{
+    v_avatar_paf_pos = @des_avatar OBJ_PosGet();
+    v_avatar_paf_sight = @des_avatar OBJ_SightGet();
+}
+for (ti_i = 0; ti_i <= 4; ti_i++)
+{
+    to_obj = @des_avatar ANI_CanalObjectGet(ti_i);
+    LIGHT_AttenuationFactorSet(to_obj, f_avatar_light_attenuation);
+}
+to_obj = @des_avatar ANI_CanalObjectGet(0);
+f_morph_prog_0 += 3.0 * TIME_GetDt();
+if (f_morph_prog_0 > 7.0)
+{
+    f_morph_prog_0 -= 6.0;
+}
+@to_obj OBJ_MorphFactorSet(0, 1.0);
+@to_obj OBJ_MorphProgSet(0, f_morph_prog_0);
+if (i_mode_phase == 3)
+{
+    f_morph_prog_1 = MATH_FloatBlend(f_morph_prog_1, 3.0, 2.0 * TIME_GetDt());
+}
+else
+{
+    if (ti_flag_moving || i_current_mode == 4)
+    {
+        f_morph_prog_1 = MATH_FloatBlend(f_morph_prog_1, 2.25, 3.0 * TIME_GetDt());
+    }
+    else
+    {
+        f_morph_prog_1 = MATH_FloatBlend(f_morph_prog_1, 1.0, TIME_GetDt());
+    }
+}
+@to_obj OBJ_MorphFactorSet(1, 1.0);
+@to_obj OBJ_MorphProgSet(1, f_morph_prog_1);
+if (i_mode_phase == 2 || i_mode_phase == 4)
+{
+    f_morph_prog_2 = 2.25 + (MATH_Sin(TIME_Get()) * 0.25);
+}
+else
+{
+    f_morph_prog_2 = 2.25 + (MATH_Sin(TIME_Get() * 6.0) * 0.25);
+}
+@to_obj OBJ_MorphFactorSet(2, 1.0);
+@to_obj OBJ_MorphProgSet(2, f_morph_prog_2);

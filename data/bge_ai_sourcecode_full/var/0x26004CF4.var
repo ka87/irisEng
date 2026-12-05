@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float f_time_wait = 1.2999999523162842;  // flags 0x6720
+int SF_Destroy = 3306;  // flags 0x6C20
+float f_far_dist = 18.0;  // flags 0x6569
+float f_RemamenceMax = 0.5;  // flags 0x6173
+float f_near_dist = 2.0;  // flags 0x2764
+object o_cine = "CINE_LIBERATION_PEYJ_EVENT.gao";  // CINE_LIBERATION_PEYJ_EVENT.gao = 0xBF003D35

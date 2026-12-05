@@ -1,0 +1,197 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int pro;
+float length;
+
+IO_SetControlSubmode(6);
+o_Camera = ao_Camera[1];
+@o_Camera VIEW_AssignObject(0);
+@o_CadreAlbum OBJ_MorphProgSet(1, 0);
+i_Fric2Add = 0;
+AI_Execute("INV_manager_Update_UpLeft");  // INV_manager_Update_UpLeft = 0x490186A8
+local_int_C = 0;
+while (local_int_C < 16 - 1)
+{
+    if (ao_Case[local_int_C] != 0)
+    {
+        @ao_Case[local_int_C] OBJ_FlagInvisibleSet(1);
+    }
+    local_int_C++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+for (local_int_C = 2; local_int_C <= 12; local_int_C++)
+{
+    OBJ_TextFlagSet(local_int_C, OBJ_TextFlagGet(local_int_C) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) | 1024);
+av_PosPhotos[0] = cvector(0.95, 0.18, 0);
+av_PosPhotos[1] = cvector(0.5, 0.72, 0);
+av_PosPhotos[2] = cvector(0.5, 0.82, 0);
+av_PosPhotos[3] = cvector(0.135, 0.824, 0);
+av_PosPhotos[4] = cvector(0.95, 0.84, 0);
+av_PosPhotos[5] = cvector(0.2, 0.28, 0);
+av_PosPhotos[6] = cvector(0.2, 0.5, 0);
+av_PosPhotos[7] = cvector(0, -2, 0);
+av_PosPhotos[8] = cvector(5046.27, 5016.67, 5006.41);
+push(3);
+push(0);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+pro = @o_Photo MAT_ProGet(0, 0);
+if (i_SelMission == -1)
+{
+    @o_Photo MAT_ConstantSet(COLOR_White(), 0);
+    MAT_ProSeti(pro, 0, 90);
+}
+else
+{
+    if (i_PhotoNumber)
+    {
+        @o_Photo MAT_ConstantSet(COLOR_White(), 0);
+        MAT_ProSeti(pro, 0, i_SelPhoto);
+    }
+    else
+    {
+        @o_Photo MAT_ConstantSet(0, 0);
+    }
+}
+@o_Photo OBJ_PosSet(av_PosPhotos[7]);
+@o_CadrePhotoSolo OBJ_PosSet(av_PosPhotos[8]);
+@o_CadreAlbum OBJ_MorphProgSet(1, 0);
+@o_CadreAlbum OBJ_MorphProgSet(2, 0);
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+@o_PhotoText OBJ_TextReset();
+i = 0;
+if (i_SelMission == -1)
+{
+    if (i_PhotoType == 101)
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 200);
+    }
+    else
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 201);
+    }
+}
+else
+{
+    if (i_SelMission == 0)
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 127);
+    }
+    else
+    {
+        if (i_SelMission == 4)
+        {
+            @o_PhotoText OBJ_TextSet(i, txt_Gen + 128);
+        }
+        else
+        {
+            @o_PhotoText OBJ_TextSet(i, txt_Gen + 126);
+        }
+    }
+}
+@o_PhotoText OBJ_TextToUpper(i, 0, -1);
+@o_PhotoText OBJ_TextPageSet(i, 0, -1, 1, -1);
+if (i_SelMission == 0)
+{
+    @o_PhotoText OBJ_TextInsert(i, -1, " \\p10\\!");
+}
+else
+{
+    if (i_SelMission == 4)
+    {
+        @o_PhotoText OBJ_TextInsert(i, -1, " \\p10\\\\a34\\");
+    }
+    else
+    {
+        if (i_SelMission != -1)
+        {
+            @o_PhotoText OBJ_TextInsert(i, -1, " \\p10\\ ");
+        }
+    }
+}
+@o_PhotoText OBJ_TextSetExt(i, 1441792 + 524288 + 16777216 + 22, "", av_PosPhotos[0]);
+length = @o_PhotoText OBJ_TextSizeGet(i, 0, -1).x + 0.05;
+@o_CadreAlbum OBJ_MorphProgSet(0, length);
+i = @o_PhotoText OBJ_TextEffectAdd(3, i, 0, -1);
+@o_PhotoText OBJ_TextEffectSeti(i, 300, 0xFFFFFF00);
+@o_PhotoText OBJ_TextEffectSeti(i, 301, 0xFFFFFF00);
+@o_PhotoText OBJ_TextEffectSeti(i, 302, -1);
+@o_PhotoText OBJ_TextEffectSeti(i, 303, -1);
+i = 1;
+if (i_SelMission == 4)
+{
+    i_Fric2Add = i_SelAnimalRecompense;
+    @o_PhotoText OBJ_TextSet(i, txt_ReportAnimals + i_SelAnimal);
+    @o_PhotoText OBJ_TextPageSet(i, 0, -1, 2, -1);
+}
+@o_PhotoText OBJ_TextSetExt(i, 1441792 + 21, "", av_PosPhotos[1]);
+i = 4;
+if (i_SelMission == 4)
+{
+    @o_PhotoText OBJ_TextSet(i, txt_Gen + 205);
+}
+else
+{
+    if (i_SelMission == 1)
+    {
+        @o_PhotoText OBJ_TextSet(i, txt_Gen + 206);
+    }
+    else
+    {
+        if (i_SelMission == 2)
+        {
+            @o_PhotoText OBJ_TextSet(i, txt_Gen + 207);
+        }
+        else
+        {
+            if (i_SelMission == -1)
+            {
+                if (i_PhotoType == 101)
+                {
+                    @o_PhotoText OBJ_TextSet(i, txt_Gen + 208);
+                }
+                else
+                {
+                    @o_PhotoText OBJ_TextSet(i, txt_Gen + 209);
+                }
+            }
+            else
+            {
+                if (i_SelMission == 0)
+                {
+                    @o_PhotoText OBJ_TextSetExt(i, 1376256 + 20, txt_Gen + 167, cvector(0.83, 0.84, 0));
+                }
+                else
+                {
+                    @o_PhotoText OBJ_TextSet(i, "");
+                }
+            }
+        }
+    }
+}
+@o_PhotoText OBJ_TextSetExt(i, 1441792 + 22, "", av_PosPhotos[i]);
+if (i_SelMission == 0)
+{
+    AI_Execute("INV_manager_MissionPhoto_Album");  // INV_manager_MissionPhoto_Album = 0x4901BB23
+}
+else
+{
+    OBJ_TextFlagSet(13, 1044);
+    i_Locked = 1;
+    i_Send_State = 0;
+}
+f_RepeatTime = 100000;
+i_Mode = 23;
+AI_TrackCurChangeNow("INV_manager_MissionPhoto_Loop");  // INV_manager_MissionPhoto_Loop = 0x4901B294

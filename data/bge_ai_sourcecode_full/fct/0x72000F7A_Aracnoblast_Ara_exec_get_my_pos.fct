@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_nearest_wp;
+
+to_nearest_wp = WAY_WPNearestOfOBJ(n_net, 128, 0, 0);
+i_my_pos_wp_index = 0;
+i_my_pos_wp_index = ARR_ObjSearch(ao_wp_tab[0], 60, to_nearest_wp);
+v_my_axe = @ao_wp_tab[i_my_pos_wp_index] OBJ_SightGet();
+f_me_to_wp_dist = MATH_VecDotProduct(OBJ_PosGet() - @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet(), v_my_axe);
+while (i_my_pos_wp_index && f_me_to_wp_dist < 0)
+{
+    i_my_pos_wp_index--;
+    v_my_axe = @ao_wp_tab[i_my_pos_wp_index] OBJ_SightGet();
+    f_me_to_wp_dist = MATH_VecDotProduct(OBJ_PosGet() - @ao_wp_tab[i_my_pos_wp_index] OBJ_PosGet(), v_my_axe);
+}
+i_link_capa = WAY_LinkCapaGet(n_net, ao_wp_tab[i_my_pos_wp_index], ao_wp_tab[i_my_pos_wp_index + 1]);

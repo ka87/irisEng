@@ -1,0 +1,96 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (ACT_HasActionKit())
+{
+    if (OBJ_CapaTest(1))
+    {
+        des_i_RT_flags = 0x80000000 + 65536;
+        if (OBJ_CapaTest(2))
+        {
+            des_f_RT_vitesse_de_rotation = 1;
+        }
+        else
+        {
+            des_f_RT_vitesse_de_rotation = 0.2;
+        }
+        des_o_acteur_suividesyeux = o_regard_capa;
+    }
+    else
+    {
+        if (i_regarde_si_talk && i_talk_propose)
+        {
+            des_i_RT_flags = 0x80000000 + 65536;
+            des_f_RT_vitesse_de_rotation = f_vitesse_je_regarde_Sally;
+            des_o_acteur_suividesyeux = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        }
+        else
+        {
+            if (f_dist_regard && OBJ_SqrDist("_PJ_Sally.gao") < f_dist_regard * f_dist_regard)  // _PJ_Sally.gao = 0x71003F5A
+            {
+                des_i_RT_flags = 0x80000000 + 65536;
+                des_f_RT_vitesse_de_rotation = f_vitesse_je_regarde_Sally;
+                des_o_acteur_suividesyeux = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+            }
+            else
+            {
+                if (o_perso_a_regarder)
+                {
+                    des_i_RT_flags = 0x80000000 + 65536;
+                    des_f_RT_vitesse_de_rotation = f_vitesse_je_regarde_Sally;
+                    des_o_acteur_suividesyeux = o_perso_a_regarder;
+                }
+                else
+                {
+                    if (ACT_CustomBitTest(8))
+                    {
+                        if (macro_regard_aleatoire_v_curr == cvector(0, 0, 0))
+                        {
+                            macro_regard_aleatoire_v_curr = OBJ_SightGet();
+                            macro_regard_aleatoire_v_targ = macro_regard_aleatoire_v_curr;
+                            macro_regard_aleatoire_i_cpt = 4;
+                        }
+                        if (MATH_VecDotProduct(macro_regard_aleatoire_v_curr, macro_regard_aleatoire_v_targ) > 0.999)
+                        {
+                            if (macro_regard_aleatoire_i_cpt <= 0)
+                            {
+                                macro_regard_aleatoire_i_cpt = 4;
+                                macro_regard_aleatoire_v_targ = OBJ_SightGet();
+                            }
+                            else
+                            {
+                                macro_regard_aleatoire_i_cpt--;
+                                macro_regard_aleatoire_v_targ = MATH_VecBlend(OBJ_SightGet(), OBJ_HorizonGet() * MATH_FloatSign(MATH_RandFloat(-1, 1)), MATH_RandFloat(0, 0.8));
+                                macro_regard_aleatoire_v_targ.z += MATH_RandFloat(-0.5, 0.8);
+                                MATH_VecSetNormalize(macro_regard_aleatoire_v_targ);
+                            }
+                            macro_regard_aleatoire_v_inte = MATH_VecNormalize(MATH_VecBlend(macro_regard_aleatoire_v_curr, macro_regard_aleatoire_v_targ, 0.5));
+                        }
+                        macro_regard_aleatoire_v_curr = MATH_VecNormalize(MATH_VecBlend(macro_regard_aleatoire_v_curr, macro_regard_aleatoire_v_targ, MATH_VecDotProduct(macro_regard_aleatoire_v_curr, macro_regard_aleatoire_v_inte) * TIME_GetDt() * 1.25));
+                        des_o_acteur_suividesyeux = OBJ_Me();
+                        des_i_RT_flags = 0x80000000 + 65536;
+                        des_v_hauteur_cible = macro_regard_aleatoire_v_curr;
+                    }
+                    else
+                    {
+                        des_o_acteur_suividesyeux = 0;
+                    }
+                }
+            }
+        }
+    }
+    if (i_ne_tourne_que_la_tete)
+    {
+        des_i_RT_flags |= 268435456;
+    }
+    if (i_custom_limit)
+    {
+        des_i_RT_flags |= 134217728;
+    }
+    if (i_regarder_dans_le_dos)
+    {
+        des_i_RT_flags &= ~0x80000000;
+    }
+    AI_Execute("JeTeParle_jtp_exec_regarde");  // JeTeParle_jtp_exec_regarde = 0x26000785
+}

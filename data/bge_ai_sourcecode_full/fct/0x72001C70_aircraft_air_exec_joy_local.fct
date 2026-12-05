@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef_braquage;
+float tf_dot_product;
+float tf_coef;
+
+if (i_flag_dont_turn)
+{
+    return;
+}
+if (!i_flag_ES && (!i_flag_mode_cine && (!des_i_mode && (!pri_f_joy_norm && f_throttle))))
+{
+    pri_f_joy_norm = 1;
+    pri_v_joy_dir = cvector(0, 1, 0);
+}
+if (!MATH_VecNull(pri_v_joy_dir))
+{
+    tf_dot_product = 1 - MATH_AbsFloat(MATH_VecDotProduct(cvector(0.0, 1.0, 0.0), pri_v_joy_dir));
+    if (!des_i_mode)
+    {
+        tf_dot_product *= pri_f_joy_norm;
+    }
+    else
+    {
+        if (des_i_mode == 4)
+        {
+            tf_dot_product = MATH_FloatMax(tf_dot_product, f_min_rotation_factor);
+        }
+    }
+    tf_dot_product *= MATH_FloatSign(MATH_VecDotProduct(cvector(-1.0, 0.0, 0.0), pri_v_joy_dir));
+    if (i_flag_freine)
+    {
+        tf_coef_braquage = 7.0;
+    }
+    else
+    {
+        if (i_flag_dash && @"univers.oin" world_ID == 90)  // univers.oin = 0x71003FF9
+        {
+            tf_coef_braquage = f_coef_braquage * 0.2;
+        }
+        else
+        {
+            tf_coef_braquage = f_coef_braquage;
+        }
+    }
+    tf_coef = 4.0 / f_DT_modifier;
+    if (@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128))  // _PJ_Camera_Speciale.gao = 0x9E0007E2; _PJ_Camera_Speciale.gao = 0x9E0007E2
+    {
+        tf_coef *= MATH_FloatLimit(@"_PJ_Camera_Speciale.gao" f_focal_curr, 0.2, 2.0) * 0.5;  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    }
+    f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, tf_dot_product * tf_coef_braquage, tf_coef * TIME_GetDt());
+}
+else
+{
+    f_engine_rotspeed = MATH_FloatBlend(f_engine_rotspeed, 0.0, 6.0 * TIME_GetDt());
+}

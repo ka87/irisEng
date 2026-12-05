@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+private int des_i_auto = 1;  // flags 0x0005
+private int des_i_vala_allowed = 1;  // flags 0x000B
+save private float des_f_vala_distmax = 6.0;
+save private float des_f_time_on = 0.10000000149011612;  // flags 0x0017
+save private int des_i_interdire_en_fight = 1;  // flags 0x001D
+reinit private float des_f_agit_distmax = 0.800000011920929;  // flags 0x0023
+reinit private float des_f_vala_angle = 90.0;  // flags 0x0029
+reinit private int des_i_action_type_peyj = 13;  // flags 0x002F
+save reinit private int i_prio_action = 1;  // flags 0x0035
+save reinit private object des_o_actor_who_allow_it = "WP_Shuttle_etage1.gao";  // flags 0x003B; WP_Shuttle_etage1.gao = 0x02000650
+saveal private int des_i_action_type_mili = 13;  // flags 0x0041
+saveal private object des_o_ascenseur = "OBJ_Shuttle.gao";  // flags 0x0047; OBJ_Shuttle.gao = 0x02000649
+object o_vala_visee = "OBJ_Shuttle_Interrupteur_Ext.gao";  // OBJ_Shuttle_Interrupteur_Ext.gao = 0x0200064E

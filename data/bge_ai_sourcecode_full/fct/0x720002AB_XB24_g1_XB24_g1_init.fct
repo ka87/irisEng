@@ -1,0 +1,131 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_action_num;
+int ti_XB24_est_mort;
+
+AI_PrioritySet(128);
+if (!des_o_BV_zone)
+{
+    DBG_Error("Le XB n'a pas de zone de fight...");
+}
+if (!des_o_BV_detection)
+{
+    des_o_BV_detection = des_o_BV_zone;
+}
+BGE_PC_Robot_Compute();
+if (des_SF_death > 0)
+{
+    ti_XB24_est_mort = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_death);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_XB24_est_mort = 0;
+}
+if (ti_XB24_est_mort)
+{
+    if (des_o_Object)
+    {
+        @des_o_Object OBJ_FlagInactiveSet(0);
+    }
+    OBJ_Destroy();
+}
+if (des_o_Object && !BGE_PC_Robot_Check(@"univers.oin" world_ID))  // univers.oin = 0x71003FF9
+{
+    des_o_Object = 0;
+}
+des_i_FM_max = MATH_FloatMin(des_i_FM_max, 2);
+des_f_degat_roulade = 10;
+des_f_degat_baffe = 20;
+des_f_degat_explosion = 20;
+des_f_degat_rouge = 20;
+local_int_8 = OBJ_Me().des_flags;
+local_int_8 &= ~0xFFFFF000;
+local_int_8 |= 0;
+OBJ_Me().des_flags = local_int_8;
+v_way_speed = v_way_speed;
+OBJ_Me().des_flags = 64;
+OBJ_Me().des_object1 = 0;
+OBJ_Me().des_float1 = 0;
+OBJ_Me().des_float2 = 1.0;
+OBJ_Me().des_text1 = TEXT_Get(0xD00028B6, 65);
+if (des_o_Object)
+{
+    @des_o_Object OBJ_FlagInactiveSet(1);
+    WOR_CheckSetOrder(OBJ_Me(), des_o_Object);
+    GFX_Halo_Object = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_Object, 4, 1);
+    GFX_MaterialSet(GFX_Halo_Object, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_Object, 21002, 0);
+}
+COL_LODSet(1, 1);
+OBJ_ZoomSet(0.5);
+BV_MinSet(cvector(-1, -1, -1));
+BV_MaxSet(cvector(1, 1, 2));
+DYN_On();
+DYN_FlagsSet(4 + 4096 + 131072 + 0x80000000, 0);
+DYN_GravitySet(cvector(0, 0, -20));
+DYN_ReboundSet(0);
+OBJ_FlagsControlSet(0, 16777216);
+OBJ_FlagsTypeSet(2, 0);
+OBJ_CapaSet(1, 0);
+COL_CrossableSet(16 + 32, 2 + 64 + 128);
+o_head = ANI_CanalObjectGet(0);
+o_body = ANI_CanalObjectGet(1);
+o_interieur = ANI_CanalObjectGet(16);
+o_verin_1 = ANI_CanalObjectGet(17);
+o_verin_2 = ANI_CanalObjectGet(18);
+o_ombre = ANI_CanalObjectGet(19);
+@o_interieur OBJ_FlagInvisibleSet(1);
+@o_verin_1 OBJ_FlagInvisibleSet(1);
+@o_verin_2 OBJ_FlagInvisibleSet(1);
+f_way_blendrotate = 0.1;
+des_f_fight_distance *= des_f_fight_distance;
+des_f_dist_super_action *= des_f_dist_super_action;
+v_horizontal_sight = OBJ_SightGet();
+v_head_sight = v_horizontal_sight;
+i_current_mode = -1;
+XMEN_OnOff(0, 0);
+des_resistance = nbr_de_cran;
+if (des_resistance == 0)
+{
+    f_Energie_courante = 60;
+    f_Energie_max = f_Energie_courante;
+}
+else
+{
+    f_Energie_courante = des_resistance * 20;
+    f_Energie_max = f_Energie_courante;
+}
+i_way_etage_dest = 0;
+i_flag_reset = 0;
+o_me = OBJ_Me();
+AI_CBAdd(OBJ_Me(), 3, "XB24_g1_XB24_g1_exec_head_sight_set");   // XB24_g1_XB24_g1_exec_head_sight_set = 0x72000580
+AI_CBAdd(OBJ_Me(), 2, "XB24_g1_XB24_g1_exec_afterrec");   // XB24_g1_XB24_g1_exec_afterrec = 0x7200272C
+AI_TrackChange(1, "XB24_g1_XB24_g1_reflex");   // XB24_g1_XB24_g1_reflex = 0x720002AC
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    if (m_msg.msg_id == 43)
+    {
+        des_SF_reprogrammation = m_msg.msg_int1 + 1500;
+        i_flag_explosion_instantanee = m_msg.msg_int2;
+        des_f_clignoting_delay = m_msg.msg_float1;
+        ti_action_num = m_msg.msg_float2;
+        if (ti_action_num)
+        {
+            ACT_ActionSet(ti_action_num);
+        }
+        if (i_flag_explosion_instantanee)
+        {
+            AI_TrackCurChangeNow("XB24_g1_XB24_g1_mode_explosion");   // XB24_g1_XB24_g1_mode_explosion = 0x7200036D
+        }
+        else
+        {
+            AI_TrackCurChangeNow("XB24_g1_XB24_g1_mode_before_explosion");   // XB24_g1_XB24_g1_mode_before_explosion = 0x72002683
+        }
+    }
+    m_msg = MSG_Get();
+}
+AI_TrackCurChangeNow("XB24_g1_XB24_g1_mode_garde");   // XB24_g1_XB24_g1_mode_garde = 0x720002B3

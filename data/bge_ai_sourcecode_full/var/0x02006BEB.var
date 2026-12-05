@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private object a_activer_a_louverture1 = "LD_F_OBJ_Nitro_00.gao";  // flags 0x0065; LD_F_OBJ_Nitro_00.gao = 0x02006C3D
+saveal reinit int switch_SF_reste_ouverte = 3355;  // flags 0x006E
+object a_activer_a_louverture2 = "LD_F_OBJ_Nitro_01.gao";  // flags 0x6F73; LD_F_OBJ_Nitro_01.gao = 0x02006C40
+object a_activer_a_louverture3 = "LD_F_OBJ_AP_Bonus.gao";  // flags 0x7500; LD_F_OBJ_AP_Bonus.gao = 0x10008120
+object switch_condition_ouverture = "LD_F_OBJ_armoire_Switch.gao";  // LD_F_OBJ_armoire_Switch.gao = 0x02006BEA

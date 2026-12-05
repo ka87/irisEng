@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_look_photo;
+int ti_id_req;
+
+ti_id_req = SND_Request(0, 128);
+@"_PJ_Sally.gao" SND_Play(ti_id_req);  // _PJ_Sally.gao = 0x71003F5A
+to_look_photo = @"INV_manager.gao" o_Photo;  // INV_manager.gao = 0x4900FDB4
+@to_look_photo OBJ_FlagInvisibleSet(1);
+@to_look_photo g_int_0 = 0;

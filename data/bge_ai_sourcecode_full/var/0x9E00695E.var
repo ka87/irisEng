@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_chain_script = "PNJ_Sauterelle_Script4.gao";  // PNJ_Sauterelle_Script4.gao = 0x9E006963
+optim int i_script_indice = 2;
+int i_active_actor_on_init = 1;
+object Actors[30] = ("PNJ_Sauterelle1.gao", "PNJ_Sauterelle2.gao", "PNJ_Sauterelle3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Sauterelle1.gao = 0x9E00693D; PNJ_Sauterelle2.gao = 0x9E006948; PNJ_Sauterelle3.gao = 0x9E00694D

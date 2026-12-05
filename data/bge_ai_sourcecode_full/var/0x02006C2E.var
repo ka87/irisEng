@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+vector des_v_sight = cvector(0.0, 0.0, 0.1);  // flags 0x3FE6
+int des_i_mode = 1;
+int des_ai_special_flags_off[5] = (3393, 3394, 0, 0, 0);
+int des_ai_special_flags[5] = (3343, 0, 0, 0, 0);
+object des_o_actor_sight = "LD_A_CAM_Armoire_tgt.gao";  // LD_A_CAM_Armoire_tgt.gao = 0x02006C31
+int des_i_auto_desactive = 1;
+int des_i_axis_sens;
+int des_i_cut_enter = 1;

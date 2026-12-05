@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_actor_material)
+{
+    des_o_actor_material = OBJ_Me();
+}
+if (des_i_method == 1)
+{
+    if (!des_c_start_color)
+    {
+        des_c_start_color = MAT_ConstantGet(des_i_No_Mat);
+    }
+}
+else
+{
+    if (!des_i_method)
+    {
+        if (!des_c_start_color)
+        {
+            des_c_start_color = MAT_DiffuseGet(des_i_No_Mat);
+        }
+    }
+}
+if (des_i_typeeffet == 1)
+{
+    des_f_duree = 1.0 / des_f_duree;
+    AI_TrackCurChangeNow("Material_modificator_Matmod_Flash_wait");  // Material_modificator_Matmod_Flash_wait = 0x3500B965
+}
+else
+{
+    if (des_i_typeeffet == 2)
+    {
+        des_f_duree = 1.0 / des_f_duree;
+        AI_TrackCurChangeNow("Material_modificator_Matmod_Flash_wait");
+    }
+    else
+    {
+        if (des_i_typeeffet == 3)
+        {
+            des_f_duree = 1.0 / des_f_duree;
+            AI_TrackCurChangeNow("Material_modificator_Matmod_Flash_wait");
+        }
+        else
+        {
+            des_f_duree = 1.0 / des_f_duree;
+            if (des_f_duree_Off)
+            {
+                des_f_duree_Off = 1.0 / des_f_duree_Off;
+            }
+            else
+            {
+                des_f_duree_Off = 1000.0;
+            }
+            AI_TrackCurChangeNow("Material_modificator_Matmod_Fade_wait");  // Material_modificator_Matmod_Fade_wait = 0x3500B85B
+        }
+    }
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_last_pos = OBJ_PosGet();
+COL_ColSetActivationSet(1, 0);
+if (des_o_snap_actor)
+{
+    AI_PrioritySet(@des_o_snap_actor AI_PriorityGet() + 1);
+}
+AI_CBAdd(OBJ_Me(), 2, "SFX_Trace_SFX_Trace_exec_afterrec");  // SFX_Trace_SFX_Trace_exec_afterrec = 0x72002F12
+AI_TrackCurStop();

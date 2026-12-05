@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+int ti_index;
+vector tv_pos;
+vector tv_axe;
+
+if (!des_torpille || i_flag_secto)
+{
+    return;
+}
+if (f_time_porte_hs)
+{
+    return;
+}
+to_main_actor = AI_MainActorGet(0);
+if (to_main_actor == @"univers.oin" Perso_ID_actor[10] && !@to_main_actor OBJ_CapaTest(32))  // univers.oin = 0x71003FF9
+{
+    if (TIME_Elapsed(f_time_shoot, 2.0))
+    {
+        ti_index = ARR_ObjSearch(ao_target[0], 1, 0);
+        if (ti_index != -1)
+        {
+            f_time_shoot = TIME_Get();
+            tv_axe = @to_main_actor OBJ_PosGet() - OBJ_PosGet();
+            MATH_VecSetHorzNormalize(tv_axe);
+            tv_axe = MATH_VecCrossProduct(tv_axe, cvector(0, 0, 1));
+            if (MATH_Modulo(ti_index, 2))
+            {
+                tv_axe *= -1.0;
+            }
+            tv_pos = OBJ_PosGet();
+            tv_pos += OBJ_BankingGet() * 5.0;
+            tv_pos += tv_axe * 35.0;
+            ao_target[ti_index] = @des_torpille OBJ_Duplicate(tv_pos);
+            OBJ_RegisterKill(ao_target[ti_index], ao_target[ti_index]);
+            @ao_target[ti_index] OBJ_BankingGeneralSet(tv_axe, cvector(0, 0, 1));
+            m_msg.msg_id = 49;
+            m_msg.msg_sender = OBJ_Me();
+            m_msg.msg_gao = 0;
+            m_msg.msg_int1 = 0;
+            m_msg.msg_int2 = 0;
+            m_msg.msg_float1 = 0.0;
+            m_msg.msg_float2 = 0.0;
+            m_msg.msg_vec1 = tv_axe * 100.0;
+            m_msg.msg_vec2 = cvector(0, 0, 0);
+            @ao_target[ti_index] MSG_Send(m_msg);
+        }
+    }
+}

@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 5 1 2 3 4 7 6
+
+private float f_transparency = 1.0;
+private int i_after;
+private float old_factor;
+private int old_color;
+private int i_wait;
+private float f_wait_app;
+int des_i_sf_jesuis_plus_la;
+
+function track0 = "SFX_Dome_Hyllis_sdh_init";  // SFX_Dome_Hyllis_sdh_init = 0x3D002E06

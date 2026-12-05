@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_dir;
+int ti_val;
+int ti_i;
+object to_enterprise;
+object to_trappe;
+object to_plaque;
+
+TIME_Wait(0.1);
+if (des_SF_inactif > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_inactif);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+to_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+if (to_enterprise && @to_enterprise OBJ_FlagsIdentityTest(4))
+{
+    DYN_On();
+    DYN_FlagsSet(1835008 + 32768 + 16777216, 0);
+    AI_PrioritySet(@to_enterprise AI_PriorityGet() + 1);
+    OBJ_FlagsIdentitySet(32768, 0);
+    f_sqr_dist_min = des_f_dist_min * des_f_dist_min;
+    f_sqr_dist_max = des_f_dist_max * des_f_dist_max;
+    f_energie = des_f_my_nrj;
+    COL_ColSetActivationSet(2, 1);
+    COL_ColMapActivationSet(-1, 0);
+    COL_PrioritySet(100);
+    to_trappe = ANI_CanalObjectGet(18);
+    @to_trappe OBJ_PosSet(@to_trappe OBJ_PosGet() + (OBJ_BankingGet() * 5));
+    @to_trappe OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+    @des_o_bouclier OBJ_FlagsIdentitySet(32768, 0);
+    f_zoom = des_f_rayon / 0.75;
+    for (ti_i = 0; ti_i < des_i_nb; ti_i++)
+    {
+        tv_dir = MATH_VecRotate(OBJ_SightGet(), OBJ_BankingGet(), ti_i * (6.283185 / des_i_nb));  // gold's constant; 2*pi rounded, not the nearest float
+        des_o_obj[ti_i] = @des_porte_fragment OBJ_Duplicate(OBJ_PosGet());
+        @des_o_obj[ti_i] OBJ_ZoomSet(f_zoom);
+        @des_o_obj[ti_i] OBJ_PosSet(OBJ_PosGet() + (tv_dir * des_f_rayon));
+        @des_o_obj[ti_i] OBJ_BankingGeneralSet(tv_dir, OBJ_BankingGet());
+    }
+    for (ti_i = 0; ti_i < des_i_modules_nb; ti_i++)
+    {
+        GFX_lightning[ti_i] = -1;
+        f_modules_nrj[ti_i] = des_f_modules_nrj;
+        @des_o_modules[ti_i] OBJ_FlagsIdentitySet(64, 4194304);
+        to_plaque = ANI_CanalObjectGet(9 + ti_i);
+        @des_o_modules[ti_i] OBJ_PosSet(@to_plaque OBJ_PosGet());
+        av_modules_offset[ti_i] = MATH_VecGlobalToLocal(@des_o_modules[ti_i] OBJ_PosGet() - OBJ_PosGet());
+        i_modules_halos[ti_i] = GFX_Add(21);
+        GFX_FlagSet(i_modules_halos[ti_i], 4, 1);
+        GFX_MaterialSet(i_modules_halos[ti_i], "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(i_modules_halos[ti_i], 21002, 20);
+        GFX_Seti(i_modules_halos[ti_i], 21103, 1);
+        GFX_Setf(i_modules_halos[ti_i], 21000, 50);
+    }
+    AI_CBAdd(OBJ_Me(), 2, "Garde_Satellite_GardeS_mode_wait");  // Garde_Satellite_GardeS_mode_wait = 0x72002A16
+    AI_TrackCurChangeNow("Garde_Satellite_GardeS_reflex");  // Garde_Satellite_GardeS_reflex = 0x72002A15
+}

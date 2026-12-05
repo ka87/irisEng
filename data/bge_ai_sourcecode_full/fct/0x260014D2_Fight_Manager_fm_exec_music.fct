@@ -1,0 +1,113 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_now;
+int ti_last;
+int ti_play;
+float tf_bpm;
+int ti_cbits;
+int ti_a_terre;
+int ti_ind;
+int ti_piste0;
+object to_musique_en_cours;
+
+if (!i_use_music_fight_manager || o_musique_fight == "_PJ_Sally.gao" || !o_musique_fight)  // _PJ_Sally.gao = 0x71003F5A
+{
+    return;
+}
+ti_piste0 = @o_musique_fight_play SND_MdFInstanceGet(0);
+if (i_Evil_NbActor)
+{
+    f_time_play = TIME_Get();
+}
+if (!i_Evil_NbActor && SND_IsPlaying(ti_piste0) && (f_time_play && TIME_Elapsed(f_time_play, 1.0)))
+{
+    SND_EnableMute(10, 0);
+    @o_musique_fight_play SND_MdFStop(0);
+    if (OBJ_CapaTest(2))
+    {
+        @o_musique_fight_play SND_MdFPlay(4);
+        @o_musique_fight_play SND_MdFStop(1);
+    }
+    else
+    {
+        @o_musique_fight_play SND_MdFPlay(4);
+        @o_musique_fight_play SND_MdFStop(1);
+    }
+    OBJ_CapaSet(0, 2);
+}
+if (i_Evil_NbActor && !SND_IsPlaying(ti_piste0) && !OBJ_CapaTest(4))
+{
+    o_musique_fight_play = o_musique_fight;
+    SND_SetUpMute(10, 0.2, 1.0);
+    SND_EnableMute(10, 1);
+    @o_musique_fight_play SND_MdFPlay(0);
+    local_int_24 = @o_musique_fight_play SND_MdFInstanceGet(0);
+    if (local_int_24 != -1)
+    {
+        @"GST_Global.gao" f_snd_mm_volume_cur[0] = 0.0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" f_snd_mm_volume_ref[0] = SND_VolGet(local_int_24);  // GST_Global.gao = 0x710047BC
+        SND_VolSet(local_int_24, 0.0);
+        @"GST_Global.gao" i_snd_mm_instance[0] = local_int_24;  // GST_Global.gao = 0x710047BC
+    }
+    @"GST_Global.gao" f_snd_mm_volume_tgt[0] = 1.0;  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" f_snd_mm_vitessefade[0] = 8.0;  // GST_Global.gao = 0x710047BC
+    f_time_start_fight_A = TIME_Get();
+    if (!@o_musique_fight_play OBJ_CapaTest(1))
+    {
+        @o_musique_fight_play SND_MdFPlay(1);
+        local_int_24 = @o_musique_fight_play SND_MdFInstanceGet(1);
+        if (local_int_24 != -1)
+        {
+            @"GST_Global.gao" f_snd_mm_volume_cur[1] = 0.0;  // GST_Global.gao = 0x710047BC
+            @"GST_Global.gao" f_snd_mm_volume_ref[1] = SND_VolGet(local_int_24);  // GST_Global.gao = 0x710047BC
+            SND_VolSet(local_int_24, 0.0);
+            @"GST_Global.gao" i_snd_mm_instance[1] = local_int_24;  // GST_Global.gao = 0x710047BC
+        }
+    }
+    f_time = TIME_Get();
+}
+if (!@o_musique_fight_play OBJ_CapaTest(1))
+{
+    ti_a_terre = 0;
+    ti_ind = 0;
+    while (ti_ind < 12)
+    {
+        if (ao_Good_Actor[ti_ind] && ao_Good_Actor[ti_ind].des_flags & 268435456)
+        {
+            ti_a_terre = 1;
+            break;
+        }
+        ti_ind++;
+    }
+    if (ti_a_terre && !i_a_terre_old)
+    {
+        f_time_start_fight_B = TIME_Get();
+    }
+    i_a_terre_old = ti_a_terre;
+    if (ti_a_terre)
+    {
+        if (1)
+        {
+            if (f_time_start_fight_B)
+            {
+                if (TIME_Elapsed(f_time_start_fight_B, 1.0))
+                {
+                    @"GST_Global.gao" f_snd_mm_volume_tgt[1] = 1.0;  // GST_Global.gao = 0x710047BC
+                    @"GST_Global.gao" f_snd_mm_vitessefade[1] = 0.035;  // GST_Global.gao = 0x710047BC
+                }
+                else
+                {
+                    @"GST_Global.gao" f_snd_mm_volume_tgt[1] = 0.7;  // GST_Global.gao = 0x710047BC
+                    @"GST_Global.gao" f_snd_mm_vitessefade[1] = 2.0;  // GST_Global.gao = 0x710047BC
+                }
+            }
+        }
+    }
+    else
+    {
+        @"GST_Global.gao" f_snd_mm_volume_tgt[1] = 0.0;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" f_snd_mm_vitessefade[1] = 2.0;  // GST_Global.gao = 0x710047BC
+    }
+}

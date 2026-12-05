@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    if (o_wp_1_colmap)
+    {
+        if (des_WP_1_entree)
+        {
+            @o_wp_1_colmap COL_ColMapActivationSet(0, -1);
+        }
+        else
+        {
+            @o_wp_1_colmap COL_ColMapActivationSet(-1, 0);
+        }
+    }
+    if (o_wp_2_colmap)
+    {
+        if (des_WP_2_entree)
+        {
+            @o_wp_2_colmap COL_ColMapActivationSet(0, -1);
+        }
+        else
+        {
+            @o_wp_2_colmap COL_ColMapActivationSet(-1, 0);
+        }
+    }
+}
+if (des_WP_1_entree && @"_PJ_Sally.gao" COL_Pivot_BVCollide(o_wp_1))  // _PJ_Sally.gao = 0x71003F5A
+{
+    o_start_wp = o_wp_1;
+    o_dest_wp = o_wp_2;
+    o_wp_sortie = o_wp_2_sortie_sally;
+    o_colmap_wp = o_wp_2_colmap;
+    i_flag_force_sortie = des_wp_2_sortie_auto;
+    i_mode_test_sortie = des_wp_2_mode_sortie;
+    AI_TrackCurChangeNow("Ascenseur_Nazh_Asc_Nazh_mode_transfert_sally");  // Ascenseur_Nazh_Asc_Nazh_mode_transfert_sally = 0x7200381C
+}
+if (des_WP_2_entree && @"_PJ_Sally.gao" COL_Pivot_BVCollide(o_wp_2))  // _PJ_Sally.gao = 0x71003F5A
+{
+    o_start_wp = o_wp_2;
+    o_dest_wp = o_wp_1;
+    o_wp_sortie = o_wp_1_sortie_sally;
+    o_colmap_wp = o_wp_1_colmap;
+    i_flag_force_sortie = des_wp_1_sortie_auto;
+    i_mode_test_sortie = des_wp_1_mode_sortie;
+    AI_TrackCurChangeNow("Ascenseur_Nazh_Asc_Nazh_mode_transfert_sally");  // Ascenseur_Nazh_Asc_Nazh_mode_transfert_sally = 0x7200381C
+}

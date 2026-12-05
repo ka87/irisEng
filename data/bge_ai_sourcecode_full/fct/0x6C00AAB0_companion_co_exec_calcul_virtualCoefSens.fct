@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_axe;
+vector tv_pos;
+vector tv_ref;
+vector tv_sens;
+vector tv_dir;
+float tf_dt;
+float tf_coef;
+
+tv_ref = pop();
+tv_axe = pop();
+tf_dt = TIME_GetDt();
+tv_pos = OBJ_PosGet() + (DYN_SpeedGetVector() * tf_dt);
+tv_pos = MATH_ProjPointLine(tv_pos, tv_ref, tv_axe);
+tv_dir = tv_ref - tv_pos;
+tv_dir.z = 0;
+tv_sens = tv_axe - tv_pos;
+tv_sens.z = 0;
+tf_coef = MATH_VecDotProduct(tv_dir, tv_sens);
+push(tf_coef);

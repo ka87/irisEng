@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_laser = "SFX_laser_roberto_matrix.gao";  // SFX_laser_roberto_matrix.gao = 0xC1011276
+object des_cine_pilote = "Cine_Kehck.gao";  // flags 0x3F80; Cine_Kehck.gao = 0x3500E1EC
+float des_sally_min_dist = 6.0;
+object des_wp_of_net = "NET_grober_29.gao";  // flags 0x3F40; NET_grober_29.gao = 0xC1011416
+object des_pilote = "PNJ_Roberto.gao";  // PNJ_Roberto.gao = 0x3500E208

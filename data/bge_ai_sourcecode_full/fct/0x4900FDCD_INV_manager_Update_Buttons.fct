@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_x;
+
+if (i_Technology == -1 && i_MenuHistNb == 1)
+{
+    i_Bt[0] = -1;
+    OBJ_TextFlagSet(13, 1024 | 16 | 4);
+}
+else
+{
+    OBJ_TextFlagSet(13, 20);
+    OBJ_TextPivotSet(13, cvector(0.05, 0.840000033, 0));
+}
+if (i_CurPos == -1)
+{
+    return;
+}
+if (i_Mode == 4 && i_CurCase != 3)
+{
+    AI_Execute("INV_manager_Buttons_Give");  // INV_manager_Buttons_Give = 0x49019BC9
+}
+else
+{
+    if (i_CurCase != -1 && i_CurCase != 1000)
+    {
+        if (i_CurCase == 14 || i_CurCase == 15 || i_CurCase == 3)
+        {
+            AI_Execute("INV_manager_Buttons_Next");  // INV_manager_Buttons_Next = 0x4900FFF6
+        }
+        else
+        {
+            if (i_CurCase < 3)
+            {
+                AI_Execute("INV_manager_Buttons_Select");  // INV_manager_Buttons_Select = 0x4900FE1A
+                ti_x = MATH_Modulo(i_CurCase + i_PersoOffset, i_PersoNumber);
+                if (i_SelPerso == i_PersoId[ti_x])
+                {
+                    if (ai_MenuHist[0] == i_SelPerso)
+                    {
+                        if (i_MenuHistNb == 1)
+                        {
+                            i_Bt[0] = -1;
+                            if (i_SelPerso == 10 || i_SelPerso == 9)
+                            {
+                                i_Bt[1] = 16;
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (i_CurCase < 7)
+                {
+                    AI_Execute("INV_manager_Buttons_Open");  // INV_manager_Buttons_Open = 0x4901A410
+                    if (OBJ_TextFlagGet(i_CurCase - 1) & 1024)
+                    {
+                        i_Bt[0] = -1;
+                    }
+                }
+                else
+                {
+                    i_MenuSel = i_CurCase + i_MenuFirst - 7;
+                    AI_Execute(fct_Buttons);
+                }
+            }
+        }
+    }
+}

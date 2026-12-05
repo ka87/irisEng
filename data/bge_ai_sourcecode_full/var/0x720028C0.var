@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+private int des_desactive_ma_colmap = 1;  // flags 0x0087
+save private int des_o_SF = 2760;  // flags 0x009F
+save reinit private float des_f_max_verin_length = 7.5;  // flags 0x00BB
+saveal object des_o_verin_fils = "LD_OBJ_verin_plonj_5_1.gao";  // flags 0x00D6; LD_OBJ_verin_plonj_5_1.gao = 0xD9006D5E
+saveal object des_o_verin_pere = "LD_OBJ_verin_base_5_1.gao";  // flags 0x00DC; LD_OBJ_verin_base_5_1.gao = 0xD9006D5D
+saveal reinit private object des_colmap = "Colmap_Passerelle_Tombe.gao";  // flags 0x00F9; Colmap_Passerelle_Tombe.gao = 0x26003220
+save optim object des_o_axe = "LD_OBJ_verin_axe_5_1.gao";  // LD_OBJ_verin_axe_5_1.gao = 0xD9006D5F
+reinit private optim float des_f_start_speed = -0.800000011920929;  // flags 0x012B
+save reinit private optim float des_f_gravity = -50.0;
+saveal optim object des_o_wp_limit_pont = "WP_Pont_limite.gao";  // flags 0x014C; WP_Pont_limite.gao = 0x720028C2
+object des_colmap_a_desactiver_si_to = "Colmap_Passerelle_Pas_Tombe.gao";  // Colmap_Passerelle_Pas_Tombe.gao = 0x2600321C

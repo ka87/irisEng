@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 10 && tm_msg.msg_float1 < 0 || tm_msg.msg_id == 20)
+{
+    m_dialogue = tm_msg;
+}

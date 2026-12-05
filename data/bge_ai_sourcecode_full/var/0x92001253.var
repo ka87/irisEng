@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object decor = "DEC_11_05_Salle_Garde01.gao";  // DEC_11_05_Salle_Garde01.gao = 0x4A0011AF

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_temp;
+
+tf_temp = MATH_VecNorm(@"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+if (tf_temp < 15)
+{
+    if (@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128))  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    {
+        v_pos_plat = OBJ_PosGet();
+        o_destwp = des_o_wp1;
+        v_speed_go = MATH_VecNormalize(@o_destwp OBJ_PosGet() - OBJ_PosGet());
+        v_speed_go *= 5;
+        v_speed_go.z = 20;
+        v_speed = v_speed_go;
+        AI_TrackCurChangeNow("AR_toota_AR_gowp");  // AR_toota_AR_gowp = 0x3D00168A
+    }
+}

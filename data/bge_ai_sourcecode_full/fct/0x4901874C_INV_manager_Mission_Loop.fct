@@ -1,0 +1,277 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int sfmissionfinished;
+int leftTriggered;
+int rightTriggered;
+int i_Reward;
+float x;
+float blend;
+
+IO_SetControlSubmode(5);
+if (MAT_ProGeti(@o_Photo MAT_ProGet(0, 0), 0) && i_SelPhoto < 1000)
+{
+    @o_Photo MAT_ConstantSet(COLOR_White(), 0);
+}
+else
+{
+    @o_Photo MAT_ConstantSet(0, 0);
+}
+if (i_PhotoNumber == i_PhotoMaxNumber && i_SelMission == 4)
+{
+    if (i_Send_State == -1)
+    {
+        OBJ_TextFlagSet(13, 1044);
+        if (i_SelAnimalCollect != 7)
+        {
+            @o_PhotoText OBJ_TextSet(1, "");
+        }
+        i_Send_State = 1;
+        return;
+    }
+    if (i_Send_State > 0)
+    {
+        AI_Execute("INV_manager_Mission_DisplayAnimalReward");  // INV_manager_Mission_DisplayAnimalReward = 0x4901E95B
+        if (i_Send_State == 0)
+        {
+            @o_PhotoText OBJ_TextFlagSet(3, 22);
+            if (i_SelAnimalCollect == 0)
+            {
+                OBJ_TextFlagSet(13, 20);
+                OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+                i_Locked = 0;
+            }
+        }
+        return;
+    }
+    AI_Execute("INV_manager_Move_3DObject");  // INV_manager_Move_3DObject = 0x4900FEC6
+    if (IO_ButtonJustPressed(0))
+    {
+        if (i_SelAnimalCollect == 0)
+        {
+            i_AskExit = 1;
+        }
+        else
+        {
+            if (i_SelAnimalCollect == 6)
+            {
+                i_SelObject = 27;
+                i_Mode = 2;
+                i_SubMode = 2;
+                @"univers.oin" objet_valeur1[27] = 5;  // univers.oin = 0x71003FF9
+                @"univers.oin" mdisk_possessionflags |= 32;  // univers.oin = 0x71003FF9
+                AI_Execute("INV_manager_Mission_Exit");  // INV_manager_Mission_Exit = 0x4901874B
+            }
+            else
+            {
+                i_SelObject = 45;
+                i_Mode = 2;
+                i_SubMode = 2;
+                if (i_SelAnimalCollect == 1)
+                {
+                    @"univers.oin" objet_valeur1[45] = 4;  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    if (i_SelAnimalCollect == 2)
+                    {
+                        @"univers.oin" objet_valeur1[45] = 7;  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        if (i_SelAnimalCollect == 3)
+                        {
+                            @"univers.oin" objet_valeur1[45] = 11;  // univers.oin = 0x71003FF9
+                        }
+                        else
+                        {
+                            if (i_SelAnimalCollect == 4)
+                            {
+                                @"univers.oin" objet_valeur1[45] = 17;  // univers.oin = 0x71003FF9
+                            }
+                            else
+                            {
+                                @"univers.oin" objet_valeur1[45] = 25;  // univers.oin = 0x71003FF9
+                            }
+                        }
+                    }
+                }
+                AI_Execute("INV_manager_Mission_Exit");  // INV_manager_Mission_Exit = 0x4901874B
+            }
+        }
+    }
+}
+else
+{
+    if (1583 + i_SelAnimalCollect > 0)
+    {
+        sfmissionfinished = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1583 + i_SelAnimalCollect);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        sfmissionfinished = 0;
+    }
+    if (!sfmissionfinished)
+    {
+        if (i_PhotoNumber == i_PhotoMaxNumber)
+        {
+            if (i_Send_State == -1)
+            {
+                OBJ_TextFlagSet(13, 1044);
+                @o_PhotoText OBJ_TextFlagSet(3, 22);
+                i_Send_State = 0;
+            }
+        }
+    }
+    if (o_RewardCurObject != 0)
+    {
+        local_vector_1C = IO_JoyGetMove1();
+        x = MATH_VecNorm(local_vector_1C);
+        if (x > 0.5)
+        {
+            v_RewardRotateAxis = cvector(local_vector_1C.y, 0, -local_vector_1C.x);
+            f_RewardRotateSpeed = (x - 0.5) / 10 + 0.01;
+        }
+        @o_RewardCurObject OBJ_RotateAroundVec(v_RewardRotateAxis, -f_RewardRotateSpeed);
+    }
+    if (i_Send_State > 0)
+    {
+        i_Send_State--;
+        if (i_Send_State == 0)
+        {
+            @o_Photo MAT_ConstantSet(COLOR_White(), 0);
+        }
+    }
+    if (i_SubMode == 0)
+    {
+        x = IO_JoyGetMove().x;
+        blend = MATH_AbsFloat(x);
+        if (blend < 0.4)
+        {
+            f_Timer = 0;
+        }
+        else
+        {
+            if (f_Timer <= 0)
+            {
+                f_Timer = 0.3;
+                if (i_SelPhoto >= 1000)
+                {
+                    i = i_SelPhoto - 1000;
+                }
+                else
+                {
+                    i = i_SelPhoto - i_PhotoFirst;
+                }
+                i += MATH_FloatSign(x);
+                if (i > i_PhotoMaxNumber)
+                {
+                    i = 0;
+                }
+                if (i < 0)
+                {
+                    i = i_PhotoMaxNumber;
+                }
+                if (i_SelMission == 4)
+                {
+                    if (i >= i_PhotoNumber)
+                    {
+                        i_SelPhoto = i + 1000;
+                    }
+                    else
+                    {
+                        i_SelPhoto = i_PhotoFirst + i;
+                        i_SelAnimal = @"univers.oin" ai_Photos[i_SelPhoto] & 255;  // univers.oin = 0x71003FF9
+                    }
+                }
+                else
+                {
+                    if (i >= i_PhotoMaxNumber)
+                    {
+                        i_SelPhoto = i + 1000;
+                    }
+                    else
+                    {
+                        i_SelPhoto = i_PhotoFirst + i;
+                        i_SelAnimal = @"univers.oin" ai_Photos[i_SelPhoto];  // univers.oin = 0x71003FF9
+                        if (i_SelAnimal == 0)
+                        {
+                            i_SelPhoto = i + 1000;
+                        }
+                    }
+                }
+                SND_Request(5, 128 + 2048);
+                AI_Execute("INV_manager_Mission_DisplayAnimalName");  // INV_manager_Mission_DisplayAnimalName = 0x4901B97A
+            }
+            else
+            {
+                f_Timer -= TIME_GetDt();
+            }
+        }
+    }
+    if (i_PhotoNumber == i_PhotoMaxNumber && i_SubMode == 0 && !sfmissionfinished)
+    {
+        if (IO_ButtonJustPressed(0))
+        {
+            i_Locked = 0;
+            i_SubMode = 1;
+            i_SelPhoto = i_PhotoMaxNumber + 1000;
+            AI_Execute("INV_manager_Mission_DisplayAnimalName");  // INV_manager_Mission_DisplayAnimalName = 0x4901B97A
+            OBJ_TextFlagSet(13, 20);
+            OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+            @o_PhotoText OBJ_TextFlagSet(3, 1044);
+            if (1583 + i_SelAnimalCollect > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1583 + i_SelAnimalCollect);  // univers.oin = 0x71003FF9
+            }
+            if (910 + (i_SelAnimalCollect * 2) > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 910 + (i_SelAnimalCollect * 2));  // univers.oin = 0x71003FF9
+            }
+            @o_PhotoText OBJ_TextSet(2, "");
+        }
+        return;
+    }
+    else
+    {
+        i_Locked = 0;
+    }
+}
+if (i_Send_State == -1)
+{
+    i_Send_State = 0;
+    return;
+}
+if (i_Exit)
+{
+    @"univers.oin" f_sally_fric += i_Fric2Add;  // univers.oin = 0x71003FF9
+    @o_PhotoText OBJ_TextReset();
+    AI_Execute("INV_manager_Mission_Exit");  // INV_manager_Mission_Exit = 0x4901874B
+    return;
+}
+if (i_Mode == 6)
+{
+    @"univers.oin" f_sally_fric += i_Fric2Add;  // univers.oin = 0x71003FF9
+    SND_Request(7, 128 + 2048);
+    if (i_Send_State)
+    {
+        @o_PhotoText OBJ_TextReset();
+    }
+    AI_Execute("INV_manager_Mission_Exit");  // INV_manager_Mission_Exit = 0x4901874B
+}
+if (IO_ButtonJustPressed(3) && i_Send_State == 0 && i_Locked == 0)
+{
+    SND_Request(7, 128 + 2048);
+    if (i_ModeValue)
+    {
+        i_ModeValue = 0;
+        i_AskExit = 1;
+        return;
+    }
+    else
+    {
+        AI_Execute("INV_manager_Mission_Exit");  // INV_manager_Mission_Exit = 0x4901874B
+    }
+}

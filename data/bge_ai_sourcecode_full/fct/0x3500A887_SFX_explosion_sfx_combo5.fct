@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_Execute("SFX_explosion_sfx_effect9");  // SFX_explosion_sfx_effect9 = 0x7100F3B4
+TIME_Wait(0.0199999996);
+GFX_Seti(i_GFX, 18102, table_color[3]);
+TIME_Wait(0.0199999996);
+GFX_Seti(i_GFX, 18102, table_color[4]);
+TIME_Wait(0.0199999996);
+GFX_Del(i_GFX);

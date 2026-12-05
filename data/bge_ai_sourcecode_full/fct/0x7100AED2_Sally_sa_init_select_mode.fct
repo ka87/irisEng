@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_perso;
+
+if (@"univers.oin" Perso_ID_passengers_list[9] & (1 << 8))  // univers.oin = 0x71003FF9
+{
+    if (AI_MainActorGet(0) == OBJ_Me())
+    {
+        AI_MainActorReset(0);
+    }
+    @"univers.oin" Perso_ID_status[8] = 1;  // univers.oin = 0x71003FF9
+}
+if (@"univers.oin" Perso_ID_passengers_list[10] & (1 << 8))  // univers.oin = 0x71003FF9
+{
+    if (AI_MainActorGet(0) == OBJ_Me())
+    {
+        AI_MainActorReset(0);
+    }
+    @"univers.oin" Perso_ID_status[8] = 1;  // univers.oin = 0x71003FF9
+}
+if (@"univers.oin" Perso_ID_status[8] == 0)  // univers.oin = 0x71003FF9
+{
+    COL_StartMatrixSet(OBJ_PosGet());
+    @"univers.oin" Perso_ID_world_ID[8] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+    to_perso = OBJ_Me();
+    @to_perso AI_MainActorSet(0);
+    AI_Execute("Sally_sa_exec_init_normale");  // Sally_sa_exec_init_normale = 0x71000CD9
+    AI_TrackCurChangeNow("Sally_sa_2D");  // Sally_sa_2D = 0x71000CDB
+}
+else
+{
+    if (@"univers.oin" Perso_ID_status[8] == 1)  // univers.oin = 0x71003FF9
+    {
+        if (o_objet_en_main_AP)
+        {
+            @o_objet_en_main_AP OBJ_Destroy();
+            o_objet_en_main_AP = 0;
+            i_app_photo_must_desapear = 0;
+        }
+        @"DUP_Sally_Baton.gao" OBJ_FlagInvisibleSet(1);  // DUP_Sally_Baton.gao = 0x26002A54
+        if (AI_MainActorGet(0) == OBJ_Me())
+        {
+            AI_MainActorReset(0);
+        }
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+        stop;
+    }
+}

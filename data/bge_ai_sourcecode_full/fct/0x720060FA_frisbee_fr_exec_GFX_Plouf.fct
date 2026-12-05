@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ripple;
+vector tv_pos;
+vector tv_sight;
+vector tv_banking;
+
+i_sound = 666;
+tv_pos = OBJ_PosGet();
+tv_pos.z += 0.05;
+tv_sight = OBJ_SightGet();
+tv_banking = OBJ_BankingGet();
+OBJ_SightGeneralSet(cvector(0, 0, -1.0), cvector(0, 1.0, 0));
+ripple = GFX_Add(20);
+GFX_MaterialSet(ripple, "SFX_light&smoke.gao", 16);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(ripple, 20000, MATH_RandFloat(1.0, 2.0));
+GFX_Setf(ripple, 20001, 1.5 + MATH_RandFloat(0.8, 1.2));
+GFX_Setf(ripple, 20002, 0);
+GFX_Setf(ripple, 20003, 0);
+GFX_Seti(ripple, 20100, 1);
+GFX_Seti(ripple, 20100, -2);
+GFX_Seti(ripple, 20101, 8421504);
+GFX_Seti(ripple, 20102, 0);
+GFX_Setv(ripple, 20200, tv_pos);
+OBJ_SightGeneralSet(tv_sight, tv_banking);
+local_object_28 = @"SFX_explosion.gao" OBJ_Duplicate(tv_pos);  // SFX_explosion.gao = 0x9E0031D5
+local_message_2C.msg_id = 1;
+local_message_2C.msg_int1 = 38;
+local_message_2C.msg_float1 = 0.25;
+local_message_2C.msg_float2 = 0;
+local_message_2C.msg_vec1 = cvector(0, 0, 0);
+@local_object_28 MSG_Send(local_message_2C);

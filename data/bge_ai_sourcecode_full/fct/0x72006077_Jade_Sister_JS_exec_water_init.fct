@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (WTR_sky_color)
+{
+    WTR_SetL(0, WTR_sky_color);
+}
+if (WTR_bottom_color)
+{
+    WTR_SetL(1, WTR_bottom_color);
+}
+if (WTR_water_color)
+{
+    WTR_SetL(2, WTR_water_color);
+}
+WTR_SetL(3, 48);
+WTR_SetL(4, 128);
+WTR_SetL(5, 6);
+WTR_SetL(6, 5);
+WTR_SetF(0, WTR_Waves_Height);
+WTR_SetF(1, WTR_Choppy);
+WTR_SetF(2, WTR_Tiling);
+WTR_SetF(3, WTR_Speed);
+WTR_SetF(5, WTR_Wave_dir);
+WTR_SetF(6, WTR_Wave_Prop);
+WTR_Enable(1);
+WTR_SetF(4, WTR_Water_Height);
+@"GST_Board_panel.gao" i_var_sorti_inv_de_merde_pour = 0;  // GST_Board_panel.gao = 0x6C00AD97

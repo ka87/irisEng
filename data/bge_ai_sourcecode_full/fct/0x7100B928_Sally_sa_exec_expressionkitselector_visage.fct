@@ -1,0 +1,238 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_speed;
+float tf_float;
+int ti_int;
+
+if (!i_expression_de_cinematique && i_expression_kit != i_expression_oldkit)
+{
+    i_expression_oldkit = i_expression_kit;
+    if (i_expression_kit == 3)
+    {
+        m_expression_message.msg_id = 53;
+        m_expression_message.msg_float1 = 5;
+        m_expression_message.msg_float2 = 5;
+        m_expression_message.msg_int1 = 5;
+        m_expression_message.msg_int2 = 0;
+        m_expression_message.msg_vec1 = cvector(1520, 2530, 11600);
+        m_expression_message.msg_vec2 = cvector(34550, 52515, 0);
+    }
+    else
+    {
+        if (i_expression_kit == 2)
+        {
+            m_expression_message.msg_id = 53;
+            m_expression_message.msg_float1 = 5;
+            m_expression_message.msg_float2 = 5;
+            m_expression_message.msg_int1 = 5;
+            m_expression_message.msg_int2 = 0;
+            m_expression_message.msg_vec1 = cvector(1500, 2540, 10600);
+            m_expression_message.msg_vec2 = cvector(31600, 600, 0);
+        }
+        else
+        {
+            if (i_expression_kit == 4)
+            {
+                m_expression_message.msg_id = 53;
+                m_expression_message.msg_float1 = 5;
+                m_expression_message.msg_float2 = 5;
+                m_expression_message.msg_int1 = 5;
+                m_expression_message.msg_int2 = 0;
+                m_expression_message.msg_vec1 = cvector(1550, 2560, 16600);
+                m_expression_message.msg_vec2 = cvector(35574, 31600, 0);
+            }
+            else
+            {
+                if (i_expression_kit == 5)
+                {
+                    m_expression_message.msg_id = 53;
+                    m_expression_message.msg_float1 = 5;
+                    m_expression_message.msg_float2 = 5;
+                    m_expression_message.msg_int1 = 5;
+                    m_expression_message.msg_int2 = 0;
+                    m_expression_message.msg_vec1 = cvector(1520, 2530, 11600);
+                    m_expression_message.msg_vec2 = cvector(34550, 52515, 0);
+                }
+            }
+        }
+    }
+}
+if (m_expression_message.msg_id)
+{
+    tv_speed = m_expression_message.msg_vec1;
+    ti_int = tv_speed.x;
+    if (ti_int)
+    {
+        f_expr_speed[0] = m_expression_message.msg_float1;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[0] = (MATH_AbsFloat(tf_float) - 0.5) * 10;
+        f_expr_forme[0] = ti_int;
+        f_expr_flag[0] = 1;
+    }
+    tv_speed = m_expression_message.msg_vec1;
+    ti_int = tv_speed.y;
+    if (ti_int)
+    {
+        f_expr_speed[1] = m_expression_message.msg_float1;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[1] = (MATH_AbsFloat(tf_float) - 0.5) * 10;
+        f_expr_forme[1] = ti_int;
+        f_expr_flag[1] = 1;
+    }
+    tv_speed = m_expression_message.msg_vec1;
+    ti_int = tv_speed.z;
+    if (ti_int)
+    {
+        f_expr_speed[2] = m_expression_message.msg_float2;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[2] = (MATH_AbsFloat(tf_float) - 0.5) * 10;
+        f_expr_forme[2] = ti_int;
+        f_expr_flag[2] = 1;
+    }
+    tv_speed = m_expression_message.msg_vec2;
+    ti_int = tv_speed.x;
+    if (ti_int)
+    {
+        f_expr_speed[3] = m_expression_message.msg_int1;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[3] = (MATH_AbsFloat(tf_float) - 0.5) * 10;
+        f_expr_forme[3] = ti_int;
+        f_expr_flag[3] = 1;
+    }
+    tv_speed = m_expression_message.msg_vec2;
+    ti_int = tv_speed.y;
+    if (ti_int)
+    {
+        f_expr_speed[4] = m_expression_message.msg_int1;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[4] = (MATH_AbsFloat(tf_float) - 0.5) * 10;
+        f_expr_forme[4] = ti_int;
+        f_expr_flag[4] = 1;
+    }
+    if (tv_speed.y)
+    {
+        if (tf_float < 0)
+        {
+            i_expr_bouche_auto = 1;
+            f_expr_flag[4] = 2;
+        }
+        else
+        {
+            i_expr_bouche_auto = 0;
+        }
+    }
+    i_blink_now = m_expression_message.msg_int2;
+}
+if (f_expr_flag[2] != 2)
+{
+    if (f_expr_flag[2] == 1)
+    {
+        @o_module_tete OBJ_MorphDataSet(2, @o_module_tete OBJ_MorphDataGet(2, 1), 0);
+        @o_module_tete OBJ_MorphDataSet(2, f_expr_forme[2], 1);
+        f_expr_prog_current[2] = 1;
+        f_expr_flag[2] = 0;
+    }
+    f_expr_factor_current[2] = MATH_FloatBlend(f_expr_factor_current[2], f_expr_factor_target[2], TIME_GetDt() * f_expr_speed[2]);
+    f_expr_prog_current[2] = MATH_FloatMin(2, f_expr_prog_current[2] + (TIME_GetDt() * f_expr_speed[2]));
+    if (f_expr_prog_current[2] == 2 && MATH_AbsFloat(f_expr_factor_current[2] - f_expr_factor_target[2]) < 0.05)
+    {
+        f_expr_flag[2] = 2;
+        f_expr_factor_current[2] = f_expr_factor_target[2];
+    }
+    @o_module_tete OBJ_MorphFactorSet(2, f_expr_factor_current[2]);
+    @o_module_tete OBJ_MorphProgSet(2, f_expr_prog_current[2]);
+}
+if (f_expr_flag[0] != 2)
+{
+    if (f_expr_flag[0] == 1)
+    {
+        @o_module_tete OBJ_MorphDataSet(0, @o_module_tete OBJ_MorphDataGet(0, 1), 0);
+        @o_module_tete OBJ_MorphDataSet(0, f_expr_forme[0], 1);
+        f_expr_prog_current[0] = 1;
+        f_expr_flag[0] = 0;
+    }
+    f_expr_factor_current[0] = MATH_FloatBlend(f_expr_factor_current[0], f_expr_factor_target[0], TIME_GetDt() * f_expr_speed[0]);
+    f_expr_prog_current[0] = MATH_FloatMin(2, f_expr_prog_current[0] + (TIME_GetDt() * f_expr_speed[0]));
+    if (f_expr_prog_current[0] == 2 && MATH_AbsFloat(f_expr_factor_current[0] - f_expr_factor_target[0]) < 0.05)
+    {
+        f_expr_flag[0] = 2;
+        f_expr_factor_current[0] = f_expr_factor_target[0];
+    }
+    @o_module_tete OBJ_MorphFactorSet(0, f_expr_factor_current[0]);
+    @o_module_tete OBJ_MorphProgSet(0, f_expr_prog_current[0]);
+}
+if (f_expr_flag[1] != 2)
+{
+    if (f_expr_flag[1] == 1)
+    {
+        @o_module_tete OBJ_MorphDataSet(1, @o_module_tete OBJ_MorphDataGet(1, 1), 0);
+        @o_module_tete OBJ_MorphDataSet(1, f_expr_forme[1], 1);
+        f_expr_prog_current[1] = 1;
+        f_expr_flag[1] = 0;
+    }
+    f_expr_factor_current[1] = MATH_FloatBlend(f_expr_factor_current[1], f_expr_factor_target[1], TIME_GetDt() * f_expr_speed[1]);
+    f_expr_prog_current[1] = MATH_FloatMin(2, f_expr_prog_current[1] + (TIME_GetDt() * f_expr_speed[1]));
+    if (f_expr_prog_current[1] == 2 && MATH_AbsFloat(f_expr_factor_current[1] - f_expr_factor_target[1]) < 0.05)
+    {
+        f_expr_flag[1] = 2;
+        f_expr_factor_current[1] = f_expr_factor_target[1];
+    }
+    @o_module_tete OBJ_MorphFactorSet(1, f_expr_factor_current[1]);
+    @o_module_tete OBJ_MorphProgSet(1, f_expr_prog_current[1]);
+}
+if (f_expr_flag[3] != 2)
+{
+    if (f_expr_flag[3] == 1)
+    {
+        @o_module_tete OBJ_MorphDataSet(3, @o_module_tete OBJ_MorphDataGet(3, 1), 0);
+        @o_module_tete OBJ_MorphDataSet(3, f_expr_forme[3], 1);
+        f_expr_prog_current[3] = 1;
+        f_expr_flag[3] = 0;
+    }
+    f_expr_factor_current[3] = MATH_FloatBlend(f_expr_factor_current[3], f_expr_factor_target[3], TIME_GetDt() * f_expr_speed[3]);
+    f_expr_prog_current[3] = MATH_FloatMin(2, f_expr_prog_current[3] + (TIME_GetDt() * f_expr_speed[3]));
+    if (f_expr_prog_current[3] == 2 && MATH_AbsFloat(f_expr_factor_current[3] - f_expr_factor_target[3]) < 0.05)
+    {
+        f_expr_flag[3] = 2;
+        f_expr_factor_current[3] = f_expr_factor_target[3];
+    }
+    @o_module_tete OBJ_MorphFactorSet(3, f_expr_factor_current[3]);
+    @o_module_tete OBJ_MorphProgSet(3, f_expr_prog_current[3]);
+}
+if (f_expr_flag[4] == 2 && i_expr_bouche_auto)
+{
+    f_expr_forme[4] = ai_expr_bouche_blabla_liste[i_expr_bouche_blabla_id];
+    i_expr_bouche_blabla_id = MATH_Modulo(i_expr_bouche_blabla_id + 1, 32);
+    f_expr_flag[4] = 1;
+}
+if (f_expr_flag[4] != 2)
+{
+    if (f_expr_flag[4] == 1)
+    {
+        @o_module_tete OBJ_MorphDataSet(4, @o_module_tete OBJ_MorphDataGet(4, 1), 0);
+        @o_module_tete OBJ_MorphDataSet(4, f_expr_forme[4], 1);
+        f_expr_prog_current[4] = 1;
+        f_expr_flag[4] = 0;
+    }
+    f_expr_factor_current[4] = MATH_FloatBlend(f_expr_factor_current[4], f_expr_factor_target[4], TIME_GetDt() * f_expr_speed[4]);
+    f_expr_prog_current[4] = MATH_FloatMin(2, f_expr_prog_current[4] + (TIME_GetDt() * f_expr_speed[4]));
+    if (f_expr_prog_current[4] == 2 && MATH_AbsFloat(f_expr_factor_current[4] - f_expr_factor_target[4]) < 0.05)
+    {
+        f_expr_flag[4] = 2;
+        f_expr_factor_current[4] = f_expr_factor_target[4];
+    }
+    @o_module_tete OBJ_MorphFactorSet(4, f_expr_factor_current[4]);
+    @o_module_tete OBJ_MorphProgSet(4, f_expr_prog_current[4]);
+}

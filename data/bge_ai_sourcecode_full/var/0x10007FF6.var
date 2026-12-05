@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_zoom_talk_allowed;
+int des_i_zoom_morfle_allowed;
+vector des_v_sight = cvector(0.0, 0.0, 15.0);
+int des_i_mode = 1;
+int des_ai_special_flags_off[5] = (4132, 0, 0, 0, 0);
+object des_o_actor_sight = "CAM_Objectif_Photo_TGT.gao";  // CAM_Objectif_Photo_TGT.gao = 0x10007FF8
+int des_i_auto_desactive = 1;
+float des_f_time_disactivate = 5.0;  // flags 0x06B3
+object des_o_actor_followed = "CAM_Objectif_Photo_TGT.gao";  // flags 0x4000; CAM_Objectif_Photo_TGT.gao = 0x10007FF8
+int des_i_cut_enter = 1;  // flags 0x0640
+int des_i_can_look;
+int des_i_test_ground;

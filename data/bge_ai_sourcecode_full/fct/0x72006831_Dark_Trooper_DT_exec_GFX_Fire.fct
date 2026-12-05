@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+if (!des_grade)
+{
+    return;
+}
+if (OBJ_FlagsStatusGet() & 4)
+{
+    if (GFX_Fire == -1)
+    {
+        GFX_Seti(GFX_Fire, 13106, 0);
+        GFX_Fire = -1;
+    }
+    return;
+}
+if (GFX_Fire == -1)
+{
+    GFX_Fire = GFX_Add(13);
+    GFX_Seti(GFX_Fire, 13100, 200);
+    GFX_Seti(GFX_Fire, 13106, 50000000000);  // gold's immediate is the low word of this decimal
+    GFX_MaterialSet(GFX_Fire, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Fire, 13101, 8);
+    GFX_Seti(GFX_Fire, 13110, 9);
+    GFX_Seti(GFX_Fire, 13111, 10);
+    GFX_Seti(GFX_Fire, 13112, 8);
+    GFX_Setf(GFX_Fire, 13003, 0.15);
+    GFX_Setf(GFX_Fire, 13004, 0.45);
+    GFX_Seti(GFX_Fire, 13105, 0);
+    GFX_Seti(GFX_Fire, 13107, 0);
+    GFX_Setf(GFX_Fire, 13000, -0.1);
+    GFX_Setf(GFX_Fire, 13001, -0.2);
+    GFX_Setf(GFX_Fire, 13002, 0.0001);
+    GFX_Setf(GFX_Fire, 13008, 0.005);
+    GFX_Setv(GFX_Fire, 13203, cvector(0.01, 0.01, 0.01));
+    GFX_FlagSet(GFX_Fire, 0, 1);
+    GFX_FlagSet(GFX_Fire, 2, 1);
+    GFX_Setf(GFX_Fire, 13012, 2.0);
+    GFX_Setf(GFX_Fire, 13005, 0.35);
+    GFX_Setf(GFX_Fire, 13006, 0.5);
+    GFX_Setv(GFX_Fire, 13204, cvector(0, 0, 0));
+    GFX_Setf(GFX_Fire, 13009, 2.0);
+    GFX_Setf(GFX_Fire, 13010, 4.0);
+}
+GFX_Seti(GFX_Fire, 13103, 134482943);
+GFX_Seti(GFX_Fire, 13104, 1075841664);
+tv_point_A = cvector(0.0, 0.0, 4.0);
+tv_point_B = tv_point_A;
+tv_vol_min = cvector(1.0, 1.0, 1.0);
+tv_point_A -= tv_vol_min;
+tv_point_B += tv_vol_min;
+tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+GFX_Setv(GFX_Fire, 13201, tv_vol_min);
+GFX_Setv(GFX_Fire, 13202, tv_vol_max);
+tv_point_A = OBJ_PosGet();
+tv_point_A.z -= 0.25;
+GFX_Setv(GFX_Fire, 13200, tv_point_A);
+GFX_Setv(GFX_Fire, 13207, OBJ_HorizonGet() * 0.5);
+GFX_Setv(GFX_Fire, 13208, OBJ_SightGet() * 1.0);

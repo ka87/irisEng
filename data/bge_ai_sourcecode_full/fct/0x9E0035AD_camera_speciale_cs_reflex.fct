@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+OBJ_CapaSet(0, 1);
+if (MSG_GetCount())
+{
+    tm_msg = MSG_Get();
+    if (tm_msg.msg_id == 60)
+    {
+        f_focal_speed = 0.1 * tm_msg.msg_float1;
+        f_focal_target = tm_msg.msg_float2;
+        if (!f_focal_speed)
+        {
+            f_focal_curr = f_focal_target;
+        }
+        i_sens = MATH_FloatSign(f_focal_target - f_focal);
+    }
+}

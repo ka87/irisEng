@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_actor_capa[10] = ("H_NET_PNJ_Garde_Move_01.gao", "H_NET_PNJ_Garde_Move_03.gao", "H_PNJ_Garde_Fixe_Ronde_WP.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // H_NET_PNJ_Garde_Move_01.gao = 0x10006ABC; H_NET_PNJ_Garde_Move_03.gao = 0x10006ABE; H_PNJ_Garde_Fixe_Ronde_WP.gao = 0x10006ABF

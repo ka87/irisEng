@@ -1,0 +1,135 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_action;
+
+current_pm_priority = 60;
+OBJ_CapaSet(0, 512);
+i_paf_en_cours = 0;
+o_jump_on_actor = o_ray_wall;
+v_jump_sight = v_jump_pos - OBJ_PosGet();
+i_jump_action_cloche = 47;
+if (i_rayjump_impulsion)
+{
+    if (!i_rayjump_anim_chute)
+    {
+        ti_action = -1;
+        if (v_jump_sight.z > 1.3)
+        {
+            if ((i_reflex_action_courante == 2 || i_reflex_action_courante == 3) && TIME_Elapsed(f_time_last_wait, 0.5))
+            {
+                ti_action = 59;
+                i_jump_action_cloche = 49;
+            }
+            else
+            {
+                ti_action = 58;
+            }
+        }
+        else
+        {
+            if ((i_reflex_action_courante == 2 || i_reflex_action_courante == 3) && TIME_Elapsed(f_time_last_wait, 0.5))
+            {
+                ti_action = ti_action;
+            }
+            else
+            {
+                if (f_reflex_speed_courant > 1.25)
+                {
+                    ti_action = ti_action;
+                }
+                else
+                {
+                    ti_action = 58;
+                }
+            }
+        }
+        if (ti_action != -1)
+        {
+            ACT_ActionSet(ti_action);
+            meta (!ACT_ActionFinished())
+            {
+                OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_jump_sight, 7.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+            }
+            i_rnd_esquive_snd = 1 - i_rnd_esquive_snd;
+            i_snd = SND_RequestPlayRandomFreq(65 + i_rnd_esquive_snd + (i_stealth_mode * 12), -1.0, 0.95, 1.05);
+            SND_InstanceSetf(i_snd, 4114, 0.00001);
+        }
+    }
+    i_jump_petitbond = 0;
+    if (i_rayjump_anim_chute)
+    {
+        if (!i_jump_raccrochage)
+        {
+            if (f_reflex_speed_courant < 1.5 && (i_reflex_action_courante != 157 && i_reflex_action_courante != 158))
+            {
+                ACT_ActionSet(i_joy_action_list[4]);
+                during (0.4)
+                {
+                    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_jump_sight, 7.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+                }
+            }
+            ACT_ActionSet(46);
+        }
+        else
+        {
+            ACT_ActionSet(60);
+        }
+        f_jump_amplitude = f_jump_amplitudax;
+    }
+}
+if (!i_rayjump_anim_chute)
+{
+    if (i_jump_reception_type == 256 + 512 || i_jump_reception_type == 1024)
+    {
+        ACT_ActionSet(i_jump_action_cloche);
+        if (o_objet_en_main_AP)
+        {
+            i_app_photo_must_desapear = 1;
+        }
+    }
+    else
+    {
+        ACT_ActionSet(50);
+    }
+}
+meta (ACT_ActionIsTransition())
+{
+    DBG_Error("123456789 Appeler FRED");
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), v_jump_sight, 7.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1.0), 10.0 * TIME_GetDt()));
+}
+COL_ColSetActivationSet(0, 1 + 16);
+COL_ColMapActivationSet(0, -1);
+v_jump_start_pos = OBJ_PosGet();
+f_jump_amplitude /= 4.0;
+if (f_jump_amplitude)
+{
+    f_jump_amplitude = MATH_FloatMax(f_jump_amplitude, 0.025);
+}
+AI_Execute("Sally_sa_exec_jump_frequency_get");  // Sally_sa_exec_jump_frequency_get = 0x7100AE74
+ANI_FrequencySet(0, f_jump_timming1);
+i_jump_up = 1;
+DYN_GravitySet(cvector(0, 0, -15.0));
+if (!MATH_VecNull(v_jump_offset_position))
+{
+    v_jump_offset_position *= OBJ_ZoomGet();
+}
+DYN_Impulsion(v_jump_pos - v_jump_offset_position, f_jump_amplitude);
+if (OBJ_HierarchyGet())
+{
+    OBJ_HierarchyReset();
+}
+f_time_jump = TIME_Get();
+old_pm_mode = current_pm_mode;
+current_pm_mode = 4;
+current_pm_priority = 60;
+if (i_sally_ombre)
+{
+    i_gmat_sol |= 65536;
+}
+else
+{
+    i_gmat_sol &= ~65536;
+}
+AI_TrackCurChange("Sally_sa_rayjump_air");  // Sally_sa_rayjump_air = 0x7100B725

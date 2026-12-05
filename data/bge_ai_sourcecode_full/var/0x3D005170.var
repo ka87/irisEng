@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 1 3 6 2 4 5
+
+object des_o_caisse;
+int des_i_num = 4;
+object ao_all_caisses[50];
+private int hide;
+float des_f_dist_hide = 800.0;
+int des_i_sf_jesuisla;
+
+function track0 = "caisse_gene_init";  // caisse_gene_init = 0x3D005174

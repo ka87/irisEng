@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object a_activer_a_louverture1 = "LD_A_OBJ_Nitro_00.gao";  // LD_A_OBJ_Nitro_00.gao = 0x02006C34
+optim int switch_SF_reste_ouverte = 3343;
+object a_activer_a_louverture2 = "LD_A_OBJ_Nitro_01.gao";  // LD_A_OBJ_Nitro_01.gao = 0x02006C37
+object switch_condition_ouverture = "LD_A_OBJ_armoire_Switch.gao";  // LD_A_OBJ_armoire_Switch.gao = 0x020067C2

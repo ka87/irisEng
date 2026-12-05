@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+float des_f_time_att = 0.009999999776482582;  // flags 0x7220
+float des_f_extraction = 0.75;

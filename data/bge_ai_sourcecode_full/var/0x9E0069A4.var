@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("PNJ_Robot_V7_FinSF.gao", "PNJ_Robot_V7_Init.gao", "PNJ_Robot_V7_Zone.gao", "PNJ_Robot_V7_CAM_envol.gao", "PNJ_Robot_V7_COL_Anti_Saut.gao");  // flags 0x3F00; PNJ_Robot_V7_FinSF.gao = 0x9E0069A1; PNJ_Robot_V7_Init.gao = 0x9E00699A; PNJ_Robot_V7_Zone.gao = 0x9E006976; PNJ_Robot_V7_CAM_envol.gao = 0x9E006979; PNJ_Robot_V7_COL_Anti_Saut.gao = 0x9E006ADD
+int SF_activation = 3059;  // flags 0x3F00
+int i_active_ou_desactive = 2;

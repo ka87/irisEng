@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int ai_consequences[20][3] = (322, 0, 0, 10325, 0, 255, 0, 2274, 255, 2274, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F32
+int Valide_Effet_1_Question;  // flags 0x3ED7
+int i_dialogue_on = 1;  // flags 0x3F80
+int i_active_la_rotationtete = 1;  // flags 0x3F80
+text at_questionsReponses[20][2] = (text(3489673258, 77), text(3489673258, 78), text(3489673258, 81), text(3489673258, 82), text(3489673258, 83), text(3489673258, 84), text(3489673258, 79), text(3489673258, 80), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x3F0E
+int des_i_animaux = 53;  // flags 0x3F00
+int des_i_SF_show_lecteur_code = 2740;  // flags 0x3F00
+int ai_conditions[20][4] = (10322, 0, 0, 0, 322, 0, 0, 0, 10043, 322, 997, 12274, 43, 322, 997, 12274, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F00
+int ai_consequences_plus[20][7] = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10329, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3E53
+int ai_grisage[20] = (323, 325, 327, 327, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3E71
+int des_i_vendeur_ID = 9;  // flags 0x3F0E
+object des_o_lecteur_code = "LD_OBJ_code_lecteur.gao";  // LD_OBJ_code_lecteur.gao = 0xC100A27C
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(1224838691, 1));

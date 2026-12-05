@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int i_MapEtage = 3;  // flags 0x03E7
+object o_fuite = "WP_FuitePoil.gao";  // WP_FuitePoil.gao = 0x3D0030F0

@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg_in;
+int ti_valeur_paf;
+int ti_indice;
+
+tm_msg_in = @des_o_acteur_teste MSG_Get();
+if (tm_msg_in.msg_id == 37 || tm_msg_in.msg_id == 41)
+{
+    ti_valeur_paf = tm_msg_in.msg_int1;
+    if (ti_valeur_paf & des_i_type_PAF)
+    {
+        if (des_i_SF)
+        {
+            if (des_i_SF > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF);  // univers.oin = 0x71003FF9
+            }
+        }
+        OBJ_CapaSet(256, 0);
+        return;
+    }
+}
+OBJ_CapaSet(0, 256);

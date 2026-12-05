@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_use_initial_offset)
+{
+    if (v_offset == cvector(0, 0, 0))
+    {
+        v_offset = OBJ_PosGet() - @des_acteur OBJ_PosGet();
+    }
+}
+else
+{
+    v_offset = cvector(0, 0, 0);
+}
+AI_CBAdd(OBJ_Me(), 2, "snap_on_actor_soa_go");  // snap_on_actor_soa_go = 0x71005C6B
+AI_TrackCurStop();

@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i_int;
+
+if (!TIME_Elapsed(f_temps_ecoule, des_f_temps_appui))
+{
+    if (IO_ButtonJustPressed(des_ai_sequence_boutons[i_bouton_seq]))
+    {
+        i_bouton_seq++;
+        if (des_ai_sequence_boutons[i_bouton_seq] == -1)
+        {
+            @des_o_acteur_capa OBJ_CapaSet(des_i_capa_VRAI, des_i_capa_FAUX);
+            f_temps_ecoule -= des_f_temps_appui;
+        }
+    }
+    else
+    {
+        for (i_int = 0; i_int < 16; i_int++)
+        {
+            if (IO_ButtonJustPressed(i_int) && i_int != des_ai_sequence_boutons[i_bouton_seq - 1])
+            {
+                f_temps_ecoule -= des_f_temps_appui;
+            }
+        }
+    }
+}
+else
+{
+    i_bouton_seq = 0;
+    f_temps_ecoule = 0;
+    @des_o_acteur_capa OBJ_CapaSet(des_i_capa_FAUX, des_i_capa_VRAI);
+    AI_TrackCurChange("Test_Appui_Bouton_Tab_init_sequence");  // Test_Appui_Bouton_Tab_init_sequence = 0x3500BAC6
+}

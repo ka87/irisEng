@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_type_speed = 1;  // flags 0x3F00
+float des_f_Y_min_offset = -2.0;  // flags 0x3F00
+float des_f_Z_water_offset = -1.0;  // flags 0x3F80
+float des_f_Y_max_offset = 7.0;  // flags 0x3F80
+float des_f_speed = 35.0;  // flags 0x3F80
+vector des_v_friction = cvector(4.0, 4.0, 10.0);  // flags 0x3F80
+object des_o_bison_fute = "GST_Bison_Fute.gao";  // flags 0x3F80; GST_Bison_Fute.gao = 0x72004730
+object des_police = "PNJ_Police.gao";  // flags 0x3F80; PNJ_Police.gao = 0x720053EC
+object des_o_wp_of_net = "WP_NET_Aircraft_93.gao";  // flags 0x3E89; WP_NET_Aircraft_93.gao = 0x72001B8E
+int des_mode = 1;
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x720055DB

@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_actor_capa)
+{
+    des_o_actor_capa = OBJ_Me();
+}
+i_flag_ON = 1;
+f_time = TIME_Get();
+f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+c_current_color = des_c_color_OFF;
+if (des_c_color_OFF)
+{
+    GFX_lightning = GFX_Add(2);
+    GFX_FlagSet(GFX_lightning, 0, 1);
+    GFX_FlagSet(GFX_lightning, 2, 1);
+    GFX_MaterialSet(GFX_lightning, des_o_gmat_gao, des_i_gmat_nb);
+    GFX_Seti(GFX_lightning, 2101, 2);
+    GFX_Setf(GFX_lightning, 2000, des_f_epaisseur);
+    GFX_Setf(GFX_lightning, 2001, des_f_rayon);
+    GFX_Seti(GFX_lightning, 2100, des_i_decoupage);
+}
+if (OBJ_FlagsIdentityTest(32768))
+{
+    AI_TrackChange(1, "SFX_Lightning_SFX_Lightning_comportement");  // SFX_Lightning_SFX_Lightning_comportement = 0x72001350
+    AI_TrackCurChangeNow("SFX_Lightning_SFX_Lightning_reflex");  // SFX_Lightning_SFX_Lightning_reflex = 0x720013AB
+}
+else
+{
+    AI_TrackCurChangeNow("SFX_Lightning_SFX_Lightning_comportement");
+}

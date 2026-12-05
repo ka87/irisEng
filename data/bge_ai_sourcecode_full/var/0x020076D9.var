@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_capa_test = 4;
+optim object des_o_actor_capa[10] = ("LD_B_PNJ_Garde01.gao", "LD_B_PNJ_Garde02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_B_PNJ_Garde01.gao = 0x02006286; LD_B_PNJ_Garde02.gao = 0x02006307
+int des_i_SFlag = 3885;
+int des_i_type_test = 1;

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_projectile = "DUP_Garde_Satellite_Projectile.gao";  // DUP_Garde_Satellite_Projectile.gao = 0x72002F43
+object des_o_modules[10] = ("PNJ_Garde_Satellite_module_00.gao", "PNJ_Garde_Satellite_module_01.gao", "PNJ_Garde_Satellite_module_02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Garde_Satellite_module_00.gao = 0x72002A7D; PNJ_Garde_Satellite_module_01.gao = 0x72002A81; PNJ_Garde_Satellite_module_02.gao = 0x72002A83
+object des_o_bouclier = "PNJ_Garde_Satellite_Bouclier.gao";  // PNJ_Garde_Satellite_Bouclier.gao = 0x72002F24
+int des_SF_inactif = 2429;
+float des_f_dist_min = 1200.0;
+float des_f_modules_nrj = 50.0;
+object des_porte_fragment = "DUP_Porte_Iris_Fragment.gao";  // DUP_Porte_Iris_Fragment.gao = 0x72002F27

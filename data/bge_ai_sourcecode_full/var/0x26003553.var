@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int i_nbr_de_cristal = 14;
+object o_zone_chute_materia = "Mat_Cristal_01_tgt.gao";  // Mat_Cristal_01_tgt.gao = 0x2600351A
+int SF_Destruction = 1061;

@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object o_players_cine[15] = ("CINE_RENCONTRE_SPOON_01_EVENTS.gao", "CINE_SPOON_02_EVENTS.gao", "CINE_SPOON_03_EVENTS.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // CINE_RENCONTRE_SPOON_01_EVENTS.gao = 0x3500B99F; CINE_SPOON_02_EVENTS.gao = 0x3500BF87; CINE_SPOON_03_EVENTS.gao = 0x3500E3AB

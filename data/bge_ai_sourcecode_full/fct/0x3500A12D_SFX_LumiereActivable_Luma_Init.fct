@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_coeff_temps = 1.570796 / des_f_temps_ON;  // gold's constant; pi/2 rounded, not the nearest float
+AI_TrackCurStop();

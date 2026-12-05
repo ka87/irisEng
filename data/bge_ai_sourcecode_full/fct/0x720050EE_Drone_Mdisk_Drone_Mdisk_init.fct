@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+TIME_Wait(0.01);
+if (SF_deplacement_done > 2831)
+{
+    if (2670 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2670);  // univers.oin = 0x71003FF9
+    }
+}
+OBJ_ZoomSet(0.65);
+OBJ_FlagsIdentitySet(65536 + 32768, 0);
+v_init_pos = OBJ_PosGet();
+v_last_pos = v_init_pos;
+v_virtual_sight = OBJ_SightGet();
+if (des_o_drone_vert)
+{
+    @des_o_drone_vert OBJ_PosSet(OBJ_PosGet());
+    @des_o_drone_vert OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+    @des_o_drone_vert OBJ_ZoomSet(0.65);
+    @des_o_drone_vert OBJ_HierarchySet(OBJ_Me());
+    @des_o_drone_vert OBJ_FlagInactiveSet(1);
+    @des_o_drone_vert OBJ_FlagInvisibleSet(1);
+}
+if (SF_deplacement_done > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], SF_deplacement_done);
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    if (des_o_plug_wp)
+    {
+        OBJ_DrawMaskSet(8, 0);
+        OBJ_PosSet(@des_o_plug_wp OBJ_PosGet());
+        OBJ_BankingGeneralSet(@des_o_plug_wp OBJ_SightGet(), @des_o_plug_wp OBJ_BankingGet());
+        AI_TrackCurChangeNow("Drone_Mdisk_Drone_Mdisk_mode_plug");  // Drone_Mdisk_Drone_Mdisk_mode_plug = 0x72005122
+    }
+    else
+    {
+        OBJ_Destroy();
+    }
+}
+OBJ_DrawMaskSet(8, 0);
+f_rotation_speed = 4.0;
+AI_TrackCurChangeNow("Drone_Mdisk_Drone_Mdisk_mode_wait");  // Drone_Mdisk_Drone_Mdisk_mode_wait = 0x720050EF

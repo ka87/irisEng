@@ -1,0 +1,197 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_companion;
+float tf_coef;
+int ti_i;
+int ti_half_longueur;
+int ti_nb_actor_on_me;
+vector tv_pos;
+
+if (i_current_mode != 3)
+{
+    i_current_mode = 3;
+    COL_ColSetActivationSet(-1, 0);
+    if (des_SF_mort > 0)
+    {
+        ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_i = 0;
+    }
+    if (ti_i)
+    {
+        f_time_paf = -100000000000000.0;
+        i_mode_sol_phase = 3;
+    }
+    else
+    {
+        i_mode_sol_phase = 0;
+    }
+    ti_half_longueur = des_f_longueur / 2;
+    for (ti_i = -ti_half_longueur; ti_i <= ti_half_longueur; ti_i++)
+    {
+        tv_pos = OBJ_PosGet() + (ti_i * OBJ_HorizonGet());
+        GRID_CurrentSet(des_i_etage);
+        GRID_Tag(tv_pos + (0.5 * OBJ_SightGet()), 1, 64);
+        GRID_Tag(tv_pos - (0.5 * OBJ_SightGet()), 1, 64);
+    }
+}
+if (i_mode_sol_phase == 1)
+{
+    if (TIME_Elapsed(f_time_paf, 0.5))
+    {
+        if (TIME_Elapsed(f_time_paf, 1.5))
+        {
+            f_morph_tentacle_progression = 3 + 0.5;
+        }
+        else
+        {
+            tf_coef = (TIME_Get() - f_time_paf) / 1.5;
+            tf_coef = MATH_Sin(tf_coef * 6.283185 * 2) * (1 - MATH_Sin(tf_coef * 1.570796));  // gold's constants; 2*pi and pi/2 rounded, not the nearest floats
+            f_morph_tentacle_progression = 3 + 0.5 - (tf_coef * 0.25);
+        }
+    }
+    else
+    {
+        tf_coef = (TIME_Get() - f_time_paf) / 0.5;
+        f_morph_tentacle_progression = MATH_FloatBlend(1, 3 + 0.5, MATH_Sin(tf_coef * 1.570796));  // gold's pi/2
+    }
+    if (TIME_Elapsed(f_time_paf, 1.5))
+    {
+        i_mode_sol_phase++;
+        f_morph_body_progression = 2;
+    }
+    else
+    {
+        tf_coef = (TIME_Get() - f_time_paf) / 1.5;
+        tf_coef = MATH_Sin(tf_coef * 6.283185 * 3) * (1 - (tf_coef * tf_coef));  // gold's 2*pi
+        f_morph_body_progression = 2 - tf_coef;
+    }
+}
+else
+{
+    if (i_mode_sol_phase == 2)
+    {
+        if (TIME_Elapsed(f_time_paf, 1.5))
+        {
+            f_morph_body_progression = 2;
+            f_morph_tentacle_progression = 3 + 0.5;
+            f_morph_body_freq = MATH_RandFloat(1.5, 3);
+        }
+        else
+        {
+            tf_coef = (TIME_Get() - f_time_paf) / 1.5;
+            tf_coef = MATH_Sin(tf_coef * 6.283185 * f_morph_body_freq) * (1 - MATH_Sin(tf_coef * 1.570796));  // gold's 2*pi and pi/2
+            f_morph_body_progression = 2 - tf_coef;
+            f_morph_tentacle_progression = 3 + 0.5 - (tf_coef * 0.25);
+        }
+        if (!f_time_start_mode)
+        {
+            if (des_o_BV_zone)
+            {
+                if (!@des_o_BV_zone COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    if (!@"univers.oin" Perso_ID_actor[0] || !@des_o_BV_zone COL_BV_PivotCollide(@"univers.oin" Perso_ID_actor[0]))  // univers.oin = 0x71003FF9
+                    {
+                        if (!@"univers.oin" Perso_ID_actor[1] || !@des_o_BV_zone COL_BV_PivotCollide(@"univers.oin" Perso_ID_actor[0]))  // univers.oin = 0x71003FF9
+                        {
+                            f_time_start_mode = TIME_Get();
+                        }
+                    }
+                }
+            }
+        }
+        if (f_time_start_mode)
+        {
+            if (TIME_Elapsed(f_time_start_mode, 0.5))
+            {
+                f_time_start_mode = 0;
+                i_mode_sol_phase = 0;
+                f_morph_tentacle_progression = 1;
+            }
+            else
+            {
+                tf_coef = (TIME_Get() - f_time_start_mode) / 0.5;
+                f_morph_tentacle_progression = MATH_FloatBlend(3 + 0.5, 1, tf_coef);
+            }
+        }
+    }
+    else
+    {
+        if (i_mode_sol_phase == 3)
+        {
+            if (TIME_Elapsed(f_time_paf, 2))
+            {
+                f_morph_tentacle_progression = 4;
+                ti_half_longueur = des_f_longueur / 2;
+                for (ti_i = -ti_half_longueur; ti_i <= ti_half_longueur; ti_i++)
+                {
+                    tv_pos = OBJ_PosGet() + (ti_i * OBJ_HorizonGet());
+                    GRID_CurrentSet(des_i_etage);
+                    GRID_Tag(tv_pos + (0.5 * OBJ_SightGet()), 1, -64);
+                    GRID_Tag(tv_pos - (0.5 * OBJ_SightGet()), 1, -64);
+                }
+                if (des_SF_mort > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+                }
+                COL_ColSetActivationSet(0, -1);
+                COL_ColMapActivationSet(0, -1);
+                i_mode_sol_phase++;
+                if (des_o_Colmap_Object)
+                {
+                    @des_o_Colmap_Object COL_ColMapActivationSet(-1, 0);
+                    @des_o_Colmap_Object DYN_On();
+                }
+                else
+                {
+                    AI_TrackStop(1);
+                    AI_TrackStop(2);
+                    AI_TrackStop(3);
+                }
+            }
+            else
+            {
+                f_morph_coef = (TIME_Get() - f_time_paf) / 2;
+                f_morph_coef = MATH_Sin(MATH_Sin(f_morph_coef * 1.570796) * 2 * 6.283185) * (1 - f_morph_coef) + f_morph_coef;  // gold's pi/2 and 2*pi
+                f_morph_tentacle_progression = 3 + 0.5 + (f_morph_coef * 0.5);
+            }
+        }
+        else
+        {
+            if (i_mode_sol_phase == 4)
+            {
+                ti_nb_actor_on_me = 0;
+                for (ti_i = 0; ti_i <= 8; ti_i++)
+                {
+                    to_companion = @"univers.oin" Perso_ID_actor[ti_i];  // univers.oin = 0x71003FF9
+                    if (to_companion && @to_companion OBJ_HierarchyGet() == des_o_Colmap_Object)
+                    {
+                        ti_nb_actor_on_me++;
+                    }
+                }
+                if (ti_nb_actor_on_me > i_nb_actor_on_me)
+                {
+                    f_time_paf = TIME_Get();
+                }
+                i_nb_actor_on_me = ti_nb_actor_on_me;
+                if (TIME_Elapsed(f_time_paf, 1.5))
+                {
+                    f_morph_body_progression = 2;
+                    f_morph_tentacle_progression = 4;
+                    f_morph_body_freq = MATH_RandFloat(1.5, 3);
+                }
+                else
+                {
+                    tf_coef = (TIME_Get() - f_time_paf) / 1.5;
+                    tf_coef = MATH_Sin(tf_coef * 6.283185 * f_morph_body_freq) * (1 - MATH_Sin(tf_coef * 1.570796));  // gold's 2*pi and pi/2
+                    f_morph_body_progression = 2 - (tf_coef * 0.5);
+                    f_morph_tentacle_progression = 4 - (tf_coef * 0.01);
+                }
+            }
+        }
+    }
+}

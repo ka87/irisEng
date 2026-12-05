@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("COL_Torpille.gao", nobody, nobody, nobody, nobody);  // flags 0x0BF9; COL_Torpille.gao = 0x100048B2
+int SF_activation = 2545;  // flags 0x4100
+int i_active_ou_desactive = 2;

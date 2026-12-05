@@ -1,0 +1,179 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+
+IO_SetControlSubmode(2);
+if (i_Mode != 27)
+{
+    i_Mode = 6;
+}
+i_SpiralState = 1;
+i_CanSel = 0;
+i_SndPhoto1 = -1;
+i_MailDir = 1;
+f_EtageAppear_Dest = -1;
+f_MapScale = 1;
+f_EtageAppear_Time = 2;
+local_int_8 = 0;
+while (local_int_8 < 16 - 1)
+{
+    if (ao_Case[local_int_8] != 0)
+    {
+        @ao_Case[local_int_8] OBJ_FlagInvisibleSet(1);
+    }
+    local_int_8++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+for (local_int_8 = 2; local_int_8 <= 12; local_int_8++)
+{
+    OBJ_TextFlagSet(local_int_8, OBJ_TextFlagGet(local_int_8) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+i_Bt[1] = -1;
+i_Bt[0] = -1;
+i_Bt[3] = -1;
+i_Bt[2] = -1;
+OBJ_TextFlagSet(13, 20);
+OBJ_TextPivotSet(13, cvector(0.05, 0.84, 0));
+OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) | 1024);
+push(0);
+push(-1);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+@o_LightForObject LIGHT_FlagSet(3, 0);
+if (i_Aide_Page == 2)
+{
+    o_Camera = ao_Camera[8];
+}
+else
+{
+    o_Camera = ao_Camera[5];
+}
+@o_Camera VIEW_AssignObject(0);
+@o_CadreMails OBJ_MorphProgSet(1, 0);
+@o_CadreMails OBJ_MorphProgSet(2, 0);
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+@o_PhotoText OBJ_TextReset();
+i_IntNotesNb = 6;
+for (i = 0; i < 6; i++)
+{
+    ai_IntNotes[i] = -1;
+}
+j = i_NbNotes;
+if (j > 3)
+{
+    j = 3;
+}
+for (i = 0; i < j; i++)
+{
+    ai_IntNotes[i] = ai_Note[i];
+}
+ai_IntNotes[3] = 100 + 3;
+ai_IntNotes[4] = 100 + 1;
+ai_IntNotes[5] = 100 + 2;
+if (1119 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1119);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i = 0;
+}
+if (!i)
+{
+    ai_IntNotes[4] += 100;
+}
+if (1118 > 0)
+{
+    i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1118);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i = 0;
+}
+if (!i)
+{
+    ai_IntNotes[5] += 100;
+}
+if (i_Mode == 27)
+{
+    OBJ_TextFlagSet(13, 1044);
+    for (i_MailCur = 0; i_MailCur < @"univers.oin" i_NbMails; i_MailCur++)  // univers.oin = 0x71003FF9
+    {
+        if (@"univers.oin" ai_Mail[i_MailCur] & 65535 == i_OpeningParamInt)  // univers.oin = 0x71003FF9
+        {
+            break;
+        }
+    }
+    if (i_MailCur == @"univers.oin" i_NbMails)  // univers.oin = 0x71003FF9
+    {
+        for (i_MailCur = @"univers.oin" i_NbMails - 1; i_MailCur >= 0; i_MailCur--)  // univers.oin = 0x71003FF9
+        {
+            @"univers.oin" ai_Mail[i_MailCur + 1] = @"univers.oin" ai_Mail[i_MailCur];  // univers.oin = 0x71003FF9
+        }
+        i_MailCur = 0;
+        @"univers.oin" ai_Mail[i_MailCur] = i_OpeningParamInt | 65536;  // univers.oin = 0x71003FF9
+        @"univers.oin" i_NbMails++;  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    if (@"univers.oin" i_NbMails == 0)  // univers.oin = 0x71003FF9
+    {
+        i_MailCur = 0;
+    }
+    else
+    {
+        i_MailCur = @"univers.oin" i_NbMails - 1;  // univers.oin = 0x71003FF9
+        while (@"univers.oin" ai_Mail[i_MailCur] & 65536 && i_MailCur > 0)  // univers.oin = 0x71003FF9
+        {
+            i_MailCur--;
+        }
+    }
+}
+if (i_MailCur == @"univers.oin" i_NbMails)  // univers.oin = 0x71003FF9
+{
+    i_MailCur = 0;
+}
+if (i_Aide_Page == 2)
+{
+    i_MailOffset = i_MailCur - 6;
+    if (i_MailOffset + 11 >= @"univers.oin" i_NbMails)  // univers.oin = 0x71003FF9
+    {
+        i_MailOffset = @"univers.oin" i_NbMails - 11;  // univers.oin = 0x71003FF9
+    }
+    if (i_MailOffset < 0)
+    {
+        i_MailOffset = 0;
+    }
+}
+else
+{
+    i_MailOffset = 0;
+    i_MailCur = 0;
+}
+i_AideDisplayed = 0;
+f_Aide_LockJoyXTime = 100000;
+i_Aide_LockJoyX = 1;
+f_mail_time = 0;
+f_RotateTime = 0;
+i_must_zero_joy = 1;
+i_MailMore = 0;
+i_MailNext = 0;
+if (AI_TrackCurGetNum() == 0)
+{
+    AI_TrackCurChangeNow("INV_manager_Aide_Loop");  // INV_manager_Aide_Loop = 0x49018E1F
+}
+else
+{
+    AI_TrackChange(0, "INV_manager_Aide_Loop");  // INV_manager_Aide_Loop = 0x49018E1F
+}

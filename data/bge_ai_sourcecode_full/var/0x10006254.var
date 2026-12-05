@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object a_activer_a_louverture1 = "ACC_PasseCarré.gao";  // ACC_PasseCarré.gao = 0x020028D3
+int switch_SF_reste_ouverte = -1;
+object switch_condition_ouverture = "F_LD_OBJ_armoire_Switch.gao";  // F_LD_OBJ_armoire_Switch.gao = 0x1000625B

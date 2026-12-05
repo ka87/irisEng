@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 27 model variable(s)
+
+// declaration order: 16 25 7 5 17 8 19 9 1 21 23 20 2 22 10 11 13 18 12 3 6 14 15 24 26 27 4
+
+private int des_ai_eclaire[10];
+private int i_idhalo[10];
+private int i_idhalo1[10];
+private vector des_v_pos[10];
+color c_col_plaques = 0x00AEA636;
+color c_col_plaques1;
+private float f_time;
+private int i_cine;
+private int i_after;
+object des_o_colmap_fermee;
+object des_o_colmap_ouverte;
+object des_o_haut_phare;
+object des_o_jauge;
+object des_o_texte;
+float des_f_time0 = 1.0;
+float des_f_time1 = 2.0;
+float des_f_time2 = 1.0;
+float des_f_time3 = 2.0;
+float des_f_timed = 2.0;
+object des_o_dome;
+int old_factor;
+int old_color;
+float f_transparency_coef;
+float m_time0 = 1.0;
+float m_time1 = 2.0;
+float m_time2 = 1.0;
+float m_time3 = 2.0;
+
+function track0 = "sfx_bouclier_phare_sbp_firstinit";  // sfx_bouclier_phare_sbp_firstinit = 0x3D002E3D
+function track1 = "sfx_bouclier_phare_sbp_msg";  // sfx_bouclier_phare_sbp_msg = 0x3D002D76

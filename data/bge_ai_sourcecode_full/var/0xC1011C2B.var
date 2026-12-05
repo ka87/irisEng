@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int type_de_fonctionnement = 1;
+object Capa_qui_me_commande1 = "LD_OBJ_funiculaire_00.gao";  // flags 0x0BC6; LD_OBJ_funiculaire_00.gao = 0xC1011C37
+object o_BV_test_separation = "LD_OBJ_funiculaire.gao";  // LD_OBJ_funiculaire.gao = 0xC1011C28

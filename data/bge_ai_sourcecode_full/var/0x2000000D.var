@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_perso_zone_interdite = "OBJ_Caisse01.gao";  // OBJ_Caisse01.gao = 0x2000000A
+object des_o_zones_interdites[5] = ("WP_Detect_Caisse01.gao", nobody, nobody, nobody, nobody);  // WP_Detect_Caisse01.gao = 0x02001290

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_saut_autorise = 1;
+float des_speed_max = 130.0;  // flags 0x0870
+int des_boost_autorise = 1;

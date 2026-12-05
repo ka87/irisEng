@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object acteur_a_detecter = "Detect_capa_garde.gao";  // Detect_capa_garde.gao = 0xC1013C95
+object object_a_activer[5] = ("COL_derriere_barriere_rouge.gao", nobody, nobody, nobody, nobody);  // COL_derriere_barriere_rouge.gao = 0xC1015ADD
+int fait_l_inverse_aussi = 1;

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_Flag_debut = 1;  // flags 0x7869
+object des_o_actor_zone1 = "HLP_Jade_Pousse_Generateur.gao";  // flags 0x7261; HLP_Jade_Pousse_Generateur.gao = 0x10005EAC
+object des_o_actor_zone2 = "HLP_Jade_Pousse_Generateur.gao";  // flags 0x206E; HLP_Jade_Pousse_Generateur.gao = 0x10005EAC
+float des_f_tempo = 3.0;  // flags 0x420A
+object des_ai_perso_localisation[5] = ("_PJ_Aircraft.gao", nobody, nobody, nobody, nobody);  // flags 0x310A; _PJ_Aircraft.gao = 0x7100BBDC
+float des_f_duree_dialogues[5] = (7.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x656C
+int des_ai_son_associe[5] = (3, 0, 0, 0, 0);  // flags 0x206E
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x7475; _PJ_Sally.gao = 0x71003F5A
+int i_Sound_Localisation_type;  // flags 0x7475
+object des_o_actor_detec2 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x7475; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+text des_at_lignes_texte[5] = (text(3489673345, 4), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x7475
+int des_i_specialFlag_test2 = 2098;

@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+int ti_indice;
+
+OBJ_DrawMaskSet(8, 0);
+COL_ColSetActivationSet(64, 0);
+OBJ_BankingSet(cvector(0, 0, 1.0));
+COL_CrossableSet(8 + 2 + 1 + 16384 + 4096 + 32, 512 + 16 + 32);
+OBJ_FlagsTypeSet(1 + 4, 0);
+OBJ_CapaSet(0, 1);
+v_start_pos = OBJ_PosGet();
+i_start_etage = @"_PJ_Sally.gao" OBJ_CapaGet() & 16384;  // _PJ_Sally.gao = 0x71003F5A
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 9)
+{
+    @"GST_Global.gao" oa_projectile_ami[@"GST_Global.gao" i_projectile_ami_nbr] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+    @"GST_Global.gao" i_projectile_ami_nbr++;  // GST_Global.gao = 0x710047BC
+    DYN_On();
+    SND_RequestPlay(0, -1);
+    o_jeter_surki = tm_msg.msg_gao;
+    v_sens = MATH_VecNormalize(tm_msg.msg_vec1 - OBJ_PosGet());
+    DYN_SpeedSetVector(20.0 * v_sens);
+    OBJ_SightGeneralSet(v_sens, cvector(0, 0, 1.0));
+    v_axe = OBJ_BankingGet();
+    OBJ_RotateLocalX(0.1);
+    GFX_Halo = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo, 4, 1);
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 23);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo, 21002, 2.0);
+    GFX_Seti(GFX_Halo, 21103, 1);
+    GFX_Setf(GFX_Halo, 21000, 0.0);
+    GFX_Seti(GFX_Halo, 21101, 300660463);
+    GFX_Setv(GFX_Halo, 21200, OBJ_PosGet() + @"_PJ_Camera.gao" OBJ_SightGet());  // _PJ_Camera.gao = 0x71003F56
+    f_time_life = TIME_Get();
+    AI_CBAdd(OBJ_Me(), 0, "frisbee_fr_before_display");  // frisbee_fr_before_display = 0x9E0076FD
+    AI_TrackCurChangeNow("frisbee_fr_jet");  // frisbee_fr_jet = 0x9E001C09
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+// declaration order: 3 1 2
+
+int SF_activation;
+int SF_destruction;
+object o_peyj;
+
+function track2 = "PeyJ_SA_test_PeyJ_SA_go";  // PeyJ_SA_test_PeyJ_SA_go = 0x26003264

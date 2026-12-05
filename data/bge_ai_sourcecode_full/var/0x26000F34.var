@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_etage = 100;
+int I_Speak = 1;
+text at_questionsReponses[20][2] = (text(3489673258, 280), text(3489673258, 281), text(3489673258, 282), text(3489673258, 283), text(3489673258, 374), text(3489673258, 375), text(3489673258, 376), text(3489673258, 377), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+int i_occupation_type[30] = (3, 7, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_animaux = 46;
+int ai_conditions[20][4] = (12033, 0, 0, 0, 2033, 0, 0, 0, 2178, 12033, 0, 0, 2178, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int ai_grisage[20] = (520, 521, 1537, 1538, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+network n_occupation_network = "waylink_NET_Simple_DEB.gao";  // flags 0x0604; waylink_NET_Simple_DEB.gao = 0x26000EC7
+float f_ma_vitesse = 2.4000000953674316;  // flags 0x0604
+object o_occupation_pos[30] = ("NET_Simple_DEB.gao", "NET_Simple_FIN.gao", "NET_Simple_DEB.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // NET_Simple_DEB.gao = 0x26000EC2; NET_Simple_FIN.gao = 0x26000EC3
+float f_occupation_hour[30] = (5.0, 20.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x40A0
+int des_i_sf_jesuisla = 10057;
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));

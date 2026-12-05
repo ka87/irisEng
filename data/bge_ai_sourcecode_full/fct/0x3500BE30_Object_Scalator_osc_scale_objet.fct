@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(0x100))
+{
+    OBJ_ScaleSet(@des_o_objet_scale OBJ_PosGet());
+}

@@ -1,0 +1,331 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 322 model variable(s)
+
+// declaration order: 36 139 253 1 2 287 86 226 268 197 288 269 3 101 254 270 308 255 227 4 241 228 198 229 116 157 199 87 37 256 140 309 271 38 257 117 177 141 200 242 39 201 142 102 61 158 258 159 289 20 103 143 40 62 272 88 243 290 230 5 291 144 310 292 202 118 244 203 231 178 145 232 233 204 179 119 293 63 234 259 21 205 235 245 120 311 104 312 22 160 294 121 23 122 41 295 296 180 24 123 236 146 181 182 105 260 297 246 6 183 273 274 25 247 184 298 124 161 261 206 26 64 27 42 147 162 65 66 275 276 67 89 313 237 68 299 207 277 163 208 43 314 90 315 262 209 248 263 69 278 44 70 185 210 211 264 45 212 7 71 8 316 317 46 72 279 91 9 280 28 265 213 300 73 148 164 301 281 47 318 302 303 10 249 48 149 165 125 238 49 92 319 214 186 11 250 187 215 239 216 93 166 304 126 106 74 217 50 51 218 127 188 29 305 52 12 13 53 75 107 54 76 55 128 129 94 56 189 14 77 320 57 95 190 58 15 78 108 167 191 130 131 168 16 30 132 169 192 59 321 79 150 96 170 109 193 219 80 110 171 194 31 195 32 81 33 220 251 172 173 174 97 98 17 82 266 111 133 221 151 83 134 112 267 152 175 60 84 176 18 222 282 153 196 240 306 113 252 135 223 154 114 155 136 99 137 138 115 224 156 85 100 283 284 34 35 225 285 307 322 19 286
+
+int DBG_display_cone_vision;  // flags 0x0002
+int DBG_display_way_info;  // flags 0x0002
+int DBG_auto_paf;  // flags 0x0002
+int DBG_display_bonbone;  // flags 0x0002
+int des_grade;  // flags 0x0002
+int des_death_mode;  // flags 0x0002
+int des_culled_blind = 1;  // flags 0x0002
+int des_reinit_if_secinvisible = 1;  // flags 0x0002
+int des_SF_mort;
+float des_f_dist_propose_fight = 20.0;
+float des_f_taille = -1.0;  // flags 0x0008
+object des_o_zone_safe[10];
+object des_spectre;
+object des_zone_anti_bullrush;
+int des_shadow = 1;  // flags 0x0002
+object des_BV_sourdine;
+object des_o_cinetexte;
+int des_i_can_cine;  // flags 0x000A
+object des_o_alarme;
+private vector v_last_cri_pos;
+private int i_flag_alarme;
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;
+object des_o_wp_bv_garde;
+network n_way_net;
+private int i_next_waypoint_num;
+private int i_flag_me_out_bv;
+private int i_flag_target_out_bv;
+private int i_flag_arrivee_a_dest;  // flags 0x0003
+private int i_mon_etage;
+private int i_dest_etage;
+private int i_init_pos_etage;
+private int i_flag_go_best_sight;
+private int i_net_start_etage;
+private int i_net_dest_etage;
+private int i_flag_return_in_BV;
+private int i_flag_recule;
+private int i_flag_half_way;
+private int i_flag_way_forceortho;
+private int i_flag_chemin_complet;
+private float f_force_turn_side;
+private float f_move_toler_arrivee;
+private float f_delay_va_vers_son;
+private float f_time_je_ne_bouge_pas = -100000000376832.0;
+private float f_time_course = -100000000376832.0;
+private float f_way_length = 100000000376832.0;
+private float f_time_go_best_sight = -100000000376832.0;
+private float f_time_force_find_way;
+private float f_rot_blend_speed;
+private vector v_last_move_dest_pos;
+private vector v_move_dest_pos;
+private vector v_dest_sight;
+private vector v_last_valid_pos;
+private vector v_last_go_best_sight_pos;
+private vector v_retour_start_pos;
+private vector v_retour_start_sight;
+private vector v_way_last_destpos;
+private object ao_wp[30];
+private object o_net_start_wp;
+private int i_current_mode = -1;
+private int i_last_mode = -1;
+private int i_mode_phase;
+private int i_flag_init_done;
+private float f_time_phase;
+private float f_time_start_mode;
+private int i_last_event = -1;
+private int i_flag_target_good_Z;
+private int i_flag_sally_pendue;
+private int i_flag_sally_pendue_vue;
+private int i_flag_sally_pendue_au_dessus;
+private int i_flag_fast_move[10];
+private int i_flag_clear_vision[10];
+private int i_flag_compagnon_vu[10];
+private int i_flag_full_vision[10];
+private int i_flag_wall_interposition;
+private int i_last_actor_seen;
+private int i_sound_event_id[10];
+private int i_flag_garde_a_vous;
+private int i_flag_update_pos_report;
+private int i_last_sound_event_id;
+private float f_actor_dist[10];
+private float f_actor_dot[10];
+private float f_event_dist;
+private float f_time_event;
+private float f_cone;
+private float f_cos_cone_vue;
+private float f_cone_clair;
+private float f_cos_cone_vue_clair;
+private float f_cone_Z_normal;
+private float f_cone_Z_offset_normal;
+private float f_cos_cone_Z_vue_normal;
+private float f_cone_Z_doute;
+private float f_cone_Z_offset_doute;
+private float f_cos_cone_Z_vue_doute;
+private float f_time_vu[10];
+private float f_time_pas_vu[10];
+private float f_duree_vision[10];
+private float f_time_last_cri;
+private float f_time_last_sound_event;
+private float f_sound_event_deathtime[10];
+private float f_time_last_event;
+private vector v_event_pos;
+private vector v_last_event_pos;
+private vector v_event_sight_pos;
+private vector v_event_dir;
+private vector v_event_hor_dir;
+private vector v_wall_normal;
+private vector v_last_sound_pos;
+private object o_sound_pos_wp;
+private object o_garde_va_vers_event;
+private vector macro_regard_aleatoire_v_curr;
+private vector macro_regard_aleatoire_v_targ;
+private vector macro_regard_aleatoire_v_inte;
+private int macro_regard_aleatoire_i_cpt;
+private float f_time_poste_regard;
+private vector v_direction_regard;
+private vector v_regard;
+private vector v_regard_horizon;
+private vector v_Z_regard_normal;
+private vector v_Z_regard_doute;
+private object o_me;
+private float f_ma_taille = 2.0;
+private float f_taille_ennemi = 1.5;
+private float f_dist_me_to_sally;
+private object o_ma_tete;
+private object o_marteau;
+private object o_pied_droit;
+private object o_pied_gauche;
+private object o_avant_bras_gauche;
+private object o_torse;
+private object o_jetpack;
+private int i_flag_in_FM;
+private int i_flag_Sally_valid_fight;
+private int i_flag_cant_paf;
+private int i_flag_test_hit;
+private int i_flag_hit_tested;
+private int i_force_paf;
+private int i_frame_paf_start;
+private int i_frame_paf_end;
+private int i_flag_force_fight;
+private int i_flag_force_bouclier;
+private int i_paf_inerte;
+private int i_nb_gardes_en_fight;
+private int i_flag_paf_couille;
+private int i_paf_anim_num;
+private int i_flag_frappe_echec;
+private int i_flag_force_zde_test;
+private float f_time_frappe;
+private float f_delay_between_HH_attack;
+private vector v_paf_dir;
+private vector v_last_pos;
+private vector v_jetpack_last_pos;
+private vector v_jetpack_last_sight;
+private vector v_jetpack_last_banking;
+private float f_force_du_coup;
+private float f_Energie_courante = 160.0;
+private float f_Energie_max = 160.0;
+private float f_Shield_courant;
+private float f_Shield_max;
+private message m_msg;
+private int i_flag_a_terre;
+private float f_time_a_terre[10];
+private float f_time_debut_att;
+private float f_delay_lastshoot;
+private float f_time_paf_HH;
+private int i_marteau_degaine;
+private vector v_marteau_pos;
+private object o_pied_appuie;
+object des_o_laser;
+private float f_freq_shoot;
+private float f_time_blind_shoot;
+private float f_time_last_blind_shoot;
+private float f_time_salve;
+private object o_laser;
+private object o_grenade;
+private int i_flag_shoot;
+private int i_nb_shots;
+private int i_flag_grenade;
+private int i_flag_grenade_allowed;
+private int i_flag_forbid_target_change;
+private object o_wanted_actor;
+private object o_wanted_actor_head;
+private int i_wanted_actor_index;
+private vector v_wanted_actor_pos;
+private vector v_wanted_actor_head_pos;
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+private int i_flag_moque_allowed;
+object des_o_ronde_wp;
+private object o_current_wp;
+private object o_next_wp;
+private object o_pause_wp;
+private network n_net;
+private float f_time_pause;
+private float f_delai_pause;
+private vector v_init_sight;
+private vector v_init_pos;
+object des_o_planton_wp[10];
+private int i_nb_planton_wp;
+private int i_index_planton_wp;
+private int i_planton_mode;
+private int i_planton_phase;
+private int i_synchro_mode;
+private float f_planton_angle;
+private float f_planton_blend_pos_speed;
+private vector v_planton_sight;
+private object ao_projectiles_vu[10];
+private int i_projectile_index;
+private float f_time_projectile_vu;
+private int GFX_Torche = -1;
+private float f_torche_length;
+private float f_torche_angle;
+private int i_flag_init_blend;
+private int GFX_Vue = -1;
+private color c_gfx_vue;
+private int GFX_Particules_G = -1;
+private int GFX_Particules_D = -1;
+private int GFX_Particules_H = -1;
+private int i_hole_index_G;
+private int i_hole_index_D;
+private float f_time_wall_col;
+private float f_time_change_hole;
+private float f_ground_Z;
+private float f_time_ground_col;
+private vector v_GFX_PG_last_pos;
+private vector v_GFX_PD_last_pos;
+private object o_pote_a_aider;
+private object o_pote_qui_aide;
+int des_turn_side = 1;  // flags 0x0002
+object des_wp_of_net;
+private network n_gaz_net;
+private object o_gaz_next_wp;
+private vector v_gaz_last_pos;
+private object o_armageddon;
+private vector v_armageddon_pos;
+private int i_flag_armageddon;
+private int i_flag_armageddon_txt;
+object des_grenade = "DUP_Garde_Grenade_.gao";  // DUP_Garde_Grenade_.gao = 0x72004DEE
+private float f_time_grenade;
+private float f_delai_grenade;
+private float f_time_protect;
+private object o_shield;
+object des_a_voir[10];
+private int i_nb_a_voir;
+private int ai_a_voir_last_capa[10];
+private int i_snd_scan = -1;
+private float f_snd_scan_init_freq;
+private float f_snd_scan_init_vol;
+private float f_snd_scan_vol;
+private int i_snd_bouclier_loop = -1;
+private int i_snd_gaz_loop = -1;
+private float f_scale_Z_factor;
+private float f_scale_XY_factor;
+private int i_last_paf_type;
+private float f_time_paf;
+private int f_time_garde_a_vous = -276824064;
+private int i_flag_hit_miss;
+private int i_nb_repousse;
+private float f_marteau_morph;
+private int GFX_Flash = -1;
+private float f_test_visu_dist;
+private float f_test_visu_dot_product;
+private vector v_test_visu_ray_pos;
+private vector v_test_visu_wall_normal;
+private int i_nb_txt;
+private int ai_txt_index[10];
+private int i_flag_say_once;
+private int i_last_txt_index = -1;
+private float f_time_display_txt;
+private float f_delay_display_txt;
+private float af_time_txt[10];
+private float af_lifetime_txt[10];
+private float af_displaytime_txt[10];
+private float f_time_ground;
+private float f_time_anim_attente;
+private float f_delai_avant_variante;
+private float f_time_sally_is_running;
+private float f_time_propose_kick;
+private float f_event_short_way_dist;
+private int i_flag_vigilance_mode;
+private int i_flag_balayage;
+private int i_flag_balayage_allowed;
+private int i_flag_moustache;
+private int i_flag_sally_immobile;
+private float f_time_sally_immobile;
+private float f_time_appolo13_plafond;
+private int GFX_Fire = -1;
+private float f_time_ca_vient_de_la_bas;
+private int i_flag_chute;
+
+function track0 = "Dark_Trooper_DT_init";  // Dark_Trooper_DT_init = 0x7200263C

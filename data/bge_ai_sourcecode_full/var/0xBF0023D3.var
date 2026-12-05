@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+float des_light_near_min = 1.0;  // flags 0x7465
+saveal reinit private float des_stop_delai_min = 0.009999999776482582;  // flags 0x0065
+float des_light_near_max = 1.0;  // flags 0x6F61
+saveal reinit float des_light_far_min = 2.0;  // flags 0x0074
+private float des_X_min = -0.009999999776482582;
+float des_stop_delai_max = 0.019999999552965164;  // flags 0x5F74
+float des_light_far_max = 2.0;  // flags 0x6F00
+float des_X_max = 0.009999999776482582;  // flags 0x6961
+float des_Y_min = -0.009999999776482582;  // flags 0x7473
+private float des_Y_max = 0.009999999776482582;
+float des_Z_min;  // flags 0x7561
+save reinit float des_Z_max;  // flags 0x0032
+float des_move_delai_min = 0.009999999776482582;  // flags 0x5F69
+saveal reinit private int des_je_suis_une_light = 1;  // flags 0x0065
+float des_move_delai_max = 0.019999999552965164;

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+message tm_msg;
+
+if (OBJ_CapaTest(1))
+{
+    if (f_time_capture && TIME_Elapsed(f_time_capture, 0.5))
+    {
+        tf_coef = TIME_Get() - (f_time_capture + 0.5) / 2;
+    }
+    else
+    {
+        tf_coef = 0;
+    }
+    des_f_size = MATH_FloatBlend(des_f_size, 5, tf_coef);
+    OBJ_ZoomSet(des_f_size);
+    GFX_Setf(i_idhalo, 21000, 15 * des_f_size);
+    GFX_Setf(i_idhalo, 21002, 5 * des_f_size);
+}

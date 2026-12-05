@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 2 3 1 4 5
+
+float des_f_dist_fight = 5.0;
+private int i_flag_in_FM;
+private int i_flag_FM_selectionnable;
+private float f_time_destroy;
+private object o_sender;
+
+function track0 = "Fight_Me_Fight_Me_init";  // Fight_Me_Fight_Me_init = 0x720009C4

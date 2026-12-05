@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2599;  // flags 0xFF81
+int des_i_look_interdit;  // flags 0xFF66
+object des_o_actor_capa1 = "GST_COURSE_MANAGER_course01.gao";  // flags 0xFF52; GST_COURSE_MANAGER_course01.gao = 0x75002700
+int des_i_capa_test1 = 2048;  // flags 0xFF43
+int des_i_cbit_test1 = 1024;  // flags 0xFF38
+int des_i_Flag_debut = 1;
+object des_ai_perso_localisation[5] = ("_PJ_Camera.gao", nobody, nobody, nobody, nobody);  // _PJ_Camera.gao = 0x71003F56
+float des_f_duree_dialogues[5] = (3.799999952316284, 0.0, 0.0, 0.0, 0.0);
+object des_o_actor_cbit1 = "GST_COURSE_MANAGER_course01.gao";  // GST_COURSE_MANAGER_course01.gao = 0x75002700
+object des_ao_acteur_dialog[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // _PJ_Militaire.gao = 0x7100596B
+int des_i_ripley = 2;
+object des_o_actor_detec1;
+int i_Sound_Localisation_type;
+text des_at_lignes_texte[5] = (text(3489674278, 16), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0));
+int des_i_specialFlag_test2 = 2599;
+int des_i_inventaire_interdit;

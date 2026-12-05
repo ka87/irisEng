@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_head;
+object to_camera;
+vector tv_pos;
+float tf_dot_product;
+color tc_flash;
+
+return;
+to_camera = VIEW_GetObject(0);
+to_head = OBJ_Me();
+tv_pos = @to_head OBJ_PosGet();
+tv_pos += @to_head OBJ_BankingGet() * (f_zoom * 0.25);
+tv_pos += OBJ_SightGet() * (f_zoom * 0.5);
+tf_dot_product = MATH_VecDotProduct(-OBJ_SightGet(), @to_camera OBJ_SightGet());
+if (tf_dot_product > 0.0)
+{
+    if (GFX_Flash == -1)
+    {
+        GFX_Flash = GFX_Add(21);
+        GFX_FlagSet(GFX_Flash, 4, 1);
+        GFX_MaterialSet(GFX_Flash, "SFX_explosion.gao", 20);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Setf(GFX_Flash, 21000, 0.1 * f_zoom);
+        GFX_Setf(GFX_Flash, 21002, 0.0);
+        GFX_Setf(GFX_Flash, 21003, 0.0);
+        GFX_Setf(GFX_Flash, 21004, 10.0 * f_zoom);
+        GFX_Setf(GFX_Flash, 21006, 3.14159274);  // pi as the nearest float, not gold's rounded decimal: see the notes, gold dropped this region
+        GFX_Seti(GFX_Flash, 21104, 7);
+    }
+    GFX_Setv(GFX_Flash, 21200, tv_pos);
+    GFX_Setv(GFX_Flash, 21201, @to_camera OBJ_BankingGet());
+    GFX_Seti(GFX_Flash, 21101, COLOR_Blend(0, 1644912, tf_dot_product));
+}
+else
+{
+    if (GFX_Flash != -1)
+    {
+        GFX_Del(GFX_Flash);
+        GFX_Flash = -1;
+    }
+}
+if (GFX_Halo_Main_G == -1)
+{
+    GFX_Halo_Main_G = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_Main_G, 4, 1);
+    GFX_MaterialSet(GFX_Halo_Main_G, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_Main_G, 21002, 0.5 * f_zoom);
+    GFX_Seti(GFX_Halo_Main_G, 21103, 1);
+    GFX_Seti(GFX_Halo_Main_G, 21101, 12632192);
+    GFX_Setf(GFX_Halo_Main_G, 21000, 1.0 * f_zoom);
+}
+tv_pos = @o_main_gauche OBJ_PosGet();
+tv_pos += @o_main_gauche OBJ_BankingGet() * (0.2 * f_zoom);
+GFX_Setv(GFX_Halo_Main_G, 21200, tv_pos);
+if (GFX_Halo_Main_D == -1)
+{
+    GFX_Halo_Main_D = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo_Main_D, 4, 1);
+    GFX_MaterialSet(GFX_Halo_Main_D, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo_Main_D, 21002, 0.5 * f_zoom);
+    GFX_Seti(GFX_Halo_Main_D, 21103, 1);
+    GFX_Seti(GFX_Halo_Main_D, 21101, 12632192);
+    GFX_Setf(GFX_Halo_Main_D, 21000, 1.0 * f_zoom);
+}
+tv_pos = @o_main_droite OBJ_PosGet();
+tv_pos += @o_main_droite OBJ_BankingGet() * (0.2 * f_zoom);
+GFX_Setv(GFX_Halo_Main_D, 21200, tv_pos);

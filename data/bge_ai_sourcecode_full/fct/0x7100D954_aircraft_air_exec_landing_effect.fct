@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_companion;
+int ti_nbr_of_actor_on_air;
+int ti_i;
+float tf_force;
+
+ti_nbr_of_actor_on_air = 0;
+tf_force = 1;
+if (!(@"univers.oin" Perso_ID_passengers_list[10] & (1 << 8)))  // univers.oin = 0x71003FF9
+{
+    if (@"_PJ_Sally.gao" OBJ_HierarchyGet() == "PJ_aircraft_col.gao")  // _PJ_Sally.gao = 0x71003F5A; PJ_aircraft_col.gao = 0x72000622
+    {
+        ti_nbr_of_actor_on_air++;
+    }
+}
+for (ti_i = 0; ti_i < 6; ti_i++)
+{
+    if (!(@"univers.oin" Perso_ID_passengers_list[10] & (1 << ti_i)))  // univers.oin = 0x71003FF9
+    {
+        to_companion = @"univers.oin" Perso_ID_actor[ti_i];
+        if (to_companion && @to_companion OBJ_HierarchyGet() == "PJ_aircraft_col.gao")  // PJ_aircraft_col.gao = 0x72000622
+        {
+            ti_nbr_of_actor_on_air++;
+            tf_force = 2;
+        }
+    }
+}
+if (ti_nbr_of_actor_on_air > nbr_of_actor_on_air)
+{
+    DYN_SpeedSetVector(DYN_SpeedGetVector() + cvector(0, 0, -tf_force));
+    AI_Execute("aircraft_air_exec_GFX_ripple");  // aircraft_air_exec_GFX_ripple = 0x7200461A
+}
+else
+{
+    if (ti_nbr_of_actor_on_air < nbr_of_actor_on_air)
+    {
+        DYN_SpeedSetVector(DYN_SpeedGetVector() + cvector(0, 0, tf_force));
+        AI_Execute("aircraft_air_exec_GFX_ripple");  // aircraft_air_exec_GFX_ripple = 0x7200461A
+    }
+}
+nbr_of_actor_on_air = ti_nbr_of_actor_on_air;

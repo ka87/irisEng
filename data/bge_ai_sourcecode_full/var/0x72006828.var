@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+saveal reinit private int i_SF_a_Changer[20] = (2425, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0061
+saveal reinit private object des_targetdeplacement_entree_ = "_Arac_Walking.gao";  // flags 0x0065; _Arac_Walking.gao = 0x720044E4
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x6564; _PJ_Enterprise.gao = 0x71003F3E
+int des_je_fais_aussi_sortie_de_m;  // flags 0x6D65
+reinit int des_mode_external_validation = 1;  // flags 0x00AE
+saveal reinit private int des_mode_checkpoint = 1;  // flags 0x0061
+object des_pos_camera = "ES_10_Checkpoint_Spider.gao";  // flags 0x7264; ES_10_Checkpoint_Spider.gao = 0x7200682A
+object des_pos_enterprise = "ES_10_Checkpoint_Spider.gao";  // flags 0x6F74; ES_10_Checkpoint_Spider.gao = 0x7200682A
+float des_distance_je_rend_le_contr = 100.0;  // flags 0x7265
+int des_numero_de_l_entree = 10;
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x6C61; _PJ_Aircraft.gao = 0x7100BBDC
+save reinit int des_vers_entree_numero = 1;  // flags 0x0032
+object des_o_perso_detect = "_PJ_Enterprise.gao";  // flags 0x7473; _PJ_Enterprise.gao = 0x71003F3E
+saveal reinit private float des_distance_je_change_de_map = 100.0;  // flags 0x0061
+int des_vers_map_numero = 170;

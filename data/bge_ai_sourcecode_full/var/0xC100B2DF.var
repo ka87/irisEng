@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_specialFlag_vrai1 = 2385;  // flags 0x3F00
+int des_i_specialFlag_vrai2 = 2387;  // flags 0x3F00
+int des_i_nbre_conditions = 2;

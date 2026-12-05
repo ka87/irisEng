@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+save reinit private int i_Peyj_map = 173;  // flags 0x0033
+save reinit private object des_sally = "_PJ_Sally.gao";  // flags 0x0039; _PJ_Sally.gao = 0x71003F5A
+saveal reinit object des_pos_militaire = "ES_cine_revo_mili_init.gao";  // flags 0x006A; ES_cine_revo_mili_init.gao = 0xD9007643
+save reinit object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x00B2; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+saveal object des_targetdeplacement_entree_ = "ES_cine_revo.gao";  // flags 0x00CA; ES_cine_revo.gao = 0xD900763C
+saveal object des_targetdeplacement_sortie_ = "ES_cine_revo.gao";  // flags 0x00D6; ES_cine_revo.gao = 0xD900763C
+saveal reinit int i_Milit_map = 173;  // flags 0x00E2
+optim int des_Carte_Etage = 4;  // flags 0x0106
+optim int des_entree_cine_auto;  // flags 0x010C
+save optim int des_je_fais_aussi_sortie_de_m;  // flags 0x0118
+saveal optim int i_Aircraft_status;  // flags 0x0140
+save reinit private optim object des_pos_camera = "ES_cine_revo_cam_init.gao";  // flags 0x01BB; ES_cine_revo_cam_init.gao = 0xD9007645
+saveal private optim object des_militaire = "_PJ_Militaire.gao";  // flags 0x01D7; _PJ_Militaire.gao = 0x7100596B
+saveal private optim int i_Enterprise_status;  // flags 0x01DD
+saveal reinit private optim int des_numero_de_l_entree = 10;  // flags 0x01E9
+object des_pos_sally = "ES_cine_revo.gao";  // flags 0x0213; ES_cine_revo.gao = 0xD900763C
+object des_pos_peyj = "ES_cine_revo_peyj_init.gao";  // flags 0x0219; ES_cine_revo_peyj_init.gao = 0xD9007642
+int des_vers_entree_numero = 10;  // flags 0x0226
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x022C; _PJ_Sally.gao = 0x71003F5A
+int i_Peyj_status = 4;  // flags 0x0244
+int des_vers_map_numero = 151;  // flags 0x0258
+int des_sortie_cine_auto;  // flags 0x0285
+int i_Milit_status = 4;

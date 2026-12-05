@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+if (des_SF_activation)
+{
+    if (des_SF_activation > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_activation);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        f_morph_progression = des_f_morph_final_prog;
+        OBJ_CapaSet(256, 0);
+        if (des_colmap_init)
+        {
+            @des_colmap_init COL_ColMapActivationSet(0, -1);
+        }
+        if (des_colmap_final)
+        {
+            @des_colmap_final COL_ColMapActivationSet(-1, 0);
+        }
+    }
+    else
+    {
+        f_morph_progression = des_f_morph_init_prog;
+        OBJ_CapaSet(0, 256);
+        if (des_colmap_init)
+        {
+            @des_colmap_init COL_ColMapActivationSet(-1, 0);
+        }
+        if (des_colmap_final)
+        {
+            @des_colmap_final COL_ColMapActivationSet(0, -1);
+        }
+    }
+}
+else
+{
+    f_morph_progression = des_f_morph_init_prog;
+}
+OBJ_MorphProgSet(0, f_morph_progression);
+OBJ_MorphFactorSet(0, 1);
+AI_TrackCurChangeNow("Morph_Progressator_Morph_P_comportement");   // Morph_Progressator_Morph_P_comportement = 0x72002B94

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2674;  // flags 0x000A
+save reinit private int des_i_cine_type = 7;  // flags 0x003B
+saveal reinit int des_i_SndMdf_Voix;  // flags 0x0076
+reinit object des_o_actor_zone1 = "CINE_ARRIVEE_CYCLOP_EVENTS.gao";  // flags 0x00AA; CINE_ARRIVEE_CYCLOP_EVENTS.gao = 0x3500AEF5
+save reinit private float des_f_Fadergroup = 1.0;  // flags 0x00B3
+saveal float des_f_aire_visibilite = 1.0;  // flags 0x00D8
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

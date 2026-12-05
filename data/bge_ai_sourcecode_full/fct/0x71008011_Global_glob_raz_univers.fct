@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_ind2;
+int ti;
+object to_obj;
+
+if (@"univers.oin" i_engine_mode == 0)  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" load_world = 0;
+    @"univers.oin" world_ID = -1;
+    @"univers.oin" world_key = 0;
+    @"univers.oin" world_loaded_id = 0;
+    ti = 0;
+    while (ti < 12)
+    {
+        @"univers.oin" Perso_ID_world_ID[ti] = 0;
+        @"univers.oin" Perso_ID_pos[ti] = cvector(0, 0, 0);
+        @"univers.oin" Perso_ID_sight[ti] = cvector(0, 0, 0);
+        @"univers.oin" Perso_ID_status[ti] = 0;
+        @"univers.oin" Perso_ID_actor[ti] = 0;
+        ti++;
+    }
+    @"univers.oin" Perso_ID_Companion = -1;
+    @"univers.oin" deguisement_world_ID = 0;
+    @"univers.oin" deguisement_pos = cvector(0, 0, 0);
+    @"univers.oin" deguisement_sight = cvector(0, 0, 0);
+    @"univers.oin" deguisement_status = 0;
+    @"univers.oin" Perso_ID_status[8] = 0;
+    ti_ind2 = 0;
+    while (ti_ind2 < 12)
+    {
+        ti_ind = 0;
+        while (ti_ind < 50)
+        {
+            @"univers.oin" objet_inventaire[ti_ind2][ti_ind] = 0;
+            ti_ind++;
+        }
+        ti_ind2++;
+    }
+}
+@"univers.oin" Carte_i_NbSpot = 0;

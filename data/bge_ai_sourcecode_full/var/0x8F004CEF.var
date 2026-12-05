@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_ao_montrer_les_secteurs[40] = ("SCT_Quartier3.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F00; SCT_Quartier3.gao = 0x8F004CD6
+object des_ao_virer_les_secteurs[40] = ("SCT_Entree.gao", "SCT_K6.gao", "SCT_K8.gao", "SCT_K10.gao", "SCT_K11.gao", "SCT_K13.gao", "SCT_K3.gao", "SCT_3.gao", "SCT_4.gao", "SCT_2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_Entree.gao = 0x8F004CD3; SCT_K6.gao = 0x8F004CC7; SCT_K8.gao = 0x8F004CCA; SCT_K10.gao = 0x8F004CAC; SCT_K11.gao = 0x8F004CAF; SCT_K13.gao = 0x8F004CB5; SCT_K3.gao = 0x8F004CBE; SCT_3.gao = 0x8F004CDB; SCT_4.gao = 0x8F004CDC; SCT_2.gao = 0x8F004CDA

@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+text txt;
+int j;
+int k;
+
+if (des_mamago)
+{
+    TIME_Wait(0.0001);
+}
+des_i_Restart = 0;
+if (!OBJ_TextRequest(0, 0))
+{
+    return;
+}
+if (!des_i_Mode)
+{
+    if (des_mamago && @des_mamago g_int_C4[3] == 15)
+    {
+        txt = TEXT_Get(des_txt_File, des_i_IndexOrCode - 1);
+    }
+    else
+    {
+        txt = TEXT_Get(des_txt_File, des_i_IndexOrCode);
+    }
+}
+else
+{
+    if (des_i_Mode == 1)
+    {
+        @"INV_manager.gao" OBJ_TextSet(22, "          ");  // INV_manager.gao = 0x4900FDB4
+        j = 0;
+        while (1)
+        {
+            k = @"univers.oin" ai_codes[des_i_IndexOrCode][j];  // univers.oin = 0x71003FF9
+            if (k == 0)
+            {
+                break;
+            }
+            if (k < 27)
+            {
+                @"INV_manager.gao" OBJ_TextCharSet(22, j, k + 64);  // INV_manager.gao = 0x4900FDB4
+            }
+            else
+            {
+                if (k < 37)
+                {
+                    @"INV_manager.gao" OBJ_TextCharSet(22, j, k - 27 + 48);  // INV_manager.gao = 0x4900FDB4
+                }
+                else
+                {
+                    @"INV_manager.gao" OBJ_TextCharSet(22, j, 32);  // INV_manager.gao = 0x4900FDB4
+                }
+            }
+            j++;
+        }
+        txt = TEXT_Get(0x4900FDC5, 132);
+        @"INV_manager.gao" OBJ_Text2Text(22, 0, -1, txt);  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" OBJ_TextSet(22, "");  // INV_manager.gao = 0x4900FDB4
+    }
+    else
+    {
+        if (des_mamago)
+        {
+            des_i_IndexOrCode = @des_mamago g_int_C4[3];
+            if (des_i_IndexOrCode == 15)
+            {
+                OBJ_Move(OBJ_HorizonGet() * 0.25);
+            }
+        }
+        @"INV_manager.gao" OBJ_TextFloatSet(22, des_i_IndexOrCode, 0);  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" OBJ_TextInsert(22, -1, " P");  // INV_manager.gao = 0x4900FDB4
+        txt = TEXT_Get(0x4900FDC5, 132);
+        @"INV_manager.gao" OBJ_Text2Text(22, 0, -1, txt);  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" OBJ_TextSet(22, "");  // INV_manager.gao = 0x4900FDB4
+    }
+}
+OBJ_3DText(OBJ_Me(), txt);
+OBJ_3DTextLangDependent(OBJ_Me());
+AI_TrackCurChange("Letters_WaitRestart");  // Letters_WaitRestart = 0x49018B57

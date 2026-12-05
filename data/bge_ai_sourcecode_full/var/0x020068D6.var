@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+float des_distance_activation = 1.0;
+object des_o_point_de_saut = "LD_CD_OBJ_caisse_debout_WP_saut.gao";  // LD_CD_OBJ_caisse_debout_WP_saut.gao = 0x020068D8

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private int des_i_mode = 1;  // flags 0x0005
+private object des_o_actor_sight = "CAM_sortie_aircraft_target.gao";  // flags 0x0005; CAM_sortie_aircraft_target.gao = 0xC100D745
+private int des_i_auto_desactive = 1;  // flags 0x0005
+private float des_f_time_disactivate = 5.0;  // flags 0x0005
+private int des_i_cut_enter = 1;  // flags 0x0005
+private int des_i_cut_leave = 1;  // flags 0x0005
+int des_i_user_cut = 1;

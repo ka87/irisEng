@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    o_pilote = des_cine_pilote;
+    if (des_cine_pilote)
+    {
+        @des_cine_pilote OBJ_FlagInvisibleSet(0);
+        @des_cine_pilote OBJ_FlagInactiveSet(0);
+    }
+    if (des_pilote)
+    {
+        @des_pilote OBJ_FlagInvisibleSet(1);
+        @des_pilote OBJ_FlagInactiveSet(1);
+    }
+}
+if (!OBJ_CapaTest(256))
+{
+    AI_TrackCurChangeNow("Flying_Dark_Trooper_FDT_mode_vole");  // Flying_Dark_Trooper_FDT_mode_vole = 0x720058BD
+}
+v_traction = (OBJ_PosGet() - v_last_pos) / TIME_GetDt();
+f_speed = MATH_VecNorm(v_traction);
+if (f_speed)
+{
+    v_traction /= f_speed;
+}
+else
+{
+    v_traction = OBJ_SightGet();
+}
+if (!OBJ_CapaTest(1))
+{
+    AI_Execute("Flying_Dark_Trooper_FDT_exec_s_b");  // Flying_Dark_Trooper_FDT_exec_s_b = 0x720058BE
+}
+v_last_pos = OBJ_PosGet();

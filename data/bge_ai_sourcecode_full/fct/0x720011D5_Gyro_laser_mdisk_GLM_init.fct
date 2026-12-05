@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+COL_LODSet(1, 1);
+o_tourelle = ANI_CanalObjectGet(des_i_canal_tourelle);
+o_canon = ANI_CanalObjectGet(des_i_canal_canon);
+@o_tourelle OBJ_RotateLocalZ(MATH_RandFloat(0, 1.570796));  // gold's constant; pi/2 rounded, not the nearest float
+
+halo_canon = GFX_Add(21);
+GFX_FlagSet(halo_canon, 4, 1);
+GFX_MaterialSet(halo_canon, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(halo_canon, 21002, 0);
+GFX_Seti(halo_canon, 21103, 1);
+GFX_Seti(halo_canon, 21101, 0x800000FF);
+GFX_Setf(halo_canon, 21000, 0.85);
+
+halo_impact = GFX_Add(21);
+GFX_FlagSet(halo_impact, 4, 1);
+GFX_MaterialSet(halo_impact, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(halo_impact, 21002, 0);
+GFX_Seti(halo_impact, 21103, 1);
+GFX_Seti(halo_impact, 21101, 0x800000FF);
+GFX_Setf(halo_impact, 21000, 0.85);
+
+i_ideclaire = GFX_Add(1);
+GFX_FlagSet(i_ideclaire, 0, 1);
+GFX_FlagSet(i_ideclaire, 2, 1);
+GFX_MaterialSet(i_ideclaire, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(i_ideclaire, 1000, 0.15);
+GFX_Seti(i_ideclaire, 1100, 0x800000FF);
+
+AI_TrackCurChangeNow("Gyro_laser_mdisk_GLM_comportement");  // Gyro_laser_mdisk_GLM_comportement = 0x720011D6

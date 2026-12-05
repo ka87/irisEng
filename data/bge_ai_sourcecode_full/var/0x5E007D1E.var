@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+// declaration order: 11 6 3 9 15 16 14 4 10 13 5 7 8 2 12 1
+
+int des_i_visible_init = 1;  // flags 0x0002
+object des_ao_doors[20];
+int des_i_num_doors;
+object des_o_forcevisibleinit;
+object des_o_forcevisibleinit1;
+object des_o_forcevisibleinit2;
+object des_o_forceinvisibleinit;
+object des_o_forceinvisibleinit_not;
+int des_i_water_onoff;  // flags 0x0002
+object des_o_mm;
+int des_i_wait_a_little;  // flags 0x0002
+private int inbv;
+private object lastdoor;
+private int i_ID;
+private int i_washide;
+private int i_totaff;
+
+function track1 = "activator_door_ad_init";  // activator_door_ad_init = 0x5E007D21

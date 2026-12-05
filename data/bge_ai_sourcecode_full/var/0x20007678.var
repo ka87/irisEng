@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_triche_mili_status = 2;  // flags 0x3F73
+int i_PLAN_liste_des_SF[31] = (1224, 1225, 1226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3F50
+color i_Ambiant = 0xFF2C3F4C;  // flags 0x3F77
+color i_Ambiant2 = 0xFF2F3D3C;  // flags 0x3F7A
+object o_PLAN_liste_des_zones[31] = ("CAM_Couloir_ES6.gao", "CAM_Salle aux Rats.gao", "CAM_tunnel.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3F71; CAM_Couloir_ES6.gao = 0x0200103E; CAM_Salle aux Rats.gao = 0x20007812; CAM_tunnel.gao = 0x20007815
+int des_numero_de_l_entree = 7;  // flags 0x3F76
+int des_triche_peyj_status = 2;

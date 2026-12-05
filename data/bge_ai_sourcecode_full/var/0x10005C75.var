@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+saveal float des_f_activation_delay = 1.5;  // flags 0x0048
+saveal int des_i_point_de_vie = 20;
+saveal object des_o_objet_actif = "G_LD_BarriereJaune@5a825e4.gao";  // G_LD_BarriereJaune@5a825e4.gao = 0x020055B1
+saveal int des_mode_test3;  // flags 0x0048
+saveal object des_o_perso_localisation = "G_LD_BarriereJaune@5a825e4.gao";  // flags 0x0048; G_LD_BarriereJaune@5a825e4.gao = 0x020055B1
+saveal object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x0048
+saveal int des_puissance = 3;  // flags 0x0048
+saveal float des_f_largeur = 10.0;  // flags 0x0048
+int des_i_axe_de_recalage = 1;

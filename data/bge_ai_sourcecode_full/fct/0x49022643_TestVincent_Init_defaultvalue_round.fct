@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_PaletSel[0] = -1;
+i_PaletSel[1] = -1;
+i_PaletOldSel[0] = -1;
+i_PaletOldSel[1] = -1;
+f_Angle[0] = -1.57;  // gold's constant; the author's two-decimal pi/2
+f_Str[0] = 0;
+v_Orient[0] = cvector(0, 1, 0);
+f_Delay[0] = 0.99;
+f_Angle[1] = 1.57;  // gold's two-decimal pi/2
+f_Str[1] = 0;
+v_Orient[1] = cvector(0, -1, 0);
+f_Delay[1] = 0.99;
+i_PlayerState[0] = 0;
+i_PlayerState[1] = 0;
+v_ChoosePos[0] = cvector(0, -1, 0) + v_Offset;
+f_ChooseAngle[0] = 0;
+f_ChooseMorph[0] = 0;
+@o_Choose[0] OBJ_PosSet(v_ChoosePos[0]);
+f_ChooseSpeed[0] = 2;
+v_ChoosePos[1] = cvector(0, 1, 0) + v_Offset;
+f_ChooseAngle[1] = 0;
+f_ChooseMorph[1] = 0;
+f_ChooseSpeed[1] = 2;
+i_CompParam[0] = 0;
+i_CompParam[1] = 0;
+@o_LightSwap[0] OBJ_FlagInvisibleSet(1);
+@o_LightSwap[1] OBJ_FlagInvisibleSet(1);

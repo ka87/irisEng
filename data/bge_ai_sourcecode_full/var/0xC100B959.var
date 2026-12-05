@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object o_wp_1_sortie_sally = "OBJ_ascenseur_sortie_haut.gao";  // flags 0x4262; OBJ_ascenseur_sortie_haut.gao = 0xC100B95F
+int des_wp_1_sortie_auto = 1;  // flags 0xBF80
+object o_wp_2_sortie_sally = "OBJ_ascenseur_sortie_bas.gao";  // flags 0xBE28; OBJ_ascenseur_sortie_bas.gao = 0xC100B95E
+int des_wp_2_sortie_auto = 1;  // flags 0xFFFF
+float des_f_time_transfert = 5.0;  // flags 0xFFFF
+object o_wp_1 = "OBJ_ascenseur_IA.gao";  // flags 0xFFFF; OBJ_ascenseur_IA.gao = 0xC100B958
+object o_wp_2 = "OBJ_ascenseur_zone_inf.gao";  // OBJ_ascenseur_zone_inf.gao = 0xC100B960

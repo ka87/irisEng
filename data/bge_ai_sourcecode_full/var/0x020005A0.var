@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_bouffable;  // flags 0xFCAA
+int des_i_type_magnet = -1;  // flags 0xFCAA
+int des_i_poussable = 1;  // flags 0xFCAA
+int des_i_force_necessaire = 2;  // flags 0xFCAA
+int SV_objet_position_ID = 8;  // flags 0xFCAA
+object des_tagoff_si_capaswich = "WP_Detect_Caisse01.gao";  // WP_Detect_Caisse01.gao = 0x0200067E

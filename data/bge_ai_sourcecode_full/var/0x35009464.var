@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 3 5 4 11 13 6 12 1 2 7 9 8 10
+
+int des_i_throw_allowed;  // flags 0x0002
+object o_lance_visee;  // flags 0x0008
+float des_f_lance_angle = 180.0;  // flags 0x0008
+float des_f_lance_distmin = 2.0;  // flags 0x0008
+float des_f_lance_distmax = 10.0;  // flags 0x000C
+int des_i_type_projectile = 4;  // flags 0x0002
+float des_f_offset_cible = 0.5;  // flags 0x0008
+float des_f_offset_lance;  // flags 0x0008
+private message m_lancer;
+int des_i_type_PAF = 3;  // flags 0x0002
+int des_i_type_switch;  // flags 0x0002
+object des_o_acteur_paffe;
+float des_f_portee_son;  // flags 0x0008
+
+function track2 = "Detecteur_PAF_LanceMoi_pafl_init";  // Detecteur_PAF_LanceMoi_pafl_init = 0x35009465

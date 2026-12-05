@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 28 model variable(s)
+
+// declaration order: 1 25 5 14 15 3 19 21 22 20 6 27 28 11 26 9 10 23 17 12 7 16 18 13 8 4 24 2
+
+int SF_etage_0ou1;  // flags 0x0008
+int numero_de_l_entree_pour_depla = -1;  // flags 0x0008
+object liste_ordonne_des_etages[5];  // flags 0x0008
+int etage_courant;  // flags 0x0008
+int sens = 1;  // flags 0x000A
+float speed = 5.0;  // flags 0x0008
+object perso_interupteur_next_floor1;  // flags 0x0008
+object perso_interupteur_next_floor2;  // flags 0x0008
+object perso_interupteur_next_floor3;  // flags 0x0008
+object perso_col_map;  // flags 0x0008
+int ascenseur_avec_porte = 1;  // flags 0x000A
+float delai_max_attente_fermeture = 2.0;
+float f_tempo_avant_deplacement;
+int i_freeze_in_mvt;  // flags 0x0002
+int i_freeze_avec_blindage_lune = 1;  // flags 0x0002
+float f_freeze_dist_max = 3.5;
+private int id_colmap_a_activer;  // flags 0x0009
+private int etage_next;  // flags 0x0009
+private int i_cmap_active;  // flags 0x0003
+private int i_separation;  // flags 0x000B
+private int i_answer;  // flags 0x000B
+private float f_time;
+private int i_move;
+private int i_snd_instance = -1;  // flags 0x0009
+int i_snd_a_larret;  // flags 0x0008
+private int i_snd_req_a_larret = -1;  // flags 0x0009
+private int i_snd_instance2 = -1;  // flags 0x0009
+private float f_timeZ;
+
+function track2 = "ascenseur_as_init";  // ascenseur_as_init = 0x7100BD35

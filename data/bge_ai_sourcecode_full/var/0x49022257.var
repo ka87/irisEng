@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 3 7 2 8 5 4 6 1
+
+object o_Palet;
+object o_Cine;
+object o_Cine1;
+object o_Text;
+private int bet;
+private int win;
+private int i_replique;
+private float f_time_replique;
+
+function track0 = "TestVincent_Manager_start";  // TestVincent_Manager_start = 0x49022263

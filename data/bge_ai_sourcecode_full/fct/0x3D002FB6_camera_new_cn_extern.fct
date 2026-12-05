@@ -1,0 +1,90 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_temp;
+vector tv_temp1;
+float tf_temp;
+int ti_gencam;
+
+if (IO_ButtonPressed(4) && (IO_ButtonPressed(6) && IO_ButtonPressed(7)))
+{
+    i_request_cut = 1;
+    f_request_z = 2;
+    f_request_dist = 8;
+    i_request_cut = 1;
+    v_request_tgt = cvector(0, 0, 1);
+    to_obj = AI_MainActorGet(0);
+    v_request_axis = -@to_obj OBJ_SightGet();
+    if (!MATH_VecNull(v_request_pos_cible))
+    {
+        v_request_pos_cible = @to_obj OBJ_PosGet();
+    }
+}
+if (@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(256))  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+{
+    o_plugto = "_PJ_Camera_Speciale.gao";  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    i_can_assign = 0;
+    i_was_look = 1;
+}
+else
+{
+    if (i_was_look)
+    {
+        to_obj = AI_MainActorGet(0);
+        v_request_axis = -@to_obj OBJ_SightGet();
+        f_request_big_blend_until_rea = 9;
+        i_was_look = 0;
+    }
+}
+if (@"_PJ_Camera.gao" OBJ_FlagsControlGet() & 4194304)  // _PJ_Camera.gao = 0x71003F56
+{
+    i_can_assign = 0;
+}
+if (VIEW_GetObject(0) != "_PJ_Camera.gao")  // _PJ_Camera.gao = 0x71003F56
+{
+    i_can_assign = 0;
+}
+if (@"_PJ_Camera.gao" current_camera_mode == 3)  // _PJ_Camera.gao = 0x71003F56
+{
+    o_plugto = "_PJ_Camera.gao";  // _PJ_Camera.gao = 0x71003F56
+    i_was_cine = 1;
+}
+else
+{
+    if (i_was_cine)
+    {
+        i_was_cine = 2;
+    }
+}
+if (!MATH_VecNull(v_gencam_axis))
+{
+    v_request_axis = v_gencam_axis;
+    f_request_big_blend = 4;
+    v_gencam_axis = cvector(0, 0, 0);
+}
+if (f_gencam_dist)
+{
+    f_request_dist = f_gencam_dist;
+    f_curdist = f_gencam_dist;
+    f_gencam_dist = 0;
+}
+if (f_gencam_z_pos)
+{
+    f_request_z = f_gencam_z_pos;
+    f_gencam_z_pos = 0;
+}
+if (!MATH_VecNull(v_gencam_tgtpos))
+{
+    f_request_blend_tgtposXY = 0.5;
+    f_request_blend_tgtposZ = 0.5;
+    v_request_pos_tgt = v_gencam_tgtpos;
+    v_gencam_tgtpos = cvector(0, 0, 0);
+}
+if (!MATH_VecNull(v_request_cut_axis))
+{
+    v_request_axis = v_request_cut_axis;
+    i_request_cut = 1;
+    v_request_cut_axis = cvector(0, 0, 0);
+}

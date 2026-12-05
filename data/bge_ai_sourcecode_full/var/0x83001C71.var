@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+saveal object des_o_objet_a_tester = "EVT_ActivationLaser_GR01.gao";  // flags 0x0044; EVT_ActivationLaser_GR01.gao = 0x8300094E
+saveal reinit int des_i_aucun_recalage_entre_pa = 1;  // flags 0x006E
+reinit private int des_capa_a_tester = 256;  // flags 0x00A7
+saveal private optim object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x015F
+save private optim int des_puissance = 3;  // flags 0x0199
+saveal reinit private optim float des_f_largeur = 2.450000047683716;  // flags 0x01E7
+int des_i_axe_de_recalage = 1;

@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int Valide_Effet_1_Question;
+int des_i_etage = 1;  // flags 0x0750
+text at_questionsReponses[20][2] = (text(3489673258, 113), text(3489673258, 114), text(3489673258, 115), text(3489673258, 116), text(3489673258, 117), text(3489673258, 118), text(3489673258, 119), text(3489673258, 120), text(3489673258, 121), text(3489673258, 122), text(3489673258, 123), text(3489673258, 124), text(3489673258, 125), text(3489673258, 126), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+float f_vitesse_je_regarde_Sally = 0.10000000149011612;  // flags 0x0750
+int des_i_animaux = 37;
+int i_compotement_specifique = 1;  // flags 0x0750
+object o_perso_a_regarder = "LD_PNJ_danseur1.gao";  // LD_PNJ_danseur1.gao = 0xC100A472
+int ai_conditions[20][4] = (12178, 0, 0, 0, 2178, 12364, 12253, 0, 2178, 0, 0, 0, 2253, 10056, 0, 0, 56, 10057, 0, 0, 10375, 14141, 0, 0, 2810, 14141, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0750
+int ai_grisage[20] = (377, 379, 381, 383, 385, 375, 373, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_ne_tourne_que_la_tete = 1;  // flags 0x0750
+int des_i_type_acteur = 2;
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(3489673258, 29));

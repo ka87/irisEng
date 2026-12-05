@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_traction;
+float tf_current_speed;
+
+if (TIME_Elapsed(f_time_perdu, 5))
+{
+    tf_current_speed = des_f_balade_speed;
+}
+else
+{
+    tf_current_speed = des_f_recherche_speed;
+}
+v_spot_sight = OBJ_PosGet() - @des_o_spot_target OBJ_PosGet();
+OBJ_SightSet(v_spot_sight);
+if (@des_o_spot_target COL_Pivot_BVCollide(o_next_waypoint))
+{
+    o_current_waypoint = o_next_waypoint;
+    o_next_waypoint = WAY_NetNextWP(des_n_network, o_current_waypoint, 1, 0);
+}
+tv_traction = @o_next_waypoint OBJ_PosGet() - @des_o_spot_target OBJ_PosGet();
+MATH_VecSetNormalize(tv_traction);
+@des_o_spot_target DYN_TractionSet(tv_traction * tf_current_speed);
+if (@des_o_zone COL_BV_PivotCollide(des_o_spot_target))
+{
+    if (AI_MainActorGet(0) == des_o_detected_actor && MATH_VecDotProduct(MATH_VecNormalize(OBJ_PosGet() - @des_o_detected_actor OBJ_PosGet()), OBJ_SightGet()) > des_f_angle)
+    {
+        o_detected_aircraft = AI_MainActorGet(0);
+        f_time_vu = TIME_Get();
+        OBJ_CapaSet(256, 0);
+        AI_TrackCurChangeNow("Mirador_MIR_comportement_alarme");  // Mirador_MIR_comportement_alarme = 0x72000742
+    }
+}

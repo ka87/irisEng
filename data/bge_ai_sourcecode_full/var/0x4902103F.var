@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 71 model variable(s)
+
+// declaration order: 63 9 18 45 15 41 10 3 37 19 28 1 24 55 38 33 25 11 20 64 21 60 26 42 46 65 47 27 48 12 43 39 51 57 49 16 22 70 66 4 2 52 67 17 34 61 62 58 13 5 35 29 50 30 40 14 68 6 44 31 69 7 36 71 56 8 23 53 54 32 59
+
+object o_Camera;
+object o_Texte;
+object o_Obstacle;
+object o_Sound;
+object o_MDisk;
+object o_Voices;
+object o_DecoSup;
+vector v_Offset;
+int i_Mode;
+int i_ModeAsked;
+int i_Bet;
+int i_Win;
+int i_MenuGrisage[4];
+int i_MenuLevel[4];
+int i_Game;
+int i_GameState;
+int i_NextGameState;
+int i_GameRound;
+float f_GameTime;
+int i_Texte;
+int i_Player;
+int i_PlayerNb;
+int i_PlayerType[2];
+int i_PlayerState[2];
+int i_PlayerWin[2];
+object ao_Palet[8];
+vector av_Pos[8];
+int i_PaletCreated;
+int i_PaletNb;
+int i_PaletSel[2];
+int i_PaletOldSel[2];
+int i_PaletNb0;  // flags 0x0008
+int i_OldPaletNb0;  // flags 0x0008
+object o_Orient[2];
+float f_Angle[2];
+float f_Str[2];
+vector v_Orient[2];
+object o_Choose[2];
+vector v_ChoosePos[2];
+vector v_ChooseStartPos[2];
+vector v_ChooseEndPos[2];
+float f_ChooseAngle[2];
+float f_ChooseMorph[2];
+int i_Display[2];
+float f_Delay[2];
+float f_ChooseSpeed[2];
+object o_LightSwap[2];
+int ai_Pad[2];
+int ai_Stick[2];
+int ai_Bt[2][2];
+int i_PadError;
+int Palet_choosen;
+int i_CompLevel[2];
+vector v_CompOrient[2];
+float f_CompWait[2];
+int i_CompParam[2];
+float f_CompError[2];
+int Cam_Move;
+vector Cam_OldPos;
+vector Cam_OldSight;
+float Cam_Timer;
+vector Cam_Dest[8];
+vector Cam_Sight[8];
+int Cam_NbDest;  // flags 0x0004
+float Menu_TimerJoy;
+int i_UseForce;
+int i_UseSwap;
+text txt_Texte;
+text txt_Inv;
+int i_UseTrack4;
+function fct_Track4;
+
+function track0 = "TestVincent_Init_main";  // TestVincent_Init_main = 0x4902103B
+function track2 = "TestVincent_Camera";  // TestVincent_Camera = 0x4902107A
+function track3 = "TestVincent_Textes";  // TestVincent_Textes = 0x49021080

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 6 5 12 9 11 1 13 2 7 8 10 3 4
+
+object des_o_snap_actor;
+private int i_flag_in_water;
+private int i_flag_trace_on;
+private int GFX_Airtrace = -1;
+private float f_water_Z;
+private float f_last_water_Z;
+private float f_last_valid_water_Z;
+private float f_time_water;
+private float WaterZDelta;
+private float f_time_gfx_trace;
+private float f_speed;
+private vector v_last_pos;
+private vector v_speed;
+
+function track0 = "SFX_Trace_SFX_Trace_init";  // SFX_Trace_SFX_Trace_init = 0x72002F13

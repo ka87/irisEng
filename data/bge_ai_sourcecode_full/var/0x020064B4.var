@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+float des_f_min_mgs;  // flags 0xFCFC
+float des_f_max_mgs = 0.800000011920929;  // flags 0xFCFC
+int des_i_calc_vis = 1;  // flags 0xFC40
+int des_i_mode = 5;  // flags 0xFC40
+float des_f_mgs_hauteur = 2.0;  // flags 0xFC40
+int des_i_test_dodge = 1;  // flags 0xFC14
+int des_i_user_to_mario;  // flags 0xFC06
+int des_i_user_ctrl = 1;  // flags 0xFC02
+int des_i_user_cut = 1;

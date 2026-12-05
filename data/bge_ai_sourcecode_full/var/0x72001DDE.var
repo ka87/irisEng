@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+// declaration order: 17 19 20 9 12 10 7 1 3 2 11 8 21 15 13 4 6 5 16 18 14
+
+int des_SF_mort;
+object des_o_laser_model;  // flags 0x0008
+int des_i_laser_max_nb = 10;  // flags 0x0008
+float des_f_laser_delay_min = 0.20000000298023224;  // flags 0x0008
+float des_f_laser_delay_max = 0.6000000238418579;  // flags 0x0008
+float des_f_dist_vision = 750.0;  // flags 0x0008
+float des_f_angle_vision = 180.0;  // flags 0x0008
+int des_i_resistance = 10;
+object des_o_actor_transfert;
+float des_f_laser_life_time = 4.0;
+float des_f_point_de_vie = 2.0;
+private int i_current_mode = -1;
+private int i_target_type;
+private int i_flag_shoot;
+private float f_time_change_mode;
+private float f_time_laser_shoot;
+private float f_delay_laser_shoot;
+private vector v_me_to_target;
+private object o_target;
+private object ao_laser[10];
+private message m_msg;
+
+function track0 = "Des_Tourelle_laser_Des_TL_init";  // Des_Tourelle_laser_Des_TL_init = 0x72001DDA

@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 34 model variable(s)
+
+// declaration order: 8 3 1 10 9 30 29 24 4 13 2 14 28 11 31 16 19 25 17 12 34 20 21 27 32 33 26 5 15 18 22 6 7 23
+
+private float f_prog = 1.0;
+object o_soleil;
+object o_lune;
+object o_plafond;
+object o_trou;
+object o_lum_moi;
+object o_eclaire;
+object o_position_spirale[10];
+float old_factor;
+int old_color;
+int i_after;
+float f_transparency_coef = 1.0;
+float f_transparency_coef_trou = 2.0;
+int GFX_Halo = -1;
+int i_SFX_baton_Halo1 = -1;
+float f_x;
+float f_y;
+float f_z;
+float f_angle = 1.0;
+float f_rad;
+float f_dist;
+int i_color;
+int i_color2;
+color c_col_soleil;
+color c_col_lune;
+float f_time_eclaire;
+float f_delay_eclaire;
+color c_col_spiral;
+float f_speed_apparition = 0.5;
+float f_time_attaque;
+object o_faisceau;
+float f_dist1;
+float f_dist2;
+int i_jingle;
+
+function track2 = "Spirale_Domz_spd_init";  // Spirale_Domz_spd_init = 0x3D002CD9
+function track3 = "Spirale_Domz_spd_trou";  // Spirale_Domz_spd_trou = 0x3D002F62

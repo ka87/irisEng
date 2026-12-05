@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x5F72
+int SF_qui_me_commande = 3376;  // flags 0x7200
+object Capa_qui_me_commande1 = "E_OBJ_INTER_Porte_Antiretour.gao";  // flags 0x5F6F; E_OBJ_INTER_Porte_Antiretour.gao = 0x10006DCC
+float attente_sup_apres_mvt = 1.0;  // flags 0x6E61
+int i_nbr_track_ouverture = 2;

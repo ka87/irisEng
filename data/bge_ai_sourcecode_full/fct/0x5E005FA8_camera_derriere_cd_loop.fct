@@ -1,0 +1,142 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_main;
+object to_obj_tete;
+vector tv_temp;
+vector tv_temp1;
+int gmat;
+int cancut;
+float tf_min;
+
+if (@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    i_inventaire = 1;
+}
+else
+{
+    if (i_inventaire == 1)
+    {
+        if (i_sim_click)
+        {
+            i_sim_click = 0;
+            i_inventaire = 2;
+        }
+        else
+        {
+            i_inventaire = 0;
+        }
+    }
+    else
+    {
+        if (i_inventaire == 2)
+        {
+            i_sim_click = 1;
+            i_inventaire = 0;
+        }
+    }
+}
+if (i_external_cancut)
+{
+    to_obj = AI_MainActorGet(0);
+    tv_temp = @to_obj OBJ_PosGet() + @to_obj MATH_VecLocalToGlobal(cvector(0, 3.0, 1.5));
+    @"_PJ_Camera.gao" OBJ_PosSet(tv_temp);  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera_Target.gao" OBJ_PosSet(@to_obj OBJ_PosGet() + cvector(0, 0, 1.5));  // _PJ_Camera_Target.gao = 0x35006499
+    @"_PJ_Camera.gao" OBJ_SightGeneralSet(@"_PJ_Camera_Target.gao" OBJ_PosGet() - @"_PJ_Camera.gao" OBJ_PosGet(), cvector(0, 0, 1.0));  // _PJ_Camera.gao = 0x71003F56; _PJ_Camera_Target.gao = 0x35006499
+}
+i_was_external_cancut = i_external_cancut;
+i_external_cancut = 0;
+AI_Execute("camera_derriere_cd_execcut");  // camera_derriere_cd_execcut = 0x3D003BE5
+if (i_cancut || i_sim_click)
+{
+    if (IO_ButtonJustPressed(10) || i_sim_click)
+    {
+        to_obj = AI_MainActorGet(0);
+        COL_ColSetActivationSet(1, 0);
+        if (i_external_cancut)
+        {
+            f_dist = 3.0;
+            v_sight.z = 1.5;
+            tv_temp = @to_obj OBJ_PosGet();
+            f_HauteurZ = tv_temp.z;
+        }
+        v_sight.x = 0;
+        v_sight.y = 0;
+        to_obj_tete = to_obj;
+        if (to_obj == AI_MainActorGet(0))
+        {
+            to_obj_tete = @to_obj ANI_CanalObjectGet(0);
+            if (!to_obj_tete)
+            {
+                tv_temp = @to_obj OBJ_PosGet() + v_sight;
+            }
+            else
+            {
+                tv_temp = @to_obj OBJ_PosGet();
+                tv_temp.z = @to_obj_tete OBJ_PosGet().z;
+                if (@"_PJ_Camera.gao" current_camera_mode == 4)  // _PJ_Camera.gao = 0x71003F56
+                {
+                    tv_temp.z += 1.5;
+                    if (f_dist < 15.0)
+                    {
+                        f_dist = 15.0;
+                    }
+                }
+            }
+        }
+        else
+        {
+            tv_temp = @to_obj OBJ_PosGet() + v_sight;
+        }
+        COL_StartMatrixSet(tv_temp);
+        OBJ_PosSet(tv_temp);
+        if (!MATH_VecNull(v_force_sight))
+        {
+            tv_temp = v_force_sight;
+            v_force_sight = cvector(0, 0, 0);
+        }
+        else
+        {
+            if (MATH_VecNull(v_use_sight))
+            {
+                tv_temp = @to_obj OBJ_SightGet();
+            }
+            else
+            {
+                tv_temp = v_use_sight;
+            }
+        }
+        MATH_VecSetHorzNormalize(tv_temp);
+        if (f_AngleZ)
+        {
+            tv_temp1 = MATH_VecCrossProduct(tv_temp, cvector(0, 0, -1.0));
+            tv_temp = MATH_VecRotate(tv_temp, tv_temp1, f_AngleZ);
+        }
+        tv_temp *= f_dist;
+        DYN_GravitySet(-tv_temp);
+        tv_temp = @o_followed OBJ_PosGet() - tv_temp;
+        if (!f_AngleZ && f_HauteurZ)
+        {
+            tv_temp.z = f_HauteurZ;
+            @"_PJ_Camera.gao" f_z_mgs = f_HauteurZ;  // _PJ_Camera.gao = 0x71003F56
+        }
+        OBJ_PosSet(tv_temp);
+        if (i_sim_click)
+        {
+            i_mustcut = 1;
+        }
+        else
+        {
+            i_mustcut = 2;
+        }
+        OBJ_EngineCall();
+        i_sim_click = 0;
+        i_cancut = 0;
+        AI_Execute("camera_derriere_cd_execcut");  // camera_derriere_cd_execcut = 0x3D003BE5
+    }
+}
+i_sim_click = 0;
+i_cancut = 0;
+v_use_sight = cvector(0, 0, 0);

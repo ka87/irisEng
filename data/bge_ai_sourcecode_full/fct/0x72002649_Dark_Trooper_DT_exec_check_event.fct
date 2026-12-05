@@ -1,0 +1,53 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+if (!o_jetpack)
+{
+    i_last_event = 11;
+    i_wanted_actor_index = 8;
+    o_wanted_actor = @"univers.oin" Perso_ID_actor[i_wanted_actor_index];  // univers.oin = 0x71003FF9
+    i_flag_compagnon_vu[i_wanted_actor_index] = 1;
+    i_flag_full_vision[i_wanted_actor_index] = 1;
+    v_wanted_actor_pos = @o_wanted_actor OBJ_PosGet();
+    o_wanted_actor_head = @o_wanted_actor ANI_CanalObjectGet(0);
+    v_wanted_actor_head_pos = @o_wanted_actor_head OBJ_PosGet();
+    v_armageddon_pos = v_wanted_actor_head_pos;
+    v_wanted_actor_head_pos.z = v_wanted_actor_pos.z + @o_wanted_actor g_float_1010;  // offset 4112 on the actor's own model, which a model-variable receiver cannot name
+    i_last_actor_seen = i_wanted_actor_index;
+    i_dest_etage = @o_wanted_actor OBJ_CapaGet() & 16384;
+    f_time_vu[8] = TIME_Get();
+    f_time_event = TIME_Get();
+    v_event_pos = v_wanted_actor_pos;
+    v_event_sight_pos = v_wanted_actor_pos;
+    return;
+}
+if (OBJ_CapaTest(4))
+{
+    i_last_event = -1;
+    for (ti_i = 0; ti_i <= 8; ti_i++)
+    {
+        f_time_pas_vu[ti_i] = TIME_Get();
+        f_duree_vision[ti_i] = 0.0;
+        f_actor_dist[ti_i] = 100000000000000.0;
+        f_actor_dot[ti_i] = -1.0;
+        i_flag_compagnon_vu[ti_i] = 0;
+        i_flag_fast_move[ti_i] = 0;
+        i_flag_clear_vision[ti_i] = 0;
+    }
+    return;
+}
+if (!(OBJ_CapaGet() & (256 + 2048)) && (f_time_garde_a_vous && !TIME_Elapsed(f_time_garde_a_vous, 8.0)))
+{
+    i_flag_garde_a_vous = 1;
+}
+else
+{
+    i_flag_garde_a_vous = 0;
+}
+AI_Execute("Dark_Trooper_DT_exec_check_collision");  // Dark_Trooper_DT_exec_check_collision = 0x720050CF
+AI_Execute("Dark_Trooper_DT_exec_check_vision");  // Dark_Trooper_DT_exec_check_vision = 0x720050CD
+AI_Execute("Dark_Trooper_DT_exec_check_projectiles");  // Dark_Trooper_DT_exec_check_projectiles = 0x720050BF
+AI_Execute("Dark_Trooper_DT_exec_check_sound");  // Dark_Trooper_DT_exec_check_sound = 0x7200509C

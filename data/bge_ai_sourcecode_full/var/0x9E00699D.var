@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_mode_test;
+float des_f_activation_delay = 0.10000000149011612;
+object des_o_objet_a_tester = "PNJ_Robot_V7_Combat.gao";  // PNJ_Robot_V7_Combat.gao = 0x9E006975
+int des_capa_a_tester = 256;
+object des_o_objet_actif = "PNJ_Robot_V7_Zone.gao";  // flags 0x05FF; PNJ_Robot_V7_Zone.gao = 0x9E006976
+object des_o_perso_localisation = "PNJ_Robot_V7_Barriere.gao";  // flags 0x9E00; PNJ_Robot_V7_Barriere.gao = 0x9E0069A0
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 1.899999976158142;

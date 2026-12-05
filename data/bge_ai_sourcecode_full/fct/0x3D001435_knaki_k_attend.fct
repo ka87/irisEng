@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_temp1;
+float tf_dot;
+
+EVT_Play(1);
+meta (!EVT_IsStop(1))
+{
+}
+OBJ_FlagInvisibleSet(1);
+AI_TrackCurChangeNow("knaki_k_sort");  // knaki_k_sort = 0x3D00128E

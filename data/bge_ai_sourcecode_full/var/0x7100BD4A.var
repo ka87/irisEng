@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 3 7 6 2 4 5 1
+
+int switch_SF_reste_ouverte;  // flags 0x0008
+object switch_condition_ouverture;  // flags 0x0008
+int switch_etat_init;  // flags 0x0002
+object a_activer_a_louverture1;  // flags 0x0008
+object a_activer_a_louverture2;  // flags 0x0008
+object a_activer_a_louverture3;  // flags 0x0008
+object o_activer_si_ouvert;  // flags 0x0008
+
+function track2 = "armoire_arm_init";  // armoire_arm_init = 0x7100BD48

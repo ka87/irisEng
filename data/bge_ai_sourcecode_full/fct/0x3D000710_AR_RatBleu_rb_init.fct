@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();
+    @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (i_MapEtage << 8) + 8;
+    @"INV_manager.gao" i_Animals_Nb++;
+}
+ACT_ActionSet(MATH_RandInt(2, 4));
+time_anim = TIME_Get();
+alea = MATH_RandFloat(0.8, 1.5);
+AI_TrackCurChangeNow("AR_RatBleu_rb_loop");  // AR_RatBleu_rb_loop = 0x3D000711

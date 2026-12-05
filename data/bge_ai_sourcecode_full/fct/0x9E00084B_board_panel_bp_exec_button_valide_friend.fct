@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+object to_txt;
+object to_comp;
+int ti_rand;
+
+if (o_contextuel_object)
+{
+    f_time_superaction = 0.0;
+    i_done_superaction = 1;
+    tm_msg.msg_id = 38;
+    tm_msg.msg_float1 = i_contextuel_prio;
+    tm_msg.msg_sender = o_contextuel_object;
+    tm_msg.msg_gao = o_contextuel_target;
+    @o_contextuel_object MSG_Send(tm_msg);
+    if (@"univers.oin" Perso_ID_Companion == -1)  // univers.oin = 0x71003FF9
+    {
+        return;
+    }
+    if (i_contextuel_prio != 2)
+    {
+        to_txt = @"univers.oin" Perso_ID_actor[@"univers.oin" Perso_ID_Companion];  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Companion < 5 && (to_txt && !@to_txt OBJ_CustomBitsTest(512)))  // univers.oin = 0x71003FF9
+        {
+            to_txt = @"GST_Global.gao" o_actor_texte[@"univers.oin" Perso_ID_Companion];  // GST_Global.gao = 0x710047BC
+            to_comp = @"univers.oin" Perso_ID_actor[@"univers.oin" Perso_ID_Companion];  // univers.oin = 0x71003FF9
+            i_texte_vala = MATH_Modulo(i_texte_vala + 1, 3);
+        }
+    }
+    else
+    {
+        to_txt = @"univers.oin" Perso_ID_actor[@"univers.oin" Perso_ID_Companion];  // univers.oin = 0x71003FF9
+        if (@"univers.oin" Perso_ID_Companion == 0 && (to_txt && !@to_txt OBJ_CustomBitsTest(512)))  // univers.oin = 0x71003FF9
+        {
+            to_txt = @"GST_Global.gao" o_actor_texte[@"univers.oin" Perso_ID_Companion];  // GST_Global.gao = 0x710047BC
+            i_texte_synchro_SAFight = MATH_Modulo(i_texte_synchro_SAFight + 1, 5);
+        }
+    }
+}
+else
+{
+    if (!i_bip_off && (!@"GST_Global.gao" o_acteur_cine_actif && !@"GST_Global.gao" OBJ_CustomBitsTest(16384)))  // GST_Global.gao = 0x710047BC
+    {
+        local_int_40 = SND_Request(3, 128);
+        @"_PJ_Sally.gao" SND_Play(local_int_40);  // _PJ_Sally.gao = 0x71003F5A
+        i_bip_off = 1;
+    }
+}

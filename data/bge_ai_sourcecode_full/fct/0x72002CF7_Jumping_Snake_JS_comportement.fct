@@ -1,0 +1,75 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_new_sight;
+vector tv_me_to_next_wp;
+vector tv_traction;
+vector tv_new_banking;
+float tf_sin;
+float tf_sin_2;
+float tf_cos;
+object to_obj;
+object to_main_actor;
+int ti_sf;
+
+if (2718 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    OBJ_FlagInvisibleSet(1);
+}
+else
+{
+    OBJ_FlagInvisibleSet(0);
+}
+if (o_next_wp && COL_Pivot_BVCollide(o_next_wp))
+{
+    o_current_wp = o_next_wp;
+    o_next_wp = WAY_NetNextWP(n_net, o_current_wp, 3, 0);
+    f_sight_blend_coef = 0;
+    f_banking_blend_coef = 0;
+}
+f_angle += TIME_GetDt() * f_oscillation_speed;
+if (f_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+{
+    f_angle -= 6.283185;  // gold's 2*pi
+}
+tf_sin = MATH_Sin(f_angle);
+tf_cos = MATH_Cos(f_angle);
+f_angle_2 += TIME_GetDt() * f_oscillation_speed * 6;
+if (f_angle_2 >= 6.283185)  // gold's 2*pi
+{
+    f_angle_2 -= 6.283185;  // gold's 2*pi
+}
+tf_sin_2 = MATH_Sin(f_angle_2);
+if (o_next_wp)
+{
+    tv_me_to_next_wp = OBJ_PosGet() - @o_next_wp OBJ_PosGet();
+    MATH_VecSetNormalize(tv_me_to_next_wp);
+    f_sight_blend_coef = MATH_FloatBlend(f_sight_blend_coef, des_f_sight_blend_speed, 2 * TIME_GetDt());
+    f_banking_blend_coef = MATH_FloatBlend(f_banking_blend_coef, des_f_banking_blend_speed, 2 * TIME_GetDt());
+    tv_new_sight = MATH_VecBlend(OBJ_SightGet(), tv_me_to_next_wp, f_sight_blend_coef * TIME_GetDt());
+    tv_new_banking = MATH_VecBlend(OBJ_BankingGet(), @o_current_wp OBJ_BankingGet(), f_banking_blend_coef * TIME_GetDt());
+    OBJ_SightGeneralSet(tv_new_sight, tv_new_banking);
+    to_obj = OBJ_Me();
+    tv_new_banking = MATH_VecBlend(OBJ_BankingGet(), MATH_FloatSign(tf_sin) * OBJ_SightGet(), MATH_AbsFloat(tf_sin) * 0.05000000074505806);
+    @to_obj OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+    tv_pos = OBJ_PosGet();
+    tv_pos += OBJ_BankingGet() * (tf_cos * 3);
+    @to_obj OBJ_PosSet(tv_pos);
+    tv_traction = OBJ_SightGet() * -50;
+    DYN_TractionSet(tv_traction);
+}
+else
+{
+    OBJ_Reinit(1);
+    return;
+}

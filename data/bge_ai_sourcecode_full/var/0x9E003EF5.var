@@ -1,0 +1,189 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 180 model variable(s)
+
+// declaration order: 65 167 44 149 150 66 20 105 84 72 45 115 1 2 106 46 116 85 168 158 56 151 3 159 21 169 125 36 94 126 11 22 57 152 95 117 160 67 86 127 47 128 23 58 153 118 107 119 68 87 108 48 24 139 73 170 154 25 140 69 96 74 109 129 26 110 75 59 37 88 141 89 161 12 60 76 27 38 155 49 130 50 77 13 4 28 120 90 121 51 162 29 171 39 5 61 131 142 156 163 6 40 132 97 52 78 172 79 62 173 143 63 41 98 30 133 14 144 111 53 99 15 174 145 122 7 146 91 70 164 175 176 16 31 157 147 8 177 32 92 123 148 178 42 71 179 33 180 34 112 80 124 54 100 81 134 93 82 101 64 102 135 165 17 18 35 19 55 43 9 103 136 104 137 113 114 138 83 166 10
+
+int SF_je_suis_detruit;
+object o_Zone_Fight;  // flags 0x0008
+object o_Zone_Activation;  // flags 0x0008
+object o_destination_INIT;  // flags 0x0008
+object o_safe_chute_WP;  // flags 0x0008
+object o_TirVert;  // flags 0x0008
+object o_TirLaser;  // flags 0x0008
+int i_mode;  // flags 0x0002
+float f_delai_init_deplacement = 1.0;
+network n_deplacement_tourelle;
+object o_RV7_team;  // flags 0x0008
+object o_master;  // flags 0x0008
+private object o_pos_tir_new;
+private object o_pos_tir;
+object o_cam_intro;
+float f_delai_plan_intro;
+int SF_changement_mode;
+float f_dist_tir = 20.0;  // flags 0x0008
+float f_dist_raproche = 8.0;  // flags 0x0008
+float f_dist_vol = 2.9000000953674316;  // flags 0x0008
+float f_dist_recul = 5.0;  // flags 0x0008
+float f_delai_entre_salve = 3.5;  // flags 0x0008
+private int i_fight_on;  // flags 0x000B
+private float f_NRJ_courante = 20.0;
+float f_NRJ_max = 20.0;
+float f_Shield_courant;
+private float f_dist_tir_ultime;
+private float f_paf_last_time;
+private float f_paf_force;
+private int i_paf_type;
+private vector v_paf_recul;
+private vector v_paf_pos;
+private object o_NMI;
+private object o_NMI_old;
+private int i_NMI_index = -1;
+private object o_shoot_missile_courant[5];
+private vector v_pos_target[5];  // flags 0x0009
+private int i_current_mode = -1;
+private int i_old_mode = -1;
+private int i_init_missile;  // flags 0x0003
+private int i_init_missile2;  // flags 0x0003
+private int i_charge_tir;  // flags 0x0003
+private float f_vol_time_init;
+private float f_recul_time_init;
+private float f_tir_time_init;
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;
+private object ao_obj[50];
+private vector v_sight_torse;
+private vector v_sight_target;
+private vector v_sight_blend;
+private object o_torse;
+private object o_MainG;
+private object o_MainD;
+private int i_nb_salve;
+private int i_mode_BV;  // flags 0x0003
+private int i_control_buste;  // flags 0x0003
+private int GFX_HaloG = -1;
+private int GFX_HaloD = -1;
+private float f_size_Halo;
+private int i_reinit_zone_corps;  // flags 0x0003
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+color des_c_color_1;
+color des_c_color_2;
+color des_c_color_3;
+color des_c_color_4;
+object TuyaireD;
+object TuyaireG;
+private object o_PiedG;
+private object o_PiedD;
+private object o_TuyaireD;
+private object o_TuyaireG;
+private int i_fin_tuyaire;  // flags 0x0003
+private int i_tuyaire_on;  // flags 0x0003
+private float f_time_after_onmi_paf;
+private float f_angle_bras;
+private vector v_pos_sol;
+int i_cine_fin_fight_id;  // flags 0x0002
+private object o_dummy_fragment = "SFX_fragment_boitier.gao";  // SFX_fragment_boitier.gao = 0x720037CE
+private int i_type_paf;
+private object o_objet_flash;
+private int i_nb_miss;
+private float f_Z_ground;
+private int i_paf_nbG;
+private int i_paf_nbD;
+private object o_tete;
+private float f_time_init_decapite;
+private float f_limite;
+private float f_delai_roulade;
+private float f_delai_entre_vague;
+private float f_time_tir;
+private float f_pos_z;
+private int i_recul;
+private float f_cos;
+private float f_blend;
+private float f_time_oscille;
+private vector v_traction_oscille;
+private int GFX_Plasma = -1;
+private int GFX_Plasma2 = -1;
+private vector v_last_pos;
+private vector v_last_pos2;
+private int halo;
+private int i_genere_halo;
+private int GFX_Particules_D = -1;
+private int GFX_Particules_G = -1;
+private vector v_orientation_bombonneD;
+private vector v_orientation_bombonneG;
+private float f_time_change_orientD;
+private float f_time_change_orientG;
+private float f_time_change_generD;
+private float f_time_change_generG;
+private float f_delai_change_generD = 0.6000000238418579;
+private float f_delai_change_generG = 0.6000000238418579;
+private int i_change_generD;
+private int i_change_generG;
+private int i_bombone_D_ON = 1;  // flags 0x0003
+private int i_bombone_G_ON = 1;  // flags 0x0003
+private vector v_vol_last_pos;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_time_arrive_WP;
+private int i_init_deplacement = 1;  // flags 0x0003
+private float f_delai_attente_WP = 5.0;
+private float f_time_propose_fight;
+private float f_init_init_deplacement;
+private int GFX_Halo = -1;
+private float f_time_d;
+private float f_time_g;
+private float f_rot_d;
+private float f_rot_g;
+private float f_rot_d_target;
+private float f_rot_g_target;
+private int i_snd_reacteurD = -1;
+private int i_snd_reacteurG = -1;
+private float f_snd_reacteurD_Freq;
+private float f_snd_reacteurG_Freq;
+private float f_snd_reacteurD_Freq_Current;
+private float f_snd_reacteurG_Freq_Current;
+private float f_snd_reacteurD_Vol;
+private float f_snd_reacteurG_Vol;
+private float f_snd_reacteurD_Vol_Current;
+private float f_snd_reacteurG_Vol_Current;
+private int i_start_tir = 1;  // flags 0x0003
+int i_Nb_Tir_Ds_SalveTirCont = 7;
+float f_Delai_Entre_Tir_Vol = 0.15000000596046448;
+private int i_in_zone_fight;
+
+function track2 = "DarkV7_dv7_init";  // DarkV7_dv7_init = 0x9E003EFB

@@ -1,0 +1,169 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 159 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 123 124 54 115 87 134 125 135 1 126 136 28 55 137 96 17 116 75 138 2 97 3 148 67 127 88 76 43 11 128 98 117 77 36 78 109 29 44 68 45 18 56 37 46 57 139 19 4 58 99 59 89 38 140 12 47 149 110 141 69 100 60 61 150 39 70 129 48 90 71 142 5 30 91 6 101 102 72 79 143 103 130 118 62 20 144 104 13 80 81 151 7 111 152 153 105 49 106 92 21 50 131 51 119 14 31 63 25 32 8 154 112 33 82 155 83 145 93 84 132 73 34 120 22 40 156 64 41 35 94 121 113 114 74 85 65 146 42 107 52 86 9 157 23 95 122 15 24 26 147 133 158 10 53 66 108 16 159 27
+
+int des_i_type = 1;  // flags 0x0002
+int des_surprise_mode;  // flags 0x0002
+int des_fast_1st_attack;  // flags 0x0002
+float des_i_comportement_simplifie;  // flags 0x0002
+float des_f_dist_propose_fight = 10.0;
+int des_mode = 1;  // flags 0x0002
+int des_difficulte;  // flags 0x0002
+object des_o_wp_of_net;
+object des_o_BV_zone;
+int des_SF_mort;  // flags 0x0008
+object des_o_BV_detect_zone;
+object des_o_detected_actor = 1;
+float des_angle_plug_axis;
+private float des_f_taille = 0.5;
+float des_f_base_speed = 5.0;
+float des_f_attack_speed = 10.0;
+float des_f_max_speed = 20.0;
+private float des_f_Sally_Y_offset = 0.15000000596046448;
+private float des_f_Sally_Z_offset = 0.15000000596046448;
+private float des_f_Sally_banking_orient = 0.20000000298023224;
+private float des_f_Peyj_Y_offset = 0.25;
+private float des_f_Peyj_Z_offset = 0.05000000074505806;
+private float des_f_Peyj_banking_orient = 0.4000000059604645;
+private float des_f_Milit_Y_offset = 0.30000001192092896;
+private float des_f_Milit_Z_offset = 0.10000000149011612;
+private float des_f_Milit_banking_orient = 0.20000000298023224;
+object des_o_INFO_PHOTO;
+object des_o_COL_MODEL;
+int des_i_sf_present;
+object des_perle;
+object des_points_de_chute[10];
+object des_o_renfort;
+float des_renfort_delay;
+int i_cine_fin_fight_id;  // flags 0x0002
+int des_i_mapetage = -1;
+private int des_i_numbones = 11;  // flags 0x0009
+private object ao_obj[11];
+private float af_lenos[11];
+private object ao_patte[12];
+private int i_current_mode = -1;
+private int i_last_mode = -1;
+private int i_flag_ground_col;
+private int i_flag_devant_aircraft;
+private int i_flag_do_snake;
+private int i_flag_sorti;
+private int i_flag_force_sorti;
+private int i_flag_dont_use_normal_mat;
+private int i_flag_paf;
+private int i_flag_enemy_non_culled;
+private int i_flag_snake_done;
+private int i_flag_esquive_done;
+private int i_flag_cri_done;
+private int i_cine_colset;
+private int i_mode_phase;
+private int i_plante;
+private float f_angle_sight;
+private float f_angle_banking;
+private float f_angle_ailes;
+private float f_angle_sight_speed;
+private float f_angle_banking_speed;
+private float f_angle_ailes_speed;
+private float f_angle_ailes_wait_speed;
+private float f_angle_pattes_G;
+private float f_sin_angle_sight;
+private float f_sin_angle_ailes;
+private float f_time_change_mode;
+private float f_scale;
+private float f_delai;
+private float f_time_ground_col;
+private float f_time_wall_col;
+private float f_time_demi_tour;
+private float f_cam_horizon_offset;
+private float f_dist_me_to_target;
+private float f_vert_offset;
+private float f_sight_blend_speed;
+private float f_time_sort;
+private float f_time_GFX_Part;
+private float f_death_rot_speed;
+private float f_time_phase;
+private float f_angle_axis;
+private float f_paf_sight_side;
+private float f_plug_axis_dist;
+private float f_time_activation;
+private float f_tail_length;
+private vector v_me_to_target;
+private vector v_hor_me_to_target;
+private vector v_init_offset;
+private vector v_init_offset_normalize;
+private vector v_init_banking;
+private vector v_normale_sol;
+private vector v_normale_wall;
+private vector v_collide_point;
+private vector v_paf_dir;
+private vector v_valid_sight;
+private vector v_dont_move_pos;
+private vector v_plug_base_pos;
+private vector v_paf_sight;
+private vector v_plug_axis;
+private object o_me;
+private object o_current_wp;
+private object o_next_wp;
+private object o_last_last_wp;
+private object o_paf_sender;
+private object o_snaped_actor;
+private object o_locked_actor;
+private object o_colmap;
+private object o_aile_av_g;
+private object o_aile_ar_g;
+private object o_aile_av_d;
+private object o_aile_ar_d;
+private object o_plug;
+private object o_queue;
+private network n_net;
+private message m_msg;
+private object o_FM_enemy;
+private object o_last_FM_enemy;
+private int i_FM_enemy_index = -1;
+private int i_FM_already_in;
+private float f_energie_courante = 100.0;
+private float f_energie_max = 100.0;
+private float f_fight_force_du_coup;
+private int i_flammes_on[26];
+int i_faire_1ereCapture_dmg = 1;  // flags 0x0002
+private int i_mort_plug_sol;  // flags 0x0003
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+float f_vol_freq = 1.0;
+private int i_sound_vol = -1;
+private int i_sound_suce = -1;
+private int i_sound_vol_freq;
+private int i_bone_index;
+private vector v_zdm_pos;
+private float f_zdm_blend_speed;
+private float f_time_ailes_bzzz;
+private float f_delai_ailes_bzzz;
+private int i_flag_ailes_bzzz;
+private int GFX_Flash = -1;
+private int GFX_Particules = -1;
+private int GFX_Halo = -1;
+private int GFX_Crache = -1;
+private float f_snd_vol_ref;
+private float f_time_halo;
+private int i_nb_materia;
+private int i_num_next_bone;
+private float f_time_gen_materia;
+private float f_time_cine;
+private float f_save_zoom;
+private float f_morph_progression;
+private int i_last_paf_type;
+private float f_time_paf;
+private vector v_impulsion_pos;
+private vector v_last_speed;
+private int i_global_tresh_alpha_0_0;
+private int i_global_tresh_alpha_0_1;
+private float f_local_tresh_alpha_0_0;
+private float f_local_tresh_alpha_0_1 = 255.0;
+private int i_gen_materia = 1;
+private int i_sf_jamais_la;
+private object o_fast_plug_actor;
+private float f_time_in_bv_fight;
+
+function track0 = "Crochax_3_Cro3_init";  // Crochax_3_Cro3_init = 0x720026AD

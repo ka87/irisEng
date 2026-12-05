@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object des_o_actor_zone1 = "HLP_evacuation.gao";  // flags 0x0002; HLP_evacuation.gao = 0xC1014127
+object des_ai_perso_localisation[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // _PJ_Sally.gao = 0x71003F5A
+float des_f_duree_dialogues[5] = (2.9000000953674316, 0.0, 0.0, 0.0, 0.0);
+object des_ao_acteur_dialog[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // _PJ_Sally.gao = 0x71003F5A
+int des_i_ripley = 2;
+private object des_o_actor_detec1 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+private int des_i_specialFlag_test1 = 3800;
+text des_at_lignes_texte[5] = (text(3489678159, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

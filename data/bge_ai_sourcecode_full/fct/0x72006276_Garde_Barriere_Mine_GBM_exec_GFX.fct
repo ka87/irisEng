@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+int ti_inst;
+color tc_color;
+vector tv_pos;
+
+if (OBJ_FlagsStatusGet() & 4)
+{
+    if (GFX_Reacteur_1 != -1)
+    {
+        GFX_Del(GFX_Reacteur_1);
+        GFX_Reacteur_1 = -1;
+    }
+    if (GFX_Reacteur_2 != -1)
+    {
+        GFX_Del(GFX_Reacteur_2);
+        GFX_Reacteur_2 = -1;
+    }
+    if (GFX_Reacteur_3 != -1)
+    {
+        GFX_Del(GFX_Reacteur_3);
+        GFX_Reacteur_3 = -1;
+    }
+    return;
+}
+@o_gyro OBJ_RotateLocalZ(4.0 * TIME_GetDt());
+tc_color = 16744576;
+if (GFX_Reacteur_1 == -1)
+{
+    GFX_Reacteur_1 = GFX_Add(21);
+    GFX_FlagSet(GFX_Reacteur_1, 4, 1);
+    GFX_MaterialSet(GFX_Reacteur_1, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX_Reacteur_1, 21104, 5);
+    GFX_Setf(GFX_Reacteur_1, 21002, 0.01);
+    GFX_Setf(GFX_Reacteur_1, 21003, 0.01);
+    GFX_Seti(GFX_Reacteur_1, 21100, 4);
+    GFX_Setf(GFX_Reacteur_1, 21000, 1.5);
+    GFX_Seti(GFX_Reacteur_1, 21101, tc_color);
+}
+GFX_Setf(GFX_Reacteur_1, 21004, MATH_RandFloat(8.0, 10.0));
+GFX_Setf(GFX_Reacteur_1, 21006, MATH_RandFloat(0.1, 0.3));
+tv_pos = @o_motor_1 OBJ_PosGet();
+GFX_Setv(GFX_Reacteur_1, 21200, tv_pos);
+GFX_Setv(GFX_Reacteur_1, 21201, -@o_motor_1 OBJ_BankingGet());
+if (GFX_Reacteur_2 == -1)
+{
+    GFX_Reacteur_2 = GFX_Add(21);
+    GFX_FlagSet(GFX_Reacteur_2, 4, 1);
+    GFX_MaterialSet(GFX_Reacteur_2, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX_Reacteur_2, 21104, 5);
+    GFX_Setf(GFX_Reacteur_2, 21002, 0.01);
+    GFX_Setf(GFX_Reacteur_2, 21003, 0.01);
+    GFX_Seti(GFX_Reacteur_2, 21100, 4);
+    GFX_Setf(GFX_Reacteur_2, 21000, 1.5);
+    GFX_Seti(GFX_Reacteur_2, 21101, tc_color);
+}
+GFX_Setf(GFX_Reacteur_2, 21004, MATH_RandFloat(8.0, 10.0));
+GFX_Setf(GFX_Reacteur_2, 21006, MATH_RandFloat(0.1, 0.3));
+tv_pos = @o_motor_2 OBJ_PosGet();
+GFX_Setv(GFX_Reacteur_2, 21200, tv_pos);
+GFX_Setv(GFX_Reacteur_2, 21201, -@o_motor_2 OBJ_BankingGet());
+if (GFX_Reacteur_3 == -1)
+{
+    GFX_Reacteur_3 = GFX_Add(21);
+    GFX_FlagSet(GFX_Reacteur_3, 4, 1);
+    GFX_MaterialSet(GFX_Reacteur_3, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX_Reacteur_3, 21104, 5);
+    GFX_Setf(GFX_Reacteur_3, 21002, 0.01);
+    GFX_Setf(GFX_Reacteur_3, 21003, 0.01);
+    GFX_Seti(GFX_Reacteur_3, 21100, 4);
+    GFX_Setf(GFX_Reacteur_3, 21000, 1.5);
+    GFX_Seti(GFX_Reacteur_3, 21101, tc_color);
+}
+GFX_Setf(GFX_Reacteur_3, 21004, MATH_RandFloat(8.0, 10.0));
+GFX_Setf(GFX_Reacteur_3, 21006, MATH_RandFloat(0.1, 0.3));
+tv_pos = @o_motor_3 OBJ_PosGet();
+GFX_Setv(GFX_Reacteur_3, 21200, tv_pos);
+GFX_Setv(GFX_Reacteur_3, 21201, -@o_motor_3 OBJ_BankingGet());

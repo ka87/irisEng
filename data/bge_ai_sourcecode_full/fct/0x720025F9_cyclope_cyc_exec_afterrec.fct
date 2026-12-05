@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_laser_end_pos;
+
+if (halo_canon != -1)
+{
+    GFX_Setv(halo_canon, 21200, @o_canon OBJ_PosGet() + (@o_canon OBJ_SightGet() * 0.1));
+    if (o_light)
+    {
+        @o_light OBJ_PosSet(@o_canon OBJ_PosGet() + @o_canon OBJ_SightGet());
+    }
+    if (i_snd_shoot != -1)
+    {
+        SND_InstPosUpdate(i_snd_shoot, @o_canon OBJ_PosGet() + (@o_canon OBJ_SightGet() * 3.0));
+    }
+}
+if (i_ideclaire != -1)
+{
+    if (!i_diminue)
+    {
+        f_current_width += MATH_FloatMin(0.15 - f_current_width, TIME_GetDt());
+        GFX_Setf(i_ideclaire, 1000, f_current_width);
+        tv_laser_end_pos = @o_canon OBJ_PosGet();
+        tv_laser_end_pos += @o_canon OBJ_SightGet() * f_current_length;
+        GFX_Setv(i_ideclaire, 1200, @o_canon OBJ_PosGet());
+        GFX_Setv(i_ideclaire, 1201, tv_laser_end_pos);
+        GFX_Setv(halo_impact, 21200, tv_laser_end_pos - (@o_canon OBJ_SightGet() * 0.1));
+    }
+    else
+    {
+        f_current_width -= MATH_FloatMin(f_current_width, TIME_GetDt());
+        GFX_Setf(i_ideclaire, 1000, f_current_width);
+        tv_laser_end_pos = @o_canon OBJ_PosGet();
+        tv_laser_end_pos += @o_canon OBJ_SightGet() * f_current_length;
+        GFX_Setv(i_ideclaire, 1200, @o_canon OBJ_PosGet());
+        GFX_Setv(i_ideclaire, 1201, tv_laser_end_pos);
+        GFX_Setv(halo_impact, 21200, v_laser_end_pos - (@o_canon OBJ_SightGet() * 0.1));
+    }
+}
+if (f_time_upercut && !TIME_Elapsed(f_time_upercut, des_f_uppercut_delay - 1))
+{
+    if (GFX_spark == -1)
+    {
+        GFX_spark = GFX_Add(9);
+        GFX_FlagSet(GFX_spark, 0, 1);
+        GFX_FlagSet(GFX_spark, 2, 1);
+        GFX_MaterialSet(GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_spark, 9000, 0.392699);   // gold's constant; pi/8 rounded, not the nearest float
+        GFX_Setf(GFX_spark, 9001, 2);
+        GFX_Setf(GFX_spark, 9002, 4);
+        GFX_Setf(GFX_spark, 9003, 0.98);
+        GFX_Setf(GFX_spark, 9004, 0.02);
+        GFX_Setf(GFX_spark, 9005, 0.25);
+        GFX_Setf(GFX_spark, 9006, 0.75);
+        GFX_Setf(GFX_spark, 9007, 2.5);
+        GFX_Setf(GFX_spark, 9008, 0.02);
+        GFX_Seti(GFX_spark, 9100, 100);
+        GFX_Seti(GFX_spark, 9102, 0);
+        GFX_Setv(GFX_spark, 9202, cvector(0, 0, -4));
+        GFX_Seti(GFX_spark, 9101, 8576759);
+    }
+    tv_pos = @o_gun OBJ_PosGet();
+    tv_pos += @o_gun OBJ_HorizonGet() * 0.35;
+    GFX_Setv(GFX_spark, 9200, tv_pos);
+    GFX_Setv(GFX_spark, 9201, @o_gun OBJ_HorizonGet());
+}
+else
+{
+    if (GFX_spark != -1)
+    {
+        GFX_Del(GFX_spark);
+        GFX_spark = -1;
+    }
+}

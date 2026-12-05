@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+// declaration order: 2 1
+
+int des_activeCamCasa;  // flags 0x0002
+float des_f_focalCasa = 1.590000033378601;

@@ -1,0 +1,208 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message m;
+vector tv_pos;
+vector tv_rec_axis;
+vector tv_speed;
+float tf_dot_product;
+int ti_flag_alarme;
+int ti_i;
+int ti_col;
+float tf_coef;
+int ti_side;
+int ti_recalage;
+int ti_stop_rotate;
+object to_gao;
+
+ti_flag_alarme = 0;
+if (!des_i_aucun_recalage_entre_pa || (des_i_aucun_recalage_entre_pa && TIME_Elapsed(@"_PJ_Sally.gao" f_paf_time, 1.5)))  // _PJ_Sally.gao = 0x71003F5A
+{
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        to_gao = des_o_acteur_a_repousser[ti_i];
+        if (!to_gao)
+        {
+            break;
+        }
+        ti_col = 1;
+        if (to_gao == "_PJ_Sally.gao" && des_o_franchissement_gao)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (OBJ_PosGet().z < @des_o_franchissement_gao OBJ_PosGet().z)
+            {
+                des_i_franchissement = 2;
+            }
+            else
+            {
+                des_i_franchissement = 1;
+            }
+        }
+        if (to_gao == "_PJ_Sally.gao" && des_i_franchissement)  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (des_i_franchissement == 1)
+            {
+                if (@"_PJ_Sally.gao" COL_ColMapActivationGet() & 2)  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    ti_col = 0;
+                }
+            }
+            else
+            {
+                if (@"_PJ_Sally.gao" ACT_ActionGet() == 158 && !@"_PJ_Sally.gao" ACT_ActionItemGet())  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    ti_col = 0;
+                }
+            }
+        }
+        if (ti_col && COL_ZDE_ZDECollide(to_gao, 1, 1))
+        {
+            ti_flag_alarme = 1;
+            ti_side = 0;
+            tv_pos = @to_gao OBJ_PosGet() - OBJ_PosGet();
+            tf_dot_product = MATH_VecDotProduct(v_rec_axis, tv_pos);
+            tv_speed = @to_gao DYN_SpeedGetVector();
+            if (des_f_speedlimit_recallageAir && to_gao == o_aircraft && des_f_speedlimit_recallageAir <= MATH_VecNorm(tv_speed))
+            {
+                ti_recalage = 0;
+            }
+            else
+            {
+                ti_recalage = 1;
+            }
+            if (ai_side[ti_i + 5])
+            {
+                if (des_i_recalages_actif && (ti_recalage && tf_dot_product < 0))
+                {
+                    tv_pos -= tf_dot_product * v_rec_axis;
+                    @to_gao OBJ_PosSet(OBJ_PosGet() + tv_pos);
+                }
+                ti_side = 1;
+            }
+            else
+            {
+                if (des_i_recalages_actif && (ti_recalage && tf_dot_product > 0))
+                {
+                    tv_pos -= tf_dot_product * v_rec_axis;
+                    @to_gao OBJ_PosSet(OBJ_PosGet() + tv_pos);
+                }
+                ti_side = -1;
+            }
+            if (TIME_Elapsed(f_time_repousser[ti_i], 0.5))
+            {
+                if (!NePas_paffer_Jade_en_SAUTGW || to_gao != "_PJ_Sally.gao" || (to_gao == "_PJ_Sally.gao" && @"_PJ_Sally.gao" current_pm_mode != 5 && @"_PJ_Sally.gao" current_pm_mode != 4))  // _PJ_Sally.gao = 0x71003F5A
+                {
+                    f_time_repousser[ti_i] = TIME_Get();
+                    tv_rec_axis = v_rec_axis;
+                    tf_coef = 1;
+                    ti_stop_rotate = 0;
+                    if (!ti_recalage)
+                    {
+                        tv_rec_axis = tv_speed;
+                        tf_coef = 0.8;
+                        ti_side = 1;
+                        ti_stop_rotate = 2;
+                    }
+                    else
+                    {
+                        if (o_aircraft == to_gao)
+                        {
+                            tv_rec_axis = tv_rec_axis * (ti_side * 15);
+                            tv_rec_axis = MATH_VecBlendRotate(tv_rec_axis, tv_speed, 0.35);
+                            tf_coef = 1;
+                            ti_side = 1;
+                            @o_aircraft g_float_44C = TIME_Get() - 0.6;
+                        }
+                    }
+                    m.msg_id = 37;
+                    m.msg_sender = OBJ_Me();
+                    m.msg_gao = 0;
+                    m.msg_int1 = des_puissance + 96 + 16;
+                    m.msg_int2 = 1 + ti_stop_rotate;
+                    m.msg_vec1 = tv_rec_axis * tf_coef * ti_side;
+                    m.msg_vec2 = OBJ_PosGet();
+                    m.msg_float1 = des_i_point_de_vie;
+                    m.msg_float2 = 1000;
+                    @to_gao MSG_Send(m);
+                }
+            }
+        }
+        else
+        {
+            ai_side[ti_i + 5] = ai_side[ti_i];
+            if (MATH_VecDotProduct(@des_o_acteur_a_repousser[ti_i] OBJ_PosGet() - OBJ_PosGet(), v_rec_axis) > 0)
+            {
+                ai_side[ti_i] = 1;
+            }
+            else
+            {
+                ai_side[ti_i] = 0;
+            }
+        }
+    }
+}
+for (ti_i = 0; ti_i < i_nb_perso_a_flasher; ti_i++)
+{
+    if (COL_ZDE_ZDECollide(des_o_acteur_a_flasher[ti_i], 1, 1))
+    {
+        if (!ai_flag_flash[ti_i])
+        {
+            ai_flag_flash[ti_i] = 1;
+            if (!ao_acteur_flash[ti_i])
+            {
+                ao_acteur_flash[ti_i] = @"SFX_Flash_texture.gao" OBJ_Duplicate(@"_PJ_Camera.gao" OBJ_PosGet() + cvector(0, 0, 0));  // SFX_Flash_texture.gao = 0x3500941A; _PJ_Camera.gao = 0x71003F56
+                OBJ_RegisterKill(ao_acteur_flash[ti_i], ao_acteur_flash[ti_i]);
+            }
+            @ao_acteur_flash[ti_i] g_int_1C = 1;        // i_flash_phase1
+            @ao_acteur_flash[ti_i] g_object_18 = des_o_acteur_a_flasher[ti_i];   // o_objet_cible
+            @ao_acteur_flash[ti_i] g_int_0 = 0;         // des_i_submat
+            @ao_acteur_flash[ti_i] g_color_4 = c_color; // des_c_couleur
+            if (0.5 > 1)
+            {
+                @ao_acteur_flash[ti_i] g_float_10 = 0.5 / 255;   // des_f_opacite
+            }
+            else
+            {
+                @ao_acteur_flash[ti_i] g_float_10 = 0.5;
+            }
+            @ao_acteur_flash[ti_i] g_float_8 = 0.25;    // des_f_temps_deb
+            @ao_acteur_flash[ti_i] g_float_C = 0;       // des_f_temps_fin
+            @ao_acteur_flash[ti_i] g_int_14 = 1;        // des_i_type_effet
+        }
+    }
+    else
+    {
+        if (ai_flag_flash[ti_i])
+        {
+            ai_flag_flash[ti_i] = 0;
+            if (!ao_acteur_flash[ti_i])
+            {
+                ao_acteur_flash[ti_i] = @"SFX_Flash_texture.gao" OBJ_Duplicate(@"_PJ_Camera.gao" OBJ_PosGet() + cvector(0, 0, 0));  // SFX_Flash_texture.gao = 0x3500941A; _PJ_Camera.gao = 0x71003F56
+                OBJ_RegisterKill(ao_acteur_flash[ti_i], ao_acteur_flash[ti_i]);
+            }
+            @ao_acteur_flash[ti_i] g_int_1C = 1;        // i_flash_phase1
+            @ao_acteur_flash[ti_i] g_object_18 = des_o_acteur_a_flasher[ti_i];   // o_objet_cible
+            @ao_acteur_flash[ti_i] g_int_0 = 0;         // des_i_submat
+            @ao_acteur_flash[ti_i] g_color_4 = c_color; // des_c_couleur
+            if (0.5 > 1)
+            {
+                @ao_acteur_flash[ti_i] g_float_10 = 0.5 / 255;   // des_f_opacite
+            }
+            else
+            {
+                @ao_acteur_flash[ti_i] g_float_10 = 0.5;
+            }
+            @ao_acteur_flash[ti_i] g_float_8 = -1;      // des_f_temps_deb
+            @ao_acteur_flash[ti_i] g_float_C = 0.75;    // des_f_temps_fin
+            @ao_acteur_flash[ti_i] g_int_14 = 0;        // des_i_type_effet
+        }
+    }
+}
+if (ti_flag_alarme)
+{
+    OBJ_CapaSet(256, 0);
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+}

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object object_a_activer[5] = ("ZON_Activation_Ascens.gao", "ZON_Activation_Ascens@c1914e4.gao", nobody, nobody, nobody);  // ZON_Activation_Ascens.gao = 0x59002A67; ZON_Activation_Ascens@c1914e4.gao = 0x85000F67
+int SF_activation = 2929;

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CustomBitsTest(0x100))
+{
+    OBJ_CustomBitsSet(0, 0x100);
+    @"univers.oin" world_entrance_ID = des_numero_de_l_entree;  // univers.oin = 0x71003FF9
+    @"INV_manager.gao" i_SaveDisable = 0;  // INV_manager.gao = 0x4900FDB4
+    @"univers.oin" i_special_init = 0;  // univers.oin = 0x71003FF9
+    SAVE_Validate();
+}

@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 26 model variable(s)
+
+// declaration order: 22 15 2 18 20 9 11 6 3 25 17 26 23 7 4 5 1 21 24 19 12 8 13 14 16 10
+
+int des_mode;  // flags 0x0002
+object des_o_actor_capa;  // flags 0x0008
+int des_i_capa_test = 256;  // flags 0x0002
+float des_f_delai_ON_min = 1.0;
+float des_f_delai_ON_max = 3.0;
+float des_f_delai_OFF_min = 2.0;
+float des_f_delai_OFF_max = 4.0;
+float des_f_delai_fade_in = 0.5;  // flags 0x0008
+float des_f_delai_fade_out = 0.5;  // flags 0x0008
+object des_o_gmat_gao = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+int des_i_gmat_nb = 3;
+object des_o_wp_dest;  // flags 0x0008
+float des_f_epaisseur = 0.20000000298023224;  // flags 0x0008
+float des_f_rayon = 0.5;  // flags 0x0008
+int des_i_decoupage = 8;  // flags 0x0008
+int des_lightning_mode;  // flags 0x0002
+color des_c_color_OFF;
+color des_c_color_ON_1 = 0x00FFFFFF;
+color des_c_color_ON_2 = 0x000000FF;
+float des_f_freq = 2.0;  // flags 0x0008
+private float f_time;
+private float f_delai;
+private float f_angle;
+private int i_flag_ON;
+private int GFX_lightning = -1;
+private color c_current_color;
+
+function track0 = "SFX_Lightning_SFX_Lightning_init";  // SFX_Lightning_SFX_Lightning_init = 0x72001351

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+save private float des_f_duree = 2.0;  // flags 0x0093
+saveal private float des_f_duree_Off = 0.5;  // flags 0x00C9
+saveal private int des_i_end_alphavalue = 200;  // flags 0x00CF
+saveal private int des_i_start_alphavalue;  // flags 0x00D5
+saveal reinit color des_c_start_color = 0x00020000;  // flags 0x00E4
+saveal reinit private int des_i_effetgeneral;  // flags 0x00F9
+saveal reinit private int des_i_method = 1;  // flags 0x00FF
+private optim int des_i_jemetue;  // flags 0x0105
+color des_c_end_color = 0x00C84A25;

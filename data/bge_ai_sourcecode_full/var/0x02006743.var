@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int interdire_separation_equipe;  // flags 0x5F72
+int type_de_fonctionnement = 1;
+int play_close_on_init = 1;  // flags 0x5F69
+object Capa_qui_me_commande1 = "S4_ES_Ascenceur_WP0.gao";  // flags 0x3F80; S4_ES_Ascenceur_WP0.gao = 0x020066F0
+int i_nbr_track_ouverture = 1;

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"_PJ_Sally.gao" i_Fight_dymmy = 1;  // _PJ_Sally.gao = 0x71003F5A
+if (@o_socle_bas OBJ_CapaTest(0x100))
+{
+    OBJ_Destroy();
+}
+if (@o_socle_bas OBJ_CapaTest(4))
+{
+    OBJ_Destroy();
+}

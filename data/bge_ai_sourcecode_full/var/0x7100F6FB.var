@@ -1,0 +1,116 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 106 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 30 1 50 41 97 77 51 13 87 69 21 14 70 62 81 56 88 71 89 98 34 42 82 22 90 23 6 24 102 35 31 72 64 73 43 57 65 32 15 83 52 103 91 16 84 44 63 53 66 17 36 78 104 74 2 3 37 38 58 79 59 80 4 25 99 7 39 85 60 45 5 105 92 67 93 61 94 18 46 75 40 8 100 19 86 106 68 20 95 26 47 27 54 9 55 10 101 33 11 76 48 96 28 12 49 29
+
+int i_etat_initial;  // flags 0x0002
+float f_distance_react_hauteur = 4.0;  // flags 0x0008
+float f_timing_sup;  // flags 0x0008
+object o_detection_BVPivot;  // flags 0x0008
+object o_je_saute_la;  // flags 0x0008
+float f_hauteur_saut = 0.699999988079071;  // flags 0x0008
+vector v_spara_gravity;
+object o_qui_je_detecte = 1;
+object o_zone_de_combat_limite;
+int SF_je_suis_mort;  // flags 0x0008
+int SF_je_meurt;  // flags 0x0008
+int des_i_etage;
+int i_reinit_if_secto;  // flags 0x0002
+private message m_msg;
+private vector v_collision_reaction;
+private float f_time_attaque;
+private int i_FM;  // flags 0x0003
+private object o_FM_mon_ennemi;
+private int i_FM_je_suis_deja_dans_le_FM;
+private int i_FM_enemy_index = -1;
+private int i_FM_flag_dangereux;  // flags 0x0003
+private int i_FM_flag_invulnerable;  // flags 0x0003
+private int i_FM_flag_non_selectionnable;  // flags 0x0003
+private int i_FM_des_flags;
+private int i_on_ground;
+private vector v_axe_plante_dans_mur;
+private int i_flag_no_wall;  // flags 0x0003
+private float f_time_paf;
+private float f_time_saut_sur_place;
+private float f_time_saut_sur_place_delai;
+private object o_tete;  // flags 0x0009
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+private float f_time_sfx;
+float f_scale_ratio;
+private object o_perso_action;
+private int i_fct_current_comport;  // flags 0x0009
+private int i_fct_current_comport_old;  // flags 0x0009
+private int i_je_saute;
+private float f_plante;
+int i_cine_fin_fight_id;  // flags 0x0002
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+private float f_time_last_gaz;
+private vector v_collide;
+private int i_snd_tremble = -1;
+private float f_time_sound;
+private object o_mur_plante;
+private vector v_init_pos;
+private float f_time_gen;
+private int i_bouche_status;
+private float f_time_morph;
+private float f_desynch;
+private float f_amplitude;
+private float f_time_ground;
+private vector v_paf_bullet;
+int i_attaque_gaz_en_cours;  // flags 0x0002
+private float f_time_last_paf;  // flags 0x0009
+private float f_time_plante;  // flags 0x0009
+private float f_bide_morph_current;  // flags 0x0009
+private float f_bide_morph_target;  // flags 0x0009
+private float f_plante_delay;
+vector v_axe_aide_au_tir;
+object ao_wp_aide_au_tir[10];
+float f_angle_plug_aide_au_tir = 0.9063078165054321;
+int i_flag_aide_au_tir = 3;  // flags 0x0002
+float f_aide_au_tir_decalage_latera;
+int i_flag_calcul_horizontal_aide;  // flags 0x0002
+int i_flag_calcul_horizontal_aide = 1;  // flags 0x0002
+private int i_landingzone_occupe;
+private int i_paf_plante;  // flags 0x0009
+private object o_me;
+private vector v_last_ground;
+private vector v_last_speed;
+int i_paf_done;  // flags 0x0002
+vector v_friction;
+vector v_speed_vector;
+int i_petit_recul;
+int GFX_Poussiere = -1;
+private float f_time_poussiere;
+private float f_time_apparition;
+int i_snd_done;
+object o_debrit[3];
+int i_paf_compagnon;  // flags 0x0002
+int i_disable_matrix;  // flags 0x0002
+int i_flag_matrix_selected;  // flags 0x0002
+int i_recul_type;
+float f_rotate;
+float f_sens;
+float f_time_uppercuted;
+float f_time_face_de_mort;
+
+function track2 = "Sparazit_spa_init";  // Sparazit_spa_init = 0x7100F6F9

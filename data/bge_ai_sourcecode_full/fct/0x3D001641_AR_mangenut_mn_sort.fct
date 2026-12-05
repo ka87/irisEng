@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_sort;
+int ti_temp;
+float tf_temp;
+
+if (!des_i_att_capa)
+{
+    tv_sort = @des_o_main OBJ_PosGet() + @des_o_main MATH_VecLocalToGlobal(v_pos_sort);
+    if (@des_o_main OBJ_CapaTest(2))
+    {
+        AI_TrackCurChangeNow("AR_mangenut_mn_attnutrille");   // AR_mangenut_mn_attnutrille = 0x3D001634
+    }
+}
+else
+{
+    tv_sort = @des_o_pose OBJ_PosGet();
+}
+tv_temp = tv_sort - OBJ_PosGet();
+tv_temp.z = 0.0;
+tf_temp = MATH_VecNorm(tv_temp);
+if (tf_temp)
+{
+    tv_temp /= tf_temp;
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_temp, 10.0 * TIME_GetDt()), cvector(0, 0, 1));
+    tv_temp *= MATH_FloatMin(0.6 * TIME_GetDt(), tf_temp);
+    OBJ_PosSet(OBJ_PosGet() + tv_temp);
+}
+if (des_i_att_capa && tf_temp < 0.1)
+{
+    f_blend_amene = 0;
+    AI_TrackCurChange("AR_mangenut_am_emmene");   // AR_mangenut_am_emmene = 0x3D001658
+}

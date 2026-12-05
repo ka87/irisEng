@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_speed;
+
+tf_speed = 0.5 * TIME_GetDt() / @"GST_Global.gao" f_game_speed;   // +0xDE0 in 0x71003B20, not this model's f_game_speed; GST_Global.gao = 0x710047BC
+f_game_speed = MATH_FloatBlend(f_game_speed, 0.5, tf_speed);
+sfx_MBlur = MATH_FloatBlend(sfx_MBlur, 0.5, tf_speed);
+GSP_Set_After_Effct(1, 1, sfx_MBlur, sfx_MBlur);
+sfx_punch = MATH_FloatBlend(sfx_punch, -0.56, tf_speed);
+GSP_Set_After_Effct(17, 1, sfx_punch, sfx_punch);
+sfx_ZSmooth = MATH_FloatBlend(sfx_ZSmooth, 0.25, tf_speed);
+GSP_Set_After_Effct(5, 1, sfx_ZSmooth, sfx_ZSmooth);
+sfx_Bright = MATH_FloatBlend(sfx_Bright, 0.45, tf_speed);
+GSP_Set_After_Effct(8, 1, sfx_Bright, sfx_Bright);
+sfx_Contr = MATH_FloatBlend(sfx_Contr, 0.45, tf_speed);
+GSP_Set_After_Effct(9, 1, sfx_Contr, sfx_Contr);
+sfx_REM_Intensity = MATH_FloatBlend(sfx_REM_Intensity, 0.2, tf_speed);
+GSP_Set_After_Effct(7, 1, sfx_REM_Intensity, sfx_REM_Intensity);
+sfx_SC_Intensity = MATH_FloatBlend(sfx_SC_Intensity, 0.04, tf_speed);
+GSP_Set_After_Effct(12, 1, 0, sfx_SC_Intensity);
+sfx_SC_spectre = MATH_FloatBlend(sfx_SC_spectre, 0.23, tf_speed);
+GSP_Set_After_Effct(12, 1, 1, sfx_SC_spectre);

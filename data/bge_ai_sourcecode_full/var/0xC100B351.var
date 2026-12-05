@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int i_Peyj_vala = 1;
+float f_time_attente = 1.0;  // flags 0x000A
+private int i_mode_de_deplacement = 1;  // flags 0x0009
+int i_Mili_vala = 1;  // flags 0x0008
+private object o_actor_a_detecter = 1;  // flags 0x0009
+object o_destinationVala[5] = ("ZONE_vala_cable1_active.gao", "ZONE_vala_cable1_active.gao", nobody, nobody, nobody);  // ZONE_vala_cable1_active.gao = 0xC100B290

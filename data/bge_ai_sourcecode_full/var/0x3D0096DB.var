@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_sphere_radius = 30.0;
+int des_i_animaux = 26;  // flags 0x41F0
+float des_f_frame_min = 0.800000011920929;

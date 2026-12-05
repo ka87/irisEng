@@ -1,0 +1,271 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_load;
+int temp_int;
+int ti_visible;
+int ti_console;
+vector v_Pos;
+int ti_max;
+
+temp_int = 0;
+ti_load = 0;
+if (3200 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3200);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    ti_load++;
+    if (3201 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3201);
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (ti_sf)
+    {
+        ti_load++;
+        if (3202 > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3202);
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (ti_sf)
+        {
+            ti_load++;
+            if (3203 > 0)
+            {
+                ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3203);
+            }
+            else
+            {
+                ti_sf = 0;
+            }
+            if (ti_sf)
+            {
+                ti_load++;
+                if (3204 > 0)
+                {
+                    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3204);
+                }
+                else
+                {
+                    ti_sf = 0;
+                }
+                if (ti_sf)
+                {
+                    ti_load++;
+                }
+            }
+        }
+    }
+}
+ti_max = 3;
+if (3252 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3252);
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    ti_max = 5;
+}
+if (ti_load == ti_max)
+{
+    if (3200 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3200);
+    }
+    if (3201 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3201);
+    }
+    if (3202 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3202);
+    }
+    if (3203 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3203);
+    }
+    if (3204 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3204);
+    }
+    if (3205 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 3205);
+    }
+    ti_load = 0;
+}
+if (3200 + ti_load > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 3200 + ti_load);
+}
+if (ti_load == 0)
+{
+    OBJ_TextSet(2, "\\P2\\1 - Meteor Shower");
+    @"univers.oin" world_ID = 1002;
+    @"univers.oin" world_entrance_ID = 0;
+    @"univers.oin" i_force_newgame_reinit = 1;
+    @"univers.oin" i_special_init = 1;
+}
+else
+{
+    if (ti_load == 1)
+    {
+        if (3251 > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3251);
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (!ti_sf)
+        {
+            OBJ_TextSet(2, "\\P2\\2 - The DomZ Attack");
+            @"univers.oin" world_ID = 150;
+            @"univers.oin" world_entrance_ID = 10;
+            @"univers.oin" i_force_newgame_reinit = 2;
+            @"univers.oin" i_special_init = 1;
+        }
+        else
+        {
+            OBJ_TextSet(2, "\\P2\\2 - The Alpha Sections");
+            @"univers.oin" world_ID = 63;
+            @"univers.oin" world_entrance_ID = 9;
+            @"univers.oin" i_force_newgame_reinit = 2;
+            @"univers.oin" i_special_init = 1;
+        }
+    }
+    else
+    {
+        if (ti_load == 2)
+        {
+            if (3251 > 0)
+            {
+                ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3251);
+            }
+            else
+            {
+                ti_sf = 0;
+            }
+            if (!ti_sf)
+            {
+                OBJ_TextSet(2, "\\P2\\3 - The Alpha Sections");
+                @"univers.oin" world_ID = 63;
+                @"univers.oin" world_entrance_ID = 9;
+                @"univers.oin" i_force_newgame_reinit = 2;
+                @"univers.oin" i_special_init = 1;
+            }
+            else
+            {
+                OBJ_TextSet(2, "\\P2\\3 - The DomZ Attack");
+                @"univers.oin" world_ID = 150;
+                @"univers.oin" world_entrance_ID = 10;
+                @"univers.oin" i_force_newgame_reinit = 2;
+                @"univers.oin" i_special_init = 1;
+            }
+        }
+        else
+        {
+            if (ti_load == 3)
+            {
+                OBJ_TextSet(2, "\\P2\\4 - Slaughterhouse Mission");
+                @"univers.oin" world_ID = 120;
+                @"univers.oin" world_entrance_ID = 1;
+                @"univers.oin" i_force_newgame_reinit = 2;
+                @"univers.oin" i_special_init = 1;
+            }
+            else
+            {
+                if (ti_load == 4)
+                {
+                    OBJ_TextSet(2, "\\P2\\5 - The Old Mine");
+                    @"univers.oin" world_ID = 133;
+                    @"univers.oin" world_entrance_ID = 3;
+                    @"univers.oin" i_force_newgame_reinit = 2;
+                    @"univers.oin" i_special_init = 1;
+                }
+            }
+        }
+    }
+}
+OBJ_TextSizeSet(2, 0, -1, cvector(-1, 0, 0));
+ti_console = MATH_FloatMax(AI_GetCurSystem() - 1, 0);
+v_Pos = @o_camera OBJ_PosGet();
+v_Pos += @o_camera OBJ_SightGet() * 3;
+v_Pos += @o_camera OBJ_BankingGet() * 0.2;
+@o_Pad[ti_console] OBJ_FlagInvisibleSet(0);
+@o_PadButtons[ti_console] OBJ_FlagInvisibleSet(0);
+@o_Pad[ti_console] OBJ_PosSet(v_Pos);
+@o_PadButtons[ti_console] OBJ_PosSet(v_Pos);
+for (temp_int = 0; temp_int < 5; temp_int++)
+{
+    @o_PadButtons[ti_console] OBJ_MorphProgSet(temp_int, 0);
+}
+if (3251 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 3251);
+}
+else
+{
+    ti_sf = 0;
+}
+if (!ti_sf)
+{
+    if (ti_load == 1)
+    {
+        @o_PadButtons[ti_console] OBJ_MorphProgSet(2, 1);
+    }
+    else
+    {
+        if (ti_load == 2)
+        {
+            @o_PadButtons[ti_console] OBJ_MorphProgSet(1, 1);
+        }
+        else
+        {
+            @o_PadButtons[ti_console] OBJ_MorphProgSet(ti_load, 1);
+        }
+    }
+}
+else
+{
+    @o_PadButtons[ti_console] OBJ_MorphProgSet(ti_load, 1);
+}
+meta (!IO_ButtonJustPressed(0))
+{
+}
+SND_MdFPlay(0);
+SND_Fade(2, 1, 0, 0.5);
+GFX_Del(10);
+temp_int = GFX_AddSorted(11, 10);
+GFX_FlagSet(temp_int, 0, 1);
+GFX_FlagSet(temp_int, 2, 1);
+GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(temp_int, 11100, 0);
+GFX_Seti(temp_int, 11101, 0xFF000000);
+GFX_Setf(temp_int, 11000, 0);
+GFX_Setf(temp_int, 11001, 0.5);
+GFX_Setf(temp_int, 11002, 4);
+GFX_Setf(temp_int, 11003, 0);
+GFX_Setf(temp_int, 11004, 0);
+TIME_Wait(1);
+@"univers.oin" load_world = 1;

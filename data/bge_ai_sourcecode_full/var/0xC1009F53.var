@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+int des_i_resistance = 40;
+float des_f_attack_speed = 100.0;
+int des_impact = 4;  // flags 0x3F7F
+int des_i_dommage = 4;  // flags 0x3F7F
+float des_frequence_min = 4.0;  // flags 0x4207
+float des_frequence_max = 8.0;  // flags 0x4207
+float des_f_dist_plug = 12.0;  // flags 0x4207
+vector v_init_banking = cvector(0.0, 30.0, 90.0);  // flags 0x4207
+float des_f_base_speed = 50.0;  // flags 0x411F
+float des_f_delai_min = 0.5;  // flags 0x411F
+float des_f_delai_max = 2.0;  // flags 0x411F
+float des_f_max_speed = 130.0;  // flags 0x411F
+int des_puissance = 2;  // flags 0x4207
+object des_o_wp_of_net = "NET_crochax_1_WP07.gao";  // flags 0x4207; NET_crochax_1_WP07.gao = 0xC1009F3C
+float des_f_taille = 0.800000011920929;  // flags 0x4207
+object des_o_BV = "Zone_attaque.gao";  // Zone_attaque.gao = 0xC1009F69

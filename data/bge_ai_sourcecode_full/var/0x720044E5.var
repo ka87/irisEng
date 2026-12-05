@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 29 model variable(s)
+
+saveal private object des_bouclier = "DEC_aracnoblast_Bouclier.gao";  // flags 0x00D3; DEC_aracnoblast_Bouclier.gao = 0x8F005717
+saveal object des_laser = "DUP_Ent_laser.gao";  // flags 0x00DA; DUP_Ent_laser.gao = 0x72001ED3
+object des_interieur_ter = "DEC_04_02_piececonsole.gao";  // flags 0x0274; DEC_04_02_piececonsole.gao = 0xC101418F
+object des_checkpoint_crash = "ES_5_Checkpoint_Crash.gao";  // flags 0x02AB; ES_5_Checkpoint_Crash.gao = 0x72005F59
+object des_pieds[4] = ("_Arac_Pied_0.gao", "_Arac_Pied_1.gao", "_Arac_Pied_2.gao", "_Arac_Pied_3.gao");  // flags 0x02B9; _Arac_Pied_0.gao = 0x720044E8; _Arac_Pied_1.gao = 0x720044EB; _Arac_Pied_2.gao = 0x720044ED; _Arac_Pied_3.gao = 0x720044EF
+object des_cible_model = "_Arac_Target_.gao";  // flags 0x02BF; _Arac_Target_.gao = 0x72005A86
+object des_snd_GAO = "SND_Musique_Fight_Aracno.gao";  // flags 0x02C5; SND_Musique_Fight_Aracno.gao = 0x870011D9
+float des_f_pieds_grav = -5.0;  // flags 0x02CB
+object des_point_de_chute[10] = ("WP_Arac_00.gao", "WP_Arac_01.gao", "WP_Arac_02.gao", "WP_Arac_03.gao", "WP_Arac_04.gao", "WP_Arac_05.gao", nobody, nobody, nobody, nobody);  // flags 0x02D1; WP_Arac_00.gao = 0x720059FD; WP_Arac_01.gao = 0x720059FE; WP_Arac_02.gao = 0x720059FF; WP_Arac_03.gao = 0x72005A00; WP_Arac_04.gao = 0x72005A01; WP_Arac_05.gao = 0x72005A02
+int des_SF_decollage = 3769;  // flags 0x03CA
+object des_gardes[10] = ("PNJ_garde_Arac_00.gao", "PNJ_garde_Arac_01.gao", "PNJ_garde_Arac_02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x04D0; PNJ_garde_Arac_00.gao = 0x72005A22; PNJ_garde_Arac_01.gao = 0x72005A2D; PNJ_garde_Arac_02.gao = 0x72005A28
+object des_zone_secto = "WP_ZONE_SECTO.gao";  // flags 0x0526; WP_ZONE_SECTO.gao = 0x72005A2E
+object des_inside_ES = "ES_Mdisk_43.gao";  // flags 0x0717; ES_Mdisk_43.gao = 0xC10143F4
+object o_gao_water = "WP_ref_hauteur_Z_eau.gao";  // flags 0x0772; WP_ref_hauteur_Z_eau.gao = 0xC1015677
+object des_wp_of_flying_net = "NET_Ride_01.gao";  // flags 0x0778; NET_Ride_01.gao = 0x720059EE
+object des_checkpoint_fight = "ES_10_Checkpoint_Spider.gao";  // flags 0x077E; ES_10_Checkpoint_Spider.gao = 0x7200682A
+object des_wp_of_net = "NET_Arac_00.gao";  // flags 0x079E; NET_Arac_00.gao = 0x720059CF
+object des_torpille = "_Arac_torpille.gao";  // flags 0x089D; _Arac_torpille.gao = 0x72005BD5
+object des_mine_model = "_Arac_Projectile.gao";  // flags 0x08A3; _Arac_Projectile.gao = 0x72005A92
+object des_interieur = "DEC_aracnoblast_SalleInt.gao";  // flags 0x0927; DEC_aracnoblast_SalleInt.gao = 0x8F005716
+object des_acteur_texte = "TXT_Contextuel.gao";  // flags 0x092D; TXT_Contextuel.gao = 0x72006134
+float des_base_speed = 1.0;  // flags 0x0933
+object des_map_manager = "GST_MM_lune.gao";  // flags 0x0939; GST_MM_lune.gao = 0xD9007087
+object des_attache_COL = "_Arac_Bras_COL.gao";  // flags 0x09E7; _Arac_Bras_COL.gao = 0x72004518
+object des_porte = "OBJ_Mines_Big_2.gao";  // flags 0x09ED; OBJ_Mines_Big_2.gao = 0xC1014E59
+int des_SF_stope_attractor = 3680;  // flags 0x09F3
+float f_zoom = 250.0;  // flags 0x0AD0
+object des_SFX_accumulation = "_Arac_SFX_Accumulation.gao";  // flags 0x0AE9; _Arac_SFX_Accumulation.gao = 0x72005C96
+object des_interieur_bis = "DEC_aracnoblast_SalleInt_bis.gao";  // DEC_aracnoblast_SalleInt_bis.gao = 0xC1014E53

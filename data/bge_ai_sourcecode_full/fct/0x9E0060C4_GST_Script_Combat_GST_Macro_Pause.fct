@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!Scr_TimeWait[0])
+{
+    Scr_TimeWait[0] = TIME_Get();
+    Scr_ScriptParam[Scr_Indice][2] = MATH_RandFloat(Scr_ScriptParam[Scr_Indice][0] - Scr_ScriptParam[Scr_Indice][1], Scr_ScriptParam[Scr_Indice][0] + Scr_ScriptParam[Scr_Indice][1]);
+}
+if (TIME_Elapsed(Scr_TimeWait[0], Scr_ScriptParam[Scr_Indice][2]))
+{
+    Scr_TimeWait[0] = 0;
+    Scr_Indice++;
+}

@@ -1,0 +1,113 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_modulo;
+float tf_coef;
+float tf_dist;
+float tf_delai;
+vector tv_pos;
+vector tv_axe;
+object to_camera;
+
+to_camera = "_PJ_Camera.gao";  // _PJ_Camera.gao = 0x71003F56
+tv_axe = OBJ_PosGet() - @to_camera OBJ_PosGet();
+tf_dist = MATH_VecNorm(tv_axe);
+tv_axe /= tf_dist;
+if (i_current_mode == 3)
+{
+    tf_delai = 2.0;
+}
+else
+{
+    tf_delai = 1.0;
+}
+for (ti_i = 0; ti_i < 20; ti_i++)
+{
+    ti_modulo = MATH_Modulo(ti_i, 5);
+    if (af_time_fragments[ti_i] == -1.0 && (f_time_real_paf && !TIME_Elapsed(f_time_real_paf, tf_delai)))
+    {
+        if (!ao_fragments[ti_i])
+        {
+            if (!ti_modulo)
+            {
+                ao_fragments[ti_i] = @"SFX_fragment_boitier.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_fragment_boitier.gao = 0x720037CE
+            }
+            else
+            {
+                if (ti_modulo == 1)
+                {
+                    ao_fragments[ti_i] = @"SFX_fragment_cable.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_fragment_cable.gao = 0x720037D2
+                }
+                else
+                {
+                    if (ti_modulo == 2)
+                    {
+                        ao_fragments[ti_i] = @"SFX_fragment_carlingue.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_fragment_carlingue.gao = 0x720037D6
+                    }
+                    else
+                    {
+                        if (ti_modulo == 3)
+                        {
+                            ao_fragments[ti_i] = @"SFX_fragment_ecrou.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_fragment_ecrou.gao = 0x720037DA
+                        }
+                        else
+                        {
+                            ao_fragments[ti_i] = @"SFX_fragment_ressort.gao" OBJ_Duplicate(OBJ_PosGet());  // SFX_fragment_ressort.gao = 0x720037DE
+                        }
+                    }
+                }
+            }
+            @ao_fragments[ti_i] OBJ_ZoomSet(20.0);
+            @ao_fragments[ti_i] OBJ_FlagInactiveSet(1);
+        }
+        af_time_fragments[ti_i] = TIME_Get();
+        if (i_current_mode == 3)
+        {
+            af_fragments_move_delay[ti_i] = MATH_RandFloat(0.5, 1.5);
+        }
+        else
+        {
+            af_fragments_move_delay[ti_i] = MATH_RandFloat(1.0, 3.0);
+        }
+        @ao_fragments[ti_i] OBJ_FlagInvisibleSet(0);
+        tv_pos.x = MATH_RandFloat(-1.0, 1.0);
+        tv_pos.y = MATH_RandFloat(-1.0, 1.0);
+        tv_pos.z = MATH_RandFloat(-1.0, 1.0);
+        @ao_fragments[ti_i] OBJ_BankingSet(tv_pos);
+        af_fragments_dist[ti_i] = MATH_RandFloat(30.0, 150.0);
+        af_fragments_rot_speed[ti_i] = MATH_RandFloat(-8.0, 8.0);
+    }
+    if (af_time_fragments[ti_i] > 0.0)
+    {
+        tf_coef = MATH_FloatMin(TIME_Get() - af_time_fragments[ti_i] / af_fragments_move_delay[ti_i], 1.0);
+        if (tf_coef == 1.0)
+        {
+            af_time_fragments[ti_i] = -1.0;
+            @ao_fragments[ti_i] OBJ_FlagInvisibleSet(1);
+        }
+        else
+        {
+            tv_pos = OBJ_PosGet();
+            tv_pos += MATH_VecRotate(OBJ_SightGet(), OBJ_BankingGet(), ti_i * (6.283185 / 20)) * (tf_coef * af_fragments_dist[ti_i]);  // gold's constant; 2*pi rounded, not the nearest float, over the twenty fragments
+            tv_pos -= tv_axe * (tf_coef * tf_dist);
+            @ao_fragments[ti_i] OBJ_PosSet(tv_pos);
+            if (ti_modulo < 2)
+            {
+                @ao_fragments[ti_i] OBJ_RotateLocalX(af_fragments_rot_speed[ti_i] * TIME_GetDt());
+            }
+            else
+            {
+                if (ti_modulo < 4)
+                {
+                    @ao_fragments[ti_i] OBJ_RotateLocalY(af_fragments_rot_speed[ti_i] * TIME_GetDt());
+                }
+                else
+                {
+                    @ao_fragments[ti_i] OBJ_RotateLocalZ(af_fragments_rot_speed[ti_i] * TIME_GetDt());
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+
+if (des_SF_mort > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_mort);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    stop;
+}
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsTypeSet(8, 0);
+local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], @"GST_Global.gao" i_targets_nb, OBJ_Me());  // GST_Global.gao = 0x710047BC
+if (local_int_4 == -1)
+{
+    local_int_4 = ARR_ObjSearch(@"GST_Global.gao" o_targets[0], 100, 0);  // GST_Global.gao = 0x710047BC
+    if (local_int_4 != -1)
+    {
+        @"GST_Global.gao" i_targets_nb++;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" o_targets[local_int_4] = OBJ_Me();  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" v_targets_offset[local_int_4] = cvector(0, 0, 0);  // GST_Global.gao = 0x710047BC
+    }
+}
+des_f_angle_vision *= 0.017453 / 2;  // gold's constant; pi/180 rounded, not the nearest float
+des_f_angle_vision = MATH_Cos(des_f_angle_vision);
+COL_ZonePosSet(1, cvector(0, 0, 10));
+COL_ZoneSizeSet(1, cvector(20, 20, 20));
+AI_TrackChange(1, "Des_Tourelle_laser_Des_TL_mode_attaque");  // Des_Tourelle_laser_Des_TL_mode_attaque = 0x72001DDB
+AI_CBAdd(OBJ_Me(), 2, "Des_Tourelle_laser_Des_TL_exec_afterrec");  // Des_Tourelle_laser_Des_TL_exec_afterrec = 0x72001DDD
+AI_TrackCurChangeNow("Des_Tourelle_laser_Des_TL_reflex");  // Des_Tourelle_laser_Des_TL_reflex = 0x72001DDC

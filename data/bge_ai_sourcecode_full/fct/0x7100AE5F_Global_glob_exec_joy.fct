@@ -1,0 +1,153 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_camera;
+float tf_normetemporaire;
+object to_pp;
+vector tv_joy_dir;
+int tf_tolerance;
+
+tf_tolerance = 0.95;
+if (i_freeze_joy)
+{
+    @"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+}
+if (OBJ_CustomBitsTest(32768))
+{
+    OBJ_CustomBitsSet(16384, 0);
+}
+else
+{
+    OBJ_CustomBitsSet(0, 16384);
+}
+if (@"GST_Cheat_Manager.gao" i_pause_mode == 2 || OBJ_CustomBitsTest(32768) || (IO_ButtonPressed(6) && IO_ButtonPressed(4) && !IO_ButtonPressed(7)))  // GST_Cheat_Manager.gao = 0x7100E3AF
+{
+    v_joy_camera = cvector(0, 0, 0);
+    v_joy_camera_old = cvector(0, 0, 0);
+    v_joy_camera_normalized = cvector(0, 0, 0);
+    v_joy_camera_normalized_old = cvector(0, 0, 0);
+    f_joy_norm = 0;
+    f_joy_norm_old = 0;
+    i_joy_transition_en_cours = 0;
+    v_joy_cam_sight = cvector(0, 0, 0);
+    v_joy_cam_sight_old = cvector(0, 0, 0);
+    OBJ_CustomBitsSet(0, 32768);
+    return;
+}
+if (o_joy_acteur)
+{
+    i_joy_transition_en_cours = 0;
+    to_pp = AI_MainActorGet(0);
+    to_camera = VIEW_GetObject(0);
+    if (to_pp == o_joy_acteur)
+    {
+        v_joy_cam_sight = @to_camera OBJ_SightGet();
+        v_joy_camera = cvector(0, 0, 0);
+        v_joy_camera_normalized = cvector(0, 0, 0);
+        f_joy_norm = 0;
+    }
+    else
+    {
+        v_joy_cam_sight = @to_camera OBJ_SightGet();
+        v_joy_camera = @o_joy_acteur OBJ_PosGet() - @to_pp OBJ_PosGet();
+        v_joy_camera.z = 0;
+        f_joy_norm = MATH_FloatLimit(MATH_VecNorm(v_joy_camera / 3), f_joy_min, 1);
+        MATH_VecSetNorm(v_joy_camera, f_joy_norm);
+        v_joy_camera_normalized = MATH_VecNormalize(v_joy_camera);
+    }
+    v_joy_cam_sight_old = v_joy_cam_sight;
+    f_joy_norm_old = f_joy_norm;
+    v_joy_camera_old = v_joy_camera;
+    v_joy_camera_normalized_old = v_joy_camera_normalized;
+    return;
+}
+else
+{
+    f_joy_min = 0;
+}
+to_camera = VIEW_GetObject(0);
+v_joy_cam_sight = @to_camera OBJ_SightGet();
+MATH_VecSetHorzNormalize(v_joy_cam_sight);
+v_joy_camera = -IO_JoyGetMove();
+if (OBJ_CapaTest(8))
+{
+    v_joy_camera *= -1.0;
+}
+if (!TIME_Elapsed(@"GST_Board_panel.gao" f_time_on_sort_de_linventaire, 0.5) || @"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    i_joy_transition_en_cours = 0;
+}
+else
+{
+    if (!i_joy_transition_en_cours && !MATH_VecNullToler(v_joy_camera, 0.35))
+    {
+        if (!MATH_VecNull(v_joy_cam_sight_old) && !MATH_VecNull(v_joy_cam_sight) && MATH_VecDotProduct(v_joy_cam_sight_old, v_joy_cam_sight) < 0.707107)  // gold's constant; sqrt(1/2) rounded, not the nearest float
+        {
+            if (!i_disable_hysteresis)
+            {
+                i_joy_transition_en_cours = 1;
+                v_joy_camera_startblend = v_joy_camera_old;
+                v_joy_camera_normalized_start = v_joy_camera_normalized_old;
+                f_joy_norm_startblend = f_joy_norm_old;
+                v_joy_camera_pour_blend = MATH_VecNormalize(v_joy_camera);
+                f_joy_timeref = TIME_Get();
+            }
+        }
+    }
+}
+v_joy_camera = -IO_JoyGetMove();
+if (OBJ_CapaTest(8))
+{
+    v_joy_camera *= -1.0;
+}
+if (MATH_VecNullToler(v_joy_camera, 0.35))
+{
+    MATH_VecSetNull(v_joy_camera);
+    MATH_VecSetNull(v_joy_camera_normalized);
+    f_joy_norm = 0;
+    i_joy_transition_en_cours = 0;
+}
+else
+{
+    tf_normetemporaire = 0;
+    if (i_joy_transition_en_cours)
+    {
+        DBG_RenderVector(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 0.5), v_joy_camera_pour_blend, 255);  // _PJ_Sally.gao = 0x71003F5A
+        DBG_RenderVector(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 0.5), v_joy_camera_normalized, 65535);  // _PJ_Sally.gao = 0x71003F5A
+        tv_joy_dir = IO_JoyGetMove();
+        if (OBJ_CapaTest(8))
+        {
+            tv_joy_dir *= -1.0;
+        }
+        if (TIME_Elapsed(f_joy_timeref, 0.8) && MATH_VecDotProduct(v_joy_camera_pour_blend, MATH_VecNormalize(-tv_joy_dir)) < tf_tolerance)
+        {
+            i_joy_transition_en_cours = 0;
+        }
+        else
+        {
+            v_joy_camera = v_joy_camera_startblend;
+            v_joy_camera_normalized = v_joy_camera_normalized_start;
+            tf_normetemporaire = f_joy_norm_startblend;
+        }
+    }
+    if (!i_joy_transition_en_cours)
+    {
+        tf_normetemporaire = MATH_VecNorm(v_joy_camera);
+        if (tf_normetemporaire > 0.925)
+        {
+            v_joy_camera = v_joy_camera / tf_normetemporaire;
+            tf_normetemporaire = 1;
+        }
+        v_joy_camera = @to_camera MATH_VecLocalToGlobal(v_joy_camera);
+        v_joy_camera.z = 0;
+        MATH_VecSetNorm(v_joy_camera, tf_normetemporaire);
+        v_joy_camera_normalized = v_joy_camera / tf_normetemporaire;
+    }
+    DBG_RenderVector(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.0), v_joy_camera, 65535);  // _PJ_Sally.gao = 0x71003F5A
+    f_joy_norm = tf_normetemporaire;
+}
+v_joy_cam_sight_old = v_joy_cam_sight;
+f_joy_norm_old = f_joy_norm;
+v_joy_camera_old = v_joy_camera;
+v_joy_camera_normalized_old = v_joy_camera_normalized;

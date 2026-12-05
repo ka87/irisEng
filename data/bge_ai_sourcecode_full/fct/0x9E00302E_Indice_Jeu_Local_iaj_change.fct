@@ -1,0 +1,103 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_ind;
+int ti_ind1;
+int ti_condition;
+int ti_test;
+int ti_ind_pos;
+int ti_current_pos;
+
+to_obj = @"univers.oin" Perso_ID_actor[des_i_companion];  // univers.oin = 0x71003FF9
+if (des_i_companion != @"GST_Global.gao" i_compagnon_qui_parle)  // GST_Global.gao = 0x710047BC
+{
+    if (des_i_companion < 3)
+    {
+        AI_TrackCurChange("Indice_Jeu_Local_ijl_wait");  // Indice_Jeu_Local_ijl_wait = 0x9E00302D
+    }
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    return;
+}
+if (@"univers.oin" Perso_ID_status[des_i_companion] != 0 && @"univers.oin" Perso_ID_status[des_i_companion] != 1 && @"univers.oin" Perso_ID_status[des_i_companion] != 5 && (@"univers.oin" Perso_ID_status[des_i_companion] != 4 || @"univers.oin" Perso_ID_world_ID[des_i_companion] != @"univers.oin" world_ID))
+{
+    if (des_i_companion < 3)
+    {
+        AI_TrackCurChange("Indice_Jeu_Local_ijl_wait");  // Indice_Jeu_Local_ijl_wait = 0x9E00302D
+    }
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    return;
+}
+ti_ind1 = 0;
+while (ti_ind1 < 5)
+{
+    if (@to_obj g_int_A44[ti_ind1] == -1)
+    {
+        break;
+    }
+    ti_ind1++;
+}
+if (ti_ind1 != 5)
+{
+    ti_current_pos = ti_ind1;
+}
+else
+{
+    if (des_i_companion < 3)
+    {
+        AI_TrackCurChange("Indice_Jeu_Local_ijl_wait");  // Indice_Jeu_Local_ijl_wait = 0x9E00302D
+    }
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    return;
+}
+ti_ind1 = des_i_niveau;
+while (ti_ind1 < 10)
+{
+    if (!@to_obj g_int_98C[ti_ind1])
+    {
+        break;
+    }
+    ti_ind1++;
+}
+if (ti_ind1 != 10)
+{
+    ti_ind_pos = ti_ind1;
+}
+else
+{
+    if (des_i_companion < 3)
+    {
+        AI_TrackCurChange("Indice_Jeu_Local_ijl_wait");  // Indice_Jeu_Local_ijl_wait = 0x9E00302D
+    }
+    OBJ_FlagsControlSet(2097152 + 4194304, 0);
+}
+ti_ind = 0;
+while (ti_ind < 5 && ti_current_pos < 4)
+{
+    ti_test = ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], ai_conditions[ti_ind][0], ai_conditions[ti_ind][1], ai_conditions[ti_ind][2], ai_conditions[ti_ind][3]);
+    if (ti_test && ai_grisage[ti_ind])
+    {
+        @to_obj g_text_834[ti_ind_pos] = at_questionsReponses[ti_ind][0];
+        @to_obj g_text_8E0[ti_ind_pos] = at_questionsReponses[ti_ind][1];
+        @to_obj g_int_9E4[ti_ind_pos] = ai_grisage[ti_ind];
+        @to_obj g_int_98C[ti_ind_pos] = ti_ind_pos;
+        @to_obj g_int_A44[ti_current_pos] = ti_ind_pos;
+        ti_current_pos++;
+        ti_ind_pos++;
+        if (ti_ind_pos - des_i_niveau == 5)
+        {
+            break;
+        }
+        if (ti_current_pos == 5)
+        {
+            break;
+        }
+    }
+    ti_ind++;
+}
+if (des_i_companion < 3)
+{
+    AI_TrackCurChange("Indice_Jeu_Local_ijl_wait");  // Indice_Jeu_Local_ijl_wait = 0x9E00302D
+}
+OBJ_FlagsControlSet(2097152 + 4194304, 0);

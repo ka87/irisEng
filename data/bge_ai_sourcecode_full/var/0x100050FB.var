@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_acteur_eau = "ENV_HIL_04-Mer.gao";  // flags 0x3F80; ENV_HIL_04-Mer.gao = 0x62000978
+float WTR_Tiling = 0.004999999888241291;  // flags 0x3F80
+float WTR_Speed = 0.10000000149011612;  // flags 0x3F80
+int SND_FX_Mode;  // flags 0x3F80
+color i_Ambiant = 0xFF555958;  // flags 0x3F80
+color i_Ambiant2 = 0xFF5D5B5F;  // flags 0x3F80
+float WTR_Waves_Height = 0.02500000037252903;  // flags 0x3F1A
+object o_sally_baton_intro = "DUP_Sally_Planche.gao";  // DUP_Sally_Planche.gao = 0x8F00460A
+float WTR_Wave_dir = 0.25;

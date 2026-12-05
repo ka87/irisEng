@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object o_prefetch = "CINE_INTRO_BOSS_ILOT_EVENTS.gao";  // flags 0x5057; CINE_INTRO_BOSS_ILOT_EVENTS.gao = 0x3500AA67
+int i_indice_mdf = 1;  // flags 0x3D00
+int SF_fin_reportage = 2187;  // flags 0x5F69
+object o_zone_boss = "SND_Musique_Zone_Bosss.gao";  // flags 0x6574; SND_Musique_Zone_Bosss.gao = 0x26000B7E
+object o_boss = "_The_Boss.gao";  // _The_Boss.gao = 0x7200098A

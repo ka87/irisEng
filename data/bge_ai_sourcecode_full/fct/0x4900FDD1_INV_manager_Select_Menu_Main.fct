@@ -1,0 +1,91 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+
+@o_PhotoText OBJ_FlagInvisibleSet(1);
+if (i_MenuHistNb == 1 && ai_MenuHist[0] == i_CurCase + 10000)
+{
+    return;
+}
+for (i = 0; i < 20; i++)
+{
+    i_Menu[i] = 0;
+}
+push(0);
+push(-1);
+AI_Execute("INV_manager_Update_Object");  // INV_manager_Update_Object = 0x4900FE2A
+if (i_CurCase == 4)
+{
+    i_MenuHistNb = 1;
+    ai_MenuHist[0] = i_CurCase + 10000;
+    i_Aide_Page = 2;
+    AI_Execute("INV_manager_Aide_Init");  // INV_manager_Aide_Init = 0x49018E1E
+    return;
+}
+else
+{
+    if (i_CurCase == 5)
+    {
+        i_MenuHistNb = 1;
+        ai_MenuHist[0] = i_CurCase + 10000;
+        i_Aide_Page = 0;
+        AI_Execute("INV_manager_Aide_Init");  // INV_manager_Aide_Init = 0x49018E1E
+        return;
+    }
+    else
+    {
+        if (i_CurCase == 6)
+        {
+            i_HasIcon = 0;
+            for (i_Number = 0; i_Number < 7; i_Number++)
+            {
+                i_Menu[i_Number] = -2;
+            }
+            i_Menu[1] = 6;
+            txt_Menu[1] = txt_Gen + 82;
+            i_MenuNote[1] = 83;
+            i_Menu[2] = 1;
+            txt_Menu[2] = txt_Gen + 49;
+            i_MenuNote[2] = 50;
+            i_Menu[3] = 2;
+            txt_Menu[3] = txt_Gen + 51;
+            i_MenuNote[3] = 52;
+            i_Menu[5] = 4;
+            txt_Menu[5] = txt_Gen + 53;
+            i_MenuNote[5] = 54;
+            if (@"univers.oin" i_INV_CheatFlags & 128)  // univers.oin = 0x71003FF9
+            {
+                i_Menu[6] = 5;
+                txt_Menu[6] = txt_Gen + 203;
+                i_MenuNote[6] = -1;
+            }
+            if (@"univers.oin" i_INV_CheatFlags & 1)
+            {
+                i_Menu[2] = -2;
+            }
+            fct_Menu = "INV_manager_Select_Menu_Options";  // INV_manager_Select_Menu_Options = 0x4900FDD6
+            fct_Buttons = "INV_manager_Buttons_Select";  // INV_manager_Buttons_Select = 0x4900FE1A
+            i_NoteCur = -1;
+        }
+        else
+        {
+            return;
+        }
+    }
+}
+c_CaseColor = ac_Color[i_CurCase - 1];
+i_NoteGen = -1;
+if (-1 != -2)
+{
+    i_NoteCur = -1;
+    i_NoteModif = 0;
+    i_NoteLock = 0;
+    f_NoteTime = 0.0;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}
+i_MenuFirst = 0;
+i_MenuHistNb = 1;
+ai_MenuHist[0] = i_CurCase + 10000;
+i_UpdateMenu = 1;

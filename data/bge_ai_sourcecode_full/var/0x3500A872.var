@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float f_particules_Z;  // flags 0x7465
+float Detail = 0.5;  // flags 0xFCFC
+int des_bone_a_suivre = 5;  // flags 0x6F61
+saveal reinit object des_perso_a_suivre = "Cine_GroRobo.gao";  // flags 0x0074; Cine_GroRobo.gao = 0x3500A3B2
+saveal reinit object o_sfx_explode = "Cine_SFX_Explo_D.gao";  // flags 0x007E; Cine_SFX_Explo_D.gao = 0x3500A86F
+int i_effect_nbr = 26;  // flags 0x7373
+float f_size_coef = 2.0;  // flags 0xFCFC
+function table_fonction[50] = ("SFX_explosion_sfx_effect0", "SFX_explosion_sfx_effect1", "SFX_explosion_sfx_effect2", "SFX_explosion_sfx_effect3", "SFX_explosion_sfx_effect4", "SFX_explosion_sfx_effect5", "SFX_explosion_sfx_effect6", "SFX_explosion_sfx_effect7", "SFX_explosion_sfx_effect8", "SFX_explosion_sfx_effect9", nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, "SFX_explosion_sfx_combo0", "SFX_explosion_sfx_combo1", "SFX_explosion_sfx_combo2", "SFX_explosion_sfx_combo3", "SFX_explosion_sfx_combo4", "SFX_explosion_sfx_combo5", "SFX_explosion_sfx_combo6", "SFX_explosion_sfx_combo7", nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc, nofunc);  // flags 0x6961; SFX_explosion_sfx_effect0 = 0x9E0031DE; SFX_explosion_sfx_effect1 = 0x7100F3AC; SFX_explosion_sfx_effect2 = 0x7100F3AD; SFX_explosion_sfx_effect3 = 0x7100F3AE; SFX_explosion_sfx_effect4 = 0x7100F3AF; SFX_explosion_sfx_effect5 = 0x7100F3B0; SFX_explosion_sfx_effect6 = 0x7100F3B1; SFX_explosion_sfx_effect7 = 0x7100F3B2; SFX_explosion_sfx_effect8 = 0x7100F3B3; SFX_explosion_sfx_effect9 = 0x7100F3B4; SFX_explosion_sfx_combo0 = 0x7100F3BB; SFX_explosion_sfx_combo1 = 0x7100F3BA; SFX_explosion_sfx_combo2 = 0x7100F3BD; SFX_explosion_sfx_combo3 = 0x7100F3BC; SFX_explosion_sfx_combo4 = 0x7100F3BE; SFX_explosion_sfx_combo5 = 0x3500A887; SFX_explosion_sfx_combo6 = 0x3500A888; SFX_explosion_sfx_combo7 = 0x3500A889
+float f_speed_coef = 0.5;  // flags 0x7473
+color table_color[5] = (0x00FFFFFF, 0x00FFF28C, 0x00000000, 0x000076FF, 0x00000000);

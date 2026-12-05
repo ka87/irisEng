@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+
+i_fct_current_comport = 10;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    ACT_ActionSet(10);
+    DYN_GravitySet(cvector(0, 0, 0));
+    OBJ_FlagInvisibleSet(1);
+    COL_ColSetActivationSet(0, -1);
+}
+to_main_actor = o_qui_je_detecte;
+if (OBJ_SqrDistHorz(to_main_actor) < f_distance_react_hauteur)
+{
+    COL_ColSetActivationSet(2 + 1, 64 + 16);
+    DYN_GravitySet(cvector(0, 0, -20) * 2.5);
+    OBJ_FlagInvisibleSet(0);
+    meta (!COL_CollideType(64))
+    {
+        f_time_face_de_mort = TIME_Get();
+    }
+    SND_RequestPlay(11, -1);
+    tag_change_type = 65536;
+    AI_Execute("Sparazit_spa_exec_sfx_fumee_impact");  // Sparazit_spa_exec_sfx_fumee_impact = 0x26003136
+    f_time_apparition = TIME_Get();
+    i_FM = 1;
+    AI_TrackCurChange("Sparazit_spa_action_attente_detect_au_sol");  // Sparazit_spa_action_attente_detect_au_sol = 0x7100F71E
+}

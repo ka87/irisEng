@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private int des_mode_test;  // flags 0x0005
+private object des_o_objet_a_tester = "OBJ_Interrupteur_Grp_Laser01.gao";  // flags 0x000B; OBJ_Interrupteur_Grp_Laser01.gao = 0x83000373
+save private int des_i_aucun_recalage_entre_pa = 1;
+reinit private int des_capa_a_tester = 256;  // flags 0x0025
+save reinit int des_i_point_de_vie = 20;  // flags 0x0032
+saveal reinit object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x006A
+saveal reinit int des_i_mort_immediate = 1;
+saveal reinit int des_puissance = 3;  // flags 0x00EA
+float des_f_largeur = 2.450000047683716;

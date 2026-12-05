@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF;
+
+if (i_SF_inactive > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_inactive);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    for (i_nb_snap = 0; i_inactive_snap_too && i_nb_snap < 5; i_nb_snap++)
+    {
+        if (o_snap[i_nb_snap])
+        {
+            @o_snap[i_nb_snap] OBJ_FlagInactiveSet(1);
+        }
+    }
+    OBJ_FlagInactiveSet(1);
+}
+else
+{
+    if (i_mode_ON)
+    {
+        for (i_nb_snap = 0; i_nb_snap < 5; i_nb_snap++)
+        {
+            if (!o_snap[i_nb_snap])
+            {
+                break;
+            }
+        }
+        f_part = f_largeur / i_nb_snap;
+        AI_TrackChange(3, "Detect_o_Hierarchy_doh_watch_snap");  // Detect_o_Hierarchy_doh_watch_snap = 0x9E005C19
+    }
+    AI_TrackCurChange("Detect_o_Hierarchy_doh_watch_hierarchy");  // Detect_o_Hierarchy_doh_watch_hierarchy = 0x9E005C0C
+}

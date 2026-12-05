@@ -1,0 +1,95 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int sf;
+int menu;
+
+if (i_MenuAction != 11)
+{
+    return;
+}
+menu = i_Menu[i_MenuSel];
+if (menu == 1)
+{
+    if (i_Technology >= 0)
+    {
+        i_MsgWait = 1;
+        i_MsgNote = 1006;
+        i_MsgType = 3;
+        AI_Execute("INV_manager_Message");  // INV_manager_Message = 0x4901AD19
+        return;
+    }
+    else
+    {
+        AI_TrackCurChange("INV_manager_Loop_NewGame");  // INV_manager_Loop_NewGame = 0x5E0069ED
+        return;
+    }
+}
+else
+{
+    if (menu == 6)
+    {
+        if (i_Technology >= 0)
+        {
+            i_MsgWait = 3;
+            i_CurSlot = 3;
+            i_MsgNote = 1006;
+            i_MsgType = 3;
+            AI_Execute("INV_manager_Message");  // INV_manager_Message = 0x4901AD19
+            return;
+        }
+        else
+        {
+            AI_TrackCurChange("INV_manager_Loop_NewGame");  // INV_manager_Loop_NewGame = 0x5E0069ED
+            return;
+        }
+    }
+    else
+    {
+        if (menu == 2)
+        {
+            i_Mode = 13;
+            ai_MenuHist[i_MenuHistNb] = i_MenuSel;
+            i_MenuHistNb++;
+            AI_Execute("INV_manager_File_Init");  // INV_manager_File_Init = 0x4901BA56
+            return;
+        }
+        else
+        {
+            if (menu == 4)
+            {
+                if (1 > 0)
+                {
+                    i_NoteCur = -1;
+                    i_NoteModif = 0;
+                    i_NoteLock = 0;
+                    f_NoteTime = 0.0;
+                    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+                }
+                ai_MenuHist[i_MenuHistNb] = i_MenuSel;
+                i_MenuHistNb++;
+                AI_Execute("INV_manager_Options_Init");  // INV_manager_Options_Init = 0x4901C2ED
+                return;
+            }
+            else
+            {
+                if (menu == 5)
+                {
+                    ai_MenuHist[i_MenuHistNb] = i_MenuSel;
+                    i_MenuHistNb++;
+                    i_SpiralMode = 3;
+                    AI_Execute("INV_manager_Buttons_Select");  // INV_manager_Buttons_Select = 0x4900FE1A
+                    AI_Execute("INV_manager_Spiral_Init");  // INV_manager_Spiral_Init = 0x4900FEBC
+                    return;
+                }
+            }
+        }
+    }
+}
+i_NoteCur = -1;
+ai_MenuHist[i_MenuHistNb] = i_MenuSel;
+i_MenuHistNb++;
+i_MenuFirst = 0;
+i_UpdateMenu = 1;

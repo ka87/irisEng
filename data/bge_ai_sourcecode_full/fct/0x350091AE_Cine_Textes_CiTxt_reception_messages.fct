@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_mes;
+message tm_message_good;
+int ti_prio_max;
+int ti_rand;
+int ti_sup_equal;
+int ti_txt;
+
+OBJ_CapaSet(0, 256);
+if (!MSG_GetCount())
+{
+    return;
+}
+ti_prio_max = -1;
+tm_mes = MSG_Get();
+while (tm_mes.msg_id)
+{
+    if (tm_mes.msg_id == 30)
+    {
+        if (!tm_mes.msg_int2)
+        {
+            tm_mes.msg_int2 = des_i_priorite_par_defaut;
+        }
+        if (tm_mes.msg_int2 > ti_prio_max)
+        {
+            tm_message_good = tm_mes;
+            ti_prio_max = tm_mes.msg_int2;
+        }
+    }
+    tm_mes = MSG_Get();
+}
+if (ti_prio_max >= 0)
+{
+    if (i_Indice_compagnon == -1)
+    {
+        ti_sup_equal = 0;
+    }
+    else
+    {
+        ti_sup_equal = 1;
+    }
+    ti_txt = 1 - (@"univers.oin" i_INV_OptionsFlags & 1);  // univers.oin = 0x71003FF9
+    if (ti_prio_max >= @"GST_AffichageTexte.gao" prio_message_a_traiter_displa + ti_sup_equal && (ti_txt || i_Indice_compagnon == -1) || (!SND_TrackStatusGet(1040) && !ti_txt))  // GST_AffichageTexte.gao = 0x7100E7AC
+    {
+        if (tm_message_good.msg_int1 >= 0)
+        {
+            if (tm_message_good.msg_int1 == 200)
+            {
+                i_index_ligne++;
+            }
+            else
+            {
+                i_index_ligne = MATH_Modulo(tm_message_good.msg_int1, 100);
+            }
+            if (TEXT_IsEmpty(des_at_lignes_texte[i_index_ligne]))
+            {
+                returntrack;
+            }
+            OBJ_CapaSet(256, 0);
+            @"GST_AffichageTexte.gao" texte_message_a_traiter = des_at_lignes_texte[i_index_ligne];  // GST_AffichageTexte.gao = 0x7100E7AC
+            @"GST_AffichageTexte.gao" i_encart = des_ai_encart[i_index_ligne];  // GST_AffichageTexte.gao = 0x7100E7AC
+            if (ai_son_differents[i_index_ligne])
+            {
+                ti_rand = MATH_RandInt(0, ai_son_differents[i_index_ligne] + 1);
+            }
+            else
+            {
+                ti_rand = 0;
+            }
+            @"GST_AffichageTexte.gao" i_Sound_ID = des_ai_son_associe[i_index_ligne] + ti_rand;  // GST_AffichageTexte.gao = 0x7100E7AC
+            if (tm_message_good.msg_gao)
+            {
+                @"GST_AffichageTexte.gao" o_Sound_Localisation3D = tm_message_good.msg_gao;  // GST_AffichageTexte.gao = 0x7100E7AC
+            }
+            else
+            {
+                @"GST_AffichageTexte.gao" o_Sound_Localisation3D = des_ai_perso_localisation_par;  // GST_AffichageTexte.gao = 0x7100E7AC
+            }
+            if (!des_af_volume_associe[i_index_ligne])
+            {
+                @"GST_AffichageTexte.gao" f_Sound_Volume = 0.8;  // GST_AffichageTexte.gao = 0x7100E7AC
+            }
+            else
+            {
+                @"GST_AffichageTexte.gao" f_Sound_Volume = des_af_volume_associe[i_index_ligne];  // GST_AffichageTexte.gao = 0x7100E7AC
+            }
+            @"GST_AffichageTexte.gao" f_near = des_af_near_associe[i_index_ligne];  // GST_AffichageTexte.gao = 0x7100E7AC
+            @"GST_AffichageTexte.gao" f_far = des_af_far_associe[i_index_ligne];  // GST_AffichageTexte.gao = 0x7100E7AC
+        }
+        tm_message_good.msg_float2 = -1;
+        tm_message_good.msg_sender = OBJ_Me();
+        @"GST_AffichageTexte.gao" message_a_traiter = tm_message_good;  // GST_AffichageTexte.gao = 0x7100E7AC
+        @"GST_AffichageTexte.gao" prio_message_a_traiter = ti_prio_max;  // GST_AffichageTexte.gao = 0x7100E7AC
+    }
+}

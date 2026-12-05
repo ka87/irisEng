@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object texte = "Texte.gao";  // Texte.gao = 0x4902763A
+optim object o_Langue2Start = "02-EVT-menu langue->menu start.gao";  // 02-EVT-menu langue->menu start.gao = 0x62003216
+object o_EventCamera = "CameraINTRO.gao";  // CameraINTRO.gao = 0x620031E5
+vector v_LanguePos[6] = (cvector(0.24, 0.28, 0.0), cvector(0.51, 0.37, 0.0), cvector(0.24, 0.461, 0.0), cvector(0.51, 0.555, 0.0), cvector(0.24, 0.647, 0.0), cvector(0.51, 0.735, 0.0));
+text txt_lang = text(1224898108, 0);
+int des_i_lang = 1;
+object o_End2Start = "03-EVT-espace->menu start.gao";  // 03-EVT-espace->menu start.gao = 0x62003241
+object o_LangueTitle = "intro LOGO JEU.gao";  // intro LOGO JEU.gao = 0x620031F8
+object o_MenuSel = "MENU start 1.gao";  // MENU start 1.gao = 0x6200322D
+object sound = "SND_Musique.gao";  // SND_Musique.gao = 0x3D003A97
+object o_Logo2Langue = "01-EVT-Logo ubi->menu langue.gao";  // 01-EVT-Logo ubi->menu langue.gao = 0x62003214
+object o_Logo2Start = "04-EVT-logo ubi->menu start.gao";  // 04-EVT-logo ubi->menu start.gao = 0x62003244
+int i_NoPad = -1;
+object o_LangueSel = "MENU langues 7.gao";  // MENU langues 7.gao = 0x6200325D
+vector v_LangueTitle_Offset = cvector(10.0, 0.0, 0.0);

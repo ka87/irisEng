@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.10000000149011612;  // flags 0x3A9D
+int des_i_decors = 1;  // flags 0x3AD2
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x3B01; SFX_light&smoke.gao = 0x62000F8F
+int des_i_numdest = 1;  // flags 0x3A86
+int des_i_orientation = 1;  // flags 0x3B22
+float des_f_radius = 0.10000000149011612;  // flags 0x3AC8
+int des_i_generator = 1;  // flags 0x3932
+float des_f_amplitude = 0.10000000149011612;  // flags 0x3A9D
+int des_i_canreflect = 1;  // flags 0x3AD2
+int des_mouvement = 1;  // flags 0x3B01
+int des_i_alone = 2;  // flags 0x3A86
+int des_i_type = 1;  // flags 0x3B22
+object des_ao_dest[20] = ("LD_CD_Transfo_fusible_SFXrec.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3AC8; LD_CD_Transfo_fusible_SFXrec.gao = 0x020068EA
+int des_i_spark = 1;

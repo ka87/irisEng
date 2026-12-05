@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int SF_etage_0ou1 = 2057;  // flags 0x7300
+float speed = 2.0;
+object liste_ordonne_des_etages[5] = ("OBJ_WP_Ascenceur_Et53.gao", "OBJ_WP_Ascenceur_Et58.gao", nobody, nobody, nobody);  // flags 0x5F69; OBJ_WP_Ascenceur_Et53.gao = 0x10000EB1; OBJ_WP_Ascenceur_Et58.gao = 0x10000EB0
+int i_freeze_in_mvt = 1;  // flags 0x6572
+int i_freeze_avec_blindage_lune;

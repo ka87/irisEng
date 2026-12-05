@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_capa_switch = "OBJ_1_00_grill_barreau_UTag.gao";  // OBJ_1_00_grill_barreau_UTag.gao = 0x26003A1A
+int nb_cases_x = 2;
+int nb_cases_y = 1;
+int SF_detruction = 2036;

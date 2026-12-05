@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_qui_me_commande = 3350;
+object Capa_qui_me_commande1 = "LD_EF_OBJ_porte_Inter.gao";  // LD_EF_OBJ_porte_Inter.gao = 0x02006A61
+int i_nbr_track_ouverture = 2;

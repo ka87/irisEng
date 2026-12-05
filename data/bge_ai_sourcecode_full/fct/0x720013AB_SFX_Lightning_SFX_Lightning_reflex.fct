@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_sender)
+    {
+        des_o_wp_dest = tm_msg.msg_sender;
+    }
+    tm_msg = MSG_Get();
+}

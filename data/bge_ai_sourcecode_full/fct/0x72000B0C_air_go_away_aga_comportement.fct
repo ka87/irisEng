@@ -1,0 +1,154 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_direction;
+vector tv_direction_2;
+vector tv_stream;
+vector tv_base_stream;
+object to_obj[100];
+object to_visual;
+object to_object;
+int ti_nb_bv;
+int ti_i;
+float tf_dist;
+float tf_dist_2;
+float tf_dist_me_to_object;
+float tf_traction_coef;
+
+if (des_f_bruit)
+{
+    if (des_f_bruit_speed)
+    {
+        f_bruit_angle += des_f_bruit_speed * TIME_GetDt();
+        if (f_bruit_angle >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+        {
+            f_bruit_angle -= 6.283185;  // gold's 2*pi
+        }
+        f_bruit = MATH_Sin(f_bruit_angle) * des_f_bruit;
+        f_bruit = MATH_FloatMax(1 - f_bruit, 0);
+    }
+    else
+    {
+        f_bruit = MATH_RandFloat(MATH_FloatMax(1 - des_f_bruit, 0), 1 + des_f_bruit);
+    }
+}
+else
+{
+    f_bruit = 1;
+}
+if (i_nb_gao)
+{
+    ti_nb_bv = 0;
+    for (ti_i = 0; ti_i < i_nb_gao; ti_i++)
+    {
+        if (COL_BV_PivotCollide(des_gao_list[ti_i]))
+        {
+            to_obj[ti_nb_bv] = des_gao_list[ti_i];
+            ti_nb_bv++;
+        }
+    }
+}
+else
+{
+    ti_nb_bv = COL_BV_PivotListGet(to_obj[0], 32 + 4 + 32768 + 512, 0, 0 + 10);
+}
+for (ti_i = 0; ti_i < ti_nb_bv; ti_i++)
+{
+    to_object = to_obj[ti_i];
+    if (@to_object OBJ_FlagsIdentityTest(4) && ((@to_object AI_IsModel("<0x7100BBCC>") && (!des_in_water || @to_object g_int_394)) || (des_caisse && (@to_object AI_IsModel("<0x72000E6F>") && (!des_in_water || @to_object g_int_100)))))
+    {
+        tv_base_stream = @to_object DYN_StreamVectorGet();
+        if (des_dist_mode)
+        {
+            tf_dist_me_to_object = MATH_VecDotProduct(@to_object OBJ_PosGet() - OBJ_PosGet(), OBJ_SightGet());
+        }
+        else
+        {
+            tf_dist_me_to_object = MATH_VecDistance(@to_object OBJ_PosGet(), OBJ_PosGet());
+        }
+        if (tf_dist_me_to_object < des_f_dist_near)
+        {
+            tf_traction_coef = 1;
+        }
+        else
+        {
+            if (tf_dist_me_to_object > des_f_dist_far)
+            {
+                tf_traction_coef = 0;
+            }
+            else
+            {
+                tf_traction_coef = 1 - ((tf_dist_me_to_object - des_f_dist_near) / (des_f_dist_far - des_f_dist_near));
+            }
+        }
+        if (!des_i_mode)
+        {
+            tv_stream = OBJ_SightGet() * (des_f_traction * tf_traction_coef);
+            tv_stream *= f_bruit;
+            tv_stream += tv_base_stream;
+            @to_object DYN_StreamSet(tv_stream);
+        }
+        else
+        {
+            if (des_i_mode == 1)
+            {
+                tv_direction = @to_object DYN_SpeedGetVector();
+                tv_direction.z = 0;
+                if (MATH_VecNull(tv_direction))
+                {
+                    tv_direction = @to_object OBJ_SightGet();
+                }
+                else
+                {
+                    MATH_VecSetNormalize(tv_direction);
+                }
+                tv_stream = tv_direction * (des_f_traction * tf_traction_coef);
+                tv_stream *= f_bruit;
+                tv_stream += tv_base_stream;
+                @to_object DYN_StreamSet(tv_stream);
+            }
+            else
+            {
+                if (des_i_mode == 2)
+                {
+                    tv_stream = @to_object OBJ_SightGet() * (des_f_traction * tf_traction_coef);
+                    tv_stream *= f_bruit;
+                    tv_stream += tv_base_stream;
+                    @to_object DYN_StreamSet(tv_stream);
+                }
+                else
+                {
+                    if (des_i_mode == 3)
+                    {
+                        to_visual = @to_object ANI_CanalObjectGet(0);
+                        tv_stream = @to_visual OBJ_SightGet() * (des_f_traction * tf_traction_coef);
+                        tv_stream *= f_bruit;
+                        tv_stream += tv_base_stream;
+                        @to_object DYN_StreamSet(tv_stream);
+                    }
+                    else
+                    {
+                        if (des_i_mode == 4)
+                        {
+                            tv_direction = OBJ_PosGet() - @to_object OBJ_PosGet();
+                            tf_dist = MATH_VecNorm(tv_direction);
+                            tf_dist_2 = MATH_VecNorm(BV_MaxGet());
+                            tf_dist = tf_dist / tf_dist_2;
+                            if (!MATH_VecNull(tv_direction))
+                            {
+                                MATH_VecSetNormalize(tv_direction);
+                                tv_direction_2 = MATH_VecCrossProduct(tv_direction, cvector(0, 0, 1));
+                                tv_stream = MATH_VecBlend(tv_direction_2, tv_direction, MATH_FloatMax(1 - tf_dist, 0.5));
+                                tv_stream *= des_f_traction * (1 - tf_dist);
+                                tv_stream *= f_bruit;
+                                tv_stream += tv_base_stream;
+                                @to_object DYN_StreamSet(tv_stream);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object acteur_a_detecter = 1;  // flags 0x726F
+int ne_fait_qu_activer = 1;  // flags 0x6961
+object object_a_activer1 = "OBJ_LaserMob01.gao";  // flags 0x735F; OBJ_LaserMob01.gao = 0x83000E06
+object object_a_activer2 = "WP_ActivationLaser_Gr04.gao";  // flags 0x696E; WP_ActivationLaser_Gr04.gao = 0x83000E08
+object object_a_activer3 = "OBJ_Laser_On_Off01.gao";  // OBJ_Laser_On_Off01.gao = 0x83000E01

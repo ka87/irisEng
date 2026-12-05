@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 22 model variable(s)
+
+// declaration order: 1 15 11 22 18 5 10 14 6 16 19 12 3 2 7 8 4 20 21 13 9 17
+
+float des_f_delay = 3.0;
+private float f_time_ferme;
+private float f_time_sin;
+private float f_speed_sin;
+private int i_mode;
+private float f_prog;
+private float f_rand_time;
+private object ao_all_objects[30];
+private int i_num_objects;
+private float f_time_gener;
+private int i_mort;  // flags 0x0003
+private float f_temp_angle;
+int des_i_etage;
+private int i_flag_snake_disable;
+private object ao_bone[10];
+private float af_bone_length[10];
+private vector av_bone_speed[10];
+private int i_nb_bones = 8;
+private float f_tension;
+private int i_zde_bone_num;
+private int GFX = -1;
+private float f_time_GFX;
+
+function track0 = "flavio_fv_init";  // flavio_fv_init = 0x3D00134B

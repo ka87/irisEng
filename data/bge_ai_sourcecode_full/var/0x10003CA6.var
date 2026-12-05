@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_actor_zone2 = "OBJ_Elevateur.gao";  // flags 0x06E2; OBJ_Elevateur.gao = 0xE6001FB7
+float des_f_tempo = 0.5;
+int des_i_activity_test1 = 1;
+float des_f_aire_visibilite;  // flags 0x3500
+object des_o_actor_detec1;
+int des_i_collision_type2;
+object des_o_actor_detec2 = "PNJ_Spider_mc_03.gao";  // PNJ_Spider_mc_03.gao = 0x10002EE5

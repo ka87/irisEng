@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+text des_t_take = text(4294967295, 0);  // flags 0x3FE6
+int des_SF_active_on_destroy = 3349;
+int des_i_object = 2;
+float des_f_dist_action = 0.800000011920929;
+int des_SF_destroy_on_load = 3349;
+object des_o_valide_take = "LD_CD_Transfo_Kickable_NEW.gao";  // LD_CD_Transfo_Kickable_NEW.gao = 0x02006BDB
+text des_t_put = text(4294967295, 0);
+int des_SF_inverse_status = 1;

@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+tv_pos = OBJ_PosGet();
+tv_pos.z = f_Z_ground + 0.05;
+@o_ombre OBJ_PosSet(tv_pos);
+@o_ombre OBJ_BankingSet(v_normale_sol);
+if (OBJ_FlagsStatusGet() & 4)
+{
+    AI_Execute("XB24_g1_XB24_g1_exec_head_sight_set");   // XB24_g1_XB24_g1_exec_head_sight_set = 0x72000580
+}
+if (GFX_Halo != -1)
+{
+    if (TIME_Elapsed(f_time_flash, 0.1))
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+    else
+    {
+        tv_pos = OBJ_PosGet() + v_halo_offset;
+        GFX_Setv(GFX_Halo, 21200, tv_pos);
+    }
+}
+if (TIME_Elapsed(f_time_paf_electrique, 0.5) && !i_flag_etincelles)
+{
+    if (GFX_spark != -1)
+    {
+        GFX_Del(GFX_spark);
+        GFX_spark = -1;
+    }
+}
+else
+{
+    if (GFX_spark == -1)
+    {
+        GFX_spark = GFX_Add(9);
+        GFX_FlagSet(GFX_spark, 0, 1);
+        GFX_FlagSet(GFX_spark, 2, 1);
+        GFX_MaterialSet(GFX_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Setf(GFX_spark, 9000, 0.785398);   // gold's constant; pi/4 rounded, not the nearest float
+        GFX_Setf(GFX_spark, 9003, 0.9);
+        GFX_Setf(GFX_spark, 9004, 0.4);
+        GFX_Setf(GFX_spark, 9005, 0.4);
+        GFX_Setf(GFX_spark, 9006, 0.8);
+        GFX_Setf(GFX_spark, 9007, 2);
+        GFX_Setf(GFX_spark, 9008, 0.005);
+        GFX_Seti(GFX_spark, 9100, 50);
+        GFX_Seti(GFX_spark, 9102, 0);
+        GFX_Setv(GFX_spark, 9202, cvector(0, 0, -5));
+        GFX_Seti(GFX_spark, 9101, 0xFFC0FFFF);
+    }
+    if (i_flag_paf_electrique)
+    {
+        GFX_Setf(GFX_spark, 9001, 10);
+        GFX_Setf(GFX_spark, 9002, 30);
+    }
+    else
+    {
+        GFX_Setf(GFX_spark, 9001, 5);
+        GFX_Setf(GFX_spark, 9002, 10);
+    }
+    tv_pos = @o_body OBJ_PosGet();
+    GFX_Setv(GFX_spark, 9200, tv_pos);
+    GFX_Setv(GFX_spark, 9201, @o_body OBJ_BankingGet());
+}

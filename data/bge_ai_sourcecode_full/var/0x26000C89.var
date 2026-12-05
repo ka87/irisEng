@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 1 3 6 4 7 2 5
+
+int i_play_track = 1020;
+float f_play_dist = 14.0;
+float f_stop_dist = 15.0;
+object o_bv_volume;
+object o_detected_actor;
+float f_vol_low = 0.20000000298023224;
+float f_vol_high = 0.4000000059604645;
+
+function track2 = "SND_MDF_PlayInVol_TrackFree_SND_Init";  // SND_MDF_PlayInVol_TrackFree_SND_Init = 0x26000C8E

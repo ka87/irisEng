@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("OBJ_BNK_InterrupteurEt00@3fb14f8.gao", nobody, nobody, nobody, nobody);  // flags 0x41A0; OBJ_BNK_InterrupteurEt00@3fb14f8.gao = 0x59002A2F
+int SF_activation = 3912;  // flags 0x4120
+int i_active_ou_desactive = 2;

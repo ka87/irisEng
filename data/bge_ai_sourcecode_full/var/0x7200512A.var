@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_plug_wp = "WP_NET_Drone_Mdisk_04.gao";  // WP_NET_Drone_Mdisk_04.gao = 0x72005135
+optim int SF_deplacement_done = 2833;
+object des_o_drone_vert = "PNJ_Drone_Mdisk_V.gao";  // PNJ_Drone_Mdisk_V.gao = 0x72005129
+object wp_of_network = "WP_NET_Drone_Mdisk_00.gao";  // WP_NET_Drone_Mdisk_00.gao = 0x7200512C

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+color des_c_color = 0xFF42F46C;  // flags 0x3EC8
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x3EFE; SFX_light&smoke.gao = 0x62000F8F
+float des_f_Radius = 5.0;  // flags 0x3EFE
+float des_f_Angle = 0.20000000298023224;  // flags 0x3EFE
+int des_i_clignote = 1;  // flags 0x3EFE
+int des_i_Type = 1;
+float des_f_freq = 0.5;

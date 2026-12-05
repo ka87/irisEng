@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int type;
+int val;
+int icone;
+float blend;
+float f;
+vector size;
+
+i_SpotIndex++;
+c_exec_Color = 0;
+if (i_exec_Rotate == 1)
+{
+    f = v_exec_3DPos.x;
+    v_exec_3DPos.x = v_exec_3DPos.y;
+    v_exec_3DPos.y = -f;
+}
+else
+{
+    if (i_exec_Rotate == 2)
+    {
+        f = v_exec_3DPos.x;
+        v_exec_3DPos.x = -v_exec_3DPos.y;
+        v_exec_3DPos.y = f;
+    }
+}
+v_exec_3DPos.z = des_f_Z;
+@des_o_Spot OBJ_PosLocalSet(v_exec_3DPos);
+v_exec_2DPos = VIEW_3dWorldTo2d(0, @des_o_Spot OBJ_PosGet());
+if (i_exec_Icone == -1)
+{
+    return;
+}
+if (v_exec_2DPos.y < 0.12 || v_exec_2DPos.y > 0.88)
+{
+    return;
+}
+type = i_exec_State & 15;
+if (i_exec_State & 16)
+{
+    val = i_exec_State & 65280 >> 8;
+    blend = val;
+    blend /= 128;
+    f = 1 - blend;
+    c_exec_Color = COLOR_Blend(des_c_SpotColor[type], 0, f * f);
+    blend += TIME_GetDt();
+    if (blend > 2)
+    {
+        blend -= 2;
+    }
+    blend /= 2;
+    blend *= 255;
+    val = blend;
+    i_exec_State &= ~65280;
+    i_exec_State |= val << 8;
+}
+else
+{
+    c_exec_Color = 0xFFFFFFFF;
+}
+@"INV_manager.gao" OBJ_TextInsert(20, 0, " ");  // INV_manager.gao = 0x4900FDB4
+icone = (i_exec_Icone & 3840) << 4 | (i_exec_Icone & 255);  // gold masks before it shifts
+@"INV_manager.gao" OBJ_TextCharSet(20, 0, icone);  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" OBJ_TextColorSet(20, 0, 1, c_exec_Color);  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" OBJ_TextPosSet(20, 0, 1, v_exec_2DPos);  // INV_manager.gao = 0x4900FDB4
+@"INV_manager.gao" OBJ_TextSizeSet(20, 0, 1, cvector(-1, 0, 0));  // INV_manager.gao = 0x4900FDB4
+size = @"INV_manager.gao" OBJ_TextSizeGet(20, 0, 1);  // INV_manager.gao = 0x4900FDB4
+if (i_exec_Resize == 2)
+{
+    size *= f_ZoomScale + 3 / 6;
+    @"INV_manager.gao" OBJ_TextSizeSet(20, 0, 1, size);  // INV_manager.gao = 0x4900FDB4
+}
+else
+{
+    if (i_exec_Resize)
+    {
+        @"INV_manager.gao" OBJ_TextSizeSet(20, 0, 1, size * 0.5);  // INV_manager.gao = 0x4900FDB4
+    }
+}

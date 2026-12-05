@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message msg;
+
+@o_slave_actor_action OBJ_CapaSet(0x100, 0);
+msg.msg_id = 6;
+msg.msg_int1 = 0;
+MSG_Send(msg);

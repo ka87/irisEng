@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_speed = 1350.0;  // flags 0x6166
+object des_o_start_wp = "WP_Generation_Missiles.gao";  // flags 0x6E6F; WP_Generation_Missiles.gao = 0x7200396F
+object des_o_target = "LD_explose_1_3.gao";  // LD_explose_1_3.gao = 0xC100BC7B

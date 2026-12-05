@@ -1,0 +1,187 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int k;
+int sf;
+float length;
+
+IO_SetControlSubmode(3);
+o_Camera = ao_Camera[2];
+@o_Camera VIEW_AssignObject(0);
+local_int_1C = 0;
+while (local_int_1C < 16 - 1)
+{
+    if (ao_Case[local_int_1C] != 0)
+    {
+        @ao_Case[local_int_1C] OBJ_FlagInvisibleSet(1);
+    }
+    local_int_1C++;
+}
+@o_ButtonNext OBJ_FlagInvisibleSet(1);
+@o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+@o_ButtonNextPerso OBJ_FlagInvisibleSet(1);
+for (local_int_1C = 2; local_int_1C <= 12; local_int_1C++)
+{
+    OBJ_TextFlagSet(local_int_1C, OBJ_TextFlagGet(local_int_1C) | 1024);
+}
+OBJ_TextSet(24, "");
+OBJ_TextEffectSeti(1, -1, 24);
+OBJ_TextSet(25, "");
+OBJ_TextEffectSeti(1, -1, 25);
+OBJ_TextFlagSet(13, 1044);
+OBJ_TextFlagSet(21, OBJ_TextFlagGet(21) | 1024);
+@o_Cursor OBJ_FlagInvisibleSet(1);
+@o_SelCursor OBJ_FlagInvisibleSet(1);
+@o_PhotoText OBJ_FlagInvisibleSet(0);
+if (i_Mode == 14)
+{
+    i = 0;
+    for (local_int_1C = 0; local_int_1C < 49; local_int_1C++)
+    {
+        local_int_20 = @"univers.oin" ai_GPOrder[local_int_1C];  // univers.oin = 0x71003FF9
+        if (2900 + local_int_20 > 0)
+        {
+            local_int_24 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2900 + local_int_20);
+        }
+        else
+        {
+            local_int_24 = 0;
+        }
+        if (local_int_24)
+        {
+            local_int_24 = 0;
+            for (local_int_28 = 0; local_int_28 < 4; local_int_28++)
+            {
+                local_int_30 = @"univers.oin" ai_GP2Perle[local_int_20][local_int_28];
+                for (local_int_2C = 0; local_int_2C < 4; local_int_2C++)
+                {
+                    if (local_int_30 & 255 == 255)
+                    {
+                        break;
+                    }
+                    local_int_24++;
+                    local_int_30 >>= 8;
+                }
+                if (local_int_30 & 255 == 255)
+                {
+                    break;
+                }
+            }
+            i += local_int_24;
+        }
+    }
+    for (j = 0; j < 70; j++)
+    {
+        if (@"univers.oin" ai_Photos[0 + j] == 0)
+        {
+            break;
+        }
+    }
+    k = 0;
+    if (2905 > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2905);
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf)
+    {
+        k++;
+    }
+    if (2930 > 0)
+    {
+        sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2930);
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (sf)
+    {
+        k++;
+    }
+    i = (i << 16) | (j << 8) | k;
+    j = @"univers.oin" tmp_save_pour_pas_killer_les_[0];
+    k = @"univers.oin" ai_codes[13][0] - 1 << 24;
+    k |= @"univers.oin" ai_codes[13][1] - 27 << 16;
+    k |= @"univers.oin" ai_codes[13][2] - 1 << 8;
+    k |= @"univers.oin" ai_codes[13][3] - 27;
+    SAVE_SaveSlotExt(-1, i, j, k);
+    i = @"univers.oin" af_record_courses_perso[0] * 100;
+    j = @"univers.oin" af_record_courses_perso[1] * 100;
+    k = @"univers.oin" af_record_courses_perso[2] * 100;
+    SAVE_SaveSlotExt(-2, i, j, k);
+    i = @"univers.oin" af_record_courses_perso[3] * 100;
+    j = @"univers.oin" i_sally_nbmorts;
+    if (j > 255)
+    {
+        j = 255;
+    }
+    SAVE_SaveSlotExt(-3, i, j, k);
+}
+av_PosFile[0] = cvector(0.95, 0.18, 0);
+av_PosFile[1] = cvector(0.735, 0.29, 0);
+av_PosFile[2] = cvector(0.735, 0.355, 0);
+av_PosFile[3] = cvector(0.735, 0.42, 0);
+av_PosFile[4] = cvector(0.735, 0.485, 0);
+av_PosFile[5] = cvector(0.735, 0.55, 0);
+av_PosFile[8] = cvector(0.5, 0.67, 0);
+av_PosFile[9] = cvector(0.5, 0.68, 0);
+av_PosFile[10] = cvector(0.5, 0.73, 0);
+av_PosFile[11] = cvector(0.2, 0.842, 0);
+av_PosFile[12] = cvector(0.8, 0.842, 0);
+@o_PhotoText OBJ_TextReset();
+i = 0;
+j = 12;
+if (i_Mode == 14)
+{
+    @o_PhotoText OBJ_TextSet(i, txt_Gen + 222);
+    @o_PhotoText OBJ_TextSetExt(j, 1507328 + 20, txt_Gen + 223, av_PosFile[j]);
+}
+else
+{
+    @o_PhotoText OBJ_TextSet(i, txt_Gen + 224);
+    @o_PhotoText OBJ_TextSetExt(j, 1507328 + 20, txt_Gen + 225, av_PosFile[j]);
+}
+@o_PhotoText OBJ_TextToUpper(i, 0, -1);
+@o_PhotoText OBJ_TextPageSet(i, 0, -1, 1, -1);
+@o_PhotoText OBJ_TextSetExt(i, 1441792 + 22, "", av_PosFile[i]);
+length = @o_PhotoText OBJ_TextSizeGet(i, 0, -1).x + 0.03;
+@o_CadreFile OBJ_MorphProgSet(2, length);
+i = @o_PhotoText OBJ_TextEffectAdd(3, i, 0, -1);
+@o_PhotoText OBJ_TextEffectSeti(i, 300, 0xFFFFFF00);
+@o_PhotoText OBJ_TextEffectSeti(i, 301, 0xFFFFFF00);
+@o_PhotoText OBJ_TextEffectSeti(i, 302, 0xFFFFFFFF);
+@o_PhotoText OBJ_TextEffectSeti(i, 303, 0xFFFFFFFF);
+for (i = 1; i <= 7; i++)
+{
+    @o_PhotoText OBJ_TextSetExt(i, 1507328 + 18, "", av_PosFile[i]);
+}
+@o_PhotoText OBJ_TextSetExt(9, 1507328 + 17, "", av_PosFile[9]);
+@o_PhotoText OBJ_TextSetExt(10, 1507328 + 17, "", av_PosFile[10]);
+@o_PhotoText OBJ_TextSetExt(11, 1507328 + 22, txt_Gen + 60, av_PosFile[11]);
+@o_PhotoText OBJ_TextSet(20, "");
+@o_PhotoText OBJ_TextFrameSet(20, 9, 32);
+@o_PhotoText OBJ_TextFrameBorderSet(20, 0.01);
+@o_PhotoText OBJ_TextFrameColorSet(20, 0xFFFFFFFF);
+i_Send_State = -20;
+i_CanSel = 0;
+f_RepeatTime = 0.5;
+i_Aide_LockJoyX = 1;
+i_CheckState = 0;
+i_CheckResult = 0;
+i_SpiralState = 0;
+MC_action = 0;
+if (AI_TrackCurGetNum() == 0)
+{
+    AI_TrackCurChangeNow("INV_manager_File_Loop");  // INV_manager_File_Loop = 0x4901BA5A
+}
+else
+{
+    AI_TrackChange(0, "INV_manager_File_Loop");  // INV_manager_File_Loop = 0x4901BA5A
+}

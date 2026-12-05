@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+object des_o_actor_detected = "_PJ_Militaire.gao";  // flags 0xC00A; _PJ_Militaire.gao = 0x7100596B
+object des_o_actor_CapaSwitch = "Detect_Capa_bullrush.gao";  // flags 0x3DCC; Detect_Capa_bullrush.gao = 0x02001D84
+int des_i_mode = 1;  // flags 0xC120
+int des_i_auto_desactive = 1;  // flags 0x4220
+int des_i_user_to_mario;  // flags 0x3DCC
+object des_o_actor_followed = "OBJ_1_00_grill_barreau_PUM.gao";  // flags 0x3C23; OBJ_1_00_grill_barreau_PUM.gao = 0x26000720
+int des_i_cut_enter = 1;
+int des_i_cut_leave = 1;
+int des_i_can_look;

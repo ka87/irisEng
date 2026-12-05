@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!COL_BVObjectObject("_PJ_Sally.gao") && i_play)  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_TrackCurChangeNow("Snd_mdf_BVFrontiere_BVF_out_BV");  // Snd_mdf_BVFrontiere_BVF_out_BV = 0x26000240
+}
+if (!SND_TrackStatusGet(i_track))
+{
+    i_play = 1;
+    if (o_mdf_son1_V)
+    {
+        @o_mdf_son1_V SND_MdFPlay(-1);
+    }
+    if (o_mdf_son2_V)
+    {
+        @o_mdf_son2_V SND_MdFPlay(-1);
+    }
+    if (o_mdf_son3_V)
+    {
+        @o_mdf_son3_V SND_MdFPlay(-1);
+    }
+}
+if (MATH_VecDotProduct(OBJ_SightGet(), @"_PJ_Sally.gao" OBJ_PosGet() - (OBJ_PosGet() + (OBJ_SightGet() * f_taille_hysteresis))) > 0)  // _PJ_Sally.gao = 0x71003F5A
+{
+    i_play = 0;
+    if (o_mdf_son1_V)
+    {
+        @o_mdf_son1_V SND_MdFStop(-1);
+    }
+    if (o_mdf_son2_V)
+    {
+        @o_mdf_son2_V SND_MdFStop(-1);
+    }
+    if (o_mdf_son3_V)
+    {
+        @o_mdf_son3_V SND_MdFStop(-1);
+    }
+    AI_TrackCurChange("Snd_mdf_BVFrontiere_BVF_in_BV_pascotevert");  // Snd_mdf_BVFrontiere_BVF_in_BV_pascotevert = 0x26000242
+}

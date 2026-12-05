@@ -1,0 +1,127 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_small_smoke;
+float tf_coef;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_wind;
+
+if (OBJ_FlagsStatusGet() & 4)
+{
+    if (GFX_Poussiere != -1)
+    {
+        GFX_Seti(GFX_Poussiere, 13106, 0);
+        GFX_Poussiere = -1;
+    }
+    return;
+}
+if (OBJ_FlagsControlGet() & (2097152 + 131072))
+{
+    if (GFX_Poussiere != -1)
+    {
+        GFX_Seti(GFX_Poussiere, 13106, 0);
+        GFX_Poussiere = -1;
+    }
+    return;
+}
+if (i_flag_in_water)
+{
+    if (GFX_Poussiere != -1)
+    {
+        GFX_Seti(GFX_Poussiere, 13106, 0);
+        GFX_Poussiere = -1;
+    }
+    return;
+}
+if (!i_flag_on_ground)
+{
+    if (GFX_Poussiere != -1)
+    {
+        GFX_Seti(GFX_Poussiere, 13106, 0);
+        GFX_Poussiere = -1;
+    }
+    return;
+}
+if (MATH_AbsFloat(f_Z_angle) < 0.1)
+{
+    ti_flag_small_smoke = 1;
+}
+else
+{
+    ti_flag_small_smoke = 0;
+}
+if (GFX_Poussiere == -1)
+{
+    if (i_block_accel)
+    {
+        i_block_accel = 0;
+    }
+    GFX_Poussiere = GFX_Add(13);
+    GFX_MaterialSet(GFX_Poussiere, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Poussiere, 13101, 7);
+    GFX_Seti(GFX_Poussiere, 13100, 100);
+    GFX_Seti(GFX_Poussiere, 13106, 99999999999);
+    GFX_Setf(GFX_Poussiere, 13003, 0.5);
+    GFX_Setf(GFX_Poussiere, 13004, 0.5);
+    GFX_Seti(GFX_Poussiere, 13107, 0);
+    GFX_FlagSet(GFX_Poussiere, 0, 1);
+    GFX_FlagSet(GFX_Poussiere, 2, 1);
+    GFX_Setf(GFX_Poussiere, 13012, 0.75);
+    GFX_Setv(GFX_Poussiere, 13201, cvector(-1.0, -1.0, 0.0));
+    GFX_Setv(GFX_Poussiere, 13202, cvector(1.0, 1.0, 1.0));
+}
+tf_coef = MATH_FloatMin(f_speed / 60.0, 1.0);
+if (f_sol_resistance < 0.9)
+{
+    GFX_Setf(GFX_Poussiere, 13000, 3.0);
+    GFX_Setf(GFX_Poussiere, 13001, 6.0);
+    GFX_Setf(GFX_Poussiere, 13002, 0.00001);
+    GFX_Setf(GFX_Poussiere, 13005, 0.25 + (tf_coef * 0.75));
+    GFX_Setf(GFX_Poussiere, 13006, 0.5 + (tf_coef * 2.5));
+    GFX_Setf(GFX_Poussiere, 13009, 2.0 + (tf_coef * 8.0));
+    GFX_Setf(GFX_Poussiere, 13010, 4.0 + (tf_coef * 16.0));
+    GFX_Setf(GFX_Poussiere, 13008, 0.02);
+    GFX_Seti(GFX_Poussiere, 13103, 1082179776);
+    GFX_Seti(GFX_Poussiere, 13104, 545308864);
+    GFX_Seti(GFX_Poussiere, 13105, 8437952);
+    GFX_Setv(GFX_Poussiere, 13203, cvector(0.001, 0.001, 0));
+}
+else
+{
+    GFX_Setf(GFX_Poussiere, 13000, 1.0);
+    GFX_Setf(GFX_Poussiere, 13001, 2.0);
+    GFX_Setf(GFX_Poussiere, 13002, 0.001);
+    GFX_Setf(GFX_Poussiere, 13005, 0.5);
+    GFX_Setf(GFX_Poussiere, 13006, 1.0);
+    GFX_Setv(GFX_Poussiere, 13203, cvector(0.02, 0.02, 0.02));
+    if (ti_flag_small_smoke)
+    {
+        GFX_Seti(GFX_Poussiere, 13103, 1080473309);
+        GFX_Seti(GFX_Poussiere, 13104, 543602397);
+        GFX_Seti(GFX_Poussiere, 13105, 6731485);
+        GFX_Setf(GFX_Poussiere, 13009, 6.0);
+        GFX_Setf(GFX_Poussiere, 13010, 14.0);
+        GFX_Setf(GFX_Poussiere, 13008, 0.04);
+    }
+    else
+    {
+        GFX_Seti(GFX_Poussiere, 13103, 1086374080);
+        GFX_Seti(GFX_Poussiere, 13104, 549503168);
+        GFX_Seti(GFX_Poussiere, 13105, 12632256);
+        GFX_Setf(GFX_Poussiere, 13009, 8.0);
+        GFX_Setf(GFX_Poussiere, 13010, 16.0);
+        GFX_Setf(GFX_Poussiere, 13008, 0.01);
+    }
+}
+tv_wind = v_speed * MATH_FloatMin(f_speed / 200.0, 0.75);
+GFX_Setv(GFX_Poussiere, 13204, tv_wind);
+GFX_Setv(GFX_Poussiere, 13205, cvector(0, 0, 0));
+GFX_Setv(GFX_Poussiere, 13206, cvector(0, 0, 0));
+tv_point_A = @o_visual OBJ_PosGet();
+tv_point_A += @o_visual OBJ_BankingGet() * 0.5;
+tv_point_A -= tv_wind * TIME_GetDt();
+GFX_Setv(GFX_Poussiere, 13200, tv_point_A);
+GFX_Setv(GFX_Poussiere, 13207, @o_visual OBJ_HorizonGet() * 2.0);
+GFX_Setv(GFX_Poussiere, 13208, @o_visual OBJ_SightGet() * 3.0);

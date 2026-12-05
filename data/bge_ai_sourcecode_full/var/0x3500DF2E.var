@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+save private float des_delay_min = 0.029999999329447746;  // flags 0x0013
+save reinit private float des_delay_max = 0.07999999821186066;  // flags 0x0035
+saveal reinit int des_dest_bone_num = 9;  // flags 0x0068
+saveal reinit float des_XMEN_width = 0.05000000074505806;  // flags 0x006E
+save reinit vector des_dest_bone_offset = cvector(0.15, 0.05, 0.0);  // flags 0x00B4
+save reinit float des_f_move_delay = 0.4000000059604645;  // flags 0x00BA
+saveal vector des_dest_bone_dir = cvector(0.1, 0.0, 0.0);  // flags 0x00C0
+saveal float des_f_death_delay = 0.20000000298023224;  // flags 0x00C6
+saveal float des_digitalisation_delay = 0.699999988079071;  // flags 0x00CC
+saveal private object des_start_actor = "Cine_SFX_XMEN_Perle_Snake.gao";  // flags 0x00D7; Cine_SFX_XMEN_Perle_Snake.gao = 0x3500DF30
+object des_dest_actor = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

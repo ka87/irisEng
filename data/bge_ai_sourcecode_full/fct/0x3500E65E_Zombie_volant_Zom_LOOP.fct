@@ -1,0 +1,104 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(1))
+{
+    if (!des_f_freq)
+    {
+        des_f_freq = MATH_RandFloat(des_f_freq_min, des_f_freq_max);
+    }
+    i_flag_ON = 1;
+    f_delai = MATH_RandFloat(des_f_delai_ON_min, des_f_delai_ON_max);
+    OBJ_CapaSet(0, 1);
+    AI_TrackChange(3, "Zombie_volant_Zom_Halo");  // Zombie_volant_Zom_Halo = 0x3500E667
+}
+if (OBJ_CapaTest(2))
+{
+    OBJ_FlagsControlSet(268435456 + 134217728, 0);
+    OBJ_CapaSet(0, 2);
+    f_delai_fade_in = MATH_RandFloat(des_f_delai_fade_in_min, des_f_delai_fade_in_max);
+    if (!des_f_time_att)
+    {
+        des_f_time_att = MATH_RandFloat(1.0, 2);
+    }
+    f_time_att = TIME_Get();
+    ACT_ActionSet(0);
+    AI_TrackChange(2, "Zombie_volant_Zom_pl15");  // Zombie_volant_Zom_pl15 = 0x3500E668
+}
+else
+{
+    if (OBJ_CapaTest(4))
+    {
+        OBJ_FlagsControlSet(268435456 + 134217728, 0);
+        OBJ_CapaSet(1, 4);
+        ACT_ActionFrequencySet(2, 0);
+        if (!des_f_time_att)
+        {
+            des_f_time_att = MATH_RandFloat(2, 3);
+        }
+        f_time_att = TIME_Get();
+        AI_TrackChange(2, "Zombie_volant_Zom_pl18");  // Zombie_volant_Zom_pl18 = 0x3500E669
+    }
+    else
+    {
+        if (OBJ_CapaTest(8))
+        {
+            OBJ_FlagsControlSet(268435456 + 134217728, 0);
+            OBJ_CapaSet(1, 8);
+            ACT_ActionFrameSet(2, 120 * MATH_RandFloat(1, 1.5));
+            ANI_FrequencySet(0, MATH_RandFloat(64, 96));
+            f_vitesse = MATH_RandFloat(0.5, 1);
+            AI_TrackChange(2, "Zombie_volant_Zom_pl19");  // Zombie_volant_Zom_pl19 = 0x3500E96F
+        }
+        else
+        {
+            if (OBJ_CapaTest(16))
+            {
+                OBJ_FlagsControlSet(268435456 + 134217728, 0);
+                OBJ_CapaSet(1, 16);
+                f_vitesse = MATH_RandFloat(0.5, 1);
+                ACT_ActionSet(4);
+                AI_TrackChange(2, "Zombie_volant_Zom_pl20");  // Zombie_volant_Zom_pl20 = 0x3500E66A
+            }
+            else
+            {
+                if (OBJ_CapaTest(16))
+                {
+                    OBJ_FlagsControlSet(268435456 + 134217728, 0);
+                    OBJ_CapaSet(1, 16);
+                    des_f_time_att = MATH_RandFloat(3.9, 4.3);
+                    f_time_att = TIME_Get();
+                    f_vitesse = MATH_RandFloat(0.5, 1);
+                    ACT_ActionSet(4);
+                    AI_TrackChange(2, "Zombie_volant_Zom_pl25");  // Zombie_volant_Zom_pl25 = 0x3500E66B
+                }
+                else
+                {
+                    if (OBJ_CapaTest(32))
+                    {
+                        OBJ_FlagsControlSet(268435456 + 134217728, 0);
+                        OBJ_CapaSet(1, 32);
+                        f_delai_fade_out = MATH_RandFloat(des_f_delai_fade_out_min, des_f_delai_fade_out_max);
+                        f_time_att = TIME_Get();
+                        f_vitesse = MATH_RandFloat(0.5, 1);
+                        ACT_ActionSet(6);
+                        AI_TrackChange(2, "Zombie_volant_Zom_pl27");  // Zombie_volant_Zom_pl27 = 0x3500E66C
+                    }
+                    else
+                    {
+                        if (OBJ_CapaTest(64))
+                        {
+                            OBJ_FlagsControlSet(268435456 + 134217728, 0);
+                            OBJ_CapaSet(1, 64);
+                            f_delai_fade_out = MATH_RandFloat(des_f_delai_fade_out_min, des_f_delai_fade_out_max);
+                            f_vitesse = MATH_RandFloat(0.5, 1);
+                            ACT_ActionSet(4);
+                            AI_TrackChange(2, "Zombie_volant_Zom_pl28");  // Zombie_volant_Zom_pl28 = 0x3500E7B2
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

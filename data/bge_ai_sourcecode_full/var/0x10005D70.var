@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x06A6
+int des_i_look_EJECT = 1;
+object des_o_actor_zone1 = "EVT_ModeLook_Out.gao";  // EVT_ModeLook_Out.gao = 0x10005D6F
+object des_o_actor_detec1 = "A_LD_MAP_plot.gao";  // A_LD_MAP_plot.gao = 0x0200555D

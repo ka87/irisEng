@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_start_waypoint = "NET_Sac_00.gao";  // flags 0x5F72; NET_Sac_00.gao = 0x02000844
+object des_o_generateur = "PNJ_Victime_Secte.gao";  // PNJ_Victime_Secte.gao = 0x0200081F
+float des_f_gravity = 1.0;  // flags 0x5F69
+float des_time = 8.0;  // flags 0x3F80
+object des_o_model[20] = ("PNJ_Victime_Secte_Sally.gao", "PNJ_Victime_Secte_Neutre.gao", "PNJ_Victime_Secte_Mil.gao", "PNJ_Victime_Secte_Gras.gao", "PNJ_Victime_Secte_Costo.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // PNJ_Victime_Secte_Sally.gao = 0x720027D9; PNJ_Victime_Secte_Neutre.gao = 0x7200279F; PNJ_Victime_Secte_Mil.gao = 0x7200279C; PNJ_Victime_Secte_Gras.gao = 0x72002799; PNJ_Victime_Secte_Costo.gao = 0x72002796

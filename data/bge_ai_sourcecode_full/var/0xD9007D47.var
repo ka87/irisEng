@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_objet_a_tester = "OBJ_barriere_alarme_HHmalade_info.gao";  // flags 0x7265; OBJ_barriere_alarme_HHmalade_info.gao = 0xD9007D56
+object des_o_acteur_a_flasher[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // flags 0x5020; _PJ_Militaire.gao = 0x7100596B
+int des_capa_a_tester = 256;  // flags 0x6574
+int des_mode_test3;  // flags 0x656C
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x6A62
+int des_puissance = 3;  // flags 0x6E69
+float des_f_largeur = 13.5;

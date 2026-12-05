@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+int ti_sf;
+int ti_type;
+
+TIME_Wait(MATH_RandFloat(0, 0.2));
+f_rand_move = MATH_RandFloat(2, 4);
+if (!i_mode_papillon)
+{
+    to_obj = AI_MainActorGet(0);
+    if (!to_obj)
+    {
+        OBJ_Destroy();
+    }
+}
+else
+{
+    OBJ_ZoomSet(1.2);
+    to_obj = ANI_CanalObjectGet(0);
+    @to_obj OBJ_MorphProgSet(0, 0);
+}
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+to_obj.des_int3 = 0;
+if (i_mode_papillon)
+{
+    ti_type = 9;
+}
+else
+{
+    ti_type = 33;
+}
+OBJ_InfoPhotoParamSet(4, ti_type, 0, 0, 0.013, 1, 0.9, 0.1);
+local_int_10 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_C = 0; local_int_C < @"INV_manager.gao" i_Animals_Nb; local_int_C++)
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_C] == OBJ_Me())
+        {
+            break;
+        }
+    }
+    if (local_int_C == @"INV_manager.gao" i_Animals_Nb)
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = des_i_Etage << 8 + ti_type;
+        @"INV_manager.gao" i_Animals_Nb++;
+    }
+}
+BV_MinSet(cvector(-0.2, -0.2, -0.2));
+BV_MaxSet(cvector(0.2, 0.2, 0.2));
+if (i_mode_papillon)
+{
+    if (809 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 809);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (!ti_sf)
+    {
+        f_rand_move = 0;
+        AI_TrackCurChangeNow("charlie_ch_move");  // charlie_ch_move = 0x3D00117A
+    }
+}
+if (i_mode_papillon)
+{
+    f_delay_poser = MATH_RandFloat(6, 10);
+    f_time_poser = TIME_Get();
+    AI_TrackStop(1);
+    AI_TrackCurChangeNow("charlie_ch_poser");  // charlie_ch_poser = 0x3D002B35
+}
+else
+{
+    AI_TrackCurChangeNow("charlie_ch_move");
+}

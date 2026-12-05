@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 33 model variable(s)
+
+// declaration order: 14 5 26 28 17 19 6 9 16 21 18 3 4 7 10 1 15 30 8 12 32 25 23 33 29 22 24 13 20 27 11 2 31
+
+int des_i_sf;
+network des_o_net;
+object des_o_pag;
+object des_o_obj;
+color des_c_colpag;
+color des_c_colpagmin;
+color des_c_colpag1;
+color des_c_colpagmin1;
+object des_o_photo;
+object des_o_pag_fin;
+object des_o_lock;
+object des_o_objdup;
+int GFX_Lightning_1 = -1;
+int GFX_Lightning_2 = -1;
+int GFX_Lightning_3 = -1;
+private float f_freq = 10.0;
+private object o_next_wp;
+private object ao_gros_obj[50];
+private object ao_pag_obj[50];
+private vector v_speed_gros[50];
+private int i_sound_gros[50];
+private float f_rand_tourne[50];
+private int i_num_gros;
+private int i_num_paf;
+private float f_time_last_paf;
+private float f_time_proj;
+private float f_req_zoom;
+private int i_for_glace;
+private float f_alea_glace;
+private object o_morceaux[5];
+private int i_nummorceau;
+private int i_snd_loop = -1;
+private float f_time_plainte;
+
+function track0 = "AR_espace_AR_meteo";  // AR_espace_AR_meteo = 0x3D001864
+function track1 = "AR_espace_AR_grosmorceaux";  // AR_espace_AR_grosmorceaux = 0x3D001878

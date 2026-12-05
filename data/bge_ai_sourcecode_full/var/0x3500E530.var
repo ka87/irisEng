@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 3740;  // flags 0xFF00
+int des_i_cine_type = 15;  // flags 0xFFFF
+object des_o_actor_capa1 = "_Arac_Walking.gao";  // flags 0x7961; _Arac_Walking.gao = 0x720044E4
+saveal reinit private int des_i_capa_test1 = 512;  // flags 0x0065
+int des_i_SndMdf_Ambiance;

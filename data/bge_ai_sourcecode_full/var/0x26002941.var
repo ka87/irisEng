@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_i_fight = 1;  // flags 0xFCD8
+float des_f_idealzangle = 0.20000000298023224;  // flags 0xFC3C
+int des_i_control_axis = 1;  // flags 0xFC1E
+int des_i_zoom_morfle_allowed;  // flags 0xFCA0
+float des_f_focale = 1.0;  // flags 0xFCCA
+vector des_v_sight = cvector(0.0, 2.0, 0.0);  // flags 0xFC50
+float des_f_idealdist = 6.0;  // flags 0xFC2E
+float des_f_inertie_tgt = 15.0;  // flags 0xFC14
+object des_o_actor_sight = "MontroPrison2.gao";  // flags 0xFC14; MontroPrison2.gao = 0x3D0028ED
+int des_i_test_ground;  // flags 0xFC1E
+float des_f_shift_angle = 0.20000000298023224;

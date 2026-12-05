@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x3F54; _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "WP_Comp_2H.gao";  // flags 0x4D61; WP_Comp_2H.gao = 0x100046ED
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x7789; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_play_snk_recup_disk = 1;  // flags 0x697C
+object des_pos_camera = "CAM_lecteur_MDISK_72.gao";  // flags 0x8497; CAM_lecteur_MDISK_72.gao = 0x100046D8
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x7789; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 42;  // flags 0x8497
+object des_pos_sally = "ES_Mdisk_72_SallyPos.gao";  // flags 0x7789; ES_Mdisk_72_SallyPos.gao = 0x100046DD
+object des_pos_peyj = "WP_Comp_Peyj.gao";  // flags 0x4D61; WP_Comp_Peyj.gao = 0x100046EC
+int i_play_snk_insert_disk;  // flags 0x2339
+int des_mode_mdisk = 1;  // flags 0x4D61
+object des_mode_mdisk_put_here = "ES_Mdisk_disk_72.gao";  // flags 0x4D61; ES_Mdisk_disk_72.gao = 0x100046DE

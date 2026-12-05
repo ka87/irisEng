@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+int des_ai_SF_to_reset[30] = (1434, 1436, 1438, 1458, 1460, 1464, 1466, 1468, 1470, 1874, 1884, 1432, 1886, 1880, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);

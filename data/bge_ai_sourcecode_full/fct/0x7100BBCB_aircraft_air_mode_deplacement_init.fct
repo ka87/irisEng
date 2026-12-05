@@ -1,0 +1,119 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_me;
+
+to_me = OBJ_Me();
+if (i_current_mode != 3)
+{
+    if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+    {
+        f_angle = MATH_RandFloat(0.0, 6.283185);  // gold's constant; 2*pi rounded, not the nearest float
+    }
+    else
+    {
+        f_angle = 0.0;
+    }
+    i_last_mode = i_current_mode;
+    i_current_mode = 3;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    DYN_FlagsSet(33554432 + 2147483648, 0);
+    DYN_ApplyRecFactorSet(0.55);
+    v_grav_pos = OBJ_PosGet();
+    v_grav_pos = DYN_SpeedGetVector();
+    i_flag_en_deplacement = 1;
+    if (!des_i_mode)
+    {
+        @"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+        if (i_camera_mode == 0)
+        {
+            i_last_camera_mode = 0;
+        }
+        else
+        {
+            i_camera_mode = 0;
+        }
+        i_flag_gen_cam_allowed = 0;
+        @"_PJ_Camera.gao" i_must_cut = 0;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera_Target.gao" i_must_cut = 0;  // _PJ_Camera_Target.gao = 0x35006499
+        AI_MainActorSet(0);
+        @"univers.oin" Perso_ID_world_ID[10] = @"univers.oin" world_ID;  // univers.oin = 0x71003FF9
+        COL_ColMapActivationSet(-1, 0);
+        COL_ColSetActivationSet(1 + 2, 16);
+        @"PJ_aircraft_col.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_col.gao = 0x72000622
+        @"PJ_aircraft_col.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_col.gao = 0x72000622
+        @"PJ_aircraft_helice_G.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_helice_G.gao = 0x72002A33
+        @"PJ_aircraft_helice_G.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_helice_G.gao = 0x72002A33
+        @"PJ_aircraft_helice_D.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_helice_D.gao = 0x72002A35
+        @"PJ_aircraft_helice_D.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_helice_D.gao = 0x72002A35
+        @"_PJ_Sally.gao" OBJ_PosSet(OBJ_PosGet() + (cvector(0, 0, 1) * 10));  // _PJ_Sally.gao = 0x71003F5A
+        @"_PJ_Sally.gao" COL_StartMatrixSet(@"_PJ_Sally.gao" OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+        if (o_perso_accostage)
+        {
+            @o_perso_accostage COL_ColMapActivationSet(-1, 0);
+        }
+        if (o_colmap_sup)
+        {
+            @o_colmap_sup COL_ColMapActivationSet(-1, 0);
+        }
+        if (i_flag_accostage_done)
+        {
+            i_flag_accostage_done = 0;
+        }
+        OBJ_CapaSet(0, 16);
+        i_flag_phare_allume = 1;
+        i_flag_debarquement_done = 0;
+        if (2098 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2098);
+        }
+        if (1500 + 10 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1500 + 10);
+        }
+        BV_MinSet(-v_BV_size);
+        BV_MaxSet(v_BV_size);
+        f_time_display_text = TIME_Get();
+        f_delay_display_text = 120.0;
+    }
+    if (i_snd_reactor == -1)
+    {
+        i_snd_reactor = SND_Request(36, 402653184);
+        f_snd_reactor_volref = SND_VolGet(i_snd_reactor);
+        i_snd_reactor_freqref = SND_FreqGet(i_snd_reactor);
+        SND_PlayLooped(i_snd_reactor);
+        SND_VolSet(i_snd_reactor, 0.0);
+    }
+    if (!des_i_mode)
+    {
+        if (i_snd_flamme == -1)
+        {
+            i_snd_flamme = SND_Request(49, 402653184);
+        }
+        if (i_snd_water == -1)
+        {
+            i_snd_water = SND_Request(2, 402653184);
+            f_snd_water_volref = SND_VolGet(i_snd_water);
+            f_snd_water_freqref = SND_FreqGet(i_snd_water);
+        }
+        if (i_snd_engine == -1)
+        {
+            i_snd_engine = SND_Request(0, 402653184);
+            f_snd_engine_volref = SND_VolGet(i_snd_engine);
+            f_freq_engine = 10000;
+            SND_PlayLooped(i_snd_engine);
+            SND_VolSet(i_snd_engine, 0.0);
+        }
+    }
+    else
+    {
+        SND_SetDoppler(i_snd_reactor, 1);
+    }
+    i_snd_frottement = SND_Request(3, 402653184);
+    i_snd_frottement_freqref = 10000;
+    i_flag_engine_on = 1;
+    i_cam_course_flag_cut = 1;
+    f_time_start_mode = TIME_Get();
+    OBJ_CapaSet(0, 128);
+}

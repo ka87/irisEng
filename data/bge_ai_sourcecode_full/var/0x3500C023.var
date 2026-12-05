@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+// declaration order: 1 3 10 4 12 6 5 7 8 11 2 9
+
+color des_c_color = 0xFF00FF00;
+float des_f_delai = 0.5;  // flags 0x0008
+float des_f_rayon_max = 40.0;  // flags 0x0008
+float des_f_hauteur = 2.0;  // flags 0x0008
+private float f_speed_coef;
+private float f_blend = 0.10000000149011612;
+private float old_factor;
+private color old_color;
+private color old_constantcolor0;
+private color old_constantcolor1;
+private int i_after;
+private float f_transparency_coef;
+
+function track0 = "Onde_de_choc_cine_ODCc_init";  // Onde_de_choc_cine_ODCc_init = 0x3500C01F

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private int i_key = 2;  // flags 0x0065
+saveal reinit private int SF_encart_valide = 1072;  // flags 0x0061
+text TXT_encart = text(1912604245, 177);  // flags 0x5F6F
+int i_test_touche = 1;  // flags 0x656D
+object o_capa_activ = "ES_3_home_enterprise.gao";  // ES_3_home_enterprise.gao = 0x10001F92

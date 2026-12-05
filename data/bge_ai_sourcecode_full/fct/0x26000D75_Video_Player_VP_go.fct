@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_joy_status;
+int ti_loop;
+
+ti_joy_status = 0;
+if (MATH_VecNull(IO_JoyGetMove()))
+{
+    for (ti_loop = 0; ti_loop < 15; ti_loop++)
+    {
+        if (IO_ButtonPressed(ti_joy_status))  // gold reads ti_joy_status here, not ti_loop
+        {
+            ti_joy_status = 1;
+            break;
+        }
+    }
+}
+else
+{
+    ti_joy_status = 1;
+}
+if (ti_joy_status)
+{
+    f_time_wait = TIME_Get();
+}
+if (TIME_Elapsed(f_time_wait, f_delai))
+{
+    if (!VideoIsPlaying)
+    {
+        VideoIsPlaying = 1;
+        GFX_FS_VideoStart(v_video_file);
+        GSP_Set_After_Effct(15, 0, 0, 0.8);
+        @o_camera OBJ_PosSet(OBJ_PosGet() + cvector(100000, 100000, 100000));
+        @"INV_manager.gao" OBJ_FlagInvisibleSet(1);  // INV_manager.gao; INV_manager.gao = 0x4900FDB4
+    }
+}
+else
+{
+    if (VideoIsPlaying)
+    {
+        VideoIsPlaying = 0;
+        GFX_FS_VideoStop();
+        GSP_Set_After_Effct(15, 0, 0, 0.8);
+        @o_camera OBJ_Reinit(1);
+        @"INV_manager.gao" OBJ_FlagInvisibleSet(0);  // INV_manager.gao; INV_manager.gao = 0x4900FDB4
+    }
+}

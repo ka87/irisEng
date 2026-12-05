@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_pp;
+float tf_coef;
+
+to_pp = AI_MainActorGet(0);
+if (COL_BV_PivotCollide(to_pp))
+{
+    i_vol_changed = 1;
+    tf_coef = 0.1 * MATH_VecDistance(@to_pp OBJ_PosGet(), OBJ_PosGet());
+    SND_VolSet(i_snd_mdf1, snd_vol_max / tf_coef);
+    SND_VolSet(i_snd_mdf2, snd_vol_max / tf_coef);
+}
+else
+{
+    if (i_vol_changed)
+    {
+        i_vol_changed = 0;
+        SND_VolSet(i_snd_mdf1, snd_vol_max);
+        SND_VolSet(i_snd_mdf2, snd_vol_max);
+    }
+}

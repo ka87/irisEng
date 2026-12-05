@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+text txt;
+
+TIME_Wait(0.5);
+txt = TEXT_Get(1224801733, 330 + 41);
+f_change = TIME_Get() - 6.0;
+@"GST_Board_panel.gao" OBJ_TextSet(30, txt);  // board_panel.gao; GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_TextInsert(30, 0, "           ");  // GST_Board_panel.gao = 0x6C00AD97
+txt = TEXT_Get(1224801733, 136);
+@"GST_Board_panel.gao" OBJ_Text2Text(30, 0, -1, txt);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_TextSet(30, "");  // GST_Board_panel.gao = 0x6C00AD97
+OBJ_3DText(ao_line[0], txt);
+AI_TrackCurChange("GST_Affiche_Record_gar_display");  // GST_Affiche_Record_gar_display = 0x9E007764

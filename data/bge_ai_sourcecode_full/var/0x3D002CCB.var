@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+// declaration order: 12 13 14 5 10 6 1 8 18 2 15 4 3 11 7 16 9 19 17
+
+private float f_remanence_cur;
+int i_remanence_on;
+float f_remanence_deb;
+float f_remanence_fin;
+int i_remanence_delay;
+private float f_Motion_blur_cur;
+int i_Motion_blur_on;
+float f_Motion_blur_deb;
+float f_Motion_blur_fin;
+int i_Motion_blur_delay;
+int i_Depth_Blur_on;
+float f_Depth_Blur_cur_near;  // flags 0x0008
+float f_Depth_Blur_cur_far;  // flags 0x0008
+int i_Depth_Blur_type;  // flags 0x0008
+private float f_Screen_Smooth_cur;
+int i_Screen_Smooth_on;
+float f_Screen_Smooth_deb;
+float f_Screen_Smooth_fin;
+int i_Screen_Smooth_delay;
+
+function track0 = "afx_manager_afx_msg";  // afx_manager_afx_msg = 0x3D002CC9
+function track1 = "afx_manager_afx_loop";  // afx_manager_afx_loop = 0x3D002CCA

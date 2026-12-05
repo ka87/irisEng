@@ -1,0 +1,50 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dist;
+message tm_msg;
+
+if (des_mode)
+{
+    tf_dist = OBJ_SqrDistHorz(des_o_target);
+}
+else
+{
+    tf_dist = OBJ_SqrDist(des_o_target);
+}
+if (des_f_distance > tf_dist)
+{
+    if (des_paf && !@des_o_target OBJ_CapaTest(512))
+    {
+        tm_msg.msg_id = 37;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_gao = 0;
+        tm_msg.msg_int1 = des_puissance;
+        tm_msg.msg_int2 = 0;
+        tm_msg.msg_vec1 = @des_o_target OBJ_PosGet() - OBJ_PosGet();
+        tm_msg.msg_vec2 = OBJ_PosGet();
+        tm_msg.msg_float1 = des_point_de_vie;
+        tm_msg.msg_float2 = 1000;
+        @des_o_target MSG_Send(tm_msg);
+    }
+    if (des_capa_mode)
+    {
+        @des_o_object_capa OBJ_CapaSet(0, des_capa);
+    }
+    else
+    {
+        @des_o_object_capa OBJ_CapaSet(des_capa, 0);
+    }
+}
+else
+{
+    if (des_capa_mode)
+    {
+        @des_o_object_capa OBJ_CapaSet(des_capa, 0);
+    }
+    else
+    {
+        @des_o_object_capa OBJ_CapaSet(0, des_capa);
+    }
+}

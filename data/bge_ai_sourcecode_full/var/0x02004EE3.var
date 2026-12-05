@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_mode_test;
+object des_o_objet_a_tester = "F_OBJ_Inter_GPlay2.gao";  // F_OBJ_Inter_GPlay2.gao = 0x02004EDA
+int des_activation_instantannee;
+float des_dist_sound_off = 12.0;
+object des_o_acteur_a_flasher[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // _PJ_Militaire.gao = 0x7100596B
+int des_capa_a_tester = 256;
+int des_i_point_de_vie = 20;
+int des_mode_test3;  // flags 0x06A9
+object des_o_perso_localisation = "F_LD_BarriereRouge_Gplay2_03.gao";  // flags 0x3F00; F_LD_BarriereRouge_Gplay2_03.gao = 0x02004EE6
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 3.0;

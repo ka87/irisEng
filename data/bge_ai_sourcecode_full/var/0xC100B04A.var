@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+int des_i_detect_anim;  // flags 0x3195
+int des_i_transfert_auto;  // flags 0x3F56
+color des_color_1 = 0xFF4CD245;  // flags 0x3D09
+object des_o_gaomat = "SFX_light&smoke.gao";  // SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFFA8BE59;  // flags 0x44AB
+int des_i_submat = 4;  // flags 0x3F6C
+int des_i_detect_all = 1;
+int des_i_numdest = 1;  // flags 0x8000
+float des_f_maxlen = 150.0;
+int des_i_detect_meca;  // flags 0x40EA
+int des_i_forcelum = 3;  // flags 0x3F80
+int des_i_detect_ai;  // flags 0xBEC2
+int des_i_generator = 1;  // flags 0x3EC2
+float des_f_angletoler = 0.0020000000949949026;
+int des_i_canreflect = 1;  // flags 0x3F7F
+float i_coef_de_best_sight;  // flags 0xC4EE
+object des_ao_dest[20] = ("LD_mirroir_origine2_rec.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_mirroir_origine2_rec.gao = 0xC10157B8

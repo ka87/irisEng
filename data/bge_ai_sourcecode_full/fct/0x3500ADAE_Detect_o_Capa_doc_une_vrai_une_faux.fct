@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_o_actor_capa[0] && des_o_actor_capa[1])
+{
+    if (@des_o_actor_capa[0] OBJ_CapaTest(des_i_capa_test) && !@des_o_actor_capa[1] OBJ_CapaTest(des_i_capa_test))
+    {
+        if (des_i_SFlag)
+        {
+            if (des_i_SFlag > 10000)
+            {
+                ARR_GlobalIntFlagClear(des_i_SFlag - 10000);
+            }
+            else
+            {
+                ARR_GlobalIntFlagSet(des_i_SFlag);
+            }
+        }
+        OBJ_CapaSet(256, 0);
+        returntrack;
+    }
+}
+if (des_i_SFlag)
+{
+    if (des_i_SFlag > 10000)
+    {
+        ARR_GlobalIntFlagSet(des_i_SFlag);
+    }
+    else
+    {
+        ARR_GlobalIntFlagClear(des_i_SFlag - 10000);
+    }
+}
+OBJ_CapaSet(0, 256);

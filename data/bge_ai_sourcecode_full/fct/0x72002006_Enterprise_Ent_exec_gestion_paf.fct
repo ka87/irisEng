@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sender;
+vector tv_speed;
+vector tv_paf_speed;
+float tf_dot_product;
+float tf_coef;
+int ti_i;
+int ti_VP;
+int ti_paf_inerte;
+int ti_paf_elec;
+int ti_paf_chaleur;
+
+if (@"GST_Global.gao" o_joy_acteur || i_current_mode != 2)  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+to_sender = m_mes.msg_sender;
+f_time_paf = TIME_Get();
+ti_paf_inerte = m_mes.msg_int1 & 7;
+ti_paf_chaleur = m_mes.msg_int1 & 96;
+ti_paf_elec = m_mes.msg_int1 & 24;
+f_energie_perdue += m_mes.msg_float1;
+if (ti_paf_inerte > 1)
+{
+    tf_coef = ti_paf_inerte;
+    tf_coef /= 7;
+    tf_coef *= 180.0;
+    IO_PifSet(4);
+    IO_PafSet(tf_coef, 10);
+    SND_RequestPlayRandomFreq(8, -1.0, 0.95, 1.05);
+    f_time_lock = f_time_paf;
+    for (ti_i = 0; ti_i < @"GST_Global.gao" i_selected_target_nb; ti_i++)
+    {
+        @"GST_Global.gao" o_selected_target[ti_i] = 0;
+    }
+    @"GST_Global.gao" i_selected_target_nb = 0;
+    tv_paf_speed = m_mes.msg_vec1;
+    MATH_VecSetNormalize(tv_paf_speed);
+    tv_speed = DYN_SpeedGetVector();
+    if (f_energie_perdue == 200.0)
+    {
+        i_flag_reoriente = 1;
+        tir_dca = m_mes;
+        if (!COL_CollideType(128) && !COL_CollideType(64))
+        {
+            f_energie_perdue = 0;
+        }
+        v_reoriente_dir = tv_paf_speed;
+        v_reoriente_dir.z = 0;
+        if (MATH_VecNull(v_reoriente_dir))
+        {
+            v_reoriente_dir = OBJ_SightGet();
+        }
+        else
+        {
+            MATH_VecSetNorm(v_reoriente_dir, 1.0);
+        }
+        DYN_SpeedSetVector(tv_speed + (tv_paf_speed * 500.0));
+    }
+    else
+    {
+        DYN_SpeedSetVector(tv_speed + (tv_paf_speed * (ti_paf_inerte * 100.0)));
+    }
+    tf_dot_product = MATH_VecDotProduct(tv_paf_speed, OBJ_HorizonGet());
+    f_paf_roulis_sens = MATH_FloatSign(tf_dot_product);
+}

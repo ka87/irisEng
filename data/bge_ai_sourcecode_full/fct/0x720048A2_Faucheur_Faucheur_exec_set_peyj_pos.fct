@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+if (o_impulsion_wp)
+{
+    @o_Peyj OBJ_BankingGeneralSet(@o_Peyj OBJ_SightGet(), MATH_VecBlendRotate(@o_Peyj OBJ_BankingGet(), cvector(0, 0, 1), 8 * TIME_GetDt()));
+    if (@o_impulsion_wp OBJ_PosGet().z < @o_Peyj_wp OBJ_PosGet().z)
+    {
+        m_msg.msg_id = 49;
+        m_msg.msg_int1 = 4;
+        m_msg.msg_int2 = 121;
+        m_msg.msg_float1 = 0.0;
+        m_msg.msg_float2 = 0.0;
+        m_msg.msg_vec1 = cvector(0, 0, 0);
+        m_msg.msg_vec2 = cvector(0, 0, 0);
+        @o_Peyj MSG_Send(m_msg);
+        @o_Peyj OBJ_PosSet(@o_Peyj_wp OBJ_PosGet());
+        @o_Peyj OBJ_BankingGeneralSet(@o_Peyj OBJ_SightGet(), cvector(0, 0, 1));
+        @o_impulsion_wp OBJ_Destroy();
+        o_impulsion_wp = 0;
+        @o_Peyj BV_MinSet(v_peyj_bv_min);
+        @o_Peyj BV_MaxSet(v_peyj_bv_max);
+        @o_Peyj OBJ_FlagsTypeSet(32, 0);
+        AI_CBDel(o_Peyj, 3, "Faucheur_Faucheur_exec_set_peyj_pos");  // Faucheur_Faucheur_exec_set_peyj_pos = 0x720048A2
+    }
+    else
+    {
+        @o_Peyj OBJ_PosSet(@o_impulsion_wp OBJ_PosGet());
+    }
+}
+else
+{
+    @o_Peyj COL_ColSetActivationSet(0, 1 + 2);
+    @o_Peyj COL_ColMapActivationSet(0, -1);
+    tv_pos = @o_main_gauche OBJ_PosGet();
+    tv_pos += @o_main_gauche OBJ_HorizonGet() * f_offset_X;
+    tv_pos += @o_main_gauche OBJ_SightGet() * f_offset_Y;
+    tv_pos += @o_main_gauche OBJ_BankingGet() * f_offset_Z;
+    @o_Peyj OBJ_PosSet(tv_pos);
+    @o_Peyj OBJ_BankingGeneralSet(@o_main_gauche OBJ_HorizonGet(), MATH_VecBlend(@o_main_gauche OBJ_SightGet(), @o_main_gauche OBJ_BankingGet(), 0.2));
+}

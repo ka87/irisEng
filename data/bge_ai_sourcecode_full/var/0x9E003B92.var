@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 3 1 2 4
+
+float f_Heure_Depart;
+float f_Heure_Fin;
+int SF_Fuseau_Horaire_Valide;
+private int i_fuseau_courant_valide;  // flags 0x0003
+
+function track2 = "Detect_o_Time_dot_init";  // Detect_o_Time_dot_init = 0x9E003B9B

@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+XMEN_OnOff(0, 0);
+OBJ_FlagInvisibleSet(1);
+if (OBJ_FlagsIdentityTest(131072))
+{
+    if (!des_start_actor)
+    {
+        des_start_actor = OBJ_Me();
+    }
+    if (des_start_bone_num != -1)
+    {
+        o_bone = @des_start_actor ANI_CanalObjectGet(des_start_bone_num);
+        if (o_bone == 0)
+        {
+            o_bone = des_start_actor;
+        }
+    }
+    else
+    {
+        o_bone = des_start_actor;
+    }
+    if (@des_start_actor OBJ_FlagsIdentityTest(32))
+    {
+        o_afterrec_gao = des_start_actor;
+        AI_CBAdd(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_init");  // SFX_XMEN_SFX_XMEN_afterrec_init = 0x72005558
+        if (@des_start_actor OBJ_FlagsIdentityTest(2))
+        {
+            o_afterblend_gao = des_start_actor;
+            AI_CBAdd(o_afterblend_gao, 3, "SFX_XMEN_SFX_XMEN_afterblend_init");  // SFX_XMEN_SFX_XMEN_afterblend_init = 0x72005559
+        }
+    }
+    else
+    {
+        o_afterrec_gao = OBJ_Me();
+        AI_CBAdd(o_afterrec_gao, 2, "SFX_XMEN_SFX_XMEN_afterrec_init");  // SFX_XMEN_SFX_XMEN_afterrec_init = 0x72005558
+    }
+    AI_TrackCurChangeNow("SFX_XMEN_SFX_XMEN_reflex");  // SFX_XMEN_SFX_XMEN_reflex = 0x72005563
+}
+else
+{
+    if (des_digitalisation_delay)
+    {
+        if (!f_time_start)
+        {
+            f_time_start = TIME_Get();
+        }
+        f_Z_coef = MATH_FloatMin((TIME_Get() - f_time_start) / des_digitalisation_delay, 1.0);
+    }
+    if (f_Z_coef == 1.0)
+    {
+        OBJ_Destroy();
+    }
+    else
+    {
+        if (TIME_Elapsed(f_time_gen, f_delay_gen))
+        {
+            f_time_gen = TIME_Get();
+            f_delay_gen = MATH_RandFloat(des_delay_min, des_delay_max);
+            if (des_rand_BV_start_pos)
+            {
+                to_obj = OBJ_Duplicate(BV_RandomPosGet(0));
+            }
+            else
+            {
+                to_obj = OBJ_Duplicate(OBJ_PosGet());
+            }
+            @to_obj OBJ_FlagInvisibleSet(1);
+            @to_obj f_Z_coef = f_Z_coef;
+        }
+    }
+}

@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+local_int_4 = 0;
+if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+{
+    for (local_int_0 = 0; local_int_0 < @"INV_manager.gao" i_Animals_Nb; local_int_0++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_0] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            break;
+        }
+    }
+    if (local_int_0 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_mapetage << 8) + 5;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+des_i_point_de_vie = 20;
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+OBJ_FlagsTypeSet(2, 0);
+des_f_dist_action *= des_f_dist_action;
+des_f_dist_super_action *= des_f_dist_super_action;
+o_morph_object = ANI_CanalObjectGet(1);
+if (des_o_Colmap_Object)
+{
+    @des_o_Colmap_Object COL_ColMapActivationSet(0, -1);
+}
+i_sound_instance = SND_Request(8, 0x18000000);
+SND_PlayLooped(i_sound_instance);
+i_sound_instance = SND_Request(4, 0x18000000);
+f_resp_volume_ref = SND_VolGet(i_sound_instance);
+SND_FreqSet(i_sound_instance, des_f_freq_modifier * SND_FreqGet(i_sound_instance));
+SND_PlayLooped(i_sound_instance);
+i_sound_bulles = SND_Request(9, 0x18000000);
+if (des_mode)
+{
+    v_virtual_hor_horizon = MATH_VecCrossProduct(OBJ_BankingGet(), cvector(0, 0, 1));
+    MATH_VecSetHorzNormalize(v_virtual_hor_horizon);
+    f_longueur = des_f_longueur;
+    AI_TrackChange(2, "Anemone_Anemone_mode_mur_wait");  // Anemone_Anemone_mode_mur_wait = 0x72000DE9
+}
+else
+{
+    AI_CBAdd(OBJ_Me(), 2, "Anemone_Anemone_exec_afterrec");  // Anemone_Anemone_exec_afterrec = 0x7200436D
+    AI_TrackChange(2, "Anemone_Anemone_mode_sol_wait");  // Anemone_Anemone_mode_sol_wait = 0x72000EC6
+}
+AI_TrackChange(3, "Anemone_Anemone_exec_set_morph");  // Anemone_Anemone_exec_set_morph = 0x72000DEE
+AI_TrackCurChangeNow("Anemone_Anemone_reflex");  // Anemone_Anemone_reflex = 0x72000DE8

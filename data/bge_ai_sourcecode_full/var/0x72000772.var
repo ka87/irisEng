@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+vector des_v_air_friction = cvector(0.5, 0.5, 0.5);  // flags 0x3F00
+int des_seb_mode = 1;  // flags 0x3F00
+int des_torpille_collision;  // flags 0x3F00
+float des_f_target_lock_dist = 40.0;  // flags 0x3F80
+float des_f_speed = 50.0;  // flags 0x3F80
+int des_visuel = 1;  // flags 0x3F80
+object des_o_target_lock[50] = ("OBJ_Mines_Big_01.gao", "OBJ_Mines_Big_02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x3EFE; OBJ_Mines_Big_01.gao = 0x72005DA8; OBJ_Mines_Big_02.gao = 0x72005DAD
+object des_o_target = 1;  // flags 0x3F00
+float des_angle_lock = 50.0;  // flags 0x3F00
+int des_puissance = 2;  // flags 0x3F00
+int des_lock_target_mode = 1;  // flags 0x3F80
+float des_f_rotation_speed = 10.0;
+int des_mode = 1;

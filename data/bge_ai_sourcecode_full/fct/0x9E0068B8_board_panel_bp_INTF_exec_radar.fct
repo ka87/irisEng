@@ -1,0 +1,130 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+object to_text;
+vector tv_sight;
+vector tv_sens;
+float tf_angle;
+float tf_position_abs_max;
+float tf_position;
+float tf_position_abs;
+float tf_position_best;
+float tf_pos_max;
+int ti_position_best;
+int ti_ind;
+int ti_ind_max;
+int ti_decal;
+int ti_j;
+text txt;
+
+if (i_current_mode != 4 && !@"univers.oin" i_course_ON)  // univers.oin = 0x71003FF9
+{
+    if (@"GST_AffichageTexte.gao" i_affiche == 1 && !@"GST_AffichageTexte.gao" i_txt_empty)  // GST_AffichageTexte.gao = 0x7100E7AC
+    {
+        f_time_txt_on = TIME_Get();
+    }
+    if (!i_look_enterprise_photo || !i_look_aircraft_photo)
+    {
+        if (@"univers.oin" Perso_ID_equipement[10][1] == 42)  // univers.oin = 0x71003FF9
+        {
+            if (((i_look_enterprise && !i_look_enterprise_photo) || (i_look_aircraft && !i_look_aircraft_photo)) && TIME_Elapsed(f_time_txt_on, 1.5))
+            {
+                to_obj = AI_MainActorGet(0);
+                if (!(@to_obj OBJ_FlagsStatusGet() & 2))
+                {
+                    if (!i_Obj_On_Radar_Display)
+                    {
+                        @"INTF_boussole.gao" OBJ_FlagInvisibleSet(0);  // INTF_boussole.gao = 0xD9008B46
+                    }
+                    i_Obj_On_Radar_Display = 1;
+                    to_obj = AI_MainActorGet(0);
+                    tv_sight = @to_obj OBJ_SightGet();
+                    tf_angle = ((MATH_VecAngle(tv_sight, cvector(1.0, 0, 0), cvector(0, 0, 1.0)) / 3.141593) + 1.0) * 400.0;  // gold's constant; pi rounded, not the nearest float
+                    f_angle_Radar_Display = tf_angle;
+                    @"INTF_boussole.gao" MAT_MT_SetUV(9, 0, 0, MATH_Modulo(f_angle_Radar_Display + 25.0, 50) / 100.0);  // INTF_boussole.gao = 0xD9008B46
+                    ti_ind = 0;
+                    ti_ind_max = 0;
+                    tf_pos_max = 10000.0;
+                    tf_position_abs_max = 2.0;
+                    ti_position_best = 10;
+                    tf_position_best = 0.0;
+                    while (ti_ind < i_Obj_On_Radar_Nb && ti_ind < 10)
+                    {
+                        to_obj = AI_MainActorGet(0);
+                        tv_sens = @ao_Obj_On_Radar[ti_ind] OBJ_PosGet() - @to_obj OBJ_PosGet();
+                        tv_sens.z = 0;
+                        if (!MATH_VecNullEpsilon(tv_sens))
+                        {
+                            tv_sight = @to_obj OBJ_SightGet();
+                            tv_sight.z = 0;
+                            if (!MATH_VecNullEpsilon(tv_sight))
+                            {
+                                MATH_VecNormalize(tv_sight);
+                            }
+                            else
+                            {
+                                tv_sight = @to_obj OBJ_BankingGet();
+                            }
+                            tf_position = 2.0 * MATH_VecAngle(tv_sens, tv_sight, cvector(0, 0, 1.0));
+                            tf_position /= 0.785398;  // gold's constant; pi/4 rounded, not the nearest float
+                            tf_position_abs = MATH_AbsFloat(tf_position);
+                        }
+                        else
+                        {
+                            tf_position_abs = 2.0;
+                        }
+                        if (tf_position_abs > 1.0)
+                        {
+                            @"INTF_boussole.gao" OBJ_MorphProgSet(ti_ind, 5.0);  // INTF_boussole.gao = 0xD9008B46
+                        }
+                        else
+                        {
+                            if (tf_position_abs < 0.5)
+                            {
+                                if (tf_position_abs < tf_position_abs_max)
+                                {
+                                    @"INTF_boussole.gao" OBJ_MorphProgSet(ti_position_best, 3.0 + tf_position_best);  // INTF_boussole.gao = 0xD9008B46
+                                    tf_position_best = tf_position;
+                                    ti_position_best = ti_ind;
+                                    tf_position_abs_max = tf_position_abs;
+                                    @"INTF_boussole.gao" OBJ_MorphProgSet(10, 3.0 + tf_position);  // INTF_boussole.gao = 0xD9008B46
+                                    @"INTF_boussole.gao" OBJ_MorphProgSet(ti_ind, 5.0);  // INTF_boussole.gao = 0xD9008B46
+                                    @"INTF_boussole.gao" OBJ_MorphProgSet(12, 0.0);  // INTF_boussole.gao = 0xD9008B46
+                                    to_text = "INTF_Boussole_TEXTE.gao";  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+                                    OBJ_3DText(to_text, TEXT_ToString(at_Obj_On_Radar_Desc[ti_ind]));
+                                    @"INTF_Boussole_TEXTE.gao" OBJ_FlagInvisibleSet(0);  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+                                }
+                                else
+                                {
+                                    @"INTF_boussole.gao" OBJ_MorphProgSet(ti_ind, 3.0 + tf_position);  // INTF_boussole.gao = 0xD9008B46
+                                }
+                            }
+                            else
+                            {
+                                @"INTF_boussole.gao" OBJ_MorphProgSet(ti_ind, 3.0 + tf_position);  // INTF_boussole.gao = 0xD9008B46
+                            }
+                        }
+                        ti_ind++;
+                    }
+                    if (ti_position_best == 10)
+                    {
+                        @"INTF_boussole.gao" OBJ_MorphProgSet(10, 5.0);  // INTF_boussole.gao = 0xD9008B46
+                        @"INTF_Boussole_TEXTE.gao" OBJ_FlagInvisibleSet(1);  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+                        @"INTF_boussole.gao" OBJ_MorphProgSet(12, 1.0);  // INTF_boussole.gao = 0xD9008B46
+                    }
+                }
+            }
+            else
+            {
+                if (i_Obj_On_Radar_Display)
+                {
+                    @"INTF_Boussole_TEXTE.gao" OBJ_FlagInvisibleSet(1);  // INTF_Boussole_TEXTE.gao = 0x9E0067A3
+                    @"INTF_boussole.gao" OBJ_FlagInvisibleSet(1);  // INTF_boussole.gao = 0xD9008B46
+                    i_Obj_On_Radar_Display = 0;
+                }
+            }
+        }
+    }
+}

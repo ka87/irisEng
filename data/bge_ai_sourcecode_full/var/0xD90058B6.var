@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int SF_qui_me_commande = 2023;  // flags 0x735F
+object Capa_qui_me_commande1 = "LD_DEC_Porte_Arche_detectcapa_D1S5.gao";  // flags 0x6F69; LD_DEC_Porte_Arche_detectcapa_D1S5.gao = 0xD90058AF
+object o_BV_test_separation = "BV_Porte_Separation.gao";  // flags 0x6570; BV_Porte_Separation.gao = 0x1000801F
+float attente_sup_apres_mvt = 3.0;  // flags 0x6572
+int snd_le_son_douverture_boucle = 1;

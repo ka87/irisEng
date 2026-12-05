@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object Capa_qui_me_commande1 = "WP_DetectPorte.gao";  // flags 0x4F78; WP_DetectPorte.gao = 0x3D00452D
+float attente_sup_apres_mvt = 1000000.0;
+int i_nbr_track_ouverture = 2;  // flags 0x7874
+int snd_le_son_douverture_boucle = 1;  // flags 0x6572
+float f_coef_volume = 0.699999988079071;

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_cine_independante = 1;
+int des_i_SPFlag_associe_vrai = 2089;
+int des_i_look_interdit;
+object des_o_actor_capa1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_actor_zone1 = "ZONE_accostage_aircraft.gao";  // flags 0x07DF; ZONE_accostage_aircraft.gao = 0xC10020C5
+int des_i_SPFlag_associe_faux = 2170;  // flags 0x9E00
+int des_i_ripley = 1;
+object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_i_inventaire_interdit;

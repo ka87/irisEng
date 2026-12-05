@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object o_perso_detecter = "_PJ_Aircraft.gao";  // flags 0x0BBC; _PJ_Aircraft.gao = 0x7100BBDC
+float f_blend_passage_ralenti = 30.0;
+float f_vitesse_ralenti = 0.18000000715255737;  // flags 0x0CDD
+float f_blend_retour_normale = 30.0;

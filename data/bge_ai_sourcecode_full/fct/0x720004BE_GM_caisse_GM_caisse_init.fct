@@ -1,0 +1,100 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_me_to_next_waypoint;
+
+OBJ_FlagsIdentitySet(32768 + 64, 0);
+n_net = @des_start_waypoint WAY_NetOfObj();
+o_current_waypoint = des_start_waypoint;
+o_next_waypoint = WAY_NetNextWP(n_net, o_current_waypoint, 0, 0);
+if (!o_generateur && des_o_generateur)
+{
+    o_generateur = des_o_generateur;
+}
+if (OBJ_FlagsIdentityTest(131072))
+{
+    OBJ_DrawMaskSet(8, 0);
+    if (des_o_contenu && !@des_o_contenu OBJ_FlagsIdentityTest(131072))
+    {
+        des_o_contenu = @des_o_contenu OBJ_Duplicate(OBJ_PosGet());
+        @des_o_contenu OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+        @des_o_contenu OBJ_HierarchySet(OBJ_Me());
+    }
+    if (OBJ_FlagsIdentityTest(2))
+    {
+        i_anim_num = @o_current_waypoint OBJ_CapaGet() & 32767;
+        AI_Execute("GM_caisse_GM_caisse_banking_set");  // GM_caisse_GM_caisse_banking_set = 0x7200055E
+        OBJ_BankingGeneralSet(v_my_sight, cvector(0, 0, 1));
+        ACT_ActionSet(i_anim_num);
+        AI_TrackCurChangeNow("GM_caisse_GM_caisse_mode_personnage");  // GM_caisse_GM_caisse_mode_personnage = 0x720008FA
+    }
+    else
+    {
+        AI_Execute("GM_caisse_GM_caisse_banking_set");
+        tv_me_to_next_waypoint = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+        if (!MATH_VecNull(tv_me_to_next_waypoint))
+        {
+            v_speed = MATH_VecNormalize(tv_me_to_next_waypoint);
+        }
+        AI_TrackCurChangeNow("GM_caisse_GM_caisse_mode_sol");  // GM_caisse_GM_caisse_mode_sol = 0x720004BD
+    }
+}
+if (!des_mode)
+{
+    if (des_gen_activation)
+    {
+        OBJ_CapaSet(256, 0);
+    }
+    for (ti_i = 0; ti_i < 100; ti_i++)
+    {
+        if (des_o_model[ti_i])
+        {
+            i_object_nb++;
+        }
+        else
+        {
+            break;
+        }
+    }
+    v_my_sight = MATH_VecNormalize(@o_next_waypoint OBJ_PosGet() - @o_current_waypoint OBJ_PosGet());
+    if (des_vitesse_aleatoire && des_o_obj_get_mat)
+    {
+        des_f_MAT_speed_ON /= 100;
+        des_f_MAT_speed_OFF /= 100;
+        f_MAT_MT_cur_speed = des_f_MAT_speed_ON;
+    }
+    OBJ_FlagInvisibleSet(0);
+    OBJ_DrawMaskSet(0, 8);
+    AI_TrackCurChangeNow("GM_caisse_GM_caisse_mode_generateur");  // GM_caisse_GM_caisse_mode_generateur = 0x72000555
+}
+else
+{
+    if (des_mode == 1)
+    {
+        if (des_o_contenu && !@des_o_contenu OBJ_FlagsIdentityTest(131072))
+        {
+            des_o_contenu = @des_o_contenu OBJ_Duplicate(OBJ_PosGet());
+            @des_o_contenu OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+            @des_o_contenu OBJ_HierarchySet(OBJ_Me());
+        }
+        if (OBJ_FlagsIdentityTest(2))
+        {
+            i_anim_num = @o_current_waypoint OBJ_CapaGet() & 32767;
+            AI_Execute("GM_caisse_GM_caisse_banking_set");
+            ACT_ActionSet(i_anim_num);
+            AI_TrackCurChangeNow("GM_caisse_GM_caisse_mode_personnage");
+        }
+        else
+        {
+            AI_Execute("GM_caisse_GM_caisse_banking_set");
+            tv_me_to_next_waypoint = @o_next_waypoint OBJ_PosGet() - OBJ_PosGet();
+            if (!MATH_VecNull(tv_me_to_next_waypoint))
+            {
+                v_speed = MATH_VecNormalize(tv_me_to_next_waypoint);
+            }
+            AI_TrackCurChangeNow("GM_caisse_GM_caisse_mode_sol");
+        }
+    }
+}

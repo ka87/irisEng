@@ -1,0 +1,287 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float f_scal;
+float f_normvais;
+float tf_angle;
+float f;
+int ti_SF;
+int i_loop;
+int ti_SFtime;
+color col;
+
+if (41 > 0)
+{
+    ti_SFtime = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 41);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SFtime = 0;
+}
+if (2718 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    f_coef_attaque = MATH_FloatMin(f_coef_attaque + (f_vitesse_transition_vers_att * TIME_GetDt()), 1);
+}
+else
+{
+    f_coef_attaque = MATH_FloatMax(f_coef_attaque - (f_vitesse_transition_retour_v * TIME_GetDt()), 0);
+}
+if (!ti_SFtime || f_firstnorm)
+{
+    if (f_firstnorm || @des_o_teleport DYN_SpeedGet())
+    {
+        if (f_firstnorm)
+        {
+            f_normvais = des_f_distance * 2 / f_firstnorm;
+            f_normvais *= TIME_GetDt();
+            tv_temp = v_normvais;
+        }
+        else
+        {
+            f_normvais = des_f_distance * 2 / @des_o_teleport DYN_SpeedGet();
+            tv_temp = @des_o_teleport OBJ_SightGet();
+            tv_temp.z = 0;
+        }
+        f_firstnorm = 0;
+        f_scal = TIME_GetDt() / f_normvais;
+        f_scal = 6.283185 * f_scal;  // gold's constant; 2*pi rounded, not the nearest float
+        if (tv_temp != cvector(0, 0, 0))
+        {
+            tv_temp = MATH_VecNormalize(tv_temp);
+            tv_temp = MATH_VecCrossProduct(tv_temp, cvector(0, 0, 1));
+            tv_temp = @des_o_env MATH_VecGlobalToLocal(tv_temp);
+            @des_o_env OBJ_RotateAroundVec(tv_temp, f_scal);
+        }
+    }
+}
+if (des_o_sun)
+{
+    tv_temp = @des_o_sun OBJ_PosGet();
+    if (des_f_Z_nuit > tv_temp.z)
+    {
+        @des_o_sun LIGHT_FlagSet(3, 0);
+        if (i_soleil_ok)
+        {
+            f_time_moon = TIME_Get();
+        }
+        i_soleil_ok = 0;
+        LIGHT_RLIFactorSet(des_f_RLI_nuit);
+        if (f_coef_attaque < 1)
+        {
+            for (i_loop = 0; i_loop < 10; i_loop++)
+            {
+                ac_color[i_loop] = des_ac_nuit[i_loop];
+            }
+        }
+        if (f_coef_attaque > 0)
+        {
+            for (i_loop = 0; i_loop < 10; i_loop++)
+            {
+                ac_color_attaque[i_loop] = des_ac_nuit_attaque[i_loop];
+            }
+        }
+        @des_o_env MAT_MT_SetLocalAlpha(0, 1, 127);
+    }
+    else
+    {
+        if (des_f_Z_aurore > tv_temp.z)
+        {
+            @des_o_sun LIGHT_FlagSet(3, 0);
+            if (i_soleil_ok)
+            {
+                f_time_moon = TIME_Get();
+            }
+            i_soleil_ok = 0;
+            f_scal = tv_temp.z - des_f_Z_nuit / (des_f_Z_aurore - des_f_Z_nuit);
+            c_moon_light = COLOR_Blend(c_moon_light, 0, 1 - f_scal);
+            LIGHT_RLIFactorSet(des_f_RLI_aurore);
+            if (f_coef_attaque < 1)
+            {
+                for (i_loop = 0; i_loop < 10; i_loop++)
+                {
+                    ac_color[i_loop] = COLOR_Blend(des_ac_nuit[i_loop], des_ac_aurore[i_loop], f_scal);
+                }
+            }
+            if (f_coef_attaque > 0)
+            {
+                for (i_loop = 0; i_loop < 10; i_loop++)
+                {
+                    ac_color_attaque[i_loop] = COLOR_Blend(des_ac_nuit_attaque[i_loop], des_ac_aurore_attaque[i_loop], f_scal);
+                }
+            }
+            @des_o_env MAT_MT_SetLocalAlpha(0, 1, 127 * f_scal + 127);
+        }
+        else
+        {
+            if (des_f_Z_lever > tv_temp.z)
+            {
+                @des_o_sun LIGHT_FlagSet(3, 1);
+                if (i_soleil_ok == 0)
+                {
+                    f_time_moon = TIME_Get();
+                }
+                i_soleil_ok = 1;
+                f_time = TIME_Get();
+                f_scal = tv_temp.z - des_f_Z_aurore / (des_f_Z_lever - des_f_Z_aurore);
+                LIGHT_RLIFactorSet(des_f_RLI_coucher);
+                if (f_coef_attaque < 1)
+                {
+                    for (i_loop = 0; i_loop < 10; i_loop++)
+                    {
+                        ac_color[i_loop] = COLOR_Blend(des_ac_aurore[i_loop], des_ac_coucher[i_loop], f_scal);
+                    }
+                }
+                if (f_coef_attaque > 0)
+                {
+                    for (i_loop = 0; i_loop < 10; i_loop++)
+                    {
+                        ac_color_attaque[i_loop] = COLOR_Blend(des_ac_aurore_attaque[i_loop], des_ac_coucher_attaque[i_loop], f_scal);
+                    }
+                }
+                @des_o_env MAT_MT_SetLocalAlpha(0, 1, 255);
+            }
+            else
+            {
+                if (des_f_Z_jour > tv_temp.z)
+                {
+                    @des_o_sun LIGHT_FlagSet(3, 1);
+                    if (i_soleil_ok == 0)
+                    {
+                        f_time_moon = TIME_Get();
+                    }
+                    i_soleil_ok = 1;
+                    f_time = TIME_Get();
+                    f_scal = tv_temp.z - des_f_Z_lever / (des_f_Z_jour - des_f_Z_lever);
+                    LIGHT_RLIFactorSet(des_f_RLI_coucher);
+                    if (f_coef_attaque < 1)
+                    {
+                        for (i_loop = 0; i_loop < 10; i_loop++)
+                        {
+                            ac_color[i_loop] = COLOR_Blend(des_ac_coucher[i_loop], des_ac_jour[i_loop], f_scal);
+                        }
+                    }
+                    if (f_coef_attaque > 0)
+                    {
+                        for (i_loop = 0; i_loop < 10; i_loop++)
+                        {
+                            ac_color_attaque[i_loop] = COLOR_Blend(des_ac_coucher_attaque[i_loop], des_ac_jour_attaque[i_loop], f_scal);
+                        }
+                    }
+                    @des_o_env MAT_MT_SetLocalAlpha(0, 1, 255);
+                }
+                else
+                {
+                    @des_o_sun LIGHT_FlagSet(3, 1);
+                    if (i_soleil_ok == 0)
+                    {
+                        f_time_moon = TIME_Get();
+                    }
+                    i_soleil_ok = 1;
+                    f_time = TIME_Get();
+                    LIGHT_RLIFactorSet(des_f_RLI_jour);
+                    if (f_coef_attaque < 1)
+                    {
+                        for (i_loop = 0; i_loop < 10; i_loop++)
+                        {
+                            ac_color[i_loop] = des_ac_jour[i_loop];
+                        }
+                    }
+                    if (f_coef_attaque > 0)
+                    {
+                        for (i_loop = 0; i_loop < 10; i_loop++)
+                        {
+                            ac_color_attaque[i_loop] = des_ac_jour_attaque[i_loop];
+                        }
+                    }
+                    @des_o_env MAT_MT_SetLocalAlpha(0, 1, 255);
+                }
+            }
+        }
+    }
+}
+if (des_o_moon_light)
+{
+    if (i_soleil_ok)
+    {
+        c_moon_light = COLOR_Blend(des_c_moon_light, 0, TIME_Get() - f_time_moon);
+        @des_o_moon_light LIGHT_FlagSet(3, 0);
+    }
+    else
+    {
+        @des_o_moon_light LIGHT_FlagSet(3, 1);
+        c_moon_light = COLOR_Blend(0, des_c_moon_light, TIME_Get() - f_time_moon);
+        tv_temp = @des_o_moon OBJ_PosGet();
+        if (des_f_Z_aurore > tv_temp.z)
+        {
+            @des_o_moon_light LIGHT_FlagSet(3, 0);
+        }
+    }
+}
+if (f_coef_attaque == 0)
+{
+    for (i_loop = 0; i_loop < 10; i_loop++)
+    {
+        ac_color_final[i_loop] = ac_color[i_loop];
+    }
+    @des_o_fog LIGHT_NearFarSet(des_f_fog_near, des_f_fog_far);
+}
+else
+{
+    if (f_coef_attaque == 1)
+    {
+        for (i_loop = 0; i_loop < 10; i_loop++)
+        {
+            ac_color_final[i_loop] = ac_color_attaque[i_loop];
+        }
+        @des_o_fog LIGHT_NearFarSet(des_f_fog_near_attaque, des_f_fog_far_attaque);
+    }
+    else
+    {
+        for (i_loop = 0; i_loop < 10; i_loop++)
+        {
+            ac_color_final[i_loop] = COLOR_Blend(ac_color[i_loop], ac_color_attaque[i_loop], f_coef_attaque);
+        }
+        @des_o_fog LIGHT_NearFarSet(MATH_FloatBlend(des_f_fog_near, des_f_fog_near_attaque, f_coef_attaque), MATH_FloatBlend(des_f_fog_far, des_f_fog_far_attaque, f_coef_attaque));
+    }
+}
+if (!OBJ_CapaTest(256))
+{
+    WOR_AmbiantColSet(WOR_CurIndexGet(), ac_color_final[0]);
+    WOR_Ambiant2ColSet(WOR_CurIndexGet(), ac_color_final[5]);
+}
+LIGHT_RLIDestColorSet(ac_color_final[7]);
+@des_o_fog LIGHT_ColorSet(ac_color_final[1]);
+@des_o_env MAT_ConstantSet(ac_color_final[3], 0);
+@des_o_env MAT_ConstantSet(ac_color_final[8], 1);
+@des_o_sky MAT_ConstantSet(ac_color_final[4], 0);
+WTR_SetL(2, ac_color_final[4]);
+@des_o_sun LIGHT_ColorSet(ac_color_final[2]);
+col = COLOR_Blend(ac_color_final[2], 0, 0.8);
+@des_o_sun g_color_C = col;
+@des_o_moon MAT_ConstantSet(ac_color_final[6], 0);
+@des_o_moon_light LIGHT_ColorSet(c_moon_light);
+if (!ti_SFtime)
+{
+    tf_angle = @"GST_Global.gao" Planetes_Rotations[des_i_numplanete];  // GST_Global.gao = 0x710047BC
+    f = @"univers.oin" Planetes_CurHour;
+    if (f > 6 && f < 18)
+    {
+        tf_angle *= 2;
+    }
+    else
+    {
+        tf_angle *= 3;
+    }
+    tf_angle *= TIME_GetDt();
+    @des_o_env OBJ_RotateLocalZ(tf_angle);
+}

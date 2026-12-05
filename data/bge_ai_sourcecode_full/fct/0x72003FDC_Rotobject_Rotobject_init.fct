@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_angle_speed = des_f_init_speed;
+AI_TrackCurChangeNow("Rotobject_Rotobject_comportement");  // Rotobject_Rotobject_comportement = 0x72003FDD

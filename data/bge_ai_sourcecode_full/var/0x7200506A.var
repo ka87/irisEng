@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 23 model variable(s)
+
+// declaration order: 8 1 19 9 17 11 13 12 6 2 14 20 3 23 7 15 4 10 18 21 5 22 16
+
+private int i_current_mode = -1;
+private int i_flag_pied_au_sol;
+private int i_mode_phase;
+private float f_ground_Z = -100000000376832.0;
+private float f_zoom;
+private float f_fire_coef;
+private float f_speed;
+private vector v_tuyere_pos;
+private vector v_speed;
+private vector v_last_pos;
+private vector v_ground_pos;
+private object o_fuselage;
+private int GFX_Smoke = -1;
+private int GFX_Fire = -1;
+private int GFX_Glow = -1;
+private vector v_pivot_pos;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_Y_val;
+private float f_Z_val;
+private float f_levier_length;
+int des_i_sf_jesuisla;
+int des_i_sf_jesuisplusla;
+
+function track0 = "Section_Alpha_Transport_SAT_init";  // Section_Alpha_Transport_SAT_init = 0x72005067

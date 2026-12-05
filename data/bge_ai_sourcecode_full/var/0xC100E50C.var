@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_cine_independante = 1;
+object des_o_actor_zone1 = "EVT_grand_saut_avant.gao";  // EVT_grand_saut_avant.gao = 0xC100E50F
+int des_i_ripley = 2;

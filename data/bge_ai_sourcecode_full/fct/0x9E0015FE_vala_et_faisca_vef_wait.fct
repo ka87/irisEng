@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_bp;
+message tm_msg;
+object to_obj;
+float tf_allowed;
+vector tv_vct;
+int ti_ind;
+
+DBG_RenderCircle(OBJ_PosGet(), 10, cvector(0, 0, 1), 255);  // dropped by the release generator; only the two argument evaluations survive
+OBJ_CapaSet(0, 2 + 8);
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 37 || tm_msg.msg_id == 78)
+{
+    if (des_o_transfert_PafUniv)
+    {
+        @des_o_transfert_PafUniv MSG_Send(tm_msg);
+    }
+    else
+    {
+        if (tm_msg.msg_id != 78)
+        {
+            OBJ_CapaSet(256, 0);
+        }
+    }
+}
+ti_ind = @"univers.oin" Perso_ID_Companion;  // univers.oin = 0x71003FF9
+if (ti_ind == -1 || ti_ind > 5)
+{
+    return;
+}
+if (!o_compagnon_qui_agit)
+{
+    des_i_action_type = ai_action[ti_ind];
+}
+if (des_i_action_type == 255 && !i_trigger_on)
+{
+    return;
+}
+f_vala_prio = 150 + ti_ind;
+des_i_acteur_choix = ti_ind + 1 * 16777216;
+m_vala = tm_msg;
+v_vala_pos = OBJ_PosGet();
+AI_Execute("vala_et_faisca_vef_exec_get_message");  // vala_et_faisca_vef_exec_get_message = 0x9E002DFB
+AI_Execute("vala_et_faisca_vef_exec_set_action");  // vala_et_faisca_vef_exec_set_action = 0x9E002DF8

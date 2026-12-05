@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_i_look_interdit;
+optim int des_i_cbit_test1 = 1024;
+object des_o_actor_zone1 = "HLP_speaker_tour3.gao";  // HLP_speaker_tour3.gao = 0xC1010608
+object des_ai_perso_localisation[5] = ("_PJ_Camera.gao", nobody, nobody, nobody, nobody);  // flags 0xFF59; _PJ_Camera.gao = 0x71003F56
+float des_f_duree_dialogues[5] = (1.7999999523162842, 0.0, 0.0, 0.0, 0.0);  // flags 0xFFFF
+object des_o_actor_cbit1 = "GST_COURSE_MANAGER.gao";  // flags 0xFFFF; GST_COURSE_MANAGER.gao = 0xC1008D21
+int des_i_ripley = 2;  // flags 0xFF59
+int des_i_prio_des_textes = 4100;  // flags 0xFF59
+object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // flags 0xFF7F; _PJ_Aircraft.gao = 0x7100BBDC
+int i_Sound_Localisation_type;  // flags 0xFFFF
+text des_at_lignes_texte[5] = (text(3489674278, 13), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0));  // flags 0xFFFF
+int des_i_inventaire_interdit;

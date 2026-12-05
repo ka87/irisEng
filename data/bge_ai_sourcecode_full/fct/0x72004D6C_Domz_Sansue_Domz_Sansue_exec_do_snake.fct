@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+float tf_dist;
+float tf_coef;
+float tf_THE_DT_COEF;
+float tf_THE_DT_LENGTH;
+vector tv_pos;
+vector tv_temp;
+vector tv_bone_sight;
+vector tv_bone_banking;
+vector tv_previous_bone_sight;
+
+tf_THE_DT_COEF = @"GST_Global.gao" f_crochax_DT;  // GST_Global.gao = 0x710047BC
+if (tf_THE_DT_COEF == -1.0)
+{
+    tf_coef = 0.0;
+    tf_THE_DT_COEF = 1.0;
+    tf_THE_DT_LENGTH = TIME_GetDt();
+    tf_THE_DT_COEF = tf_THE_DT_LENGTH * 6.0;
+    @"GST_Global.gao" f_crochax_DT = tf_THE_DT_COEF;  // GST_Global.gao = 0x710047BC
+}
+if (des_i_numbones)
+{
+    @ao_obj[0] OBJ_PosSet(OBJ_PosGet());
+    @ao_obj[0] OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+}
+for (i = 1; i < des_i_numbones; i++)
+{
+    v_bone_last_pos[i] = @ao_obj[i] OBJ_PosGet();
+    tv_bone_banking = MATH_VecBlendRotate(@ao_obj[i] OBJ_BankingGet(), @ao_obj[i - 1] OBJ_BankingGet(), tf_THE_DT_COEF);
+    tv_bone_sight = @ao_obj[i] OBJ_PosGet() - @ao_obj[i - 1] OBJ_PosGet();
+    MATH_VecSetNormalize(tv_bone_sight);
+    tv_previous_bone_sight = -@ao_obj[i - 1] OBJ_SightGet();
+    tv_bone_sight = MATH_VecBlendRotate(tv_bone_sight, tv_previous_bone_sight, tf_THE_DT_COEF);
+    tv_bone_sight *= af_lenos[i];
+    @ao_obj[i] OBJ_SightGeneralSet(-tv_bone_sight, tv_bone_banking);
+    tv_bone_sight += @ao_obj[i - 1] OBJ_PosGet();
+    @ao_obj[i] OBJ_PosSet(tv_bone_sight);
+}
+SND_InstPosUpdate(i_snd_loop, tv_bone_sight);

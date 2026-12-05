@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 5 1 3 4 2
+
+private float time;
+private float time_anim;
+private float alea;
+private int i_distance = 1;
+private int i_MapEtage;
+
+function track0 = "AR_RatBleu_rb_init";  // AR_RatBleu_rb_init = 0x3D000710

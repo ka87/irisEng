@@ -20,6 +20,8 @@
 #   data/shaders            the OpenGL renderer's shaders
 #   data/fonts              the overlay's fonts, and their licence
 #   tools/irisEngAiCompiler the AI script and variable compilers
+#   data/bge_ai_sourcecode_full  the AI sources, in source form
+#   compile_ai_sources.sh / .bat compile them into data/
 #
 # What it cannot put there is the game's own data: the big file and the
 # special array are the player's and are named at the end of a run.
@@ -229,6 +231,27 @@ SHADERS=$(ls "$OUT/data/shaders" | wc -l | tr -d ' ')
 FONTS=$(ls "$OUT/data/fonts" | wc -l | tr -d ' ')
 echo "   data/shaders: $SHADERS file(s)"
 echo "   data/fonts:   $FONTS file(s)"
+
+# The AI sources, and the two scripts that compile them. The scripts go
+# beside the executable because that is where they look for data/ and
+# tools/, and the sources travel with them so a published install can
+# rebuild a behaviour with nothing else fetched.
+AISRC=data/bge_ai_sourcecode_full
+if [ -d "$AISRC" ]; then
+    mkdir -p "$OUT/$AISRC/fct" "$OUT/$AISRC/var"
+    cp "$AISRC"/fct/*.fct "$OUT/$AISRC/fct/"
+    cp "$AISRC"/var/*.var "$OUT/$AISRC/var/"
+    for f in "$AISRC"/keys.tsv "$AISRC"/behaviours.txt "$AISRC"/README.md; do
+        if [ -f "$f" ]; then cp "$f" "$OUT/$AISRC/"; fi
+    done
+    for f in compile_ai_sources.sh compile_ai_sources.bat; do
+        if [ -f "$f" ]; then cp "$f" "$OUT/"; fi
+    done
+    chmod +x "$OUT/compile_ai_sources.sh" 2>/dev/null || true
+    echo "   $AISRC: $(ls "$OUT/$AISRC/fct" | wc -l | tr -d ' ') behaviour(s), $(ls "$OUT/$AISRC/var" | wc -l | tr -d ' ') variable table(s)"
+else
+    echo "   $AISRC is not there, so no AI sources were copied" >&2
+fi
 
 # ffmpeg is the distribution's own off Windows and is linked against
 # the system's; on Windows it is a shared build in thirdparty and its

@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 27 model variable(s)
+
+object o_AnimauxIcone = "INTF_inventaire_photoselecteurIcone.gao";  // flags 0x4080; INTF_inventaire_photoselecteurIcone.gao = 0x49028576
+color ac_Color[7] = (0x0059642B, 0x00504B28, 0x003E2431, 0x00663944, 0x00653943, 0x00774873, 0x001E1511);  // flags 0xFFFF
+object o_CadreObject = "INTF_inventaire_inventaire.gao";  // INTF_inventaire_inventaire.gao = 0xD9009CC6
+object ao_Camera[9] = ("INV_bck_0_cam.gao", "INV_bck_1_cam.gao", "INV_bck_2_cam.gao", "INV_bck_3_cam.gao", "INV_bck_4_cam.gao", "INV_bck_5_cam.gao", "INV_bck_6_Cam.gao", "INV_bck_0_cam_optionson.gao", "INV_bck_5_cam_mails.gao");  // INV_bck_0_cam.gao = 0x6200222B; INV_bck_1_cam.gao = 0x62002229; INV_bck_2_cam.gao = 0x6200224C; INV_bck_3_cam.gao = 0x62002260; INV_bck_4_cam.gao = 0x6200226D; INV_bck_5_cam.gao = 0x4901CE8E; INV_bck_6_Cam.gao = 0x4901CF60; INV_bck_0_cam_optionson.gao = 0xD9009CFC; INV_bck_5_cam_mails.gao = 0xD9009D13
+object o_Perso = "INV_WP_ForPerso.gao";  // INV_WP_ForPerso.gao = 0x4901A271
+object o_CadrePognes = "INV_cadre_transfert_unites.gao";  // INV_cadre_transfert_unites.gao = 0xD9008B6E
+object o_CadreMails = "INTF_inventaire_mails.gao";  // INTF_inventaire_mails.gao = 0xD9009D0B
+object o_LightForObject = "INV_Lgt_PersoObject.gao";  // INV_Lgt_PersoObject.gao = 0x4901CF66
+object o_ButtonNext = "INV_matos_calendos_fleche.gao";  // INV_matos_calendos_fleche.gao = 0x620019C4
+object o_Object[50] = ("INV_OBJ00_ApPhoto.gao", "INV_OBJ01_PincePeyj.gao", "INV_OBJ02_Fusible.gao", "INV_OBJ03_Materia.gao", "INV_OBJ04_FreezeB.gao", "INV_OBJ05_SacSally.gao", "INV_OBJ06_AccesCite.gao", nobody, "INV_OBJ08_FerASouder.gao", "INV_OBJ09_Gemme.gao", "INV_OBJ10_GantMana.gao", "INV_OBJ11_Mirroir.gao", "INV_OBJ12_Gyroscope.gao", "INV_OBJ13_Bananax.gao", "INV_OBJ14_AP_Vehicule.gao", "INV_OBJ15_Starkos_Vehicule.gao", "INV_OBJ16_Kbups_Vehicule.gao", "INV_OBJ17_AccesSpoon.gao", "INV_OBJ18_AnimalDetector.gao", "INV_OBJ19_PerleDetector.gao", nobody, "INV_OBJ21_PassTriangle.gao", "INV_OBJ22_PassCarre.gao", "INV_OBJ23_KBups.gao", "INV_OBJ24_PassEtoile.gao", nobody, nobody, "INV_OBJ27_MDisk.gao", "INV_OBJ28_AP.gao", "INV_OBJ29_ChaussurePeyJ.gao", "INV_OBJ30_Starkos.gao", "INV_OBJ31_SuperAttaque.gao", nobody, nobody, "INV_OBJ34_CarteCredit.gao", "INV_OBJ35_CarlsonAndPeters.gao", "INV_OBJ36_JumpHover.gao", "INV_OBJ37_HoverBoost.gao", "INV_OBJ38_HoverLock.gao", nobody, "INV_OBJ40_PodRepare.gao", "INV_OBJ40_PodRepare.gao", "INV_OBJ42_BoussoleGPS.gao", "INV_OBJ43_MoteurVaisseau.gao", nobody, "INV_OBJ45_Perle.gao", "INV_OBJ46_TicketBar.gao", nobody, nobody, nobody);  // INV_OBJ00_ApPhoto.gao = 0x7100DA9B; INV_OBJ01_PincePeyj.gao = 0x4901EC7F; INV_OBJ02_Fusible.gao = 0x620013D2; INV_OBJ03_Materia.gao = 0x3D00382B; INV_OBJ04_FreezeB.gao = 0x7100DA9C; INV_OBJ05_SacSally.gao = 0x7100F366; INV_OBJ06_AccesCite.gao = 0x7100F367; INV_OBJ08_FerASouder.gao = 0x4901EC78; INV_OBJ09_Gemme.gao = 0x4901EC79; INV_OBJ10_GantMana.gao = 0x7100DAA2; INV_OBJ11_Mirroir.gao = 0x4901EC7A; INV_OBJ12_Gyroscope.gao = 0x4901EC7B; INV_OBJ13_Bananax.gao = 0x26003338; INV_OBJ14_AP_Vehicule.gao = 0x26003337; INV_OBJ15_Starkos_Vehicule.gao = 0x26003339; INV_OBJ16_Kbups_Vehicule.gao = 0x2600333A; INV_OBJ17_AccesSpoon.gao = 0x4902571F; INV_OBJ18_AnimalDetector.gao = 0x49026932; INV_OBJ19_PerleDetector.gao = 0x49026933; INV_OBJ21_PassTriangle.gao = 0x7100DAA0; INV_OBJ22_PassCarre.gao = 0x7100DA9E; INV_OBJ23_KBups.gao = 0x490240D3; INV_OBJ24_PassEtoile.gao = 0x7100DAA1; INV_OBJ27_MDisk.gao = 0x49022D2F; INV_OBJ28_AP.gao = 0x7100F34D; INV_OBJ29_ChaussurePeyJ.gao = 0x7100F34E; INV_OBJ30_Starkos.gao = 0x7100DE4A; INV_OBJ31_SuperAttaque.gao = 0x4901EC7C; INV_OBJ34_CarteCredit.gao = 0x4901A24C; INV_OBJ35_CarlsonAndPeters.gao = 0x4901EC7D; INV_OBJ36_JumpHover.gao = 0x3D00471D; INV_OBJ37_HoverBoost.gao = 0x49021D76; INV_OBJ38_HoverLock.gao = 0x3D003B8E; INV_OBJ40_PodRepare.gao = 0x4901EC80; INV_OBJ42_BoussoleGPS.gao = 0x4901EC7E; INV_OBJ43_MoteurVaisseau.gao = 0x3D00471E; INV_OBJ45_Perle.gao = 0x49022DFE; INV_OBJ46_TicketBar.gao = 0x3D0045F7
+object o_AnimauxSelecteur = "INTF_inventaire_photoselecteurNew.gao";  // INTF_inventaire_photoselecteurNew.gao = 0x49027CA0
+object o_CadreMap = "INTF_inventaire_cartes.gao";  // INTF_inventaire_cartes.gao = 0xD9009CCE
+object o_ButtonPrevious = "INV_matos_calendos_previous.gao";  // INV_matos_calendos_previous.gao = 0x49019BC7
+object o_CadreSound = "INTF_inventaire_optionson.gao";  // INTF_inventaire_optionson.gao = 0xD9009CEA
+object o_CadreMission = "INTF_inventaire_photoanimo.gao";  // INTF_inventaire_photoanimo.gao = 0xD9009CDF
+int ai_CodeSF[30] = (2031, 0, 728, 2031, 727, 726, 729, 730, 1146, 0, 0, 0, 1117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object o_SelCursor = "INV_matos_calendos_sel.gao";  // INV_matos_calendos_sel.gao = 0x620013C1
+object o_PhotoText = "INV_PhotoText.gao";  // INV_PhotoText.gao = 0x49018748
+object o_CadreAlbum = "INTF_inventaire_photoalbum.gao";  // INTF_inventaire_photoalbum.gao = 0xD9009CD5
+object o_Photo = "INV_Photo.gao";  // INV_Photo.gao = 0x4900FF29
+object o_Cursor = "INV_cursor.gao";  // INV_cursor.gao = 0x620013C4
+object ao_RewardObject[8] = ("INV_OBJ00_ApPhotoUpgrade_Zoom.gao", "INV_OBJ45_Perle.gao", "INV_OBJ45_Perle.gao", "INV_OBJ45_Perle.gao", "INV_OBJ45_Perle.gao", "INV_OBJ45_Perle.gao", "INV_OBJ27_MDisk.gao", "INV_OBJ45_Perle.gao");  // INV_OBJ00_ApPhotoUpgrade_Zoom.gao = 0x4901FA68; INV_OBJ45_Perle.gao = 0x49022DFE; INV_OBJ27_MDisk.gao = 0x49022D2F
+object o_CadreFile = "INTF_inventaire_optionload.gao";  // INTF_inventaire_optionload.gao = 0xD9009CE8
+int ai_ObjectOrder[50] = (29, 17, 46, 6, 30, 23, 13, 28, 2, 11, 21, 22, 24, 15, 16, 14, 18, 19, 31, 26, 36, 37, 38, 39, 40, 41, 42, 12, 43, 44, 25, 35, 1, 3, 32, 33, 8, 9, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object o_CadrePhotoSolo = "INV_bck_1_photo_solo.gao";  // flags 0xFFFF; INV_bck_1_photo_solo.gao = 0x62002273
+object o_ButtonNextPerso = "INV_matos_calendos_flecheperso.gao";  // flags 0xFFFF; INV_matos_calendos_flecheperso.gao = 0x49018B5E
+object ao_Case[16] = ("INV_matos_calendos_base.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // INV_matos_calendos_base.gao = 0x620013B5

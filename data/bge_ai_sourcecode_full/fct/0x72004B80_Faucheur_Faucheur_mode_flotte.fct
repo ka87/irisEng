@@ -1,0 +1,184 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_new_banking;
+vector tv_speed;
+vector tv_new_speed;
+vector tv_virtual_horizon;
+vector tv_new_normale_sol;
+vector tv_zdm_pos;
+vector tv_friction;
+vector tv_bras_de_levier;
+vector tv_water_grav_pos;
+vector tv_stream;
+int ti_i;
+int ti_index;
+int ti_indice_gmat;
+int ti_paf_inerte;
+int ti_paf_chaleur;
+float tf_speed_coef;
+float tf_bras_de_levier;
+float tf_speed;
+float tf_dist;
+object to_hit_object;
+object to_companion;
+object to_main_actor;
+message tm_msg;
+vector tv_vec;
+int ti_snd_inst;
+float tf_snd_coef;
+
+if (i_current_mode != 16)
+{
+    for (local_int_FC = 0; local_int_FC < @"INV_manager.gao" i_Animals_Nb; local_int_FC++)  // INV_manager.gao = 0x4900FDB4
+    {
+        if (@"INV_manager.gao" ao_Animals[local_int_FC] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+        {
+            @"INV_manager.gao" i_Animals_Nb--;  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ao_Animals[local_int_FC] = @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+            @"INV_manager.gao" ai_AnimalsData[local_int_FC] = @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb];  // INV_manager.gao = 0x4900FDB4
+            break;
+        }
+    }
+    if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+    {
+        @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = 7;  // INV_manager.gao = 0x4900FDB4
+        @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+    }
+    i_current_mode = 16;
+    DYN_On();
+    DYN_FlagsSet(4 + 4096 + 16777216 + 33554432 + 131072, 0);
+    COL_StartMatrixSet(OBJ_PosGet());
+    COL_PrioritySet(100);
+    DYN_SpeedSetVector(v_final_speed);
+    v_grav_pos = OBJ_PosGet() - (10 * OBJ_BankingGet());
+    v_grav_speed = v_final_speed;
+    v_last_pos = OBJ_PosGet();
+    COL_ColSetActivationSet(1, -1);
+    COL_ColMapActivationSet(-1, 0);
+    ACT_ActionSet(34);
+    AI_TrackStop(1);
+    f_time_flash = TIME_Get();
+}
+COL_ZonePosSet(0, MATH_VecGlobalToLocal(@o_torse OBJ_PosGet() - OBJ_PosGet()));
+COL_ZoneSizeSet(0, cvector(1.7, 1.7, 1.7));
+if (ACT_ActionFinished())
+{
+    DYN_SpeedSetVector(DYN_SpeedGetVector() + cvector(0, 0, 5));
+    ACT_ActionSet(34);
+}
+DYN_FlagsSet(8388608, 0);
+DYN_ReboundSet(0.5);
+DYN_ApplyRecFactorSet(0.5);
+DYN_GravitySet(cvector(0, 0, -40));
+DYN_StreamSet(cvector(0, 0, 0));
+to_main_actor = AI_MainActorGet(0);
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 37)
+    {
+        ti_paf_inerte = tm_msg.msg_int1 & 7;
+        ti_paf_chaleur = tm_msg.msg_int1 & 96;
+        if (ti_paf_inerte > 2)
+        {
+            f_time_paf = TIME_Get();
+        }
+    }
+    tm_msg = MSG_Get();
+}
+tv_water_grav_pos = COL_ZonePosGet(0);
+tv_water_grav_pos.z -= COL_ZoneSizeGet(0) + 0.5;
+if (tv_water_grav_pos.z < @des_o_wp_water OBJ_PosGet().z)
+{
+    i_flag_in_water = 1;
+}
+else
+{
+    i_flag_in_water = 0;
+}
+tv_speed = DYN_SpeedGetVector();
+if (COL_CollideType(128))
+{
+    to_hit_object = COL_ObjectGet(128);
+    tv_bras_de_levier = COL_CollidedPointGet(128);
+    if (!MATH_VecNull(tv_bras_de_levier) && !@to_hit_object AI_IsModel("<0x7100108B>"))
+    {
+        tv_bras_de_levier -= OBJ_PosGet();
+        if (MATH_VecNull(tv_speed))
+        {
+            tv_speed = @to_hit_object DYN_SpeedGetVector();
+        }
+        if (!MATH_VecNull(tv_speed))
+        {
+            if (@to_hit_object OBJ_FlagsIdentityTest(4 + 512))
+            {
+                tf_bras_de_levier = MATH_FloatLimit(-MATH_VecDotProduct(OBJ_BankingGet(), tv_bras_de_levier), -3, 3);
+            }
+            else
+            {
+                tf_bras_de_levier = 0;
+            }
+            tv_new_speed = tv_speed;
+            v_grav_speed += tf_bras_de_levier * tv_new_speed;
+            DYN_SpeedSetVector(tv_new_speed);
+            if (@to_hit_object OBJ_FlagsIdentityTest(4 + 512))
+            {
+                tv_virtual_horizon = MATH_VecCrossProduct(tv_speed, OBJ_BankingGet());
+                if (!MATH_VecNull(tv_virtual_horizon))
+                {
+                    f_rotation_speed = MATH_FloatLimit(MATH_VecDotProduct(tv_virtual_horizon, tv_bras_de_levier), -3, 3) * 3.141593;  // gold's constant; pi rounded, not the nearest float
+                    f_rotation_speed *= MATH_FloatLimit(DYN_SpeedGet() - f_last_speed / 10, 0, 1);
+                }
+            }
+        }
+    }
+}
+else
+{
+    f_rotation_speed -= f_rotation_speed * 0.5 * TIME_GetDt();
+    OBJ_RotateLocalZ(f_rotation_speed * TIME_GetDt());
+}
+if (i_flag_in_water)
+{
+    v_last_collide_pos = cvector(0, 0, 0);
+    tv_friction = MATH_VecGlobalToLocal(cvector(4, 4, 6));
+    tv_friction.x = MATH_AbsFloat(tv_friction.x);
+    tv_friction.y = MATH_AbsFloat(tv_friction.y);
+    tv_friction.z = MATH_AbsFloat(tv_friction.z);
+    DYN_FrictionVectorSet(tv_friction);
+    v_water_force = cvector(0, 0, MATH_FloatMax(@des_o_wp_water OBJ_PosGet().z - tv_water_grav_pos.z, 0) * 40);
+    DYN_TractionSet(v_water_force);
+    tv_speed = DYN_SpeedGetVector();
+    tv_temp = v_grav_pos;
+    v_grav_pos += v_grav_speed * 0.95 * TIME_GetDt();
+    v_grav_pos += cvector(0, 0, -40) * TIME_GetDt();
+    v_grav_pos = v_grav_pos - OBJ_PosGet();
+    MATH_VecSetNorm(v_grav_pos, 10);
+    v_grav_pos += OBJ_PosGet();
+    v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+    tv_new_banking = MATH_VecNormalize(OBJ_PosGet() - v_grav_pos);
+    tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 8 * TIME_GetDt());
+}
+else
+{
+    v_last_collide_pos = cvector(0, 0, 0);
+    DYN_TractionSet(cvector(0, 0, 0));
+    DYN_FrictionVectorSet(cvector(0, 0, 0));
+    tv_temp = v_grav_pos;
+    v_grav_pos += v_grav_speed * 0.95 * TIME_GetDt();
+    v_grav_pos += cvector(0, 0, -40) * TIME_GetDt();
+    v_grav_pos = v_grav_pos - OBJ_PosGet();
+    MATH_VecSetNorm(v_grav_pos, 10);
+    v_grav_pos += OBJ_PosGet();
+    v_grav_speed = v_grav_pos - tv_temp / TIME_GetDt();
+    tv_new_banking = MATH_VecNormalize(OBJ_PosGet() - v_grav_pos);
+    tv_new_banking = MATH_VecBlendRotate(OBJ_BankingGet(), tv_new_banking, 8 * TIME_GetDt());
+}
+OBJ_BankingGeneralSet(OBJ_SightGet(), tv_new_banking);
+v_last_pos = OBJ_PosGet();
+f_last_speed = DYN_SpeedGet();
+v_last_speed = @to_main_actor DYN_SpeedGetVector();

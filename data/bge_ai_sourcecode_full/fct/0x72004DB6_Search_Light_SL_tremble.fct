@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+
+OBJ_CapaSet(256, 0);
+tv_pos = @des_o_point_A OBJ_PosGet();
+tv_pos += cvector(MATH_RandFloat(-0.1, 0.1), MATH_RandFloat(-0.1, 0.1), 0.0);
+OBJ_PosSet(tv_pos);

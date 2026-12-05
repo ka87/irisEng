@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object object_a_activer[5] = ("PNJ_Robot_Dark_V703.gao", nobody, nobody, nobody, nobody);  // PNJ_Robot_Dark_V703.gao = 0x9E006CE2
+int rend_invisible_aussi = 1;
+int SF_activation = 3744;

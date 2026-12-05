@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+int des_num_particules = 50;  // flags 0xBE65
+color des_color_1 = 0xFFE2FDFA;  // flags 0x407D
+color des_color_2 = 0xFF74F5E7;
+float des_size_min = 0.10000000149011612;  // flags 0xBE65
+float des_Z_sol = -1.0;  // flags 0x407D
+float des_size_max = 0.30000001192092896;
+float des_X = 0.5;  // flags 0xBE65
+float des_Y = 1.0;  // flags 0x407D
+vector des_v_friction = cvector(0.01, 0.01, 0.01);  // flags 0x7161
+float des_speed_min = 5.0;  // flags 0xBE65
+float des_f_gravity = -15.0;  // flags 0x407D
+object des_o_BV = "DEC_06_18_VerrXP1_vitreBV_grp.gao";  // DEC_06_18_VerrXP1_vitreBV_grp.gao = 0xC101155A

@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int des_i_detect_anim;  // flags 0x4154
+int des_i_decors = 1;  // flags 0x505C
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x2059; SFX_light&smoke.gao = 0x62000F8F
+int des_i_forcechaleur;
+int des_i_numdest = 1;  // flags 0x4F54
+int des_i_detect_meca;  // flags 0x444F
+int des_i_forcelum;  // flags 0x2820
+int des_i_forceinerte;  // flags 0x3252
+int des_i_detect_ai;  // flags 0x505C
+int des_i_generator = 1;  // flags 0x6172
+int des_i_type = 1;  // flags 0x3150
+int des_i_forceelec;  // flags 0x706D
+object des_ao_dest[20] = ("Arc_recepteur.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // Arc_recepteur.gao = 0xC10093DA

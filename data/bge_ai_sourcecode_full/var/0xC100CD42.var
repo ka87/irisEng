@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x735F; _PJ_Sally.gao = 0x71003F5A
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xFCFC; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+vector des_offset_militaire = cvector(0.0, 2.0, 0.0);  // flags 0x6570
+int des_Carte_Etage = 1;  // flags 0x6572
+saveal reinit object des_pos_camera = "CAM_lecteur_MDISK.gao";  // flags 0x00FC; CAM_lecteur_MDISK.gao = 0xC100CDAA
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x7373; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 42;  // flags 0xFCFC
+object des_pos_sally = "ES_Mdisk_153_SallyPos@5e1bc64.gao";  // flags 0x6E61; ES_Mdisk_153_SallyPos@5e1bc64.gao = 0xC100CD46
+int des_mode_mdisk = 1;  // flags 0x736E
+object des_mode_mdisk_put_here = "ES_Mdisk_disk@5e1bcfc.gao";  // ES_Mdisk_disk@5e1bcfc.gao = 0xC100CD47

@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_sally;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+vector tv_temp3;
+
+if (i_demarrage_plan)
+{
+    return;
+}
+if (i_cancel_plan)
+{
+    return;
+}
+if (!des_o_obj_cam)
+{
+    return;
+}
+if (o_disable_FX_SuperAction_Sall && @o_disable_FX_SuperAction_Sall COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    return;
+}
+if (@"_PJ_Sally.gao" i_fight_big_SA && @"_PJ_Sally.gao" ACT_ActionGet() == 187)  // _PJ_Sally.gao = 0x71003F5A
+{
+    if (!TIME_Elapsed(f_debut_plan_super, des_f_freq_super))
+    {
+        i_attend_super_action = 1;
+        return;
+    }
+    if (i_attend_super_action)
+    {
+        return;
+    }
+    f_debut_plan_super = TIME_Get();
+    if (i_next_plan_super == 0)
+    {
+        f_duree_plan = 0.25;
+        f_ralentit_plan = 0.25;
+        i_demarrage_plan = 1;
+        tv_sally = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 8.0);  // _PJ_Sally.gao = 0x71003F5A
+        tv_sally -= @"_PJ_Sally.gao" OBJ_SightGet() * 3;  // _PJ_Sally.gao = 0x71003F5A
+        @des_o_obj_cam OBJ_PosSet(tv_sally);
+        tv_temp1 = MATH_VecNormalize(@"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 2.5) - tv_sally);  // _PJ_Sally.gao = 0x71003F5A
+        @des_o_obj_cam OBJ_SightGeneralSet(tv_temp1, cvector(0, 0, 1));
+        i_next_plan_super = 1;
+        i_retour_simple = 1;
+        return;
+    }
+    else
+    {
+        if (i_next_plan_super == 1)
+        {
+            i_next_plan_super = 2;
+        }
+        else
+        {
+            if (i_next_plan_super == 2)
+            {
+                f_duree_plan = 0.25;
+                f_ralentit_plan = 0.25;
+                i_demarrage_plan = 1;
+                tv_sally = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 10.0);  // _PJ_Sally.gao = 0x71003F5A
+                if (MATH_RandFloat(0, 1) > 0.5)
+                {
+                    tv_sally += @"_PJ_Sally.gao" OBJ_SightGet() * 1;  // _PJ_Sally.gao = 0x71003F5A
+                }
+                else
+                {
+                    tv_sally += @"_PJ_Sally.gao" OBJ_SightGet() * -1;  // _PJ_Sally.gao = 0x71003F5A
+                }
+                @des_o_obj_cam OBJ_PosSet(tv_sally);
+                tv_temp1 = MATH_VecNormalize(@"_PJ_Sally.gao" OBJ_PosGet() - tv_sally);  // _PJ_Sally.gao = 0x71003F5A
+                @des_o_obj_cam OBJ_SightGeneralSet(tv_temp1, cvector(0, 0, 1));
+                i_next_plan_super = 3;
+                i_retour_simple = 1;
+                return;
+            }
+            else
+            {
+                i_next_plan_super = 0;
+            }
+        }
+    }
+}
+else
+{
+    i_attend_super_action = 0;
+}

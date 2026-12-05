@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float f_time_reinit = 60.0;
+int des_triche_xb26_status = 2;
+int des_SF_a_mettre_a_1[10] = (2530, 2759, 3065, 0, 0, 0, 0, 0, 0, 0);
+int SND_FX_Feedback = 16;
+int i_PLAN_liste_des_SF[31] = (1361, 1368, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int SND_FX_Mode = 8;
+color i_Ambiant2 = 0xFF7A8C9E;
+int des_triche_xb27_status = 2;  // flags 0x06C5
+int SND_FX_Delay = 160;  // flags 0x06C5
+object o_PLAN_liste_des_zones[31] = ("WP_CarteChangeEtage_0-1.gao", "WP_CarteChangeEtage_1-0.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_CarteChangeEtage_0-1.gao = 0x49026C7C; WP_CarteChangeEtage_1-0.gao = 0x49026C81
+int des_numero_de_l_entree = 12;  // flags 0x40A0
+int des_triche_domz_status = 2;
+int des_triche_xb25_status = 2;

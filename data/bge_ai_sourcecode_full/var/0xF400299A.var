@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_wp_porte_ferme = "OBJ_Porte_Combat3_Fermee.gao";  // flags 0x7200; OBJ_Porte_Combat3_Fermee.gao = 0xF400299E
+float des_delai_av_fermeture = 0.20000000298023224;

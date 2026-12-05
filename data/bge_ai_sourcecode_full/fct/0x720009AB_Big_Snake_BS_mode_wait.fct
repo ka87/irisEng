@@ -1,0 +1,97 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_rand;
+int ti_val;
+float tf_coef;
+object to_obj;
+
+to_obj = AI_MainActorGet(1);
+if (to_obj && des_o_commence_sortie)
+{
+    if (!@to_obj COL_Pivot_BVCollide(des_o_commence_sortie))
+    {
+        return;
+    }
+    to_obj = AI_MainActorGet(0);
+    if (!@to_obj COL_Pivot_BVCollide(des_o_commence_sortie))
+    {
+        return;
+    }
+}
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+    OBJ_PosSet(@des_o_start_wp OBJ_PosGet() - cvector(0, 0, 10));
+    COL_StartMatrixSet(OBJ_PosGet());
+    v_hor_sight = @des_o_start_wp OBJ_SightGet();
+    ti_rand = MATH_RandInt(0, 4);
+    ACT_ActionSet(11 + ti_rand);
+    i_mode_phase = 0;
+    f_time_change_mode = TIME_Get();
+}
+i_flag_instant_orient = 1;
+AI_Execute("Big_Snake_BS_exec_S_B");  // Big_Snake_BS_exec_S_B = 0x720009A5
+if (TIME_Elapsed(f_time_change_mode, 1))
+{
+    if (i_mode_phase)
+    {
+        OBJ_PosSet(@des_o_start_wp OBJ_PosGet());
+        i_mode_phase = 0;
+    }
+    if (ACT_ActionFinished())
+    {
+        if (TIME_Elapsed(f_time_anim_sync, 5))
+        {
+            ti_rand = 3;
+            f_time_anim_sync = TIME_Get();
+        }
+        else
+        {
+            ti_rand = MATH_RandInt(0, 4);
+            if (ti_rand == 3)
+            {
+                f_time_anim_sync = TIME_Get();
+            }
+        }
+        if (o_zone_son && @"_PJ_Sally.gao" COL_Pivot_BVCollide(o_zone_son))  // _PJ_Sally.gao = 0x71003F5A
+        {
+            if (ti_rand == 3)
+            {
+                SND_RequestPlay(29, -1);
+            }
+            else
+            {
+                SND_RequestPlay(MATH_RandInt(25, 29), -1);
+            }
+        }
+        else
+        {
+            ti_rand = 0;
+        }
+        ACT_ActionSet(11 + ti_rand);
+    }
+    if (des_SF_start_fight > 0)
+    {
+        ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_start_fight);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_val = 0;
+    }
+    if (ti_val)
+    {
+        AI_TrackCurChange("Big_Snake_BS_mode_cine");  // Big_Snake_BS_mode_cine = 0x7200299D
+    }
+}
+else
+{
+    tf_coef = 1 - (TIME_Get() - f_time_change_mode);
+    i_mode_phase++;
+    if (i_mode_phase == 2)
+    {
+        OBJ_FlagInvisibleSet(0);
+    }
+    OBJ_PosSet(@des_o_start_wp OBJ_PosGet() - cvector(0, 0, 10 * tf_coef));
+}

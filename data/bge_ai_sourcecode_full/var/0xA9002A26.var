@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_start_waypoint = "WP_netSac00.gao";  // flags 0x0A65; WP_netSac00.gao = 0xA90029F7
+float des_time = 8.0;

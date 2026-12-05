@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 13 7 3 1 8 11 4 5 12 9 15 6 14 10 2
+
+private int i_sf_display;
+private int i_perso_id;
+private float f_mjr;
+private object o_raster_gao;
+private int i_ideclaire = -1;
+private int i_BV = -1;
+private int i_BVB = -1;
+private int i_BVT = -1;
+private int i_BVG = -1;
+private vector v_raster_sight;
+private int i_raster_colmap;
+private int i_pause_mode;
+private int i_pause;
+private float f_focal;
+private float f_move_speed;
+
+function track2 = "Cheat_Manager_cm_init";  // Cheat_Manager_cm_init = 0x7100E3A6
+function track3 = "Cheat_Manager_cm_display";  // Cheat_Manager_cm_display = 0x7100F57A

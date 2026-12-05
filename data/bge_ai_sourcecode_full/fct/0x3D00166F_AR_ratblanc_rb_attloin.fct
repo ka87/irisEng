@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+ACT_ActionSet(2);
+tv_temp = OBJ_PosInitGet() - @"_PJ_Sally.gao" OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+if (f_dist_entend < MATH_VecNorm(tv_temp))
+{
+    AI_TrackCurChangeNow("AR_ratblanc_rb_revient");   // AR_ratblanc_rb_revient = 0x3D001671
+}
+if (!@des_o_bv_joue COL_BV_PivotCollide("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    AI_TrackCurChangeNow("AR_ratblanc_rb_revient");
+}

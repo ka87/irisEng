@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 35 model variable(s)
+
+// declaration order: 18 19 30 1 11 22 20 2 31 23 25 21 16 32 7 17 5 8 33 6 9 28 3 13 34 24 15 10 12 29 35 26 27 4 14
+
+private vector v_offset_sight;
+private object o_followed_actor1;  // flags 0x0009
+private object o_gencamera;
+private object o_gencamera_old;
+private vector v_move_old;
+private vector v_cur_sight;
+private object o_actor1_old;
+private vector v_default_sight = cvector(0.0, -0.6, 1.35);
+private int i_force_global_pos;
+private vector v_offset_sight_mario;
+private float f_speed_trans;
+private vector v_offset_screen;  // flags 0x0009
+private int i_must_cut = 1;  // flags 0x0009
+private message m_MSG_in;
+private object o_target_cine;
+private int i_cine_mode;
+private vector v_sfx_vec1;
+private vector v_sfx_vec2;
+private int i_sfx_type;
+private float f_sfx_flo1;
+private float f_sfx_flo2;
+private float f_coeff;
+private float f_coeff2;
+private vector v_global_pos;
+private object o_lockedgen;
+private int i_lockedtotal;
+private int i_cut_to_mario;
+private vector v_last_global_pos;
+private int i_last_cinemode;
+private float f_rot_local_y;  // flags 0x0009
+private float f_time_blend;
+private vector v_cam_banking = cvector(0.0, 0.0, 1.0);
+private float f_speed_trans_z;
+private float f_pc_last_cut_time = 2.0;
+private int i_must_blend_cut;  // flags 0x0003

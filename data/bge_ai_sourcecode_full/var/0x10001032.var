@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 24 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int des_triche_aircraft_status = 1;  // flags 0xC290
+color WTR_water_color = 0x00134D42;  // flags 0x4156
+color WTR_sky_color = 0x00103040;
+int des_SF_a_mettre_a_1[10] = (2169, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xC290
+int i_PLAN_liste_des_SF[31] = (553, 554, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x4156
+float SND_FX_Pourcentage = 0.5;
+float WTR_Tiling = 0.03999999910593033;  // flags 0xC290
+float WTR_Speed = 0.4000000059604645;  // flags 0x42C5
+int SND_FX_Mode = 6;
+color i_Ambiant = 0xFF13334F;  // flags 0xC290
+color i_Ambiant2 = 0xFF246169;  // flags 0x42C5
+int i_disable_throttle_toggle = 1;
+int WTR_activation = 1;  // flags 0xC290
+color WTR_bottom_color = 0x000A151B;  // flags 0x42C5
+float WTR_Waves_Height = 0.07999999821186066;
+object des_perso_qui_centre_la_grill = 1;  // flags 0xC290
+float WTR_Water_Height = -1.5;  // flags 0x42C5
+object o_PLAN_liste_des_zones[31] = ("WP_CartePiece_4.gao", "WP_CartePiece_5.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_CartePiece_4.gao = 0x10002B74; WP_CartePiece_5.gao = 0x10002B76
+int des_numero_de_l_entree = 1;  // flags 0x4156
+int des_triche_aircraft_passenger = 258;  // flags 0x42C5
+float sfx_Fog_near = 1.2000000476837158;
+int des_triche_peyj_status = 2;  // flags 0xC1EA
+float sfx_Fog_far = 5.0;  // flags 0x4156
+float WTR_Wave_dir = 0.20000000298023224;

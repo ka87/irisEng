@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object acteur_a_detecter = "OBJ_Caisse01.gao";  // flags 0x616C; OBJ_Caisse01.gao = 0x2000000A
+object object_a_activer1 = "WP_UltraTag_Arcs_Caisse.gao";  // WP_UltraTag_Arcs_Caisse.gao = 0x02003040

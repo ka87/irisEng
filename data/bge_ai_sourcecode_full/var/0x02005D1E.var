@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object des_o_objet_a_tester = "LD_tournant_detect_alarme.gao";  // flags 0x616C; LD_tournant_detect_alarme.gao = 0x02005D29
+object des_o_acteur_a_flasher[5] = ("PNJ_garde_tournant_00.gao", "PNJ_garde_tournant_01.gao", nobody, nobody, nobody);  // flags 0x7420; PNJ_garde_tournant_00.gao = 0x100060C0; PNJ_garde_tournant_01.gao = 0x100060C5
+int des_capa_a_tester = 256;  // flags 0x6174
+object des_o_perso_localisation = "LD_tournant_Barriere_Alarme.gao";  // flags 0x7369; LD_tournant_Barriere_Alarme.gao = 0x02005D21
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x2065
+int des_puissance = 3;  // flags 0x5320
+float des_f_largeur = 2.950000047683716;

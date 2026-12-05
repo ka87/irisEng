@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_NbObject = 0;
+AI_TrackCurChange("SFX_Disapear2_loop");  // SFX_Disapear2_loop = 0x4902121C

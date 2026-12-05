@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_sight;
+float tf_temp;
+vector tv_pos;
+int ti_bas;
+
+tv_temp = @o_destwp OBJ_PosGet() - OBJ_PosGet();
+tv_temp.z = 0;
+tv_sight = MATH_VecNormalize(tv_temp);
+tf_temp = MATH_VecNorm(tv_temp);
+tv_pos = OBJ_PosGet();
+ti_bas = 0;
+v_speed += v_grav_go * (TIME_GetDt() * 30);
+if (v_speed.z < 0 && v_pos_plat.z > tv_pos.z)
+{
+    ti_bas = 1;
+    v_speed = v_speed_go;
+    tv_temp = OBJ_PosGet();
+    tv_temp.z = v_pos_plat.z;
+    OBJ_PosSet(tv_temp);
+}
+else
+{
+    OBJ_PosSet(OBJ_PosGet() + (v_speed * TIME_GetDt()));
+}
+if (MATH_VecDotProduct(tv_sight, OBJ_SightGet()) < 0)
+{
+    tf_temp = 0;
+}
+if (tf_temp < 0.3 && ti_bas)
+{
+    @o_destwp MSG_Clear();
+    v_speed = v_speed_init;
+    if (o_destwp == des_o_wp1)
+    {
+        v_posok = @des_o_wp1 OBJ_PosGet();
+    }
+    else
+    {
+        v_posok = @des_o_wp2 OBJ_PosGet();
+    }
+    OBJ_PosSet(v_posok);
+    AI_TrackCurChangeNow("AR_toota_AR_attpaf");  // AR_toota_AR_attpaf = 0x3D00168C
+}

@@ -1,0 +1,43 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_wait;
+
+if (i_cpt_petit >= 2)
+{
+    if (OBJ_SqrDistHorz(AI_MainActorGet(0)) > 50)
+    {
+        i_cpt_petit = 0;
+        OBJ_FlagInvisibleSet(0);
+        EVT_Play(0);
+        meta (!EVT_IsStop(0))
+        {
+        }
+        EVT_Play(2);
+        EVT_Stop(2);
+        EVT_Play(1);
+        meta (!EVT_IsStop(1))
+        {
+        }
+    }
+}
+else
+{
+    if (OBJ_SqrDistHorz(AI_MainActorGet(0)) > 50)
+    {
+        i_cpt_petit++;
+        OBJ_FlagInvisibleSet(0);
+        EVT_Play(3);
+        meta (!EVT_IsStop(3))
+        {
+        }
+    }
+}
+MSG_Clear();
+OBJ_FlagInvisibleSet(1);
+if (OBJ_SqrDistHorz(AI_MainActorGet(0)) > 50)
+{
+    ti_wait = MATH_RandInt(2, 5);
+    TIME_Wait(ti_wait);
+}

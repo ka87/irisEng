@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_stop_GFX;
+
+ti_flag_stop_GFX = 0;
+if (@des_snap_actor OBJ_FlagsControlGet() & (4194304 + 2097152 + 131072))
+{
+    ti_flag_stop_GFX = 0;
+}
+else
+{
+    if (@des_snap_actor OBJ_FlagsStatusGet() & 4)
+    {
+        ti_flag_stop_GFX = 0;
+    }
+}
+if (ti_flag_stop_GFX)
+{
+    if (GFX != -1)
+    {
+        GFX_Seti(GFX, 13106, 0);
+        GFX = -1;
+    }
+}

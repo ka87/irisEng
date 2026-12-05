@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+reinit float des_f_delai_fade_out = 0.10000000149011612;
+saveal private float des_f_size = 2.0;  // flags 0x0049
+saveal reinit private object des_o_actor_capa = "DEC_00_01_ecran_clavier_DETECT.gao";  // flags 0x0061; DEC_00_01_ecran_clavier_DETECT.gao = 0xD90071EF
+saveal reinit private int des_halo_mode = 1;  // flags 0x007B
+save reinit float des_f_extraction = 0.20000000298023224;  // flags 0x00B2
+saveal float des_f_freq = 0.800000011920929;  // flags 0x00C8
+saveal reinit color des_c_color_ON_1 = 0x00688CFF;  // flags 0x00EA
+saveal reinit private int des_mode = 2;  // flags 0x00F9
+color des_c_color_ON_2 = 0x0000009F;

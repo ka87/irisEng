@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int type_de_fonctionnement = 1;
+object TAG_WP_extremite_1 = "WP_Tag_Porte3_A.gao";  // flags 0x0BE7; WP_Tag_Porte3_A.gao = 0x83001110
+object TAG_WP_extremite_2 = "WP_Tag_Porte3_B.gao";  // flags 0x0ACA; WP_Tag_Porte3_B.gao = 0x83001111
+object Capa_qui_me_commande1 = "Detect_Portosas3.gao";  // Detect_Portosas3.gao = 0x8300110F
+int ne_touche_pas_aux_colmaps = 1;
+int i_nbr_track_ouverture = 1;

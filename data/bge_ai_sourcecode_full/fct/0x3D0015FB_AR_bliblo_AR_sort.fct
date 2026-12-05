@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+during (0.9)
+{
+    v_offset_pos = MATH_VecBlend(v_offset_pos, cvector(0, 0, 0.5), 8 * TIME_GetDt());
+    OBJ_PosSet(v_pos_base + v_offset_pos);
+}
+AI_TrackCurChangeNow("AR_bliblo_bb_loop");  // AR_bliblo_bb_loop = 0x3D0015F0

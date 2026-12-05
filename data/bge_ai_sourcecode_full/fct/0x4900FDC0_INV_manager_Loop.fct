@@ -1,0 +1,426 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int obj;
+float temp;
+vector v_Pos;
+
+IO_SetControlSubmode(0);
+if (i_MsgWait)
+{
+    i = i_MsgWait;
+    i_MsgWait = 0;
+    if (i_MsgResult == 1)
+    {
+        if (i == 1 || i == 3)
+        {
+            i_CurSlot = i;
+            AI_TrackCurChange("INV_manager_Loop_NewGame");  // INV_manager_Loop_NewGame = 0x5E0069ED
+            return;
+        }
+        else
+        {
+            if (i == 2)
+            {
+                AI_Execute("INV_manager_Perso_DropObject");  // INV_manager_Perso_DropObject = 0x4901C07B
+                return;
+            }
+        }
+    }
+}
+if (fct_Track4)
+{
+    AI_TrackChange(4, fct_Track4);
+    fct_Track4 = 0;
+}
+if (i_Technology == -1)
+{
+    if (IO_ButtonJustPressed(9))
+    {
+        AI_TrackCurChange("INV_manager_Loop_NewGame");  // INV_manager_Loop_NewGame = 0x5E0069ED
+        return;
+    }
+}
+if (i_ForceRefresh)
+{
+    i_ForceRefresh = 0;
+    i_MenuHistNb++;
+    AI_Execute("INV_manager_Select_Back");  // INV_manager_Select_Back = 0x4900FE5F
+}
+if (i_Exit)
+{
+    AI_Execute("INV_manager_INV_Exit");  // INV_manager_INV_Exit = 0x4900FF66
+    return;
+}
+if (IO_ButtonJustPressed(3))
+{
+    if (i_Mode == 4)
+    {
+        SND_Request(7, 128 + 2048);
+        i_CanSel = 0;
+    }
+    else
+    {
+        if (i_Bt[2] == 7)
+        {
+            if (i_MenuHistNb != 1)
+            {
+                SND_Request(7, 128 + 2048);
+            }
+            AI_Execute("INV_manager_Select_Back");  // INV_manager_Select_Back = 0x4900FE5F
+            AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+        }
+        else
+        {
+            SND_Request(1, 128 + 2048);
+        }
+    }
+}
+if (i_CanSel && i_CurCase == 3)
+{
+    if (IO_ButtonJustPressed(1))
+    {
+        i_MenuButton = 1;
+        i_PersoOffset = MATH_Modulo(i_PersoOffset + 1, i_PersoNumber);
+        AI_Execute("INV_manager_Perso_DisplayMenu");  // INV_manager_Perso_DisplayMenu = 0x49018B50
+        return;
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(0))
+        {
+            i_MenuButton = 0;
+            i_PersoOffset = MATH_Modulo(i_PersoOffset + i_PersoNumber - 1, i_PersoNumber);
+            AI_Execute("INV_manager_Perso_DisplayMenu");  // INV_manager_Perso_DisplayMenu = 0x49018B50
+            return;
+        }
+    }
+}
+if (i_Mode == 4 || i_Mode == 6)
+{
+    if (i_SubMode == 0)
+    {
+        if (f_Timer == 1)
+        {
+            i = i_ObjectGivenCase - 7;
+            obj = i_Menu[i_MenuSel];
+            if (@"univers.oin" objet_inventaire[i_SelPerso][obj] == 1)  // univers.oin = 0x71003FF9
+            {
+                OBJ_TextFlagSet(i + 6, 1024);
+            }
+            else
+            {
+                v_Pos = OBJ_TextPosGetMin(i + 6, 1, 1);
+                OBJ_TextDelete(i + 6, 1, -1);
+                OBJ_TextFloatInsert(i + 6, -1, @"univers.oin" objet_inventaire[i_SelPerso][obj] - 1, 0);  // univers.oin = 0x71003FF9
+                OBJ_TextSizeSet(i + 6, 1, -1, cvector(-1, 0, 0));
+                OBJ_TextPosSet(i + 6, 1, -1, v_Pos);
+            }
+            av_ObjectGivenPos[1] = OBJ_TextPivotGet(i + 6);
+            OBJ_TextSet(23, " ");
+            OBJ_TextCharSet(23, 0, OBJ_TextCharGet(i + 6, 0));
+            OBJ_TextSetExt(23, 1441792 + 21, "", av_ObjectGivenPos[1]);
+        }
+        f_Timer = f_Timer - (TIME_GetDt() * 10.0);
+        if (f_Timer < 0)
+        {
+            f_Timer = 0;
+            i_SubMode = 1;
+        }
+        v_Case = ((av_ObjectGivenPos[1] - cvector(0.5, 0.5, 0)) * ((f_Timer * 0.35) + 0.65)) + cvector(0.5, 0.5, 0);
+        OBJ_TextPivotSet(23, v_Case);
+        av_ObjectGivenPos[0] = v_Case;
+    }
+    else
+    {
+        if (i_SubMode == 1)
+        {
+            v_Case = @ao_Case[0] OBJ_PosGet();
+            v_Case += @o_Cursor OBJ_HorizonGet() * 0.085;
+            v_Case = VIEW_3dWorldTo2d(0, v_Case);
+            OBJ_TextPivotSet(23, v_Case);
+            av_ObjectGivenPos[0] = v_Case;
+        }
+        else
+        {
+            f_Timer = f_Timer - (TIME_GetDt() * 10.0);
+            if (f_Timer < 0)
+            {
+                i_NoEffect = 1;
+                AI_Execute("INV_manager_Menu_Object");  // INV_manager_Menu_Object = 0x4900FE26
+                AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+                i_NoEffect = 0;
+                OBJ_TextSet(23, "");
+                i_SubMode = 0;
+                i_Mode = 0;
+            }
+            else
+            {
+                v_Pos = MATH_VecBlend(av_ObjectGivenPos[1], av_ObjectGivenPos[0], f_Timer);
+                OBJ_TextPivotSet(23, v_Pos);
+            }
+            return;
+        }
+    }
+    if (i_Mode == 4)
+    {
+        i = 0;
+        if (i_CanSelJoy)
+        {
+            if (IO_ButtonJustPressed(0))
+            {
+                if (i_Bt[0] != -1)
+                {
+                    i = 1;
+                    SND_Request(6, 128 + 2048);
+                    AI_Execute("INV_manager_Perso_GiveTo");  // INV_manager_Perso_GiveTo = 0x49018B54
+                    if (i_ObjectGivenResult)
+                    {
+                        v_Case = @ao_Case[0] OBJ_PosGet();
+                        v_Case += @ao_Case[i_CurCase] OBJ_HorizonGet() * 0.13;
+                        v_Case = VIEW_3dWorldTo2d(0, v_Case);
+                        av_ObjectGivenPos[1] = v_Case;
+                    }
+                    f_Timer = 1;
+                    i_SubMode = 2;
+                }
+            }
+            else
+            {
+                if (!IO_ButtonJustPressed(3))
+                {
+                    i = 1;
+                    if (!i_NoteLocked)
+                    {
+                        if (-1 != -2)
+                        {
+                            i_NoteCur = -1;
+                            i_NoteModif = 0;
+                            i_NoteLock = 1;
+                            f_NoteTime = 10000;
+                            AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+                        }
+                    }
+                }
+            }
+        }
+        if (!i)
+        {
+            SND_Request(7, 128 + 2048);
+            i_SubMode = 4;
+            f_Timer = 1;
+            if (i_NoteCur == -1)
+            {
+                i_NoteLocked = 0;
+            }
+        }
+    }
+    if (i_Mode == 0 || i_Mode == 6)
+    {
+        if (i_NoteCur == -1)
+        {
+            i_NoteLocked = 0;
+        }
+        if (i_Mode == 6)
+        {
+            i_CurCase = 5;
+            AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+            return;
+        }
+        return;
+    }
+}
+else
+{
+    if (i_CanSel)
+    {
+        if (i_CurCase == 15 || i_CurCase == 14)
+        {
+            if (129 != -2)
+            {
+                i_NoteCur = 129;
+                i_NoteModif = 1;
+                i_NoteLock = 0;
+                f_NoteTime = 0;
+                AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+            }
+            if (!i_NoteLocked)
+            {
+                OBJ_TextFloatInsert(21, -11, (i_MenuFirst / 7) + 1, 0);
+                OBJ_TextFloatInsert(21, -12, ((i_Number - 1) / 7) + 1, 0);
+                OBJ_TextSizeSet(21, 0, -1, cvector(-1, 0, 0));
+            }
+            if (IO_ButtonJustPressed(0))
+            {
+                i_MenuButton = 0;
+                if (i_CurCase == 15)
+                {
+                    SND_Request(0, 128 + 2048);
+                    i_MenuFirst = i_MenuFirst + 7;
+                    i_UpdateMenu = 1;
+                    AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+                    return;
+                }
+                else
+                {
+                    if (i_MenuFirst == 0)
+                    {
+                        SND_Request(7, 128 + 2048);
+                        AI_Execute("INV_manager_Select_Back");  // INV_manager_Select_Back = 0x4900FE5F
+                        AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+                    }
+                    else
+                    {
+                        SND_Request(0, 128 + 2048);
+                        i_MenuFirst = i_MenuFirst - 7;
+                        i_UpdateMenu = 1;
+                    }
+                    AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+                    return;
+                }
+            }
+        }
+        else
+        {
+            if (i_CurCase < 3)
+            {
+                if (i_Bt[0] != -1)
+                {
+                    temp = i_PersoId[MATH_Modulo(i_CurCase + i_PersoOffset, i_PersoNumber)];
+                    if (temp == 10 || temp == 9)
+                    {
+                        temp = 148;
+                    }
+                    else
+                    {
+                        temp = 130;
+                    }
+                    if (temp != -2)
+                    {
+                        i_NoteCur = temp;
+                        i_NoteModif = 0;
+                        i_NoteLock = 0;
+                        f_NoteTime = 0;
+                        AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+                    }
+                }
+                if (IO_ButtonJustPressed(0))
+                {
+                    SND_Request(6, 128 + 2048);
+                    AI_Execute("INV_manager_Perso_Select");  // INV_manager_Perso_Select = 0x49018B52
+                    return;
+                }
+                if (i_Bt[1] != -1)
+                {
+                    if (IO_ButtonJustPressed(1))
+                    {
+                        ai_MenuHist[i_MenuHistNb] = -1;
+                        i_MenuHistNb++;
+                        i_SelObject = i_SelPerso + 1000;
+                        @o_CurObject OBJ_Move(cvector(0, 0, 1));
+                        AI_Execute("INV_manager_Object_Init");  // INV_manager_Object_Init = 0x490188A7
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                if (i_CurCase == 3)
+                {
+                    if (131 != -2)
+                    {
+                        i_NoteCur = 131;
+                        i_NoteModif = 0;
+                        i_NoteLock = 0;
+                        f_NoteTime = 0;
+                        AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+                    }
+                }
+                else
+                {
+                    if (i_CurCase < 7)
+                    {
+                        if (i_Bt[0] != -1)
+                        {
+                            if (i_CurCase + 42 != -2)
+                            {
+                                i_NoteCur = i_CurCase + 42;
+                                i_NoteModif = 0;
+                                i_NoteLock = 0;
+                                f_NoteTime = 0;
+                                AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+                            }
+                            if (IO_ButtonJustPressed(0))
+                            {
+                                SND_Request(6, 128 + 2048);
+                                i_MenuButton = 0;
+                                AI_Execute("INV_manager_Select_Menu_Main");  // INV_manager_Select_Menu_Main = 0x4900FDD1
+                                AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+                                if (i_UpdateMenu)
+                                {
+                                    AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+                                }
+                                return;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        i_MenuSel = i_CurCase + i_MenuFirst - 7;
+                        if (i_MenuSel < i_Number)
+                        {
+                            i_MenuButton = -1;
+                            if (i_Bt[0] != -1 && IO_ButtonJustPressed(0))
+                            {
+                                i_MenuButton = 0;
+                                i_MenuAction = i_Bt[0];
+                            }
+                            else
+                            {
+                                if (i_Bt[1] != -1 && IO_ButtonJustPressed(1))
+                                {
+                                    i_MenuButton = 1;
+                                    i_MenuAction = i_Bt[1];
+                                }
+                                else
+                                {
+                                    if (IO_ButtonJustPressed(11))
+                                    {
+                                        i_MenuButton = 11;
+                                        i_MenuAction = -1;
+                                    }
+                                }
+                            }
+                            if (i_MenuButton != -1)
+                            {
+                                SND_Request(6, 128 + 2048);
+                                AI_Execute(fct_Menu);
+                                AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+                                if (i_UpdateMenu)
+                                {
+                                    AI_Execute("INV_manager_Update_Menu");  // INV_manager_Update_Menu = 0x4900FDD3
+                                }
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (-1 != -2)
+        {
+            i_NoteCur = -1;
+            i_NoteModif = 0;
+            i_NoteLock = 0;
+            f_NoteTime = 0;
+            AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+        }
+    }
+}
+AI_Execute(fct_MoveCursor);
+AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD

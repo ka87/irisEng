@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int type_de_fonctionnement = 1;
+optim int SF_qui_me_commande = 2168;
+object Capa_qui_me_commande1 = "LD_OBJ_Asc_D1S5_lvl0_WP.gao";  // LD_OBJ_Asc_D1S5_lvl0_WP.gao = 0xD9005565
+object o_BV_test_separation = "OBJ_1_5_Asc_porte_ZON.gao";  // OBJ_1_5_Asc_porte_ZON.gao = 0xD90059FC

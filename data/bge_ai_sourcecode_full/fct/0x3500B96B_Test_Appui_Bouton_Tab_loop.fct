@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (IO_ButtonPressed(des_i_bouton_teste))
+{
+    f_temps_ecoule += TIME_GetDt();
+    if (f_temps_ecoule >= des_f_temps_appui)
+    {
+        @des_o_acteur_capa OBJ_CapaSet(des_i_capa_VRAI, des_i_capa_FAUX);
+    }
+}
+else
+{
+    @des_o_acteur_capa OBJ_CapaSet(des_i_capa_FAUX, des_i_capa_VRAI);
+    f_temps_ecoule = 0;
+}

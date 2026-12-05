@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+f_dest_speed = 60;
+f_inertie_speed = 2;
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(256, 0);  // GST_Board_panel.gao = 0x6C00AD97
+tv_temp = @o_aircraft OBJ_PosGet() - OBJ_PosGet();
+if (MATH_VecNorm(tv_temp) < f_dist_aircraft_debut)
+{
+    AI_TrackCurChangeNow("depaneuse_dp_donnegrapin");  // depaneuse_dp_donnegrapin = 0x3D0021B6
+}
+if (COL_BVObjectObject(o_end_wp))
+{
+    AI_TrackCurChangeNow("depaneuse_dp_toaircraftreel");  // depaneuse_dp_toaircraftreel = 0x3D0021B4
+}
+if (COL_BVObjectObject(o_next_wp))
+{
+    OBJ_BankingGeneralSet(-OBJ_SightGet(), OBJ_BankingGet());
+    o_next_wp = WAY_NetNextWP(des_o_net, o_next_wp, 3, 0);
+    OBJ_BankingGeneralSet(-OBJ_SightGet(), OBJ_BankingGet());
+}
+v_destpos = @o_next_wp OBJ_PosGet();

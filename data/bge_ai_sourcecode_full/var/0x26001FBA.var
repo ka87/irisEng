@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+// declaration order: 8 11 5 6 9 14 1 3 10 15 2 7 4 12 13
+
+float f_size_current;
+float f_size_target = 8.0;
+float f_size_coef = 2.0;
+float f_transparency_coef;
+float f_transparancy_speed = 1.0;
+float f_transparancy_no_more_col = 0.8500000238418579;
+int i_after;
+int i_nbr_of_paffed;
+float f_force_du_coup;
+object a_qui_est_deja_paffed[50];
+float old_factor;
+color old_color;
+float f_time_paf;
+int i_paf_flag = 1;  // flags 0x0002
+int halo = -1;
+
+function track2 = "SFX_Sally_SA_Ano_circle_init";  // SFX_Sally_SA_Ano_circle_init = 0x26001FC1

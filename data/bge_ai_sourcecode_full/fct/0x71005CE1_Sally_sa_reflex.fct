@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_gmatid;
+float tf_float;
+vector tv_pos;
+message tm_msg;
+object to_obj;
+vector tv_speed;
+int ti_object;
+int ti_GFX_spark;
+int ti_loop;
+object to_perso;
+float tf_angle;
+
+if (@"univers.oin" Perso_ID_status[8] != old_sally_status)  // univers.oin = 0x71003FF9
+{
+    old_sally_status = @"univers.oin" Perso_ID_status[8];  // univers.oin = 0x71003FF9
+    AI_TrackChange(2, "Sally_sa_init_select_mode");  // Sally_sa_init_select_mode = 0x7100AED2
+    returntrack;
+}
+AI_Execute("Sally_sa_reflex_exec_chaque_trame");  // Sally_sa_reflex_exec_chaque_trame = 0x2600304A
+if (COL_GMAT_FlagsGet(128) & 0x80000000)
+{
+    tf_float = COL_GMAT_SlideGet(128) * 100.0;
+    tv_pos = COL_CollidedPointGet(128) + cvector(0, 0, 1.0);
+    ti_gmatid = MATH_Modulo(COL_GMAT_IDGet(128), 100);
+    if (ti_gmatid == 38)
+    {
+        ti_gmatid = 24;
+    }
+    else
+    {
+        ti_gmatid = 0;
+    }
+    tm_msg.msg_id = 37;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = 0;
+    tm_msg.msg_int1 = COL_GMAT_SoundGet(128) + ti_gmatid;
+    tm_msg.msg_int2 = 1;
+    tm_msg.msg_vec1 = COL_NormalGet(128);
+    tm_msg.msg_vec2 = tv_pos;
+    tm_msg.msg_float1 = tf_float;
+    tm_msg.msg_float2 = 1000.0;
+    @"_PJ_Sally.gao" MSG_Send(tm_msg);  // _PJ_Sally.gao = 0x71003F5A
+}
+i_fight_on_old = i_fight_on;
+if (i_Fight_list_nbr || i_Fight_dymmy)
+{
+    AI_Execute("Sally_sa_exec_fight_on");  // Sally_sa_exec_fight_on = 0x260029CC
+}
+else
+{
+    if (i_fight_on)
+    {
+        i_fight_on = 0;
+        i_shield_on = 0;
+        OBJ_Me().des_object1 = 0;
+        o_fight_look_and_cam = 0;
+        i_SFX_Ano = 0;
+    }
+}
+AI_Execute("Sally_sa_exec_message_read");  // Sally_sa_exec_message_read = 0x6C003848
+if (i_message)
+{
+    AI_Execute("Sally_sa_exec_message_select_action");  // Sally_sa_exec_message_select_action = 0x9E00049A
+}
+AI_Execute("Sally_sa_exec_update_shield_energie");  // Sally_sa_exec_update_shield_energie = 0x9E00075D
+AI_Execute("Sally_sa_exec_expressionkitselector_main");  // Sally_sa_exec_expressionkitselector_main = 0x26000787
+AI_Execute("Sally_sa_exec_expressionkitselector_visage");  // Sally_sa_exec_expressionkitselector_visage = 0x7100B928
+AI_Execute("Sally_sa_exec_expressionkitselector_blink");  // Sally_sa_exec_expressionkitselector_blink = 0x7100B73E

@@ -1,0 +1,105 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_bone;
+int i_FM_des_flags;
+object to_tete;
+int i;
+
+if (2652 > 0)
+{
+    i_FM_des_flags = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2652);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_FM_des_flags = 0;
+}
+if (!i_FM_des_flags)
+{
+    if (o_checkpoint_bas)
+    {
+        @o_checkpoint_bas OBJ_FlagInactiveSet(1);
+        f_first_wait = 3.5;
+    }
+    return;
+}
+else
+{
+    if (o_texte_daijo)
+    {
+        if (2652 > 0)
+        {
+            i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2652);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            i = 0;
+        }
+        if (i)
+        {
+            @o_texte_daijo OBJ_FlagInactiveSet(0);
+        }
+    }
+    if (o_musique_fight)
+    {
+        if (2652 > 0)
+        {
+            i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2652);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            i = 0;
+        }
+        if (i && !i_play_sound)
+        {
+            if (f_first_wait)
+            {
+                TIME_Wait(2.5);
+                f_first_wait = 1.0;
+            }
+            i_play_sound = 1;
+            @o_musique_fight SND_MdFPlay(-1);
+        }
+    }
+}
+TIME_Wait(f_first_wait);
+if (o_vala)
+{
+    i_net = WAY_NetFill(o_vala, 0, o_net[0]);
+}
+if (o_pag)
+{
+    @o_pag OBJ_PagFlagSet(0, 4);
+}
+GRID_Tag(OBJ_PosGet(), 2, 64);
+COL_SwapToSpecific(1);
+if (i_accessoir && !i_first_socle)
+{
+    COL_ColMapActivationSet(0, -1);
+    COL_ColSetActivationSet(0, -1);
+    f_dest_morph = 5.0;
+    meta (!OBJ_CapaTest(256))
+    {
+    }
+}
+COL_ColMapActivationSet(-1, 0);
+COL_ColSetActivationSet(-1, 0);
+f_morph = 1.0;
+f_dest_morph = 1.0;
+to_bone = ANI_CanalObjectGet(0);
+if (to_bone)
+{
+    @to_bone OBJ_MorphProgSet(0, 1.0);
+}
+if (o_faisceau)
+{
+    @o_faisceau OBJ_MorphProgSet(0, 0.0);
+}
+SND_RequestPlayRandomFreq(6, -1.0, 0.949999988, 1.04999995);
+i_FM_des_flags = OBJ_Me().des_flags;
+OBJ_Me().des_flags = i_FM_des_flags;
+i_fight_on = 0;
+OBJ_CapaSet(0, 256);
+COL_CrossableSet(1 + 2 + 64, 0);
+AI_TrackCurChangeNow("Monstroplante_socle_mp_reflex");  // Monstroplante_socle_mp_reflex = 0x3D0028F9

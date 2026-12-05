@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+float tf_dt;
+
+if (!i_ok_cb)
+{
+    if (f_duree_blend)
+    {
+        tf_dt = TIME_GetDt();
+        f_duree_blend = MATH_FloatMax(f_duree_blend - tf_dt, 0);
+        OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), @o_snap_on OBJ_PosGet(), f_vitesse_blend * tf_dt));
+        OBJ_BankingGeneralSet(MATH_VecBlend(OBJ_SightGet(), @o_snap_on OBJ_SightGet(), f_vitesse_blend * tf_dt), MATH_VecBlend(OBJ_BankingGet(), @o_snap_on OBJ_BankingGet(), f_vitesse_blend * tf_dt));
+    }
+    else
+    {
+        OBJ_PosSet(@o_snap_on OBJ_PosGet());
+        OBJ_BankingGeneralSet(@o_snap_on OBJ_SightGet(), @o_snap_on OBJ_BankingGet());
+    }
+}
+if (@o_perso OBJ_FlagsStatusGet() & 4 || !(@o_perso OBJ_FlagsStatusGet() & 2))
+{
+    OBJ_FlagInvisibleSet(1);
+}
+else
+{
+    OBJ_FlagInvisibleSet(0);
+}
+if (MSG_GetCount())
+{
+    if (i_ok_cb)
+    {
+        AI_CBDel(o_perso, 0, "Foule_caisses_fc_AfterBlend");  // Foule_caisses_fc_AfterBlend = 0x26001494
+    }
+    tm_msg = MSG_Get();
+    o_perso = tm_msg.msg_sender;
+    f_duree_blend = tm_msg.msg_float1;
+    f_vitesse_blend = tm_msg.msg_float2;
+    i_bones_id = tm_msg.msg_int1;
+    if (i_bones_id != -1)
+    {
+        o_snap_on = @o_perso ANI_CanalObjectGet(i_bones_id);
+    }
+    else
+    {
+        o_snap_on = o_perso;
+    }
+    if (@o_perso OBJ_FlagsIdentityTest(2))
+    {
+        i_ok_cb = 1;
+    }
+    else
+    {
+        i_ok_cb = 0;
+    }
+    if (i_ok_cb)
+    {
+        AI_CBAdd(o_perso, 0, "Foule_caisses_fc_AfterBlend");
+    }
+}
+if (i_bones_id == -1 && @o_perso OBJ_CustomBitsTest(256) || OBJ_CustomBitsTest(256))
+{
+    if (i_ok_cb)
+    {
+        AI_CBDel(o_perso, 0, "Foule_caisses_fc_AfterBlend");
+    }
+    OBJ_Destroy();
+}

@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+
+tf_coef = 0;
+if (!i_cine)
+{
+    if (des_f_time0 == 0.0)
+    {
+        tf_coef = 1.0;
+    }
+    else
+    {
+        tf_coef = (TIME_Get() - f_time) / des_f_time0;
+    }
+    @des_o_jauge OBJ_Reinit(0);
+    @des_o_jauge OBJ_RotateLocalZ(-(tf_coef * 3.141593));  // gold's constant; pi rounded, not the nearest float
+    @des_o_haut_phare OBJ_MorphFactorSet(0, 1.0);
+}
+tf_coef = MATH_FloatBlend(1.0, 2.0, tf_coef);
+@des_o_haut_phare OBJ_MorphProgSet(0, tf_coef);
+if ((!i_cine || OBJ_CapaTest(256)) && (i_cine || TIME_Elapsed(f_time, des_f_time0)))
+{
+    OBJ_CapaSet(0, 32768);
+    f_time = TIME_Get();
+    AI_TrackCurChangeNow("sfx_bouclier_phare_sbp_apparition0");  // sfx_bouclier_phare_sbp_apparition0 = 0x3D002D62
+}
+else
+{
+    return;
+}

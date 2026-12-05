@@ -1,0 +1,99 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_paf_inerte;
+int ti_i;
+int local_int_8;   // the pool needs this slot; its name is not recoverable
+float tf_dot_product;
+vector tv_me_to_sender;
+vector tv_pos;
+object to_sender;
+
+SND_RequestPlay(5 + MATH_RandInt(0, 2), -1.0);
+to_sender = m_msg.msg_sender;
+if (@to_sender AI_IsModel("<0x26002A2C>"))
+{
+    return;
+}
+ti_paf_inerte = m_msg.msg_int1 & 7;
+if (!i_flag_oeil_protected && @to_sender AI_IsModel("<0x9E001C0B>"))
+{
+    if (i_flag_ignore_frisbee)
+    {
+        return;
+    }
+    tv_pos = @o_torse OBJ_PosGet();
+    tv_pos += @o_torse OBJ_BankingGet() * 1.25;
+    tv_pos += @o_torse OBJ_SightGet() * 0.5;
+    if (i_flag_en_haut)
+    {
+        i_flag_paf_oeil = 1;
+    }
+    else
+    {
+        tv_me_to_sender = @to_sender OBJ_PosGet() - OBJ_PosGet();
+        if (@to_sender OBJ_PosGet().z > 2 && MATH_VecDotProduct(tv_me_to_sender, OBJ_SightGet()) > 0)
+        {
+            i_flag_paf_oeil = 1;
+        }
+    }
+    if (i_flag_paf_oeil)
+    {
+        if (i_nb_hit == 8 - 2)
+        {
+            i_flag_ignore_frisbee = 1;
+        }
+        f_time_paf_oeil = TIME_Get();
+        @to_sender OBJ_CapaSet(256, 0);
+        v_flash_pos = @to_sender OBJ_PosGet() - @o_camera OBJ_SightGet();
+        f_flash_delay = 0.3;
+        c_flash_color = 0xFFF68BF0;
+        AI_Execute("Faucheur_Faucheur_exec_GFX_Flash");  // Faucheur_Faucheur_exec_GFX_Flash = 0x720048F1
+        return;
+    }
+}
+if (i_flag_en_haut)
+{
+    return;
+}
+if (ti_paf_inerte > 2)
+{
+    v_paf_dir = m_msg.msg_vec1;
+    MATH_VecSetNormalize(v_paf_dir);
+    if (!i_flag_bide_protected)
+    {
+        i_flag_paf_bide = 1;
+        f_time_paf = TIME_Get();
+        if (TIME_Elapsed(f_time_grogne, 1.0))
+        {
+            f_time_grogne = f_time_paf;
+            SND_RequestPlayRandomFreq(7, -1.0, 0.95, 1.05);
+        }
+        AI_Execute("Faucheur_Faucheur_exec_gen_materia");  // Faucheur_Faucheur_exec_gen_materia = 0x720060E2
+        if (i_current_mode != 11)
+        {
+            DYN_SpeedSetVector(v_paf_dir * (ti_paf_inerte * 2.0 + 3.0));
+        }
+    }
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        if (GFX_Halo[ti_i] == -1)
+        {
+            f_time_halo[ti_i] = TIME_Get();
+            GFX_Halo[ti_i] = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo[ti_i], 4, 1);
+            GFX_MaterialSet(GFX_Halo[ti_i], "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(GFX_Halo[ti_i], 21002, 0);
+            GFX_Setf(GFX_Halo[ti_i], 21003, 5);
+            GFX_Seti(GFX_Halo[ti_i], 21104, 5);
+            GFX_Setf(GFX_Halo[ti_i], 21000, 0.2);
+            GFX_Setf(GFX_Halo[ti_i], 21006, 0.02);
+            tv_pos = @to_sender BV_RandomPosGet(0) - @o_torse OBJ_PosGet();
+            v_halo_dir[ti_i] = @o_torse MATH_VecGlobalToLocal(tv_pos);
+            v_halo_dir[ti_i].z = MATH_RandFloat(-0.1, 0.1);
+            MATH_VecSetNormalize(v_halo_dir[ti_i]);
+            break;
+        }
+    }
+}

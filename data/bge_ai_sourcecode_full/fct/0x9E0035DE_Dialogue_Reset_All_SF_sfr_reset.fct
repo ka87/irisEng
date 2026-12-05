@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+
+ti_sf = 0;
+while (ti_sf < 30)
+{
+    if (des_ai_SF_to_reset[ti_sf] > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_ai_SF_to_reset[ti_sf]);  // univers.oin = 0x71003FF9
+    }
+    ti_sf++;
+}
+OBJ_FlagsControlSet(0x200000 | 0x400000, 0);

@@ -1,0 +1,255 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_canal_index;
+int ti_val;
+float tf_dot_product;
+vector tv_pos;
+vector tv_temp;
+object to_obj;
+
+DBG_direct_fly = 0;
+DBG_direct_crash = 0;
+DBG_direct_flotte = 0;
+DBG_direct_accoste = 0;
+DBG_direct_ride = 0;
+if (des_SF_desactivation > 0)
+{
+    ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_desactivation);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_i = 0;
+}
+if (ti_i)
+{
+    OBJ_Destroy();
+}
+@des_bouclier OBJ_FlagInvisibleSet(1);
+@des_bouclier COL_ColMapActivationSet(0, -1);
+@des_interieur COL_ColMapActivationSet(0, -1);
+if (des_SF_dans_l_eau > 0)
+{
+    DBG_direct_flotte = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_dans_l_eau);  // univers.oin = 0x71003FF9
+}
+else
+{
+    DBG_direct_flotte = 0;
+}
+if (des_SF_acces_possible > 0)
+{
+    DBG_direct_accoste = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_acces_possible);  // univers.oin = 0x71003FF9
+}
+else
+{
+    DBG_direct_accoste = 0;
+}
+if (des_inside_ES && @des_inside_ES OBJ_CapaTest(256))
+{
+    DBG_direct_accoste = 1;
+}
+if (des_SF_decollage > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_decollage);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+{
+    if (!ti_val)
+    {
+        OBJ_FlagInvisibleSet(1);
+        OBJ_FlagInactiveSet(1);
+        returntrack;
+    }
+}
+if (ti_val)
+{
+    OBJ_FlagInvisibleSet(0);
+}
+for (ti_i = 0; ti_i < 10; ti_i++)
+{
+    if (des_gardes[ti_i])
+    {
+        i_nb_gardes++;
+    }
+    else
+    {
+        break;
+    }
+}
+f_zoom = 125.0;
+des_base_speed = 5.0;
+des_f_pieds_grav = -25.0 * f_zoom;
+OBJ_FlagsIdentitySet(32768, 0);
+OBJ_FlagsTypeSet(2, 0);
+BV_MinSet(cvector(-4.0 * f_zoom, -4.0 * f_zoom, -2.5 * f_zoom));
+BV_MaxSet(cvector(4.0 * f_zoom, 4.0 * f_zoom, 2 * f_zoom));
+o_bouclier = ANI_CanalObjectGet(1);
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    if (ti_i == 0)
+    {
+        ti_canal_index = 0;
+    }
+    else
+    {
+        if (ti_i == 1)
+        {
+            ti_canal_index = 1;
+        }
+        else
+        {
+            if (ti_i == 2)
+            {
+                ti_canal_index = 3;
+            }
+            else
+            {
+                ti_canal_index = 2;
+            }
+        }
+    }
+    to_obj = ANI_CanalObjectGet(3 + (4 * ti_canal_index));
+    @to_obj OBJ_PosSet(@to_obj OBJ_PosGet());
+    ao_attaches[ti_i] = ANI_CanalObjectGet(4 + (4 * ti_canal_index));
+    @ao_attaches[ti_i] OBJ_PosSet(@ao_attaches[ti_i] OBJ_PosGet());
+    ao_genous[ti_i] = ANI_CanalObjectGet(5 + (4 * ti_canal_index));
+    @ao_genous[ti_i] OBJ_PosSet(@ao_genous[ti_i] OBJ_PosGet());
+    @ao_attaches[ti_i] OBJ_HierarchySet(to_obj);
+    @ao_genous[ti_i] OBJ_HierarchySet(ao_attaches[ti_i]);
+    to_obj = ANI_CanalObjectGet(6 + (4 * ti_canal_index));
+    @to_obj OBJ_PosSet(@to_obj OBJ_PosGet());
+    @to_obj OBJ_HierarchySet(ao_genous[ti_i]);
+    ao_attaches_COL[ti_i] = @des_attache_COL OBJ_Duplicate(@ao_genous[ti_i] OBJ_PosGet());
+    @ao_attaches_COL[ti_i] BV_MinSet(cvector(-2.5 * f_zoom, -2.5 * f_zoom, -2.5 * f_zoom));
+    @ao_attaches_COL[ti_i] BV_MaxSet(cvector(2.5 * f_zoom, 2.5 * f_zoom, 2 * f_zoom));
+    @ao_attaches_COL[ti_i] COL_PrioritySet(0);
+    @ao_attaches_COL[ti_i] OBJ_FlagsIdentitySet(32768, 0);
+    @ao_attaches_COL[ti_i] OBJ_FlagsTypeSet(2 + 8, 0);
+    @ao_attaches_COL[ti_i] OBJ_PosSet(@ao_attaches[ti_i] OBJ_PosGet());
+    @ao_attaches_COL[ti_i] OBJ_BankingGeneralSet(@ao_attaches[ti_i] OBJ_SightGet(), @ao_attaches[ti_i] OBJ_BankingGet());
+    @des_pieds[ti_i] OBJ_FlagsIdentitySet(32768, 0);
+    @des_pieds[ti_i] OBJ_FlagsTypeSet(2 + 8, 0);
+    @des_pieds[ti_i] COL_PrioritySet(0);
+}
+to_obj = ANI_CanalObjectGet(0);
+@to_obj OBJ_HierarchyReset();
+@to_obj OBJ_PosSet(OBJ_PosGet());
+@to_obj OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+@to_obj OBJ_RotateLocalZ(0.785398);   // gold's constant; pi/4 rounded, not the nearest float
+@to_obj OBJ_HierarchySet(OBJ_Me());
+OBJ_ZoomSet(f_zoom);
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    if (ti_i == 0)
+    {
+        ti_canal_index = 0;
+    }
+    else
+    {
+        if (ti_i == 1)
+        {
+            ti_canal_index = 1;
+        }
+        else
+        {
+            if (ti_i == 2)
+            {
+                ti_canal_index = 3;
+            }
+            else
+            {
+                ti_canal_index = 2;
+            }
+        }
+    }
+    to_obj = ANI_CanalObjectGet(6 + (4 * ti_canal_index));
+    f_segment_1_length = MATH_VecNorm(@to_obj OBJ_PosGet() - @ao_genous[ti_i] OBJ_PosGet());
+    f_segment_2_length = MATH_VecNorm(@ao_attaches[ti_i] OBJ_PosGet() - @ao_genous[ti_i] OBJ_PosGet());
+    f_max_dist = f_segment_1_length + f_segment_2_length;
+    f_max_dist *= 0.95;
+    f_sqr_max_dist = f_max_dist * f_max_dist;
+    @des_pieds[ti_i] DYN_On();
+    @des_pieds[ti_i] DYN_FlagsSet(4 + 32768 + 16777216, 0);
+    @des_pieds[ti_i] DYN_GravitySet(des_f_pieds_grav * OBJ_BankingGet());
+    @des_pieds[ti_i] BV_MinSet(cvector(-f_zoom * 2, -f_zoom * 2, -f_zoom));
+    @des_pieds[ti_i] BV_MaxSet(cvector(f_zoom * 2, f_zoom * 2, f_zoom * 2));
+    av_init_axes[ti_i] = MATH_VecGlobalToLocal(@ao_attaches[ti_i] OBJ_BankingGet());
+    tv_pos = @to_obj OBJ_PosGet();
+    f_base_Z_offset = MATH_VecDotProduct(@ao_genous[ti_i] OBJ_PosGet() - tv_pos, OBJ_BankingGet());
+    @des_pieds[ti_i] OBJ_PosSet(tv_pos);
+    av_ground_normal[ti_i] = cvector(0, 0, 1);
+    @des_pieds[ti_i] COL_SwapToSpecific(0);
+    @des_pieds[ti_i] COL_ZoneFlagSet(0, 8, 0);
+    @des_pieds[ti_i] COL_ZoneSizeSet(0, cvector(10.0, 10.0, 10.0));
+    @des_pieds[ti_i] COL_ZonePosSet(0, cvector(0.0, 0.0, -10.0));
+}
+f_sqr_min_dist = 2 * f_zoom;
+f_sqr_min_dist *= f_sqr_min_dist;
+to_obj = AI_MainActorGet(0);
+if (!to_obj)
+{
+    to_obj = OBJ_Me();
+}
+n_net = @des_wp_of_net WAY_NetOfObj();
+n_flying_net = @des_wp_of_flying_net WAY_NetOfObj();
+o_current_wp = des_wp_of_net;
+o_next_wp = WAY_NetNextWP(n_net, o_current_wp, 0, 0);
+OBJ_BankingGeneralSet(@o_next_wp OBJ_PosGet() - @o_current_wp OBJ_PosGet(), cvector(0, 0, 1));
+tv_pos = @des_wp_of_net OBJ_PosGet();
+tv_pos.z += 200.0;
+OBJ_PosSet(tv_pos);
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    ai_pied_status[ti_i] = 1;
+    av_axes[ti_i] = MATH_VecLocalToGlobal(av_init_axes[ti_i]);
+    tv_temp = @ao_attaches[ti_i] OBJ_PosGet();
+    tv_temp += av_axes[ti_i] * f_segment_2_length;
+    to_obj = @des_pieds[ti_i] COL_RayObject_Dist(tv_temp, cvector(0.0, 0.0, -1.0), 1000.0, -1, 0, 0, 1);
+    tv_pos = COL_RayObject_PosGet();
+    DBG_RenderVector(tv_temp, tv_pos - tv_temp, 16777215);
+    @des_pieds[ti_i] OBJ_PosSet(tv_pos);
+    @des_pieds[ti_i] COL_StartMatrixSet(tv_pos);
+    @des_pieds[ti_i] OBJ_BankingSet(-COL_RayObject_NormalGet());
+    @des_pieds[ti_i] DYN_SpeedSetVector(cvector(0.0, 0.0, -10.0));
+    @des_pieds[ti_i] DYN_TractionSet(cvector(0, 0, 0));
+    v_ground_pos += tv_pos;
+}
+v_ground_pos /= 4;
+tv_pos = @des_wp_of_net OBJ_PosGet();
+tv_pos.z = v_ground_pos.z + (f_base_Z_offset * 0.5);
+OBJ_PosSet(tv_pos);
+COL_StartMatrixSet(tv_pos);
+DYN_On();
+DYN_FlagsSet(4 + 32768 + 16777216, 0);
+DYN_FrictionSet(6);
+COL_PrioritySet(0);
+if (DBG_direct_ride)
+{
+    i_flag_manual_walk = 1;
+    to_obj = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+    @to_obj OBJ_FlagInvisibleSet(1);
+    @to_obj OBJ_FlagInactiveSet(1);
+    to_obj = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+    @to_obj OBJ_FlagInvisibleSet(1);
+    @to_obj OBJ_FlagInactiveSet(1);
+    @"_PJ_Sally.gao" OBJ_FlagInactiveSet(1);  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" OBJ_FlagInvisibleSet(1);  // _PJ_Sally.gao = 0x71003F5A
+}
+o_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+o_aircraft = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+f_bouclier_Z_offset = MATH_VecDotProduct(OBJ_PosGet() - @o_bouclier OBJ_PosGet(), OBJ_BankingGet());
+if (DBG_direct_flotte)
+{
+    AI_TrackCurChangeNow("Arac_Walking_AW_Mode_Flotte");   // Arac_Walking_AW_Mode_Flotte = 0x72005A04
+}
+else
+{
+    AI_CBAdd(OBJ_Me(), 2, "Arac_Walking_AW_Mode_Walk");   // Arac_Walking_AW_Mode_Walk = 0x720044AF
+    AI_TrackCurChange("Arac_Walking_AW_reflex");   // Arac_Walking_AW_reflex = 0x72005A6B
+}

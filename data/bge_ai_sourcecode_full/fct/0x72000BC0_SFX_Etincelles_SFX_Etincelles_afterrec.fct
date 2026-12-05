@@ -1,0 +1,40 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_aleatoire;
+
+if (GFX_spark != -1)
+{
+    if (!MATH_VecNull(des_v_pos_alea_min))
+    {
+        tv_aleatoire = MATH_VecLocalToGlobal(cvector(MATH_RandFloat(-des_v_pos_alea_min.x, des_v_pos_alea_min.x), MATH_RandFloat(-des_v_pos_alea_min.y, des_v_pos_alea_min.y), MATH_RandFloat(-des_v_pos_alea_min.z, des_v_pos_alea_min.z)));
+    }
+    else
+    {
+        tv_aleatoire = cvector(0, 0, 0);
+    }
+    GFX_Setv(GFX_spark, 9200, @o_object_pos OBJ_PosGet() + tv_aleatoire);
+    if (!des_axe)
+    {
+        GFX_Setv(GFX_spark, 9201, @o_object_pos OBJ_HorizonGet() * des_sens);
+    }
+    else
+    {
+        if (des_axe == 1)
+        {
+            GFX_Setv(GFX_spark, 9201, @o_object_pos OBJ_SightGet() * des_sens);
+        }
+        else
+        {
+            if (des_axe == 2)
+            {
+                GFX_Setv(GFX_spark, 9201, @o_object_pos OBJ_BankingGet() * des_sens);
+            }
+        }
+    }
+    if (GFX_Halo != -1)
+    {
+        GFX_Setv(GFX_Halo, 21200, OBJ_PosGet() + tv_aleatoire);
+    }
+}

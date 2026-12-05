@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 39 model variable(s)
+
+// declaration order: 36 17 7 1 2 13 31 8 9 32 3 37 24 11 12 4 22 19 23 18 35 14 38 15 29 20 33 5 10 16 21 25 30 26 28 34 6 27 39
+
+private object o_request_cible;  // flags 0x0009
+private vector v_request_axis;  // flags 0x0009
+private float f_request_dist;  // flags 0x0009
+private float f_request_z;  // flags 0x0009
+private vector v_request_tgt;  // flags 0x0009
+private float f_request_blend_tgtposXY;  // flags 0x0009
+private float f_request_blend_tgtposZ;  // flags 0x0009
+private float f_request_blend_dist;  // flags 0x0009
+private float f_request_blend_z;  // flags 0x0009
+private int i_request_cut;  // flags 0x0009
+private float f_request_hauteur_cible;  // flags 0x0009
+private int i_disable;
+private int i_request_ray_tgt = 1;  // flags 0x0009
+private object o_plugto;
+private int i_can_assign = 1;
+private vector v_request_pos_tgt;  // flags 0x0009
+private int f_request_big_blend;
+private int f_request_big_blend_until_rea;
+private vector v_request_force_sight;
+private vector v_request_cut_axis;
+private vector v_request_pos_cible;
+private vector v_joy_1;
+private vector v_wantedpos_tgt;  // flags 0x0009
+private vector v_curpos_tgt;  // flags 0x0009
+private vector v_curaxis;  // flags 0x0009
+private float f_curdist;  // flags 0x0009
+private float f_cur_z;  // flags 0x0009
+private object o_last_mur_courant;  // flags 0x0009
+private float f_add_z_pente;  // flags 0x0009
+private object o_last_fight;
+private float f_time_chg_tgt;
+private int i_was_cine;
+private int i_was_look;
+private vector v_gencam_axis;
+private float f_gencam_dist;
+private float f_gencam_z_pos;
+private vector v_gencam_tgtpos;
+private int i_gencam_notestray;
+private float f_last_z_aircraft;
+
+function track0 = "camera_new_cn_init";  // camera_new_cn_init = 0x3D002F8E

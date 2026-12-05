@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!@"univers.oin" i_NbMails || (@"univers.oin" ai_Mail[0] & 0x10000))  // univers.oin = 0x71003FF9
+{
+    if (i_MailBlinkEffect != -1)
+    {
+        OBJ_TextEffectDel(i_MailBlinkEffect);
+        i_MailBlinkEffect = -1;
+    }
+}
+else
+{
+    if (i_MailBlinkEffect == -1)
+    {
+        i_MailBlinkEffect = OBJ_TextEffectAdd(2, 3, 0, -1);
+        OBJ_TextEffectSeti(i_MailBlinkEffect, 0, 1);
+        OBJ_TextEffectSeti(i_MailBlinkEffect, 200, 0xFF4F4F4F);
+        OBJ_TextEffectSeti(i_MailBlinkEffect, 201, -1);
+        OBJ_TextEffectSetf(i_MailBlinkEffect, 250, 0.5);
+    }
+}

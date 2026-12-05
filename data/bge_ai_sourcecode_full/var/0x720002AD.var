@@ -1,0 +1,179 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 168 model variable(s)
+
+// declaration order: 114 100 115 57 76 101 38 20 128 65 158 136 21 129 58 88 66 102 122 22 103 67 49 30 77 130 78 146 11 50 68 23 31 137 39 123 116 1 89 69 40 59 41 32 147 104 105 90 159 51 148 131 106 138 60 107 91 42 43 52 53 92 160 161 162 149 2 3 150 108 117 44 4 139 132 79 80 70 81 5 140 12 109 33 141 34 6 151 124 13 142 24 7 110 61 25 82 118 93 94 143 152 153 62 154 8 163 144 26 71 125 83 14 164 35 84 27 45 165 36 63 15 166 119 72 95 133 16 120 46 28 126 111 47 96 73 17 54 134 18 97 19 74 48 55 29 145 85 155 86 135 156 157 56 9 10 75 127 98 167 168 64 87 112 121 113 37 99
+
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;
+float des_f_fight_distance = 5.0;  // flags 0x0008
+object des_o_BV_zone;  // flags 0x0008
+object des_o_BV_detection;  // flags 0x0008
+object des_o_WP_fuite;  // flags 0x0008
+network n_net;
+float des_toupie_glisse;  // flags 0x0008
+private int des_resistance;  // flags 0x0009
+private int nbr_de_cran = 6;
+float des_f_degat_roulade = 20.0;
+float des_f_degat_baffe = 20.0;
+float des_f_degat_explosion = 20.0;
+float des_f_degat_rouge = 20.0;  // flags 0x0008
+int des_i_FM_max = 1;  // flags 0x0008
+object des_o_Object;  // flags 0x0008
+int des_object_pos;  // flags 0x0002
+int des_SF_death;  // flags 0x0008
+int des_SF_ramassable;  // flags 0x0008
+int des_SF_drop_if[4];  // flags 0x0008
+float des_f_clignoting_delay = 5.0;  // flags 0x0008
+float des_f_dist_super_action = 10.0;  // flags 0x0008
+int des_SF_reprogrammation;  // flags 0x000A
+object des_o_PlanCamSur;
+int des_i_PlanCamSur_SF;
+object acteur_musique_fight = "GST_Fight_Manager.gao";  // flags 0x0008; GST_Fight_Manager.gao = 0x9E002FFA
+int i_cine_fin_fight_id;  // flags 0x0002
+private message m_msg;
+private object o_mon_ennemi;  // flags 0x0009
+private object o_collision;  // flags 0x0009
+private object o_paf_flash_effect;  // flags 0x0009
+private object o_seen_object;  // flags 0x0009
+private object o_head;  // flags 0x0009
+private object o_body;  // flags 0x0009
+private object o_interieur;
+private object o_verin_1;
+private object o_verin_2;
+private vector v_horizontal_sight;  // flags 0x0009
+private vector v_head_sight;  // flags 0x0009
+private vector v_me_to_enemy;  // flags 0x0009
+private vector v_collision_reaction;  // flags 0x0009
+private float f_distance_me_to_my_enemy;  // flags 0x0009
+private float f_time;  // flags 0x0009
+private float f_time_ray;  // flags 0x0009
+private float f_time_change_mode;  // flags 0x0009
+private float f_time_vulnerable;  // flags 0x0009
+private float f_time_last_paf;  // flags 0x0009
+private float f_head_morph_progression;  // flags 0x0009
+private float f_head_morph_prog_speed;
+private float f_head_morph_prog_target;
+private float f_head_rotation_speed;  // flags 0x0009
+private float f_time_paf_electrique;  // flags 0x0009
+private float f_time_Peyj_vala;  // flags 0x0009
+private float f_time_flash;  // flags 0x0009
+private float f_dilatation = 0.5;  // flags 0x0009
+private float f_head_Z;
+private float f_time_reprog;
+private float f_delai_reprog;
+private float f_sight_blend_speed;
+private float f_time_ground_col;
+private int i_current_mode = -1;  // flags 0x0009
+private int i_last_mode = -1;
+private int i_me_in_zone;  // flags 0x0009
+private int i_enemy_in_zone;  // flags 0x0009
+private int i_flag_wait_for_fight;  // flags 0x0009
+private int i_flag_reset;
+private int i_flag_in_FM;
+private int i_flag_fade;  // flags 0x0009
+private int i_flag_dangereux;
+private int i_flag_force_invulnerable;
+private int i_flag_je_me_suis_battu;
+private int i_enemy_index = -1;  // flags 0x0009
+private int i_flag_paf_electrique;
+private int i_flag_special_reset;  // flags 0x0009
+private int i_flag_immobile;
+private int i_flag_friend;
+private int i_flag_mort_electrique;
+private int i_flag_etincelles;
+private int i_flag_speech_done;
+private int i_flag_explosion_instantanee;
+private int i_flag_force_mode_paf;
+private float f_fight_force_du_coup;
+private float f_Energie_courante = 20.0;
+private float f_Energie_max = 20.0;
+private float f_Shield_courant;
+private int i_sound_rebond_instance = -1;
+private int i_sound_rotation_instance = -1;
+private int i_sound_coup_instance = -1;
+private int i_sound_roule_instance = -1;
+private int i_sound_before_explosion = -1;
+private int i_flag_play_rebound;
+private int i_flag_play_collision;
+private float f_time_play_collision;
+private float f_time_play_rebound;
+private float f_time_play_pet;
+private float f_delay_pet;
+private float f_sound_rotation_freq;
+private float f_sound_roulade_freq;
+private float f_sound_roulade_volume;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_grav_rotation_speed;
+private int GFX_spark = -1;
+private int GFX_Halo = -1;
+private vector v_halo_offset;
+private float f_Z_ground;
+private vector v_normale_sol = cvector(0.0, 0.0, 1.0);
+private object o_ombre;
+private float f_rotation_speed;
+private float f_rotation_angle;
+private float f_rotation_dec_angle;
+private float f_rotation_dec_delay;
+private float f_rotation_dec_time;
+private float f_rotation_dec_speed;
+private float f_rotation_dec_angle_compl;
+private int i_flag_rotation;
+private int i_flag_last_turn;
+private float f_rotation_sens;
+private int GFX_Particules = -1;
+private int i_next_action = -1;
+private int i_next_waypoint_num;
+private object ao_waypoint_tab[10];
+private int i_flag_super_action_Sally;
+private float f_angle_halo;
+private int i_flag_object_was_invisible;
+private int GFX_Halo_Object = -1;
+private int i_flag_freq_set;
+private int i_flag_projection;
+private float f_sin;
+private object o_me;
+private int i_disable_matrix;  // flags 0x0003
+private int i_FM_id;
+private int i_prio_AI;  // flags 0x0009
+private float f_time_explose;
+
+function track0 = "XB24_g1_XB24_g1_tagoff";  // XB24_g1_XB24_g1_tagoff = 0x720002F0
+function track2 = "XB24_g1_XB24_g1_init";  // XB24_g1_XB24_g1_init = 0x720002AB
+function track4 = "XB24_g1_XB24_g1_tagon";  // XB24_g1_XB24_g1_tagon = 0x720002EF

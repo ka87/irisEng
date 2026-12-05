@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+for (ti_i = 0; ti_i < 5; ti_i++)
+{
+    i_annuler[ti_i] = 0;
+}
+AI_TrackCurChange("Zone_CompanionNetwork_nz_set");  // Zone_CompanionNetwork_nz_set = 0x6C005D7B

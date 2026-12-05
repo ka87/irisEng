@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!(OBJ_CapaGet() & 1))
+{
+    return;
+}
+f_Timer += f_speed * TIME_GetDt();
+AI_Execute("cine_perletransformation_params");  // cine_perletransformation_params = 0x49021E55

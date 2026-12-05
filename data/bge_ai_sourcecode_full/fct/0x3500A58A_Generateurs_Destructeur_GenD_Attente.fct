@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_colmap_destroyed;
+
+if (i_current_mode != 0)
+{
+    i_current_mode = 0;
+}
+if (ARR_GlobalIntFlagTest(des_i_SpFlag))
+{
+    COL_ColMapActivationSet(0, -1);
+    if (o_colmap_destroyed)
+    {
+        to_colmap_destroyed = @o_colmap_destroyed OBJ_Duplicate(OBJ_PosGet());
+    }
+    AI_TrackCurChangeNow("Generateurs_Destructeur_GenD_Destruction");  // Generateurs_Destructeur_GenD_Destruction = 0x3500A592
+}

@@ -1,0 +1,97 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_bit;
+
+if (des_i_object == 2)
+{
+    OBJ_DrawMaskSet(8, 0);
+}
+f_time_start = TIME_Get();
+if (des_generer_un_magnet)
+{
+    AI_Execute("get_object_go_exec_gene_magnet");  // get_object_go_exec_gene_magnet = 0x7100C4E5
+}
+t_time_spark = TIME_Get();
+t_delay_spark = MATH_RandFloat(0.4, 0.8);
+des_f_dist_target = 1.2 * 1.2;
+if (des_f_dist_action)
+{
+    des_f_dist_target = des_f_dist_action * des_f_dist_action;
+}
+OBJ_CustomBitsSet(0, -1);
+TIME_Wait(0.1);
+if (i_use_event_on_reset)
+{
+    i_force_use = 1;
+}
+if (des_i_object == 28)
+{
+    des_halo_extrude_axe = 2;
+    des_halo_number = 1;
+    des_halo_angle = 0.0;
+    des_halo_radius = 0.2;
+    des_halo_extrude = 10.0;
+    des_halo_couleur = 4235424;
+    des_v_halo_offset = cvector(0, 0, 0.05);
+}
+if (des_halo)
+{
+    GFX_Halo = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo, 4, 1);
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo, 21002, 0);
+}
+AI_Execute("get_object_go_get_i_bit");  // get_object_go_get_i_bit = 0x7100BF3A
+if (i_bit && des_i_choix == 1)
+{
+    if (des_extra_magnet)
+    {
+        @des_extra_magnet OBJ_Destroy();
+    }
+    if (des_i_object == 2)
+    {
+        OBJ_DrawMaskSet(0, 8);
+        AI_TrackCurChange("get_object_go_SFX");  // get_object_go_SFX = 0x26003D8C
+    }
+    else
+    {
+        OBJ_FlagInvisibleSet(1);
+        AI_TrackCurStop();
+    }
+    returntrack;
+}
+if (!i_bit && des_i_choix == 2)
+{
+    if (des_extra_magnet)
+    {
+        @des_extra_magnet OBJ_Destroy();
+    }
+    if (des_destroy_after_put)
+    {
+        OBJ_Destroy();
+    }
+    if (des_i_object == 2)
+    {
+        OBJ_DrawMaskSet(8, 0);
+        AI_TrackCurChange("get_object_go_SFX");
+    }
+    else
+    {
+        OBJ_FlagInvisibleSet(0);
+        AI_TrackCurStop();
+    }
+    returntrack;
+}
+else
+{
+    if (i_bit)
+    {
+        AI_TrackCurChange("get_object_go_absent");  // get_object_go_absent = 0x7100BF38
+    }
+    else
+    {
+        AI_TrackCurChange("get_object_go_present");  // get_object_go_present = 0x7100BF39
+    }
+}

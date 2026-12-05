@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+int ti_indice;
+int ti_SF;
+
+if (i_actif)
+{
+    if (des_o_actor_who_allow_it && !@des_o_actor_who_allow_it OBJ_CapaTest(256))
+    {
+        i_actif = 0;
+        return;
+    }
+    if (TIME_Elapsed(f_time_flash, des_f_flash_time * des_i_flash_nb))
+    {
+        f_time_flash = TIME_Get();
+    }
+    if (OBJ_CapaTest(256))
+    {
+        OBJ_CapaSet(0, 256);
+        if (o_acteur_capa)
+        {
+            @o_acteur_capa OBJ_CapaSet(0, i_capa_a_changer);
+        }
+    }
+    else
+    {
+        OBJ_CapaSet(256, 0);
+        if (o_acteur_capa)
+        {
+            @o_acteur_capa OBJ_CapaSet(i_capa_a_changer, 0);
+        }
+    }
+    if (des_o_ascenseur)
+    {
+        tm_msg.msg_id = 51;
+        tm_msg.msg_int1 = des_i_etage;
+        @des_o_ascenseur MSG_Send(tm_msg);
+    }
+    i_actif = 0;
+}
+if (des_f_time_on && f_time_actif && TIME_Elapsed(f_time_actif, des_f_time_on))
+{
+    if (OBJ_CapaTest(256))
+    {
+        OBJ_CapaSet(0, 256);
+        if (o_acteur_capa)
+        {
+            @o_acteur_capa OBJ_CapaSet(0, i_capa_a_changer);
+        }
+    }
+    else
+    {
+        OBJ_CapaSet(256, 0);
+        if (o_acteur_capa)
+        {
+            @o_acteur_capa OBJ_CapaSet(i_capa_a_changer, 0);
+        }
+    }
+    f_time_actif = 0;
+}
+if ((OBJ_CapaTest(256) && !des_i_on) || (!OBJ_CapaTest(256) && des_i_on))
+{
+    if (des_SF_on_off > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_SF_on_off);  // univers.oin = 0x71003FF9
+    }
+}
+else
+{
+    if (des_SF_on_off > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_SF_on_off);  // univers.oin = 0x71003FF9
+    }
+}

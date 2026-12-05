@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 4 1 2 3 5
+
+network n_traptrap_safe_point;
+network n_traptrap_loup_wait;
+private object o_perso_loup;
+private object o_perso_cochon[20];
+private int i_nbr_de_cochon;

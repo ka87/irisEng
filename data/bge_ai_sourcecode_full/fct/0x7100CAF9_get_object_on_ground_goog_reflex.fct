@@ -1,0 +1,183 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+object to_obj;
+object to_txt;
+color tc_color;
+float tf_coef;
+
+if (GFX_Halo != -1)
+{
+    f_angle_halo += TIME_GetDt() * 3.141593;  // gold's constant; pi rounded, not the nearest float
+    if (f_angle_halo >= 6.283185)  // gold's constant; 2*pi rounded, not the nearest float
+    {
+        f_angle_halo -= 6.283185;  // gold's 2*pi
+    }
+    tf_coef = MATH_Sin(f_angle_halo);
+    tf_coef = MATH_AbsFloat(tf_coef);
+    tc_color = COLOR_Blend(0, des_halo_couleur, tf_coef);
+    GFX_Seti(GFX_Halo, 21101, tc_color);
+    GFX_Setf(GFX_Halo, 21000, des_halo_radius);
+    GFX_Seti(GFX_Halo, 21104, des_halo_number);
+    GFX_Setf(GFX_Halo, 21004, des_halo_extrude * (0.1 + (0.9 * tf_coef)));
+    GFX_Setv(GFX_Halo, 21200, OBJ_PosGet() + MATH_VecLocalToGlobal(des_v_halo_offset));
+    if (!des_halo_extrude_axe)
+    {
+        GFX_Setv(GFX_Halo, 21201, des_halo_extrude_sens * OBJ_HorizonGet());
+    }
+    else
+    {
+        if (des_halo_extrude_axe == 1)
+        {
+            GFX_Setv(GFX_Halo, 21201, des_halo_extrude_sens * OBJ_SightGet());
+        }
+        else
+        {
+            if (des_halo_extrude_axe == 2)
+            {
+                GFX_Setv(GFX_Halo, 21201, des_halo_extrude_sens * OBJ_BankingGet());
+            }
+        }
+    }
+}
+i_reflex_prio_contextuel = 0;
+tm_msg = MSG_Get();
+while (tm_msg.msg_id)
+{
+    if (tm_msg.msg_id == 10)
+    {
+        i_reflex_prio_contextuel = tm_msg.msg_float1;
+    }
+    else
+    {
+        if (tm_msg.msg_id == 37)
+        {
+            if (Indice_de_lobjet >= 0 && tm_msg.msg_sender == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+            {
+                if (Indice_de_lobjet >= 1100)
+                {
+                    @"univers.oin" mdisk_possessionflags |= 1 << (Indice_de_lobjet - 1100);  // univers.oin = 0x71003FF9
+                    @"univers.oin" Perso_ID_equipement[8][0] = 27;  // univers.oin = 0x71003FF9
+                    @"univers.oin" objet_valeur1[27] = Indice_de_lobjet - 1100;  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    if (!(@"univers.oin" objet_status[Indice_de_lobjet] & 4194304) || !@"univers.oin" objet_inventaire[8][Indice_de_lobjet])  // univers.oin = 0x71003FF9
+                    {
+                        if (@"univers.oin" objet_inventaire[8][Indice_de_lobjet] < 99)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" objet_inventaire[8][Indice_de_lobjet]++;  // univers.oin = 0x71003FF9
+                        }
+                    }
+                    if (1100 + Indice_de_lobjet > 0)
+                    {
+                        local_int_44 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1100 + Indice_de_lobjet);  // univers.oin = 0x71003FF9
+                    }
+                    else
+                    {
+                        local_int_44 = 0;
+                    }
+                    if (local_int_44)
+                    {
+                        to_obj = "GST_Board_panel.gao";  // GST_Board_panel.gao = 0x6C00AD97
+                        local_int_44 = @"univers.oin" objet_status[Indice_de_lobjet] & 117440512;  // univers.oin = 0x71003FF9
+                        local_int_44 >>= 24;
+                        if (local_int_44 != 7)
+                        {
+                            if (@"univers.oin" objet_status[Indice_de_lobjet] & 65535 & (1 << 8))  // univers.oin = 0x71003FF9
+                            {
+                                @"univers.oin" Perso_ID_equipement[8][local_int_44] = Indice_de_lobjet;  // univers.oin = 0x71003FF9
+                                @"GST_Global.gao" i_Perso_ID_a_checker |= 1 << 8;  // GST_Global.gao = 0x710047BC
+                            }
+                        }
+                        if (Indice_de_lobjet == 28 && 8 < 9 || (Indice_de_lobjet == 14 && 8 >= 9))
+                        {
+                            @"univers.oin" Perso_ID_Energie_courante[8] += 20 * 49;  // univers.oin = 0x71003FF9
+                            if (8 < 9)
+                            {
+                                @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][28] * (@"univers.oin" objet_valeur1[28] - 1000);  // univers.oin = 0x71003FF9
+                                if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+                                {
+                                    @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+                                }
+                            }
+                            else
+                            {
+                                @"univers.oin" Perso_ID_Energie_max[8] = 2 + @"univers.oin" objet_inventaire[8][14] * (@"univers.oin" objet_valeur1[14] - 1000);  // univers.oin = 0x71003FF9
+                                if (@"univers.oin" Perso_ID_Energie_courante[8] > @"univers.oin" Perso_ID_Energie_max[8])  // univers.oin = 0x71003FF9
+                                {
+                                    @"univers.oin" Perso_ID_Energie_courante[8] = @"univers.oin" Perso_ID_Energie_max[8];  // univers.oin = 0x71003FF9
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!@"GST_AffichageTexte.gao" i_affiche)  // GST_AffichageTexte.gao = 0x7100E7AC
+                {
+                    tm_msg.msg_id = 30;
+                    tm_msg.msg_sender = OBJ_Me();
+                    tm_msg.msg_int1 = 0;
+                    tm_msg.msg_int2 = 0;
+                    tm_msg.msg_float1 = 2.0;
+                    tm_msg.msg_float2 = Indice_de_lobjet;
+                    tm_msg.msg_vec1 = cvector(0, 0, 0);
+                    tm_msg.msg_vec2 = cvector(0, 0, 0);
+                    tm_msg.msg_gao = 0;
+                    @"GST_AffichageTexte.gao" message_a_traiter = tm_msg;  // GST_AffichageTexte.gao = 0x7100E7AC
+                    @"GST_AffichageTexte.gao" i_encart = 2;  // GST_AffichageTexte.gao = 0x7100E7AC
+                    @"GST_AffichageTexte.gao" i_Sound_ID = -1;  // GST_AffichageTexte.gao = 0x7100E7AC
+                    @"GST_AffichageTexte.gao" prio_message_a_traiter = 2;  // GST_AffichageTexte.gao = 0x7100E7AC
+                }
+            }
+            if (SF_objet_deja_recupere)
+            {
+                if (SF_objet_deja_recupere > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], SF_objet_deja_recupere);  // univers.oin = 0x71003FF9
+                }
+            }
+            if (SF_objet_recuperable)
+            {
+                if (GFX_Halo != -1)
+                {
+                    GFX_Del(GFX_Halo);
+                    GFX_Halo = -1;
+                }
+                OBJ_Destroy();
+            }
+            if (i_nbr_dobjets)
+            {
+                i_nbr_dobjets--;
+                if (!i_nbr_dobjets)
+                {
+                    if (GFX_Halo != -1)
+                    {
+                        GFX_Del(GFX_Halo);
+                        GFX_Halo = -1;
+                    }
+                    OBJ_Destroy();
+                }
+            }
+        }
+    }
+    tm_msg = MSG_Get();
+}
+if (i_plus_de_place && TIME_Elapsed(f_time_place, 5))
+{
+    i_plus_de_place = 0;
+    if (@"univers.oin" Perso_ID_Companion != -1)  // univers.oin = 0x71003FF9
+    {
+        to_txt = @"GST_Global.gao" o_actor_texte[@"univers.oin" Perso_ID_Companion];  // GST_Global.gao = 0x710047BC; univers.oin = 0x71003FF9
+        local_message_44.msg_id = 30;
+        local_message_44.msg_int1 = 70;
+        local_message_44.msg_int2 = 0;
+        local_message_44.msg_float1 = 2;
+        local_message_44.msg_vec1 = cvector(0, 0, 0);
+        local_message_44.msg_vec2 = cvector(0, 0, 0);
+        local_message_44.msg_sender = 0;
+        local_message_44.msg_gao = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+        @to_txt MSG_Send(local_message_44);
+    }
+}

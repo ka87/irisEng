@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_focale = 1.600000023841858;  // flags 0x7372
+object des_o_actor_detected = "_PJ_Sally.gao";  // flags 0x7571; _PJ_Sally.gao = 0x71003F5A
+int des_i_mode = 1;  // flags 0x632D
+int des_i_control_Z = 1;  // flags 0x7265
+int des_ai_special_flags[5] = (12185, 0, 0, 0, 0);  // flags 0x6172
+object des_o_actor_followed = "_PJ_Sally.gao";  // flags 0x2063; _PJ_Sally.gao = 0x71003F5A
+int des_i_user_ctrl = 1;  // flags 0x7466
+int des_i_user_cut = 1;

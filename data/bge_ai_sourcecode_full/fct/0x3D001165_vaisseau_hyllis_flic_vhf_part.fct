@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_go;
+vector tv_temp;
+vector tv_temp1;
+
+tv_pos_go = OBJ_PosGet() + cvector(0, 0, 100);
+v_pos_togo = MATH_VecBlendRotate(v_pos_togo, tv_pos_go, 4 * TIME_GetDt());
+tv_temp = v_pos_togo - OBJ_PosGet();
+tv_temp1 = DYN_SpeedGetVector();
+f_speed = MATH_FloatBlend(f_speed, MATH_VecNorm(tv_temp), 10 * TIME_GetDt());
+MATH_VecSetNorm(tv_temp, f_speed);
+DYN_SpeedSetVector(tv_temp);
+if (TIME_Elapsed(f_time_vu, 5))
+{
+    AI_TrackCurChangeNow("vaisseau_hyllis_flic_vhf_init");  // vaisseau_hyllis_flic_vhf_init = 0x3D000FF8
+}

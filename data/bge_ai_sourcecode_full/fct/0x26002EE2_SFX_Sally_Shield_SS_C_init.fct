@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_CBAdd(OBJ_Me(), 0, "SFX_Sally_Shield_SS_BDisplay");  // SFX_Sally_Shield_SS_BDisplay = 0x2600217B
+AI_CBAdd(OBJ_Me(), 1, "SFX_Sally_Shield_SS_ADisplay");  // SFX_Sally_Shield_SS_ADisplay = 0x2600217C
+AI_TrackCurChangeNow("SFX_Sally_Shield_SS_C_Wait");  // SFX_Sally_Shield_SS_C_Wait = 0x26002183

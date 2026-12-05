@@ -1,0 +1,78 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int ok;
+object to_obj;
+object to_act;
+int vis;
+float dist;
+
+if (des_f_distcut)
+{
+    to_obj = VIEW_GetObject(0);
+    dist = MATH_VecNorm(@to_obj OBJ_PosGet() - OBJ_PosGet());
+    if (des_f_distcut < dist)
+    {
+        i_cptact++;
+    }
+}
+i = 0;
+while (i < 20)
+{
+    to_obj = des_ao_portes[i];
+    if (!to_obj)
+    {
+        break;
+    }
+    if (@to_obj OBJ_FlagsControlGet() & 2097152)
+    {
+        vis = 0;
+    }
+    else
+    {
+        vis = 1;
+    }
+    if (vis && !@to_obj VIEW_Culled(0))
+    {
+        to_act = @"GST_Global.gao" o_cur_activator;  // GST_Global.gao = 0x710047BC
+        if (!to_act || to_act == OBJ_Me())
+        {
+            return;
+        }
+        j = 0;
+        while (i < 20)
+        {
+            if (!@to_act g_object_4[j])
+            {
+                break;
+            }
+            if (@to_act g_object_4[j] == to_obj)
+            {
+                return;
+            }
+            j++;
+        }
+        j = 0;
+        while (i < 20)
+        {
+            if (!@to_act g_object_58[j])
+            {
+                break;
+            }
+            if (@to_act g_object_58[j] == to_obj)
+            {
+                return;
+            }
+            j++;
+        }
+    }
+    i++;
+}
+if (!i)
+{
+    return;
+}
+i_cptact++;

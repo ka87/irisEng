@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_movewp;  // flags 0xFCFC
+int ai_canaux[40] = (1, 2, 3, 4, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0xFCFC
+int des_i_skeleton = 1;  // flags 0xFCFC
+float des_f_inertie = 0.4000000059604645;  // flags 0xFCFC
+object des_o_followed = "OBJ_cable3_target_WP.gao";  // flags 0xFCFC; OBJ_cable3_target_WP.gao = 0xC100121A
+int des_i_numbones = 6;

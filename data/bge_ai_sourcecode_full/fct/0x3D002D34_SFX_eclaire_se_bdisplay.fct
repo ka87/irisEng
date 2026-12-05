@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_view;
+
+to_view = VIEW_GetObject(0);
+OBJ_BankingGeneralSet(OBJ_SightGet(), -(@to_view OBJ_SightGet()));
+old_factor = LIGHT_RLIFactorGet();
+old_color = LIGHT_RLIDestColorGet();
+if (i_meurt)
+{
+    LIGHT_RLIFactorSet(1);
+    LIGHT_RLIDestColorSet(COLOR_Blend(0, 0xFFFFFFFF, f_transparency_coef));
+}

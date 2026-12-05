@@ -1,0 +1,167 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_orient;
+vector tv_vct;
+vector tv_sight;
+message tm_msg;
+object to_gao;
+
+if (i_current_mode != 1)
+{
+    i_current_mode = 1;
+    DYN_GravitySet(cvector(0, 0, -20) * 0.5);
+    DYN_FrictionVectorSet(cvector(2.0, 2.0, 0.0));
+}
+if (TIME_Elapsed(f_time_attaque, f_delai_attaque))
+{
+    f_time_attaque = TIME_Get();
+    i_attaquer = 1;
+}
+if (!i_attaquer)
+{
+    local_int_54 = o_me.des_flags;
+    local_int_54 &= ~1073741824;
+    local_int_54 |= 0;
+    o_me.des_flags = local_int_54;
+    i_flag_on_ground = 1;
+    ACT_ActionSet(0);
+    ti_orient = 1;
+}
+else
+{
+    if (!@o_mon_NMI OBJ_CapaTest(512))
+    {
+        if (COL_ObjectGet(128) != o_mon_NMI && OBJ_SqrDistHorz(o_mon_NMI) > 2.25)
+        {
+            i_flag_on_ground = 1;
+            ACT_ActionSet(1);
+            ti_orient = 1;
+        }
+        else
+        {
+            local_int_54 = o_me.des_flags;
+            local_int_54 &= ~0;
+            local_int_54 |= 1073741824;
+            o_me.des_flags = local_int_54;
+            f_time_debut_baffe = TIME_Get();
+            i_paf_sally = 0;
+            SND_RequestPlayRandomFreq(0, -1.0, 0.95, 1.05);
+            SND_RequestPlayRandomFreq(1, -1.0, 0.95, 1.05);
+            ACT_ActionSet(2);
+            meta (!ACT_ActionFinished())
+            {
+                ti_orient = 0;
+                tv_vct = cvector(0, 0, 0);
+                if (TIME_Elapsed(f_time_debut_baffe, 0.1) && !TIME_Elapsed(f_time_debut_baffe, 0.6))
+                {
+                    if (GFX_Halo == -1)
+                    {
+                        GFX_Halo = GFX_Add(21);
+                        GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 29);  // SFX_light&smoke.gao = 0x62000F8F
+                        GFX_FlagSet(GFX_Halo, 4, 1);
+                        GFX_Setf(GFX_Halo, 21002, 0.5);
+                        GFX_Seti(GFX_Halo, 21103, 1);
+                        GFX_Seti(GFX_Halo, 21101, 2853391);
+                        GFX_Setf(GFX_Halo, 21005, 0.2);
+                        GFX_Seti(GFX_Halo, 21100, 16);
+                    }
+                    f_halo_size = MATH_FloatBlend(f_halo_size, 1.0, 5.0 * TIME_GetDt());
+                    GFX_Setf(GFX_Halo, 21000, f_halo_size);
+                }
+                else
+                {
+                    f_halo_size = MATH_FloatBlend(f_halo_size, 0, 10.0 * TIME_GetDt());
+                    GFX_Setf(GFX_Halo, 21000, f_halo_size);
+                }
+                to_gao = ANI_CanalObjectGet(2);
+                GFX_Setv(GFX_Halo, 21200, @to_gao OBJ_PosGet());
+                if (!TIME_Elapsed(f_time_debut_baffe, 0.3))
+                {
+                    tv_vct = @o_mon_NMI OBJ_PosGet() - OBJ_PosGet();
+                    tv_vct.z = 0;
+                    if (!MATH_VecNullEpsilon(tv_vct))
+                    {
+                        tv_vct = MATH_VecNormalize(tv_vct);
+                    }
+                    else
+                    {
+                        tv_vct = OBJ_SightGet();
+                    }
+                    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_vct, 12 * TIME_GetDt()), cvector(0, 0, 1));
+                    ti_orient = 1;
+                }
+                if (ACT_ActionItemGet() == 1 && !i_paf_sally)
+                {
+                    if (COL_ZDE_ZDECollide(o_mon_NMI, 6, 1))
+                    {
+                        i_paf_sally = 1;
+                        tv_vct = @o_mon_NMI OBJ_PosGet() - OBJ_PosGet();
+                        tm_msg.msg_id = 37;
+                        tm_msg.msg_sender = OBJ_Me();
+                        tm_msg.msg_gao = 0;
+                        tm_msg.msg_int1 = 4;
+                        tm_msg.msg_int2 = 0;
+                        tm_msg.msg_vec1 = tv_vct;
+                        tm_msg.msg_vec2 = OBJ_PosGet();
+                        tm_msg.msg_float1 = 20;
+                        tm_msg.msg_float2 = 1000;
+                        @o_mon_NMI MSG_Send(tm_msg);
+                        to_gao = ANI_CanalObjectGet(2);
+                        spark = GFX_Add(9);
+                        GFX_FlagSet(spark, 0, 1);
+                        GFX_FlagSet(spark, 2, 1);
+                        GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+                        GFX_Setf(spark, 9000, 3.141593);  // gold's constant; pi rounded, not the nearest float
+                        GFX_Setf(spark, 9001, 2);
+                        GFX_Setf(spark, 9002, 10);
+                        GFX_Setf(spark, 9003, 0.94);
+                        GFX_Setf(spark, 9004, 10);
+                        GFX_Setf(spark, 9005, 0.5);
+                        GFX_Setf(spark, 9006, 0.95);
+                        GFX_Setf(spark, 9007, 4);
+                        GFX_Setf(spark, 9008, 0.005);
+                        GFX_Seti(spark, 9100, 40);
+                        GFX_Seti(spark, 9102, 8);
+                        GFX_Setv(spark, 9200, @to_gao OBJ_PosGet());
+                        GFX_Setv(spark, 9201, OBJ_SightGet());
+                        GFX_Setv(spark, 9202, cvector(0, 0, 0));
+                        GFX_Seti(spark, 9101, 2853391);
+                        GFX_Setf(spark, 9009, 0.2);
+                        GFX_Setf(spark, 9010, 0.4);
+                    }
+                }
+            }
+            i_attaquer = 0;
+            f_time_attaque = TIME_Get();
+        }
+    }
+    else
+    {
+        ti_orient = 1;
+        ACT_ActionSet(0);
+    }
+}
+f_halo_size = MATH_FloatBlend(f_halo_size, 0, 10.0 * TIME_GetDt());
+if (f_halo_size > 0.1)
+{
+    GFX_Setf(GFX_Halo, 21000, f_halo_size);
+    to_gao = ANI_CanalObjectGet(2);
+    GFX_Setv(GFX_Halo, 21200, @to_gao OBJ_PosGet());
+}
+else
+{
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+}
+if (ti_orient)
+{
+    tv_sight = @o_mon_NMI OBJ_PosGet() - OBJ_PosGet();
+    MATH_VecSetHorzNormalize(tv_sight);
+    tv_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_sight, 6.0 * TIME_GetDt());
+    OBJ_BankingGeneralSet(tv_sight, cvector(0, 0, 1));
+}

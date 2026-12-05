@@ -1,0 +1,87 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int temp_int;
+int lang;
+
+IO_SetControlMode(4);
+@sound SND_MdFPlay(0);
+for (temp_int = 0; temp_int < 20; temp_int++)
+{
+    GSP_Set_After_Effct(temp_int, 0, 0, 0);
+}
+GSP_Set_After_Effct(8, 0, 0, 0.5);
+GSP_Set_After_Effct(9, 0, 0, 0.5);
+VIEW_FocaleSet(0, 1.2);
+@o_EventCamera VIEW_AssignObject(0);
+i_CurrentState = -1;
+v_LangueTitle_Pos = @o_LangueTitle OBJ_PosGet();
+@o_LangueTitle OBJ_FlagInvisibleSet(1);
+@o_LangueSel OBJ_FlagInvisibleSet(1);
+@o_MenuSel OBJ_FlagInvisibleSet(1);
+f_time = 1;
+f_Chrono = TIME_Get();
+i_ModePause = 0;
+i_PauseState = 0;
+@"INV_manager.gao" OBJ_FlagInactiveSet(1);  // INV_manager.gao = 0x4900FDB4
+@"INV_reference_WP.gao" GRP_FlagInvisibleSet(1);  // INV_reference_WP.gao = 0x620013B8
+txt_MemCard = TEXT_Get(1224883814, 0);
+MC_slot = 0;
+IO_GetProtect(0);
+@texte GFX_AddSorted(17, 55);
+GFX_FlagSet(55, 0, 1);
+GFX_FlagSet(55, 2, 1);
+lang = IO_GameLangGet();
+i_langnb = 0;
+if (lang & 2)
+{
+    i_langval[i_langnb] = 1;
+    i_langnb++;
+    lang &= ~2;
+}
+temp_int = 0;
+while (lang)
+{
+    if (lang & 1)
+    {
+        i_langval[i_langnb] = temp_int;
+        i_langnb++;
+    }
+    temp_int++;
+    lang >>= 1;
+}
+lang = IO_ConsoleLangGet();
+i_langcur = 0;
+for (temp_int = 0; temp_int < i_langnb; temp_int++)
+{
+    if (i_langval[temp_int] == lang)
+    {
+        break;
+    }
+}
+i_langcur = temp_int;
+GFX_Del(10);
+temp_int = GFX_AddSorted(11, 10);
+GFX_FlagSet(temp_int, 0, 1);
+GFX_FlagSet(temp_int, 2, 1);
+GFX_MaterialSet(temp_int, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+GFX_Seti(temp_int, 11100, 0xFF000000);
+GFX_Seti(temp_int, 11101, 0);
+GFX_Setf(temp_int, 11000, 0);
+GFX_Setf(temp_int, 11001, 1);
+GFX_Setf(temp_int, 11002, 0);
+GFX_Setf(temp_int, 11003, 0);
+GFX_Setf(temp_int, 11004, 0);
+TIME_Wait(0.0001);
+if (@"univers.oin" i_INV_OptionsFlags & 65536)  // univers.oin = 0x71003FF9
+{
+    o_CurEvent = o_End2Start;
+    i_CurrentState = 11;
+}
+else
+{
+    o_CurEvent = o_Logo2Langue;
+}
+@o_CurEvent OBJ_FlagInactiveSet(0);
+AI_TrackCurChange("main_logo_ml_init1");  // main_logo_ml_init1 = 0x3D003A94

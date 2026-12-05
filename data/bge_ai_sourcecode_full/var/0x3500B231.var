@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_periode_tests = 3.0;  // flags 0x6F73
+object des_o_player_cine = "CINE_BULLRUSH_HH_EVENTS.gao";  // flags 0x6F69; CINE_BULLRUSH_HH_EVENTS.gao = 0x35009858
+int des_i_Sflag_FAUX = 2008;  // flags 0x7461
+int des_i_Sflag_VRAI = 2007;  // flags 0x7478
+int des_i_num_SNDmodifier = 1;

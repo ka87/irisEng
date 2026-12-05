@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+
+if (i_flag_paf_bide && TIME_Elapsed(f_time_GFX_Part, 2))
+{
+    f_time_GFX_Part = TIME_Get();
+    GFX_Particules = GFX_Add(13);
+    GFX_Seti(GFX_Particules, 13100, 100);
+    GFX_Seti(GFX_Particules, 13106, 100);
+    GFX_MaterialSet(GFX_Particules, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+    GFX_Seti(GFX_Particules, 13101, 4);
+    GFX_Seti(GFX_Particules, 13103, 1082179648);
+    GFX_Seti(GFX_Particules, 13104, 0x8080C040);
+    GFX_Seti(GFX_Particules, 13105, 0);
+    GFX_Seti(GFX_Particules, 13107, 0);
+    GFX_Setf(GFX_Particules, 13000, 0.1);
+    GFX_Setf(GFX_Particules, 13001, 0.2);
+    GFX_Setf(GFX_Particules, 13002, 0.01);
+    GFX_Setf(GFX_Particules, 13003, 0.5);
+    GFX_Setf(GFX_Particules, 13004, 1.5);
+    GFX_Setf(GFX_Particules, 13005, 0.15);
+    GFX_Setf(GFX_Particules, 13006, 0.35);
+    GFX_Setf(GFX_Particules, 13007, -10);
+    GFX_Setf(GFX_Particules, 13008, 0.005);
+    GFX_Setf(GFX_Particules, 13009, 2);
+    GFX_Setf(GFX_Particules, 13010, 10);
+    GFX_Setv(GFX_Particules, 13203, cvector(0.01, 0.01, 0.01));
+    GFX_Setv(GFX_Particules, 13204, cvector(0, 0, 0));
+    GFX_Setv(GFX_Particules, 13205, cvector(0, 0, 0));
+    GFX_Setv(GFX_Particules, 13206, cvector(0, 0, 0));
+    GFX_FlagSet(GFX_Particules, 0, 1);
+    GFX_FlagSet(GFX_Particules, 2, 1);
+    GFX_Setf(GFX_Particules, 13012, 0.75);
+    tv_point_A = v_paf_dir * 6;
+    tv_point_A += cvector(-2, -2, -2);
+    tv_point_B = v_paf_dir * 6;
+    tv_point_B += cvector(2, 2, 2);
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_Particules, 13201, tv_vol_min);
+    GFX_Setv(GFX_Particules, 13202, tv_vol_max);
+}
+if (GFX_Particules != -1)
+{
+    GFX_Setv(GFX_Particules, 13200, @o_torse OBJ_PosGet());
+}

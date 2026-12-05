@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_residu = "DUP_Materia_Mollard.gao";  // flags 0x7078; DUP_Materia_Mollard.gao = 0x02003113
+int des_residu_mode = 1;

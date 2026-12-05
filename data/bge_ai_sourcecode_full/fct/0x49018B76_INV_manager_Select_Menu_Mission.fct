@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_MenuAction != 22 && i_MenuAction != 11)
+{
+    return;
+}
+if (i_MenuSel > 20)
+{
+    return;
+}
+i_SelMission = i_Menu[i_MenuSel - i_MenuFirst];
+if (i_SelMission >= 70)
+{
+    i_SelPhoto = i_SelMission;
+    i_SelMission = 1;
+}
+ai_MenuHist[i_MenuHistNb] = i_MenuSel;
+i_MenuHistNb++;
+AI_Execute("INV_manager_Mission_Params");  // INV_manager_Mission_Params = 0x49018B78
+if (i_SelMission == 0)
+{
+    AI_Execute("INV_manager_MissionPhoto_Init");  // INV_manager_MissionPhoto_Init = 0x4901B293
+}
+else
+{
+    AI_Execute("INV_manager_Mission_Init");  // INV_manager_Mission_Init = 0x4901874A
+}

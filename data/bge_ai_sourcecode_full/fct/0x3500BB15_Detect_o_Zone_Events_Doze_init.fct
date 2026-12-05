@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_zone_detection)
+{
+    des_o_zone_detection = OBJ_Me();
+}
+AI_TrackCurChangeNow("Detect_o_Zone_Events_Doze_attente");   // Detect_o_Zone_Events_Doze_attente = 0x3500BB16

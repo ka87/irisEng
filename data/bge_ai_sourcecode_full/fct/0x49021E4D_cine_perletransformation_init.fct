@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+GFX_Flash = -1;
+o_Perle = ANI_CanalObjectGet(0);
+o_Halo = ANI_CanalObjectGet(1);
+o_Morph = ANI_CanalObjectGet(2);
+if (o_Perle == 0 || o_Halo == 0 || o_Morph == 0)
+{
+    OBJ_FlagInactiveSet(1);
+    return;
+}
+f_Timer = 0;
+AI_Execute("cine_perletransformation_params");  // cine_perletransformation_params = 0x49021E55
+AI_TrackCurChange("cine_perletransformation_wait");  // cine_perletransformation_wait = 0x49021E50

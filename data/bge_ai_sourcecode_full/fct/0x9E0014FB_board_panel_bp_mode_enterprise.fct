@@ -1,0 +1,85 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+int ti_ind;
+int ti_ind_max;
+int ti_SF;
+object to_obj;
+float tf_pos;
+float tf_pos_max;
+float f_projection;
+
+i_current_mode = 32;
+if (i_look_enterprise_photo)
+{
+    if (i_init_look)
+    {
+        i_look_info_on = 1;
+        if (i_Obj_On_Radar_Display)
+        {
+            OBJ_TextPosSet(28, 0, -1, cvector(-1.0, -1.0, 0));
+            for (ti_ind = 0; ti_ind < i_Obj_On_Radar_Nb; ti_ind++)
+            {
+                OBJ_TextPosSet(16 + ti_ind, 0, -1, cvector(-1.0, -1.0, 0));
+            }
+            i_Obj_On_Radar_Display = 0;
+        }
+        @"_PJ_Camera_Speciale.gao" OBJ_CapaSet(256, 0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        to_obj = AI_MainActorGet(0);
+        v_look_before_inv = @to_obj OBJ_SightGet();
+        if (i_look_enterprise_photo)
+        {
+            AI_Execute("board_panel_bp_exec_look_init");  // board_panel_bp_exec_look_init = 0x9E001C37
+        }
+    }
+    AI_Execute("board_panel_bp_exec_look_photo");  // board_panel_bp_exec_look_photo = 0x9E001C34
+    o_sally_contextuel = OBJ_Me();
+    i_sally_action = 1;
+}
+if (o_acteur_pointe_target)
+{
+    i_ind_pointeur = 0;
+    if (i_current_nb_of_object < 2)
+    {
+        i_action_selected = 0;
+    }
+    AI_Execute("board_panel_bp_exec_affiche_contextuel");  // board_panel_bp_exec_affiche_contextuel = 0x9E000AF8
+}
+else
+{
+    if (i_ind_pointeur != -1)
+    {
+        i_ind_pointeur = -1;
+        o_contextuel_object = 0;
+        i_contextuel_prio = -1;
+    }
+}
+to_obj = AI_MainActorGet(0);
+if (i_look_enterprise_photo)
+{
+    @"GST_Global.gao" OBJ_CustomBitsSet(32768, 0);  // GST_Global.gao = 0x710047BC
+    @"_PJ_Camera_Speciale.gao" VIEW_AssignObject(0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    o_use_object = 0;
+}
+else
+{
+    if (i_look_enterprise)
+    {
+        @"_PJ_Camera_Speciale.gao" VIEW_AssignObject(0);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+        @to_obj OBJ_FlagInvisibleSet(1);
+    }
+    else
+    {
+        if (!@"GST_Global.gao" o_acteur_cine_actif)  // GST_Global.gao = 0x710047BC
+        {
+            @to_obj OBJ_FlagInvisibleSet(0);
+            if (i_look_enterprise_photo)
+            {
+                AI_Execute("board_panel_bp_exec_button_valide_look");  // board_panel_bp_exec_button_valide_look = 0x9E000857
+            }
+        }
+    }
+}
+AI_Execute("board_panel_bp_exec_sprite_boutons_on");  // board_panel_bp_exec_sprite_boutons_on = 0x9E000016

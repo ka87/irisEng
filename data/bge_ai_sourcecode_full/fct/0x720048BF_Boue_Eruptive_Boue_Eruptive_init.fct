@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+f_time_reception = -100000000000000.0;
+i_nb_aircraft = ARR_ObjSearch(des_aircraft[0], 10, 0);
+if (i_nb_aircraft == -1)
+{
+    i_nb_aircraft = 10;
+}
+i_nb_wp = WAY_NetFill(n_net, 0, ao_wp[0]);
+if (!i_nb_aircraft)
+{
+    i_min_index[0] = i_nb_wp - 1;
+}
+else
+{
+    i_flag_course = 1;
+}
+AI_PrioritySet(150);
+if (des_camera)
+{
+    AI_CBAdd(OBJ_Me(), 2, "Boue_Eruptive_Boue_Eruptive_exec_camera");  // Boue_Eruptive_Boue_Eruptive_exec_camera = 0x72004AE3
+}
+AI_TrackCurChangeNow("Boue_Eruptive_Boue_Eruptive_comportement");  // Boue_Eruptive_Boue_Eruptive_comportement = 0x720048C0

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_delai = 0.10000000149011612;  // flags 0x0806
+int des_i_nb_reactivations = 1;  // flags 0x4040
+int des_sort_du_FM = 1;  // flags 0x3F00
+object des_o_obj_list[20] = ("PNJ_Spider_mc_00.gao", "PNJ_Spider_mc_01.gao", "PNJ_Spider_mc_02.gao", "PNJ_Spider_mc_03.gao", "PNJ_Spider_mc_04.gao", "PNJ_Spider_mc_05.gao", "PNJ_Spider_mc_06.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0xBF80; PNJ_Spider_mc_00.gao = 0x10002F71; PNJ_Spider_mc_01.gao = 0x10002EAB; PNJ_Spider_mc_02.gao = 0x10002EB5; PNJ_Spider_mc_03.gao = 0x10002EE5; PNJ_Spider_mc_04.gao = 0x10002EEA; PNJ_Spider_mc_05.gao = 0x10002EF4; PNJ_Spider_mc_06.gao = 0x10002EEF
+object des_o_wp[20] = ("WP_Reactivation_00.gao", "WP_Reactivation_01.gao", "WP_Reactivation_02.gao", "WP_Reactivation_03.gao", "WP_Reactivation_04.gao", "WP_Reactivation_05.gao", "WP_Reactivation_06.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x4080; WP_Reactivation_00.gao = 0x10003C65; WP_Reactivation_01.gao = 0x10003C67; WP_Reactivation_02.gao = 0x10003C69; WP_Reactivation_03.gao = 0x10003C68; WP_Reactivation_04.gao = 0x10003C6B; WP_Reactivation_05.gao = 0x10003C66; WP_Reactivation_06.gao = 0x10003C6A
+int des_i_SF[20] = (2103, 2104, 2105, 2304, 2305, 2306, 2307, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);

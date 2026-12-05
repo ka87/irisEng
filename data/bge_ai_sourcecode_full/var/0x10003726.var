@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_SF_valide = 50;  // flags 0x05F5
+float des_i_distance = 1.0;
+float angle_de_proposition = 90.0;

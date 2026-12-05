@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_deplacement_done = 2832;  // flags 0x756F
+object des_o_ES_target = "ES-31_02_sortie_Sally.gao";  // flags 0x756F; ES-31_02_sortie_Sally.gao = 0xD900582A
+object wp_of_network = "WP_NET_Drone_Mdisk_00.gao";  // WP_NET_Drone_Mdisk_00.gao = 0x72005107

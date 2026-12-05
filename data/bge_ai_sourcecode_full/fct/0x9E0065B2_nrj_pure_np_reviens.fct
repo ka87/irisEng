@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"GST_Global.gao" i_nb_materia_on++;  // GST_Global.gao = 0x710047BC
+if (i_mode == 666)
+{
+    i_mode = 1;
+    DYN_Impulsion(v_dest_pos, MATH_RandFloat(0.75, 1.1));
+}
+if (DYN_SpeedGetVector().z < 0.0)
+{
+    COL_ColSetActivationSet(1, 0);
+}
+if (COL_CollideType(64))
+{
+    COL_ColSetActivationSet(0, 1);
+    if (COL_GMAT_FlagsGet(64) & 0x40000000)
+    {
+        OBJ_FlagInvisibleSet(1);
+        AI_CBDel(o_afterrec_gao, 2, "nrj_pure_np_afterrec");  // nrj_pure_np_afterrec = 0x9E003F3D
+        OBJ_Destroy();
+    }
+    else
+    {
+        DYN_TractionSet(cvector(0, 0, 0));
+        DYN_SpeedSetVector(cvector(0, 0, 0));
+        DYN_FrictionSet(0);
+        DYN_GravitySet(cvector(0, 0, 0));
+    }
+    COL_ColSetActivationSet(0, -1);
+    f_time_au_sol = TIME_Get();
+    v_pos_sol = OBJ_PosGet();
+    AI_TrackCurChange("nrj_pure_np_sol");  // nrj_pure_np_sol = 0x9E000793
+}

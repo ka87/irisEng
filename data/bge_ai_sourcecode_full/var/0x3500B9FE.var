@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_Mode = 1;
+object des_o_centre_zoom = "Cine_Carte3D_centre.gao";  // Cine_Carte3D_centre.gao = 0x3500BA02

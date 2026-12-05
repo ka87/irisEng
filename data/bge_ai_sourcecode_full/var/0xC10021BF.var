@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_object = "detect_o_alarme_WP.gao";  // flags 0x0646; detect_o_alarme_WP.gao = 0xC10089B8
+object o_alarme_distante = "SND_alarme_WP_bis.gao";  // SND_alarme_WP_bis.gao = 0x260004CF

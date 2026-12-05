@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+vector tv_me_to_main;
+float tf_dist;
+int ti_i;
+int ti_snd_instance;
+
+AI_CBAdd(OBJ_Me(), 0, "Onde_de_Choc_ODC_bdisplay");  // Onde_de_Choc_ODC_bdisplay = 0x3D002CDF
+AI_CBAdd(OBJ_Me(), 1, "Onde_de_Choc_ODC_adisplay");  // Onde_de_Choc_ODC_adisplay = 0x3D002CE0
+OBJ_ZoomSet(0.1);
+i_canpaf = 1;
+BV_MinSet(cvector(-des_f_rayon_max, -des_f_rayon_max, -des_f_hauteur));
+BV_MaxSet(cvector(des_f_rayon_max, des_f_rayon_max, des_f_hauteur));
+i_snd_loop = @o_sound_bank SND_Request(2, 402653184 + 4096);
+f_snd_freqref = SND_FreqGet(i_snd_loop);
+f_snd_volref = SND_VolGet(i_snd_loop);
+SND_PlayLooped(i_snd_loop);
+ti_snd_instance = @o_sound_bank SND_Request(1, 402653184 + 4096 + 128);
+SND_Play(ti_snd_instance);
+SND_FreqSet(ti_snd_instance, SND_FreqGet(ti_snd_instance) * MATH_RandFloat(0.9, 1.1));
+AI_TrackCurChangeNow("Onde_de_Choc_ODC_comportement");  // Onde_de_Choc_ODC_comportement = 0x72004A8F

@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int ripple;
+vector tv_temp;
+float sizez;
+int i_Gfx;
+int ti_inst;
+
+for (i = 0; i <= i_cur_gouttes; i++)
+{
+    tv_temp = av_pos_gouttes[i];
+    if (!MATH_VecNull(tv_temp))
+    {
+        af_speed_gouttes[i] += af_vit_gouttes[i] * TIME_GetDt();
+        tv_temp.z -= af_speed_gouttes[i];
+        av_pos_gouttes[i] = tv_temp;
+        sizez = des_f_longueur_g + (3 * af_speed_gouttes[i]);
+        if (tv_temp.z <= des_f_zsol)
+        {
+            av_pos_gouttes[i] = cvector(0, 0, 0);
+            GFX_Del(ai_id_gouttes[i]);
+            i_Gfx = GFX_Add(9);
+            GFX_FlagSet(i_Gfx, 0, 1);
+            GFX_FlagSet(i_Gfx, 2, 1);
+            GFX_MaterialSet(i_Gfx, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+            tv_temp.z = des_f_zsol;
+            GFX_Setv(i_Gfx, 9200, tv_temp);
+            GFX_Setv(i_Gfx, 9201, cvector(0, 0, 0.1));
+            GFX_Setv(i_Gfx, 9202, cvector(0, 0, -10));
+            GFX_Seti(i_Gfx, 9100, 10);
+            if (des_i_color_spark)
+            {
+                GFX_Seti(i_Gfx, 9101, des_c_spark);
+            }
+            else
+            {
+                GFX_Seti(i_Gfx, 9101, des_c_ripple);
+            }
+            GFX_Seti(i_Gfx, 9102, 24);
+            GFX_Setf(i_Gfx, 9000, 0.1);
+            GFX_Setf(i_Gfx, 9001, 30);
+            GFX_Setf(i_Gfx, 9002, 40);
+            GFX_Setf(i_Gfx, 9003, 0.99);
+            GFX_Setf(i_Gfx, 9004, 0.04);
+            GFX_Setf(i_Gfx, 9005, 0.1);
+            GFX_Setf(i_Gfx, 9006, 0.2);
+            GFX_Setf(i_Gfx, 9007, 2);
+            GFX_Setf(i_Gfx, 9008, 0.01);
+            GFX_Setf(i_Gfx, 9009, 0.2);
+            GFX_Setf(i_Gfx, 9010, 0.3);
+            ripple = GFX_Add(20);
+            GFX_MaterialSet(ripple, "SFX_light&smoke.gao", 16);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(ripple, 20000, 1.0 + MATH_RandFloat(0.5, 1.0));
+            GFX_Setf(ripple, 20001, 1.5 + MATH_RandFloat(0.8, 1.2));
+            GFX_Setf(ripple, 20002, 0);
+            GFX_Setf(ripple, 20003, 0);
+            GFX_Seti(ripple, 20100, 1);
+            GFX_Seti(ripple, 20100, -2);
+            GFX_Seti(ripple, 20101, des_c_ripple);
+            GFX_Seti(ripple, 20102, 0);
+            tv_temp.z = des_f_zsol;
+            GFX_Setv(ripple, 20200, tv_temp);
+            if (MATH_VecDotProduct(tv_temp - @"_PJ_Sally.gao" OBJ_PosGet(), tv_temp - @"_PJ_Sally.gao" OBJ_PosGet()) < 100)  // _PJ_Sally.gao = 0x71003F5A
+            {
+                ti_inst = SND_Request(MATH_RandInt(0, 2), 128);
+                SND_Play(ti_inst);
+                SND_FlagSet(ti_inst, 402653184);
+                SND_FreqSet(ti_inst, SND_FreqGet(ti_inst) * MATH_RandFloat(0.7, 1));
+                SND_VolSet(ti_inst, SND_VolGet(ti_inst) * f_coef_volume);
+                SND_InstPosUpdate(ti_inst, tv_temp);
+            }
+        }
+        else
+        {
+            tv_temp = av_pos_gouttes[i];
+            if (tv_temp.z < des_f_zsol)
+            {
+                tv_temp.z = des_f_zsol;
+            }
+            GFX_Setv(ai_id_gouttes[i], 1200, tv_temp);
+            tv_temp.z += sizez;
+            GFX_Setv(ai_id_gouttes[i], 1201, tv_temp);
+        }
+    }
+}

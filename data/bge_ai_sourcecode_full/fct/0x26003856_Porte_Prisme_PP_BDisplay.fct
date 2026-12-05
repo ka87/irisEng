@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+old_factor = LIGHT_RLIFactorGet();
+old_color = LIGHT_RLIDestColorGet();
+LIGHT_RLIFactorSet(1);
+LIGHT_RLIDestColorSet(COLOR_SetRGBA(f_color_rouge, f_color_vert, f_color_bleu, 0));

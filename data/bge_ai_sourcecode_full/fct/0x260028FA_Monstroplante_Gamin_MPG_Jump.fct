@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_BankingSet(MATH_VecBlendRotate(OBJ_BankingGet(), cvector(0, 0, 1.0), 10 * TIME_GetDt()));
+if (COL_CollideType(0x40))
+{
+    ACT_ActionSet(2);
+    ANI_FrequencySet(0, i_freq);
+    AI_TrackCurChangeNow("Monstroplante_Gamin_MPG_run");  // Monstroplante_Gamin_MPG_run = 0x26002913
+}

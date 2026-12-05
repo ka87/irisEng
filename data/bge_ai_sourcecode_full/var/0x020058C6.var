@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_mode_test;  // flags 0x4080
+float des_f_activation_delay = 0.10000000149011612;  // flags 0x3DCC
+object des_o_objet_a_tester = "LD_E_OBJ_Barriere_Alarme_Detect.gao";  // flags 0xC120; LD_E_OBJ_Barriere_Alarme_Detect.gao = 0x02005CD1
+int des_capa_a_tester = 256;  // flags 0x4220
+int des_mode_test3;  // flags 0x3DCC
+object des_o_perso_localisation = "LD_E_OBJ_Barriere_Alarme.gao";  // flags 0x3C23; LD_E_OBJ_Barriere_Alarme.gao = 0x020058C9
+object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);
+int des_puissance = 3;
+float des_f_largeur = 3.0;

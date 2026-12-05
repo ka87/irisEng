@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_nbWps = 5;
+object des_o_tabWps[5] = ("ZON_OT_quai_passeur_3_9_WP0.gao", "ZON_OT_quai_passeur_3_9_WP1.gao", "ZON_OT_quai_passeur_3_9_WP2.gao", "ZON_OT_quai_passeur_3_9_WP3.gao", "ZON_OT_quai_passeur_3_9_WP4.gao");  // ZON_OT_quai_passeur_3_9_WP0.gao = 0xD9006160; ZON_OT_quai_passeur_3_9_WP1.gao = 0xD9006161; ZON_OT_quai_passeur_3_9_WP2.gao = 0xD9006162; ZON_OT_quai_passeur_3_9_WP3.gao = 0xD9006163; ZON_OT_quai_passeur_3_9_WP4.gao = 0xD9006164

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_perso = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object o_perso_capa;
+int i_capa = 256;  // flags 0x0002
+int des_i_test_si_actif;  // flags 0x0002
+int des_i_met_SF;
+int des_capa_a_faux;  // flags 0x0002
+
+function track2 = "Detect_o_BV_CapaSet_detect_go";  // Detect_o_BV_CapaSet_detect_go = 0x32000062

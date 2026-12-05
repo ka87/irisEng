@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 7 6 5 2 1 8 3 4
+
+int des_i_bouton_teste = 1;  // flags 0x0002
+int des_ai_sequence_boutons[16];
+float des_f_temps_appui = 0.5;
+object des_o_acteur_capa;
+int des_i_capa_VRAI = 256;  // flags 0x0002
+int des_i_capa_FAUX;  // flags 0x0002
+private float f_temps_ecoule;
+private int i_bouton_seq;
+
+function track2 = "Test_Appui_Bouton_Tab_init";  // Test_Appui_Bouton_Tab_init = 0x3500B96A

@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+co_current_mode = 6;
+co_current_function = "companion_co_action_normal";  // companion_co_action_normal = 0x35001FF6
+f_gotrack = "companion_co_action_attente";  // companion_co_action_attente = 0x9E00240A
+i_interdit_action = 1;
+AI_Execute("companion_co_exec_test_push");  // companion_co_exec_test_push = 0x9E001568
+if (i_rayjump_force)
+{
+    AI_Execute("companion_co_exec_test_rayjump");  // companion_co_exec_test_rayjump = 0x9E00156B
+}
+OBJ_CustomBitsSet(0, 1024 + 2048);
+i_slave_wait = 0;
+i_slave_order = 0;
+if (i_attente_action != -1 && ACT_ActionGet() != i_attente_action)
+{
+    ACT_ActionSet(i_attente_action);
+}
+if (i_OT_nbWps)
+{
+    if (co_old_mode != 1)
+    {
+        o_way_wp_target = 0;
+    }
+    f_time = TIME_Get();
+    AI_TrackCurChangeNow("companion_co_action_occupationTerrain");  // companion_co_action_occupationTerrain = 0x6C007D45
+}
+co_old_mode = co_current_mode;

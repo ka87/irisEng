@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+vector des_v_bas = cvector(1.0, 5.0, 6.0);  // flags 0x5F72
+float des_f_longueur = 1.8899999856948853;  // flags 0x6900
+object des_o_Z_object = "LD_A_OBJ_grill_barreau_sol.gao";  // flags 0x5F69; LD_A_OBJ_grill_barreau_sol.gao = 0x02006668
+float des_f_gravity = -17.899991989135742;  // flags 0x7478
+vector des_v_haut = cvector(-1.0, 7.0, 0.0);

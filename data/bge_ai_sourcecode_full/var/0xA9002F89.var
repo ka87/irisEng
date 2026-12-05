@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_gaomat = "SFX_lgt@51bb81c.gao";  // flags 0x0608; SFX_lgt@51bb81c.gao = 0xA9002F85
+float des_f_Radius = 9.565938949584961;

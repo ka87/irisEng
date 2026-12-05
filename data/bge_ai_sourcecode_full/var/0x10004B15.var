@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2751;  // flags 0xAAAA
+float des_f_tempo = 3.0;  // flags 0xAADD
+object des_ai_perso_localisation[5] = ("PNJ_vendeur_cartes_6_1.gao", nobody, nobody, nobody, nobody);  // flags 0xEEDD; PNJ_vendeur_cartes_6_1.gao = 0xD90069F5
+float des_f_duree_dialogues[5] = (1.0, 0.0, 0.0, 0.0, 0.0);  // flags 0xDDDD
+int des_ai_son_associe[5] = (5, 0, 0, 0, 0);  // flags 0xBBBB
+int des_i_specialFlag_test1 = 2273;  // flags 0xCCAA
+text des_at_lignes_texte[5] = (text(3489673276, 1), text(0, 0), text(0, 0), text(0, 0), text(0, 0));

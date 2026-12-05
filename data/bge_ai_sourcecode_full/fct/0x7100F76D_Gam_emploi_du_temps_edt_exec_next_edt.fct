@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_indice;
+int ti_nbr;
+
+i_occupation_indice++;
+if (i_occupation_indice == 30 || !f_occupation_hour[i_occupation_indice])
+{
+    i_occupation_indice = 0;
+}
+f_edt_hour = f_occupation_hour[i_occupation_indice];
+i_occupation_courante = i_occupation_type[i_occupation_indice];
+o_nearest = o_occupation_pos[i_occupation_indice];
+if (!o_nearest)
+{
+    o_nearest = OBJ_Me();
+}
+if (o_nearest != o_nearest_old || i_occupation_courante != i_occupation_courante_old)
+{
+    i_occupation_cherche_nouvelle = 1;
+}
+o_nearest_old = o_nearest;
+i_occupation_courante_old = i_occupation_courante;
+if (OBJ_CustomBitsTest(256))
+{
+    if (OBJ_CustomBitsTest(512))
+    {
+        @o_safe OBJ_CapaSet(0, 32768);
+    }
+    OBJ_CustomBitsSet(0, 256 + 512 + 1024);
+    if (o_le_loup == OBJ_Me())
+    {
+        @o_manager g_object_8 = 0;
+    }
+    else
+    {
+        ti_indice = ARR_ObjSearch(@o_manager g_object_C[0], @o_manager g_int_60, OBJ_Me());
+        @o_manager g_int_60--;
+        if (ti_indice != @o_manager g_int_60)
+        {
+            ti_nbr = @o_manager g_int_60;
+            @o_manager g_object_C[ti_indice] = @o_manager g_object_C[ti_nbr];
+        }
+    }
+}

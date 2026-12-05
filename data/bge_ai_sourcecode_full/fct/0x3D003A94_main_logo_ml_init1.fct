@@ -1,0 +1,325 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_j;
+int ti_base;
+int ti_result;
+vector tv_cursor;
+
+if (i_ModePause != 0)
+{
+    return;
+}
+if (i_CurrentState == -1)
+{
+    if (@o_CurEvent EVT_IsStop(0))
+    {
+        @o_CurEvent OBJ_FlagInactiveSet(1);
+        i_CurrentState = 0;
+        f_Chrono = TIME_Get();
+    }
+    return;
+}
+if (i_CurrentState == 0)
+{
+    if (i_langnb <= 1)
+    {
+        i_CurrentState = 5;
+    }
+    else
+    {
+        i_CurrentState = 1;
+    }
+    f_Chrono = TIME_Get();
+}
+if (i_CurrentState == 1)
+{
+    f_time = f_time - (TIME_GetDt() * 4);
+    if (f_time < 0)
+    {
+        f_time = 0;
+        i_CurrentState = 2;
+    }
+    @o_LangueTitle OBJ_FlagInvisibleSet(0);
+    @o_LangueTitle OBJ_PosSet(v_LangueTitle_Pos v+ (v_LangueTitle_Offset v* f_time));
+    @o_LangueSel OBJ_FlagInvisibleSet(0);
+    @o_LangueSel OBJ_MorphProgSet(0, (1 - f_time) * i_langnb + 1);
+    return;
+}
+if (i_CurrentState == 2)
+{
+    @texte OBJ_TextReset();
+    if (i_langnb == 6)
+    {
+        ti_base = 0;
+    }
+    else
+    {
+        if (i_langnb >= 4)
+        {
+            ti_base = 1;
+        }
+        else
+        {
+            ti_base = 2;
+        }
+    }
+    for (ti_i = 0; ti_i < i_langnb; ti_i++)
+    {
+        @texte OBJ_TextSetExt(ti_i, 1507328 + 20, txt_lang t+ i_langval[ti_i], v_LanguePos[ti_base + ti_i]);
+        @texte OBJ_TextColorSet(ti_i, 0, -1, 0xFF7F7F7F);
+    }
+    tv_cursor = @texte OBJ_TextPivotGet(i_langcur);
+    @texte OBJ_TextSetExt(20, 1507328 + 524288 + 16777216 + 22, "\p16\0", tv_cursor);
+    tv_cursor.x = @texte OBJ_TextSizeGet(i_langcur, 0, -1).x + 0.02 + tv_cursor.x;
+    @texte OBJ_TextSetExt(21, 1507328 + 524288 + 16777216 + 20, "\P16\L\b1315\AM", tv_cursor);
+    @texte OBJ_TextColorSet(i_langcur, 0, -1, 0xFFFFFFFF);
+    f_Chrono = TIME_Get();
+    i_CurrentState = 3;
+}
+if (i_CurrentState == 3)
+{
+    local_float_1C = IO_JoyGetMove().y;
+    if (MATH_AbsFloat(local_float_1C) > 0.5)
+    {
+        f_Chrono = TIME_Get();
+        if (f_time > 0)
+        {
+            f_time = f_time - TIME_GetDt();
+        }
+        else
+        {
+            if (local_float_1C > 0)
+            {
+                i_langcur = MATH_Modulo(i_langcur - 1 + i_langnb, i_langnb);
+            }
+            else
+            {
+                i_langcur = MATH_Modulo(i_langcur + 1, i_langnb);
+            }
+            tv_cursor = @texte OBJ_TextPivotGet(i_langcur);
+            @texte OBJ_TextPivotSet(20, tv_cursor);
+            tv_cursor.x = @texte OBJ_TextSizeGet(i_langcur, 0, -1).x + 0.02 + tv_cursor.x;
+            @texte OBJ_TextPivotSet(21, tv_cursor);
+            for (ti_i = 0; ti_i < i_langnb; ti_i++)
+            {
+                @texte OBJ_TextColorSet(ti_i, 0, -1, 0xFF7F7F7F);
+            }
+            @texte OBJ_TextColorSet(i_langcur, 0, -1, 0xFFFFFFFF);
+            SND_Request(5, 2176);
+            f_time = 0.2;
+        }
+    }
+    else
+    {
+        f_time = 0;
+    }
+    ti_i = 0;
+    if (IO_ButtonJustPressed(0))
+    {
+        ti_i = 1;
+    }
+    if (IO_ButtonJustPressed(32))
+    {
+        ti_i = 1;
+    }
+    if (ti_i != 0)
+    {
+        f_Chrono = TIME_Get();
+        SND_Request(6, 2176);
+        IO_GameLangSet(i_langval[i_langcur]);
+        f_time = 1;
+        i_CurrentState = 4;
+    }
+    return;
+}
+if (i_CurrentState == 4)
+{
+    f_time = f_time - (TIME_GetDt() * 4);
+    if (f_time < 0)
+    {
+        @o_LangueTitle OBJ_FlagInvisibleSet(1);
+        @o_LangueSel OBJ_FlagInvisibleSet(1);
+        f_time = 1;
+        i_CurrentState = 5;
+    }
+    @texte OBJ_TextReset();
+    @o_LangueTitle OBJ_PosSet(v_LangueTitle_Pos v+ (v_LangueTitle_Offset v* (1 - f_time)));
+    @o_LangueSel OBJ_MorphProgSet(0, f_time * i_langnb + 1);
+    return;
+}
+if (i_CurrentState == 5)
+{
+    @texte OBJ_TextSet(20, "");
+    @texte OBJ_TextFrameSet(20, 9, 32);
+    @texte OBJ_TextFrameBorderSet(20, 0.01);
+    @texte OBJ_TextFrameColorSet(20, 0xFFFFFFFF);
+    @texte OBJ_TextSetExt(20, 2031616 + 313, txt_MemCard t+ 21, cvector(0.5, 0.85, 0));
+    @texte OBJ_TextFlagSet(11, 1024);
+    @texte OBJ_TextFlagSet(12, 1024);
+    for (ti_j = 1; ti_j <= 5; ti_j++)
+    {
+        @texte OBJ_TextColorSet(ti_j, 0, -1, 0xFF4F4F4F);
+    }
+    @texte OBJ_TextSetExt(20, 1966080 + 21, "", cvector(0.5, 0.5, 0));
+    SAVE_SetCardStatus(MC_slot, 30);
+    i_CurrentState = 6;
+    return;
+}
+if (i_CurrentState == 6)
+{
+    if (SAVE_GetCardStatus(MC_slot, MC_button[0]) != -1)
+    {
+        MC_result = SAVE_GetCardStatus(MC_slot, MC_button[0]);
+        if (MC_result == 0)
+        {
+            i_CurrentState = 10;
+        }
+        else
+        {
+            if (MC_result == 302)
+            {
+                ti_result = 39;
+            }
+            else
+            {
+                ti_result = 40;
+            }
+            MC_button[0] = 3;
+            MC_button[1] = 6;
+            MC_button[2] = 0;
+            MC_button[3] = 0;
+            @texte OBJ_TextSet(20, txt_MemCard t+ ti_result);
+            if (MC_button[0] != 0 || MC_button[1] != 0 || MC_button[2] != 0 || MC_button[3] != 0)
+            {
+                @texte OBJ_TextInsert(20, -1, " \\n \\n");
+                if (MC_button[1] != 0)
+                {
+                    @texte OBJ_TextInsert(20, -1, " \\p16\\2 ");
+                    @texte OBJ_TextInsert(20, -1, txt_MemCard t+ (MC_button[1] + 9));
+                }
+                if (MC_button[0] != 0)
+                {
+                    @texte OBJ_TextInsert(20, -1, " \\p16\\0 ");
+                    @texte OBJ_TextInsert(20, -1, txt_MemCard t+ (MC_button[0] + 9));
+                }
+                if (MC_button[2] != 0)
+                {
+                    @texte OBJ_TextInsert(20, -1, " \\p16\\1 ");
+                    @texte OBJ_TextInsert(20, -1, txt_MemCard t+ (MC_button[2] + 9));
+                }
+                if (MC_button[3] != 0)
+                {
+                    if (MC_button[3] == 7)
+                    {
+                        @texte OBJ_TextInsert(20, -1, " \\n");
+                    }
+                    @texte OBJ_TextInsert(20, -1, " \\p16\\3 ");
+                    @texte OBJ_TextInsert(20, -1, txt_MemCard t+ (MC_button[3] + 9));
+                }
+            }
+            @texte OBJ_TextSetExt(20, 1966080 + 313, "", cvector(0.5, 0.85, 0));
+            @texte OBJ_TextAlign(20, 0, -1, 1);
+            for (ti_j = 1; ti_j <= 5; ti_j++)
+            {
+                @texte OBJ_TextColorSet(ti_j, 0, -1, 0xFF4F4F4F);
+            }
+            @texte OBJ_TextFlagSet(11, 1024);
+            @texte OBJ_TextFlagSet(12, 1024);
+            @texte OBJ_TextSetExt(20, 1966080 + 21, "", cvector(0.5, 0.5, 0));
+            @texte OBJ_TextAlign(20, 0, -1, 1);
+            f_time = 0;
+            i_CurrentState = 7;
+        }
+    }
+    return;
+}
+if (i_CurrentState == 7)
+{
+    ti_result = 0;
+    if (IO_ButtonJustPressed(0))
+    {
+        ti_result = MC_button[0];
+    }
+    else
+    {
+        if (IO_ButtonJustPressed(1))
+        {
+            ti_result = MC_button[2];
+        }
+        else
+        {
+            if (IO_ButtonJustPressed(2))
+            {
+                ti_result = MC_button[1];
+            }
+            else
+            {
+                if (IO_ButtonJustPressed(3))
+                {
+                    ti_result = MC_button[3];
+                }
+            }
+        }
+    }
+    if (ti_result == 3)
+    {
+        SND_Request(6, 2176);
+        i_CurrentState = 5;
+    }
+    else
+    {
+        if (ti_result == 6 || ti_result == 4)
+        {
+            SAVE_SetCardStatus(MC_slot, 26);
+            SND_Request(7, 2176);
+            i_CurrentState = 10;
+        }
+        else
+        {
+            if (ti_result != 0)
+            {
+                if (ti_result == 7)
+                {
+                    SAVE_SetCardStatus(MC_slot, 23);
+                }
+                else
+                {
+                    SAVE_SetCardStatus(MC_slot, ti_result);
+                }
+                i_CurrentState = 6;
+                if (ti_result == 5)
+                {
+                    @texte OBJ_TextSetExt(20, 2031616 + 313, txt_MemCard t+ 35, cvector(0.5, 0.85, 0));
+                    @texte OBJ_TextFlagSet(11, 1024);
+                    @texte OBJ_TextFlagSet(12, 1024);
+                    for (ti_j = 1; ti_j <= 5; ti_j++)
+                    {
+                        @texte OBJ_TextColorSet(ti_j, 0, -1, 0xFF4F4F4F);
+                    }
+                }
+            }
+        }
+    }
+}
+if (i_CurrentState == 10)
+{
+    @sound SND_MdFPlay(1);
+    @texte OBJ_TextReset();
+    o_CurEvent = o_Langue2Start;
+    @o_CurEvent OBJ_FlagInactiveSet(0);
+    i_CurrentState = 11;
+    return;
+}
+if (i_CurrentState == 11)
+{
+    if (@o_CurEvent EVT_IsStop(2))
+    {
+        @o_CurEvent OBJ_FlagInactiveSet(1);
+        i_CurrentState = 0;
+        AI_TrackCurChange("main_logo_ml_init2");  // main_logo_ml_init2 = 0x49027635
+    }
+    return;
+}

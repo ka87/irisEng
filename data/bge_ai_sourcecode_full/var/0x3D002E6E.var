@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private object des_o_distrib = "LD_DEC_Distributeur.gao";  // LD_DEC_Distributeur.gao = 0x3D002E6D
+private int des_ai_prix[6] = (100, 100, 100, 100, 100, 100);
+private text des_at_explication[6] = (text(1912604245, 125), text(1912604245, 125), text(1912604245, 123), text(1912604245, 123), text(1912604245, 125), text(1912604245, 123));
+private object des_ao_contenu[6] = ("OBJ_APVehicule.gao", "OBJ_Starkos.gao", "OBJ_StarcosHover.gao", "OBJ_StarcosHover02.gao", "OBJ_Nitro02.gao", "OBJ_StarcosHover01.gao");  // OBJ_APVehicule.gao = 0x3D002E7F; OBJ_Starkos.gao = 0x3D002E82; OBJ_StarcosHover.gao = 0x3D002E7C; OBJ_StarcosHover02.gao = 0x3D002E79; OBJ_Nitro02.gao = 0x3D002E85; OBJ_StarcosHover01.gao = 0x3D002E73
+int des_ai_son[6] = (6, 6, 4, 4, 6, 4);
+text des_at_prix[6] = (text(3489672350, 43), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43), text(3489672350, 43));
+private vector v_rot_plateau = cvector(0.0, 0.0, 2.8e-45);
+private float f_rayon_disque = 0.44999998807907104;
+text des_at_noms[6] = (text(3489672350, 52), text(3489672350, 52), text(3489672350, 59), text(3489672350, 59), text(3489672350, 52), text(3489672350, 59));

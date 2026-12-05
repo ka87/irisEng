@@ -1,0 +1,86 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+float tf_dist;
+vector tv_pos;
+object to_camera;
+
+if (des_visuel != 1)
+{
+    return;
+}
+if (!TIME_Elapsed(f_time_dash, 2.0))
+{
+    if (GFX_Boost_D == -1)
+    {
+    GFX_Boost_D = GFX_Add(18);
+    GFX_MaterialSet(GFX_Boost_D, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_FlagSet(GFX_Boost_D, 2, 1);
+    GFX_Setf(GFX_Boost_D, 18000, 0.3);
+    GFX_Setf(GFX_Boost_D, 18001, 1.0);
+    GFX_Setf(GFX_Boost_D, 18002, 3.0);
+    GFX_Setf(GFX_Boost_D, 18003, 0.75);
+    GFX_Setf(GFX_Boost_D, 18004, 2);
+    GFX_Setf(GFX_Boost_D, 18005, 0.3);
+    GFX_Setf(GFX_Boost_D, 18006, 0.35);
+    GFX_Setf(GFX_Boost_D, 18007, 1);
+    GFX_Setf(GFX_Boost_D, 18008, 0.5);
+    GFX_Setf(GFX_Boost_D, 18009, 1);
+    GFX_Setf(GFX_Boost_D, 18010, 3.0);
+    GFX_Setf(GFX_Boost_D, 18011, 1);
+    GFX_Setf(GFX_Boost_D, 18012, 0.001);
+    GFX_Seti(GFX_Boost_D, 18101, 16);
+    GFX_Seti(GFX_Boost_D, 18103, 4);
+    GFX_Seti(GFX_Boost_D, 18100, 1);
+    }
+    tv_pos = @o_helice_D OBJ_PosGet();
+    tv_pos -= @o_helice_D OBJ_SightGet() * 1.5;
+    tf_coef = TIME_Get() - f_time_dash / 2.0;
+    to_camera = VIEW_GetObject(0);
+    tf_dist = MATH_VecNorm(@to_camera OBJ_PosGet() - tv_pos);
+    GFX_Setv(GFX_Boost_D, 18200, tv_pos);
+    GFX_Seti(GFX_Boost_D, 18102, COLOR_Blend(12619920, 0, tf_coef));
+    GFX_Setf(GFX_Boost_D, 18013, tf_dist - 2);
+    if (GFX_Boost_G == -1)
+    {
+    GFX_Boost_G = GFX_Add(18);
+    GFX_MaterialSet(GFX_Boost_G, "SFX_light&smoke.gao", 11);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_FlagSet(GFX_Boost_G, 2, 1);
+    GFX_Setf(GFX_Boost_G, 18000, 0.3);
+    GFX_Setf(GFX_Boost_G, 18001, 1.0);
+    GFX_Setf(GFX_Boost_G, 18002, 3.0);
+    GFX_Setf(GFX_Boost_G, 18003, 0.75);
+    GFX_Setf(GFX_Boost_G, 18004, 2);
+    GFX_Setf(GFX_Boost_G, 18005, 0.3);
+    GFX_Setf(GFX_Boost_G, 18006, 0.35);
+    GFX_Setf(GFX_Boost_G, 18007, 1);
+    GFX_Setf(GFX_Boost_G, 18008, 0.5);
+    GFX_Setf(GFX_Boost_G, 18009, 1);
+    GFX_Setf(GFX_Boost_G, 18010, 3.0);
+    GFX_Setf(GFX_Boost_G, 18011, 1);
+    GFX_Setf(GFX_Boost_G, 18012, 0.001);
+    GFX_Seti(GFX_Boost_G, 18101, 16);
+    GFX_Seti(GFX_Boost_G, 18103, 4);
+    GFX_Seti(GFX_Boost_G, 18100, 1);
+    }
+    tv_pos = @o_helice_G OBJ_PosGet();
+    tv_pos -= @o_helice_G OBJ_SightGet() * 1.5;
+    GFX_Setv(GFX_Boost_G, 18200, tv_pos);
+    GFX_Seti(GFX_Boost_G, 18102, COLOR_Blend(12619920, 0, tf_coef));
+    GFX_Setf(GFX_Boost_G, 18013, tf_dist - 2);
+}
+else
+{
+    if (GFX_Boost_D != -1)
+    {
+        GFX_Del(GFX_Boost_D);
+        GFX_Boost_D = -1;
+    }
+    if (GFX_Boost_G != -1)
+    {
+        GFX_Del(GFX_Boost_G);
+        GFX_Boost_G = -1;
+    }
+}

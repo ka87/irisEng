@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_CBAdd(OBJ_Me(), 0, "Porte_Prisme_PP_BDisplay");  // Porte_Prisme_PP_BDisplay = 0x26003856
+AI_CBAdd(OBJ_Me(), 1, "Porte_Prisme_PP_ADisplay");  // Porte_Prisme_PP_ADisplay = 0x26003857
+AI_CBAdd(o_porte_center, 0, "Porte_Prisme_PP_Center_BDisplay");  // Porte_Prisme_PP_Center_BDisplay = 0x26003858
+AI_CBAdd(o_porte_center, 1, "Porte_Prisme_PP_Center_ADisplay");  // Porte_Prisme_PP_Center_ADisplay = 0x26003859
+if (@o_porte_prisme OBJ_CapaTest(256))
+{
+    i_status_on = 1;
+    i_status_validated = 0;
+}
+AI_TrackCurChangeNow("Porte_Prisme_PP_go");  // Porte_Prisme_PP_go = 0x26003850

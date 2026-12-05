@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+int des_triche_aircraft_status = 1;  // flags 0x7365
+float SND_FX_Doppler = 0.15000000596046448;  // flags 0x7561
+int SND_stereo_souffle;  // flags 0x6566
+int SND_FX_Feedback = 20;  // flags 0x6E6F
+float WTR_Tiling = 0.029999999329447746;
+saveal reinit int SND_FX_Mode = 8;  // flags 0x0066
+int WTR_activation = 1;  // flags 0x6F69
+float WTR_Waves_Height = 0.05000000074505806;  // flags 0x5F65
+float WTR_Water_Height = 10.0;  // flags 0x6569
+int SND_FX_Delay = 250;
+int des_numero_de_l_entree = 2;  // flags 0x6665
+int des_triche_aircraft_passenger = 256;
+float sfx_brightness = 0.5199999809265137;  // flags 0x5F65
+float sfx_Fog_far = 2.0;  // flags 0x7478
+float WTR_Wave_dir;

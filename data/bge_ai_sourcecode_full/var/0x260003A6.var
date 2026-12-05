@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_perso_a_tester;
+int i_mdf[5];
+object o_mdf[5];
+
+function track2 = "Snd_mdf_ActivDesactiv_sma_init";  // Snd_mdf_ActivDesactiv_sma_init = 0x260003A3

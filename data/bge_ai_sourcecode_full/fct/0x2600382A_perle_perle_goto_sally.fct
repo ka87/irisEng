@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object o_bassin;
+vector tv_pos;
+float tf_norm;
+
+o_bassin = @"_PJ_Sally.gao" o_module_bassin;  // _PJ_Sally.gao = 0x71003F5A
+tv_pos = @o_bassin OBJ_PosGet();
+tv_pos += @o_bassin OBJ_HorizonGet() * 0.15;
+tv_pos -= @o_bassin OBJ_SightGet() * 0.05;
+if (i_GS_init)
+{
+    i_GS_init = 0;
+    v_GS_axis_D = OBJ_PosGet() - tv_pos;
+}
+f_GS_indice_blend += TIME_GetDt() * 0.5;
+v_GS_axis_D = MATH_VecBlendRotate(v_GS_axis_D, @o_bassin OBJ_HorizonGet() * 0.05, f_GS_indice_blend);
+tv_pos += v_GS_axis_D;
+tv_pos.z = MATH_FloatMax(tv_pos.z, @"_PJ_Sally.gao" OBJ_PosGet().z + 0.4);  // _PJ_Sally.gao = 0x71003F5A
+OBJ_PosSet(tv_pos);
+tf_norm = MATH_VecNorm(v_GS_axis_D);
+if (tf_norm < 1.0)
+{
+    OBJ_ZoomSet(tf_norm);
+}
+if (f_GS_indice_blend >= 0.8)
+{
+    OBJ_Destroy();
+}

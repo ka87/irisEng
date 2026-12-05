@@ -1,0 +1,459 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 450 model variable(s)
+
+// declaration order: 108 366 367 167 78 397 109 368 168 222 79 169 369 223 21 52 22 80 170 313 53 370 398 197 54 344 147 371 23 55 81 431 261 1 314 293 110 2 345 82 262 198 399 24 56 263 242 25 264 3 243 4 199 83 224 111 400 372 315 244 265 112 373 26 401 113 200 402 316 403 266 84 57 432 346 85 317 114 86 87 171 115 404 294 225 374 172 27 28 267 201 116 268 88 89 318 375 269 148 295 376 226 202 227 245 270 246 90 377 296 319 297 173 149 117 91 247 118 5 58 29 59 6 174 60 347 7 175 61 298 176 119 405 92 30 348 203 8 120 406 150 177 9 204 205 121 62 93 31 299 271 300 178 228 272 122 63 349 206 433 378 64 350 179 248 207 273 301 434 249 320 250 94 407 95 251 151 10 252 208 32 123 351 379 209 352 274 321 353 229 65 33 302 322 66 323 11 96 12 34 230 152 435 35 36 408 436 409 210 275 410 153 411 324 154 437 124 37 155 412 438 276 231 13 156 38 277 354 325 326 157 97 413 211 14 232 125 180 439 39 380 126 278 181 67 127 414 253 40 182 212 415 183 158 184 213 15 279 254 327 41 255 185 214 256 128 328 355 98 159 129 186 381 280 329 281 130 99 16 416 440 441 442 42 417 257 356 187 330 331 233 188 443 17 100 68 131 132 382 444 383 234 133 134 332 333 235 160 215 69 357 70 161 418 334 282 303 135 189 384 335 385 419 43 236 44 420 101 386 45 190 387 388 18 304 283 237 71 336 358 421 136 191 258 445 422 446 423 424 137 389 102 359 337 162 338 192 259 72 447 305 73 216 425 284 306 46 285 286 238 47 448 138 217 390 239 193 19 240 139 391 103 426 140 427 360 428 141 194 74 163 449 361 218 48 429 219 339 164 287 362 142 288 143 165 20 363 166 340 392 104 105 49 307 144 195 289 50 290 393 241 260 394 308 75 145 341 106 309 146 51 342 76 77 220 395 430 364 365 450 310 196 107 343 396 291 311 221 312 292
+
+private int i_joy_action_list[12];  // flags 0x0009
+private int i_joy_action_kit;  // flags 0x0009
+private int i_joy_action_kit_old = -1;  // flags 0x0009
+private int i_joy_external_action_kit;  // flags 0x0009
+private int i_joy_external_attente_action;  // flags 0x0009
+private int i_joy_internal_attente_action;  // flags 0x0009
+private float f_joy_norm;  // flags 0x0009
+private float f_joy_timming_no_down;  // flags 0x0009
+private vector v_joy_vector;  // flags 0x0009
+private float f_time;  // flags 0x0009
+private object ao_overlap_actor[10];  // flags 0x0009
+private vector v_jump_pos;  // flags 0x0009
+private object o_jump_wp;  // flags 0x0009
+private float f_jump_amplitude;  // flags 0x0009
+private float f_jump_timming1;  // flags 0x0009
+private float f_jump_timming2;  // flags 0x0009
+private int i_jump_reception_type;  // flags 0x0009
+private int i_jump_up;  // flags 0x0009
+private vector v_jump_offset_position;  // flags 0x0009
+private int i_ray_gmat_desactive;  // flags 0x0009
+private int i_ray_gamemat1;  // flags 0x0009
+private vector v_jump_start_pos;  // flags 0x0009
+private int i_jump_special_zdm_managment;  // flags 0x0009
+private int i_jump_point_known;  // flags 0x000B
+private object o_ray_wall;  // flags 0x0009
+private int i_rayjump_down_point;  // flags 0x0009
+private int i_jump_petitbond;  // flags 0x0009
+private int i_rayjump_force;  // flags 0x000B
+private vector v_rayjump_force_raydestpos;  // flags 0x0009
+private int i_jump_from_message;  // flags 0x000B
+private int i_jump_dontplay_anticipation;  // flags 0x000B
+private int i_donot_change_amplitude;  // flags 0x000B
+private vector v_jump_ray1posfin;  // flags 0x0009
+private vector v_jump_ray1posdeb;  // flags 0x0009
+private vector v_jump_zdm_reactivation_pos;  // flags 0x0009
+private int i_jump_do_not_change_speed;  // flags 0x000B
+private int i_jump_accrochage_rate;  // flags 0x000B
+private int i_jump_accrochage_interdire_c;  // flags 0x0003
+private int i_jump_accrochage_interdire_m;  // flags 0x0003
+private int i_rayjump_anim_chute;  // flags 0x000B
+private vector v_jump_chute_sight;  // flags 0x0009
+private int i_jump_raccrochage;  // flags 0x000B
+private int i_rayjump_impulsion;  // flags 0x0009
+private object o_jump_on_actor;  // flags 0x0009
+private vector v_jump_sight;  // flags 0x0009
+private int i_jump_cam_cut;  // flags 0x000B
+private vector v_grabwall_sight;  // flags 0x0009
+private vector sight_checker_new_sight;
+private vector sight_checker_old_sight;
+private int sight_checker_counter;  // flags 0x0009
+private float f_blink_progress;  // flags 0x0009
+private float f_blink_time;  // flags 0x0009
+private float f_blink_delai;  // flags 0x0009
+private int i_blink_double_allowed;  // flags 0x000B
+private int i_expression_kit;  // flags 0x0009
+private int i_expression_oldkit;  // flags 0x0009
+private int i_blink_now;  // flags 0x000B
+private int i_expression_de_cinematique;  // flags 0x000B
+private message m_expression_message;  // flags 0x0009
+private int i_d2_use_joy_sight;  // flags 0x000B
+private float f_coef_sight_blend_blend;
+private vector v_joy_vector_blend;
+private vector v_2d_bong_normale;  // flags 0x0009
+private int i_d2_marche_contre_le_mur;  // flags 0x000B
+private float f_time_last_2Dinit;  // flags 0x0009
+private float f_time_last_wait;
+private vector v_plaque_normale;  // flags 0x0009
+private float f_plaque_time_arret;  // flags 0x0009
+private float f_time_plaquecontre;  // flags 0x0009
+private int i_plaque_gmat;  // flags 0x0009
+private float f_kickassi_time;  // flags 0x0009
+private vector v_kick_oriente;  // flags 0x0009
+private object o_magnet;  // flags 0x0009
+private float f_dot_magnet_sight;  // flags 0x0009
+private float f_dot_magnet_pos;  // flags 0x0009
+private int current_pm_mode = 1;  // flags 0x0003
+private int current_pm_priority;  // flags 0x0009
+private function f_cur_root_function;  // flags 0x0009
+private int old_pm_mode;  // flags 0x0009
+private int old_sally_status = -1;  // flags 0x0009
+private float i_same_msg_received_during_ac;  // flags 0x000B
+private int i_cinematique_mode;  // flags 0x000B
+private function f_cinematique_return_function;  // flags 0x0009
+private message msg_cinematique;  // flags 0x0009
+private int i_cinematique_colset = -1;  // flags 0x0009
+private message message_action;
+private float i_paf_force_du_coup;
+private float f_paf_shield_time;
+private float f_paf_time;  // flags 0x0009
+private int i_paf_en_cours;  // flags 0x000B
+private object o_last_paffed;  // flags 0x0009
+private int message_contextuel_recu;
+private message message_contextuel;
+private message msg_fight;  // flags 0x0009
+private message msg_super_prio;  // flags 0x0009
+private int i_message;  // flags 0x000B
+private int i_echec;  // flags 0x000B
+private object o_push_object;  // flags 0x0009
+private int i_push_ok;  // flags 0x0003
+private int i_je_pousse_seule;  // flags 0x000B
+private int i_push_turn;  // flags 0x000B
+private vector v_push_axe;  // flags 0x0009
+private int i_PP_Action1;  // flags 0x0009
+private int i_PP_Action2;  // flags 0x0009
+private int i_PP_Action3;
+private int i_PP_Action4;
+private int i_takeput;  // flags 0x000B
+private int i_takeput_objet;  // flags 0x0009
+private int i_kick_init = 1;  // flags 0x000B
+private int i_kick_hit = 1;  // flags 0x000B
+private vector v_kick_ZDF_Pos = cvector(1.4e-45, 1.4e-45, 1.9745226e-38);  // flags 0x000B
+private object o_action_collide;  // flags 0x0009
+private message am_recieved[4];  // flags 0x0009
+private object o_jeter_surki;  // flags 0x0009
+private object o_jeter_koi;  // flags 0x0009
+private int i_jeter_id;  // flags 0x0009
+private vector v_jeter_offset;  // flags 0x0009
+private object o_jeter_master;  // flags 0x0009
+private int i_fight_on;  // flags 0x000B
+private int i_fight_on_old;  // flags 0x000B
+private int i_fight_zone;  // flags 0x0009
+private int i_fight_flags;  // flags 0x0009
+private object o_fight_look_and_cam;  // flags 0x0009
+private float f_fight_aie;  // flags 0x0009
+private int i_fight_action;  // flags 0x0009
+private float f_time_fight;  // flags 0x0009
+private float f_time_protect;  // flags 0x0009
+private int i_fight_cancel;  // flags 0x000B
+private int i_fight_old_ani_CBits;  // flags 0x0009
+private float f_fight_kick_time;  // flags 0x0009
+private int i_fight_boutonX_valide;  // flags 0x000B
+private int i_fight_boutonR_valide;  // flags 0x000B
+private int i_fight_boutonC_valide;  // flags 0x000B
+private int i_fight_paf_type;  // flags 0x0009
+private float f_fight_paf_energie;  // flags 0x0009
+private int i_fight_paffed;  // flags 0x000B
+private int i_fight_must_sight = 1;  // flags 0x000B
+private vector v_fight_zdef_pos;  // flags 0x0009
+private vector v_fight_zdef_size;  // flags 0x0009
+private vector v_fight_roulade_vector;
+private vector v_fight_morfle;  // flags 0x0009
+private float f_fight_morfle_energie;  // flags 0x0009
+private object o_fight_morfle;  // flags 0x0009
+private float f_fight_morfle_time;  // flags 0x0009
+private float f_fight_morfle_defense_nbr;  // flags 0x0009
+private int i_fight_morfle_defense_flag;  // flags 0x0009
+private int i_morfle_action_item;
+private int i_fight_morfle_anim_defense;
+private int i_speak_fini = 1;  // flags 0x000B
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;  // flags 0x0009
+int des_i_type_acteur;  // flags 0x0002
+private object des_o_acteur_suividesyeux;
+private vector des_v_hauteur_cible = cvector(0.0, 0.0, 1.5);
+private int des_i_RT_flags;
+private float des_f_RT_vitesse_de_rotation = 0.15000000596046448;
+private vector v_head_joy_vector_blend;
+private int ai_expr_bouche_blabla_liste[32];  // flags 0x0009
+private int i_expr_bouche_blabla_id;  // flags 0x0009
+private int i_expr_bouche_auto;  // flags 0x000B
+private float f_expr_factor_target[7];  // flags 0x0009
+private float f_expr_factor_current[7];  // flags 0x0009
+private float f_expr_prog_current[7];  // flags 0x0009
+private float f_expr_speed[7];  // flags 0x0009
+private float f_expr_forme[7];  // flags 0x0009
+private float f_expr_flag[7];  // flags 0x0009
+private object o_action_kit_owner;
+private object o_action_kit_owner_old;
+private int ti_action2;
+private vector macro_regard_aleatoire_v_curr;
+private vector macro_regard_aleatoire_v_targ;
+private vector macro_regard_aleatoire_v_inte;
+private int macro_regard_aleatoire_i_cpt;
+private int i_anim_attente = -1;
+private float f_attente_delai = 3.0;
+private float f_attente_course;
+private float f_time_before_anim_attente;
+private float f_time_before_regard_aleatoir;
+private int i_attente_force;  // flags 0x0003
+private int i_jump_action_cloche;
+private object o_take_put_on;
+private object o_objet_en_main;
+private vector v_grabwall_pos_zone;
+private float f_takeput_scale;
+private float f_takeput_scale_target;
+private int i_takeput_blendversactor_mode;
+private float f_takeput_meta_time;
+private float f_takeput_tempo;
+private object o_take_put_oriente;
+private int i_take_put_posset;  // flags 0x0009
+private object o_module_tete;  // flags 0x0009
+private object o_module_cheuveux;
+private object o_module_pupD;
+private object o_module_pupG;
+private object o_module_PlugMainG;
+private object o_module_shield;
+private object o_module_mainG;
+private object o_module_mainD;
+private vector v_reflex_sight;
+private float f_time_cogne_comp;  // flags 0x0009
+float f_t;
+private vector v_fight_axe_perso_sally;
+private float f_fight_dist_perso_sally;
+private float f_fight_coef_blendrotate;
+vector v_axe;
+float f_time_jump;
+int i_mana_message;  // flags 0x0008
+float f_fight_time_roulade;
+float f_roulade_oriente_speed;
+private int i_sfx_halo = -1;
+private float f_sfx_halo_time;
+private int i_sfx_halo_color;
+private float f_time_last_cine;
+private vector stress_sequence_vec_target;
+private vector stress_sequence_vec_source;
+private float stress_sequence_time;
+private float stress_sequence_curdelay;
+private int stress_sequence_id;
+private vector stress_sequence_vec[20];
+private float stress_sequence_delay[20];
+private int stress_sequence_sym = 1;
+private int i_shape_gant;  // flags 0x0003
+private int i_shape_haute_def;  // flags 0x0003
+private int i_cheat_status;  // flags 0x0003
+private int i_cheat_compagnon_nbr;
+private int i_cheat_compagnon_ID;
+private object o_objet_en_main_AP;
+private int i_fight_morfle_nbr;
+private int i_app_photo_must_desapear;  // flags 0x0003
+private float f_time_exit_mode_look;
+private float f_time_lance_un_frisbee;
+private float f_time_coef;
+private float f_time_coef_ref;
+private int i_fight_axe_paf;
+private color i_shield_target_color = 0x007DEFD4;
+private int i_shield_on;  // flags 0x0003
+private float f_time_sortie_shield;
+private vector v_shield_axe;
+private vector v_shield_torce;
+private object o_module_torce;
+private float f_time_R2;
+int i_bond_blend;
+private float f_time_d;
+private float f_time_g;
+private float f_time_m;
+private float f_time_mg;
+private vector v_axe_sightjoy;  // flags 0x0009
+int haloG = -1;
+float haloG_size;
+int haloD = -1;
+float haloD_size;
+int haloM = -1;
+float haloM_size;
+int haloMg = -1;
+float haloMg_size;
+int i_SFX_Ano;
+int i_SFX_Ano_old;
+float f_SFX_Ano_size[5];
+int i_SFX_Ano_status;
+float f_zz;
+int GFX = -1;
+vector v_axez[5];
+vector v_table_around[36];
+color colora;
+color colorb;
+float f_posz[5];
+private float f_fight_blend_coef;
+private float f_time_ano;
+private object o_fight_who_old;
+private float f_sfx_noise_big;
+private float f_sfx_noise_total;
+private float f_kick_time_ref;
+private float f_time_last_ano;
+private int i_fight_cam_cumul_kick;
+int i_already_hit;
+float f_fight_time_salto;
+float f_le_plus_loin;
+float f_time_repoussing;
+vector v_pos_after_recal_old;
+vector v_pos_after_recal;
+int tai_report_rank[30];
+int i_do_not_corner;  // flags 0x0002
+private float f_time_gaz;  // flags 0x0009
+object o_flash_gaz;
+private float f_fight_time_cumul_kick;
+private int i_fight_must_release_R2;  // flags 0x0003
+private int GFX_Smoke = -1;
+private float f_gfx_rate;
+private int i_do_smoke;
+private float f_time_smoke;
+private float f_time_gaz_paf;
+private float f_fight_time;
+private float f_fight_time_action;
+private object ao_Fight_list_of_actors[30];  // flags 0x0009
+private float af_Fight_list_of_distances[30];  // flags 0x0009
+private int ai_Fight_list_of_bits[30];  // flags 0x0009
+private int i_Fight_list_nbr;  // flags 0x0009
+private object o_fightSE_who_old[1];  // flags 0x0009
+private object o_fightSE_who;  // flags 0x0009
+private int i_fightSE_zone;  // flags 0x0009
+private int i_fightSE_bit;  // flags 0x0009
+private float f_fight_blend_speed;
+private int i_fight_id_FM;
+private int i_power_on;
+private float f_power_time;
+int i_SFX_baton_Halo1 = -1;
+int i_SFX_baton_Halo2 = -1;
+private float f_fight_time_button;
+private vector v_fight_kick_axis;
+private vector v_fight_kick_axis_non_tourne;
+private float f_fight_ratio_distance;
+private int i_fight_kick_enchainement_id;
+private int i_fight_action_courante_cbits;
+private int i_fight_action_courante_cbits;
+private float f_fight_kick_time_cb1;
+private vector v_fight_memo_axis;
+private vector v_fight_kickselector_axis;
+private int i_fight_zdef_nbr_paf_max;
+private vector v_fight_att_sight;
+private vector v_fight_att_horiz;
+private int i_fight_kickselector_mode;
+float f_time_memo_sighthoriz;
+private int i_fight_must_staff;
+private float f_fight_duree_fenetre_1;
+private int i_fight_fenetre2;  // flags 0x0003
+private int i_SF_baton;
+private float f_baton_XMen_blend;
+private float f_baton_XMen_blend_target;
+private int i_baton_XMen_color;
+private vector v_fight_kick_axis_force;
+private int i_fight_distance;
+private int GFX_Particules = -1;
+private int i_fight_kick_fenetre2;
+private float f_time_last_mvt;
+private int i_fight_shield_sight_and_snap;  // flags 0x0003
+private int i_fight_must_salto;  // flags 0x0003
+private float f_toutchy_norm;
+private vector v_mur_axis_old;
+private float f_look_hauteur_tete;
+private float f_look_disthoriz_tete;
+private int i_sally_est_force_accroupi;  // flags 0x0003
+private vector v_fight_pafkick_axis_force;
+private int i_animchange_anim;
+private vector v_animchange_orientation;
+private vector v_paf_lastvector;
+private float f_fight_kick_dist;
+private object o_fight_perso_kicke;
+private int i_fight_devant;
+private vector v_pos_h1;
+private vector v_pos_h2;
+private object o_fight_last_sighted_perso;
+private int i_fight_big_SA;  // flags 0x0003
+private float f_tt;
+private object o_fight_perso_esquive;
+private float f_fight_look_time;
+private float f_fight_esquive_time;
+private int i_stealth_accroupi;  // flags 0x0003
+private int GFX_Flash = -1;
+private float f_zz_blend_coef;
+private float f_sin;
+private int i_Fight_dymmy;
+private int i_flag_paf_abborted;  // flags 0x0003
+private int i_jump_buttonjump_test;  // flags 0x0003
+private int i_joy_external_attente_action;
+private float f_lightUP_current;
+private float f_lightUP_target;
+private float f_lightUP_old;
+private float f_lightDN_current;
+private float f_lightDN_target;
+private float f_lightDN_old;
+private object o_module_bassin;
+private object o_module_ventre;
+private object o_module_sac;
+private int i_reflex_action_courante;
+private int i_stealth_mode;  // flags 0x0003
+private float f_time_wait_plaque_mur;
+private float f_sight_speedup = 1.0;
+private float f_reflex_speed_courant;
+private function f_jump_function;
+private int i_gmat_sol;
+private object o_baton_en_main;
+private int i_sally_arret;  // flags 0x0003
+private float f_sally_arret_speed = 1.0;
+private int i_reflex_actionitem_courante;
+private int i_reflex_action_courante_old = -1;
+private int i_reflex_actionitem_courante_ = -1;
+private int f_anim_freq_ref = 60;
+private int i_sally_ombre;  // flags 0x0003
+private int i_fight_coup_long_interdit;  // flags 0x0003
+private int i_must_stop_joy;  // flags 0x0003
+private int i_snd;
+private int i_rnd_snd;
+private int i_rnd_esquive_snd;
+private int i_attente_a_interrompre;
+private int i_reflex_action_desflags_cour;
+private int i_reflex_action_desflags_old;
+private float f_time_before_anim_attente_ch;
+private int i_joy_internal_attente_action = -1;
+private int i_baton_visible = 1;  // flags 0x0003
+private float f_baton_progression = 1.0;
+private int i_do_uppercut;  // flags 0x0003
+private int i_snd_cri_SA = -1;
+private float f_time_GrabWall;
+private vector v_balayage_axis;
+private float f_paf_time_force;
+private object o_go;
+private int i_regard_mode_regard;
+private int i_force_shadow;
+private int i_st_on_corner;
+private vector v_var_axis;
+private int i_fight_freqmanager_raz;
+private int i_kick_demande_old;
+float f_fight_freqmanager_speedcoef = 1.0;
+vector v_new_axis;
+vector v_old_axis;
+float tmp_float = -0.7379999756813049;
+private float f_jump_amplitudax;
+private int i_force_attenuation;
+private float f_rot_coef;
+private int i_demi_tour_anim = -1;
+private int i_freeze;  // flags 0x0003
+private vector v_SA_start_pos;
+private vector v_demi_tour_axis;
+private float f_demi_tour_angle;
+private vector v_demi_tour_startaxis;
+private int i_joy_must_be_null;  // flags 0x0003
+private int i_abort_eat;  // flags 0x0003
+private int i_abort_mort;  // flags 0x0003
+private int i_abort_mdisk;  // flags 0x0003
+private int i_abort_mdisk_flag;  // flags 0x0003
+private float f_meta_wait;
+private int i_sally_est_force_accroupi_ol;
+private int i_batonx;
+private float f_time_antibug = 15.0;
+
+function track2 = "Sally_sa_init";  // Sally_sa_init = 0x7100AF12

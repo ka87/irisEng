@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+if (0)
+{
+    @"_PJ_Camera.gao" i_usertomario = 0;  // _PJ_Camera.gao = 0x71003F56
+    @"_PJ_Camera.gao" f_ideal_dist = 25;  // _PJ_Camera.gao = 0x71003F56
+    tv_temp = @"_PJ_Aircraft.gao" OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+    @"_PJ_Camera.gao" f_ideal_Z = tv_temp.z + 15;  // _PJ_Camera.gao = 0x71003F56
+    i_attaque = 0;
+}

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_comp;
+message tm_msg;
+
+if (@"univers.oin" Perso_ID_Companion == -1)  // univers.oin = 0x71003FF9
+{
+    return;
+}
+to_comp = @"univers.oin" Perso_ID_actor[@"univers.oin" Perso_ID_Companion];  // univers.oin = 0x71003FF9
+if (COL_BVObjectObject(acteur_a_detecter) && (@to_comp OBJ_CustomBitsTest(512) && !@to_comp OBJ_CustomBitsTest(2048)))
+{
+    tm_msg.msg_id = 6;
+    tm_msg.msg_int1 = 0;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_float2 = 1000;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = OBJ_Me();
+    @to_comp MSG_Send(tm_msg);
+}

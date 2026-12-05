@@ -1,0 +1,58 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_chaos)
+{
+    if (TIME_Elapsed(f_time_chaos_U, f_delai_chaos_U))
+    {
+        f_time_chaos_U = TIME_Get();
+        f_delai_chaos_U = MATH_RandFloat(des_f_chaos_U_delai_min, des_f_chaos_U_delai_max);
+        f_MAT_MT_U_speed = MATH_RandFloat(des_f_chaos_speed_U_min, des_f_chaos_speed_U_max);
+    }
+    if (TIME_Elapsed(f_time_chaos_V, f_delai_chaos_V))
+    {
+        f_time_chaos_V = TIME_Get();
+        f_delai_chaos_V = MATH_RandFloat(des_f_chaos_V_delai_min, des_f_chaos_V_delai_max);
+        f_MAT_MT_V_speed = MATH_RandFloat(des_f_chaos_speed_V_min, des_f_chaos_speed_V_max);
+    }
+}
+else
+{
+    if (OBJ_CapaTest(256))
+    {
+        f_MAT_MT_U_speed = MATH_FloatBlend(f_MAT_MT_U_speed, des_f_MAT_speed_U_ON, des_f_U_blend_speed * TIME_GetDt());
+        f_MAT_MT_V_speed = MATH_FloatBlend(f_MAT_MT_V_speed, des_f_MAT_speed_V_ON, des_f_V_blend_speed * TIME_GetDt());
+    }
+    else
+    {
+        f_MAT_MT_U_speed = MATH_FloatBlend(f_MAT_MT_U_speed, des_f_MAT_speed_U_OFF, des_f_U_blend_speed * TIME_GetDt());
+        f_MAT_MT_V_speed = MATH_FloatBlend(f_MAT_MT_V_speed, des_f_MAT_speed_V_OFF, des_f_V_blend_speed * TIME_GetDt());
+    }
+}
+f_MAT_MT_U_pos += f_MAT_MT_U_speed * TIME_GetDt();
+f_MAT_MT_V_pos += f_MAT_MT_V_speed * TIME_GetDt();
+while (f_MAT_MT_U_pos >= 1.0)
+{
+    f_MAT_MT_U_pos -= 1.0;
+}
+while (f_MAT_MT_U_pos < 0)
+{
+    f_MAT_MT_U_pos += 1.0;
+}
+while (f_MAT_MT_V_pos >= 1.0)
+{
+    f_MAT_MT_V_pos -= 1.0;
+}
+while (f_MAT_MT_V_pos < 0)
+{
+    f_MAT_MT_V_pos += 1.0;
+}
+if (OBJ_CapaTest(1))
+{
+    f_current_alpha = MATH_FloatBlend(f_current_alpha, des_i_alpha_ON, des_f_alpha_blend_speed * TIME_GetDt());
+}
+else
+{
+    f_current_alpha = MATH_FloatBlend(f_current_alpha, des_i_alpha_OFF, des_f_alpha_blend_speed * TIME_GetDt());
+}

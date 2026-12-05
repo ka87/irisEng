@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private int des_i_control_axis = 1;  // flags 0x0003
+private float des_f_max_mgs = 2.0;
+object des_o_actor_CapaSwitch = "Porte_Indy_Inter.gao";  // Porte_Indy_Inter.gao = 0x10005BB2
+private float des_f_idealdist = 3.0;
+object des_o_actor_sight = "Porte_Indy.gao";  // Porte_Indy.gao = 0x10005BAA
+int des_i_auto_desactive = 1;
+int des_i_axis_sens;  // flags 0x0008
+private float des_f_time_disactivate = 2.0;  // flags 0x000B
+int des_i_cut_enter = 1;

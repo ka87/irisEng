@@ -1,0 +1,122 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+float tf_dot1;
+float tf_dot2;
+vector tv_temp;
+
+if (des_i_sf_jesuisla)
+{
+    if (des_i_sf_jesuisla > 0)
+    {
+        if (des_i_sf_jesuisla >= 10000)
+        {
+            ti_i = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        ti_i = 0;
+    }
+    if (!ti_i)
+    {
+        OBJ_Destroy();
+    }
+}
+tv_temp = OBJ_PosGet();
+tf_dot1 = MATH_VecDotProduct(BV_MinGet(), OBJ_SightGet());
+tf_dot2 = MATH_VecDotProduct(BV_MaxGet(), OBJ_SightGet());
+if (MATH_AbsFloat(tf_dot1) > MATH_AbsFloat(tf_dot2))
+{
+    f_sight_side = MATH_FloatSign(tf_dot1);
+}
+else
+{
+    f_sight_side = MATH_FloatSign(tf_dot2);
+}
+f_time_activation = TIME_Get();
+if (des_o_objet_a_tester)
+{
+    c_color = 0xC0;
+}
+else
+{
+    c_color = 0xC04040;
+}
+des_f_intensite_min += 1.0;
+des_f_intensite_max += 1.0;
+f_intensite_offset = des_f_intensite_max - des_f_intensite_min;
+des_dist_sound_off *= des_dist_sound_off;
+OBJ_MorphFactorSet(0, des_f_largeur);
+OBJ_MorphProgSet(0, 1.0);
+OBJ_MorphFactorSet(1, 1.0);
+OBJ_MorphProgSet(1, 1.0);
+o_aircraft = @"univers.oin" Perso_ID_actor[10];  // univers.oin = 0x71003FF9
+o_militaire = @"univers.oin" Perso_ID_actor[1];  // univers.oin = 0x71003FF9
+if (des_i_point_de_vie)
+{
+    if (@"univers.oin" world_ID == 220)  // univers.oin = 0x71003FF9
+    {
+        des_i_point_de_vie = 20;
+    }
+    else
+    {
+        des_i_point_de_vie = 20;
+    }
+}
+if (des_i_mort_immediate)
+{
+    des_i_point_de_vie *= 10000;
+}
+des_puissance = 4;
+if (!des_i_axe_de_recalage)
+{
+    v_rec_axis = OBJ_HorizonGet();
+}
+else
+{
+    if (des_i_axe_de_recalage == 1)
+    {
+        v_rec_axis = OBJ_BankingGet();
+    }
+    else
+    {
+        v_rec_axis = OBJ_SightGet();
+    }
+}
+if (!des_f_coef_frequence)
+{
+    des_f_coef_frequence = MATH_RandFloat(0.95, 1.1);
+}
+i_nb_perso_a_flasher = ARR_ObjSearch(des_o_acteur_a_flasher[0], 5, 0);
+if (o_militaire && i_nb_perso_a_flasher != -1)
+{
+    ti_i = ARR_ObjSearch(des_o_acteur_a_flasher[0], 5, o_militaire);
+    if (ti_i == -1)
+    {
+        des_o_acteur_a_flasher[i_nb_perso_a_flasher] = o_militaire;
+        i_nb_perso_a_flasher++;
+    }
+}
+AI_CBAdd(OBJ_Me(), 2, "Barriere_Alarme_BA_exec_sound");  // Barriere_Alarme_BA_exec_sound = 0x72006141
+if (des_o_objet_a_tester || des_o_objet_actif)
+{
+    if (!des_o_objet_a_tester || !des_o_objet_actif)
+    {
+        des_mode_test3 = 1;
+    }
+    AI_TrackCurChangeNow("Barriere_Alarme_BA_reflex");  // Barriere_Alarme_BA_reflex = 0x72000838
+}
+else
+{
+    f_activation_coef = 1.0;
+    OBJ_MorphFactorSet(1, des_f_intensite_max);
+    AI_CBAdd(OBJ_Me(), 2, "Barriere_Alarme_BA_comportement_ON");  // Barriere_Alarme_BA_comportement_ON = 0x72000831
+    AI_TrackCurStop();
+}

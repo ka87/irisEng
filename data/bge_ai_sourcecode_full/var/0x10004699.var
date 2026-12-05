@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int type_de_fonctionnement = 1;  // flags 0x0655
+int SF_qui_me_commande = 2670;  // flags 0x0657
+object Capa_qui_me_commande1 = "OBJ_BNK_Interrupteur_Bouclier.gao";  // flags 0x3F80; OBJ_BNK_Interrupteur_Bouclier.gao = 0x10004691
+object o_BV_test_separation = "DEC_00_03_entreesas.gao";  // DEC_00_03_entreesas.gao = 0x1F0005D6
+int i_nbr_track_ouverture = 1;
+int snd_le_son_douverture_boucle = 1;

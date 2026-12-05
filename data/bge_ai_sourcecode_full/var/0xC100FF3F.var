@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_cacher_groupe_de = "SCT_part_07.gao";  // SCT_part_07.gao = 0xC100FF3E
+object des_ao_virer_les_secteurs[40] = ("SCT_part_00.gao", "SCT_part_01.gao", "SCT_part_02.gao", "SCT_part_03.gao", "SCT_part_04.gao", "SCT_part_04bis.gao", "SCT_part_05.gao", "Secteur_SAS.gao", "SCT_part_10.gao", "SCT_part_11.gao", "SCT_part_eau.gao", "SCT_part_ville2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // SCT_part_00.gao = 0xC100FF24; SCT_part_01.gao = 0xC100FF27; SCT_part_02.gao = 0xC100FF2A; SCT_part_03.gao = 0xC100FF2D; SCT_part_04.gao = 0xC100FF30; SCT_part_04bis.gao = 0xC100FF37; SCT_part_05.gao = 0xC100FF38; Secteur_SAS.gao = 0xC100FE8C; SCT_part_10.gao = 0xC100FF47; SCT_part_11.gao = 0xC100FF4A; SCT_part_eau.gao = 0xC100FF4D; SCT_part_ville2.gao = 0xC100FF88

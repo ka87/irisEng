@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+float des_f_time_on = 0.10000000149011612;  // flags 0x4130
+object des_o_target = "OBJ_BNK_Interrupteur_porte_judas_1_5.gao";  // OBJ_BNK_Interrupteur_porte_judas_1_5.gao = 0xD9005A0B
+float des_f_vala_angle = 90.0;

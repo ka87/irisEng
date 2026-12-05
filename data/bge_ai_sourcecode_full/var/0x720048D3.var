@@ -1,0 +1,48 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 39 model variable(s)
+
+// declaration order: 28 12 26 24 17 30 21 29 37 22 34 18 31 7 38 1 25 39 2 15 19 3 8 4 9 5 10 6 11 13 16 20 23 27 32 33 35 36 14
+
+object des_o_obj_get_mat;
+int des_i_num_mat;
+int des_i_num_couche;
+float des_f_U_blend_speed = 2.0;
+float des_f_MAT_U;
+float des_f_MAT_Scale_U = 1.0;
+float des_f_MAT_speed_U_ON = 100.0;
+float des_f_MAT_speed_U_OFF;
+float des_f_V_blend_speed = 2.0;
+float des_f_MAT_V;
+float des_f_MAT_Scale_V = 1.0;
+float des_f_MAT_speed_V_ON = 100.0;
+float des_f_MAT_speed_V_OFF;
+float des_f_alpha_blend_speed = 1.0;
+int des_i_alpha_ON = 255;
+int des_i_alpha_OFF;
+int des_chaos;  // flags 0x0002
+float des_f_chaos_speed_U_min = -50.0;
+float des_f_chaos_speed_U_max = 50.0;
+float des_f_chaos_U_delai_min = 0.5;
+float des_f_chaos_U_delai_max = 1.0;
+float des_f_chaos_speed_V_min = -50.0;
+float des_f_chaos_speed_V_max = 50.0;
+float des_f_chaos_V_delai_min = 0.5;
+float des_f_chaos_V_delai_max = 1.0;
+private float f_MAT_MT_U_speed;
+private float f_MAT_MT_V_speed;
+private float f_MAT_MT_U_pos;
+private float f_MAT_MT_V_pos;
+private float f_MAT_MT_U;
+private float f_MAT_MT_V;
+private float f_MAT_MT_Scale_U;
+private float f_MAT_MT_Scale_V;
+private float f_current_alpha;
+private float f_time_chaos_U;
+private float f_delai_chaos_U;
+private float f_time_chaos_V;
+private float f_delai_chaos_V;
+private int i_alpha;
+
+function track0 = "SFX_Texture_Scroller_SFX_TS_init";  // SFX_Texture_Scroller_SFX_TS_init = 0x720048D1

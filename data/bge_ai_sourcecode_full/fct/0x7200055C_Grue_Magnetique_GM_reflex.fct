@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_speed;
+int ti_dest_freq;
+
+if (i_sound_grue != -1)
+{
+    tf_speed = MATH_VecNorm((OBJ_PosGet() - v_last_pivot_pos) / TIME_GetDt());
+    v_last_pivot_pos = OBJ_PosGet();
+    tf_speed /= des_grue_speed;
+    tf_speed = MATH_FloatMin(tf_speed, 1.0);
+    f_sound_grue_curvol = MATH_FloatBlend(f_sound_grue_curvol, f_sound_grue_vol * tf_speed, 12.0 * TIME_GetDt());
+    SND_VolSet(i_sound_grue, f_sound_grue_curvol);
+    ti_dest_freq = MATH_FloatBlend(i_sound_grue_freqref * 0.8, i_sound_grue_freqref, tf_speed);
+    i_sound_grue_freq = MATH_FloatBlend(i_sound_grue_freq, ti_dest_freq, 8.0 * TIME_GetDt());
+    SND_FreqSet(i_sound_grue, i_sound_grue_freq);
+}

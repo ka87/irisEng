@@ -1,0 +1,159 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb_coll;
+int ti_nb_non_valide;
+int ti_nb_valide;
+int ti_ind;
+int ti_ind2;
+int ti_ind_good;
+float tf_lod_min;
+float tf_lod_max;
+float tf_pourcent;
+object tao_coll[100];
+vector tv_pos_center;
+vector tv_pos_cible;
+float tf_testx;
+float tf_testy;
+int ti_defaut;
+object to_machin;
+object tao_look_object_mission[100];
+int tai_look_validite_mission[100];
+object ttao_look_object_mission[100];
+int ti_animaux;
+object tao_animaux[100];
+int ti_nb_animaux;
+int ti_colmap;
+
+to_machin = AI_MainActorGet(0);
+ti_colmap = @to_machin COL_ColMapActivationGet();
+@to_machin COL_ColMapActivationSet(0, -1);
+ti_ind = 0;
+ti_ind_good = 0;
+i_look_object_nb = 0;
+ti_nb_valide = 0;
+ti_animaux = 0;
+ti_nb_animaux = 0;
+ti_nb_coll = COL_AllVisibleObjectsGet(tao_coll[0], 64, 0, 2);
+while (ti_ind < ti_nb_coll)
+{
+    tao_coll[ti_ind_good] = tao_coll[ti_ind];
+    to_machin = tao_coll[ti_ind];
+    ti_defaut = 0;
+    if (@to_machin OBJ_PhotoValue(-1, ti_defaut))
+    {
+        ti_defaut = to_machin.des_int3;
+        ti_defaut &= 0xFF000000;
+        ti_defaut >>= 24;
+        if (to_machin.des_int3 & 0xFF000000 >> 24 || @to_machin OBJ_InfoPhotoMissionGet())
+        {
+            ao_look_object_mission[ti_animaux] = to_machin;
+            ai_look_validite_mission[ti_animaux] = 0;
+            ti_animaux++;
+            tao_animaux[ti_nb_animaux] = to_machin;
+            ti_nb_animaux++;
+        }
+        else
+        {
+            if (!ti_animaux)
+            {
+                ao_look_object_mission[i_look_object_nb] = to_machin;
+                ai_look_validite_mission[i_look_object_nb] = 0;
+                i_look_object_nb++;
+            }
+        }
+    }
+    else
+    {
+        if (!(ti_defaut & 4))
+        {
+            if (to_machin.des_int3 & 0xFF000000 >> 24 || @to_machin OBJ_InfoPhotoMissionGet())
+            {
+                tao_animaux[ti_nb_animaux] = to_machin;
+                ti_nb_animaux++;
+            }
+            tao_look_object_mission[ti_nb_valide] = to_machin;
+            tai_look_validite_mission[ti_nb_valide] = ti_defaut;
+            ti_nb_valide++;
+        }
+        else
+        {
+            ti_ind_good++;
+        }
+    }
+    ti_ind++;
+}
+if (ti_animaux)
+{
+    i_look_object_nb = ti_animaux;
+}
+i_look_object_valide = 0;
+if (!i_look_object_nb && ti_nb_valide)
+{
+    i_look_object_valide = 0;
+    ti_ind = 0;
+    while (ti_ind < ti_nb_valide)
+    {
+        tf_pourcent = @tao_look_object_mission[ti_ind] OBJ_InfoPhotoLODGet(0);
+        if (!MATH_FloatNullEpsilon(tf_pourcent))
+        {
+            tv_pos_cible = @tao_look_object_mission[ti_ind] OBJ_InfoPhotoPivotGet();
+            tv_pos_center = VIEW_3dWorldTo2d(0, tv_pos_cible);
+            tf_testx = tv_pos_center.x;
+            tf_testy = tv_pos_center.y;
+            if (tf_testx > 0.0 && (tf_testx < 1.0 && (tf_testy > 0.0 && tf_testy < 1.0)))
+            {
+                tv_pos_center = @"_PJ_Camera_Speciale.gao" OBJ_PosGet();  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+                to_machin = @"_PJ_Sally.gao" COL_RayObject_Vector(tv_pos_center, tv_pos_cible - tv_pos_center, -1, 0, 0, 0);  // _PJ_Sally.gao = 0x71003F5A
+                DBG_RenderVector(tv_pos_center, tv_pos_cible - tv_pos_center, 255);
+                if (to_machin == AI_MainActorGet(0))
+                {
+                    to_machin = 0;
+                }
+                if ((!to_machin || to_machin == tao_look_object_mission[ti_ind]) && i_look_object_nb < 20)
+                {
+                    tao_look_object_mission[i_look_object_nb] = tao_look_object_mission[ti_ind];
+                    tai_look_validite_mission[i_look_object_nb] = tai_look_validite_mission[ti_ind];
+                    i_look_object_nb++;
+                }
+            }
+        }
+        ti_ind++;
+    }
+    if (i_look_object_nb)
+    {
+        ti_ind = ARR_ObjSearch(tao_look_object_mission[0], i_look_object_nb, o_look_object_old);
+        if (ti_ind == -1 || TIME_Elapsed(f_look_time_change_target, 0.5))
+        {
+            ti_ind = ARR_ObjBestSight_InfoPhoto(tao_look_object_mission[0], i_look_object_nb, @"_PJ_Camera_Speciale.gao" OBJ_PosGet(), @"_PJ_Camera_Speciale.gao" OBJ_SightGet(), 0.001);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+            ao_look_object_mission[0] = tao_look_object_mission[ti_ind];
+            ai_look_validite_mission[0] = tai_look_validite_mission[ti_ind];
+        }
+        else
+        {
+            ti_ind = ti_ind;
+        }
+        i_look_object_nb = 1;
+    }
+}
+if (i_look_object_nb)
+{
+    ti_ind = ARR_ObjBestSight_InfoPhoto(ao_look_object_mission[0], i_look_object_nb, @"_PJ_Camera_Speciale.gao" OBJ_PosGet(), @"_PJ_Camera_Speciale.gao" OBJ_SightGet(), 0.001);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+    o_look_object = ao_look_object_mission[ti_ind];
+    i_look_object_valide = ai_look_validite_mission[ti_ind];
+    tv_pos_center = @o_look_object OBJ_InfoPhotoPivotGet();
+    tv_pos_center = VIEW_3dWorldTo2d(0, tv_pos_center);
+    i_look_objet_mission = 1;
+    if (ti_animaux)
+    {
+        ao_look_object_mission[0] = ao_look_object_mission[ti_ind];
+        ai_look_validite_mission[0] = 0;
+    }
+}
+else
+{
+    o_look_object = 0;
+}
+to_machin = AI_MainActorGet(0);
+@to_machin COL_ColMapActivationSet(ti_colmap, ~ti_colmap);

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_i_etage = 100;
+int I_Speak = 1;
+save reinit float f_distance_trop_loin = 4.0;  // flags 0x003E
+text at_questionsReponses[20][2] = (text(3489672734, 19), text(3489672734, 20), text(3489672734, 21), text(3489672734, 22), text(3489672734, 23), text(3489672734, 24), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));
+save reinit int i_occupation_type[30] = (0, 3, 4, 3, 2, 4, 3, 2, 3, 4, 3, 2, 4, 2, 3, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x003A
+int des_i_animaux = 55;  // flags 0x0002
+save reinit int ai_conditions[20][4] = (12138, 0, 0, 0, 2138, 12033, 0, 0, 2033, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x003A
+saveal int ai_grisage[20] = (407, 409, 411, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float f_speed_coef = 80.0;
+saveal private network n_occupation_network = "waylink_Unnamed31.gao";  // flags 0x004B; waylink_Unnamed31.gao = 0x10002C23
+float f_distance_trop_proche = 2.0;  // flags 0x0002
+saveal object o_occupation_pos[30] = ("NET_Occ_Dodo_Phare_Kip.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occ_MangerOFrigo.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occupation_Gosse_Alt_01.gao", "NET_Occ_MangerOFrigo.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occupation_Gosse_Alt_01.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occ_MangerOFrigo.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occupation_Gosse_Alt_01.gao", "NET_Occ_DodoYoagoyo_a_virer.gao", "NET_Occupation_Gosse_Alt_01.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occ_Dodo_ArbreYoa.gao", "NET_Occupation_Gosse_Alt_01.gao", "NET_Occ_Att_Radio_00.gao", "NET_Occ_Dodo_Phare_Kip.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0046; NET_Occ_Dodo_Phare_Kip.gao = 0x10002B9B; NET_Occ_Att_Radio_00.gao = 0x10002D80; NET_Occ_MangerOFrigo.gao = 0x10002F37; NET_Occupation_Gosse_Alt_01.gao = 0x10003098; NET_Occ_DodoYoagoyo_a_virer.gao = 0x10002DDA; NET_Occ_Dodo_ArbreYoa.gao = 0x10002BA0
+saveal private float f_occupation_hour[30] = (6.5, 7.25, 7.5, 8.760000228881836, 10.25, 10.5, 11.0, 12.100000381469727, 13.25, 13.5, 15.100000381469727, 15.5, 15.75, 16.5, 17.25, 17.5, 17.75, 18.75, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);  // flags 0x004F
+text at_question_reponse_OK[2] = (text(3489672734, 12), text(1224836942, 27));

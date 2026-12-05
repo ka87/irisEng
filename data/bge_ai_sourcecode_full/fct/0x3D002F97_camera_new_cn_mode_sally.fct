@@ -1,0 +1,368 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_joy_0;
+vector tv_joy_1;
+vector tv_temp;
+vector tv_temp1;
+vector tv_temp2;
+vector tv_temp3;
+int ti_temp;
+int ti_sealth;
+float tf_temp;
+float tf_temp1;
+object to_mur_devant;
+object to_obj;
+int ti_action;
+int ti_look_bas;
+int ti_look_haut;
+int ti_rayins;
+vector tv_ideal_axis;
+float tf_best;
+float tf_dist;
+object to_objfight;
+int i;
+
+tv_joy_1 = v_joy_1;
+if (@"univers.oin" i_INV_OptionsFlags & 2)  // univers.oin = 0x71003FF9
+{
+    tv_temp = -tv_joy_1;
+}
+if (MATH_AbsFloat(tv_joy_1.x) < 0.3)
+{
+    tv_joy_1.x = 0;
+}
+if (MATH_AbsFloat(tv_joy_1.y) < 0.5)
+{
+    tv_joy_1.y = 0;
+}
+if (IO_ButtonJustPressed(10))
+{
+    i_request_cut = 1;
+}
+f_request_big_blend = 8;
+if (44 > 0)
+{
+    ti_sealth = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 44);
+}
+else
+{
+    ti_sealth = 0;
+}
+if (@"_PJ_Sally.gao" ACT_ActionGet() == 2)  // _PJ_Sally.gao = 0x71003F5A
+{
+    ti_sealth = 0;
+}
+ti_action = @"_PJ_Sally.gao" ACT_ActionGet();  // _PJ_Sally.gao = 0x71003F5A
+ti_rayins = 0;
+if (@"_PJ_Sally.gao" OBJ_FlagsControlGet() & 16777216)  // _PJ_Sally.gao = 0x71003F5A
+{
+    ti_rayins = 1;
+}
+o_request_cible = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+if (MATH_VecNull(v_request_axis))
+{
+    v_request_axis = -@o_request_cible OBJ_SightGet();
+}
+if (@"_PJ_Sally.gao" ACT_ActionGet() >= 26 && @"_PJ_Sally.gao" ACT_ActionGet() <= 29)  // _PJ_Sally.gao = 0x71003F5A
+{
+    tf_temp = @"_PJ_Sally.gao" DYN_SpeedGet();  // _PJ_Sally.gao = 0x71003F5A
+    tv_temp = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+    f_request_blend_tgtposZ = MATH_FloatMax(tv_temp.z * 1.5, 3);
+    f_request_blend_z = MATH_FloatMax(tv_temp.z * 0.2, 3);
+    f_request_blend_dist = MATH_FloatMax(tf_temp * 0.2, 2);
+    f_request_blend_tgtposXY = MATH_FloatMax(tf_temp * 0.5, 2);
+    tv_ideal_axis = -@o_request_cible OBJ_SightGet();
+    f_request_hauteur_cible = 1.5;
+    f_request_dist = 2;
+    f_request_z = 1.2;
+    ti_look_bas = 1;
+    ti_look_haut = 1;
+    to_obj = @"_PJ_Sally.gao" ANI_CanalObjectGet(0);  // _PJ_Sally.gao = 0x71003F5A
+    tv_temp1 = @to_obj OBJ_PosGet() - OBJ_PosGet();
+    if (MATH_VecNorm(tv_temp1) < 1.5)
+    {
+        tv_temp1 = cvector(0, -0.2, 0);
+    }
+    else
+    {
+        tv_temp1 = @"_PJ_Sally.gao" MATH_VecGlobalToLocal(@to_obj OBJ_SightGet() * 0.8);  // _PJ_Sally.gao = 0x71003F5A
+    }
+    v_request_tgt = tv_temp1;
+    v_request_tgt.z = 1.2;
+}
+else
+{
+    if (@"_PJ_Sally.gao" f_look_hauteur_tete < 1)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        tf_temp = @"_PJ_Sally.gao" DYN_SpeedGet();  // _PJ_Sally.gao = 0x71003F5A
+        tv_temp = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+        f_request_blend_tgtposZ = MATH_FloatMax(tv_temp.z * 1.5, 3);
+        f_request_blend_z = MATH_FloatMax(tv_temp.z * 0.2, 3);
+        f_request_blend_dist = MATH_FloatMax(tf_temp * 0.2, 2);
+        f_request_blend_tgtposXY = MATH_FloatMax(tf_temp * 0.5, 3);
+        tv_ideal_axis = -@o_request_cible OBJ_SightGet();
+        f_request_hauteur_cible = 1.0;
+        f_request_dist = 1.8;
+        f_request_z = 0.7;
+        v_request_tgt = cvector(0, -0.5, 0.7);
+        ti_look_bas = 1;
+        ti_look_haut = 1;
+    }
+    else
+    {
+        if (ti_action == 91 || ti_action == 93)
+        {
+            tf_temp = @"_PJ_Sally.gao" DYN_SpeedGet();  // _PJ_Sally.gao = 0x71003F5A
+            tv_temp = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+            f_request_blend_tgtposZ = MATH_FloatMax(tv_temp.z * 1.5, 3);
+            f_request_blend_z = MATH_FloatMax(tv_temp.z * 0.2, 3);
+            f_request_blend_dist = MATH_FloatMax(tf_temp * 0.2, 2);
+            f_request_blend_tgtposXY = MATH_FloatMax(tf_temp * 0.5, 3);
+            tv_ideal_axis = -@o_request_cible OBJ_SightGet();
+            f_request_hauteur_cible = 1.5;
+            f_request_dist = 2.0;
+            f_request_z = 2.1;
+            v_request_tgt = cvector(0, -0.5, 1.5);
+            ti_look_bas = 1;
+            ti_look_haut = 1;
+        }
+        else
+        {
+            if (@"_PJ_Camera.gao" o_perso_fight)  // _PJ_Camera.gao = 0x71003F56
+            {
+                tf_temp = @"_PJ_Sally.gao" DYN_SpeedGet();  // _PJ_Sally.gao = 0x71003F5A
+                tv_temp = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+                f_request_blend_tgtposZ = MATH_FloatMax(tv_temp.z * 1.5, 3);
+                f_request_blend_z = MATH_FloatMax(tv_temp.z * 0.2, 3);
+                f_request_blend_dist = MATH_FloatMax(tf_temp * 0.2, 2);
+                f_request_hauteur_cible = 1.5;
+                f_request_dist = 3.5;
+                f_request_z = 1.8;
+                ti_look_bas = 0;
+                ti_look_haut = 0;
+                tf_best = 1;
+                tf_dist = 1;
+                to_objfight = @"_PJ_Camera.gao" o_perso_fight;  // _PJ_Camera.gao = 0x71003F56
+                if (@o_request_cible DYN_SpeedGet() > 0.5)
+                {
+                    tf_best = -2;
+                    for (i = 0; i < 30; i++)
+                    {
+                        to_obj = @"GST_Fight_Manager.gao" ao_Evil_Actor[i];  // GST_Fight_Manager.gao = 0x9E002FFA
+                        if (to_obj)
+                        {
+                            tv_temp1 = @to_obj OBJ_PosGet() - @o_request_cible OBJ_PosGet();
+                            tv_temp3 = tv_temp1;
+                            MATH_VecSetHorzNormalize(tv_temp1);
+                            tv_temp2 = @o_request_cible OBJ_SightGet();
+                            tf_temp = MATH_VecDotProduct(tv_temp1, tv_temp2);
+                            if (tf_temp > tf_best)
+                            {
+                                tf_dist = MATH_VecNorm(tv_temp3);
+                                tf_best = tf_temp;
+                                to_objfight = to_obj;
+                            }
+                        }
+                    }
+                    if (tf_dist < 7)
+                    {
+                        tf_best = 1;
+                    }
+                }
+                to_obj = to_objfight;
+                if (to_obj != o_last_fight)
+                {
+                    f_time_chg_tgt = TIME_Get();
+                    f_request_blend_tgtposXY = 1;
+                }
+                o_last_fight = to_obj;
+                if (tf_best < 0)
+                {
+                    f_request_blend_tgtposXY = MATH_FloatBlend(f_request_blend_tgtposXY, 4, 4 * TIME_GetDt());
+                    v_request_tgt = cvector(0, 0, 1.5);
+                }
+                else
+                {
+                    f_request_blend_tgtposXY = MATH_FloatBlend(f_request_blend_tgtposXY, 4, 3 * TIME_GetDt());
+                    tv_temp1 = @to_obj OBJ_PosGet() - @o_request_cible OBJ_PosGet();
+                    tv_temp1.z = 0;
+                    MATH_VecSetNorm(tv_temp1, 1.5);
+                    tv_temp1.z = 1;
+                    v_request_tgt = @o_request_cible MATH_VecGlobalToLocal(tv_temp1);
+                }
+                tv_temp1 = OBJ_PosGet() - @o_request_cible OBJ_PosGet();
+                tv_temp1.z = 0;
+                tv_temp2 = @o_request_cible OBJ_PosGet() - @to_obj OBJ_PosGet();
+                tv_temp2.z = 0;
+                tv_ideal_axis = MATH_VecNormalize(tv_temp2);
+                tf_temp = @o_request_cible DYN_SpeedGet();
+                tf_temp = MATH_FloatMax(tf_temp * 1.5, 2);
+                tf_temp /= 7;
+                if (tf_best > 0)
+                {
+                    v_request_axis = MATH_VecBlendRotate(tv_temp1, tv_temp2, tf_temp * TIME_GetDt());
+                }
+                else
+                {
+                    v_request_axis = MATH_VecBlendRotate(v_request_axis, -@o_request_cible OBJ_SightGet(), TIME_GetDt());
+                }
+                if (TIME_Elapsed(f_time_chg_tgt, 0.5))
+                {
+                    tf_temp = @o_request_cible DYN_SpeedGet();
+                    tv_temp1 = IO_JoyGetMove1();
+                    if (MATH_VecNorm(tv_temp1) < 0.3 && tf_temp < 1)
+                    {
+                        tv_temp1 = @o_request_cible OBJ_PosGet() - @to_obj OBJ_PosGet();
+                        tv_temp2 = @to_obj OBJ_PosGet() - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+                        MATH_VecSetHorzNormalize(tv_temp1);
+                        MATH_VecSetHorzNormalize(tv_temp2);
+                        tf_temp = MATH_VecDotProduct(tv_temp1, tv_temp2);
+                        tv_temp1 = @o_request_cible OBJ_PosGet() - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+                        tv_temp2 = @to_obj OBJ_PosGet() - @"_PJ_Camera.gao" OBJ_PosGet();  // _PJ_Camera.gao = 0x71003F56
+                        MATH_VecSetHorzNormalize(tv_temp1);
+                        MATH_VecSetHorzNormalize(tv_temp2);
+                        tf_temp1 = MATH_VecDotProduct(tv_temp1, tv_temp2);
+                        if (tf_temp > 0.8 || tf_temp1 < 0)
+                        {
+                            i_request_cut = 1;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (ti_sealth)
+                {
+                    tf_temp = @"_PJ_Sally.gao" DYN_SpeedGet();  // _PJ_Sally.gao = 0x71003F5A
+                    tv_temp = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+                    f_request_blend_tgtposZ = MATH_FloatMax(tv_temp.z * 1.5, 3);
+                    f_request_blend_z = MATH_FloatMax(tv_temp.z * 0.2, 3);
+                    f_request_blend_dist = MATH_FloatMax(tf_temp * 0.2, 2);
+                    f_request_blend_tgtposXY = MATH_FloatMax(tf_temp * 0.5, 3);
+                    tv_ideal_axis = -@o_request_cible OBJ_SightGet();
+                    f_request_hauteur_cible = 1.5;
+                    if (@"_PJ_Sally.gao" f_look_hauteur_tete > 1 && @"_PJ_Sally.gao" DYN_SpeedGet() > 3)  // _PJ_Sally.gao = 0x71003F5A
+                    {
+                        f_request_dist = 4;
+                    }
+                    else
+                    {
+                        f_request_dist = 1.8;
+                    }
+                    f_request_z = 1.2;
+                    v_request_tgt = cvector(0, -0.5, 1.2);
+                    ti_look_bas = 1;
+                    ti_look_haut = 1;
+                }
+                else
+                {
+                    tf_temp = @"_PJ_Sally.gao" DYN_SpeedGet();  // _PJ_Sally.gao = 0x71003F5A
+                    tv_temp = @"_PJ_Sally.gao" DYN_SpeedGetVector();  // _PJ_Sally.gao = 0x71003F5A
+                    f_request_blend_tgtposZ = MATH_FloatMax(tv_temp.z * 1.5, 3);
+                    f_request_blend_z = MATH_FloatMax(tv_temp.z * 0.2, 3);
+                    f_request_blend_dist = MATH_FloatMax(tf_temp * 0.2, 2);
+                    f_request_blend_tgtposXY = MATH_FloatMax(tf_temp * 0.5, 5);
+                    f_request_hauteur_cible = 1.5;
+                    f_request_dist = 3.0 + MATH_FloatMin(@"_PJ_Sally.gao" DYN_SpeedGet() * 0.1, 1);  // _PJ_Sally.gao = 0x71003F5A
+                    f_request_z = 1.8;
+                    v_request_tgt = cvector(0, -0.5, 1.2);
+                    ti_look_bas = 0;
+                    ti_look_haut = 0;
+                    tv_ideal_axis = -@o_request_cible OBJ_SightGet();
+                    if (MATH_VecNull(tv_joy_1))
+                    {
+                        v_request_axis -= @"_PJ_Sally.gao" OBJ_SightGet() * (@"_PJ_Sally.gao" DYN_SpeedGet() * 0.015);  // _PJ_Sally.gao = 0x71003F5A
+                    }
+                    if (MATH_VecNull(tv_joy_1))
+                    {
+                        tv_temp1 = @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet();  // _PJ_Sally.gao = 0x71003F5A
+                        tv_temp1.z = 0.0001;
+                        tv_temp2 = @"_PJ_Sally.gao" OBJ_SightGet();  // _PJ_Sally.gao = 0x71003F5A
+                        tv_temp3 = MATH_VecCrossProduct(tv_temp2, MATH_VecNormalize(tv_temp1));
+                        tv_temp3 = MATH_VecCrossProduct(tv_temp2, tv_temp3);
+                        MATH_VecSetNorm(tv_temp3, 2.0);
+                        tv_temp2 = @"_PJ_Sally.gao" OBJ_PosGet() + cvector(0, 0, 1.0);  // _PJ_Sally.gao = 0x71003F5A
+                        @o_request_cible OBJ_FlagsControlSet(16777216, 0);
+                        to_mur_devant = COL_RayObject_Vector(tv_temp2, tv_temp3, -1, 0, 0, 1);
+                        @o_request_cible OBJ_FlagsControlSet(0, 16777216);
+                        if (to_mur_devant)
+                        {
+                            v_request_axis -= @"_PJ_Sally.gao" OBJ_SightGet() * (@"_PJ_Sally.gao" DYN_SpeedGet() * 0.04);  // _PJ_Sally.gao = 0x71003F5A
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+MATH_VecSetHorzNormalize(v_request_axis);
+tv_temp = @o_request_cible COL_NormalGet(64);
+if (!MATH_VecNull(tv_temp) && MATH_AbsFloat(tv_temp.z) < 0.999)
+{
+    MATH_VecSetHorzNormalize(tv_temp);
+    tv_temp1 = @o_request_cible OBJ_PosGet() - OBJ_PosGet();
+    if (!MATH_VecNull(tv_temp1))
+    {
+        MATH_VecSetHorzNormalize(tv_temp1);
+        tf_temp = MATH_VecDotProduct(tv_temp, tv_temp1);
+        tv_temp = @o_request_cible COL_NormalGet(64);
+        tf_temp = 1 - tv_temp.z * tf_temp * 8;
+        tf_temp *= f_request_dist;
+        tf_temp /= 4;
+        f_add_z_pente = MATH_FloatBlend(tf_temp, 0, 2 * TIME_GetDt());
+    }
+}
+f_add_z_pente = MATH_FloatBlend(f_add_z_pente, 0, 2 * TIME_GetDt());
+f_request_z += f_add_z_pente;
+if (tv_joy_1.x)
+{
+    tv_temp.x = tv_joy_1.x - (0.3 * MATH_FloatSign(tv_joy_1.x));
+    v_request_axis = MATH_VecRotate(v_request_axis, cvector(0, 0, 1), 3 * (tv_temp.x * TIME_GetDt()));
+}
+tv_temp.y = tv_joy_1.y - (0.5 * MATH_FloatSign(tv_joy_1.y));
+if (tv_joy_1.y < 0 && !ti_look_bas || (tv_joy_1.y > 0 && !ti_look_haut))
+{
+    tv_temp.y = tv_joy_1.y - (0.5 * MATH_FloatSign(tv_joy_1.y));
+    tv_temp = MATH_VecRotate(v_request_axis, OBJ_HorizonGet(), tv_temp.y * 1.5);
+    tv_temp *= f_request_dist;
+    f_request_z += tv_temp.z;
+    tv_temp.z = 0;
+    f_request_dist = MATH_VecNorm(tv_temp);
+    if (f_request_z < 0.2)
+    {
+        f_request_z = 0.2;
+    }
+    f_request_blend_z = MATH_FloatMax(f_request_blend_z, 6);
+}
+if (tv_joy_1.y < 0 && ti_look_bas)
+{
+    v_request_tgt.z += tv_temp.y * 2;
+}
+if (tv_joy_1.y > 0 && ti_look_haut)
+{
+    f_request_big_blend = 0;
+    f_request_z += 1.0;
+    @o_request_cible OBJ_FlagsControlSet(16777216, 0);
+    to_mur_devant = COL_RayObject_Vector(OBJ_PosGet(), cvector(0, 0, 0.2), 256, 0, 0, 1);
+    @o_request_cible OBJ_FlagsControlSet(0, 16777216);
+    if (to_mur_devant)
+    {
+        f_request_z = OBJ_PosGet().z - @"_PJ_Sally.gao" OBJ_PosGet().z;  // _PJ_Sally.gao = 0x71003F5A
+    }
+    v_request_tgt.z = f_request_z;
+    i_request_ray_tgt = 1;
+}
+if (i_request_cut)
+{
+    v_request_axis = tv_ideal_axis;
+}
+if (ti_rayins)
+{
+    @"_PJ_Sally.gao" OBJ_FlagsControlSet(16777216, 0);  // _PJ_Sally.gao = 0x71003F5A
+}
+else
+{
+    @"_PJ_Sally.gao" OBJ_FlagsControlSet(0, 16777216);  // _PJ_Sally.gao = 0x71003F5A
+}

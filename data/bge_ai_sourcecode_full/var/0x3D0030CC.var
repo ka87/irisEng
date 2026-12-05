@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+int des_i_numzones = 1;
+float des_f_hauteur = 0.5;
+float f_lime_va_vite = 10.0;
+int des_i_mode = 1;
+object des_o_followed = "ZON_Poissons.gao";  // ZON_Poissons.gao = 0x3D0030CB
+float f_water_Z = -0.20000000298023224;
+float des_f_max_speed = 10.0;
+object des_o_allzones[20] = ("ZON_Poissons.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // ZON_Poissons.gao = 0x3D0030CB
+float des_f_dist_aileron = 3.0;

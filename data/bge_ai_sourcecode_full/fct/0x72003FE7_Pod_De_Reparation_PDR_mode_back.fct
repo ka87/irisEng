@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_start_pos;
+vector tv_dest_pos;
+vector tv_me_to_target;
+vector tv_new_sight;
+vector tv_new_banking;
+vector tv_pos;
+float tf_coef;
+float tf_dot_product;
+float tf_best_angle;
+float tf_delay;
+
+if (i_current_mode != 5)
+{
+    i_current_mode = 5;
+    f_time_change_mode = TIME_Get();
+}
+@"GST_Board_panel.gao" f_life_main_delai_vis = TIME_Get();  // GST_Board_panel.gao = 0x6C00AD97
+@des_o_aircraft g_int_558--;
+@des_o_aircraft g_object_540[i_pod_index] = 0;
+AI_CBDel(des_o_aircraft, 2, "Pod_De_Reparation_PDR_mode_back");  // Pod_De_Reparation_PDR_mode_back = 0x72003FE7
+OBJ_Destroy();

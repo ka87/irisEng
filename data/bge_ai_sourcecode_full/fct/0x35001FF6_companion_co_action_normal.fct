@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_cheat_mode_on)
+{
+    AI_TrackCurChangeNow("companion_co_action_joy_cheat");  // companion_co_action_joy_cheat = 0x9E0008DF
+}
+i_slave_order = 0;
+i_slave_autocancel = 0;
+co_current_mode = 6;
+OBJ_CapaSet(0, 128);
+f_gotrack = AI_TrackCurGet();
+co_current_function = AI_TrackCurGet();
+OBJ_Me().des_object2 = 0;
+i_interdit_action = 0;
+f_scale_lim = 0.0;
+if (ACT_CustomBitTest(128) && !ACT_ActionFinished())
+{
+    if (ACT_ActionGet() == 45 || ACT_ActionGet() == 46)
+    {
+        v_way_case_dest = GRID_PosGet(OBJ_PosGet() + OBJ_SightGet());
+    }
+    if (i_way_moving && !MATH_VecNull(v_way_case_dest))
+    {
+        AI_Execute("companion_co_exec_test_rayjump");  // companion_co_exec_test_rayjump = 0x9E00156B
+    }
+    return;
+}
+if (i_OT_nbWps)
+{
+    f_time = TIME_Get();
+    if (co_old_mode != 1)
+    {
+        o_way_wp_target = o_OT_tabWps[0];
+        if (!COL_BVObjectObject(o_OT_tabWps[5]))
+        {
+            i_OT_force_walk = 0;
+        }
+        else
+        {
+            i_OT_force_walk = 1;
+        }
+        if (@o_way_wp_target OBJ_CapaTest(8192))
+        {
+            i_OT_force_walk = 0;
+        }
+        i_way_force_recompute = 1;
+        co_current_mode = 1;
+        f_gotrack = "companion_co_action_occupationTerrain";  // companion_co_action_occupationTerrain = 0x6C007D45
+        AI_TrackCurChangeNow("companion_co_go_nextwp_walk");  // companion_co_go_nextwp_walk = 0x71002B2C
+    }
+    else
+    {
+        AI_TrackCurChangeNow("companion_co_action_occupationTerrain");  // companion_co_action_occupationTerrain = 0x6C007D45
+    }
+}
+else
+{
+    i_OT_force_walk = 0;
+}
+v_way_currentpos = OBJ_PosGet();
+if (!i_way_moving)
+{
+    AI_Execute("companion_co_exec_normal_arret");  // companion_co_exec_normal_arret = 0x9E000A3C
+}
+if (i_way_moving)
+{
+    AI_Execute("companion_co_exec_normal_deplacement");  // companion_co_exec_normal_deplacement = 0x9E000A55
+}
+if (i_way_moving && !MATH_VecNull(v_way_case_dest))
+{
+    AI_Execute("companion_co_exec_test_rayjump");  // companion_co_exec_test_rayjump = 0x9E00156B
+}
+AI_Execute("companion_co_exec_test_push");  // companion_co_exec_test_push = 0x9E001568
+co_old_mode = co_current_mode;

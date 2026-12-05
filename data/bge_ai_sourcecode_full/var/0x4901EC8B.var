@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 4 8 5 3 2 1 9 10 6 11 7
+
+int des_i_Mode;  // flags 0x0002
+private int i_OldMode;
+private int i_NoWork = 1;
+vector des_v_Center;
+private vector v_Offset;
+private float f_ZoomInit;
+private float f_Zoom = 1.0;
+object des_o_centre_zoom;
+private float f_Time;
+private float f_TimeLeft;
+private float f_ZoomDiff;
+
+function track0 = "Cine_Carte3D_Hillys_init";  // Cine_Carte3D_Hillys_init = 0x4901EC8A

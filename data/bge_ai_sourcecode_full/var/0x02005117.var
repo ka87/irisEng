@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private float des_f_activation_delay = 1.5;  // flags 0x0005
+private int des_i_franchissement = 2;  // flags 0x000F
+save private float des_dist_sound_off = 12.0;  // flags 0x0015
+save private object des_o_acteur_a_flasher[5] = ("_PJ_Militaire.gao", nobody, nobody, nobody, nobody);  // flags 0x001F; _PJ_Militaire.gao = 0x7100596B
+reinit private int des_i_point_de_vie = 20;  // flags 0x00A5
+reinit private object des_o_acteur_a_repousser[5] = (1, nobody, nobody, nobody, nobody);  // flags 0x00AF
+save reinit private int des_puissance = 3;  // flags 0x00B5
+save reinit private float des_f_largeur = 3.0;  // flags 0x00BF
+int des_i_axe_de_recalage = 1;

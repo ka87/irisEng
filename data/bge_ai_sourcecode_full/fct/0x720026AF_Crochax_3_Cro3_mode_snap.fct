@@ -1,0 +1,79 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_dot_result;
+vector tv_dest_pos;
+vector tv_new_banking;
+vector tv_temp;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    COL_ColSetActivationSet(2, 1);
+    COL_ZoneSizeSet(1, cvector(1.0, 1.0, 1.0));
+    if (i_flag_do_snake)
+    {
+        i_flag_do_snake = 0;
+        AI_CBDel(OBJ_Me(), 2, "Crochax_3_Cro3_exec_do_snake");  // Crochax_3_Cro3_exec_do_snake = 0x720026B3
+    }
+    SND_PlayLooped(i_sound_suce);
+    des_fast_1st_attack = 0;
+    f_time_change_mode = TIME_Get();
+    o_fast_plug_actor = 0;
+    return;
+}
+if (!o_FM_enemy || !(o_FM_enemy.des_flags & 268435456))
+{
+    AI_Execute("Crochax_3_Cro3_exec_free_enemy");  // Crochax_3_Cro3_exec_free_enemy = 0x720026BF
+    AI_CBDel(o_FM_enemy, 3, "Crochax_3_Cro3_mode_snap");  // Crochax_3_Cro3_mode_snap = 0x720026AF
+    AI_TrackChange(1, "Crochax_3_Cro3_mode_eject");  // Crochax_3_Cro3_mode_eject = 0x720026B1
+}
+tv_dest_pos = @o_plug OBJ_PosGet();
+tv_temp = tv_dest_pos - v_collide_point;
+tf_dot_result = MATH_VecDotProduct(tv_temp, v_normale_sol);
+if (o_FM_enemy == @"univers.oin" Perso_ID_actor[0])  // univers.oin = 0x71003FF9
+{
+    tv_dest_pos += @o_plug OBJ_SightGet() * des_f_Peyj_Y_offset;
+    tv_dest_pos += @o_plug OBJ_BankingGet() * des_f_Peyj_Z_offset;
+}
+else
+{
+    if (o_FM_enemy == @"univers.oin" Perso_ID_actor[1])
+    {
+        tv_dest_pos += @o_plug OBJ_SightGet() * des_f_Milit_Y_offset;
+        tv_dest_pos += @o_plug OBJ_BankingGet() * des_f_Milit_Z_offset;
+    }
+    else
+    {
+        if (o_FM_enemy == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+        {
+            tv_dest_pos += @o_plug OBJ_SightGet() * des_f_Sally_Y_offset;
+            tv_dest_pos += @o_plug OBJ_BankingGet() * des_f_Sally_Z_offset;
+        }
+    }
+}
+OBJ_PosSet(tv_dest_pos);
+if (o_FM_enemy == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    tv_new_banking = MATH_VecBlend(@o_plug OBJ_BankingGet(), MATH_FloatSign(des_f_Sally_banking_orient) * @o_plug OBJ_SightGet(), MATH_AbsFloat(des_f_Sally_banking_orient));
+}
+else
+{
+    if (o_FM_enemy == @"univers.oin" Perso_ID_actor[0])
+    {
+        tv_new_banking = MATH_VecBlend(@o_plug OBJ_BankingGet(), MATH_FloatSign(des_f_Peyj_banking_orient) * @o_plug OBJ_SightGet(), MATH_AbsFloat(des_f_Peyj_banking_orient));
+    }
+    else
+    {
+        if (o_FM_enemy == @"univers.oin" Perso_ID_actor[1])
+        {
+            tv_new_banking = MATH_VecBlend(@o_plug OBJ_BankingGet(), MATH_FloatSign(des_f_Milit_banking_orient) * @o_plug OBJ_SightGet(), MATH_AbsFloat(des_f_Milit_banking_orient));
+        }
+    }
+}
+OBJ_BankingGeneralSet(@o_plug OBJ_SightGet(), tv_new_banking);
+f_morph_progression = (MATH_Cos(5.5 * TIME_Get()) * 0.5) + 2.0;
+AI_Execute("Crochax_3_Cro3_exec_do_snake");  // Crochax_3_Cro3_exec_do_snake = 0x720026B3
+AI_Execute("Crochax_3_Cro3_exec_ailes");  // Crochax_3_Cro3_exec_ailes = 0x720026B5
+AI_Execute("Crochax_3_Cro3_exec_pattes");  // Crochax_3_Cro3_exec_pattes = 0x720026C3

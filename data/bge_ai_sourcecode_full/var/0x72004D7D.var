@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+// declaration order: 16 1 10 11 6 12 14 8 9 13 5 15 2 3 7 4
+
+object des_aircraft[20];
+object des_vaisseau[20];
+object des_meteor;
+object des_gameplay_manager;
+private int i_current_mode = -1;
+private int i_flag_explode;
+private int i_nb_meteor_aircraft;
+private float f_Z_hors_champ[5];
+private float f_Z_hors_champ_save[5];
+private float f_speed[5];
+private float f_time_start_wait;
+private float f_delai_before_reinit;
+private object o_main_actor;
+private object o_aircraft;
+private object o_meteor[5];
+private vector v_offset[5];
+
+function track0 = "Hyllis_Meteor_Manager_HMM_init";  // Hyllis_Meteor_Manager_HMM_init = 0x72004D7A

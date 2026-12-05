@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_temp;
+
+if (OBJ_CapaTest(256))
+{
+    if (OBJ_CapaTest(512))
+    {
+        ti_temp = GFX_AddSorted(15, 20);
+        GFX_FlagSet(ti_temp, 0, 1);
+        GFX_FlagSet(ti_temp, 2, 1);
+        GFX_MaterialSet(ti_temp, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+        GFX_Seti(ti_temp, 15100, 0xFF000000);
+        GFX_Setf(ti_temp, 15000, 0);
+        GFX_Setf(ti_temp, 15001, des_f_temps_iris_1);
+        GFX_Setf(ti_temp, 15002, des_f_temps_obturation);
+        GFX_Setf(ti_temp, 15003, des_f_temps_iris_2);
+        GFX_Setv(ti_temp, 15200, des_v_centre_iris);
+        OBJ_CapaSet(0, 512);
+        TIME_Wait(0 + des_f_temps_iris_1);
+        TIME_Lock();
+        WOR_Pause(WOR_CurIndexGet(), 32);
+    }
+    else
+    {
+        TIME_Lock();
+        WOR_Pause(WOR_CurIndexGet(), 32);
+    }
+    AI_TrackCurChange("Cine_FigeleMonde_flm_defige");  // Cine_FigeleMonde_flm_defige = 0x3500B902
+}

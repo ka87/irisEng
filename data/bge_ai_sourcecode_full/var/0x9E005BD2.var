@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 1 4 6 3 7 5 8 9 2
+
+private float f_near;
+private float f_far;
+private color i_color = 0xFFF240DE;
+private float f_blend = 8.0;
+private float f_blend2 = 8.0;
+private float f_near_current;
+private float f_far_current;
+private int i_init_done;  // flags 0x0003
+private int i_type;
+
+function track2 = "Light_PAF_lp_init";  // Light_PAF_lp_init = 0x9E005BD8

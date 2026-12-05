@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_vitesse_max = des_f_speed_max;
+AI_Execute("aircraft_air_exec_normales_get");  // aircraft_air_exec_normales_get = 0x72000775
+AI_Execute("aircraft_air_exec_waterforce");  // aircraft_air_exec_waterforce = 0x7100BBEA
+AI_Execute("aircraft_air_exec_check_plug");  // aircraft_air_exec_check_plug = 0x72001CAC
+AI_Execute("aircraft_air_exec_gravity");  // aircraft_air_exec_gravity = 0x72001CAE
+AI_Execute("aircraft_air_exec_frictions");  // aircraft_air_exec_frictions = 0x7100BBED
+AI_Execute("aircraft_air_exec_s_b");  // aircraft_air_exec_s_b = 0x7100BBCE
+AI_Execute("aircraft_air_exec_afterrec");  // aircraft_air_exec_afterrec = 0x72000907
+if (i_flag_in_water || i_flag_on_ground)
+{
+    AI_TrackChange(2, "aircraft_air_mode_deplacement_init");  // aircraft_air_mode_deplacement_init = 0x7100BBCB
+}

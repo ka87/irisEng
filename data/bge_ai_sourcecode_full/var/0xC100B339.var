@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_result_a_1 = 2437;
+int SF_Et_1[5] = (2439, 2440, 2441, 2442, 2443);
+int Et_1_etatSF[5] = (1, 1, 1, 1, 1);

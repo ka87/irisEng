@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 17 model variable(s)
+
+save private int des_i_decors = 1;  // flags 0x0097
+save object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x0094; SFX_light&smoke.gao = 0x62000F8F
+save private int des_i_forcechaleur;  // flags 0x009D
+save private int des_i_numdest = 1;
+save private int des_i_force_axe_recul = 1;  // flags 0x009F
+save int des_i_forcelum;  // flags 0x0092
+save private int des_i_forceinerte = 2;  // flags 0x0093
+reinit private int des_i_generator = 1;  // flags 0x00A9
+reinit private float des_f_amplitude = 0.6000000238418579;  // flags 0x00A3
+save vector des_v_offset_rayon = cvector(0.0, 0.0, -1.0);  // flags 0x009C
+int des_i_canreflect = 1;
+save int des_mouvement = 1;  // flags 0x0096
+save int des_i_alone = 2;  // flags 0x0018
+int des_i_type = 1;  // flags 0x0004
+saveal int des_i_forceelec = 2;  // flags 0x0048
+save reinit private object des_ao_dest[20] = ("LD_FG_Transfo_Generateur02_SFX.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x003F; LD_FG_Transfo_Generateur02_SFX.gao = 0x02006A4F
+int des_i_spark = 3;

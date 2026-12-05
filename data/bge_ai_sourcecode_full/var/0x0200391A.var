@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x4007; _PJ_Sally.gao = 0x71003F5A
+object des_targetdeplacement_entree_ = "VOLC_ES_Medusa_in.gao";  // flags 0xC431; VOLC_ES_Medusa_in.gao = 0x0200391D
+object des_targetdeplacement_sortie_ = "VOLC_ES_Medusa_out.gao";  // flags 0xC112; VOLC_ES_Medusa_out.gao = 0x0200391E
+int des_je_fais_entree_de_map;  // flags 0x400A
+int des_entree_cine_auto;  // flags 0xC42A
+int des_je_fais_aussi_sortie_de_m;  // flags 0x40B8
+object des_pos_camera = "VOLC_CAM_ES.gao";  // flags 0x4011; VOLC_CAM_ES.gao = 0x02003921
+float des_distance_je_rend_le_contr = 3.0;  // flags 0xC429
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x410A; _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 1;  // flags 0x4007
+object des_o_perso_detect = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A

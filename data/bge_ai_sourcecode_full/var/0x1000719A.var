@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int SF_destruction = 2744;  // flags 0xFF5D
+int des_companion_status_objectif = 1;  // flags 0xFF5D
+object des_o_pos_reinit_perso = "ES_Checkpoint_après grille_POS_Peyj.gao";  // flags 0xFF5D; ES_Checkpoint_après grille_POS_Peyj.gao = 0x0200757E
+object des_OT_a_activer_en_attente = "ZON_OT_2.gao";  // ZON_OT_2.gao = 0x02001211

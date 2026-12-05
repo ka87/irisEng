@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+float tf_temp;
+
+if (i_mode_papillon)
+{
+    to_obj = ANI_CanalObjectGet(0);
+    f_prog = 1 + MATH_AbsFloat(MATH_Sin(20 * TIME_Get()));
+    @to_obj OBJ_MorphProgSet(1, f_prog);
+    tf_temp = MATH_FloatBlend(@to_obj OBJ_MorphProgGet(0), 1, 2 * TIME_GetDt());
+    @to_obj OBJ_MorphProgSet(0, tf_temp);
+}
+else
+{
+    to_obj = ANI_CanalObjectGet(0);
+    f_prog = 1 + MATH_AbsFloat(MATH_Sin(20 * TIME_Get()));
+    @to_obj OBJ_MorphProgSet(0, f_prog);
+}

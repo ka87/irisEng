@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_SF_val;
+int ti_i;
+
+ti_i = 5 - 1;
+i_step_id = 0;
+while (ti_i >= 0)
+{
+    if (des_SF_step[ti_i])
+    {
+        if (des_SF_step[ti_i] > 0)
+        {
+            ti_SF_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_SF_step[ti_i]);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF_val = 0;
+        }
+        if (ti_SF_val)
+        {
+            i_step_id = ti_i;
+            return;
+        }
+    }
+    ti_i--;
+}

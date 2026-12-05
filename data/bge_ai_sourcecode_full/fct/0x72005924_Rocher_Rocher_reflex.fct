@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sender;
+int ti_action;
+
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    to_sender = m_msg.msg_sender;
+    if (m_msg.msg_id == 37)
+    {
+        ti_action = m_msg.msg_int1 & 7;
+        if (ti_action > 3 && to_sender != @"univers.oin" Perso_ID_actor[10])  // univers.oin = 0x71003FF9
+        {
+            AI_Execute("Rocher_Rocher_exec_GFX_Smoke");  // Rocher_Rocher_exec_GFX_Smoke = 0x72005926
+            OBJ_Destroy();
+        }
+    }
+    m_msg = MSG_Get();
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_activation = 1;
+float des_f_detail = 3.0;
+object des_o_snap_actor = "DEC_3_10_débris1.gao";  // flags 0x3F19; DEC_3_10_débris1.gao = 0xDF001109
+int des_smoke = 1;
+float des_f_ON_size_min = 2.0;  // flags 0x4040
+float des_f_ON_size_max = 3.0;  // flags 0x4220
+object des_o_BV = "DEC_3_10_débris1_flamme_BV.gao";  // DEC_3_10_débris1_flamme_BV.gao = 0xC100C8A9

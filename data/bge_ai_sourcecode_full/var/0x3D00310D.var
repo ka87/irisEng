@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_suivant = "LD_OBJ_plot_barriere3_03A.gao";  // LD_OBJ_plot_barriere3_03A.gao = 0x3D00310C
+float des_f_coef_distance_detect = 2.0;  // flags 0x0773
+object des_o_precedent = "LD_OBJ_plot_barriere3_03C.gao";  // LD_OBJ_plot_barriere3_03C.gao = 0x3D003116
+object des_o_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72004D08

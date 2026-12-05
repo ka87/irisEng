@@ -1,0 +1,146 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_pos_fx;
+int ti_sf;
+object to_obj;
+int ti_col;
+message tm_msg;
+
+OBJ_FlagInvisibleSet(0);
+tm_msg = MSG_Get();
+if (tm_msg.msg_id == 1)
+{
+    f_speed_apparition = tm_msg.msg_float1;
+    if (tm_msg.msg_float2)
+    {
+        f_prog = tm_msg.msg_float2;
+    }
+    OBJ_CapaSet(tm_msg.msg_int1, 0);
+}
+i_after = 0;
+OBJ_MorphProgSet(0, f_prog);
+f_prog += f_speed_apparition * TIME_GetDt();
+f_prog = MATH_FloatMin(f_prog, 4);
+f_transparency_coef = MATH_FloatMax(f_transparency_coef - (0.3 * TIME_GetDt()), 0);
+f_transparency_coef_trou -= 0.3 * TIME_GetDt();
+if (f_time_attaque && TIME_Elapsed(f_time_attaque, 9.0))
+{
+    f_time_attaque = 0;
+    if (2789 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+    }
+}
+@o_soleil OBJ_CapaSet(2, 0);
+if (c_col_soleil)
+{
+    ti_col = COLOR_Blend(c_col_soleil, 0, f_prog / 4);
+    @o_soleil LIGHT_ColorSet(ti_col);
+    if (ti_col == 0)
+    {
+        @o_soleil LIGHT_FlagSet(3, 0);
+    }
+}
+if (c_col_lune)
+{
+    ti_col = COLOR_Blend(c_col_lune, 0, f_prog / 4);
+    @o_lune LIGHT_ColorSet(ti_col);
+    if (ti_col == 0)
+    {
+        @o_lune LIGHT_FlagSet(3, 0);
+    }
+}
+@o_lum_moi LIGHT_FlagSet(3, 1);
+ti_col = COLOR_Blend(0, c_col_spiral, f_prog / 4);
+@o_lum_moi LIGHT_ColorSet(ti_col);
+if (GFX_Halo == -1)
+{
+    GFX_Halo = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo, 4, 1);
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Seti(GFX_Halo, 21104, 2);
+    GFX_Setf(GFX_Halo, 21003, 1);
+    GFX_Setf(GFX_Halo, 21006, 0.05);
+    GFX_Seti(GFX_Halo, 21100, 8);
+    GFX_Setv(GFX_Halo, 21201, -OBJ_BankingGet());
+}
+tv_pos_fx = OBJ_PosGet() + (f_x * OBJ_HorizonGet()) + (f_y * OBJ_SightGet()) + (f_z * OBJ_BankingGet());
+GFX_Setv(GFX_Halo, 21200, tv_pos_fx);
+f_rad = MATH_FloatBlend(0.0, 500.0, f_prog / 4);
+f_dist = MATH_FloatBlend(0.0, 10.0, f_prog / 4);
+GFX_Setf(GFX_Halo, 21000, f_rad);
+GFX_Setf(GFX_Halo, 21002, 0.1);
+GFX_Setf(GFX_Halo, 21004, f_dist);
+i_color = COLOR_Blend(0, 8309659, f_prog / 4);
+GFX_Seti(GFX_Halo, 21101, i_color);
+if (i_SFX_baton_Halo1 == -1)
+{
+}
+if (i_SFX_baton_Halo1 != -1)
+{
+    i_color2 = COLOR_Blend(i_color, 9436359, 3 * TIME_GetDt());
+    GFX_Setv(i_SFX_baton_Halo1, 21200, tv_pos_fx);
+    GFX_Seti(i_SFX_baton_Halo1, 21101, i_color2);
+}
+if (!OBJ_CapaTest(4))
+{
+    if (o_eclaire && TIME_Elapsed(f_time_eclaire, f_delay_eclaire))
+    {
+        f_time_eclaire = TIME_Get();
+        f_delay_eclaire = MATH_RandFloat(0.5, 3);
+        to_obj = @o_eclaire OBJ_Duplicate(OBJ_PosGet());
+        tv_temp = OBJ_PosGet();
+        tv_temp += OBJ_SightGet() * (MATH_RandInt(-50, 50) * 10);
+        tv_temp += OBJ_HorizonGet() * (MATH_RandInt(-50, 50) * 10);
+        tv_temp += OBJ_BankingGet() * 400;
+        @to_obj OBJ_PosSet(tv_temp);
+    }
+}
+if (!OBJ_CapaTest(16))
+{
+    if (!OBJ_CapaTest(2) && @"univers.oin" world_ID != 34)  // univers.oin = 0x71003FF9
+    {
+        if (!SND_TrackStatusGet(1020))
+        {
+            SND_MdFPlay(1);
+        }
+    }
+}
+if (!OBJ_CapaTest(16))
+{
+    return;
+}
+if (!OBJ_CapaTest(2) && @"univers.oin" world_ID != 34)  // univers.oin = 0x71003FF9
+{
+    SND_MdFStop(1);
+}
+if (OBJ_CapaTest(32) && @"univers.oin" world_ID != 34)  // univers.oin = 0x71003FF9
+{
+    if (!i_jingle)
+    {
+        i_jingle = 1;
+        SND_MdFPlay(3);
+    }
+}
+if (2718 > 0)
+{
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_sf = 0;
+}
+if (ti_sf)
+{
+    return;
+}
+if (!OBJ_CapaTest(2) && @"univers.oin" world_ID != 34)  // univers.oin = 0x71003FF9
+{
+    SND_MdFStop(2);
+}
+i_jingle = 0;
+OBJ_CapaSet(0, 16);
+AI_TrackCurChangeNow("Spirale_Domz_spd_disparition");  // Spirale_Domz_spd_disparition = 0x32000199

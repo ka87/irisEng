@@ -1,0 +1,110 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+int j;
+int k;
+int slice;
+int effect;
+vector v;
+
+i = 0;
+j = i_MenuFirst;
+k = i_Number;
+if (k - j > 7)
+{
+    k = j + 7;
+}
+slice = 3;
+while (j < k)
+{
+    if (i_EffectStep <= 0)
+    {
+        @ao_Case[7 + i] g_color_4 = c_CaseColor;
+    }
+    if (i_EffectStep == -1 || i_EffectStep == 1)
+    {
+        ai_Slice2Case[slice] = 7 + i;
+        @ao_Case[ai_Slice2Case[slice]] OBJ_FlagInvisibleSet(0);
+        if (i_Menu[j] < 0)
+        {
+            if (i_Menu[j] == -2)
+            {
+                @ao_Case[ai_Slice2Case[slice]] OBJ_FlagInvisibleSet(1);
+            }
+            ai_Slice2Case[slice] = 1000;
+        }
+    }
+    if (i_EffectStep == -1 || i_EffectStep == 2)
+    {
+        if (i_Menu[j] < 0)
+        {
+            OBJ_TextSet(6 + i, "");
+        }
+        else
+        {
+            OBJ_TextSet(6 + i, txt_Menu[j]);
+            OBJ_TextSizeSet(6 + i, 0, -1, cvector(-1, 0, 0));
+            if (i_HasIcon)
+            {
+                OBJ_TextFlagSet(6 + i, 16);
+                OBJ_TextCharFlagSet(6 + i, 0, 1, 3);
+                OBJ_TextPosSet(6 + i, 0, 1, cvector(0, 0, 0));
+                v = @ao_Case[ai_Slice2Case[slice]] OBJ_HorizonGet() * 0.04;
+                v.y = -v.z - (OBJ_TextSizeGet(6 + i, 1, 1).y / 2);
+                v.z = 0;
+                OBJ_TextPosSet(6 + i, 1, -1, v);
+            }
+            else
+            {
+                OBJ_TextFlagSet(6 + i, 4 + 16);
+                OBJ_TextPosSet(6 + i, 0, -1, cvector(0, 0, 0));
+            }
+        }
+    }
+    i++;
+    j++;
+    slice = MATH_Modulo(slice - 1 + 16, 16);
+}
+while (i < 7)
+{
+    ai_Slice2Case[slice] = 7 + i;
+    @ao_Case[ai_Slice2Case[slice]] OBJ_FlagInvisibleSet(0);
+    if (i_EffectStep == -1)
+    {
+        OBJ_TextFlagSet(6 + i, 1024);
+    }
+    if (i_EffectStep <= 0)
+    {
+        @ao_Case[7 + i] g_color_4 = ac_Color[6];
+        ai_Slice2Case[slice] = 1000;
+    }
+    i++;
+    slice = MATH_Modulo(slice - 1 + 16, 16);
+}
+if (i_EffectStep <= 0)
+{
+    if (i_MenuFirst > 0 || (ai_MenuHist[0] < 1000 && i_MenuHistNb > 1))
+    {
+        ai_Slice2Case[4] = 14;
+        @o_ButtonPrevious OBJ_FlagInvisibleSet(0);
+        @o_ButtonPrevious g_color_4 = c_CaseColor;
+    }
+    else
+    {
+        ai_Slice2Case[4] = 1000;
+        @o_ButtonPrevious OBJ_FlagInvisibleSet(1);
+    }
+    if (k < i_Number)
+    {
+        ai_Slice2Case[12] = 15;
+        @o_ButtonNext OBJ_FlagInvisibleSet(0);
+        @o_ButtonNext g_color_4 = c_CaseColor;
+    }
+    else
+    {
+        ai_Slice2Case[12] = 1000;
+        @o_ButtonNext OBJ_FlagInvisibleSet(1);
+    }
+}

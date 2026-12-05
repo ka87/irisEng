@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object o_visuels[8] = ("Mat_Cristal_02b.gao", "Mat_Cristal_02c.gao", nobody, nobody, nobody, nobody, nobody, nobody);  // Mat_Cristal_02b.gao = 0x2600352B; Mat_Cristal_02c.gao = 0x26003530
+object o_zone_chute_materia = "Mat_Cristal_02_tgt.gao";  // Mat_Cristal_02_tgt.gao = 0x2600351F
+int SF_Destruction = 1054;

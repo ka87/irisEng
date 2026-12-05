@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float des_f_duree = 2.5;  // flags 0x4251
+float des_f_duree_Off;  // flags 0x4250
+int des_i_end_alphavalue = 255;  // flags 0x3F8F
+int des_i_start_alphavalue;  // flags 0x3F5F
+int des_i_No_Mat = 369115194;  // flags 0x3F3C
+int des_i_method = 2;  // flags 0x3F81
+object des_o_actor_material = "Cine_Sarco01.gao";  // Cine_Sarco01.gao = 0x3500BD49

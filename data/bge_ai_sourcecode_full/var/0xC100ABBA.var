@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_triche_ent_passengers = 1283;  // flags 0x0008
+float f_time_reinit = 60.0;  // flags 0x000E
+save private int SND_stereo_souffle;  // flags 0x0017
+save private int des_triche_xb26_status = 2;  // flags 0x001D
+reinit int i_PLAN_liste_des_SF[31] = (1375, 1376, 1377, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0026
+reinit float SND_FX_Pourcentage = 0.4000000059604645;  // flags 0x002C
+save reinit private int des_triche_ent_status = 1;  // flags 0x0035
+save reinit private color i_Ambiant = 0xFF51462A;  // flags 0x003B
+saveal color i_Ambiant2 = 0xFF71613A;  // flags 0x0044
+saveal int des_triche_xb27_status = 2;  // flags 0x004A
+saveal private object o_PLAN_liste_des_zones[31] = ("DEC_satelit_salle02.gao", "WP_CartePiece_2.gao", "DEC_satelit_salle04.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0053; DEC_satelit_salle02.gao = 0xC1013ED9; WP_CartePiece_2.gao = 0x49027EFD; DEC_satelit_salle04.gao = 0x1F0018BE
+saveal private int des_numero_de_l_entree = 1;  // flags 0x0059
+saveal reinit int des_triche_xb25_status = 2;  // flags 0x0068
+object des_triche_ent_dock = "POS_enterprise_triche.gao";  // POS_enterprise_triche.gao = 0xC100ABCA

@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_look_interdit;  // flags 0x7265
+object des_o_actor_capa1 = "LD_OBJ_inter_porte_lazer.gao";  // flags 0x6F00; LD_OBJ_inter_porte_lazer.gao = 0xC100B4AE
+int des_i_capa_etat1;  // flags 0x6F61
+int des_i_ripley = 1;  // flags 0x735F
+int des_i_inventaire_interdit;

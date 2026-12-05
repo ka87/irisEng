@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+color c_color_open = 0x00FFFFFF;  // flags 0x7461
+object o_porte_prisme = "LD_OBJ_prism00.gao";  // flags 0x6961; LD_OBJ_prism00.gao = 0xD9007376
+object o_porte_center = "LD_OBJ_porte_prism00_1C.gao";  // flags 0x615F; LD_OBJ_porte_prism00_1C.gao = 0x26003862
+color c_color_closed = 0x007253E5;  // flags 0x6564
+int i_status_on = 1;

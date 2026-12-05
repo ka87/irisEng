@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_target = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+float des_f_distance = 30.0;  // flags 0x4040
+int des_mode = 1;

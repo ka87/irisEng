@@ -1,0 +1,87 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_angle;
+float f;
+float f1;
+int i;
+int ti_SF;
+
+if (f_Hour_Set >= 0)
+{
+    @"univers.oin" Planetes_CurHour = f_Hour_Set;  // univers.oin = 0x71003FF9
+    @"univers.oin" Planetes_CurHourOld = f_Hour_Set;  // univers.oin = 0x71003FF9
+    tf_angle = f_Hour_Set - 12;
+    if (tf_angle < 0)
+    {
+        tf_angle += 24;
+    }
+    tf_angle = tf_angle * 6.283185 / 24;  // gold's constant; 2*pi rounded, not the nearest float
+    @"univers.oin" Planetes_CurRotation[0] = tf_angle;  // univers.oin = 0x71003FF9
+    f_Hour_Set = -1;
+}
+if (@"GST_Board_panel.gao" OBJ_CapaTest(256))  // GST_Board_panel.gao = 0x6C00AD97
+{
+    return;
+}
+if (41 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 41);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (ti_SF)
+{
+    return;
+}
+tf_angle = @"GST_Global.gao" Planetes_Rotations[des_i_numplanete];  // GST_Global.gao = 0x710047BC
+f = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+if (f > 6 && f < 18)
+{
+    tf_angle *= 2;
+}
+else
+{
+    tf_angle *= 3;
+}
+tf_angle *= TIME_GetDt();
+@"univers.oin" Planetes_CurRotation[des_i_numplanete] += tf_angle;  // univers.oin = 0x71003FF9
+f = @"univers.oin" Planetes_CurRotation[des_i_numplanete];  // univers.oin = 0x71003FF9
+f /= 1.570796;  // gold's constant; pi/2 rounded, not the nearest float
+i = f - 0.5;
+f1 = i * 1.570796;  // gold's pi/2
+i = MATH_Modulo(i, 4);
+f = @"univers.oin" Planetes_CurRotation[des_i_numplanete];  // univers.oin = 0x71003FF9
+f1 = f - f1;
+if (i == 0)
+{
+    i = 12;
+}
+else
+{
+    if (i == 1)
+    {
+        i = 18;
+    }
+    else
+    {
+        if (i == 2)
+        {
+            i = 0;
+        }
+        else
+        {
+            i = 6;
+        }
+    }
+}
+f1 = i + (f1 * 6 / 1.570796);  // gold's pi/2
+@"univers.oin" Planetes_CurHour = f1;  // univers.oin = 0x71003FF9
+if (@"univers.oin" Planetes_CurHourOld > @"univers.oin" Planetes_CurHour)  // univers.oin = 0x71003FF9
+{
+    @"univers.oin" Planetes_CurDay++;  // univers.oin = 0x71003FF9
+}
+@"univers.oin" Planetes_CurHourOld = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9

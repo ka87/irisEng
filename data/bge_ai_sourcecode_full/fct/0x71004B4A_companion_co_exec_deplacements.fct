@@ -1,0 +1,194 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_speed_vector;
+float tf_speed;
+int ti_isin;
+vector tv_way_temp;
+int ti_way_case_nbr;
+int ti_way_case_nbr_smooth;
+vector tv_way_grid[200];
+vector tv_way_normal;
+int ti_way_case_next_value;
+int ti_way_dif_level;
+vector tv_dest_pos_temp;
+float tf_lenbig;
+int ti_etage;
+
+tv_speed_vector = DYN_SpeedGetVector();
+tv_speed_vector.z = 0;
+tf_speed = MATH_VecNorm(tv_speed_vector);
+f_way_blendrotate = 3 + (tf_speed - 1 / 0.75);
+if (f_way_blendrotate > 10)
+{
+    f_way_blendrotate = 10;
+}
+v_way_destpos.z = v_way_currentpos.z;
+tf_lenbig = MATH_FloatMin(20, MATH_VecDistance(v_way_destpos, v_way_currentpos) + 2);
+ti_isin = 1;
+GRID_CurrentSet(i_way_etage_dest);
+if (!GRID_IsIn(v_way_destpos))
+{
+    ti_isin = 0;
+}
+GRID_CurrentSet(OBJ_CapaTest(16384));
+if (!GRID_IsIn(v_way_currentpos))
+{
+    ti_isin = 0;
+}
+if (ti_isin)
+{
+    ti_etage = OBJ_CapaTest(16384);
+    GRID_CurrentSet(ti_etage);
+    GRID_DestSet(i_way_etage_dest);
+    if (i_way_etage_dest && ti_etage || (!i_way_etage_dest && !ti_etage))
+    {
+        ti_way_dif_level = 0;
+    }
+    else
+    {
+        ti_way_dif_level = 1;
+    }
+    ti_way_case_next_value = GRID_CapaGet(v_way_case_next);
+    if (!ti_way_dif_level && ti_way_case_next_value & 192 || (ti_way_dif_level && ti_way_case_next_value & 192 && !(ti_way_case_next_value & 4)))
+    {
+        i_way_force_recompute = 1;
+    }
+    if (v_way_old_case != GRID_PosGet(v_way_currentpos) || i_way_force_recompute)
+    {
+        if (!i_way_force_recompute)
+        {
+            f_time_nouvelle_case = 0;
+        }
+        if (i_way_search_around_destpos)
+        {
+            GRID_CurrentSet(i_way_etage_dest);
+            tv_dest_pos_temp = GRID_ComputeDest(v_way_destpos, i_way_algo_limitdestpos);
+            GRID_CurrentSet(ti_etage);
+            if (MATH_VecNull(tv_dest_pos_temp))
+            {
+                i_way_destpos_error = 1;
+                i_way_moving = 0;
+                return;
+            }
+            else
+            {
+                i_way_destpos_error = 0;
+            }
+        }
+        else
+        {
+            tv_dest_pos_temp = v_way_destpos;
+        }
+        v_way_old_case = GRID_PosGet(v_way_currentpos);
+        ti_way_case_nbr = GRID_ShortWay(tv_way_grid[0], v_way_currentpos, tv_dest_pos_temp, 0, 8, i_way_algo_limitdestpos, tf_lenbig, 99);
+        if (ti_way_case_nbr >= 2)
+        {
+            ti_way_case_nbr_smooth = GRID_SmoothWay(tv_way_grid[0], ti_way_case_nbr);
+            i_way_force_recompute = 0;
+            v_way_case_next = tv_way_grid[ti_way_case_nbr - 2];
+            if (ti_way_case_nbr_smooth < ti_way_case_nbr - 2)
+            {
+                v_way_case_dest = tv_way_grid[ti_way_case_nbr_smooth];
+            }
+            else
+            {
+                v_way_case_dest = tv_way_grid[ti_way_case_nbr - 2];
+            }
+            tv_way_temp = v_way_case_dest - v_way_currentpos;
+            tv_way_temp.z = 0;
+            MATH_VecSetNormalize(tv_way_temp);
+            v_way_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_way_temp, f_way_blendrotate * TIME_GetDt());
+        }
+        else
+        {
+            v_way_sight = OBJ_SightGet();
+            f_way_time_force_recompute += TIME_GetDt();
+            i_way_force_recompute = 0;
+            i_way_moving = 0;
+        }
+    }
+    else
+    {
+        if (f_way_time_force_recompute)
+        {
+            f_way_time_force_recompute += TIME_GetDt();
+            if (f_way_time_force_recompute >= 0.75)
+            {
+                f_way_time_force_recompute = 0;
+                i_way_force_recompute = 1;
+            }
+            i_way_moving = 0;
+        }
+        else
+        {
+            f_way_time_force_recompute = 0;
+            tv_way_temp = v_way_case_dest - v_way_currentpos;
+            tv_way_temp.z = 0;
+            MATH_VecSetNormalize(tv_way_temp);
+            v_way_sight = MATH_VecBlendRotate(OBJ_SightGet(), tv_way_temp, f_way_blendrotate * TIME_GetDt());
+            if (v_way_case_dest == GRID_PosGet(v_way_currentpos))
+            {
+                i_way_force_recompute = 1;
+            }
+            else
+            {
+                if (COL_CollideType(128))
+                {
+                    i_way_force_recompute = 1;
+                    tv_way_normal = COL_NormalGet(128);
+                    tv_way_normal.z = 0;
+                    MATH_VecSetNorm(tv_way_normal, 1);
+                }
+            }
+        }
+    }
+}
+else
+{
+    tv_way_temp = v_way_destpos - v_way_currentpos;
+    tv_way_temp.z = 0;
+    if (!MATH_VecNullToler(tv_way_temp, 0.5))
+    {
+        v_way_sight = MATH_VecBlendRotate(OBJ_SightGet(), MATH_VecNormalize(tv_way_temp), f_way_blendrotate * TIME_GetDt());
+    }
+    else
+    {
+        i_way_force_recompute = 1;
+        i_way_moving = 0;
+    }
+}
+if (!i_way_moving)
+{
+    ti_etage = OBJ_CapaTest(16384);
+    GRID_CurrentSet(ti_etage);
+    ti_way_case_next_value = GRID_CapaGet(v_way_currentpos + cvector(1, 0, 0));
+    if (!(ti_way_case_next_value & 32))
+    {
+        return;
+    }
+    ti_way_case_next_value = GRID_CapaGet(v_way_currentpos + cvector(-1, 0, 0));
+    if (!(ti_way_case_next_value & 32))
+    {
+        return;
+    }
+    ti_way_case_next_value = GRID_CapaGet(v_way_currentpos + cvector(0, 1, 0));
+    if (!(ti_way_case_next_value & 32))
+    {
+        return;
+    }
+    ti_way_case_next_value = GRID_CapaGet(v_way_currentpos + cvector(0, -1, 0));
+    if (!(ti_way_case_next_value & 32))
+    {
+        return;
+    }
+    i_way_moving = 1;
+    tv_way_temp = v_way_destpos - v_way_currentpos;
+    tv_way_temp.z = 0;
+    if (MATH_VecNullEpsilon(tv_way_temp))
+    {
+        tv_way_temp = OBJ_SightGet();
+    }
+    v_way_sight = MATH_VecBlendRotate(OBJ_SightGet(), MATH_VecNormalize(tv_way_temp), f_way_blendrotate * TIME_GetDt());
+}

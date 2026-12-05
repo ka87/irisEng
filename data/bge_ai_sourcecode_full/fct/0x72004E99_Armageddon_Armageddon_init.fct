@@ -1,0 +1,38 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+vector tv_temp;
+
+BV_MinSet(cvector(-100.0, -100.0, -100.0));
+BV_MaxSet(cvector(100.0, 100.0, 100.0));
+if (!OBJ_FlagsIdentityTest(131072))
+{
+    v_stimulus_pos = OBJ_PosGet() + cvector(0.0, 0.0, -3.0);
+    v_init_pos = OBJ_PosGet();
+}
+for (ti_i = 0; ti_i < 60; ti_i++)
+{
+    GFX_Line[ti_i] = -1;
+    GFX_Halo_contact[ti_i] = -1;
+    af_line_length[ti_i] = 0.01;
+}
+COL_ColSetActivationSet(2, 1);
+COL_SwapToSpecific(1);
+COL_ZoneSizeSet(1, cvector(0.5, 0.5, 0.5));
+if (GFX_Halo == -1)
+{
+    GFX_Halo = GFX_Add(21);
+    GFX_FlagSet(GFX_Halo, 4, 1);
+    GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Halo, 21002, 1.0);
+    GFX_Seti(GFX_Halo, 21103, 1);
+    GFX_Setf(GFX_Halo, 21000, 1.5);
+}
+v_stimulus_pos.z += 0.4;
+AI_CBAdd(OBJ_Me(), 2, "Armageddon_Armageddon_deploy");  // Armageddon_Armageddon_deploy = 0x72004E9A
+i_snd_stress = SND_Request(0, 402653184);
+SND_PlayLooped(i_snd_stress);
+f_time_start = TIME_Get();
+AI_TrackCurStop();

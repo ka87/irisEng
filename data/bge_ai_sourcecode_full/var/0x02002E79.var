@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+saveal reinit private float des_taille_plaque_sortie = 80.0;  // flags 0x0067
+reinit int i_SF_a_Changer[20] = (4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00AE
+saveal reinit private object des_targetdeplacement_entree_ = "ES_14_mamago_enterprise_In.gao";  // flags 0x00F1; ES_14_mamago_enterprise_In.gao = 0x02002E7C
+saveal reinit private object des_targetdeplacement_sortie_ = "ES_14_mamago_enterprise_Out.gao";  // flags 0x00FD; ES_14_mamago_enterprise_Out.gao = 0x02002E7D
+save optim object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x0118; _PJ_Enterprise.gao = 0x71003F3E
+save optim object des_pos_target = "EVT_mamago_enterprise_sortie.gao";  // flags 0x011E; EVT_mamago_enterprise_sortie.gao = 0xC1013DAB
+saveal optim int des_entree_cine_auto;  // flags 0x0154
+saveal reinit private optim int des_i_SF_a_Changer[20] = (12530, 2531, 14114, 4136, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0161
+saveal reinit private optim float des_force_du_joy_init;  // flags 0x0167
+saveal reinit optim int i_Aircraft_status;  // flags 0x0178
+save optim object des_pos_camera = "ES_14_mamago_enterprise_POSCAM.gao";  // flags 0x0198; ES_14_mamago_enterprise_POSCAM.gao = 0x0200719F
+saveal reinit private optim float des_distance_je_rend_le_contr = 50.0;  // flags 0x01F9
+int i_Enterprise_status;  // flags 0x0255
+int des_numero_de_l_entree = 14;  // flags 0x026F
+object des_aircraft = "_PJ_Aircraft.gao";  // flags 0x0275; _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 14;  // flags 0x02FE
+int i_force_change_status = 1;  // flags 0x0327
+object des_o_perso_detect = "_PJ_Enterprise.gao";  // flags 0x032D; _PJ_Enterprise.gao = 0x71003F3E
+float des_distance_je_change_de_map = 15.0;  // flags 0x0359
+int des_vers_map_numero = 72;  // flags 0x0361
+int des_sortie_cine_auto;

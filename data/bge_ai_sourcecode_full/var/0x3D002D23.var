@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 5 2 3 1 4 6
+
+int time;
+int i_meurt;
+float f_transparency_coef;
+float old_factor;
+int old_color;
+float angle;
+
+function track0 = "SFX_eclaire_se_go";  // SFX_eclaire_se_go = 0x3D002D22
+function track1 = "SFX_eclaire_se_orient";  // SFX_eclaire_se_orient = 0x3D0032BF

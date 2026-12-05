@@ -1,0 +1,70 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_close_eyes;
+object to_obj;
+
+ti_flag_close_eyes = 1;
+if (i_cine_flag_close_eyes)
+{
+    ti_flag_close_eyes = i_cine_flag_close_eyes - 1;
+}
+else
+{
+    if (!TIME_Elapsed(f_time_je_parle, 1.0))
+    {
+        ti_flag_close_eyes = 0;
+    }
+    else
+    {
+        if (i_current_mode == 3 && TIME_Elapsed(f_time_start_mode, 2.0))
+        {
+            ti_flag_close_eyes = 0;
+        }
+        else
+        {
+            if (i_current_mode == 4 && TIME_Elapsed(f_time_start_mode, 4.0))
+            {
+                ti_flag_close_eyes = 0;
+            }
+            else
+            {
+                if (i_current_mode == 5)
+                {
+                    ti_flag_close_eyes = 0;
+                }
+                else
+                {
+                    if (i_current_mode == 7)
+                    {
+                        ti_flag_close_eyes = 0;
+                    }
+                }
+            }
+        }
+    }
+}
+if (ti_flag_close_eyes)
+{
+    ti_flag_close_eyes = ti_flag_close_eyes;
+}
+if (ti_flag_close_eyes)
+{
+    f_eyes_transparency += MATH_FloatMin(255.0 - f_eyes_transparency, 255.0 * TIME_GetDt());
+}
+else
+{
+    f_eyes_transparency -= MATH_FloatMin(f_eyes_transparency, 128.0 * TIME_GetDt());
+}
+to_obj = @des_avatar ANI_CanalObjectGet(0);
+i_eyes_alpha_backup = @to_obj MAT_MT_GetLocalAlpha(2, 0);
+if (f_eyes_transparency)
+{
+    @to_obj MAT_MT_EnableLevel(2, 0, 1);
+    @to_obj MAT_MT_SetLocalAlpha(2, 0, f_eyes_transparency);
+}
+else
+{
+    @to_obj MAT_MT_EnableLevel(2, 0, 0);
+}

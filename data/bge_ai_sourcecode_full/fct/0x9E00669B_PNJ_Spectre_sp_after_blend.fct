@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (i_snap_le_gamin)
+{
+    local_object_0 = ANI_CanalObjectGet(3);
+    @o_gamin_snap OBJ_PosSet(@local_object_0 OBJ_PosGet());
+    @o_gamin_snap OBJ_BankingGeneralSet(@local_object_0 OBJ_SightGet(), @local_object_0 OBJ_BankingGet());
+}
+else
+{
+    i_snap_le_gamin = i_snap_le_gamin;
+}

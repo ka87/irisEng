@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_CapaTest(256))
+{
+    if (f_coeff <= 1)
+    {
+        f_coeff += f_coeff_temps * TIME_GetDt();
+        c_constante_Cur = COLOR_Blend(c_constante_OFF, des_c_constante_ON, MATH_Sin(f_coeff));
+    }
+    else
+    {
+        f_coeff = 1;
+        c_constante_Cur = des_c_constante_ON;
+    }
+    MAT_ConstantSet(c_constante_Cur, 1);
+}
+else
+{
+    if (f_coeff > 0)
+    {
+        f_coeff -= f_coeff_temps * TIME_GetDt();
+        c_constante_Cur = COLOR_Blend(c_constante_OFF, des_c_constante_ON, MATH_Sin(f_coeff));
+    }
+    else
+    {
+        f_coeff = 0;
+        c_constante_Cur = c_constante_OFF;
+    }
+    MAT_ConstantSet(c_constante_Cur, 1);
+}

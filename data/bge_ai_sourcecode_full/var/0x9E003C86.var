@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 6 1 4 2 5 3
+
+int i_texte_action = 1;  // flags 0x0002
+int f_distance_active = 2;  // flags 0x0008
+int SF_valide_1Press;  // flags 0x0008
+float f_z_regard;
+int des_i_interdire_en_fight = 1;  // flags 0x0002
+int SF_Destroy = -1;
+
+function track2 = "Propose_Action_virtuelle_pav_init";  // Propose_Action_virtuelle_pav_init = 0x9E003C8C

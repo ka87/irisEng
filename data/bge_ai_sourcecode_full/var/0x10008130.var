@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_control_axis = 1;  // flags 0xFFFF
+vector des_v_sight = cvector(0.0, 0.0, 1.0);  // flags 0xFFFF
+float des_f_idealdist = 3.0;  // flags 0xFFFF
+int des_ai_special_flags_off[5] = (3051, 0, 0, 0, 0);  // flags 0xFFFF
+object des_o_actor_sight = "LD_OBJ_grille_stealth.gao";  // flags 0xFFFF; LD_OBJ_grille_stealth.gao = 0x02005DB1
+int des_i_axis_sens;  // flags 0xFFFF
+int des_i_user_ctrl = 1;

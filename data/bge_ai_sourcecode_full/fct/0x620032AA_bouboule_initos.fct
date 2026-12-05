@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+DYN_FlagsSet(4 + 16777216, 0);
+fspeed = 1.0;
+@MASTER OBJ_CapaSet(2, 0);
+AI_CBAdd(OBJ_Me(), 2, "bouboule_bouboule_particules");  // bouboule_bouboule_particules = 0x62003369
+AI_TrackCurChangeNow("bouboule_bouboule_loop");  // bouboule_bouboule_loop = 0x620032B0

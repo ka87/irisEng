@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_actor_capa[10] = ("LD_cristal_1_00.gao", "LD_cristal_1_01.gao", "LD_cristal_1_02.gao", "LD_cristal_1_03.gao", "LD_cristal_1_04.gao", "LD_cristal_1_05.gao", "LD_cristal_1_06.gao", nobody, nobody, nobody);  // LD_cristal_1_00.gao = 0xC100AF4B; LD_cristal_1_01.gao = 0xC100AF76; LD_cristal_1_02.gao = 0xC100AF71; LD_cristal_1_03.gao = 0xC100AF7B; LD_cristal_1_04.gao = 0xC100AF80; LD_cristal_1_05.gao = 0xC100AF85; LD_cristal_1_06.gao = 0xC100AF8A

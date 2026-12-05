@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2199;
+int des_i_cine_type = 7;
+int des_i_SndMdf_Voix;
+object des_o_actor_capa1 = "OBJ_cle_peyj_5_1.gao";  // OBJ_cle_peyj_5_1.gao = 0xD9006637
+int des_i_capa_test1 = 128;
+int des_i_blocage_joy = 1;
+object des_o_actor_status1 = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_activity_test1 = 1;

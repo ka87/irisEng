@@ -1,0 +1,77 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_status;
+message tm_msg;
+int ti_ind;
+int ti_ind2;
+object to_compagnon;
+
+if (COL_BVObjectObject("_PJ_Sally.gao"))  // _PJ_Sally.gao = 0x71003F5A
+{
+    for (ti_ind = 0; ti_ind < 5; ti_ind++)
+    {
+        to_compagnon = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+        if (ai_compagnon_qui_change_de_st[ti_ind] && to_compagnon)
+        {
+            ti_status = @"univers.oin" Perso_ID_status[ti_ind];  // univers.oin = 0x71003FF9
+            if ((ti_status == 4 && i_compagnon_status_objectif == 0) || (ti_status == 0 && i_compagnon_status_objectif == 4))
+            {
+                tm_msg.msg_id = 49;
+                tm_msg.msg_int1 = i_compagnon_status_objectif;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_float1 = 0;
+                tm_msg.msg_float2 = 0;
+                if (des_o_pos_reinit_perso[ti_ind])
+                {
+                    tm_msg.msg_vec1 = @des_o_pos_reinit_perso[ti_ind] OBJ_PosGet();
+                    tm_msg.msg_vec2 = @des_o_pos_reinit_perso[ti_ind] OBJ_SightGet();
+                }
+                else
+                {
+                    tm_msg.msg_vec1 = cvector(0, 0, 0);
+                    tm_msg.msg_vec2 = cvector(0, 0, 0);
+                }
+                @to_compagnon MSG_Send(tm_msg);
+                if (i_compagnon_status_objectif == 4 && ti_status != 4)
+                {
+                    if (OT_a_activer_en_attente[ti_ind])
+                    {
+                        @OT_a_activer_en_attente[ti_ind] OBJ_FlagsControlSet(0, 2097152 + 4194304);
+                    }
+                    else
+                    {
+                        @to_compagnon g_int_408 = 0;
+                        ti_ind = 0;
+                        while (ti_ind < 5)
+                        {
+                            @to_compagnon g_object_40C[ti_ind] = 0;
+                            ti_ind++;
+                        }
+                    }
+                }
+                else
+                {
+                    if (i_compagnon_status_objectif == 0 && ti_status != 0)
+                    {
+                        if (OT_a_activer_en_attente[ti_ind])
+                        {
+                            @to_compagnon g_int_408 = 0;
+                            ti_ind = 0;
+                            while (ti_ind < 5)
+                            {
+                                if (ai_compagnon_qui_change_de_st[ti_ind])
+                                {
+                                    @to_compagnon g_object_40C[ti_ind] = 0;
+                                    @OT_a_activer_en_attente[ti_ind] g_int_34 = 1;
+                                }
+                                ti_ind++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

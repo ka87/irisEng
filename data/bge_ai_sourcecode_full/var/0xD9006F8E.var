@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_use_initial_offset;  // flags 0x0C3A
+object des_acteur = "_PJ_Camera.gao";  // _PJ_Camera.gao = 0x71003F56

@@ -1,0 +1,149 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_freq;
+vector tv_bone_sight;
+vector tv_bone_banking;
+vector tv_previous_bone_sight;
+float tf_dot_result;
+float tf_dist;
+float tf_col_dist;
+vector tv_pos;
+vector tv_collide_point_to_bone;
+
+ti_freq = i_sound_vol_freq;
+ti_freq += f_sin_angle_ailes * (i_sound_vol_freq * 0.4);
+SND_FreqSet(i_sound_vol, ti_freq);
+tv_pos = OBJ_PosGet();
+if (des_o_INFO_PHOTO)
+{
+    @des_o_INFO_PHOTO OBJ_PosSet(tv_pos);
+}
+if (i_current_mode == 0)
+{
+    f_vert_offset = -f_sin_angle_ailes * (f_scale * 2);
+    f_hor_offset = -f_sin_angle_sight * 4;
+}
+else
+{
+    f_vert_offset = MATH_FloatBlend(f_vert_offset, 0, 6 * TIME_GetDt());
+    f_hor_offset = MATH_FloatBlend(f_hor_offset, 0, 6 * TIME_GetDt());
+}
+tv_pos += OBJ_BankingGet() * f_vert_offset;
+tv_pos += OBJ_HorizonGet() * f_hor_offset;
+@ao_obj[0] OBJ_PosSet(tv_pos);
+if (i_current_mode != 5)
+{
+    tv_pos = OBJ_PosGet();
+    if (f_water_Z + 1 > tv_pos.z)
+    {
+        tv_pos.z = f_water_Z + 1;
+    }
+    OBJ_PosSet(tv_pos);
+}
+i_flag_ground_col = 0;
+if (i_current_mode == 2 || i_current_mode == 3)
+{
+    if (COL_ColSetActivationGet() & 1)
+    {
+        if (COL_CollideType(64))
+        {
+            i_flag_ground_col = 1;
+            f_time_ground_col = TIME_Get();
+            v_normale_sol = COL_NormalGet(64);
+            v_collide_point = COL_CollidedPointGet(64);
+        }
+    }
+    else
+    {
+        if (f_water_Z != -100000000000000.0)
+        {
+            i_flag_ground_col = 1;
+            f_time_ground_col = TIME_Get();
+            v_normale_sol = cvector(0, 0, 1);
+            v_collide_point = @o_target OBJ_PosGet();
+            v_collide_point.z = f_water_Z;
+        }
+        else
+        {
+            if (@o_target COL_CollideType(64))
+            {
+                i_flag_ground_col = 1;
+                f_time_ground_col = TIME_Get();
+                v_normale_sol = @o_target COL_NormalGet(64);
+                v_collide_point = @o_target COL_CollidedPointGet(64);
+            }
+        }
+    }
+}
+if (i_current_mode == 5)
+{
+    f_sight_inertie = 0.3;
+    f_banking_inertie = 0.3;
+}
+else
+{
+    if (i_current_mode == 3)
+    {
+        tf_dist = @o_target OBJ_SqrDist(o_queue);
+        if (tf_dist < 9)
+        {
+            f_time_bend = TIME_Get() - 2;
+        }
+        if (TIME_Elapsed(f_time_bend, 2))
+        {
+            f_sight_inertie = MATH_FloatBlend(f_sight_inertie, 0.8, 4 * TIME_GetDt());
+            f_banking_inertie = MATH_FloatBlend(f_banking_inertie, 0.8, 4 * TIME_GetDt());
+            if (TIME_Elapsed(f_time_bend, 2.5))
+            {
+                f_time_bend = TIME_Get();
+            }
+        }
+        else
+        {
+            f_sight_inertie = MATH_FloatBlend(f_sight_inertie, 0.6, 4 * TIME_GetDt());
+            f_banking_inertie = MATH_FloatBlend(f_banking_inertie, 0.6, 4 * TIME_GetDt());
+        }
+    }
+    else
+    {
+        if (!TIME_Elapsed(f_time_ground_col, 0.3))
+        {
+            f_sight_inertie = 0.6;
+            f_banking_inertie = 0.9;
+        }
+        else
+        {
+            f_sight_inertie = 0.6;
+            f_banking_inertie = 0.6;
+        }
+    }
+}
+tf_col_dist = f_scale * 0.2;
+for (ti_i = 1; ti_i < des_i_numbones; ti_i++)
+{
+    tv_bone_banking = MATH_VecBlend(@ao_obj[ti_i] OBJ_BankingGet(), @ao_obj[ti_i - 1] OBJ_BankingGet(), f_banking_inertie * (TIME_GetDt() * 20));
+    tv_bone_sight = @ao_obj[ti_i] OBJ_PosGet() - @ao_obj[ti_i - 1] OBJ_PosGet();
+    MATH_VecSetNormalize(tv_bone_sight);
+    tv_previous_bone_sight = -@ao_obj[ti_i - 1] OBJ_SightGet();
+    tv_bone_sight = MATH_VecBlendRotate(tv_bone_sight, tv_previous_bone_sight, f_sight_inertie * (TIME_GetDt() * 20));
+    tv_bone_sight *= af_lenos[ti_i];
+    if (!TIME_Elapsed(f_time_ground_col, 0.3))
+    {
+        if (v_normale_sol.z > 0)
+        {
+            tv_collide_point_to_bone = @ao_obj[ti_i - 1] OBJ_PosGet() + tv_bone_sight - v_collide_point;
+            tf_dot_result = MATH_VecDotProduct(tv_collide_point_to_bone, v_normale_sol);
+            if (tf_dot_result < tf_col_dist)
+            {
+                tv_bone_sight -= tf_dot_result - tf_col_dist * v_normale_sol;
+                MATH_VecSetNorm(tv_bone_sight, af_lenos[ti_i]);
+            }
+        }
+    }
+    @ao_obj[ti_i] OBJ_SightGeneralSet(-tv_bone_sight, tv_bone_banking);
+    tv_bone_sight += @ao_obj[ti_i - 1] OBJ_PosGet();
+    @ao_obj[ti_i] OBJ_PosSet(tv_bone_sight);
+}

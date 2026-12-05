@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+int SL_triche_aircraft_passengers = 257;  // flags 0x0709
+int SND_stereo_souffle;
+int i_PLAN_liste_des_SF[31] = (1349, 1350, 1352, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float SND_FX_Pourcentage = 0.38999998569488525;
+color i_Ambiant = 0xFF36431F;
+color i_Ambiant2 = 0xFF445434;
+object des_triche_aircraft_dock = "ES-31_init_aircraft_dock.gao";  // ES-31_init_aircraft_dock.gao = 0xD9005822
+object SL_triche_ent_dock = 1;
+float sfx_contrast = 0.4699999988079071;  // flags 0x0709
+object o_PLAN_liste_des_zones[31] = ("MAP_Zone_1349.gao", "MAP_Zone_1350.gao", "MAP_Zone_1352.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // MAP_Zone_1349.gao = 0x10006286; MAP_Zone_1350.gao = 0x10006284; MAP_Zone_1352.gao = 0x10006285
+int des_numero_de_l_entree = 2;
+int SL_triche_aircraft_status = 1;
+float sfx_Fog_near = 1.309999942779541;
+int des_triche_peyj_status = 2;
+object des_triche_ent_dock = "ES-31_init_enterprise_dock.gao";  // ES-31_init_enterprise_dock.gao = 0xD9005880
+float sfx_Fog_far = 1.9579999446868896;

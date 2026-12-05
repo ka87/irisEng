@@ -1,0 +1,213 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_ind1;
+float tf_dist;
+float tf_dist_max;
+object to_obj;
+int ti_attaque_comp[12];
+message tm_msg;
+
+i_Good_NbActor = 0;
+ti_ind = 0;
+while (ti_ind < 5)
+{
+    if (@"univers.oin" Perso_ID_actor[ti_ind] && ti_ind != 2 && @"univers.oin" Perso_ID_status[ti_ind] == 0)  // univers.oin = 0x71003FF9
+    {
+        ao_Good_Actor[ti_ind] = @"univers.oin" Perso_ID_actor[ti_ind];  // univers.oin = 0x71003FF9
+        i_Good_NbActor++;
+    }
+    else
+    {
+        ao_Good_Actor[ti_ind] = 0;
+        if (ao_Good_Target[ti_ind])
+        {
+            ti_ind1 = -1;
+            if (ao_Good_Target[ti_ind])
+            {
+                ti_ind1 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, ao_Good_Target[ti_ind]);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (ti_ind1 != -1)
+            {
+                ai_Evil_Targeted[ti_ind1]--;
+            }
+        }
+        ao_Good_Target[ti_ind] = 0;
+        ai_Good_Targeted[ti_ind] = 0;
+    }
+    ti_ind++;
+}
+if (@"univers.oin" Perso_ID_actor[8] && @"univers.oin" Perso_ID_status[8] == 0)  // univers.oin = 0x71003FF9
+{
+    ao_Good_Actor[8] = @"univers.oin" Perso_ID_actor[8];  // univers.oin = 0x71003FF9
+    i_Good_NbActor++;
+}
+ti_ind = 0;
+while (ti_ind < 12)
+{
+    if (ao_Good_Actor[ti_ind])
+    {
+        af_Good_NRJ_Courante[ti_ind] = @"univers.oin" Perso_ID_Energie_courante[ti_ind];  // univers.oin = 0x71003FF9
+        if (ao_Good_Target[ti_ind] != ao_Good_Actor[ti_ind].des_object1)
+        {
+            if (ao_Good_Target[ti_ind])
+            {
+                ti_ind1 = 0;
+                while (ti_ind1 < 30)
+                {
+                    if (ao_Evil_Actor[ti_ind1] == ao_Good_Target[ti_ind])
+                    {
+                        ai_Evil_Targeted[ti_ind1]--;
+                        ti_ind1 = 30;
+                    }
+                    ti_ind1++;
+                }
+            }
+            ti_ind1 = -1;
+            if (ao_Good_Actor[ti_ind].des_object1)
+            {
+                ti_ind1 = ARR_ObjSearch(@"GST_Fight_Manager.gao" ao_Evil_Actor[0], 30, ao_Good_Actor[ti_ind].des_object1);  // GST_Fight_Manager.gao = 0x9E002FFA
+            }
+            if (ti_ind1 != -1)
+            {
+                ao_Good_Target[ti_ind] = ao_Good_Actor[ti_ind].des_object1;
+                if (ao_Good_Target[ti_ind])
+                {
+                    ti_ind1 = 0;
+                    while (ti_ind1 < 30)
+                    {
+                        if (ao_Evil_Actor[ti_ind1] == ao_Good_Target[ti_ind])
+                        {
+                            ai_Evil_Targeted[ti_ind1]++;
+                            if (ti_ind == 8 && af_Evil_NRJShieldMax[ti_ind1] && !@"GST_Board_panel.gao" o_evil_jauge)  // GST_Board_panel.gao = 0x6C00AD97
+                            {
+                                if (ai_Evil_Icone[ti_ind1] != -1)
+                                {
+                                    @"GST_Board_panel.gao" i_fight_index_NMI = ti_ind1 + (ai_Evil_Icone[ti_ind1] * 256);  // GST_Board_panel.gao = 0x6C00AD97
+                                }
+                            }
+                            ti_ind1 = 30;
+                        }
+                        ti_ind1++;
+                    }
+                }
+            }
+            else
+            {
+                ao_Good_Target[ti_ind] = 0;
+            }
+        }
+        if (!ao_Good_Target[ti_ind])
+        {
+            af_Good_Cumul_Dmg[ti_ind] = 0;
+        }
+        if (af_Good_Last_Hit[ti_ind])
+        {
+            if (af_Good_Last_Hit[ti_ind] <= TIME_Get())
+            {
+                af_Good_Last_Hit[ti_ind] = 0;
+                af_Good_Last_Dmg[ti_ind] = 0;
+            }
+        }
+        if (af_Good_Last_Paf[ti_ind] == -1 && !i_attaque_compagnon[ti_ind])
+        {
+            af_Good_Last_Paf[@"univers.oin" Perso_ID_Companion] = TIME_Get();  // univers.oin = 0x71003FF9
+        }
+        if (af_Good_Last_Paf[ti_ind] != -1 && TIME_Elapsed(af_Good_Last_Paf[ti_ind], f_delai_comp_paf) && ti_ind < 5)
+        {
+            af_Good_Last_Paf[ti_ind] = -1;
+            ti_attaque_comp[ti_ind] = 1;
+            i_attaque_compagnon[ti_ind] = 1;
+        }
+    }
+    ti_ind++;
+}
+ti_ind = 0;
+while (ti_ind < 30)
+{
+    if (ao_Evil_Actor[ti_ind])
+    {
+        if (ao_Evil_Target[ti_ind] != ao_Evil_Actor[ti_ind].des_object1)
+        {
+            if (ao_Evil_Target[ti_ind])
+            {
+                ti_ind1 = 0;
+                while (ti_ind1 < 12)
+                {
+                    if (ao_Good_Actor[ti_ind1] == ao_Evil_Target[ti_ind])
+                    {
+                        ai_Good_Targeted[ti_ind1]--;
+                        ti_ind1 = 12;
+                    }
+                    ti_ind1++;
+                }
+            }
+            ao_Evil_Target[ti_ind] = ao_Evil_Actor[ti_ind].des_object1;
+            ti_ind1 = 0;
+            while (ti_ind1 < 12)
+            {
+                if (ao_Good_Actor[ti_ind1] == ao_Evil_Target[ti_ind])
+                {
+                    ai_Good_Targeted[ti_ind1]++;
+                    ti_ind1 = 12;
+                }
+                ti_ind1++;
+            }
+            if (ti_ind1 == 12)
+            {
+                ao_Evil_Target[ti_ind] = 0;
+            }
+        }
+        if (!ao_Evil_Target[ti_ind])
+        {
+            af_Evil_Cumul_Dmg[ti_ind] = 0;
+        }
+        if (af_Evil_Last_Hit[ti_ind])
+        {
+            if (af_Evil_Last_Hit[ti_ind] <= TIME_Get())
+            {
+                af_Evil_Last_Hit[ti_ind] = 0;
+            }
+        }
+    }
+    ti_ind++;
+}
+if (i_fight_frappe && TIME_Elapsed(f_fight_time_frappe, Cf_frappe_duree_SF))
+{
+    i_fight_frappe = 0;
+    if (999 > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 999);  // univers.oin = 0x71003FF9
+    }
+}
+if (i_Evil_NbActor && TIME_Elapsed(f_time_change, 2.5) && (@"univers.oin" Perso_ID_Companion != -1 && @"univers.oin" Perso_ID_status[@"univers.oin" Perso_ID_Companion] != 3))  // univers.oin = 0x71003FF9
+{
+    tf_dist_max = -1;
+    ti_ind = 0;
+    ti_ind1 = -1;
+    while (ti_ind < 30)
+    {
+        to_obj = ao_Evil_Actor[ti_ind];
+        if (to_obj && !(to_obj.des_flags & 262144))
+        {
+            local_int_7C = to_obj.des_flags;
+            local_int_7C &= ~524288;
+            local_int_7C |= 0;
+            to_obj.des_flags = local_int_7C;
+            tf_dist = @to_obj OBJ_SqrDistHorz("_PJ_Sally.gao");  // _PJ_Sally.gao = 0x71003F5A
+            if (tf_dist > tf_dist_max)
+            {
+                tf_dist_max = tf_dist;
+                ti_ind1 = ti_ind;
+            }
+        }
+        ti_ind++;
+    }
+    if (ti_ind1 != -1 && i_Evil_NbActor > 1)
+    {
+        f_time_change = TIME_Get();
+        ao_Evil_Actor[ti_ind1].des_flags |= 524288;
+    }
+}

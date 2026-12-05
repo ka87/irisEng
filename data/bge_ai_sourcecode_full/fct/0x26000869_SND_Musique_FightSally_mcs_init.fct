@@ -1,0 +1,36 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+AI_PrioritySet(150);
+if (o_entree_1 && @o_entree_1 OBJ_CapaTest(256))
+{
+    i_track_additionnelle = 0;
+}
+else
+{
+    if (o_entree_2 && @o_entree_2 OBJ_CapaTest(256))
+    {
+        i_track_additionnelle = 0;
+    }
+    else
+    {
+        if (o_entree_3 && @o_entree_3 OBJ_CapaTest(256))
+        {
+            i_track_additionnelle = 0;
+        }
+        else
+        {
+            if (o_entree_4 && @o_entree_4 OBJ_CapaTest(256))
+            {
+                i_track_additionnelle = 0;
+            }
+            else
+            {
+                i_track_additionnelle = 1;
+            }
+        }
+    }
+}
+TIME_Wait(0.2);
+AI_TrackCurChange("SND_Musique_FightSally_mcs_go");   // SND_Musique_FightSally_mcs_go = 0x2600086A

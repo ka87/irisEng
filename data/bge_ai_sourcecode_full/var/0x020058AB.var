@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object ao_flammes_fuite[4] = ("LD_E_ZFA_WP_Fuite1.gao", "LD_E_ZFA_WP_Fuite2.gao", "LD_E_ZFA_WP_Fuite2.gao", "LD_E_ZFA_WP_Fuite2.gao");  // LD_E_ZFA_WP_Fuite1.gao = 0x020058AE; LD_E_ZFA_WP_Fuite2.gao = 0x020058AF
+object ao_flammes[4] = ("LD_E_ZFA_WP_FEU01.gao", "LD_E_ZFA_WP_FEU02.gao", "LD_E_ZFA_WP_FEU03.gao", nobody);  // LD_E_ZFA_WP_FEU01.gao = 0x020058A4; LD_E_ZFA_WP_FEU02.gao = 0x020058A7; LD_E_ZFA_WP_FEU03.gao = 0x020058AA
+int i_SF_Fini = 3872;
+int i_flammes_nb = 3;
+object ao_wp_vala_flammes[4] = ("LD_E_ZFA_WP_Vala_F1.gao", "LD_E_ZFA_WP_Vala_F2.gao", "LD_E_ZFA_WP_Vala_F3.gao", nobody);  // LD_E_ZFA_WP_Vala_F1.gao = 0x020058B3; LD_E_ZFA_WP_Vala_F2.gao = 0x020058B4; LD_E_ZFA_WP_Vala_F3.gao = 0x020058B5
+object o_wp_vala_init = "LD_E_ZFA_WP_Vala_INIT.gao";  // LD_E_ZFA_WP_Vala_INIT.gao = 0x020058D3

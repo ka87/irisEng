@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int type_de_fonctionnement = 1;
+int SF_qui_me_commande = 2450;
+object Capa_qui_me_commande1 = "OBJ_BNK_InterrupteurEt00_Labo.gao";  // OBJ_BNK_InterrupteurEt00_Labo.gao = 0x10003717
+object o_BV_test_separation = "ZONE_Test_Porte_Labo.gao";  // ZONE_Test_Porte_Labo.gao = 0x10003B54

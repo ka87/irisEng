@@ -1,0 +1,29 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_interdit_action = 1 + 2 + 4;
+v_jump_zdm_reactivation_pos = v_jump_ray1posdeb + ((v_jump_ray1posfin - v_jump_ray1posdeb) * 1.4);
+v_jump_offset_position = cvector(0, 0, 0);
+if (des_i_friend >= 3)
+{
+    f_jump_amplitude = 0.2;
+}
+else
+{
+    f_jump_amplitude = 0.1;
+}
+i_jump_down = 1;
+AI_Execute("companion_co_exec_jump_frequency_get");  // companion_co_exec_jump_frequency_get = 0x9E0008D1
+DYN_GravitySet(cvector(0, 0, -20.0));
+DYN_Impulsion(v_jump_pos - v_jump_offset_position, f_jump_amplitude);
+if (OBJ_HierarchyGet())
+{
+    OBJ_HierarchyReset();
+}
+co_old_mode = co_current_mode;
+co_current_mode = 9;
+i_jump_point_known = 0;
+v_jump_start_pos = OBJ_PosGet();
+AI_TrackCurChangeNow("companion_co_rayjump_initsaut");  // companion_co_rayjump_initsaut = 0x9E000A90
+return;

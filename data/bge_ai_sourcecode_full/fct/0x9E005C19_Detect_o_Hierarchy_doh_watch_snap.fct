@@ -1,0 +1,27 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_sender;
+vector tv_vct;
+float tf_x;
+int ti_ind;
+int ti_ind1;
+
+for (ti_ind = 0; ti_ind < 10; ti_ind++)
+{
+    if (i_ind_plug[ti_ind])
+    {
+        tv_vct = @o_father_watch_child OBJ_PosGet() - @o_childs[ti_ind] OBJ_PosGet();
+        tv_vct = @o_father_watch_child MATH_VecGlobalToLocal(tv_vct);
+        tf_x = tv_vct.x;
+        for (ti_ind1 = 0; ti_ind1 < i_nb_snap; ti_ind1++)
+        {
+            if (tv_vct.x > (ti_ind1 * f_part) && tv_vct.x < ((ti_ind1 + 1) * f_part))
+            {
+                @o_snap[ti_ind1] OBJ_FlagInactiveSet(1);
+                break;
+            }
+        }
+    }
+}

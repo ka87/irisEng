@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+
+if (f_every == -1.0)
+{
+    if (Mode_ET)
+    {
+        ti_ind = @"GST_Global.gao" i_optim_nb_avancement;  // GST_Global.gao = 0x710047BC
+        @"GST_Global.gao" ao_optim_dialogue[ti_ind] = OBJ_Me();
+        @"GST_Global.gao" i_optim_nb_avancement++;
+        AI_TrackCurChange("Detect_o_SuperSpecialFlags_ssf_ET_dialogue");  // Detect_o_SuperSpecialFlags_ssf_ET_dialogue = 0x9E002FB6
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    }
+    else
+    {
+        ti_ind = @"GST_Global.gao" i_optim_nb_avancement;
+        @"GST_Global.gao" ao_optim_dialogue[ti_ind] = OBJ_Me();
+        @"GST_Global.gao" i_optim_nb_avancement++;
+        AI_TrackCurChange("Detect_o_SuperSpecialFlags_ssf_OU_dialogue");  // Detect_o_SuperSpecialFlags_ssf_OU_dialogue = 0x7100E787
+        OBJ_FlagsControlSet(2097152 + 4194304, 0);
+    }
+}
+else
+{
+    f_time = TIME_Get() - (2.0 * f_every);
+    if (Mode_ET)
+    {
+        AI_TrackCurChangeNow("Detect_o_SuperSpecialFlags_ssf_ET_test");  // Detect_o_SuperSpecialFlags_ssf_ET_test = 0x7100C16E
+    }
+    else
+    {
+        AI_TrackCurChangeNow("Detect_o_SuperSpecialFlags_ssf_OU_test");  // Detect_o_SuperSpecialFlags_ssf_OU_test = 0x7100E786
+    }
+}

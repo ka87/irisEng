@@ -1,0 +1,67 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int sf;
+
+if (des_i_sf_jesuisla)
+{
+    if (des_i_sf_jesuisla > 0)
+    {
+        if (des_i_sf_jesuisla >= 10000)
+        {
+            sf = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_sf_jesuisla);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        sf = 0;
+    }
+    if (!sf)
+    {
+        OBJ_Destroy();
+    }
+}
+if (des_o_jesuisla_desactive)
+{
+    @des_o_jesuisla_desactive OBJ_Destroy();
+}
+if (des_o_jesuisla_active)
+{
+    @des_o_jesuisla_active OBJ_FlagInvisibleSet(0);
+    @des_o_jesuisla_active OBJ_FlagInactiveSet(0);
+}
+if (des_i_animaux != -1)
+{
+    if (des_i_MapEtage != -1)
+    {
+        local_int_8 = 0;
+        if (@"INV_manager.gao" i_Animals_Nb < 64)  // INV_manager.gao = 0x4900FDB4
+        {
+            for (local_int_4 = 0; local_int_4 < @"INV_manager.gao" i_Animals_Nb; local_int_4++)  // INV_manager.gao = 0x4900FDB4
+            {
+                if (@"INV_manager.gao" ao_Animals[local_int_4] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+                {
+                    break;
+                }
+            }
+            if (local_int_4 == @"INV_manager.gao" i_Animals_Nb)  // INV_manager.gao = 0x4900FDB4
+            {
+                @"INV_manager.gao" ao_Animals[@"INV_manager.gao" i_Animals_Nb] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+                @"INV_manager.gao" ai_AnimalsData[@"INV_manager.gao" i_Animals_Nb] = (des_i_MapEtage << 8) + des_i_animaux;  // INV_manager.gao = 0x4900FDB4
+                @"INV_manager.gao" i_Animals_Nb++;  // INV_manager.gao = 0x4900FDB4
+            }
+        }
+    }
+    OBJ_InfoPhotoParamSet(4, des_i_animaux, 0, 0, 0.15, 1, des_f_frame_min, des_f_sphere_radius);
+    if (OBJ_FlagsIdentityGet() & 64)
+    {
+        OBJ_Me().des_flags = 1 << 6;
+    }
+}
+des_i_animaux = -1;
+AI_TrackCurStop();

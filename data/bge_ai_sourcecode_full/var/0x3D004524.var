@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+int des_i_dummyspoon = 2940;  // flags 0x676E
+int des_i_SF_jesuisla = 57;

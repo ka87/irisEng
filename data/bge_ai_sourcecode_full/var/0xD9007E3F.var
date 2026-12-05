@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float des_f_focale = 1.600000023841858;  // flags 0x6E5F
+saveal reinit private object des_o_actor_activate[5] = ("CAM_test_rampe_aller.gao", "CAM_test_bassin1_retour.gao", nobody, nobody, nobody);  // flags 0x0065; CAM_test_rampe_aller.gao = 0xD9007E35; CAM_test_bassin1_retour.gao = 0xD9007E3E
+object des_o_actor_disactivate[5] = ("CAM_test_rampe_retour.gao", "CAM_test_bassin1_aller.gao", nobody, nobody, nobody);  // flags 0x5F66; CAM_test_rampe_retour.gao = 0xD9007E47; CAM_test_bassin1_aller.gao = 0xD9007E32
+int des_i_mode = 3;  // flags 0x7075
+private float des_f_idealdist = 40.0;  // flags 0x0005
+float des_f_inertie_tgt = 10000.0;  // flags 0x665F
+float des_f_trans_factor = 0.30000001192092896;  // flags 0x4414
+int des_i_test_dodge = 1;  // flags 0x6163
+int des_i_user_to_mario;  // flags 0x735F
+int des_i_user_cut = 1;

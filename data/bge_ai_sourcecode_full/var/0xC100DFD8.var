@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object Camera_pos_et_orientation = "WP_Cam_A_Ent.gao";  // WP_Cam_A_Ent.gao = 0x8300028E
+object Sally_pos_et_orientation = "WP_Sally_A_Ent.gao";  // WP_Sally_A_Ent.gao = 0x8300028D

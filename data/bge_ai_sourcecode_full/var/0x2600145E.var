@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+// declaration order: 1 4 3 2
+
+int i_track = 1010;  // flags 0x0002
+float f_heure_debjour = 6.0;
+float f_heure_finjour = 18.0;
+private int i_playing = -1;
+
+function track2 = "SND_Musique_Jour_Nuit_mus_go";  // SND_Musique_Jour_Nuit_mus_go = 0x2600145D

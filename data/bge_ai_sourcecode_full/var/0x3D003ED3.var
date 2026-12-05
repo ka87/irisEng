@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+int i_sf;
+
+function track0 = "SF_Destroy_sfd_loop";  // SF_Destroy_sfd_loop = 0x3D003ED2

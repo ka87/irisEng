@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int i_type_de_test;  // flags 0xBF41
+object des_o_actor_activate = "DEC_lune_pouss_bump0.gao";  // flags 0x3F3A; DEC_lune_pouss_bump0.gao = 0xC10142FD
+object des_o_actor_1 = "_PJ_Militaire.gao";  // _PJ_Militaire.gao = 0x7100596B
+object des_o_actor_2 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x3F77; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_o_actor_3 = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_test_hierarchy;

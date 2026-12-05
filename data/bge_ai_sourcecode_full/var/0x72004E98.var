@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 19 model variable(s)
+
+// declaration order: 16 3 12 1 4 13 2 5 19 6 9 18 14 15 17 8 7 10 11
+
+private int i_line_index;
+private int i_flag_pos_ok;
+private int i_1st_deplacement = 1;
+private int i_flag_kill;
+private int i_snd_stress;
+private int i_snd_loop_faisceau;
+private vector v_stimulus_pos;
+private vector v_init_pos;
+private float f_time_start;
+private float af_line_length[60];
+private float f_angle;
+private float f_snd_loop_faisceau_pitch;
+private float f_speed;
+private object o_flash_object[10];
+private int GFX_Line[60];
+private int GFX_Flash = -1;
+private int GFX_Halo = -1;
+private int GFX_Halo_contact[60];
+private message m_msg;
+
+function track0 = "Armageddon_Armageddon_init";  // Armageddon_Armageddon_init = 0x72004E99

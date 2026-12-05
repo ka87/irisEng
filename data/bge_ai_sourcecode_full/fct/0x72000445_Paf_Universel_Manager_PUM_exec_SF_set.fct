@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+if (!des_SF_mode)
+{
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        if (des_step_SF[ti_i][0] > 0)
+        {
+            if (des_step_SF[ti_i][0] >= 10000)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[ti_i][0] - 10000);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[ti_i][0]);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+    if (des_step_SF[i_step_id][0] > 0)
+    {
+        if (des_step_SF[i_step_id][0] >= 10000)
+        {
+            ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[i_step_id][0] - 10000);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[i_step_id][0]);  // univers.oin = 0x71003FF9
+        }
+    }
+}
+else
+{
+    for (ti_i = 0; ti_i < 5; ti_i++)
+    {
+        if (ti_i <= i_step_id)
+        {
+            if (des_step_SF[ti_i][0] > 0)
+            {
+                if (des_step_SF[ti_i][0] >= 10000)
+                {
+                    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[ti_i][0] - 10000);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[ti_i][0]);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+        else
+        {
+            if (des_step_SF[ti_i][0] > 0)
+            {
+                if (des_step_SF[ti_i][0] >= 10000)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[ti_i][0] - 10000);  // univers.oin = 0x71003FF9
+                }
+                else
+                {
+                    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], des_step_SF[ti_i][0]);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+    }
+}

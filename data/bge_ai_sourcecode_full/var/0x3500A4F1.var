@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private int des_i_cine_independante = 1;  // flags 0x000B
+save private int des_i_cine_type = 7;
+save reinit object des_o_actor_capa1 = "Detect_capa_interrupteur.gao";  // flags 0x003C; Detect_capa_interrupteur.gao = 0xC1009677
+saveal int des_i_blocage_joy = 1;  // flags 0x005C
+saveal reinit object des_o_actor_zone1 = "CINE_GENERATEUR_OFF_EVENTS.gao";  // flags 0x006C; CINE_GENERATEUR_OFF_EVENTS.gao = 0x3500A4F0
+saveal reinit private int des_i_capa_etat1;  // flags 0x0077
+int des_i_specialFlag_test2 = 2174;

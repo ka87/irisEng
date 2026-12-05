@@ -1,0 +1,93 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_anim_speed_coef;
+message tm_msg;
+
+if (i_current_mode != 2)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 2;
+    i_way_moving = 0;
+    i_way_force_recompute = 0;
+    f_time = TIME_Get();
+    f_time_change_mode = f_time;
+    i_flag_force_invulnerable = 0;
+    if (i_sound_rotation_instance != -1)
+    {
+        SND_Destroy(i_sound_rotation_instance);
+        i_sound_rotation_instance = -1;
+    }
+    i_flag_freq_set = 1;
+    XMEN_OnOff(0, 0);
+    DYN_GravitySet(cvector(0, 0, -20));
+    if (o_mon_ennemi != "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+    {
+        tm_msg.msg_id = 85;
+        tm_msg.msg_sender = OBJ_Me();
+        tm_msg.msg_float1 = 0.6;
+        @o_mon_ennemi MSG_Send(tm_msg);
+    }
+}
+ACT_ActionSet(4);
+if (ACT_ActionIsTransition())
+{
+    if (ACT_ActionGet() == 33)
+    {
+        v_horizontal_sight = MATH_VecNormalize(MATH_VecBlend(v_horizontal_sight, v_me_to_enemy, 6 * TIME_GetDt()));
+        OBJ_BankingGeneralSet(v_horizontal_sight, cvector(0, 0, 1));
+    }
+    f_time = TIME_Get();
+    return;
+}
+if (i_flag_freq_set)
+{
+    i_flag_freq_set = 0;
+    tf_anim_speed_coef = 1;
+    tf_anim_speed_coef /= @"GST_Fight_Manager.gao" i_Evil_NbActor;  // GST_Fight_Manager.gao = 0x9E002FFA
+    tf_anim_speed_coef *= 0.15;
+    tf_anim_speed_coef = MATH_FloatLimit(1 - 0.15 + tf_anim_speed_coef, 1 - 0.15, 1);
+    ANI_FrequencySet(0, ANI_FrequencyGet(0) * tf_anim_speed_coef);
+}
+if (i_sound_roule_instance == -1)
+{
+    f_sound_roulade_volume = 0;
+    f_sound_roulade_freq = 0;
+    i_sound_roule_instance = SND_Request(16, 402653184);
+    SND_PlayLooped(i_sound_roule_instance);
+}
+f_sound_roulade_volume = (1 - MATH_AbsFloat(MATH_VecDotProduct(@o_body OBJ_BankingGet(), cvector(0, 0, 1)))) * 0.5;
+f_sound_roulade_volume += 0.1;
+SND_VolSet(i_sound_roule_instance, f_sound_roulade_volume * 2);
+if (!i_flag_fade)
+{
+    i_flag_fade = 1;
+    if (!o_paf_flash_effect)
+    {
+        o_paf_flash_effect = @"SFX_Flash_texture.gao" OBJ_Duplicate(@"_PJ_Camera.gao" OBJ_PosGet() + cvector(0, 0, 0));  // SFX_Flash_texture.gao = 0x3500941A; _PJ_Camera.gao = 0x71003F56
+        OBJ_RegisterKill(o_paf_flash_effect, o_paf_flash_effect);
+    }
+    @o_paf_flash_effect g_int_1C = 1;
+    @o_paf_flash_effect g_object_18 = OBJ_Me();
+    @o_paf_flash_effect g_int_0 = 0;
+    @o_paf_flash_effect g_color_4 = 255;
+    if (0.5 > 1)
+    {
+        @o_paf_flash_effect g_float_10 = 0.5 / 255;
+    }
+    else
+    {
+        @o_paf_flash_effect g_float_10 = 0.5;
+    }
+    @o_paf_flash_effect g_float_8 = 0.5;
+    @o_paf_flash_effect g_float_C = 0;
+    @o_paf_flash_effect g_int_14 = 1;
+}
+i_flag_dangereux = 1;
+AI_Execute("XB24_g1_XB24_g1_exec_detection");   // XB24_g1_XB24_g1_exec_detection = 0x720002DB
+if (TIME_Elapsed(f_time, 1.5) || @o_mon_ennemi OBJ_CapaTest(512) || MATH_VecDotProduct(OBJ_SightGet(), @o_mon_ennemi OBJ_PosGet() - (OBJ_PosGet() - OBJ_SightGet())) < 0)
+{
+    SND_RequestPlay(11, -1);
+    AI_TrackCurChange("XB24_g1_XB24_g1_mode_attaque");   // XB24_g1_XB24_g1_mode_attaque = 0x720002C1
+}

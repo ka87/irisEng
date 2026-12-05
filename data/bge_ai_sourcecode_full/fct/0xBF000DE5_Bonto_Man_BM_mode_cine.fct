@@ -1,0 +1,98 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+int ti_int;
+float tf_float;
+vector tv_speed;
+object to_objet_tete;
+
+if (i_current_mode != 4)
+{
+    i_current_mode = 4;
+    f_time_change_mode = TIME_Get();
+}
+if (OBJ_CapaTest(256))
+{
+    OBJ_CapaSet(0, 256);
+    @"univers.oin" f_sally_fric += des_SF_somme[i_indice_pari][1] * 2;  // univers.oin = 0x71003FF9
+    @"univers.oin" i_BONTO_fric -= des_SF_somme[i_indice_pari][1] * 2;  // univers.oin = 0x71003FF9
+    if (@"univers.oin" i_BONTO_fric < 0)  // univers.oin = 0x71003FF9
+    {
+        if (des_i_SF_gameover > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], des_i_SF_gameover);  // univers.oin = 0x71003FF9
+        }
+        @"univers.oin" i_BONTO_day = @"univers.oin" Planetes_CurDay;  // univers.oin = 0x71003FF9
+    }
+    tv_temp = cvector(des_SF_somme[i_indice_pari][1] * 2, 0, 0);
+    if (!MATH_FloatNullEpsilon(tv_temp.x))
+    {
+        local_message_24.msg_id = 30;
+        local_message_24.msg_int1 = 48;
+        local_message_24.msg_int2 = 0;
+        local_message_24.msg_float1 = 1.5;
+        local_message_24.msg_vec1 = cvector(0, 0, 0);
+        local_message_24.msg_vec2 = tv_temp;
+        local_message_24.msg_sender = 0;
+        local_message_24.msg_gao = 0;
+        @"TXT_Sally.gao" MSG_Send(local_message_24);  // TXT_Sally.gao = 0x7200064E
+    }
+    ACT_ActionSet(0);
+    AI_TrackCurChangeNow("Bonto_Man_BM_mode_new_nutrille");  // Bonto_Man_BM_mode_new_nutrille = 0x720017FA
+}
+tf_float = 0.0;
+m_blink = MSG_GetById(53);
+if (m_blink.msg_id == 53)
+{
+    tv_speed = m_blink.msg_vec2;
+    ti_int = tv_speed.y;
+    if (ti_int)
+    {
+        f_expr_speed[4] = m_blink.msg_int1;
+        tf_float = ti_int / 1000.0;
+        ti_int /= 1000;
+        tf_float -= ti_int;
+        f_expr_factor_target[4] = (MATH_AbsFloat(tf_float) - 0.5) * 10;
+        f_expr_forme[4] = ti_int;
+        f_expr_flag[4] = 1;
+    }
+    if (tv_speed.y)
+    {
+        if (tf_float < 0)
+        {
+            i_expr_bouche_auto = 1;
+            f_expr_flag[4] = 2;
+        }
+        else
+        {
+            i_expr_bouche_auto = 0;
+        }
+    }
+}
+to_objet_tete = ANI_CanalObjectGet(0);
+if (f_expr_flag[4] == 2 && i_expr_bouche_auto)
+{
+    f_expr_forme[4] = ai_expr_bouche_blabla_liste[i_expr_bouche_blabla_id];
+    i_expr_bouche_blabla_id = MATH_Modulo(i_expr_bouche_blabla_id + 1, 32);
+    f_expr_flag[4] = 1;
+}
+if (f_expr_flag[4] != 2)
+{
+    if (f_expr_flag[4] == 1)
+    {
+        @to_objet_tete OBJ_MorphDataSet(4, @to_objet_tete OBJ_MorphDataGet(4, 1), 0);
+        @to_objet_tete OBJ_MorphDataSet(4, f_expr_forme[4], 1);
+        f_expr_prog_current[4] = 1;
+        f_expr_flag[4] = 0;
+    }
+    f_expr_factor_current[4] = MATH_FloatBlend(f_expr_factor_current[4], f_expr_factor_target[4], TIME_GetDt() * f_expr_speed[4]);
+    f_expr_prog_current[4] = MATH_FloatMin(2, f_expr_prog_current[4] + (TIME_GetDt() * f_expr_speed[4]));
+    @to_objet_tete OBJ_MorphFactorSet(4, f_expr_factor_current[4]);
+    @to_objet_tete OBJ_MorphProgSet(4, f_expr_prog_current[4]);
+    if (f_expr_prog_current[4] - 1.99 >= 0)
+    {
+        f_expr_flag[4] = 2;
+    }
+}

@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_etage = 2;
+network des_o_network = "waylink_NET_RAT_01.gao";  // flags 0x4270; waylink_NET_RAT_01.gao = 0x020001BA
+object o_WP_safe_de_reinit = "NET_RAT_21.gao";  // NET_RAT_21.gao = 0x5E0089CF

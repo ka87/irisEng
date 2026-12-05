@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private color des_c_color = 0xFF01FFE7;  // flags 0x0009
+save object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x0016; SFX_light&smoke.gao = 0x62000F8F
+reinit int des_i_canmove = 1;  // flags 0x002E
+saveal float des_f_speed_clignote = 10.0;  // flags 0x0044
+saveal private float des_f_Offset = 8.0;  // flags 0x005D
+saveal reinit float des_f_Radius = 10.0;  // flags 0x0066
+saveal reinit int des_i_clignote = 1;  // flags 0x006C
+saveal reinit int des_i_Type = 2;  // flags 0x007C
+float des_f_freq = 0.4000000059604645;

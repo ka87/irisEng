@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+current_pm_mode = 15;
+current_pm_priority = 90;
+f_look_hauteur_tete = 1.35;
+f_look_disthoriz_tete = 0;
+i_joy_action_kit_old = -1;
+old_pm_mode = current_pm_mode;
+ANI_BlendLimit(3);
+meta (ANI_IsInBlend())
+{
+}
+ACT_ActionSet(136);

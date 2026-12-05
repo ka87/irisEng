@@ -1,0 +1,108 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 98 model variable(s)
+
+// declaration order: 45 46 74 82 58 28 65 83 1 84 90 21 22 59 50 38 2 91 8 77 51 14 70 47 9 52 66 78 71 79 5 10 39 34 53 85 54 75 11 35 60 23 61 92 12 6 15 24 93 86 72 29 16 94 62 63 36 48 25 76 17 40 7 87 37 41 80 95 42 26 3 67 88 96 97 43 30 68 27 18 19 55 4 20 56 13 57 44 31 32 64 98 69 89 33 81 73 49
+
+color i_Ambiant = 0xFFFFFFFF;
+color i_Ambiant2 = 0xFFFFFFFF;
+int des_numero_de_l_entree;  // flags 0x0008
+int des_triche_peyj_status;  // flags 0x0002
+object des_triche_peyj_position;
+int des_triche_mili_status;  // flags 0x0002
+object des_triche_mili_position;
+int des_triche_domz_status;  // flags 0x0002
+object des_triche_domz_position;
+int des_triche_xb25_status;  // flags 0x0002
+object des_triche_xb25_position;
+int des_triche_xb26_status;  // flags 0x0002
+object des_triche_xb26_position;
+int des_triche_xb27_status;  // flags 0x0002
+object des_triche_xb27_position;
+int des_triche_ent_status;  // flags 0x0002
+int des_triche_ent_passengers;  // flags 0x0002
+object des_triche_ent_dock;
+int des_triche_aircraft_status;  // flags 0x0002
+int des_triche_aircraft_passenger;  // flags 0x0002
+object des_triche_aircraft_dock;
+int SL_Use_SL;  // flags 0x0002
+int SL_triche_peyj_status;  // flags 0x0002
+object SL_triche_peyj_position;
+int SL_triche_mili_status;  // flags 0x0002
+object SL_triche_mili_position;
+int SL_triche_domz_status;  // flags 0x0002
+object SL_triche_domz_position;
+int SL_triche_xb25_status;  // flags 0x0002
+object SL_triche_xb25_position;
+int SL_triche_xb26_status;  // flags 0x0002
+object SL_triche_xb26_position;
+int SL_triche_xb27_status;  // flags 0x0002
+object SL_triche_xb27_position;
+int SL_triche_ent_status;  // flags 0x0002
+int SL_triche_ent_passengers;  // flags 0x0002
+object SL_triche_ent_dock;
+int SL_triche_aircraft_status;  // flags 0x0002
+int SL_triche_aircraft_passengers;  // flags 0x0002
+object SL_triche_aircraft_dock;
+object des_perso_qui_centre_la_grill;  // flags 0x0008
+object des_acteur_eau;  // flags 0x0008
+object des_acteur_ciel;  // flags 0x0008
+float des_f_enterprise_speed_max = 300.0;  // flags 0x0008
+float f_time_reinit = 270.0;  // flags 0x0008
+float f_engine_speed = 1.0;
+int des_SF_a_mettre_a_0[10];
+int des_SF_a_mettre_a_1[10];
+int des_SF_a_mettre_a_0r[4];
+int des_SF_a_mettre_a_1r[4];
+object o_PLAN_liste_des_zones[31];
+int i_PLAN_liste_des_SF[31];
+int i_PLAN_liste_des_SF_sup[31];
+float sfx_brightness = 0.5;
+float sfx_contrast = 0.5;
+int sfx_DB;  // flags 0x0002
+int sfx_DB_ZNear;
+int sfx_DB_ZFar;
+float sfx_DB_Intensity;  // flags 0x0008
+int sfx_SC;  // flags 0x0002
+float sfx_SC_Intensity;  // flags 0x0008
+float sfx_SC_spectre = 0.5;  // flags 0x0008
+int sfx_R;  // flags 0x0002
+float sfx_R_Intensity;  // flags 0x0008
+int sfx_F = 1;  // flags 0x0002
+int sfx_F_mode = 2;  // flags 0x0002
+float sfx_Fog_near = 1.0;  // flags 0x0008
+float sfx_Fog_far = 1.0;  // flags 0x0008
+int sfx_WR;  // flags 0x0002
+float sfx_WR_ZHeight;  // flags 0x0008
+float sfx_WR_ZPlane;  // flags 0x0008
+int i_use_music_fight_manager = 1;  // flags 0x000A
+object o_musique_fight;  // flags 0x0008
+object o_objet_colmap[15];
+int i_sound_index[15];
+int SND_FX_Mode = 5;  // flags 0x0002
+float SND_FX_Pourcentage = 0.30000001192092896;  // flags 0x0008
+int SND_FX_Delay = 300;  // flags 0x0008
+int SND_FX_Feedback = 25;  // flags 0x0008
+float SND_FX_Doppler = 0.10000000149011612;
+int SND_stereo_souffle = 1;  // flags 0x0002
+int WTR_activation;  // flags 0x0002
+object WTR_Zone[5];
+color WTR_sky_color;
+color WTR_bottom_color;
+color WTR_water_color;
+float WTR_Waves_Height = 0.07500000298023224;
+float WTR_Choppy = 0.20000000298023224;
+float WTR_Tiling = 0.019999999552965164;
+float WTR_Speed = 0.15000000596046448;
+float WTR_Water_Height;
+float WTR_Wave_dir = 1.0;
+float WTR_Wave_Prop = 2.0;
+object o_sally_baton_intro;  // flags 0x0008
+private int i_WTR_nb_zones;
+private float f_WTR_Waves_Height;
+object wp_gridpos[10][2];
+int i_disable_throttle_toggle;  // flags 0x0002
+
+function track1 = "map_manager_mm_reflex";  // map_manager_mm_reflex = 0x7100C4F9
+function track2 = "map_manager_mm_init_trame1";  // map_manager_mm_init_trame1 = 0x710047B9

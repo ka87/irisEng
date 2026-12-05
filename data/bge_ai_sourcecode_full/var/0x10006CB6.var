@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object acteur_a_detecter = "_PJ_Sally.gao";  // flags 0x06A9; _PJ_Sally.gao = 0x71003F5A
+int ne_fait_qu_activer = 1;  // flags 0x3F86
+int se_desactive_apres = 1;  // flags 0x0694
+int i_bv_pivot = 1;  // flags 0x06A9
+object object_a_activer1 = "F_PNJ_Garde_00.gao";  // F_PNJ_Garde_00.gao = 0x10006C74
+object object_a_activer2 = "F_PNJ_Garde_01.gao";  // F_PNJ_Garde_01.gao = 0x10006C79
+object o_BV_a_qui = "F_BV_Active_Gardes.gao";  // F_BV_Active_Gardes.gao = 0x10006CB5

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsTypeSet(2, 0);
+OBJ_FlagsIdentitySet(32768, 0);
+AI_TrackCurChangeNow("AR_tickpoil_art_init");  // AR_tickpoil_art_init = 0x3D0030EB

@@ -1,0 +1,65 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+if (i_col_update_num == 0)
+{
+    i_col_update_num = -1;
+    for (ti_i = 0; ti_i < 20; ti_i++)
+    {
+        if (ti_i != i_col_update_wp_index)
+        {
+            if (des_o_colmap_normale[ti_i])
+            {
+                @des_o_colmap_normale[ti_i] OBJ_FlagInactiveSet(1);
+            }
+            if (des_o_colmap_saut[ti_i])
+            {
+                @des_o_colmap_saut[ti_i] OBJ_FlagInactiveSet(0);
+            }
+        }
+        else
+        {
+            if (des_o_colmap_normale[ti_i])
+            {
+                @des_o_colmap_normale[ti_i] OBJ_FlagInactiveSet(0);
+            }
+            if (des_o_colmap_saut[ti_i])
+            {
+                @des_o_colmap_saut[ti_i] OBJ_FlagInactiveSet(1);
+            }
+        }
+    }
+}
+else
+{
+    if (i_col_update_num == 1)
+    {
+        i_col_update_num = -1;
+        if (des_o_colmap_normale[i_col_update_wp_index])
+        {
+            @des_o_colmap_normale[i_col_update_wp_index] OBJ_FlagInactiveSet(1);
+        }
+        if (des_o_colmap_saut[i_col_update_wp_index])
+        {
+            @des_o_colmap_saut[i_col_update_wp_index] OBJ_FlagInactiveSet(0);
+        }
+    }
+    else
+    {
+        if (i_col_update_num == 2)
+        {
+            i_col_update_num = -1;
+            if (des_o_colmap_normale[i_col_update_wp_index])
+            {
+                @des_o_colmap_normale[i_col_update_wp_index] OBJ_FlagInactiveSet(0);
+            }
+            if (des_o_colmap_saut[i_col_update_wp_index])
+            {
+                @des_o_colmap_saut[i_col_update_wp_index] OBJ_FlagInactiveSet(1);
+            }
+        }
+    }
+}

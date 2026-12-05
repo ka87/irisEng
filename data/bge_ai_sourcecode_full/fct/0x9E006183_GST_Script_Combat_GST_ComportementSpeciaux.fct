@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_Scr_Actor_ID;
+int ti_id;
+object to_obj[6];
+float taf_dist[6];
+float tf_dist_min;
+float tf_dist;
+object to_perso;
+int ti_actor_actif;
+int ti_Scr_Actor_Nbr;
+int ti_Scr_Indice;
+object tao_slot[5];
+
+ti_Scr_Actor_ID = 0;
+ti_actor_actif = 0;
+taf_dist[0] = 1000000;
+to_obj[0] = 0;
+while (ti_Scr_Actor_ID < Scr_Actor_Nbr)
+{
+    to_perso = Scr_Slot[ti_Scr_Actor_ID];
+    if (to_perso && !(to_perso.des_int2 & (32768 | 8192)))
+    {
+        for (ti_id = ti_actor_actif; ti_id >= 0; ti_id--)
+        {
+            tf_dist = @to_perso OBJ_SqrDistHorz("_PJ_Sally.gao");  // _PJ_Sally.gao = 0x71003F5A
+            if (taf_dist[ti_id] > tf_dist)
+            {
+                taf_dist[ti_id + 1] = taf_dist[ti_id];
+                to_obj[ti_id + 1] = to_obj[ti_id];
+                taf_dist[ti_id] = tf_dist;
+                to_obj[ti_id] = to_perso;
+            }
+            else
+            {
+                break;
+            }
+        }
+        ti_actor_actif++;
+    }
+    ti_Scr_Actor_ID++;
+}
+if (!ti_actor_actif)
+{
+    return;
+}
+for (ti_id = 0; ti_id < Scr_Actor_Nbr; ti_id++)
+{
+    tao_slot[ti_id] = Scr_Slot[ti_id];
+    Scr_Slot[ti_id] = to_obj[ti_id];
+}
+ti_Scr_Actor_Nbr = Scr_Actor_Nbr;
+Scr_Actor_Nbr = Scr_ScriptParam[Scr_Indice][0];
+ti_Scr_Indice = Scr_Indice;
+Scr_Indice++;
+AI_Execute("GST_Script_Combat_GST_Macro_ExecMacroAlterne");  // GST_Script_Combat_GST_Macro_ExecMacroAlterne = 0x9E00614C
+Scr_Indice = ti_Scr_Indice;
+Scr_Actor_Nbr = ti_Scr_Actor_Nbr;
+for (ti_id = 0; ti_id < Scr_Actor_Nbr; ti_id++)
+{
+    Scr_Slot[ti_id] = tao_slot[ti_id];
+}
+for (ti_id = 0; ti_id < Scr_Actor_Nbr; ti_id++)
+{
+    to_perso = Scr_Slot[ti_id];
+    if (ARR_ObjSearch(to_obj[0], Scr_ScriptParam[Scr_Indice][0], to_perso) == -1)
+    {
+        to_perso.des_int1 = 64;
+    }
+}

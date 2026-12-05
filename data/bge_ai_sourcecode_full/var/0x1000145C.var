@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_fight = 1;  // flags 0x7463
+float des_f_idealzangle = 0.10000000149011612;  // flags 0x6961
+int des_i_mode = 4;  // flags 0x7261
+saveal reinit private float des_f_distfight = 5.0;  // flags 0x0065
+int des_i_user_cut = 1;

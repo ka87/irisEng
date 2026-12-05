@@ -1,0 +1,116 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 107 model variable(s)
+
+// declaration order: 11 19 41 79 54 30 49 94 23 24 80 1 81 88 75 42 12 82 66 101 25 76 67 6 20 60 7 13 43 89 68 61 69 34 50 62 26 14 83 44 102 90 15 84 35 55 45 63 103 70 21 31 36 51 56 95 71 52 104 96 105 2 8 53 72 97 37 64 3 65 73 16 46 38 106 85 9 22 27 57 77 4 47 17 91 107 5 92 98 39 58 99 32 74 28 93 86 59 40 87 18 48 29 10 33 100 78
+
+int des_activation;  // flags 0x0002
+int des_activation_mode = 1;  // flags 0x0002
+int des_aircraft_toupie;  // flags 0x0002
+int des_puissance = 1;  // flags 0x0002
+private int des_i_point_de_vie = 10;  // flags 0x0009
+int i_random_rotation = 1;  // flags 0x0002
+float des_f_lenray = 15.0;  // flags 0x0008
+float des_f_largeur = 1.0;  // flags 0x0008
+int des_oscillation;  // flags 0x0002
+float des_oscillation_facteur = 0.10000000149011612;
+float des_f_oscillation_speed = 1.0;
+float des_f_halo_impact_extraction = 4.0;
+float des_f_halo_impact_size_min = 2.0;
+float des_f_halo_impact_size_max = 4.0;
+int des_rotation_activation;  // flags 0x0002
+int des_rotation_activation_mode = 1;  // flags 0x0002
+float des_f_speedrotation = 1.5;  // flags 0x0008
+float des_f_timeshoot = 1.0;  // flags 0x0008
+object des_o_alarme;
+int des_bullrush_allowed = 1;  // flags 0x0002
+float des_f_bullrush_proposition = 20.0;
+float des_f_bullrush_dist = 5.0;
+float des_f_bullrush_force = 3.0;
+float des_f_bullrush_rotation = 4.0;
+float des_f_bullrush_rotation_frict = 2.0;
+object des_o_bullrush_zone;
+int SF_objet_HS;
+int SF_objet_Down;
+int SV_objet_position_ID;
+int SV_objet_banking_ID;
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+float f_sound_coef = 1.0;
+int i_play_motor = 1;  // flags 0x0002
+private object o_paf_actor;
+private float f_delay;
+private float f_current_length;
+private float f_angle;
+private int i_ideclaire = -1;
+private int halo_canon = -1;
+private int halo_impact = -1;
+private object o_peyj;
+private object o_militaire;
+private object o_xb25;
+private object o_xb26;
+private object o_xb27;
+private object o_tourelle;
+private object o_canon;
+private object o_flash_object;
+private object o_perso_flash;
+private int i_current_mode = -1;
+private int i_flag_stop_dyn;
+private int i_flag_tombe;
+private float f_norm_OG;
+private float f_norm_OH;
+private float f_norm_HI;
+private float f_rotation_speed;
+private float f_rotation_friction;
+private float f_time_col;
+private float f_time_bing;
+private float f_time_start_mode;
+private vector v_init_pos;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_paf_dir;
+private vector v_IO;
+private vector v_I_speed;
+private vector v_last_pos;
+private vector v_last_speed;
+private vector v_normale_wall;
+private vector v_ray_impact_pos;
+private vector v_ray_impact_last_pos;
+private vector v_laser_sight;
+private object o_paf_sender;
+private message m_msg;
+private int i_snd_moteur = -1;
+private int i_snd_vacille = -1;
+private int i_snd_vacille_freq;
+private float f_snd_vacille_vol;
+private int i_snd_roule = -1;
+private int i_snd_roule_freq;
+private float f_snd_roule_vol;
+private int i_snd_laser = -1;
+private float f_time_paf_sound;
+private int GFX_Lightning = -1;
+private int GFX_Flamme = -1;
+private int GFX_Fumee = -1;
+private int GFX_spark = -1;
+private float f_time_impact;
+private int i_sally;
+private float f_side_main_actor;
+
+function track0 = "Gyro_laser_GL_init";  // Gyro_laser_GL_init = 0x72000AE6

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+int des_i_auto = 1;  // flags 0xFFFF
+int i_trigger_on = 1;  // flags 0xFFFF
+float des_f_vala_distmax = 8.0;  // flags 0xFFFF
+object des_o_transfert_PafUniv = "LD_OBJ_grille_fond_5_1.gao";  // flags 0xFFFF; LD_OBJ_grille_fond_5_1.gao = 0xD90063DF
+float des_f_agit_distmax = 0.699999988079071;  // flags 0xFFFF
+int des_i_action_type_peyj = 4;  // flags 0xFFFF
+object o_vala_visee = "LD_OBJ_grille_fond_5_1_VALA.gao";  // LD_OBJ_grille_fond_5_1_VALA.gao = 0xD9006444

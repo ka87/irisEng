@@ -1,0 +1,62 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_FlagsIdentitySet(32768, 0);
+f_distance_active *= f_distance_active;
+OBJ_FlagsExtraSet(8, 0);
+OBJ_AILodSet(f_distance_active);
+if (i_texte_action == 1)
+{
+    i_texte_action = 0;
+}
+else
+{
+    if (i_texte_action == 2)
+    {
+        i_texte_action = 8;
+    }
+    else
+    {
+        if (i_texte_action == 3)
+        {
+            i_texte_action = 7;
+        }
+        else
+        {
+            if (i_texte_action == 4)
+            {
+                i_texte_action = 15;
+            }
+            else
+            {
+                if (i_texte_action == 5)
+                {
+                    i_texte_action = 11;
+                }
+                else
+                {
+                    if (i_texte_action == 6)
+                    {
+                        i_texte_action = 6;
+                    }
+                    else
+                    {
+                        if (i_texte_action == 7)
+                        {
+                            i_texte_action = 5;
+                        }
+                        else
+                        {
+                            if (i_texte_action == 8)
+                            {
+                                i_texte_action = 4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+AI_TrackCurChange("Propose_Action_virtuelle_pav_reflex");  // Propose_Action_virtuelle_pav_reflex = 0x9E003C8D

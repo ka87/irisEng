@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+private object des_o_alarme = "LD_Detect_Sally_Alarm.gao";  // flags 0x0005; LD_Detect_Sally_Alarm.gao = 0x83000C0C
+private int des_SF_mort = 3241;  // flags 0x000B
+save private object des_o_wp_bv_garde = "WP_Planton_Gr02.gao";  // flags 0x001B; WP_Planton_Gr02.gao = 0x83000B0A
+reinit private object des_o_laser = "DUP_Gardien_Laser@b968818.gao";  // DUP_Gardien_Laser@b968818.gao = 0x83000FCB
+reinit private object des_o_cinetexte = "TXT_Garde.gao";  // flags 0x0027; TXT_Garde.gao = 0x72004CD2
+reinit private int tag_etage_force = 1;  // flags 0x002D
+object des_o_planton_wp[10] = ("WP_Planton_Gr02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_Planton_Gr02.gao = 0x83000B0A

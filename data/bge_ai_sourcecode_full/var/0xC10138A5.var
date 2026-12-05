@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float speed = 3.0;  // flags 0x0651
+object liste_ordonne_des_etages[5] = ("OBJ_ascenseur_sat_lune_WP0.gao", "OBJ_ascenseur_sat_lune_WP1.gao", nobody, nobody, nobody);  // OBJ_ascenseur_sat_lune_WP0.gao = 0xC10138A7; OBJ_ascenseur_sat_lune_WP1.gao = 0xC10138A8
+int ascenseur_avec_porte;
+int i_freeze_in_mvt = 1;
+object perso_interupteur_next_floor1 = "OBJ_ascenseur_vers_lune_inter_2.gao";  // flags 0x4040; OBJ_ascenseur_vers_lune_inter_2.gao = 0xC10138A0
+object perso_interupteur_next_floor2 = "OBJ_ascenseur_vers_lune_inter_3.gao";  // flags 0x3F66; OBJ_ascenseur_vers_lune_inter_3.gao = 0xC1013932
+int numero_de_l_entree_pour_depla = 2;  // flags 0x3E99
+float f_tempo_avant_deplacement = 1.5;

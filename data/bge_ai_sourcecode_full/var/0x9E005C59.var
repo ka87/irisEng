@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private float des_f_delai = 1.0;  // flags 0x0003
+int SF_Desactivation = 2693;  // flags 0x000C
+private int des_i_qui;  // flags 0x0005
+int des_i_nbWps = 1;
+private int SF_Activation = 2786;  // flags 0x000D
+object des_o_tabWps[5] = ("ZON_OT_entree_5_1_Bulbe_WP.gao", nobody, nobody, nobody, nobody);  // ZON_OT_entree_5_1_Bulbe_WP.gao = 0x9E005C5C

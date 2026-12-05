@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2280;  // flags 0xFCFC
+int des_i_look_interdit;  // flags 0xFCFC
+int des_i_Flag_debut = 1;  // flags 0xFCFC
+object des_o_actor_zone1 = "HLP_apres cine_recharge.gao";  // flags 0xFCFC; HLP_apres cine_recharge.gao = 0xD0003086
+float des_f_tempo = 2.0;  // flags 0xFCFC
+object des_ai_perso_localisation[5] = ("_PJ_Aircraft.gao", "_PJ_Aircraft.gao", nobody, nobody, nobody);  // flags 0xFCFC; _PJ_Aircraft.gao = 0x7100BBDC
+float des_f_duree_dialogues[5] = (1.100000023841858, 9.600000381469727, 0.0, 0.0, 0.0);  // flags 0xFCFC
+object des_ao_acteur_dialog[5] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody);  // flags 0xFCFC; _PJ_Sally.gao = 0x71003F5A
+int des_ai_son_associe[5] = (0, 1, 0, 0, 0);  // flags 0xFCFC
+object des_o_actor_detec1 = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0xFCFC; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int i_Sound_Localisation_type;  // flags 0xFCFC
+int des_i_specialFlag_test1 = 2098;  // flags 0xFC00
+text des_at_lignes_texte[5] = (text(3489673345, 0), text(3489673345, 2), text(0, 0), text(0, 0), text(0, 0));  // flags 0xFC58
+int des_i_inventaire_interdit;

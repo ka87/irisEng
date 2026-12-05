@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@o_animexplosion ACT_ActionFinished())
+{
+    OBJ_FlagInvisibleSet(0);
+    @o_animexplosion OBJ_Destroy();
+    o_animexplosion = nobody;
+    AI_TrackCurStop();
+}

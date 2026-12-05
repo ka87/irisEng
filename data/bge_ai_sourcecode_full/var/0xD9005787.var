@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+reinit float des_f_idealzangle = 0.6000000238418579;
+reinit int des_i_control_axis = 1;  // flags 0x0026
+save reinit float des_f_idealdist = 11.0;  // flags 0x0032
+save reinit private float des_f_trans_factor = 0.800000011920929;  // flags 0x0039
+saveal private object des_o_actor_sight = "CAM_interrupts_entree_D1S5_tgt.gao";  // flags 0x0045; CAM_interrupts_entree_D1S5_tgt.gao = 0x0200745E
+saveal int des_i_axis_sens;  // flags 0x005A
+saveal reinit object des_o_actor_followed = "CAM_interrupts_entree_D1S5_tgt.gao";  // flags 0x0060; CAM_interrupts_entree_D1S5_tgt.gao = 0x0200745E
+saveal reinit int des_i_user_ctrl = 1;  // flags 0x0066
+int des_i_user_cut = 1;

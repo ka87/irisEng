@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_delai_before_pop = 8.0;  // flags 0x3FE6
+object o_waypoint_pop = "LD_F_OBJ_Grue_01_Pop_WP.gao";  // LD_F_OBJ_Grue_01_Pop_WP.gao = 0x02006410
+float des_grue_speed = 3.0;
+int des_stop_generation_caisse = 1;
+object o_waypoint_repos = "LD_F_OBJ_Grue_01_Repos_WP.gao";  // LD_F_OBJ_Grue_01_Repos_WP.gao = 0x02006411
+object o_waypoint_push = "LD_F_OBJ_Grue_01_Drop_WP.gao";  // LD_F_OBJ_Grue_01_Drop_WP.gao = 0x0200640F
+object des_n_ecrase_pas[10] = ("_PJ_Sally.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // _PJ_Sally.gao = 0x71003F5A
+int des_interdit_lachage = 1;

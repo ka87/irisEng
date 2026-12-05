@@ -1,0 +1,205 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_joy;
+vector v;
+vector w;
+vector w2d;
+vector pivot;
+vector size;
+vector vup;
+vector vdown;
+vector vcenter;
+int i;
+int left;
+int right;
+int i_TempCase;
+int index;
+int flags;
+int i_prevCase;
+float angle;
+float oldangle;
+float saveangle;
+float a;
+float b;
+float norm;
+float blend;
+float fx;
+float fy;
+color col1;
+color col2;
+
+OBJ_TextFlagSet(24, OBJ_TextFlagGet(24) | 1024);
+OBJ_TextFlagSet(25, OBJ_TextFlagGet(25) | 1024);
+tv_joy = IO_JoyGetMove();
+norm = MATH_FloatMin(1, MATH_VecNorm(tv_joy));
+i_CanSelJoy = 0;
+if (norm > 0.3)
+{
+    i_CanSelJoy = 1;
+    i_CanSel = 1;
+    angle = MATH_VecAbsAngle(tv_joy, cvector(1, 0, 0));
+    if (tv_joy.y < 0)
+    {
+        angle = -angle;
+    }
+    saveangle = angle;
+    @o_Cursor OBJ_FlagInvisibleSet(0);
+    v = cvector(MATH_Sin(angle), 0, -MATH_Cos(angle));
+    @o_Cursor OBJ_SightSet(v);
+    @o_Cursor g_color_4 = COLOR_Blend(0, 0x684756, norm);
+    f_Res0 = 1;
+    if (i_CurPos >= 0 && ai_Slice2Case[i_CurPos] != 1000)
+    {
+        a = i_CurPos * 0.3927;  // 0.3927 is gold's own rounding of a sixteenth turn (2*pi/16), not the nearest float
+        f_Var0 = angle - a;
+        AI_Execute("INV_manager_ComputeModuloAngle");  // INV_manager_ComputeModuloAngle = 0x4900FDF4
+    }
+    i_TempCase = angle / 0.39;
+    i_CurPos = MATH_Modulo(i_TempCase + 16, 16);
+    i_TempCase = ai_Slice2Case[i_CurPos];
+    if (i_TempCase != i_CurCase)
+    {
+        i_CurCase = i_TempCase;
+        if (1)
+        {
+            i_NoteCur = -1;
+            i_NoteModif = 0;
+            i_NoteLock = 0;
+            f_NoteTime = 0;
+            AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+        }
+        AI_Execute("INV_manager_Update_Buttons");  // INV_manager_Update_Buttons = 0x4900FDCD
+        SND_Request(5, 2048 + 128);
+    }
+    if (i_TempCase == 1000)
+    {
+        i_CanSel = 0;
+    }
+    push(norm);
+    AI_Execute("INV_manager_Update_PrevNextCase");  // INV_manager_Update_PrevNextCase = 0x4901C2E7
+    if (i_CurPos == 12 || i_CurPos == 4 || i_CurPos == 8 || i_TempCase == 1000)
+    {
+        @o_SelCursor OBJ_FlagInvisibleSet(1);
+    }
+    else
+    {
+        @o_SelCursor OBJ_FlagInvisibleSet(0);
+        @o_SelCursor g_color_4 = COLOR_Blend(0, 0x4F4F4F, norm);
+        angle = i_CurPos * 0.3927;  // gold's 0.3927 again, a sixteenth turn
+        i_TempCase = ai_Slice2Case[i_CurPos];
+        v = cvector(MATH_Sin(angle), 0, -MATH_Cos(angle));
+        @o_SelCursor OBJ_SightSet(v);
+    }
+    if (i_CurCase == 1000 || (i_Bt[0] == -1 && i_Bt[1] == -1))
+    {
+        index = -1;
+    }
+    else
+    {
+        index = i_CurCase;
+    }
+}
+else
+{
+    i_CanSel = 0;
+    @o_Cursor OBJ_FlagInvisibleSet(1);
+    @o_SelCursor OBJ_FlagInvisibleSet(1);
+    push(0);
+    AI_Execute("INV_manager_Update_PrevNextCase");  // INV_manager_Update_PrevNextCase = 0x4901C2E7
+    index = -1;
+}
+if (f_ContextTime < 0)
+{
+    if (index == i_ContextCase)
+    {
+        f_ContextTime = 1 - f_ContextTime;
+    }
+    else
+    {
+        f_ContextTime += TIME_GetDt() * 5;
+        if (f_ContextTime > 0)
+        {
+            f_ContextTime = 0;
+            i_ContextCase = -1;
+            OBJ_TextSet(24, "");
+            OBJ_TextSet(25, "");
+        }
+        else
+        {
+            OBJ_TextFlagSet(24, OBJ_TextFlagGet(24) & ~1024);
+            OBJ_TextFlagSet(25, OBJ_TextFlagGet(25) & ~1024);
+            col1 = COLOR_Blend(0xCFCFCFCF, 0, f_ContextTime + 1);
+            OBJ_TextColorSet(24, 0, -1, col1);
+            OBJ_TextColorSet(25, 0, -1, col1);
+        }
+    }
+}
+else
+{
+    if (f_ContextTime < 1)
+    {
+        if (index == -1 || index != i_ContextCase)
+        {
+            f_ContextTime = 0;
+            i_ContextCase = index;
+        }
+        else
+        {
+            f_ContextTime += TIME_GetDt() * 4;
+            if (f_ContextTime > 1)
+            {
+                f_ContextTime = 1;
+                if (i_Bt[0] != -1 && i_Bt[1] != -1)
+                {
+                    vup = cvector(0.97, 0.765, 0);
+                    vdown = cvector(0.97, 0.83, 0);
+                }
+                else
+                {
+                    vup = cvector(0.97, 0.8, 0);
+                    vdown = cvector(0.97, 0.8, 0);
+                }
+                if (i_Bt[0] != -1)
+                {
+                    OBJ_TextSet(24, TEXT_ToString(txt_Gen t+ i_Bt[0]));
+                    OBJ_TextInsert(24, 0, " \\p16\\0");
+                    OBJ_TextSetExt(24, 1441792 + 524288 + 16777216 + 18, "", vdown);
+                    OBJ_TextColorSet(24, 0, -1, 0);
+                }
+                if (i_Bt[1] != -1)
+                {
+                    OBJ_TextSet(25, TEXT_ToString(txt_Gen t+ i_Bt[1]));
+                    OBJ_TextInsert(25, 0, " \\p16\\1");
+                    OBJ_TextSetExt(25, 1441792 + 524288 + 16777216 + 18, "", vup);
+                    OBJ_TextColorSet(25, 0, -1, 0);
+                }
+            }
+        }
+    }
+    else
+    {
+        OBJ_TextFlagSet(24, OBJ_TextFlagGet(24) & ~1024);
+        OBJ_TextFlagSet(25, OBJ_TextFlagGet(25) & ~1024);
+        if (index != i_ContextCase)
+        {
+            f_ContextTime = 1 - f_ContextTime;
+            return;
+        }
+        else
+        {
+            if (f_ContextTime < 2)
+            {
+                f_ContextTime += TIME_GetDt() * 5;
+                if (f_ContextTime > 2)
+                {
+                    f_ContextTime = 2;
+                }
+                col1 = COLOR_Blend(0, 0xCFCFCFCF, f_ContextTime - 1);
+                OBJ_TextColorSet(24, 0, -1, col1);
+                OBJ_TextColorSet(25, 0, -1, col1);
+            }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_gfx;
+
+DBG_TraceInt(0);  // (open) reconstructed: nine ids share the handler, see the notes
+if (des_o_micro)
+{
+    @des_o_micro SND_MicroPosSet();
+}
+if (@"INV_manager.gao" i_AskExit)  // INV_manager.gao = 0x4900FDB4
+{
+    @"INV_manager.gao" i_AskExit = 0;  // INV_manager.gao = 0x4900FDB4
+    i_forceinventaire = 1;
+}
+if (!i_inventaire)
+{
+    if (i_force_exit || (i_can_exit && IO_ButtonJustPressed(1)))
+    {
+        GFX_Del(10);
+        ti_gfx = GFX_AddSorted(11, 10);
+        GFX_FlagSet(ti_gfx, 0, 1);
+        GFX_FlagSet(ti_gfx, 2, 1);
+        GFX_MaterialSet(ti_gfx, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+        GFX_Seti(ti_gfx, 11100, 0);
+        GFX_Seti(ti_gfx, 11101, 0xFF000000);
+        GFX_Setf(ti_gfx, 11000, 0);
+        GFX_Setf(ti_gfx, 11001, 0.4);
+        GFX_Setf(ti_gfx, 11002, 10.0);
+        GFX_Setf(ti_gfx, 11003, 0);
+        GFX_Setf(ti_gfx, 11004, 0);
+        TIME_Wait(0.6);
+        @"univers.oin" load_world = 1;  // univers.oin = 0x71003FF9
+        @"univers.oin" world_ID = @"univers.oin" mdisk_retour_map;  // univers.oin = 0x71003FF9
+        @"univers.oin" world_entrance_ID = @"univers.oin" mdisk_retour_entree;  // univers.oin = 0x71003FF9
+        return;
+    }
+    VIEW_AssignObject(0);
+}
+if (!i_gfx_switch)
+{
+    if (f_gfx_size < 30)
+    {
+        f_gfx_size += TIME_GetDt() * 60 * 4;
+    }
+    else
+    {
+        i_gfx_switch = 1;
+    }
+    GFX_Setf(i_gfx_ID_01, 4000, f_gfx_size);
+    GFX_Setv(i_gfx_ID_01, 4200, OBJ_PosGet() + MATH_VecLocalToGlobal(v_gfx_01));
+}
+else
+{
+    f_gfx_size -= TIME_GetDt() * 60;
+    if (f_gfx_size > 0)
+    {
+        GFX_Setf(i_gfx_ID_01, 4000, f_gfx_size);
+        GFX_Setv(i_gfx_ID_01, 4200, OBJ_PosGet() + MATH_VecLocalToGlobal(v_gfx_01));
+    }
+    else
+    {
+        GFX_Setf(i_gfx_ID_01, 4000, 0);
+    }
+}

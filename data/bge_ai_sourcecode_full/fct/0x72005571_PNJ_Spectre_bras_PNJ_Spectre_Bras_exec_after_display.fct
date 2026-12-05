@@ -1,0 +1,5 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@o_gmat_gao MAT_MT_SetAlphaTresh(0, 0, i_global_tresh_alpha);

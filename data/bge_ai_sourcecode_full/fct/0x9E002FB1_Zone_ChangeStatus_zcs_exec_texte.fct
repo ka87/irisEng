@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+message tm_msg;
+text tt_text;
+
+to_obj = @o_compagnon g_object_1C;
+if (@"univers.oin" Perso_ID_Companion == 0)  // univers.oin = 0x71003FF9
+{
+    tt_text = des_t_texte_attente;
+}
+else
+{
+    if (@"univers.oin" Perso_ID_Companion == 1)
+    {
+        tt_text = des_t_texte_attente_mili;
+    }
+}
+@to_obj g_text_0[63] = tt_text;
+local_message_40.msg_id = 30;
+local_message_40.msg_int1 = 63;
+local_message_40.msg_int2 = 0;
+local_message_40.msg_float1 = 3;
+local_message_40.msg_vec1 = cvector(0, 0, 0);
+local_message_40.msg_vec2 = cvector(0, 0, 0);
+local_message_40.msg_sender = 0;
+local_message_40.msg_gao = 0;
+@to_obj MSG_Send(local_message_40);

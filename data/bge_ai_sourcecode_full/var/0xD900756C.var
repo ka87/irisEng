@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_delai;  // flags 0x6F5F
+int SF_Desactivation = 2098;  // flags 0x7475
+int des_i_qui;  // flags 0x5F69
+int des_i_nbWps = 1;  // flags 0x656D
+object des_o_tabWps[5] = ("ZON_OT_force_bricol_WP.gao", nobody, nobody, nobody, nobody);  // ZON_OT_force_bricol_WP.gao = 0xD900756E

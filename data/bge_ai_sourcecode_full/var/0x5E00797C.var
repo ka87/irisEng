@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 6 3 1 5 2 4
+
+int des_i_objet_anime;  // flags 0x0002
+int des_i_max = 16;
+object des_ao_objets_source[16];
+int des_ai_canaux_source[16];
+object des_ao_objet_dest;
+int des_ai_canaux_dest[16];
+
+function track2 = "multi_snape_on_bone_msnb_init";  // multi_snape_on_bone_msnb_init = 0x5E00797B

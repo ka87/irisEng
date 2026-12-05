@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int color_R;
+int color_V;
+int color_B;
+int color_A;
+float f_alea;
+
+if (OBJ_CapaTest(256))
+{
+    if (!f_temps_Off)
+    {
+        f_temps_Off = TIME_Get() + MATH_RandFloat(-des_f_duree_Off * 0.5, des_f_duree_Off * 0.5);
+    }
+    if (TIME_Elapsed(f_temps, des_f_duree_Off))
+    {
+        f_alea = MATH_RandFloat(0.75, 1.25);
+        if (des_i_method == 2)
+        {
+            i_sauve_valeur = MAT_MT_GetLocalAlpha(des_i_No_Mat, des_i_No_Layer);
+        }
+        else
+        {
+            color_R = COLOR_GetR(des_c_start_color) * f_alea;
+            color_V = COLOR_GetG(des_c_start_color) * f_alea;
+            color_B = COLOR_GetB(des_c_start_color) * f_alea;
+            color_A = COLOR_GetA(des_c_start_color);
+            c_temp_color = COLOR_SetRGBA(color_R, color_V, color_B, color_A);
+        }
+        f_temps = MATH_RandFloat(0, 0.75);
+        if (f_temps > 0.5)
+        {
+            f_temps_Off = 1.0;
+        }
+        else
+        {
+            f_temps_Off = 0;
+        }
+        f_coeff = TIME_GetDt() * des_f_duree;
+        AI_TrackCurChangeNow("Material_modificator_Matmod_Flash");  // Material_modificator_Matmod_Flash = 0x3500B964
+    }
+}

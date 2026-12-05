@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 1 9 3 7 10 4 11 2 8 5 6
+
+color des_c_color;
+float des_f_alpha = 1.0;
+int des_i_on_bv = 1;  // flags 0x0002
+int des_i_on_cbc = 1;  // flags 0x0002
+int des_i_on_terre = 1;  // flags 0x0002
+private int i_generated;
+private float f_time_gen;
+private int done;
+private int i_actor;
+private object o_test_obj;
+private int i_ready;
+
+function track0 = "sfx_pas_poussiere_spp_go";  // sfx_pas_poussiere_spp_go = 0x3D002987

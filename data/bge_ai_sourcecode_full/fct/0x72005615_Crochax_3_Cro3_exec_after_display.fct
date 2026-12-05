@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@ao_obj[0] MAT_MT_SetAlphaTresh(0, 0, i_global_tresh_alpha_0_0);
+@ao_obj[0] MAT_MT_SetAlphaTresh(0, 1, i_global_tresh_alpha_0_1);
+if (des_i_type == 2)
+{
+    @ao_obj[0] MAT_MT_SetAlphaTresh(1, 0, 255 - i_global_tresh_alpha_0_0);
+}

@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_speed_medium = 70.0;  // flags 0xFC00
+int des_i_mode = 2;  // flags 0xFCC4
+float des_frotte_coef = 1.2000000476837158;  // flags 0xFC00
+int des_visuel = 2;  // flags 0xFC00
+network des_n_network = "waylink_NET_circuit_00.gao";  // flags 0xFC32; waylink_NET_circuit_00.gao = 0x0200053A
+float des_f_speed_max = 85.0;

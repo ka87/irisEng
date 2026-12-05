@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int coeur;
+int oldcoeur;
+int change;
+float morph;
+float life;
+float fcur;
+float fmax;
+
+if (i_Mode != 0 && i_Mode != 4 || i_Technology != 3)
+{
+    return;
+}
+if (i_Obj3DType == 1)
+{
+    change = 0;
+    fcur = f_Jauge_OldValue;
+    morph = TIME_GetDt() * 40.0;
+    if (@"univers.oin" Perso_ID_Energie_courante[i_Obj3DIndex] < fcur)  // univers.oin = 0x71003FF9
+    {
+        fcur = MATH_FloatMax(fcur - morph, @"univers.oin" Perso_ID_Energie_courante[i_Obj3DIndex]);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        fcur = MATH_FloatMin(fcur + morph, @"univers.oin" Perso_ID_Energie_courante[i_Obj3DIndex]);  // univers.oin = 0x71003FF9
+    }
+    fmax = f_Jauge_OldMax;
+    if (@"univers.oin" Perso_ID_Energie_max[i_Obj3DIndex] < fmax)  // univers.oin = 0x71003FF9
+    {
+        fmax = MATH_FloatMax(fmax - morph, @"univers.oin" Perso_ID_Energie_max[i_Obj3DIndex]);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        fmax = MATH_FloatMin(fmax + morph, @"univers.oin" Perso_ID_Energie_max[i_Obj3DIndex]);  // univers.oin = 0x71003FF9
+    }
+    if (fcur > fmax)
+    {
+        fcur = fmax;
+    }
+    if (f_Jauge_OldValue != fcur)
+    {
+        oldcoeur = @o_Jauge OBJ_MorphProgGet(1);
+        @o_Jauge OBJ_MorphProgSet(1, 1.0 + (fcur / 20.0));
+        coeur = @o_Jauge OBJ_MorphProgGet(1);
+        f_Jauge_OldValue = fcur;
+    }
+    if (f_Jauge_OldMax != fmax)
+    {
+        oldcoeur = @o_Jauge OBJ_MorphProgGet(0);
+        @o_Jauge OBJ_MorphProgSet(0, -1.0 + (fmax / 20.0));
+        coeur = @o_Jauge OBJ_MorphProgGet(0);
+        if (coeur > oldcoeur)
+        {
+            SND_Request(2, 128 + 2048);
+        }
+        f_Jauge_OldMax = fmax;
+    }
+}

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_speedrotation = 0.5;
+int des_aircraft_toupie = 1;
+float des_f_lenray = 50.0;  // flags 0x3F80
+int des_i_point_de_vie = 15;
+int i_play_motor;
+int des_puissance = 2;
+float des_f_largeur = 0.5;
+int des_bullrush_allowed;

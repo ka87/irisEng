@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (GFX_lightning != -1)
+{
+    GFX_Setv(GFX_lightning, 2200, OBJ_PosGet());
+    GFX_Setv(GFX_lightning, 2201, @des_o_wp_dest OBJ_PosGet());
+}

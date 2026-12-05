@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+int des_bone_a_suivre = 1;  // flags 0x7265
+reinit float des_f_delai_fade_out = 0.05000000074505806;  // flags 0x0028
+object des_perso_a_suivre = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x5F6F; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+saveal reinit int des_i_nombre_rays = 4;  // flags 0x0074
+save reinit float des_f_delai_fade_in = 0.05000000074505806;  // flags 0x003A
+float des_f_delai_OFF_min = 0.004999999888241291;  // flags 0x7470
+saveal private float des_f_delai_OFF_max = 0.05000000074505806;  // flags 0x005B
+float des_f_size = 7.0;  // flags 0x5F76
+float des_f_light_near = 1.5;  // flags 0x6C62
+saveal reinit private float des_f_size_init = 9.999999747378752e-06;  // flags 0x006D
+int des_halo_mode = 1;  // flags 0x6C6F
+int des_i_gmat_nb = 22;  // flags 0x008E
+float des_f_extraction = 1.0;  // flags 0x5F69
+saveal reinit float des_f_longueur_rays = 3.0;  // flags 0x0072
+reinit float des_f_delai_ON_min = 0.05000000074505806;  // flags 0x00A0
+float des_f_freq = 0.0010000000474974513;  // flags 0x6169
+saveal float des_f_light_far = 2.0;  // flags 0x00C2
+float des_f_delai_ON_max = 0.05000000074505806;  // flags 0x5F58
+color des_c_color_ON_1 = 0x00F6A16F;  // flags 0x656D
+color des_c_color_ON_2 = 0x00FAFAFA;

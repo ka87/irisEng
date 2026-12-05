@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private int des_i_cine_independante = 1;  // flags 0x0073
+object des_o_actor_capa1 = "EVT_clavier_flip.gao";  // flags 0x320A; EVT_clavier_flip.gao = 0xD90071F6
+object des_o_actor_zone1 = "EVT_clavier_flip_cam.gao";  // flags 0x5F6F; EVT_clavier_flip_cam.gao = 0xD90075C8
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x330A; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test2 = 2261;

@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+
+i_after = 0;
+if (o_faisceau)
+{
+}
+if (!o_trou)
+{
+    return;
+}
+@o_trou OBJ_PosSet(OBJ_PosGet() - (OBJ_BankingGet() * 20.0));
+@o_trou OBJ_SightGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+@o_trou OBJ_MorphProgSet(0, f_prog);
+if (f_transparency_coef_trou < 0.0)
+{
+    f_transparency_coef_trou = 0.0;
+}
+@o_trou g_float_54 = f_transparency_coef_trou;

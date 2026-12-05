@@ -1,0 +1,97 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_torpille_index;
+
+OBJ_CapaSet(0, 256);
+for (ti_i = 0; ti_i < des_i_torpedo_max_nb; ti_i++)
+{
+    if (ao_projectiles[ti_i])
+    {
+        OBJ_CapaSet(256, 0);
+        break;
+    }
+}
+if (@des_o_trigger OBJ_CapaTest(256))
+{
+    if (TIME_Elapsed(f_time_last_launch, f_delay_next_launch) && (des_mode || !(OBJ_FlagsStatusGet() & 4)))
+    {
+        if (!des_delai_mode)
+        {
+            f_time_last_launch = TIME_Get();
+            f_delay_next_launch = MATH_RandFloat(des_f_time_min, des_f_time_max);
+        }
+        for (ti_i = 0; ti_i < des_i_torpedo_nb; ti_i++)
+        {
+            if (des_detection_mort)
+            {
+                ti_torpille_index = ARR_ObjSearch(ao_projectiles[0], des_i_torpedo_max_nb, 0);
+            }
+            else
+            {
+                ti_torpille_index = des_i_torpedo_max_nb - 1;
+                while (ti_torpille_index >= 0)
+                {
+                    if (!ao_projectiles[ti_torpille_index])
+                    {
+                        break;
+                    }
+                    else
+                    {
+                        if (OBJ_HasBeenKilled(ao_projectiles[ti_torpille_index]))
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            if (@ao_projectiles[ti_torpille_index] OBJ_FlagsControlGet() & 2097152)
+                            {
+                                break;
+                            }
+                        }
+                    }
+                    ti_torpille_index--;
+                }
+            }
+            if (ti_torpille_index == -1)
+            {
+                break;
+            }
+            else
+            {
+                i_nb_torpille++;
+                if (des_delai_mode)
+                {
+                    f_time_last_launch = TIME_Get();
+                    f_delay_next_launch = MATH_RandFloat(des_f_time_min, des_f_time_max);
+                }
+                if (i_nb_torpille == des_i_torpedo_inc_nb)
+                {
+                    i_nb_torpille = 0;
+                    des_f_base_speed += des_f_speed_inc;
+                    des_f_base_rot_speed += des_f_rot_speed_inc;
+                    des_f_base_speed = MATH_FloatMin(des_f_base_speed, des_f_max_speed);
+                    des_f_max_rot_speed = MATH_FloatMin(des_f_base_rot_speed, des_f_max_rot_speed);
+                    m_msg.msg_float1 = des_f_base_speed;
+                    m_msg.msg_float2 = des_f_base_rot_speed;
+                }
+                if (des_o_wp)
+                {
+                    ao_projectiles[ti_torpille_index] = @des_o_model OBJ_Duplicate(@des_o_wp OBJ_PosGet());
+                }
+                else
+                {
+                    ao_projectiles[ti_torpille_index] = @des_o_model OBJ_Duplicate(BV_RandomPosGet(1));
+                }
+                m_msg.msg_vec2 = @des_o_target OBJ_PosGet() - @ao_projectiles[ti_torpille_index] OBJ_PosGet();
+                @ao_projectiles[ti_torpille_index] MSG_Send(m_msg);
+                if (des_detection_mort)
+                {
+                    OBJ_RegisterKill(ao_projectiles[ti_torpille_index], ao_projectiles[ti_torpille_index]);
+                }
+            }
+        }
+    }
+}

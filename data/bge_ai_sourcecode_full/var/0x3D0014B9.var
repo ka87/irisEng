@@ -1,0 +1,73 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 64 model variable(s)
+
+// declaration order: 41 34 42 14 24 35 11 4 50 21 59 55 5 51 15 31 22 36 60 16 32 57 61 33 23 47 48 6 17 43 12 3 58 7 44 62 49 18 25 1 26 52 8 56 45 27 63 28 2 64 19 29 30 53 37 38 20 13 9 39 40 54 46 10
+
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int des_i_can_fight = 1;  // flags 0x0002
+int des_i_rouge;  // flags 0x0002
+int i_PAF_pont;  // flags 0x0002
+float des_f_zmin = -2.0;
+float des_f_zmax = 3.0;
+private float f_time_gonfle;
+private int i_mode_gonfle;
+private float f_morph_paf;
+private float f_max_morph;
+vector v_axe_aide_au_tir;
+object ao_wp_aide_au_tir[10];
+float f_angle_plug_aide_au_tir = 0.9063078165054321;
+int i_flag_aide_au_tir = 3;  // flags 0x0002
+float f_aide_au_tir_decalage_latera;
+int i_flag_calcul_horizontal_aide;  // flags 0x0002
+int i_flag_calcul_horizontal_aide = 1;  // flags 0x0002
+private float f_bulbe_time_paf;
+object o_obj[100];
+private float f_sin_old;
+private vector v_speed_bulbe;
+private float f_amplitude;
+private int i_snd_loop = -1;
+private int i_bulbe_accroche = 1;  // flags 0x0003
+private float f_snd_freq_loop;
+private float f_freq_bulbanim = 1.0;
+private float f_sin_progression;
+private float f_cur_morph;
+int i_propose_peyj;  // flags 0x0002
+object o_colmap_testi;
+private object o_peyj;
+private int i_fight_on;
+private message t_msg;
+private int i_current_mode = -1;
+private int i_old_mode = -1;
+private float f_sin;
+private vector v_collision_reaction;
+private object o_col;
+private object o_me;
+int i_flag_projection;
+private object o_bulbux;
+private vector v_bulbux_sight;
+private vector v_bulbux_banking;
+private int i_FM_id = -1;
+private float f_hauteur_eject = 1.5;
+private float i_disable_matrix;  // flags 0x0003
+int des_i_etage;
+
+function track2 = "testiman_tm_rouge_init";  // testiman_tm_rouge_init = 0x260031B7

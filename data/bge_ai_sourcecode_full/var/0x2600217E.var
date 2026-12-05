@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 3 8 5 2 4 1 6 7
+
+float f_coef_opacite = 1.0;
+float f_coef_noiseB = 100.0;
+float f_coef_noiseL;
+float old_factor;
+color old_color;
+int i_after = 1;  // flags 0x0002
+private float f_time_noise;
+private float f_delay_noise;
+
+function track2 = "SFX_Sally_Shield_SS_C_init";  // SFX_Sally_Shield_SS_C_init = 0x26002EE2

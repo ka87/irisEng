@@ -1,0 +1,273 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i_StringScore;
+int i_StringEfface;
+object to_String;
+object to_Photo;
+text txt_Photo;
+text txt_ReportName;
+int ti_PhotoNum;
+int ti_PhotoIndex;
+int ti_Mission;
+int ti_temp;
+int ti_efface;
+int ti_take;
+int ti_missionname;
+int ti_total;
+int ti_OSD;
+int ti_pro;
+
+ti_PhotoNum = pop();
+to_Photo = @"INV_manager.gao" o_Photo;  // INV_manager.gao = 0x4900FDB4
+if (ti_PhotoNum >= 16777216)
+{
+    ti_PhotoNum -= 16777216;
+    ti_OSD = 0;
+}
+else
+{
+    ti_OSD = 1;
+    i_StringScore = 19;
+    i_StringEfface = 20;
+    to_String = @"INV_manager.gao" o_PhotoText;  // INV_manager.gao = 0x4900FDB4
+    @to_String OBJ_Reinit(0);
+    @to_String OBJ_FlagInvisibleSet(0);
+    @to_String OBJ_TextPivotSet(i_StringScore, cvector(0.05, 0, 0));
+    @to_String OBJ_TextFlagSet(i_StringScore, 16);
+    @to_String OBJ_TextPivotSet(i_StringEfface, cvector(0.05, 0, 0));
+    @to_String OBJ_TextFlagSet(i_StringEfface, 16);
+    @to_String GFX_AddSorted(17, 50);
+    GFX_FlagSet(50, 0, 1);
+    GFX_FlagSet(50, 2, 1);
+    txt_Photo = TEXT_Get(1224836942, 0);
+}
+ti_take = 0;
+ti_missionname = 0;
+ti_total = 0;
+ti_efface = 0;
+if (ti_PhotoNum >= 0)
+{
+    ti_take = 1;
+    ti_missionname = 1;
+    ti_total = 1;
+    ti_PhotoNum = ti_PhotoNum / 10000;
+}
+else
+{
+    if (ti_PhotoNum >= -1000)
+    {
+        ti_take = 1;
+        ti_efface = 1;
+        if (ti_OSD)
+        {
+            @to_String OBJ_TextSet(i_StringScore, txt_Photo + 17);
+        }
+        ti_PhotoNum -= -1000;
+    }
+    else
+    {
+        if (ti_PhotoNum >= -2000)
+        {
+            ti_take = 1;
+            ti_missionname = 1;
+            ti_total = 1;
+            if (ti_OSD)
+            {
+                @to_String OBJ_TextSet(i_StringScore, txt_Photo + 14);
+            }
+            ti_PhotoNum -= -2000;
+        }
+        else
+        {
+            if (ti_PhotoNum >= -3000)
+            {
+                ti_take = 1;
+                ti_missionname = 2;
+                ti_temp = ti_PhotoNum - -3000;
+                if (ti_temp == 8)
+                {
+                    @to_String OBJ_TextSet(i_StringScore, txt_Photo + 19);
+                }
+                else
+                {
+                    if (ti_temp == 2)
+                    {
+                        @to_String OBJ_TextSet(i_StringScore, txt_Photo + 12);
+                    }
+                    else
+                    {
+                        @to_String OBJ_TextSet(i_StringScore, txt_Photo + 13);
+                    }
+                }
+                ti_Mission = ti_PhotoNum - -3000;
+                ti_take = 1;
+                ti_PhotoNum = 90;
+            }
+            else
+            {
+                if (ti_PhotoNum >= -4000)
+                {
+                    ti_missionname = 2;
+                    ti_Mission = ti_PhotoNum - -4000;
+                    if (ti_OSD)
+                    {
+                        @to_String OBJ_TextSet(i_StringScore, txt_Photo + 11);
+                    }
+                    ti_take = 1;
+                    ti_PhotoNum = 90;
+                }
+                else
+                {
+                    if (ti_PhotoNum >= -5000)
+                    {
+                        @to_String OBJ_TextSet(i_StringScore, txt_Photo + 10);
+                        ti_PhotoNum = 90;
+                    }
+                    else
+                    {
+                        if (ti_PhotoNum >= -6000)
+                        {
+                            ti_PhotoNum -= -6000;
+                            ti_OSD = 0;
+                            @"INV_manager.gao" i_OpeningMode = 21;  // INV_manager.gao = 0x4900FDB4
+                            @"INV_manager.gao" i_LastAlbumPhoto = ti_PhotoNum + 7000;  // INV_manager.gao = 0x4900FDB4
+                            ti_take = 1;
+                            ti_PhotoNum = 90;
+                            @"univers.oin" i_INV_OpenIt = 1;  // univers.oin = 0x71003FF9
+                            MAT_ProSeti(@to_Photo MAT_ProGet(0, 0), 2, VIEW_Analyser(-2));
+                        }
+                        else
+                        {
+                            if (ti_PhotoNum >= -7000)
+                            {
+                                ti_OSD = 0;
+                                @"INV_manager.gao" i_OpeningMode = 20;  // INV_manager.gao = 0x4900FDB4
+                                @"INV_manager.gao" i_LastAlbumPhoto = ti_PhotoNum + 7000;  // INV_manager.gao = 0x4900FDB4
+                                @"univers.oin" i_INV_OpenIt = 1;  // univers.oin = 0x71003FF9
+                                ti_take = 1;
+                                ti_PhotoNum = 90;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+ti_PhotoIndex = ti_PhotoNum;
+if (ti_PhotoNum != 90)
+{
+    if (ti_PhotoNum < 70)
+    {
+        ti_Mission = 4;
+    }
+    else
+    {
+        if (ti_PhotoNum < 85)
+        {
+            ti_Mission = 1;
+        }
+        else
+        {
+            ti_Mission = 0;
+        }
+    }
+    if (ti_Mission == 4)
+    {
+        ti_temp = @"univers.oin" ai_Photos[ti_PhotoNum] & 255;  // univers.oin = 0x71003FF9
+        if (800 + ti_temp > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 800 + ti_temp);  // univers.oin = 0x71003FF9
+        }
+    }
+    else
+    {
+        if (ti_Mission == 1)
+        {
+            ti_temp = @"univers.oin" ai_Photos[ti_PhotoIndex];  // univers.oin = 0x71003FF9
+            if (1550 + ti_temp > 0)
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1550 + ti_temp);  // univers.oin = 0x71003FF9
+            }
+        }
+    }
+}
+if (ti_OSD && ti_missionname)
+{
+    txt_ReportName = TEXT_Get(1224836951, 0);
+    if (ti_Mission == 4)
+    {
+        if (ti_PhotoNum == 90)
+        {
+            @to_String OBJ_TextSet(i_StringScore, txt_Photo + 12);
+        }
+        else
+        {
+            @to_String OBJ_TextSet(i_StringScore, txt_Photo + 15);
+        }
+    }
+}
+if (ti_take)
+{
+    VIEW_Snapshot(ti_PhotoNum);
+    ti_temp = GFX_AddSorted(15, 20);
+    GFX_FlagSet(ti_temp, 0, 1);
+    GFX_FlagSet(ti_temp, 2, 1);
+    GFX_MaterialSet(ti_temp, "INV_MatFade.gao", 9);  // INV_MatFade.gao = 0x5E006934
+    GFX_Seti(ti_temp, 15100, 0xFF000000);
+    GFX_Setf(ti_temp, 15000, 0.05);
+    GFX_Setf(ti_temp, 15001, 0.15);
+    if (ti_OSD)
+    {
+        GFX_Setf(ti_temp, 15002, 0.05);
+    }
+    else
+    {
+        GFX_Setf(ti_temp, 15002, 0.5);
+    }
+    GFX_Setf(ti_temp, 15003, 0.15);
+    ti_pro = @to_Photo MAT_ProGet(0, 0);
+    @to_Photo MAT_ConstantSet(COLOR_White(), 0);
+    MAT_ProSeti(ti_pro, 0, ti_PhotoNum);
+    MAT_ProSeti(ti_pro, 1, 0);
+    if (ti_efface)
+    {
+        @"INV_manager.gao" i_LastAlbumPhoto = ti_PhotoIndex;  // INV_manager.gao = 0x4900FDB4
+    }
+    else
+    {
+        @"INV_manager.gao" i_LastMissionPhoto = ti_PhotoIndex;  // INV_manager.gao = 0x4900FDB4
+    }
+}
+if (ti_OSD)
+{
+    @to_Photo OBJ_FlagInactiveSet(0);
+    if (ti_take)
+    {
+        @to_Photo OBJ_FlagInvisibleSet(0);
+    }
+    else
+    {
+        @to_Photo OBJ_FlagInvisibleSet(1);
+    }
+    @to_Photo g_int_0 = 1;
+    @to_Photo g_object_C = to_String;
+    @to_Photo g_int_10 = i_StringScore;
+    if (ti_efface)
+    {
+        @to_Photo g_int_18 = ti_PhotoIndex;
+        @to_Photo g_int_14 = i_StringEfface;
+        @to_String OBJ_TextSet(i_StringEfface, txt_Photo + 18);
+        @to_String OBJ_TextSizeSet(i_StringEfface, 0, -1, cvector(-1, 0, 0));
+        @to_String OBJ_TextFlagSet(i_StringEfface, 1040);
+        @to_String OBJ_TextPivotSet(i_StringEfface, cvector(0, -1, 0));
+    }
+    else
+    {
+        @to_Photo g_int_18 = -1;
+    }
+    @to_String OBJ_TextPivotSet(i_StringScore, cvector(0, -1, 0));
+    @to_String OBJ_TextSizeSet(i_StringScore, 0, -1, cvector(-1, 0, 0));
+}

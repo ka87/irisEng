@@ -1,0 +1,177 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_pied_index;
+int ti_flag_impulsion_allowed;
+int ti_index_1;
+int ti_index_2;
+float tf_dist_1;
+float tf_dist_2;
+float tf_dot_product;
+vector tv_pos;
+vector tv_temp;
+vector tv_normale;
+object to_collide_object;
+
+ti_pied_index = pop();
+if (i_current_mode == 4)
+{
+    @des_pieds[ti_pied_index] COL_ColSetActivationSet(0, 1);
+    @des_pieds[ti_pied_index] DYN_Off();
+    return;
+}
+to_collide_object = 0;
+if (@des_pieds[ti_pied_index] COL_CollideType(64))
+{
+    to_collide_object = @des_pieds[ti_pied_index] COL_ObjectGet(64);
+    tv_normale = @des_pieds[ti_pied_index] COL_NormalGet(64);
+}
+else
+{
+    if (@des_pieds[ti_pied_index] COL_CollideType(128))
+    {
+        to_collide_object = @des_pieds[ti_pied_index] COL_ObjectGet(128);
+        tv_normale = @des_pieds[ti_pied_index] COL_NormalGet(128);
+    }
+}
+if (to_collide_object && @to_collide_object OBJ_FlagsIdentityTest(4))
+{
+    to_collide_object = 0;
+}
+if (i_pied_contraint_index != ti_pied_index && to_collide_object == 0)
+{
+    i_nb_pieds_au_sol--;
+    ai_pied_status[ti_pied_index] = 0;
+    @des_pieds[ti_pied_index] DYN_GravitySet(des_f_pieds_grav * cvector(0, 0, 1));
+    return;
+}
+@des_pieds[ti_pied_index] DYN_SpeedSetVector(cvector(0, 0, 0));
+@des_pieds[ti_pied_index] DYN_TractionSet(cvector(0, 0, 0));
+if (DBG_direct_fly || DBG_direct_crash)
+{
+    return;
+}
+tv_pos = @ao_attaches[ti_pied_index] OBJ_PosGet();
+tv_pos += av_axes[ti_pied_index] * f_segment_2_length;
+tv_pos -= f_base_Z_offset * OBJ_BankingGet();
+tv_pos += v_specific_speed;
+tv_temp = tv_pos - @des_pieds[ti_pied_index] OBJ_PosGet();
+tv_temp -= MATH_VecDotProduct(tv_temp, OBJ_BankingGet()) * OBJ_BankingGet();
+tf_dist_1 = MATH_VecDotProduct(tv_temp, tv_temp);
+tf_dist_2 = @des_pieds[ti_pied_index] OBJ_SqrDist(ao_attaches[ti_pied_index]);
+ti_flag_impulsion_allowed = 0;
+if (i_current_mode != 3 && i_current_mode != 4)
+{
+    if (i_pied_contraint_index == ti_pied_index)
+    {
+        ti_flag_impulsion_allowed = 1;
+    }
+    else
+    {
+        if (f_cos_angle[ti_pied_index] < 0.819152)   // gold's constant; cos 35 degrees rounded, not the nearest float
+        {
+            ti_flag_impulsion_allowed = 2;
+        }
+        else
+        {
+            if (tf_dist_2 > f_sqr_max_dist)
+            {
+                ti_flag_impulsion_allowed = 3;
+            }
+            else
+            {
+                if (tf_dist_1 > f_sqr_min_dist)
+                {
+                    ti_flag_impulsion_allowed = 4;
+                }
+            }
+        }
+    }
+}
+if (ti_flag_impulsion_allowed)
+{
+    if (i_nb_pieds_qui_montent)
+    {
+        ti_flag_impulsion_allowed = 0;
+    }
+    else
+    {
+        ti_flag_impulsion_allowed = 1;
+        ti_index_1 = MATH_Modulo(ti_pied_index + 1, 4);
+        ti_index_2 = MATH_Modulo(ti_pied_index - 1 + 4, 4);
+        if (f_time_jump)
+        {
+            ti_flag_impulsion_allowed = 0;
+        }
+        else
+        {
+            if (i_pied_contraint_index == ti_pied_index)
+            {
+                ti_flag_impulsion_allowed = 1;
+            }
+            else
+            {
+                if (!TIME_Elapsed(f_time_reception[ti_pied_index], 0.1))
+                {
+                    ti_flag_impulsion_allowed = 0;
+                }
+                else
+                {
+                    if (ai_pied_status[ti_index_1] == 0)
+                    {
+                        ti_flag_impulsion_allowed = 0;
+                    }
+                    else
+                    {
+                        if (ai_pied_status[ti_index_2] == 0)
+                        {
+                            ti_flag_impulsion_allowed = 0;
+                        }
+                        else
+                        {
+                            if (f_cos_angle[ti_pied_index] < 0.819152 && (f_cos_angle[ti_pied_index] > f_cos_angle[ti_index_1] || f_cos_angle[ti_pied_index] > f_cos_angle[ti_index_2]))   // gold's cos 35 degrees
+                            {
+                                ti_flag_impulsion_allowed = 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (ti_flag_impulsion_allowed)
+    {
+        i_nb_pieds_qui_montent++;
+        ai_pied_status[ti_pied_index] = 0;
+        tv_temp = tv_pos - OBJ_PosGet();
+        tv_temp -= MATH_VecDotProduct(tv_temp, OBJ_BankingGet()) * OBJ_BankingGet();
+        MATH_VecSetNormalize(tv_temp);
+        tf_dot_product = MATH_VecDotProduct(av_axes[ti_pied_index], tv_temp);
+        if (tf_dot_product < 0.819152)   // gold's cos 35 degrees
+        {
+            tv_temp = MATH_VecInCone(tv_temp, av_axes[ti_pied_index], 35 * 0.017453, 0);   // gold's constant; pi/180 rounded, not the nearest float
+            tv_pos = @ao_attaches[ti_pied_index] OBJ_PosGet();
+            tv_pos += tv_temp * f_segment_2_length;
+            tv_pos -= f_base_Z_offset * OBJ_BankingGet();
+        }
+        if (@des_pieds[ti_pied_index] COL_CollideType(128))
+        {
+            tv_temp = @des_pieds[ti_pied_index] COL_NormalGet(128);
+            tv_temp = MATH_VecBlendRotate(tv_temp, cvector(0, 0, 1), 0.75);
+            @des_pieds[ti_pied_index] DYN_GravitySet(des_f_pieds_grav * tv_temp);
+            @des_pieds[ti_pied_index] DYN_Impulsion(tv_pos, 1.5 * f_zoom);
+        }
+        else
+        {
+            tv_temp = av_ground_normal[ti_pied_index];
+            tv_temp = MATH_VecBlendRotate(tv_temp, cvector(0, 0, 1), 0.75);
+            @des_pieds[ti_pied_index] DYN_GravitySet(des_f_pieds_grav * tv_temp);
+            @des_pieds[ti_pied_index] DYN_Impulsion(tv_pos, 0.75 * f_zoom);
+        }
+    }
+    else
+    {
+        f_target_speed = 0.0;
+    }
+}

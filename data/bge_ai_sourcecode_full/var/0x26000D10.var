@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 4 2 3 5 6 1
+
+int i_mode;  // flags 0x0002
+object o_dest_gao;
+int SF_actif;
+object o_gao_merge;  // flags 0x0004
+object o_gao_unmerge;  // flags 0x0004
+private int i_flag_merged;
+
+function track2 = "SND_MergeKit_SND_Merge";  // SND_MergeKit_SND_Merge = 0x26000D0F

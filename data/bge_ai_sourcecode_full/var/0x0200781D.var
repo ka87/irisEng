@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 4021;
+object des_o_actor_capa1 = "GST_Fight_Manager.gao";  // flags 0x0747; GST_Fight_Manager.gao = 0x9E002FFA
+int des_i_blocage_joy = 1;
+object des_o_actor_zone1 = "F_EVT_CINE_Present_INACTIVE.gao";  // F_EVT_CINE_Present_INACTIVE.gao = 0x02007820
+int des_i_capa_etat1;
+int des_i_activity_test1 = 1;

@@ -1,0 +1,123 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_pos_peyj;
+vector tv_dir;
+vector tv_wind;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_vol_min;
+vector tv_vol_max;
+object to_canal;
+
+tv_pos = @o_main_ar_D OBJ_PosGet();
+tv_pos += @o_main_ar_D OBJ_BankingGet() * 2.0;
+tv_pos -= @o_main_ar_D OBJ_HorizonGet() * 0.5;
+tv_pos_peyj = @o_peyj OBJ_PosGet();
+tv_pos_peyj += @o_peyj OBJ_BankingGet() * 0.75;
+tv_dir = MATH_VecNormalize(tv_pos - tv_pos_peyj);
+if (OBJ_CapaTest(16))
+{
+    if (GFX_Halo_2 == -1)
+    {
+        GFX_Halo_2 = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo_2, 4, 1);
+        GFX_MaterialSet(GFX_Halo_2, "SFX_light&smoke.gao", 22);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Halo_2, 21100, 8);
+        GFX_Setf(GFX_Halo_2, 21002, 2.0);
+        GFX_Seti(GFX_Halo_2, 21103, 1);
+        GFX_Seti(GFX_Halo_2, 21102, 0);
+        GFX_Seti(GFX_Halo_2, 21101, 0xFFFFFFFF);
+        GFX_Setf(GFX_Halo_2, 21005, 0.3);
+        f_halo_size = 0;
+    }
+    if (f_halo_size < 3.0)
+    {
+        f_halo_size += 3.0 * TIME_GetDt();
+    }
+    else
+    {
+        f_halo_size = MATH_FloatBlend(f_halo_size, 1.5 + MATH_RandFloat(0.5, 1.0), 6.0 * TIME_GetDt());
+    }
+    GFX_Setf(GFX_Halo_2, 21000, f_halo_size);
+    GFX_Setv(GFX_Halo_2, 21200, tv_pos);
+    if (GFX_Hand_Fire == -1)
+    {
+        GFX_Hand_Fire = GFX_Add(13);
+        GFX_Seti(GFX_Hand_Fire, 13100, 50);
+        GFX_Seti(GFX_Hand_Fire, 13106, 50000000000);   // gold's 0xA43B7400 is the low word of this decimal
+        GFX_MaterialSet(GFX_Hand_Fire, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Hand_Fire, 13101, 8);
+        GFX_Seti(GFX_Hand_Fire, 13110, 9);
+        GFX_Seti(GFX_Hand_Fire, 13111, 10);
+        GFX_Seti(GFX_Hand_Fire, 13112, 10);
+        GFX_Setf(GFX_Hand_Fire, 13003, 0.15);
+        GFX_Setf(GFX_Hand_Fire, 13004, 0.65);
+        GFX_Seti(GFX_Hand_Fire, 13105, 0);
+        GFX_Setf(GFX_Hand_Fire, 13000, -0.2);
+        GFX_Setf(GFX_Hand_Fire, 13001, -0.8);
+        GFX_Setf(GFX_Hand_Fire, 13002, 0.01);
+        GFX_Setf(GFX_Hand_Fire, 13007, 4.0);
+        GFX_Setv(GFX_Hand_Fire, 13203, cvector(0.01, 0.01, 0.01));
+        GFX_FlagSet(GFX_Hand_Fire, 0, 1);
+        GFX_FlagSet(GFX_Hand_Fire, 2, 1);
+        GFX_Setf(GFX_Hand_Fire, 13012, 0.25);
+        GFX_Setf(GFX_Hand_Fire, 13008, 0.04);
+        GFX_Setf(GFX_Hand_Fire, 13009, 2.0);
+        GFX_Setf(GFX_Hand_Fire, 13010, 10.0);
+        GFX_Setf(GFX_Hand_Fire, 13005, 0.75);
+        GFX_Setf(GFX_Hand_Fire, 13006, 1.5);
+        GFX_Seti(GFX_Hand_Fire, 13103, 0xFF000000);
+        GFX_Seti(GFX_Hand_Fire, 13104, 0x80D05000);
+    }
+    tv_wind = cvector(0, 0, 0);
+    GFX_Setv(GFX_Hand_Fire, 13204, tv_wind);
+    GFX_Setv(GFX_Hand_Fire, 13200, tv_pos + @o_main_ar_D OBJ_BankingGet());
+    GFX_Setv(GFX_Hand_Fire, 13207, @o_main_ar_D OBJ_BankingGet() * 1.5);
+    GFX_Setv(GFX_Hand_Fire, 13208, @o_main_ar_D OBJ_SightGet());
+    tv_point_A = -@o_main_ar_D OBJ_HorizonGet() * 8.0;
+    tv_point_B = tv_point_A;
+    tv_point_A -= cvector(1.0, 1.0, 1.0);
+    tv_point_B += cvector(1.0, 1.0, 1.0);
+    tv_vol_min = cvector(MATH_FloatMin(tv_point_A.x, tv_point_B.x), MATH_FloatMin(tv_point_A.y, tv_point_B.y), MATH_FloatMin(tv_point_A.z, tv_point_B.z));
+    tv_vol_max = cvector(MATH_FloatMax(tv_point_A.x, tv_point_B.x), MATH_FloatMax(tv_point_A.y, tv_point_B.y), MATH_FloatMax(tv_point_A.z, tv_point_B.z));
+    GFX_Setv(GFX_Hand_Fire, 13201, tv_vol_min);
+    GFX_Setv(GFX_Hand_Fire, 13202, tv_vol_max);
+}
+else
+{
+    if (GFX_Halo_2 != -1)
+    {
+        GFX_Del(GFX_Halo_2);
+        GFX_Halo_2 = -1;
+        GFX_Seti(GFX_Hand_Fire, 13106, 0);
+        GFX_Hand_Fire = -1;
+        f_halo_size = 0.0;
+    }
+}
+if (OBJ_CapaTest(32))
+{
+    if (GFX_Capture_Peyj == -1)
+    {
+        GFX_Capture_Peyj = GFX_Add(1);
+        GFX_FlagSet(GFX_Capture_Peyj, 0, 1);
+        GFX_FlagSet(GFX_Capture_Peyj, 2, 1);
+        GFX_MaterialSet(GFX_Capture_Peyj, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Capture_Peyj, 1100, 13810020);
+        GFX_Setf(GFX_Capture_Peyj, 1000, 0.5);
+    }
+    to_canal = @o_peyj ANI_CanalObjectGet(1);
+    GFX_Setv(GFX_Capture_Peyj, 1200, tv_pos);
+    GFX_Setv(GFX_Capture_Peyj, 1201, @to_canal OBJ_PosGet());
+    DBG_RenderVector(@to_canal OBJ_PosGet(), cvector(0, 0, 1.0), 255);
+}
+else
+{
+    if (GFX_Capture_Peyj != -1)
+    {
+        GFX_Del(GFX_Capture_Peyj);
+        GFX_Capture_Peyj = -1;
+    }
+}

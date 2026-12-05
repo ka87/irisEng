@@ -1,0 +1,84 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_recepteur;
+vector tv_temp;
+
+ti_flag_recepteur = 0;
+if (des_o_acteur_texte && @des_o_acteur_texte OBJ_CapaTest(256))
+{
+    f_time_affiche_texte = TIME_Get();
+}
+o_main_actor = AI_MainActorGet(0);
+if (o_main_actor != @"univers.oin" Perso_ID_actor[10])  // univers.oin = 0x71003FF9
+{
+    f_sqr_dist_aircraft = OBJ_SqrDistHorz(o_main_actor);
+    OBJ_CapaSet(0, 1 + 2);
+}
+else
+{
+    f_sqr_dist_aircraft = OBJ_SqrDistHorz(o_main_actor);
+    if (des_o_suivant)
+    {
+        if (des_permanent)
+        {
+            f_sqr_dist_suivant = 100000000000000.0;
+        }
+        else
+        {
+            f_sqr_dist_suivant = 160000;
+        }
+        if (@des_o_suivant OBJ_CapaTest(2))
+        {
+            ti_flag_recepteur = 1;
+        }
+        if (f_sqr_dist_aircraft < f_sqr_dist_suivant * des_f_coef_distance_detect)
+        {
+            if (ti_flag_recepteur != 1 && !OBJ_CapaTest(1))
+            {
+                OBJ_CapaSet(1, 0);
+                tv_temp = @des_o_suivant OBJ_PosGet();
+                tv_temp -= OBJ_PosGet();
+                MATH_VecSetHorzNormalize(tv_temp);
+                tv_temp = MATH_VecCrossProduct(tv_temp, cvector(0, 0, 1));
+                f_air_suiv_last_side = MATH_FloatSign(MATH_VecDotProduct(tv_temp, @o_main_actor OBJ_PosGet() - OBJ_PosGet()));
+            }
+        }
+        else
+        {
+            OBJ_CapaSet(0, 1);
+        }
+    }
+    if (des_o_precedent)
+    {
+        if (des_permanent)
+        {
+            f_sqr_dist_precedent = 100000000000000.0;
+        }
+        else
+        {
+            f_sqr_dist_precedent = 160000;
+        }
+        if (@des_o_precedent OBJ_CapaTest(1))
+        {
+            ti_flag_recepteur += 2;
+        }
+        if (f_sqr_dist_aircraft < f_sqr_dist_precedent * des_f_coef_distance_detect)
+        {
+            if (ti_flag_recepteur < 2 && !OBJ_CapaTest(2))
+            {
+                OBJ_CapaSet(2, 0);
+                tv_temp = @des_o_precedent OBJ_PosGet();
+                tv_temp -= OBJ_PosGet();
+                MATH_VecSetHorzNormalize(tv_temp);
+                tv_temp = MATH_VecCrossProduct(tv_temp, cvector(0, 0, 1));
+                f_air_prec_last_side = MATH_FloatSign(MATH_VecDotProduct(tv_temp, @o_main_actor OBJ_PosGet() - OBJ_PosGet()));
+            }
+        }
+        else
+        {
+            OBJ_CapaSet(0, 2);
+        }
+    }
+}

@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+int ti_sf;
+int ti_unused;
+
+ti_i = 0;
+while (ti_i < 31)
+{
+    if (!o_PLAN_liste_des_zones[ti_i])
+    {
+        return;
+    }
+    ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_PLAN_liste_des_SF[ti_i]);  // univers.oin = 0x71003FF9
+    if (!ti_sf)
+    {
+        if (@"_PJ_Sally.gao" COL_BVObjectObject(o_PLAN_liste_des_zones[ti_i]))  // _PJ_Sally.gao = 0x71003F5A
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], i_PLAN_liste_des_SF[ti_i]);
+            if (i_PLAN_liste_des_SF_sup[ti_i])
+            {
+                ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], i_PLAN_liste_des_SF_sup[ti_i]);
+            }
+            return;
+        }
+    }
+    ti_i++;
+}

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+
+i_transfered = 1;
+@o_Actor_Test g_int_408 = des_i_nbWps;              // g_int_408 is i_OT_nbWps
+ti_ind = 0;
+while (ti_ind < 5)
+{
+    @o_Actor_Test g_object_40C[ti_ind] = des_o_tabWps[ti_ind];  // g_object_40C is o_OT_tabWps
+    ti_ind++;
+}
+@o_Actor_Test g_object_40C[5] = OBJ_Me();

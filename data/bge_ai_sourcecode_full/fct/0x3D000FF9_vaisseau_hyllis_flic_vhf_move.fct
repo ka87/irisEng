@@ -1,0 +1,72 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+vector tv_pos_air;
+vector tv_speed_air;
+vector tv_pos_go;
+vector tv_temp;
+vector tv_temp1;
+float tf_temp;
+
+if (i_je_me_barre && TIME_Elapsed(f_temps_part, 1))
+{
+    AI_TrackCurChangeNow("vaisseau_hyllis_flic_vhf_part");  // vaisseau_hyllis_flic_vhf_part = 0x3D001165
+}
+to_obj = AI_MainActorGet(0);
+tv_pos_air = @to_obj OBJ_PosGet();
+tv_pos_air.z += 5;
+tv_speed_air = @to_obj OBJ_SightGet() * (@to_obj DYN_SpeedGet() * 1.2);
+tv_speed_air += @to_obj OBJ_SightGet() * 40;
+if (TIME_Elapsed(f_time_change_pos, 1))
+{
+    f_time_change_pos = TIME_Get();
+    i_etat_change++;
+    if (i_etat_change == 4)
+    {
+        i_etat_change = 0;
+    }
+    v_pos_decal = cvector(0, 0, 0);
+    if (i_etat_change == 0)
+    {
+        v_pos_decal.x = MATH_RandFloat(-40, 0);
+    }
+    else
+    {
+        if (i_etat_change == 1)
+        {
+            v_pos_decal.x = MATH_RandFloat(0, 40);
+        }
+        else
+        {
+            if (i_etat_change == 2)
+            {
+                v_pos_decal.z = MATH_RandFloat(0, 20);
+            }
+            else
+            {
+                if (i_etat_change == 3)
+                {
+                    v_pos_decal.z = MATH_RandFloat(0, -20);
+                }
+            }
+        }
+    }
+}
+tv_pos_go = tv_pos_air + tv_speed_air;
+tv_pos_go += @to_obj MATH_VecLocalToGlobal(v_pos_decal);
+if (tv_pos_go.z < 10)
+{
+    tv_pos_go.z = 10;
+}
+if (tv_pos_go.z > 2000)
+{
+    tv_pos_go.z = 2000;
+}
+v_pos_togo = MATH_VecBlendRotate(v_pos_togo, tv_pos_go, 4 * TIME_GetDt());
+tv_temp = v_pos_togo - OBJ_PosGet();
+tv_temp1 = DYN_SpeedGetVector();
+f_speed = MATH_FloatBlend(f_speed, MATH_VecNorm(tv_temp), 10 * TIME_GetDt());
+MATH_VecSetNorm(tv_temp, f_speed);
+DYN_SpeedSetVector(tv_temp);

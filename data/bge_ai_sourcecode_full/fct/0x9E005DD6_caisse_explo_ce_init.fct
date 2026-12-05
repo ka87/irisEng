@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!OBJ_FlagsIdentityTest(33554432))
+{
+    i_track_played_fusee = 1;
+}
+o_caisse_enchaine[5] = OBJ_Me();
+f_delai_enchaine[5] = 0;
+AI_TrackCurChangeNow("caisse_explo_ce_loop");  // caisse_explo_ce_loop = 0x3D0014D6

@@ -1,0 +1,30 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+
+if (COL_BV_PivotCollide(Perso_a_detecter_et_teleporte))
+{
+    if (Sally_pos_et_orientation)
+    {
+        @Perso_a_detecter_et_teleporte OBJ_PosSet(@Sally_pos_et_orientation OBJ_PosGet());
+        @Perso_a_detecter_et_teleporte OBJ_BankingGeneralSet(@Sally_pos_et_orientation OBJ_SightGet(), @Sally_pos_et_orientation OBJ_BankingGet());
+        @Perso_a_detecter_et_teleporte COL_StartMatrixSet(@Perso_a_detecter_et_teleporte OBJ_PosGet());
+    }
+    for (ti_loop = 0; ti_loop < 3; ti_loop++)
+    {
+        if (Perso_a_teleporter[ti_loop])
+        {
+            @Perso_a_teleporter[ti_loop] OBJ_PosSet(@Perso_a_teleporter_pos[ti_loop] OBJ_PosGet());
+            @Perso_a_teleporter[ti_loop] OBJ_BankingGeneralSet(@Perso_a_teleporter_pos[ti_loop] OBJ_SightGet(), @Perso_a_teleporter_pos[ti_loop] OBJ_BankingGet());
+            @Perso_a_teleporter[ti_loop] COL_StartMatrixSet(@Perso_a_teleporter[ti_loop] OBJ_PosGet());
+        }
+    }
+    if (Camera_pos_et_orientation)
+    {
+        @"_PJ_Camera.gao" OBJ_PosSet(@Camera_pos_et_orientation OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" OBJ_BankingGeneralSet(@Camera_pos_et_orientation OBJ_SightGet(), @Camera_pos_et_orientation OBJ_BankingGet());  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" COL_StartMatrixSet(@"_PJ_Camera.gao" OBJ_PosGet());  // _PJ_Camera.gao = 0x71003F56
+    }
+}

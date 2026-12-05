@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_label;
+
+for (Scr_Condition_Indice = 0; Scr_Condition_Indice < Scr_Condition_Nb; Scr_Condition_Indice++)
+{
+    if (Scr_ConditionOn[Scr_Condition_Indice])
+    {
+        AI_Execute(Scr_FunctionCondition[Scr_Conditions[Scr_Condition_Indice]]);
+    }
+}
+Scr_Indice_Old = Scr_Indice;
+for (ti_label = 0; ti_label < 20; ti_label++)
+{
+    if (Scr_Indice >= Scr_Labels[ti_label])
+    {
+        Scr_Label_Indice = ti_label;
+    }
+    else
+    {
+        break;
+    }
+}

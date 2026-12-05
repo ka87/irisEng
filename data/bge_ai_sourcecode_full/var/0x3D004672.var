@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+network des_o_network = "waylink_NET_Rat01.gao";  // waylink_NET_Rat01.gao = 0x3D004667

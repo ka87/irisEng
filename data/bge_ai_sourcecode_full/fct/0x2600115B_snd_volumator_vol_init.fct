@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_dist_max *= f_dist_max;
+AI_TrackCurChange("snd_volumator_vol_go");  // snd_volumator_vol_go = 0x2600115C

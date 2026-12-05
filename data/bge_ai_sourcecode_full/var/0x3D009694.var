@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+private vector des_v_sight = cvector(0.0, 0.0, 0.01);  // flags 0x0005
+private int des_i_mode = 1;  // flags 0x000B
+save private int des_i_cut_always = 1;
+save private object des_o_actor_sight = "OBJ_perle_secret2.gao";  // flags 0x0017; OBJ_perle_secret2.gao = 0xC1013EE3
+save private int des_i_cut_enter = 1;  // flags 0x001D
+int des_i_cut_leave = 1;

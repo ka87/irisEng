@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+private object des_sally = "_PJ_Sally.gao";  // flags 0x0005; _PJ_Sally.gao = 0x71003F5A
+save int i_SF_a_Changer[20] = (4122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0016
+reinit private object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+reinit private object des_targetdeplacement_entree_ = "ES_33_1_Entree_tgt.gao";  // flags 0x0027; ES_33_1_Entree_tgt.gao = 0x10001E7E
+save reinit private object des_targetdeplacement_sortie_ = "ES_33_1_Sortie_tgt.gao";  // flags 0x0033; ES_33_1_Sortie_tgt.gao = 0x10001E7D
+saveal private vector des_offset_militaire = cvector(0.0, 2.0, 0.0);  // flags 0x0047
+saveal private int des_Carte_Etage = 1;  // flags 0x00DF
+private optim int des_i_SF_a_Changer[20] = (14122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0107
+private optim object des_pos_camera = "CAM_sortie_ES_33_1.gao";  // flags 0x010D; CAM_sortie_ES_33_1.gao = 0xC1008E7A
+save optim object des_militaire = "_PJ_Militaire.gao";  // flags 0x011C; _PJ_Militaire.gao = 0x7100596B
+private optim vector des_offset_peyj = cvector(0.0, 1.0, 0.0);  // flags 0x0183
+private optim int des_numero_de_l_entree = 1;  // flags 0x0189
+saveal private optim int des_vers_entree_numero = 1;  // flags 0x01CD
+int des_vers_map_numero = 31;

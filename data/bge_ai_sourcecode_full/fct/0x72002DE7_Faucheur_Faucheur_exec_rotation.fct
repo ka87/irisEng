@@ -1,0 +1,92 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_banking;
+vector tv_new_sight;
+vector tv_pied_to_pivot;
+vector tv_pied_pos;
+vector tv_pos;
+vector tv_my_pos;
+float tf_sight_offset;
+float tf_horizon_offset;
+float tf_banking_offset;
+
+if (i_current_mode == 13)
+{
+    return;
+}
+tv_my_pos = OBJ_PosGet();
+if (OBJ_CapaTest(2))
+{
+    if (o_pied_appuie != o_pied_droit)
+    {
+        f_time_change_appuie = TIME_Get();
+        o_pied_appuie = o_pied_droit;
+    }
+}
+else
+{
+    if (OBJ_CapaTest(1))
+    {
+        if (o_pied_appuie != o_pied_gauche)
+        {
+            f_time_change_appuie = TIME_Get();
+            o_pied_appuie = o_pied_gauche;
+        }
+    }
+    else
+    {
+        o_pied_appuie = 0;
+        f_sight_blend_speed = 0;
+        return;
+    }
+}
+tv_pied_pos = @o_pied_appuie OBJ_PosGet();
+tv_pied_pos += @o_pied_appuie OBJ_BankingGet() * 0.3;
+if (o_pied_appuie == o_pied_gauche)
+{
+    tv_pied_pos -= @o_pied_appuie OBJ_HorizonGet() * 0.1;
+}
+else
+{
+    tv_pied_pos += @o_pied_appuie OBJ_HorizonGet() * 0.1;
+}
+tv_pied_to_pivot = tv_my_pos - tv_pied_pos;
+tf_horizon_offset = MATH_VecDotProduct(tv_pied_to_pivot, OBJ_HorizonGet());
+tf_sight_offset = MATH_VecDotProduct(tv_pied_to_pivot, OBJ_SightGet());
+tf_banking_offset = MATH_VecDotProduct(tv_pied_to_pivot, OBJ_BankingGet());
+if (ACT_ActionGet() == 7)
+{
+    if (MATH_VecDotProduct(v_me_to_enemy, OBJ_HorizonGet()) < 0)
+    {
+        v_me_to_enemy = OBJ_HorizonGet();
+    }
+    if (TIME_Elapsed(f_time_change_appuie, 0.1))
+    {
+        f_sight_blend_speed = MATH_FloatBlend(f_sight_blend_speed, 6, 12 * TIME_GetDt());
+    }
+    else
+    {
+        f_sight_blend_speed = MATH_FloatBlend(f_sight_blend_speed, 0, 12 * TIME_GetDt());
+    }
+}
+else
+{
+    if (TIME_Elapsed(f_time_change_appuie, 0.1))
+    {
+        f_sight_blend_speed = MATH_FloatBlend(f_sight_blend_speed, 4, 8 * TIME_GetDt());
+    }
+    else
+    {
+        f_sight_blend_speed = MATH_FloatBlend(f_sight_blend_speed, 0, 12 * TIME_GetDt());
+    }
+}
+tv_new_sight = MATH_VecBlend(OBJ_SightGet(), v_me_to_enemy, f_sight_blend_speed * TIME_GetDt());
+tv_new_banking = cvector(0, 0, 1);
+OBJ_BankingGeneralSet(tv_new_sight, tv_new_banking);
+tv_pos = tv_pied_pos;
+tv_pos += tf_horizon_offset * OBJ_HorizonGet();
+tv_pos += tf_sight_offset * OBJ_SightGet();
+tv_pos += tf_banking_offset * OBJ_BankingGet();
+OBJ_PosSet(tv_pos);

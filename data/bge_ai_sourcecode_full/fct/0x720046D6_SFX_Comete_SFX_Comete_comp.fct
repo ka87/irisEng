@@ -1,0 +1,156 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_pos2;
+vector tv_speed;
+vector tv_me_to_camera;
+vector tv_scale;
+float tf_coef;
+float tf_friction;
+float tf_rand;
+float tf_dist;
+
+if (OBJ_CapaTest(1024))
+{
+    OBJ_ZoomSet(OBJ_ZoomGet() * 0.8);
+}
+if (OBJ_CapaTest(2048))
+{
+    f_transparency_coef += 2.0 * TIME_GetDt();
+    if (f_transparency_coef > 1.0)
+    {
+        f_transparency_coef = 1.0;
+        OBJ_CapaSet(4096, 0);
+        if (GFX_Particules != -1)
+        {
+            GFX_Del(GFX_Particules);
+        }
+        if (GFX_Flash != -1)
+        {
+            GFX_Del(GFX_Flash);
+        }
+        if (GFX_Halo_Burn_1 != -1)
+        {
+            GFX_Del(GFX_Halo_Burn_1);
+        }
+    }
+}
+tv_pos = OBJ_PosGet();
+if (OBJ_FlagsIdentityTest(4))
+{
+    tv_speed = DYN_SpeedGetVector();
+    f_speed = MATH_VecNorm(tv_speed);
+}
+else
+{
+    tv_speed = (tv_pos - v_last_pos) / TIME_GetDt();
+    f_speed = MATH_VecNorm(tv_speed);
+}
+v_last_pos = tv_pos;
+if (f_speed && !OBJ_CapaTest(2048))
+{
+    OBJ_SightSet(tv_speed / f_speed);
+}
+if (des_f_altitude_sol > tv_pos.z)
+{
+    OBJ_CapaSet(128 + 512, 256);
+}
+if (OBJ_CapaTest(128))
+{
+    if (des_o_ondedechoc)
+    {
+        tv_pos2 = tv_pos + MATH_VecLocalToGlobal(cvector(0, 1.0, 0));
+        o_ondedechoc = @des_o_ondedechoc OBJ_Duplicate(tv_pos2);
+        @o_ondedechoc OBJ_ZoomSet(OBJ_ZoomGet() * 1.5);
+    }
+    if (des_o_explosion)
+    {
+        tv_pos2 = tv_pos + MATH_VecLocalToGlobal(cvector(0, 1.0, 0));
+        o_explosion = @des_o_explosion OBJ_Duplicate(tv_pos2);
+    }
+    OBJ_CapaSet(0, 128);
+}
+if (OBJ_CapaTest(512))
+{
+    if (des_o_anim_explosion)
+    {
+        tv_pos2 = tv_pos + MATH_VecLocalToGlobal(cvector(0, 0.25, 0));
+        if (i_Tempo_mort)
+        {
+            if (!o_animexplosion)
+            {
+                if (des_o_gerbe)
+                {
+                    o_gerbe = @des_o_gerbe OBJ_Duplicate(tv_pos2);
+                }
+                OBJ_FlagInvisibleSet(1);
+                o_animexplosion = @des_o_anim_explosion OBJ_Duplicate(tv_pos2);
+                AI_TrackChange(2, "SFX_Comete_SFX_Comete_mort");  // SFX_Comete_SFX_Comete_mort = 0x3500BCF3
+                i_Tempo_mort = 0;
+            }
+        }
+        else
+        {
+            i_Tempo_mort++;
+            return;
+        }
+    }
+    else
+    {
+        if (GFX_Halo_Burn_1 != -1)
+        {
+            GFX_Del(GFX_Halo_Burn_1);
+            GFX_Halo_Burn_1 = -1;
+        }
+        AI_CBDel(OBJ_Me(), 2, "SFX_Comete_SFX_Comete_comp");  // SFX_Comete_SFX_Comete_comp = 0x720046D6
+        AI_TrackChange(0, "SFX_Comete_SFX_Comete_dead");  // SFX_Comete_SFX_Comete_dead = 0x260033FD
+        return;
+    }
+    OBJ_CapaSet(0, 256 + 512);
+    return;
+}
+if (OBJ_CapaTest(256))
+{
+    OBJ_RotateLocalY(2.0 * TIME_GetDt());
+    if (GFX_Halo_Burn_1 == -1)
+    {
+        GFX_Halo_Burn_1 = GFX_Add(21);
+        GFX_FlagSet(GFX_Halo_Burn_1, 4, 1);
+        GFX_MaterialSet(GFX_Halo_Burn_1, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+        GFX_Seti(GFX_Halo_Burn_1, 21101, des_c_halo);
+        GFX_Setf(GFX_Halo_Burn_1, 21002, 2.0);
+        GFX_Seti(GFX_Halo_Burn_1, 21100, 4);
+        GFX_Seti(GFX_Halo_Burn_1, 21103, 2);
+        GFX_Seti(GFX_Halo_Burn_1, 21104, 3);
+    }
+    f_time_GFX_Particules = TIME_Get();
+}
+else
+{
+    if (GFX_Halo_Burn_1 != -1)
+    {
+        GFX_Del(GFX_Halo_Burn_1);
+        GFX_Halo_Burn_1 = -1;
+        if (des_i_autokill)
+        {
+            OBJ_Destroy();
+        }
+    }
+    else
+    {
+        return;
+    }
+}
+if (GFX_Halo_Burn_1 != -1)
+{
+    tf_rand = MATH_RandFloat(0, 1.0);
+    tf_coef = TIME_Get() - f_time_GFX_Particules;
+    tf_coef = 1.0 - tf_coef;
+    GFX_Setv(GFX_Halo_Burn_1, 21200, tv_pos);
+    GFX_Setf(GFX_Halo_Burn_1, 21000, 4.0 * tf_coef);
+    GFX_Setf(GFX_Halo_Burn_1, 21004, ((tf_rand * 30.0) + 30.0) * tf_coef);
+    GFX_Setf(GFX_Halo_Burn_1, 21006, ((tf_rand * 0.2) * 0.2) * tf_coef);
+    GFX_Setv(GFX_Halo_Burn_1, 21201, -OBJ_SightGet());
+}

@@ -1,0 +1,337 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_water_pos;
+vector tv_zdm_pied_pos;
+vector tv_stream;
+int ti_indice_gmat;
+int ti_paf_inerte;
+float tf_zdm_pied_size;
+float tf_coef;
+object to_sender;
+object to_main_actor;
+
+to_main_actor = AI_MainActorGet(0);
+if (OBJ_FlagsIdentityTest(4))
+{
+    v_last_speed = DYN_SpeedGetVector();
+}
+f_main_actor_dist = OBJ_SqrDist(AI_MainActorGet(0));
+if (!des_mode)
+{
+    tf_coef = TIME_Get() - f_time_start;
+    tf_coef = MATH_FloatMin(tf_coef, 1.0);
+    OBJ_ZoomSet(tf_coef);
+}
+if (!(OBJ_FlagsControlGet() & 131072))
+{
+    if (des_visuel == 1)
+    {
+        f_color_angle += 3.141593 * TIME_GetDt();  // gold's constant; pi rounded, not the nearest float
+        f_color_angle += 1 - (MATH_FloatMin(f_main_actor_dist, 1600) / 1600) * 6.283185 * TIME_GetDt();  // gold's constant; 2*pi rounded, not the nearest float
+        if (f_color_angle >= 6.283185)  // gold's 2*pi
+        {
+            f_color_angle -= 6.283185;  // gold's 2*pi
+        }
+    }
+    else
+    {
+        if (des_visuel == 2)
+        {
+            f_color_angle += 3.141593 * TIME_GetDt();  // gold's pi
+            if (f_color_angle >= 6.283185)  // gold's 2*pi
+            {
+                f_color_angle -= 6.283185;  // gold's 2*pi
+            }
+        }
+        else
+        {
+            f_color_angle += 3.141593 * TIME_GetDt();  // gold's pi
+            f_color_angle += 1 - (MATH_FloatMin(f_main_actor_dist, 1600) / 1600) * 18.849556 * TIME_GetDt();  // 6*pi; gold's constant is the nearest float here, unlike its 2*pi
+            if (f_color_angle >= 6.283185)  // gold's 2*pi
+            {
+                f_color_angle -= 6.283185;  // gold's 2*pi
+            }
+        }
+    }
+    f_color_sin_angle = MATH_Sin(f_color_angle);
+    f_color_sin_angle += 1;
+    f_color_sin_angle /= 2;
+}
+if (i_current_mode != 2)
+{
+    if (des_mode == 1 && f_main_actor_dist < @"GST_Global.gao" f_dist_mine)  // GST_Global.gao = 0x710047BC
+    {
+        @"GST_Global.gao" f_dist_mine = f_main_actor_dist;  // GST_Global.gao = 0x710047BC
+    }
+    m_msg = MSG_Get();
+    while (m_msg.msg_id)
+    {
+        if (m_msg.msg_id == 37)
+        {
+            ti_paf_inerte = m_msg.msg_int1 & 7;
+            to_sender = m_msg.msg_sender;
+            if (@to_sender AI_IsModel("<0x72000682>"))
+            {
+                if (des_seb_mode)
+                {
+                    ti_paf_inerte = -1;
+                }
+                else
+                {
+                    i_flag_reaction_en_chaine = 1;
+                }
+            }
+            if (des_visuel == 2 && (@to_sender AI_IsModel("<0x49020714>") && @to_sender OBJ_CapaTest(4)))
+            {
+                ti_paf_inerte = -1;
+            }
+            if (ti_paf_inerte > des_paf_resitance)
+            {
+                if (m_msg.msg_float1 >= 1000.0)
+                {
+                    i_flag_paf_send = 1;
+                    OBJ_FlagInvisibleSet(1);
+                }
+                if (des_mine_infinie)
+                {
+                    AI_Execute("torpille_tor_exec_send_paf");  // torpille_tor_exec_send_paf = 0x72001202
+                }
+                if (!des_mine_infinie || (des_mine_infinie == 2 && to_sender != AI_MainActorGet(0)))
+                {
+                    if (i_flag_mode_mer)
+                    {
+                        i_flag_mode_mer = 0;
+                        AI_CBDel(o_me, 2, "torpille_tor_mode_mer");  // torpille_tor_mode_mer = 0x72000680
+                    }
+                    if (i_flag_mode_air)
+                    {
+                        i_flag_mode_air = 0;
+                        AI_CBDel(o_me, 2, "torpille_tor_mode_air");  // torpille_tor_mode_air = 0x72000722
+                    }
+                    if (!i_flag_mode_explosion)
+                    {
+                        i_flag_mode_explosion = 1;
+                        AI_CBAdd(o_me, 2, "torpille_tor_mode_explosion");  // torpille_tor_mode_explosion = 0x7200069B
+                        returntrack;
+                    }
+                }
+            }
+        }
+        m_msg = MSG_Get();
+    }
+}
+else
+{
+    if (!i_flag_mode_explosion)
+    {
+        if (des_mode || des_i_force_suicide)
+        {
+            OBJ_FlagInvisibleSet(1);
+            TIME_Wait(0.5);
+            OBJ_Destroy();
+        }
+        else
+        {
+            TIME_Wait(5.0);
+            meta (OBJ_SqrDist("_PJ_Aircraft.gao") < 225)  // _PJ_Aircraft.gao = 0x7100BBDC
+            {
+            }
+            OBJ_Reinit(1);
+            OBJ_ZoomSet(0.0);
+        }
+    }
+    return;
+}
+if (!des_mode && des_mine_mode && f_water_Z != -100000000000000.0)
+{
+    if (to_main_actor == "_PJ_Aircraft.gao" && f_main_actor_dist < des_f_min_attraction * des_f_min_attraction)  // _PJ_Aircraft.gao = 0x7100BBDC
+    {
+        tv_stream = OBJ_PosGet() - @"_PJ_Aircraft.gao" OBJ_PosGet();  // _PJ_Aircraft.gao = 0x7100BBDC
+        tf_coef = MATH_VecNorm(tv_stream);
+        tv_stream /= tf_coef;
+        tf_coef = 1 - (tf_coef / des_f_min_attraction);
+        if (@"_PJ_Aircraft.gao" OBJ_FlagsIdentityTest(4))  // _PJ_Aircraft.gao = 0x7100BBDC
+        {
+            @"_PJ_Aircraft.gao" DYN_StreamSet(@"_PJ_Aircraft.gao" DYN_StreamVectorGet() + (tv_stream * (tf_coef * des_f_stream_force)));  // _PJ_Aircraft.gao = 0x7100BBDC
+        }
+    }
+    if (f_main_actor_dist < 1600.0)
+    {
+        if (i_sound_loop == -1)
+        {
+            i_sound_loop = SND_Request(0, 402653184);
+            SND_PlayLooped(i_sound_loop);
+            SND_FreqSet(i_sound_loop, SND_FreqGet(i_sound_loop) * f_sound_freq_coef);
+        }
+    }
+    else
+    {
+        if (i_sound_loop != -1)
+        {
+            SND_Destroy(i_sound_loop);
+            i_sound_loop = -1;
+        }
+    }
+    if (f_main_actor_dist < 640)
+    {
+        if (i_sound_loop_bis == -1)
+        {
+            i_sound_loop_bis = SND_Request(1, 402653184);
+            SND_PlayLooped(i_sound_loop_bis);
+            SND_FreqSet(i_sound_loop_bis, SND_FreqGet(i_sound_loop_bis) * f_sound_freq_coef);
+            if (halo == -1)
+            {
+                halo = GFX_Add(21);
+                GFX_FlagSet(halo, 4, 1);
+                GFX_MaterialSet(halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+                GFX_Setf(halo, 21002, 2);
+                GFX_Seti(halo, 21103, 1);
+                GFX_Seti(halo, 21101, 255);
+                halo_size = 0;
+            }
+        }
+        tf_coef = OBJ_ZoomGet();
+        halo_size = MATH_AbsFloat(tf_coef * 7.5 * f_color_sin_angle) + 1;
+        GFX_Setf(halo, 21000, halo_size);
+        GFX_Setv(halo, 21200, OBJ_PosGet() + cvector(0.0, 0.0, 2.5 * tf_coef));
+    }
+    else
+    {
+        if (i_sound_loop_bis != -1)
+        {
+            SND_Destroy(i_sound_loop_bis);
+            i_sound_loop_bis = -1;
+        }
+        if (halo != -1)
+        {
+            halo_size = MATH_FloatBlend(halo_size, 0, 12.0 * TIME_GetDt());
+            GFX_Setf(halo, 21000, halo_size);
+            GFX_Setv(halo, 21200, OBJ_PosGet() + cvector(0, 0, 2.5));
+            if (halo_size < 0.001)
+            {
+                GFX_Del(halo);
+                halo = -1;
+            }
+        }
+    }
+    returntrack;
+}
+if (des_mode == 2)
+{
+    DYN_SpeedSetVector(cvector(0, 0, 0));
+    returntrack;
+}
+if (f_main_actor_dist < 22500)
+{
+    if (i_sound_loop == -1)
+    {
+        i_sound_loop = SND_Request(0, 402653184);
+        SND_PlayLooped(i_sound_loop);
+        SND_FreqSet(i_sound_loop, SND_FreqGet(i_sound_loop) * f_sound_freq_coef);
+    }
+}
+else
+{
+    if (i_sound_loop != -1)
+    {
+        SND_Destroy(i_sound_loop);
+        i_sound_loop = -1;
+    }
+}
+tv_zdm_pied_pos = COL_ZonePosGet(0);
+tf_zdm_pied_size = COL_ZoneSizeGet(0);
+tv_water_pos = WTR_GetDif(OBJ_PosGet());
+if (OBJ_PosGet().z > tv_water_pos.z)
+{
+    ti_indice_gmat = COL_GMatReportGet(16);
+    if (ti_indice_gmat != -1)
+    {
+        tv_water_pos = COL_CollidedPointGet(0x80000000 + ti_indice_gmat);
+    }
+}
+else
+{
+    i_flag_real_water = 1;
+    ti_indice_gmat = 1;
+}
+if (f_water_Z == -100000000000000.0 || des_water_type)  // float inf
+{
+    if (ti_indice_gmat != -1)
+    {
+        f_water_Z = tv_water_pos.z;
+        f_last_valid_water_Z = f_water_Z;
+        i_flag_in_water = 1;
+        i_flag_engine_on = 1;
+        if (!des_mode)
+        {
+            COL_ColSetActivationSet(0, 1);
+            if (des_mine_mode)
+            {
+                DYN_GravitySet(cvector(0, 0, 0));
+            }
+            if (i_flag_mode_air)
+            {
+                i_flag_mode_air = 0;
+                AI_CBDel(o_me, 2, "torpille_tor_mode_air");  // torpille_tor_mode_air = 0x72000722
+            }
+            if (!i_flag_mode_mer)
+            {
+                i_flag_mode_mer = 1;
+                AI_CBAdd(o_me, 2, "torpille_tor_mode_mer");  // torpille_tor_mode_mer = 0x72000680
+            }
+        }
+    }
+    else
+    {
+        if (tv_zdm_pied_pos.z >= f_water_Z - tf_zdm_pied_size)
+        {
+            i_flag_in_water = 0;
+            f_water_Z = -100000000000000.0;
+        }
+        else
+        {
+            i_flag_in_water = 1;
+        }
+    }
+}
+if (i_flag_in_water)
+{
+    v_water_force = cvector(0, 0, f_water_Z - OBJ_PosGet().z * des_f_archimede);
+    DYN_FrictionVectorSet(des_v_water_friction);
+    if (!i_flag_mode_explosion)
+    {
+        if (i_flag_mode_air)
+        {
+            i_flag_mode_air = 0;
+            AI_CBDel(o_me, 2, "torpille_tor_mode_air");  // torpille_tor_mode_air = 0x72000722
+        }
+        if (!i_flag_mode_mer)
+        {
+            i_flag_mode_mer = 1;
+            AI_CBAdd(o_me, 2, "torpille_tor_mode_mer");  // torpille_tor_mode_mer = 0x72000680
+        }
+    }
+}
+else
+{
+    if (des_mode)
+    {
+        v_water_force = cvector(0, 0, 0);
+        DYN_FrictionVectorSet(des_v_air_friction);
+        if (!i_flag_mode_explosion)
+        {
+            if (i_flag_mode_mer)
+            {
+                i_flag_mode_mer = 0;
+                AI_CBDel(o_me, 2, "torpille_tor_mode_mer");  // torpille_tor_mode_mer = 0x72000680
+            }
+            if (!i_flag_mode_air)
+            {
+                i_flag_mode_air = 1;
+                AI_CBAdd(o_me, 2, "torpille_tor_mode_air");  // torpille_tor_mode_air = 0x72000722
+            }
+        }
+    }
+}

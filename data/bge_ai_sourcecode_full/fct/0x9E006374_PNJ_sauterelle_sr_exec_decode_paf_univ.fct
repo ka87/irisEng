@@ -1,0 +1,63 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_paf;
+object to_sender;
+vector tv_force_recul;
+
+i_paf_type = t_mes.msg_int1;
+ti_paf = i_paf_type & 7;
+if (ti_paf > 2)
+{
+    to_sender = t_mes.msg_sender;
+    o_dernier_paf = to_sender;
+    f_paf_time_dernier = TIME_Get();
+    if (i_paf_type & 1073741824)
+    {
+        if (i_mode == 4 || i_mode == 3)
+        {
+            DYN_TractionSet(cvector(0, 0, 0));
+            DYN_FrictionVectorSet(cvector(7.5, 7.5, 1));
+            f_saut_time_last = TIME_Get() + 1.0;
+            f_time_last_attaque = TIME_Get() + 1.0;
+            f_yoyo_sin = 0;
+            f_yoyo_amplitude = 0.2;
+        }
+        return;
+    }
+    i_paf_nb_coup += t_mes.msg_float1 / 20;
+    v_paf_sens_coup = t_mes.msg_vec1;
+    v_paf_sens_coup.z = 0;
+    if (!MATH_VecNullEpsilon(v_paf_sens_coup))
+    {
+        MATH_VecSetNormalize(v_paf_sens_coup);
+    }
+    else
+    {
+        v_paf_sens_coup = OBJ_SightGet();
+    }
+    tv_force_recul = v_paf_sens_coup;
+    if (i_paf_type & 0x80000000)
+    {
+        MATH_VecSetNorm(tv_force_recul, 0.5 * 5.0);
+    }
+    else
+    {
+        MATH_VecSetNorm(tv_force_recul, 1.8 * 5.0);
+    }
+    DYN_SpeedSetVector(tv_force_recul);
+    DYN_FrictionVectorSet(cvector(7.5, 7.5, 1));
+    DYN_TractionSet(cvector(0, 0, 0));
+    v_paf_sens_coup = -v_paf_sens_coup;
+    SND_RequestPlay(3, -1);
+    if (i_paf_nb_coup < i_nb_coup_max)
+    {
+        AI_TrackChange(2, "PNJ_sauterelle_sr_mode_paf");  // PNJ_sauterelle_sr_mode_paf = 0x9E006375
+    }
+    else
+    {
+        DYN_SpeedSetVector(DYN_SpeedGetVector() + cvector(0, 0, 10));
+        AI_TrackChange(2, "PNJ_sauterelle_sr_mort");  // PNJ_sauterelle_sr_mort = 0x9E00639C
+    }
+}

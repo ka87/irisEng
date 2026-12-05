@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float f_snd_loopmort_dist = 2000.0;
+float f_snd_loop_dist = 600.0;
+int des_gentil = 1;
+int des_SF_activation = 3682;
+int des_num_modules = 8;
+object des_acteur_texte = "TXT_Contextuel.gao";  // TXT_Contextuel.gao = 0x72006134
+object o_center = "Arene_Combat_Vaisseau_Center.gao";  // Arene_Combat_Vaisseau_Center.gao = 0x26004CA4
+object des_o_laser = "DUP_Ent_laser_Hyllien.gao";  // DUP_Ent_laser_Hyllien.gao = 0x870011D7

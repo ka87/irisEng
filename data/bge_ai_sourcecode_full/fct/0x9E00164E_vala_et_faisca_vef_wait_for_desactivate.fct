@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (TIME_Elapsed(f_time, des_f_time_on))
+{
+    @des_o_transfert_PafUniv OBJ_CapaSet(0, 256);
+    AI_TrackCurChange("vala_et_faisca_vef_wait");  // vala_et_faisca_vef_wait = 0x9E0015FE
+}

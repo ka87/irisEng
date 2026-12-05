@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object des_o_followed_actor = 1;  // flags 0x6320
+float f_dist_enterprise = 160.0;  // flags 0x6578
+float f_coef_translation_speed = 30.0;

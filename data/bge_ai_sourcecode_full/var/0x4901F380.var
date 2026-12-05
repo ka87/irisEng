@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 46 model variable(s)
+
+int des_i_MapNb = 4;
+int ai_CompState[12] = (29201, 17, 17, 17, 17, 17, 17, 17, 553489, 17, 684561, 17);
+int des_ai_AnimalEtage[80] = (1, 1, 1, 1, 2, 2, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_SFPiece = 1315;
+int des_ai_PieceState[64] = (0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_ai_AnimalState[80] = (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_NbConsole = 4;
+int des_i_NbAnimals = 22;
+int des_i_CanPane = 1;
+vector des_v_Pos = cvector(-2.1, 20.0, -4.0000005);
+int des_ai_Note[32] = (3, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+vector des_av_AnimalPos[80] = (cvector(-41.0, 5.44, 4.64), cvector(-52.810005, -9.839999, 9.47), cvector(-21.97, 17.27, 4.64), cvector(-20.14, 23.14, 4.59), cvector(-29.03, 20.2, 9.43), cvector(8.65, 13.38, 8.7), cvector(-63.56, 75.69, 0.21), cvector(-32.84, 99.12, 6.93), cvector(5.2, 44.42, 8.55), cvector(17.04, 91.0, 3.12), cvector(-76.64, 72.19, 5.61), cvector(-53.68998, 71.369934, 13.620002), cvector(3.55, 91.54, 5.98), cvector(0.76, 81.39, 10.96), cvector(-43.18, 45.51, 763.3), cvector(-84.2, 54.39, 763.31), cvector(-68.0, 55.8, 76439.0), cvector(-53.0, 58.3, 767.74), cvector(-72.0, 123.9, 4.52), cvector(-60.100063, 131.00005, 7.0), cvector(-62.90001, 139.59998, 1.5), cvector(-113.0, 176.8, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));
+int i_Edit_CurPage = 1;
+int des_ai_PieceData[64] = (1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+vector v_exec_3DPos = cvector(-27.711056, 26.592197, 8.546017);
+int des_i_FlechePiece[32] = (23, 25, 2, 2, 9, 15, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_NbNotes = 3;
+float des_f_Beta = 1.570796012878418;
+int des_i_NbEtages = 3;
+object des_ao_Etage[8] = ("Carte_Ilot_3D_Partie01_Inf.gao", "Carte_Ilot_3D_Partie01.gao", "Carte_Ilot_3D_Partie01_Sup.gao", nobody, nobody, nobody, nobody, nobody);  // Carte_Ilot_3D_Partie01_Inf.gao = 0x8F0052E6; Carte_Ilot_3D_Partie01.gao = 0x8F00385E; Carte_Ilot_3D_Partie01_Sup.gao = 0x8F0052E4
+int des_i_FlecheGroup[32] = (30, 31, 30, 31, 33, 32, 30, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_SpotIndex = 4;
+vector des_av_ConsolePos[10] = (cvector(-33.29999, 9.299986, 1.0), cvector(-66.699974, 76.59999, 1.0), cvector(-62.299976, 75.49999, 1.0), cvector(-43.700005, 121.39998, 1.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));
+float des_f_Zoom = 0.06499999761581421;
+float f_ZoomMaxX = 5095.0;
+int des_i_FlecheEtage[32] = (0, 0, 1, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int des_i_NbPieces = 25;
+vector des_av_MapOffset[16] = (cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, -7.5), cvector(0.0, 0.0, 750.6339), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));
+float f_ZoomMinX = 5065.0;
+int i_exec_State = -2112956908;
+int des_i_NbFleches = 8;
+float f_ZoomScale = 1.0;
+float f_ZoomMaxZ = 7.0;
+float f_ZoomMinZ = -16.0;
+int i_Edit_Page2_CurLine = 2;
+int des_i_CarteNum = 5;
+int des_i_DefaultEtage = 1;
+int des_ai_MapIndex[16] = (130, 131, 132, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+object des_o_Spot = "Carte_Ilot_3D_WPSpot.gao";  // Carte_Ilot_3D_WPSpot.gao = 0x4901F384
+int des_ai_Animal[80] = (46, 14, 8, 9, 43, 38, 56, 4, 33, 35, 17, 34, 5, 16, 13, 20, 22, 50, 21, 12, 5, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+vector des_av_NotePos[32] = (cvector(-43.59999, 18.999998, 1.0), cvector(-102.20001, 168.09996, 1.0), cvector(-19.1, 83.2, 1.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0), cvector(0.0, 0.0, 0.0));
+int des_ai_AnimalMap[80] = (0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_Edit_Page1_CurLine = 6;
+int des_i_EtageInInv = 2;
+int des_ai_AnimalSF[80] = (2138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2645, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float des_f_Alpha = -1.570796012878418;

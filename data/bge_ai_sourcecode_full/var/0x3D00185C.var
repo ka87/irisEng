@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+object des_o_objdup = "LD_Meteor@58e115c.gao";  // LD_Meteor@58e115c.gao = 0x3D0096BC
+network des_o_net = "waylink_NET_meteor01.gao";  // flags 0x0766; waylink_NET_meteor01.gao = 0x3D001868
+color des_c_colpag1 = 0x0015156E;
+color des_c_colpagmin1 = 0x00090930;  // flags 0x0766
+int des_i_sf = 2681;
+object o_next_wp = "NET_meteor02.gao";  // flags 0x0766; NET_meteor02.gao = 0x3D001866
+object des_o_photo = "WP_AnimalPhoto.gao";  // WP_AnimalPhoto.gao = 0x3D001883
+color des_c_colpag = 0x00606024;  // flags 0x0766
+object des_o_lock = "WP_LockBaleine.gao";  // WP_LockBaleine.gao = 0x3D0051C6
+color des_c_colpagmin = 0x0021210C;  // flags 0x0765
+object des_o_pag_fin = "PAG_Libre.gao";  // PAG_Libre.gao = 0x3D001884
+object des_o_pag = "PAG_Bestiole.gao";  // flags 0x0766; PAG_Bestiole.gao = 0x3D00187B
+object o_morceaux[5] = ("LD_Morceau1.gao", "LD_Morceau2.gao", nobody, nobody, nobody);  // LD_Morceau1.gao = 0x3D001887; LD_Morceau2.gao = 0x3D001888
+object des_o_obj = "LD_Meteor.gao";  // LD_Meteor.gao = 0x3D00184C

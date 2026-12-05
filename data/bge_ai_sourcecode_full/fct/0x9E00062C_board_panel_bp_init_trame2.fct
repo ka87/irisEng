@@ -1,0 +1,52 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+Gen_Show = 1;
+Gen_OldShow = 1;
+i_CompActor_ID = -1;
+local_int_4 = -1;
+for (local_int_0 = 0; local_int_0 < 8; local_int_0++)
+{
+    if (!@"INV_manager.gao" ao_GameText[local_int_0])  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_4 = local_int_0;
+        break;
+    }
+    if (@"INV_manager.gao" ao_GameText[local_int_0] == OBJ_Me())  // INV_manager.gao = 0x4900FDB4
+    {
+        local_int_4 = local_int_0;
+        break;
+    }
+}
+if (local_int_4 != -1)
+{
+    @"INV_manager.gao" ao_GameText[local_int_4] = OBJ_Me();  // INV_manager.gao = 0x4900FDB4
+}
+GFX_AddSorted(17, 25);
+GFX_FlagSet(25, 0, 1);
+GFX_FlagSet(25, 2, 1);
+AI_Execute("board_panel_bp_boutonces_init");  // board_panel_bp_boutonces_init = 0x4900F65D
+AI_Execute("board_panel_bp_exec_joje_set");  // board_panel_bp_exec_joje_set = 0x9E002FF7
+AI_TrackChange(0, "board_panel_bp_exec_reflex");  // board_panel_bp_exec_reflex = 0x9E000037
+AI_TrackChange(1, "board_panel_bp_dialogue_check");  // board_panel_bp_dialogue_check = 0x9E0006C5
+if (i_MainActor_ID == 8)
+{
+    AI_TrackCurChange("board_panel_bp_mode_normal");  // board_panel_bp_mode_normal = 0x6C00AD9C
+}
+else
+{
+    if (i_MainActor_ID == 10)
+    {
+        AI_TrackCurChange("board_panel_bp_mode_aircraft");  // board_panel_bp_mode_aircraft = 0x9E003D74
+    }
+    else
+    {
+        if (i_MainActor_ID == 9)
+        {
+            AI_TrackCurChange("board_panel_bp_mode_enterprise");  // board_panel_bp_mode_enterprise = 0x9E0014FB
+        }
+    }
+}
+AI_TrackChange(3, "board_panel_bp_exec_select_button_mode_test");  // board_panel_bp_exec_select_button_mode_test = 0x6C00AD90
+AI_TrackChange(4, "board_panel_bp_exec_clear");  // board_panel_bp_exec_clear = 0x6C00ADA3

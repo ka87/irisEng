@@ -1,0 +1,49 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (GFX_Halo_1 != -1)
+{
+    GFX_Del(GFX_Halo_1);
+    GFX_Halo_1 = -1;
+}
+if (GFX_Halo_2 != -1)
+{
+    GFX_Del(GFX_Halo_2);
+    GFX_Halo_2 = -1;
+}
+if (GFX_Halo_3 != -1)
+{
+    GFX_Del(GFX_Halo_3);
+    GFX_Halo_3 = -1;
+}
+if (GFX_Halo_4 != -1)
+{
+    GFX_Del(GFX_Halo_4);
+    GFX_Halo_4 = -1;
+}
+if (GFX_Halo_5 != -1)
+{
+    GFX_Del(GFX_Halo_5);
+    GFX_Halo_5 = -1;
+}
+if (GFX_Halo_6 != -1)
+{
+    GFX_Del(GFX_Halo_6);
+    GFX_Halo_6 = -1;
+}
+if (GFX_Lightning_1 != -1)
+{
+    GFX_Del(GFX_Lightning_1);
+    GFX_Lightning_1 = -1;
+}
+if (GFX_Lightning_2 != -1)
+{
+    GFX_Del(GFX_Lightning_2);
+    GFX_Lightning_2 = -1;
+}
+if (GFX_Lightning_3 != -1)
+{
+    GFX_Del(GFX_Lightning_3);
+    GFX_Lightning_3 = -1;
+}

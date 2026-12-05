@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_centre_hyllis;
+vector tv_centre_sellen;
+vector tv_axis;
+vector tv_projection_pos;
+vector tv_speed;
+float tf_dist;
+float tf_beluga_dist;
+float tf_dist_limit;
+
+tv_centre_hyllis = @des_hyllis OBJ_PosGet();
+tv_centre_sellen = @des_sellen OBJ_PosGet();
+tv_axis = tv_centre_sellen - tv_centre_hyllis;
+tf_dist = MATH_VecNorm(tv_axis);
+tv_axis /= tf_dist;
+tf_beluga_dist = MATH_VecDotProduct(@o_enterprise OBJ_PosGet() - tv_centre_hyllis, tv_axis);
+if (tf_beluga_dist < 0.0)
+{
+    tv_projection_pos = tv_centre_hyllis;
+    tf_dist_limit = des_hyllis_rayon;
+}
+else
+{
+    if (tf_beluga_dist > tf_dist)
+    {
+        tv_projection_pos = tv_centre_sellen;
+        tf_dist_limit = des_sellen_rayon;
+    }
+    else
+    {
+        tv_projection_pos = tv_centre_hyllis;
+        tv_projection_pos += tf_beluga_dist * tv_axis;
+        tf_dist_limit = MATH_FloatBlend(des_hyllis_rayon, des_sellen_rayon, tf_beluga_dist / tf_dist);
+    }
+}
+tv_axis = @o_enterprise OBJ_PosGet() - tv_projection_pos;
+tf_dist = MATH_VecNorm(tv_axis);
+if (tf_dist > tf_dist_limit)
+{
+    tv_axis /= tf_dist;
+    tv_speed = @o_enterprise DYN_SpeedGetVector();
+    tv_speed -= MATH_FloatMax(MATH_VecDotProduct(tv_speed, tv_axis), 0.0) * tv_axis;
+    @o_enterprise DYN_SpeedSetVector(tv_speed);
+}

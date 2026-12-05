@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int des_num_particules = 50;
+color des_color_1 = 0xFF33E7DD;  // flags 0x3F80
+color des_color_2 = 0xFF33E7DD;
+float des_size_min = 0.10000000149011612;
+float des_Z_sol = -2.0;  // flags 0xBC6D
+float des_size_max = 0.20000000298023224;
+float des_X = 1.0;
+float des_Y = 1.0;
+float des_speed_min = 5.0;
+float des_speed_max = 15.0;
+object des_o_BV = "DEC_06_18_toitXP1_00_vitreBV.gao";  // DEC_06_18_toitXP1_00_vitreBV.gao = 0xC1011676

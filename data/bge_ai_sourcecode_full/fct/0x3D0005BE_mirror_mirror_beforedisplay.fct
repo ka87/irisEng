@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_const_gao && !des_o_const_gao1)
+{
+    return;
+}
+if (OBJ_CapaTest(256))
+{
+    MAT_ConstantSet(des_c_const_allum, 1644176073);
+    MAT_ConstantSet(des_c_const_allum, 1644175746);
+}
+else
+{
+    MAT_ConstantSet(des_c_const_base, 1644176073);
+    MAT_ConstantSet(des_c_const_base, 1644175746);
+}

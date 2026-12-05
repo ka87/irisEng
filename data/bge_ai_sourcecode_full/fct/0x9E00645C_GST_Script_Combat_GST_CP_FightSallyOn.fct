@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@"_PJ_Sally.gao" i_Fight_dymmy = 1;  // _PJ_Sally.gao = 0x71003F5A
+if (Scr_ConditionParam[Scr_Condition_Indice][0] == 6)
+{
+    if (@o_ZONE_Fight COL_BV_PivotCollide("_PJ_Sally.gao") == 0)  // _PJ_Sally.gao = 0x71003F5A
+    {
+        OBJ_Reinit(1);
+    }
+}

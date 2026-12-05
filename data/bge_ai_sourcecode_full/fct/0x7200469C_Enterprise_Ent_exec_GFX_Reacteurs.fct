@@ -1,0 +1,174 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_flag_tuyere_ON;
+float tf_coef;
+vector tv_pos;
+object to_obj;
+
+to_obj = ANI_CanalObjectGet(11);
+tv_pos = @to_obj OBJ_PosGet();
+ti_flag_tuyere_ON = 0;
+tf_coef = 0.0;
+if (OBJ_CapaTest(16))
+{
+    if (GFX_Halo_G != -1)
+    {
+        if (i_current_mode == 2)
+        {
+            f_Z_ground = WTR_GetDif(tv_pos).z;
+        }
+        tf_coef = tv_pos.z - f_Z_ground;
+        tf_coef -= 0.3;
+        if (tf_coef > 0.0 && tf_coef < 10.0)
+        {
+            ti_flag_tuyere_ON = 1;
+        }
+    }
+}
+if (ti_flag_tuyere_ON)
+{
+    tf_coef /= 10;
+    if (GFX_Part_Mot_G == -1)
+    {
+        GFX_Part_Mot_G = GFX_Add(13);
+        GFX_Seti(GFX_Part_Mot_G, 13100, 400);
+        GFX_Seti(GFX_Part_Mot_G, 13106, 10000000);
+        GFX_MaterialSet(GFX_Part_Mot_G, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Part_Mot_G, 13101, 8);
+        GFX_Seti(GFX_Part_Mot_G, 13110, 9);
+        GFX_Seti(GFX_Part_Mot_G, 13111, 10);
+        GFX_Seti(GFX_Part_Mot_G, 13112, 8);
+        GFX_Setf(GFX_Part_Mot_G, 13000, 0.2);
+        GFX_Setf(GFX_Part_Mot_G, 13001, 0.4);
+        GFX_Setf(GFX_Part_Mot_G, 13002, 0.01);
+        GFX_Setf(GFX_Part_Mot_G, 13003, 0.15);
+        GFX_Setf(GFX_Part_Mot_G, 13004, 0.75);
+        GFX_Setf(GFX_Part_Mot_G, 13007, 5);
+        GFX_Seti(GFX_Part_Mot_G, 13103, 0xFF000000);
+        GFX_Seti(GFX_Part_Mot_G, 13104, c_GFX_Reacteurs);
+        GFX_Seti(GFX_Part_Mot_G, 13105, 0);
+        GFX_Seti(GFX_Part_Mot_G, 13107, 0);
+        GFX_Setf(GFX_Part_Mot_G, 13005, 0.25);
+        GFX_Setf(GFX_Part_Mot_G, 13006, 0.75);
+        GFX_Setv(GFX_Part_Mot_G, 13201, cvector(-1, -1, 0));
+        GFX_Setv(GFX_Part_Mot_G, 13202, cvector(1, 1, 0));
+        GFX_Setv(GFX_Part_Mot_G, 13203, cvector(0.05, 0.05, 0.05));
+        GFX_Setv(GFX_Part_Mot_G, 13204, cvector(0, 0, 0));
+        GFX_Setv(GFX_Part_Mot_G, 13205, cvector(0, 0, 0));
+        GFX_Setv(GFX_Part_Mot_G, 13206, cvector(0, 0, 0));
+        GFX_FlagSet(GFX_Part_Mot_G, 0, 1);
+        GFX_FlagSet(GFX_Part_Mot_G, 2, 1);
+        GFX_Setf(GFX_Part_Mot_G, 13012, 0.75);
+        f_gen_rate_mot_G = 0;
+    }
+    if (f_gen_rate_mot_G)
+    {
+        GFX_Setf(GFX_Part_Mot_G, 13008, f_gen_rate_mot_G);
+    }
+    else
+    {
+        GFX_Setf(GFX_Part_Mot_G, 13008, 0.002 + (tf_coef * 0.008));
+    }
+    GFX_Setf(GFX_Part_Mot_G, 13009, 5 - (tf_coef * 3));
+    GFX_Setf(GFX_Part_Mot_G, 13010, 15 - (tf_coef * 10));
+    tv_pos.z = f_Z_ground + 0.1;
+    GFX_Setv(GFX_Part_Mot_G, 13200, tv_pos);
+    f_time_GFX_Mot_G = TIME_Get();
+}
+else
+{
+    if (GFX_Part_Mot_G != -1)
+    {
+        f_gen_rate_mot_G = 1000;
+        GFX_Setf(GFX_Part_Mot_G, 13008, f_gen_rate_mot_G);
+        if (TIME_Elapsed(f_time_GFX_Mot_G, 1))
+        {
+            GFX_Del(GFX_Part_Mot_G);
+            GFX_Part_Mot_G = -1;
+        }
+    }
+}
+to_obj = ANI_CanalObjectGet(12);
+tv_pos = @to_obj OBJ_PosGet();
+ti_flag_tuyere_ON = 0;
+if (OBJ_CapaTest(16))
+{
+    if (GFX_Halo_D != -1)
+    {
+        if (i_current_mode == 2)
+        {
+            f_Z_ground = WTR_GetDif(tv_pos).z;
+        }
+        tf_coef = tv_pos.z - f_Z_ground;
+        tf_coef -= 0.3;
+        if (tf_coef > 0 && tf_coef < 10)
+        {
+            ti_flag_tuyere_ON = 1;
+        }
+    }
+}
+if (ti_flag_tuyere_ON)
+{
+    tf_coef /= 10;
+    if (GFX_Part_Mot_D == -1)
+    {
+        GFX_Part_Mot_D = GFX_Add(13);
+        GFX_Seti(GFX_Part_Mot_D, 13100, 400);
+        GFX_Seti(GFX_Part_Mot_D, 13106, 10000000);
+        GFX_MaterialSet(GFX_Part_Mot_D, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Part_Mot_D, 13101, 8);
+        GFX_Seti(GFX_Part_Mot_D, 13110, 9);
+        GFX_Seti(GFX_Part_Mot_D, 13111, 10);
+        GFX_Seti(GFX_Part_Mot_D, 13112, 8);
+        GFX_Setf(GFX_Part_Mot_D, 13000, 0.2);
+        GFX_Setf(GFX_Part_Mot_D, 13001, 0.4);
+        GFX_Setf(GFX_Part_Mot_D, 13002, 0.01);
+        GFX_Setf(GFX_Part_Mot_D, 13003, 0.15);
+        GFX_Setf(GFX_Part_Mot_D, 13004, 0.75);
+        GFX_Setf(GFX_Part_Mot_D, 13007, 5);
+        GFX_Seti(GFX_Part_Mot_D, 13103, 0xFF000000);
+        GFX_Seti(GFX_Part_Mot_D, 13104, c_GFX_Reacteurs);
+        GFX_Seti(GFX_Part_Mot_D, 13105, 0);
+        GFX_Seti(GFX_Part_Mot_D, 13107, 0);
+        GFX_Setf(GFX_Part_Mot_D, 13005, 0.25);
+        GFX_Setf(GFX_Part_Mot_D, 13006, 0.75);
+        GFX_Setv(GFX_Part_Mot_D, 13201, cvector(-1, -1, 0));
+        GFX_Setv(GFX_Part_Mot_D, 13202, cvector(1, 1, 0));
+        GFX_Setv(GFX_Part_Mot_D, 13203, cvector(0.05, 0.05, 0.05));
+        GFX_Setv(GFX_Part_Mot_D, 13204, cvector(0, 0, 0));
+        GFX_Setv(GFX_Part_Mot_D, 13205, cvector(0, 0, 0));
+        GFX_Setv(GFX_Part_Mot_D, 13206, cvector(0, 0, 0));
+        GFX_FlagSet(GFX_Part_Mot_D, 0, 1);
+        GFX_FlagSet(GFX_Part_Mot_D, 2, 1);
+        GFX_Setf(GFX_Part_Mot_G, 13012, 0.75);  // gold's own operand: the G emitter, not the D one
+        f_gen_rate_mot_D = 0;
+    }
+    if (f_gen_rate_mot_D)
+    {
+        GFX_Setf(GFX_Part_Mot_D, 13008, f_gen_rate_mot_D);
+    }
+    else
+    {
+        GFX_Setf(GFX_Part_Mot_D, 13008, 0.002 + (tf_coef * 0.008));
+    }
+    GFX_Setf(GFX_Part_Mot_D, 13009, 5 - (tf_coef * 3));
+    GFX_Setf(GFX_Part_Mot_D, 13010, 15 - (tf_coef * 10));
+    tv_pos.z = f_Z_ground + 0.1;
+    GFX_Setv(GFX_Part_Mot_D, 13200, tv_pos);
+    f_time_GFX_Mot_D = TIME_Get();
+}
+else
+{
+    if (GFX_Part_Mot_D != -1)
+    {
+        f_gen_rate_mot_D = 1000;
+        GFX_Setf(GFX_Part_Mot_D, 13008, f_gen_rate_mot_D);
+        if (TIME_Elapsed(f_time_GFX_Mot_D, 1))
+        {
+            GFX_Del(GFX_Part_Mot_D);
+            GFX_Part_Mot_D = -1;
+        }
+    }
+}

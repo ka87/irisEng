@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+float des_f_focale = 1.600000023841858;  // flags 0x7275
+vector des_v_sight = cvector(0.0, 0.0, 1.5);  // flags 0x6961
+int des_i_mode = 1;  // flags 0x5F69
+saveal reinit int des_i_cut_always = 1;  // flags 0x0072
+float des_f_inertie_tgt = 50.0;

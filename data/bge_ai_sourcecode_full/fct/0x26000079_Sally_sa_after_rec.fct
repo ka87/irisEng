@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!@"_PJ_Camera.gao" o_gencam_mario && i_jump_cam_cut)  // _PJ_Camera.gao = 0x71003F56
+{
+    if (@"_PJ_Camera.gao" current_camera_mode != 3)  // _PJ_Camera.gao = 0x71003F56
+    {
+        i_jump_cam_cut = 0;
+        @"_PJ_Camera_Derriere.gao" v_use_sight = v_grabwall_sight;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+        @"_PJ_Camera_Derriere.gao" i_sim_click = 1;  // _PJ_Camera_Derriere.gao = 0x5E005FA2
+        @"_PJ_CameraNew.gao" v_request_cut_axis = -v_grabwall_sight;  // _PJ_CameraNew.gao = 0x3D002FBA
+    }
+}
+v_pos_after_recal_old = v_pos_after_recal;
+v_pos_after_recal = OBJ_PosGet();
+COL_PrioritySet(0);
+if (@"_PJ_Camera_Speciale.gao" OBJ_CapaTest(128) || (OBJ_FlagsControlGet() & 2097152) || current_pm_mode == 18)  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+{
+    AI_Execute("Sally_sa_SFX_Baton");  // Sally_sa_SFX_Baton = 0x260032BD
+}

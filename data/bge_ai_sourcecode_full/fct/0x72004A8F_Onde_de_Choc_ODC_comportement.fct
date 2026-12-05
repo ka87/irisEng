@@ -1,0 +1,103 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_main_actor;
+float tf_blend;
+float tf_dist;
+float tf_coef;
+message tm_msg;
+vector tv_me_to_main;
+vector tv_temp;
+int ti_i;
+float tf_dot;
+
+to_main_actor = AI_MainActorGet(0);
+tv_me_to_main = OBJ_PosGet() - @to_main_actor OBJ_PosGet();
+tf_dist = MATH_VecNorm(tv_me_to_main);
+to_main_actor = AI_MainActorGet(0);
+if (to_main_actor == @"univers.oin" Perso_ID_actor[10])  // univers.oin = 0x71003FF9
+{
+    if (2197 > 0)
+    {
+        ti_i = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_i = 0;
+    }
+    if (ti_i)
+    {
+        des_f_rayon_max = 40;
+    }
+    else
+    {
+        des_f_rayon_max = 25;
+    }
+}
+i_after = 0;
+tf_blend = MATH_FloatBlend(0, des_f_rayon_max, f_blend);
+OBJ_ZoomSet(tf_blend);
+if (tf_blend >= des_f_rayon_max - 0.1)
+{
+    AI_CBDel(OBJ_Me(), 0, "Onde_de_Choc_ODC_bdisplay");  // Onde_de_Choc_ODC_bdisplay = 0x3D002CDF
+    AI_CBDel(OBJ_Me(), 1, "Onde_de_Choc_ODC_adisplay");  // Onde_de_Choc_ODC_adisplay = 0x3D002CE0
+    f_blend = TIME_Get();
+    OBJ_FlagInvisibleSet(1);
+    AI_TrackCurChangeNow("Onde_de_Choc_ODC_destroy");  // Onde_de_Choc_ODC_destroy = 0x870003EC
+}
+f_blend += des_f_speed * TIME_GetDt();
+tf_coef = tf_blend / des_f_rayon_max;
+tf_coef = 1.0 + tf_coef;
+SND_FreqSet(i_snd_loop, f_snd_freqref * tf_coef);
+f_transparency_coef = 0;
+if (tf_blend > des_f_rayon_max - 10)
+{
+    f_transparency_coef = tf_blend - (des_f_rayon_max - 10) / 10;
+}
+to_main_actor = AI_MainActorGet(0);
+if (i_canpaf)
+{
+    if (to_main_actor == @"univers.oin" Perso_ID_actor[10])  // univers.oin = 0x71003FF9
+    {
+        if (tf_dist < tf_blend && tf_dist > tf_blend - 8)
+        {
+            if (@to_main_actor OBJ_CapaTest(8192) && @to_main_actor DYN_SpeedGetVector().z < 2.0)
+            {
+                i_canpaf = 0;
+                tv_me_to_main = @to_main_actor OBJ_PosGet() - OBJ_PosGet();
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = 5 + 96 + 393216;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = tv_me_to_main;
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = 20;
+                tm_msg.msg_float2 = 1000;
+                @to_main_actor MSG_Send(tm_msg);
+            }
+        }
+    }
+    else
+    {
+        if (to_main_actor == @"univers.oin" Perso_ID_actor[8] && (@"_PJ_Sally.gao" ACT_ActionGet() != 158 && !@"_PJ_Sally.gao" OBJ_CapaTest(512)))  // univers.oin = 0x71003FF9; _PJ_Sally.gao = 0x71003F5A
+        {
+            if (tf_dist < tf_blend && tf_dist > tf_blend - 8)
+            {
+                i_canpaf = 0;
+                tv_me_to_main = @to_main_actor OBJ_PosGet() - OBJ_PosGet();
+                tm_msg.msg_id = 37;
+                tm_msg.msg_sender = OBJ_Me();
+                tm_msg.msg_gao = 0;
+                tm_msg.msg_int1 = 5 + 96 + 393216;
+                tm_msg.msg_int2 = 0;
+                tm_msg.msg_vec1 = tv_me_to_main;
+                tm_msg.msg_vec2 = OBJ_PosGet();
+                tm_msg.msg_float1 = 20;
+                tm_msg.msg_float2 = 1000;
+                @to_main_actor MSG_Send(tm_msg);
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object acteur_a_detecter = "LD_OBJ_gyro_Active_BV_Active_detect.gao";  // LD_OBJ_gyro_Active_BV_Active_detect.gao = 0x0200718C
+object object_a_activer[5] = ("LD_OBJ_gyro_BV_Active.gao", nobody, nobody, nobody, nobody);  // LD_OBJ_gyro_BV_Active.gao = 0x02007176

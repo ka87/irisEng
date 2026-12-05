@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object a_activer_a_louverture1 = "DD_OBJ_stark_Bonus_00_INACTIF_INVI.gao";  // flags 0x6F5F; DD_OBJ_stark_Bonus_00_INACTIF_INVI.gao = 0x100079D6
+int switch_SF_reste_ouverte = 3696;  // flags 0x7200
+object a_activer_a_louverture2 = "D_OBJ_stark_Bonus.gao";  // flags 0x5F6F; D_OBJ_stark_Bonus.gao = 0x100070D7
+object a_activer_a_louverture3 = "DD_OBJ_stark_Bonus_01.gao";  // flags 0x6E61; DD_OBJ_stark_Bonus_01.gao = 0x100079D9
+object switch_condition_ouverture = "D_LD_OBJ_armoire_bonus_Switch.gao";  // D_LD_OBJ_armoire_bonus_Switch.gao = 0x10007093

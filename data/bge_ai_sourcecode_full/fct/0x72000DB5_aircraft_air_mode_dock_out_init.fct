@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb;
+float tf_energie_courante;
+float tf_energie_max;
+vector tv_banking;
+
+if (i_current_mode != 8)
+{
+    i_last_mode = i_current_mode;
+    i_current_mode = 8;
+    AI_Execute("aircraft_air_exec_set_afterrec_mode");  // aircraft_air_exec_set_afterrec_mode = 0x72003B76
+    AI_TrackChange(1, "aircraft_air_reflex");  // aircraft_air_reflex = 0x7100C4ED
+    o_enterprise = @"univers.oin" Perso_ID_actor[9];  // univers.oin = 0x71003FF9
+    i_flag_en_deplacement = 1;
+    if (i_camera_mode == 0)
+    {
+        i_last_camera_mode = 0;
+    }
+    else
+    {
+        i_camera_mode = 0;
+    }
+    f_time_dock_out = TIME_Get();
+    AI_MainActorSet(0);
+    @"univers.oin" Perso_ID_world_ID[10] = @"univers.oin" world_ID;
+    @"univers.oin" Perso_ID_status[10] = 1;
+    COL_ColMapActivationSet(0, -1);
+    COL_ColSetActivationSet(1 + 2, 16);
+    @"PJ_aircraft_col.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_col.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_col.gao = 0x72000622
+    @"PJ_aircraft_helice_G.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_helice_G.gao = 0x72002A33
+    @"PJ_aircraft_helice_G.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_helice_G.gao = 0x72002A33
+    @"PJ_aircraft_helice_D.gao" COL_ColMapActivationSet(0, -1);  // PJ_aircraft_helice_D.gao = 0x72002A35
+    @"PJ_aircraft_helice_D.gao" OBJ_FlagInactiveSet(1);  // PJ_aircraft_helice_D.gao = 0x72002A35
+    @"_PJ_Sally.gao" OBJ_PosSet(OBJ_PosGet() + (cvector(0, 0, 1) * 5));  // _PJ_Sally.gao = 0x71003F5A
+    @"_PJ_Sally.gao" COL_StartMatrixSet(@"_PJ_Sally.gao" OBJ_PosGet());  // _PJ_Sally.gao = 0x71003F5A
+    tv_banking = OBJ_BankingGet();
+    OBJ_BankingGeneralSet(OBJ_SightGet(), cvector(0, 0, 1));
+    @o_visual OBJ_BankingGeneralSet(OBJ_SightGet(), tv_banking);
+    old_aircraft_status = 1;
+    @"INV_manager.gao" i_SaveDisable = 1;  // INV_manager.gao = 0x4900FDB4
+    SDW_Activate(0);
+    i_flag_external_orientation = 0;
+    i_flag_force_phares = 0;
+    SND_RequestPlay(5, -1);
+    i_flag_in_water = 0;
+    f_water_Z = -100000000000000.0;
+    f_last_valid_water_Z = -100000000000000.0;
+    ti_nb = @"univers.oin" objet_inventaire[9][14];
+    @"univers.oin" objet_inventaire[10][14] += ti_nb;
+    @"univers.oin" objet_inventaire[9][14] -= ti_nb;
+    ti_nb = @"univers.oin" objet_inventaire[9][16];
+    @"univers.oin" objet_inventaire[10][16] += ti_nb;
+    @"univers.oin" objet_inventaire[9][16] -= ti_nb;
+    ti_nb = @"univers.oin" objet_inventaire[9][15];
+    @"univers.oin" objet_inventaire[10][15] += ti_nb;
+    @"univers.oin" objet_inventaire[9][15] -= ti_nb;
+    tf_energie_courante = @"univers.oin" Perso_ID_Energie_courante[9];
+    tf_energie_max = @"univers.oin" Perso_ID_Energie_max[9];
+    @"univers.oin" Perso_ID_Energie_courante[10] = tf_energie_courante;
+    @"univers.oin" Perso_ID_Energie_max[10] = tf_energie_max;
+    if (10 < 9)
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][28] * (@"univers.oin" objet_valeur1[28] - 1000);
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];
+        }
+    }
+    else
+    {
+        @"univers.oin" Perso_ID_Energie_max[10] = 2 + @"univers.oin" objet_inventaire[10][14] * (@"univers.oin" objet_valeur1[14] - 1000);
+        if (@"univers.oin" Perso_ID_Energie_courante[10] > @"univers.oin" Perso_ID_Energie_max[10])
+        {
+            @"univers.oin" Perso_ID_Energie_courante[10] = @"univers.oin" Perso_ID_Energie_max[10];
+        }
+    }
+    i_block_accel = 1;
+    OBJ_CapaSet(0, 128);
+}

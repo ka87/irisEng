@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_appareil_casse = 2177;
+object BV_positionnement_1 = "LD_sally_sur_inter_droit.gao";  // flags 0x0872; LD_sally_sur_inter_droit.gao = 0xC100ACA6
+object o_autre_inter_synchro = "ST_inter_gauche.gao";  // ST_inter_gauche.gao = 0x9E005ACF

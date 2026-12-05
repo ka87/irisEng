@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+// declaration order: 6 2 1 3 4 9 5 7 8
+
+int i_Mode;
+int i_Status;
+float des_f_width = 0.23999999463558197;
+object o_StringObj;
+int i_String;
+int i_StringEfface;
+int i_EffacePhoto;
+private float f_offset;
+private float f_time;
+
+function track0 = "INV_Photo_Loop";  // INV_Photo_Loop = 0x49018734

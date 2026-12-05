@@ -1,0 +1,35 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+float tf_vol;
+
+if (TIME_Elapsed(f_time_impact, 3))
+{
+    OBJ_Destroy();
+}
+else
+{
+    if (des_f_size)
+    {
+        des_f_size -= des_f_speed * TIME_GetDt();
+        if (des_f_size < 0)
+        {
+            GFX_Del(GFX_Line);
+            GFX_Line = -1;
+            SND_Destroy(i_instance);
+            i_instance = -1;
+            des_f_size = 0;
+        }
+        else
+        {
+            tf_coef = des_f_size / f_init_size;
+            tf_coef = 1 - tf_coef;
+            SND_VolSet(i_instance, SND_VolGet(i_instance) * tf_coef);
+            GFX_Setv(GFX_Line, 1200, OBJ_PosGet() - (OBJ_SightGet() * (des_f_size * 1.5)));
+            GFX_Setv(GFX_Line, 1201, OBJ_PosGet() + (OBJ_SightGet() * (des_f_size / 20)));
+            GFX_Setv(GFX_Line, 1202, OBJ_SightGet());
+        }
+    }
+}

@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (f_transparency_coef >= 1 || @"univers.oin" i_Hyllis_Attaques == 4)  // univers.oin = 0x71003FF9
+{
+    OBJ_FlagInvisibleSet(1);
+}
+else
+{
+    OBJ_FlagInvisibleSet(0);
+}
+i_after = 0;

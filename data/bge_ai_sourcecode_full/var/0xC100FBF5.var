@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object course_manager = "GST_COURSE_MANAGER.gao";  // GST_COURSE_MANAGER.gao = 0xC100FBF1
+float des_f_delai_rebours = 3.5;

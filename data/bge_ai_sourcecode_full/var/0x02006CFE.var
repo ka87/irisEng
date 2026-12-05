@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+float des_f_epaisseur_faisceau = 1.5;  // flags 0x7300
+int des_i_decors = 1;  // flags 0x6172
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0x4653; SFX_light&smoke.gao = 0x62000F8F
+color des_color_2 = 0xFF855211;  // flags 0x645F
+float des_i_samples = 1.0;
+int des_i_forcechaleur;  // flags 0x7463
+int des_i_numdest = 1;  // flags 0x7365
+float des_f_radius = 1.0;  // flags 0x5F66
+saveal reinit int des_i_forcelum;  // flags 0x006E
+int des_i_forceinerte = 2;
+int des_i_generator = 1;  // flags 0x7274
+float des_f_amplitude = 3.0;  // flags 0x6600
+vector des_v_offset_rayon = cvector(0.0, 0.0, 0.5);  // flags 0x5F69
+int des_i_canreflect = 1;  // flags 0x7065
+int des_mouvement = 1;
+int des_i_alone = 3;  // flags 0x636E
+int des_i_type = 1;  // flags 0x5F72
+int des_i_forceelec = 2;  // flags 0x4653
+object des_ao_dest[20] = ("LD_Centre_SFX_Elec_XA_00.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x6174; LD_Centre_SFX_Elec_XA_00.gao = 0x02006D05
+int des_i_spark = 3;

@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_delta_scale;
+
+m_msg = MSG_GetById(1);
+if (m_msg.msg_sender)
+{
+    des_o_objet_scale = m_msg.msg_sender;
+    AI_TrackCurChangeNow("Object_Scalator_osc_scale_objet");  // Object_Scalator_osc_scale_objet = 0x3500BE30
+}
+else
+{
+    if (m_msg.msg_vec1 != cvector(0, 0, 0) && m_msg.msg_vec1 != v_cur_scale)
+    {
+        v_next_scale = m_msg.msg_vec1;
+        v_old_scale = OBJ_ScaleGet();
+        f_delai = 1 / m_msg.msg_float1;
+        f_squash = m_msg.msg_float2;
+        v_delta_scale = v_next_scale - v_old_scale;
+        f_cur_coeff = 0;
+        AI_TrackCurChangeNow("Object_Scalator_osc_scale");  // Object_Scalator_osc_scale = 0x3500BE12
+    }
+}

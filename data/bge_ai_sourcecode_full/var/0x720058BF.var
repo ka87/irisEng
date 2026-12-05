@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 51 model variable(s)
+
+// declaration order: 21 23 2 30 9 14 48 6 49 45 31 32 18 41 24 7 39 35 40 42 25 50 4 15 26 16 46 33 19 47 36 10 3 43 27 44 51 17 8 1 11 12 28 5 34 37 38 22 20 13 29
+
+float des_sally_min_dist = 3.0;
+object des_wp_of_net;
+object des_laser;
+object des_pilote;
+object des_cine_pilote;
+private int i_current_mode = -1;
+private int i_flag_hand_side;
+private int i_flag_dont_shoot = 1;
+private int i_flag_deploy;
+private int i_mode_phase;
+private float f_speed;
+private float f_rot_blend_speed;
+private float f_time_sally_is_running;
+private float f_sally_dist;
+private float f_my_dist;
+private float f_sally_speed;
+private float f_canon_G_offset;
+private float f_canon_D_offset;
+private float f_deploy_coef;
+private float f_zoom;
+private float f_time_phase;
+private float f_delai_phase;
+private object o_current_wp;
+private object o_next_wp;
+private object o_main_droite;
+private object o_main_gauche;
+private object o_canon_droit;
+private object o_canon_gauche;
+private object o_pilote;
+private object o_verin_G;
+private object o_verin_D;
+private object o_aile_G;
+private object o_aile_D;
+private vector v_traction;
+private vector v_last_wp_pos;
+private vector v_link_dir;
+private vector v_ref_pos;
+private int GFX_Reacteur = -1;
+private int GFX_Halo_Main_G = -1;
+private int GFX_Halo_Main_D = -1;
+private network n_net;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private vector v_last_pos;
+private float f_time_shoot;
+private float f_delay_shoot;
+private float f_dist_shoot = 2.5;
+private float f_amplitude = 2.0;
+private int GFX_Flash = -1;
+private int GFX_Halo[4] = (-1, -1, -1, -1);
+private message m_msg;
+
+function track0 = "Flying_Dark_Trooper_FDT_init";  // Flying_Dark_Trooper_FDT_init = 0x720058BA

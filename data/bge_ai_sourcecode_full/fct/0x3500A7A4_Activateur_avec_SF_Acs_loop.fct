@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!TIME_Elapsed(f_temps, des_f_frequence_test))
+{
+    return;
+}
+f_temps = TIME_Get();
+if (ARR_GlobalIntFlagTest(des_i_SpFlag) == des_i_SpFlag_etat)
+{
+    if (des_i_control_flags < 0)
+    {
+        @des_o_acteur OBJ_FlagsControlSet(-des_i_control_flags, 0);
+    }
+    else
+    {
+        @des_o_acteur OBJ_FlagsControlSet(0, des_i_control_flags);
+    }
+    OBJ_FlagInactiveSet(1);
+}

@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_colmap_destroyed;
+
+OBJ_MorphProgSet(0, 1);
+if (ARR_GlobalIntFlagTest(des_i_SpFlag))
+{
+    OBJ_MorphFactorSet(0, 1);
+    COL_ColMapActivationSet(0, -1);
+    if (o_colmap_destroyed)
+    {
+        to_colmap_destroyed = @o_colmap_destroyed OBJ_Duplicate(OBJ_PosGet());
+    }
+    OBJ_FlagInactiveSet(1);
+    stop;
+}
+else
+{
+    OBJ_MorphFactorSet(0, 0);
+}
+f_coeffmorph = 1 / des_f_temps;
+des_f_temps = 0;
+AI_TrackCurChange("Generateurs_Destructeur_GenD_Attente");  // Generateurs_Destructeur_GenD_Attente = 0x3500A58A

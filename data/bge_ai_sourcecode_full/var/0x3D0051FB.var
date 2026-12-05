@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+object o_camera = "_Camera.gao";  // flags 0x3E6E; _Camera.gao = 0x3D003A3D
+float des_f_Nearblur = 7.300000190734863;  // flags 0x3E1D
+object o_cur_wp = "AFF32.gao";  // flags 0x3E5C; AFF32.gao = 0x3D00527E
+network des_o_net = "waylink_AFF32.gao";  // flags 0x3DF5; waylink_AFF32.gao = 0x3D00527F
+object des_o_peyj = "Cine_PNJ_Pey'J.gao";  // flags 0x3E78; Cine_PNJ_Pey'J.gao = 0x3500E922
+text o_first_page = text(1023431156, 0);  // flags 0x3E29
+object des_o_WP_fin = "AFF35.gao";  // flags 0x3F6A; AFF35.gao = 0x3D005218
+object o_cine = "CINE_GENERIQUE_FINAL_EVENTS.gao";  // CINE_GENERIQUE_FINAL_EVENTS.gao = 0x3500E865

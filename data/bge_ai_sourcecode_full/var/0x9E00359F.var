@@ -1,0 +1,59 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 49 model variable(s)
+
+// declaration order: 18 32 1 34 20 11 3 21 25 45 10 46 5 12 13 30 16 35 33 47 26 36 27 40 31 37 41 14 28 42 22 43 19 38 44 23 24 6 15 7 48 2 17 39 49 4 29 8 9
+
+int i_compotement_specifique;  // flags 0x0002
+int i_interdit_pendant_mili_malad = 1;  // flags 0x0002
+float des_f_distance_talk = 2.0;
+float des_f_angle_talk = 180.0;
+int ai_conditions[20][4];
+text at_questionsReponses[20][2];  // flags 0x0008
+int ai_consequences[20][3];  // flags 0x0008
+int ai_consequences_plus[20][7];  // flags 0x0008
+int ai_grisage[20];  // flags 0x0008
+text at_question_reponse_OK[2];
+int i_dialogue_on;  // flags 0x0002
+private message m_dialogue;
+int Valide_Effet_1_Question = 1;  // flags 0x000A
+private object o_papa;
+private int i_talk_propose;  // flags 0x0003
+private float f_time_fin_talk;
+float f_dist_regard;
+object o_regard_capa;  // flags 0x0008
+int des_i_type_acteur;  // flags 0x0002
+private object des_o_acteur_suividesyeux;
+private vector des_v_hauteur_cible = cvector(0.0, 0.0, 1.5);
+private int des_i_RT_flags;
+private float des_f_RT_vitesse_de_rotation = 0.15000000596046448;
+private vector macro_regard_aleatoire_v_curr;
+private vector macro_regard_aleatoire_v_targ;
+private vector macro_regard_aleatoire_v_inte;
+private int macro_regard_aleatoire_i_cpt;
+float f_vitesse_je_regarde_Sally = 0.20000000298023224;
+int i_ne_tourne_que_la_tete;  // flags 0x0002
+int i_regarde_si_talk = 1;  // flags 0x0002
+int i_custom_limit;  // flags 0x0002
+int i_regarder_dans_le_dos;  // flags 0x0002
+object o_perso_a_regarder;
+int des_ai_sf_pos[10];
+object des_ao_sf_pos[10];
+float f_angle;
+float f_angle_target;
+int i_rot_mamago;
+int des_i_animaux = -1;
+int des_i_etage = -1;
+int des_i_sf_jesuis_la;
+object des_o_jesuisla_desactive;
+object des_o_jesuisla_active;
+private float f_time_revol;
+object des_o_panneau;
+private float f_rand_revol;
+private int i_shape_main_revol = 20;
+private float f_offset_pivot;
+private int i_act_revol;
+
+function track0 = "JeTeParle_jtp_init";  // JeTeParle_jtp_init = 0x9E003F5A
+function track2 = "Dialogue_dialogue_check";  // Dialogue_dialogue_check = 0x9E0035A2

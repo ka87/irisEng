@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int des_i_CBits_Test = 32768;  // flags 0x4F78
+object des_o_actor_who_activate = "_PJ_Sally.gao";  // flags 0x6F69; _PJ_Sally.gao = 0x71003F5A
+int des_i_change_hors_BV = 1;  // flags 0x7874
+int des_i_visibilite;  // flags 0x6572
+object des_o_actor_to_activate = "OBJ_BNK_InterrupteurEt00.gao";  // OBJ_BNK_InterrupteurEt00.gao = 0xE600201A

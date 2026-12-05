@@ -1,0 +1,64 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 55 model variable(s)
+
+// declaration order: 33 34 23 41 44 31 24 6 47 51 37 7 38 25 39 21 52 8 26 53 16 35 28 40 2 27 1 12 18 13 45 48 19 20 49 9 29 32 36 14 3 17 42 30 54 43 46 4 10 11 15 50 55 22 5
+
+int SF_qui_me_commande;  // flags 0x0008
+object Capa_qui_me_commande1;  // flags 0x0008
+int type_de_fonctionnement;  // flags 0x000A
+int etat_de_declanchement = 1;  // flags 0x000A
+float attente_sup_apres_mvt;  // flags 0x0008
+int play_close_on_init;  // flags 0x0002
+private int i_must_open;  // flags 0x0003
+object o_open_max;
+float f_open_speed = 4.0;
+float f_gravity = 10.0;
+float f_gravity_close_max = 4.0;
+object o_close_max;
+float f_close_speed = 0.30000001192092896;
+private float f_grav = 500.0;
+private int i_indy_bvout = 1;  // flags 0x0003
+private vector v_recal_pos;
+private vector v_recal_axis;
+float f_epaisseur_porte = 1.0;
+object o_halo_simple;
+object o_halo_simple_supl[3];
+int interdire_separation_equipe = 1;  // flags 0x000A
+object o_BV_test_separation;  // flags 0x0008
+int paf_pendant_fermeture;  // flags 0x000A
+int ne_touche_pas_aux_colmaps;  // flags 0x000A
+private object pos_basse;  // flags 0x0009
+private object pos_haute;
+private int i_bit;
+private int i_instantane;  // flags 0x0003
+private int i_separation;  // flags 0x0003
+private float f_last_separation_time;
+int i_nbr_track_ouverture = 4;
+int snd_le_son_douverture_boucle;  // flags 0x0002
+int i_sound_BR;
+private int i_snd_instance = -1;
+float f_coef_volume = 1.0;
+int TAG_etage;
+object TAG_WP_extremite_1;
+object TAG_WP_extremite_2;
+int des_sound_event;  // flags 0x0002
+float des_sound_event_portee = 10.0;
+float des_sound_event_duree = 0.20000000298023224;
+object des_sound_event_open_pos;
+object des_sound_event_close_pos;
+private vector v_memo_indy_sens;
+int i_initmap_uniquement;  // flags 0x0002
+object o_active_a_louverture0;
+object o_active_a_louverture1;
+object o_active_a_la_fermeture0;
+object o_active_a_la_fermeture1;
+object o_desactive_a_louverture0;
+object o_desactive_a_louverture1;
+object o_desactive_a_la_fermeture0;
+object o_desactive_a_la_fermeture1;
+object o_evt_ouverture;
+object o_evt_fermeture;
+
+function track2 = "porte_po_init";  // porte_po_init = 0x7100BF03

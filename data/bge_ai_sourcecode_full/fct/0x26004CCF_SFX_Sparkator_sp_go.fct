@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int spark;
+
+OBJ_PosSet(@o_papa OBJ_PosGet());
+OBJ_BankingGeneralSet(@o_papa OBJ_SightGet(), @o_papa OBJ_BankingGet());
+OBJ_RotateLocalX(0.2);
+GFX_Setv(halo, 21200, OBJ_PosGet());
+GFX_Setf(halo, 21000, 0.4 * MATH_RandFloat(0.8, 1.2));
+
+if (OBJ_CapaTest(1))
+{
+    OBJ_CapaSet(0, 1);
+    f_coeff1 = 0;
+    f_coeff2 = 0;
+    i_indice++;
+}
+
+f_coeff1 += f_speed_nbr[i_indice] * TIME_GetDt();
+f_current_nbr = MATH_FloatBlend(f_current_nbr, i_nbr[i_indice], f_coeff1);
+f_coeff2 += f_speed_speed_max[i_indice] * TIME_GetDt();
+f_current_speedmax = MATH_FloatBlend(f_current_speedmax, f_speed_max[i_indice], f_coeff2);
+
+if (f_time && !TIME_Elapsed(f_time, f_time_delay))
+{
+    return;
+}
+
+spark = GFX_Add(9);
+GFX_FlagSet(spark, 0, 1);
+GFX_FlagSet(spark, 2, 1);
+GFX_MaterialSet(spark, "SFX_light&smoke.gao", i_material);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(spark, 9000, 1.047198);  // gold's constant; pi/3 rounded, not the nearest float
+GFX_Setf(spark, 9001, f_current_speedmax / 3);
+GFX_Setf(spark, 9002, f_current_speedmax);
+GFX_Setf(spark, 9003, 0.99);
+GFX_Setf(spark, 9004, 0.1);
+GFX_Setf(spark, 9005, 0.6);
+GFX_Setf(spark, 9006, 1.0);
+GFX_Setf(spark, 9007, 2.0);
+GFX_Setf(spark, 9008, 0.0);
+GFX_Seti(spark, 9100, f_current_nbr);
+GFX_Seti(spark, 9102, 8 + 16);
+GFX_Setv(spark, 9200, OBJ_PosGet());
+GFX_Setv(spark, 9201, OBJ_SightGet());
+GFX_Setv(spark, 9202, cvector(0, 0, -2));
+GFX_Seti(spark, 9101, COLOR_Blend(c_color1, c_color2, MATH_RandFloat(0.0, 1.0)));
+GFX_Setf(spark, 9009, 0.3);
+GFX_Setf(spark, 9010, 1.5);

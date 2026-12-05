@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int SF_a_VRAI[10] = (2243, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int SF_a_tester = 2033;  // flags 0x0870
+int SF_a_FAUX[10] = (2491, 0, 0, 0, 0, 0, 0, 0, 0, 0);

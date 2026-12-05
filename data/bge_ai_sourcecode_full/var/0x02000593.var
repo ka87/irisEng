@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float SND_FX_Doppler = 0.30000001192092896;  // flags 0x3FE6
+int SND_stereo_souffle;
+int i_PLAN_liste_des_SF[31] = (578, 579, 578, 580, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+color i_Ambiant = 0xFF2C454F;
+color i_Ambiant2 = 0xD12C454F;
+object o_PLAN_liste_des_zones[31] = ("WP_CartePiece_29.gao", "ES_4.gao", "SCT_porte_2_3.gao", "DEC_3_5_decor04.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_CartePiece_29.gao = 0x49027140; ES_4.gao = 0x0200059B; SCT_porte_2_3.gao = 0x8F001123; DEC_3_5_decor04.gao = 0xB400010A
+int des_numero_de_l_entree = 3;
+int des_triche_peyj_status = 2;

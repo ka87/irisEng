@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 1 5 2 8 6 7 3 4
+
+int i_watch_capa = 256;  // flags 0x0002
+object o_watch_actor;
+object o_cine_actor;  // flags 0x0008
+int i_snd_nb_smd = 1;
+float f_snd_min_vol = 0.5;
+float f_snd_max_vol = 1.0;
+float f_snd_min_freq = 0.949999988079071;
+float f_snd_max_freq = 1.0499999523162842;
+
+function track2 = "SND_CapaWatch_RandomPlay_cwrp_watch";  // SND_CapaWatch_RandomPlay_cwrp_watch = 0x9E005F13

@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 21 model variable(s)
+
+int ai_consequences[20][3] = (2349, 354, 255, 162, 354, 0, 0, 0, 255, 0, 0, 255, 2273, 5, 255, 2272, 5, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x000A
+save int i_comportement = 2;
+save int correspondance_valeur_objet = -1;  // flags 0x001C
+reinit private int Valide_Effet_1_Question;  // flags 0x002B
+save reinit private float f_dist_regarde_sally = 5.0;
+save reinit private int des_i_etage = 1;  // flags 0x003D
+saveal private object des_o_ma_BV = "PNJ_vendeur_cartes_6_1_BV.gao";  // flags 0x0043; PNJ_vendeur_cartes_6_1_BV.gao = 0x26000D2E
+saveal private int des_i_art_prix_vente[10] = (1000, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x005B
+saveal reinit private int i_active_la_rotationtete = 1;  // flags 0x006F
+saveal reinit private text at_questionsReponses[20][2] = (text(3489673258, 33), text(3489673258, 34), text(3489673258, 35), text(3489673258, 36), text(3489673258, 37), text(3489673258, 47), text(3489673258, 41), text(3489673258, 47), text(3489673258, 37), text(3489673258, 38), text(3489673258, 41), text(3489673258, 42), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(4294967295, 0), text(3489673258, 48), text(3489673258, 49), text(3489673258, 45), text(3489673258, 46), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x007B
+private int des_i_animaux = 54;  // flags 0x0081
+private object o_pos_acheteur[5] = ("Net_Pass_Journaux01.gao", "Net_Pass_Journaux03.gao", nobody, nobody, nobody);  // flags 0x0087; Net_Pass_Journaux01.gao = 0x26000A64; Net_Pass_Journaux03.gao = 0x26000A66
+save private int des_i_SF_pay_x_pognes = 5;  // flags 0x0095
+reinit int i_nb_pognes = 50;  // flags 0x00A2
+save reinit private int ai_conditions[20][4] = (10998, 0, 0, 0, 998, 10162, 12275, 0, 162, 10997, 998, 12273, 162, 10997, 998, 12272, 162, 997, 12273, 998, 162, 997, 12272, 998, 0, 0, 0, 0, 0, 0, 0, 0, 2272, 2273, 0, 0, 2138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00B3
+save reinit private int ai_consequences_plus[20][7] = (10160, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 166, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00B9
+saveal private int ai_grisage[20] = (160, 162, 165, 169, 164, 168, 0, 0, 176, 172, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x00C7
+saveal private int i_ne_tourne_que_la_tete = 1;  // flags 0x00D5
+saveal reinit int des_i_type_acteur = 1;  // flags 0x00E4
+saveal reinit private int des_i_vendeur_ID = 2;  // flags 0x00F1
+text at_question_reponse_OK[2] = (text(3489673258, 29), text(0, 0));

@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 14 model variable(s)
+
+private object o_wp_1_sortie_sally = "LD_PR_Exit_Side_A.gao";  // flags 0x0005; LD_PR_Exit_Side_A.gao = 0xC100CCDD
+private object o_wp_2_camera = "LD_PR_Camera_Side_B.gao";  // flags 0x000B; LD_PR_Camera_Side_B.gao = 0x72004A2B
+save private object o_wp_2_sortie_sally = "LD_PR_Exit_Side_B.gao";  // LD_PR_Exit_Side_B.gao = 0xC100CCDE
+save private object o_wp_2_colmap = "LD_DEC_porte_secrete_Col_B.gao";  // flags 0x0017; LD_DEC_porte_secrete_Col_B.gao = 0x9E005BCB
+save private object o_wp_2_sortie[5] = ("LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao");  // flags 0x001D; LD_PR_Exit_Side_B.gao = 0xC100CCDE
+reinit private object o_wp_2_attente[5] = ("LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao", "LD_PR_Exit_Side_B.gao");  // flags 0x0023; LD_PR_Exit_Side_B.gao = 0xC100CCDE
+reinit private object o_wp_1_attente[5] = ("LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao");  // flags 0x0029; LD_PR_Exit_Side_A.gao = 0xC100CCDD
+reinit private object o_wp_1_camera = "LD_PR_Camera_Side_A@586e038.gao";  // flags 0x002F; LD_PR_Camera_Side_A@586e038.gao = 0x3D003FF4
+save reinit private object o_wp_1 = "LD_PR_BV_Side_A.gao";  // flags 0x0035; LD_PR_BV_Side_A.gao = 0xC100CCDB
+save reinit private object o_ES = "ES_158_2_Spoon_entree-sortie.gao";  // flags 0x003B; ES_158_2_Spoon_entree-sortie.gao = 0x3500E138
+saveal private int des_SF_Side = 2360;  // flags 0x0041
+saveal private object o_wp_1_colmap = "LD_DEC_porte_secrete_Col_A.gao";  // flags 0x0047; LD_DEC_porte_secrete_Col_A.gao = 0x9E005BC5
+saveal private object o_wp_1_sortie[5] = ("LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao", "LD_PR_Exit_Side_A.gao");  // flags 0x004D; LD_PR_Exit_Side_A.gao = 0xC100CCDD
+object o_wp_2 = "LD_PR_BV_Side_B.gao";  // LD_PR_BV_Side_B.gao = 0xC100CCDC

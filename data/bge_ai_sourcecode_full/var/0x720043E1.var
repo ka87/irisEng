@@ -1,0 +1,99 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 90 model variable(s)
+
+// declaration order: 42 18 54 80 66 45 67 58 38 1 7 12 8 9 2 39 81 24 40 55 82 25 86 48 59 68 3 10 60 19 32 4 83 56 69 87 84 75 13 20 14 61 62 88 76 72 57 11 5 49 33 89 21 46 15 26 50 34 70 47 35 43 71 27 28 29 73 51 30 16 17 52 77 78 79 6 31 22 53 44 85 90 36 23 74 63 64 37 41 65
+
+int des_SF_activation;
+int des_gentil;  // flags 0x0002
+int des_num_modules = 20;
+object des_o_laser;
+object des_o_xmen;
+float des_f_energie = 20.0;
+object des_gen_pos;
+object des_acteur_texte;
+object des_checkpoint;
+object des_fake_beluga;
+int des_cine_speed_min = 150;
+int des_cine_speed_max = 300;
+object star_academie;
+float f_snd_loop_dist = 100.0;  // flags 0x0008
+float f_snd_loopmort_dist = 400.0;  // flags 0x0008
+private int i_current_mode = -1;
+private int i_mode_phase;
+private int i_nb_modules;
+private int i_flag_factice_shoot;
+private int i_1st_far_pos = 1;
+private float f_time_gen;
+private float f_blend_speed;
+private float f_blend_max_speed;
+private float f_offset_speed;
+private float f_time_shoot;
+private float f_delay_shoot;
+private float f_Z_min;
+private float f_Z_max;
+private float f_speed;
+private float f_time_paf;
+private float f_break_dist;
+private float f_time_mort;
+private float f_dot_product;
+private float f_enterprise_dist;
+private float f_angle_halo;
+private float f_dist_to_target;
+private float f_time_move;
+private float f_zoom;
+private float f_coef_roulis;
+private vector v_offset;
+private vector v_me_to_target;
+private vector v_enterprise_last_pos;
+private object o_target;
+private object o_enterprise;
+private object ao_laser[3];
+private object o_canon_G;
+private object o_canon_D;
+private object o_sfx_explode;
+private object o_daddy_cool;
+private object o_big_shoot;
+private int GFX_Halo = -1;
+private int GFX_Halo_2 = -1;
+private int i_GFX_color;
+private int i_GFX_color_laser = -32640;
+private vector v_last_pos;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private int GFX_AirSmoke = -1;
+private int GFX_Sphere = -1;
+private int i_flag_do_paf;
+private float f_time_shoot_2;
+private vector v_projectile_pos;
+private vector v_start_offset;
+private float f_time_tractor_beam;
+private float f_delay_tractor_beam;
+private int GFX_Capture_Halo = -1;
+private int GFX_Capture_Line = -1;
+private vector v_GFX_line_start_pos;
+private float f_time_texte;
+private int i_text_index;
+private int i_snd_motor_loop = -1;
+private int i_snd_death_loop = -1;
+object o_center;
+float f_speed_phase1;
+float f_dist_phase1;
+float f_hauteur_phase1;
+float f_speed_phase1_target;
+float f_dist_phase1_target;
+float f_hauteur_phase1_target;
+float f_sens_phase1;
+int i_remote_shoot;
+float f_time_culled;
+float f_time_change_mvt;
+float f_time_change_mvt_delai;
+float f_counter;
+int i_beluga_safe;
+float f_time_safe;
+int i_etape_combat;
+object des_fake_beluga_old;
+int i_mort;
+
+function track0 = "Shoot_Pod_1_SP1_init";  // Shoot_Pod_1_SP1_init = 0x720043DF

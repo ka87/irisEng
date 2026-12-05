@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x0AFD
+int des_i_look_interdit;  // flags 0x0AE2
+object des_o_actor_zone1 = "EVT_porte1.gao";  // flags 0x0B06; EVT_porte1.gao = 0xC100FD33
+int des_i_ripley = 2;  // flags 0x0B08
+object des_o_actor_detec1 = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_i_inventaire_interdit;

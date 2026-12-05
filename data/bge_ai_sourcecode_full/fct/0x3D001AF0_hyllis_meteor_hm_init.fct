@@ -1,0 +1,54 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int flag;
+text t_text_capture;
+message tm_message_good;
+
+if (2718 > 0)
+{
+    flag = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+else
+{
+    flag = 0;
+}
+if (flag)
+{
+    OBJ_Destroy();
+}
+if (2718 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+if (2789 > 0)
+{
+    i_jai_le_saut = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_jai_le_saut = 0;
+}
+meta (!i_jai_le_saut)
+{
+    if (2789 > 0)
+    {
+        i_jai_le_saut = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        i_jai_le_saut = 0;
+    }
+}
+if (2197 > 0)
+{
+    i_jai_le_saut = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2197);  // univers.oin = 0x71003FF9
+}
+else
+{
+    i_jai_le_saut = 0;
+}
+f_rand_gener = 0;
+i_max_meteor = 35;
+AI_TrackCurChangeNow("hyllis_meteor_hm_loop");  // hyllis_meteor_hm_loop = 0x3D001AF9

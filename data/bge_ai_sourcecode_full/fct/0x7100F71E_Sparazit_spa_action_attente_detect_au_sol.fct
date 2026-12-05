@@ -1,0 +1,23 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_fct_current_comport = 4;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    ACT_ActionSet(0);
+    ANI_CurrentFrameSet(0, MATH_RandInt(1, 30));
+    if (MATH_VecNull(v_init_pos))
+    {
+        v_init_pos = OBJ_PosGet();
+    }
+}
+if (o_FM_mon_ennemi && TIME_Elapsed(f_time_apparition, 0.5))
+{
+    AI_TrackCurChangeNow("Sparazit_spa_action_2D");  // Sparazit_spa_action_2D = 0x7100F70F
+}
+if (i_reinit_if_secto && (OBJ_FlagsControlGet() & 131072))
+{
+    OBJ_Reinit(1);
+}

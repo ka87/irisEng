@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_qui = -1;  // flags 0x3F7E
+int des_i_nbWps = 3;  // flags 0x3F7E
+object des_o_tabWps[5] = ("ZONE_occupation_companion_WP00.gao", "ZONE_occupation_companion_WP01.gao", "ZONE_occupation_companion_WP02.gao", nobody, nobody);  // ZONE_occupation_companion_WP00.gao = 0xC1009D1D; ZONE_occupation_companion_WP01.gao = 0xC1009D1E; ZONE_occupation_companion_WP02.gao = 0xC1009D1F

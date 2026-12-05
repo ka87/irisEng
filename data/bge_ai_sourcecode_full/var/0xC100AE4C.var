@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+float des_AB_delai = 1.0;
+float f_blend_orientation_z = 6.0;  // flags 0x0002
+object des_o_projectile = "OBJ_couloir_tourelle_laser.gao";  // flags 0x0008; OBJ_couloir_tourelle_laser.gao = 0xC100AE4A
+object des_repos_wp = "OBJ_couloir_tourelle_init.gao";  // flags 0x0008; OBJ_couloir_tourelle_init.gao = 0xC10140FE
+float des_f_rafale_delay_min = 1.5;  // flags 0x0002
+float des_BA_delai = 2.0;  // flags 0x0008
+float des_f_rafale_delay_max = 2.0;  // flags 0x0008
+int des_i_shot_nb = 2;  // flags 0x0008
+object des_o_target[10] = ("PNJ_rat_sat.gao", "_PJ_Sally.gao", "_PJ_Militaire.gao", "_PJ_Peyj_le_petit_cochon.gao", nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0008; PNJ_rat_sat.gao = 0xC1013FF3; _PJ_Sally.gao = 0x71003F5A; _PJ_Militaire.gao = 0x7100596B; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+float des_f_shoot_delay = 0.10000000149011612;  // flags 0x000A
+float f_blend_orientation = 3.1500000953674316;

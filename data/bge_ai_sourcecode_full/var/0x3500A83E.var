@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+float des_f_delai_fade_out;  // flags 0x0080
+float des_f_delai_fade_in;  // flags 0x057E
+float des_f_light_near = 1.5;  // flags 0x0080
+float des_f_extraction = 0.20000000298023224;  // flags 0x057E
+float des_f_light_far = 2.5;  // flags 0x0080
+color des_c_color_ON_1 = 0x00E6A028;

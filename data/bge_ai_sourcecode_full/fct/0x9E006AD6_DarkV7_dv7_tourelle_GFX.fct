@@ -1,0 +1,188 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_wind;
+float tf_size_coef;
+int ti_paf;
+int ti_halo;
+int spark;
+
+ti_paf = 0;
+tv_pos = v_paf_pos - OBJ_PosGet();
+tv_pos.z = 0;
+if (i_paf_nbG != 2)
+{
+    i_paf_nbG++;
+    if (i_paf_nbG == 2)
+    {
+        ti_paf = 1;
+        SND_RequestPlayRandomFreq(2, -1, 0.95, 1.05);
+        SND_Destroy(i_snd_reacteurD);
+        i_snd_reacteurD = -1;
+        tf_size_coef = 1.0;
+        GFX_Particules_G = GFX_Add(13);
+        GFX_Seti(GFX_Particules_G, 13100, 20);
+        GFX_Seti(GFX_Particules_G, 13106, 20);
+        GFX_MaterialSet(GFX_Particules_G, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Particules_G, 13101, 7);
+        GFX_Setv(GFX_Particules_G, 13200, @o_PiedG OBJ_PosGet());
+        GFX_Seti(GFX_Particules_G, 13103, 0xFA35FBD3);
+        GFX_Seti(GFX_Particules_G, 13104, 0xFF52FC68);
+        GFX_Seti(GFX_Particules_G, 13105, 0x0052FC68);
+        GFX_Seti(GFX_Particules_G, 13107, 0);
+        GFX_Setf(GFX_Particules_G, 13005, 0.2 * tf_size_coef);
+        GFX_Setf(GFX_Particules_G, 13006, 0.5 * tf_size_coef);
+        GFX_Setf(GFX_Particules_G, 13000, 0.1 * tf_size_coef);
+        GFX_Setf(GFX_Particules_G, 13001, 0.2 * tf_size_coef);
+        GFX_Setf(GFX_Particules_G, 13002, 0.0001);
+        GFX_Setf(GFX_Particules_G, 13003, 0.6);
+        GFX_Setf(GFX_Particules_G, 13004, 1.5);
+        GFX_Setf(GFX_Particules_G, 13008, 0.005);
+        GFX_Setf(GFX_Particules_G, 13009, 1.0 * tf_size_coef);
+        GFX_Setf(GFX_Particules_G, 13010, 2.0 * tf_size_coef);
+        GFX_Setv(GFX_Particules_G, 13201, cvector(-1, -1, -2));
+        GFX_Setv(GFX_Particules_G, 13202, cvector(1, 1, 2));
+        GFX_Setv(GFX_Particules_G, 13203, cvector(0.04, 0.04, 0.04));
+        GFX_FlagSet(GFX_Particules_G, 0, 1);
+        GFX_FlagSet(GFX_Particules_G, 2, 1);
+        GFX_Setf(GFX_Particules_G, 13012, 0.75);
+        local_object_28 = @"SFX_explosion.gao" OBJ_Duplicate(@o_PiedG OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+        local_message_2C.msg_id = 1;
+        local_message_2C.msg_int1 = 22;
+        local_message_2C.msg_float1 = 1.7;
+        local_message_2C.msg_float2 = 0;
+        local_message_2C.msg_vec1 = cvector(1.0, 0, 0);
+        @local_object_28 MSG_Send(local_message_2C);
+    }
+    else
+    {
+        if (i_paf_nbG == 1)
+        {
+            ti_paf = 1;
+        }
+    }
+}
+else
+{
+    i_paf_nbD++;
+    if (i_paf_nbD == 2)
+    {
+        ti_paf = 1;
+        SND_RequestPlayRandomFreq(2, -1, 0.95, 1.05);
+        SND_Destroy(i_snd_reacteurG);
+        i_snd_reacteurG = -1;
+        tf_size_coef = 1.0;
+        GFX_Particules_D = GFX_Add(13);
+        GFX_Seti(GFX_Particules_D, 13100, 20);
+        GFX_Seti(GFX_Particules_D, 13106, 20);
+        GFX_MaterialSet(GFX_Particules_D, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Particules_D, 13101, 7);
+        GFX_Setv(GFX_Particules_D, 13200, @o_PiedD OBJ_PosGet());
+        GFX_Seti(GFX_Particules_D, 13103, 0xFA35FBD3);
+        GFX_Seti(GFX_Particules_D, 13104, 0xFF52FC68);
+        GFX_Seti(GFX_Particules_D, 13105, 0x0052FC68);
+        GFX_Seti(GFX_Particules_D, 13107, 0);
+        GFX_Setf(GFX_Particules_D, 13005, 0.2 * tf_size_coef);
+        GFX_Setf(GFX_Particules_D, 13006, 0.5 * tf_size_coef);
+        GFX_Setf(GFX_Particules_D, 13000, 0.1 * tf_size_coef);
+        GFX_Setf(GFX_Particules_D, 13001, 0.2 * tf_size_coef);
+        GFX_Setf(GFX_Particules_D, 13002, 0.0001);
+        GFX_Setf(GFX_Particules_D, 13003, 0.6);
+        GFX_Setf(GFX_Particules_D, 13004, 1.5);
+        GFX_Setf(GFX_Particules_D, 13008, 0.005);
+        GFX_Setf(GFX_Particules_D, 13009, 1.0 * tf_size_coef);
+        GFX_Setf(GFX_Particules_D, 13010, 2.0 * tf_size_coef);
+        GFX_Setv(GFX_Particules_D, 13201, cvector(-1, -1, -2));
+        GFX_Setv(GFX_Particules_D, 13202, cvector(1, 1, 2));
+        GFX_Setv(GFX_Particules_D, 13203, cvector(0.04, 0.04, 0.04));
+        GFX_FlagSet(GFX_Particules_D, 0, 1);
+        GFX_FlagSet(GFX_Particules_D, 2, 1);
+        GFX_Setf(GFX_Particules_D, 13012, 0.75);
+        local_object_28 = @"SFX_explosion.gao" OBJ_Duplicate(@o_PiedD OBJ_PosGet());  // SFX_explosion.gao = 0x9E0031D5
+        local_message_2C.msg_id = 1;
+        local_message_2C.msg_int1 = 22;
+        local_message_2C.msg_float1 = 1.7;
+        local_message_2C.msg_float2 = 0;
+        local_message_2C.msg_vec1 = cvector(1.0, 0, 0);
+        @local_object_28 MSG_Send(local_message_2C);
+    }
+    else
+    {
+        if (i_paf_nbD == 1)
+        {
+            ti_paf = 1;
+        }
+    }
+}
+if (ti_paf)
+{
+    SND_RequestPlayRandomFreq(1, -1, 0.95, 1.05);
+    halo = GFX_Add(21);
+    GFX_MaterialSet(halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_FlagSet(halo, 4, 1);
+    GFX_Setf(halo, 21000, 6.0);
+    GFX_Setf(halo, 21002, 2);
+    GFX_Seti(halo, 21103, 1);
+    GFX_Seti(halo, 21101, 0xC0B5C878);
+    GFX_Setv(halo, 21200, v_paf_pos);
+    GFX_Setf(halo, 21005, 0.2);
+    GFX_Seti(halo, 21100, 16);
+    GFX_LifeTimeSet(halo, 0.2);
+    spark = GFX_Add(9);
+    GFX_FlagSet(spark, 0, 1);
+    GFX_FlagSet(spark, 2, 1);
+    GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(spark, 9000, 3.141593);   // gold's constant; pi rounded, not the nearest float
+    GFX_Setf(spark, 9001, 2);
+    GFX_Setf(spark, 9002, 15);
+    GFX_Setf(spark, 9003, 0.9);
+    GFX_Setf(spark, 9004, 10);
+    GFX_Setf(spark, 9005, 0.4);
+    GFX_Setf(spark, 9006, 0.75);
+    GFX_Setf(spark, 9007, 4);
+    GFX_Setf(spark, 9008, 0.005);
+    GFX_Seti(spark, 9100, 20);
+    GFX_Seti(spark, 9102, 8);
+    GFX_Setv(spark, 9200, v_paf_pos);
+    GFX_Setv(spark, 9201, OBJ_SightGet());
+    GFX_Setv(spark, 9202, cvector(0, 0, 0));
+    GFX_Seti(spark, 9101, 0xC0A5B868);
+    GFX_Setf(spark, 9009, 0.1);
+    GFX_Setf(spark, 9010, 0.3);
+    local_message_28.msg_id = 10;
+    local_message_28.msg_int1 = 5;
+    local_message_28.msg_int2 = 2;
+    local_message_28.msg_float1 = 0.3;
+    local_message_28.msg_float2 = 160;
+    local_message_28.msg_vec1 = cvector(0, 0, 1);
+    local_message_5C.msg_id = 11;
+    local_message_5C.msg_float1 = 8;
+    local_message_5C.msg_float2 = 14;
+    local_message_5C.msg_vec1 = v_paf_recul;
+    local_message_5C.msg_vec2 = cvector(0, 0, -20);
+    for (local_int_90 = 0; local_int_90 < 2; local_int_90++)
+    {
+        local_object_94 = @"SFX_fragment_ecrou.gao" OBJ_Duplicate(v_paf_pos);  // SFX_fragment_ecrou.gao = 0x720037DA
+        @local_object_94 MSG_Send(local_message_28);
+        @local_object_94 MSG_Send(local_message_5C);
+    }
+    local_message_28.msg_id = 10;
+    local_message_28.msg_int1 = 5;
+    local_message_28.msg_int2 = 1;
+    local_message_28.msg_float1 = 0.3;
+    local_message_28.msg_float2 = 160;
+    local_message_28.msg_vec1 = cvector(0, 0, 1);
+    local_message_5C.msg_id = 11;
+    local_message_5C.msg_float1 = 7;
+    local_message_5C.msg_float2 = 13;
+    local_message_5C.msg_vec1 = v_paf_recul;
+    local_message_5C.msg_vec2 = cvector(0, 0, -20);
+    for (local_int_90 = 0; local_int_90 < 2; local_int_90++)
+    {
+        local_object_94 = @"SFX_fragment_ressort.gao" OBJ_Duplicate(v_paf_pos);  // SFX_fragment_ressort.gao = 0x720037DE
+        @local_object_94 MSG_Send(local_message_28);
+        @local_object_94 MSG_Send(local_message_5C);
+    }
+}

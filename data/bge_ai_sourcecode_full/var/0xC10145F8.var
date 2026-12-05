@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_actor_CapaSwitch = "TEST_capa_enterprise.gao";  // TEST_capa_enterprise.gao = 0xC10145FD
+object des_o_actor_activate[5] = ("CAM_ES1.gao", nobody, nobody, nobody, nobody);  // CAM_ES1.gao = 0xC100ABE3
+int des_i_mode = 1;  // flags 0x0BC8
+object des_o_actor_sight = "CAM_depart_target.gao";  // CAM_depart_target.gao = 0xC101401C
+int des_i_cut_enter = 1;

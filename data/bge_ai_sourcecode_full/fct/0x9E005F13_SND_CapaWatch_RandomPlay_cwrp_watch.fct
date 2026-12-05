@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_snd;
+
+if (o_cine_actor && @o_cine_actor OBJ_CapaTest(256))
+{
+    return;
+}
+if (@o_watch_actor OBJ_CapaTest(i_watch_capa))
+{
+    ti_snd = MATH_RandInt(0, i_snd_nb_smd);
+    ti_snd = SND_RequestPlayRandomFreq(ti_snd, -1, f_snd_min_freq, f_snd_max_freq);
+    SND_VolSet(ti_snd, SND_VolGet(ti_snd) * MATH_RandFloat(f_snd_min_vol, f_snd_max_vol));
+}

@@ -1,0 +1,81 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_pos;
+int ti_Effect;
+float t_vie_max;
+float t_shield_max;
+float t_mana_max;
+float tf_pos_x;
+float f_val;
+int ti_ind;
+int ti_SF;
+int ti_grad;
+int it_icone;
+text txt_Icone;
+float tf_jauge_load;
+vector tv_vct;
+vector tv_pos;
+object to_obj;
+
+AI_Execute("board_panel_bp_INTF_update");  // board_panel_bp_INTF_update = 0x9E006773
+AI_Execute("board_panel_bp_INTF_update");
+if (i_commerce_tune || @"univers.oin" f_sally_fric != i_commerce_tune_old && !i_commercer_perle_deja_affich)  // univers.oin = 0x71003FF9
+{
+    if (!i_commercer_tune_deja_affiche)
+    {
+        OBJ_TextEffectSeti(1, -1, 8);
+        ti_Effect = OBJ_TextEffectAdd(12, 8, 0, -1);
+        OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+        OBJ_TextEffectSetf(ti_Effect, 1151, 2.0);
+        i_commercer_tune_deja_affiche = 1;
+        f_time_perle = TIME_Get() - 6.0;
+    }
+    @"INTF_Pognes.gao" OBJ_FlagInvisibleSet(0);  // INTF_Pognes.gao = 0x9E0067BE
+    OBJ_TextFlagSet(8, 0 + 16 + 128);
+    OBJ_TextSet(8, "");
+    OBJ_TextCharSet(8, 0, 3104 + 7);
+    OBJ_TextFloatInsert(8, 0, @"univers.oin" f_sally_fric, 0);
+    OBJ_TextPosSet(8, 0, -1, cvector(0.5, 0.25, 0));
+    OBJ_TextSizeSet(8, 0, -1, cvector(-1.0, 0, 0));
+    i_commerce_tune_old = @"univers.oin" f_sally_fric;
+    i_commerce_tune_change = 1;
+    f_time_tune = TIME_Get();
+}
+if (i_commerce_perle || @"univers.oin" i_Nb_Perles != i_nb_perle)
+{
+    if (!i_commercer_perle_deja_affich)
+    {
+        OBJ_TextEffectSeti(1, -1, 9);
+        ti_Effect = OBJ_TextEffectAdd(12, 9, 0, -1);
+        OBJ_TextEffectSetf(ti_Effect, 1150, 0.5);
+        OBJ_TextEffectSetf(ti_Effect, 1151, 2.0);
+        i_commercer_perle_deja_affich = 1;
+        f_time_tune = TIME_Get() - 6.0;
+    }
+    ti_pos = 0;
+    @"INTF_Perles.gao" OBJ_FlagInvisibleSet(0);  // INTF_Perles.gao = 0x9E0067BF
+    @"INTF_PerleHalo.gao" OBJ_FlagInvisibleSet(0);  // INTF_PerleHalo.gao = 0x9E0067C0
+    i_commerce_perle_change = 0;
+    OBJ_TextFlagSet(9, 0 + 16 + 128);
+    OBJ_TextSet(9, "");
+    OBJ_TextCharSet(9, 0, 3104 + 7);
+    OBJ_TextFloatInsert(9, 0, MATH_FloatMax(@"univers.oin" i_Nb_Perles, 0), 0);
+    OBJ_TextPosSet(9, 0, -1, cvector(0.5, 0.25, 0));
+    OBJ_TextSizeSet(9, 0, -1, cvector(-1.0, 0, 0));
+    i_nb_perle = @"univers.oin" i_Nb_Perles;
+    i_commerce_perle_change = 1;
+    f_time_perle = TIME_Get();
+}
+if (i_commercer_tune_deja_affiche && TIME_Elapsed(f_time_tune, 5.0) && !i_commerce_tune || !Gen_Show || i_commercer_perle_deja_affich)
+{
+    OBJ_TextDelete(8, 0, -1);
+    i_commercer_tune_deja_affiche = 0;
+}
+if (i_commercer_perle_deja_affich && TIME_Elapsed(f_time_perle, 5.0) && !i_commerce_perle || !Gen_Show)
+{
+    OBJ_TextDelete(9, 0, -1);
+    i_commercer_perle_deja_affich = 0;
+}

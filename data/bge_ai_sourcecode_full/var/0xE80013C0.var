@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+// declaration order: 6 9 1 8 2 5 3 4 10 7
+
+int des_i_comptarebours = 3;
+float des_f_delai_rebours = 3.0;
+private float f_temps;
+private float f_temps_rebours;
+private int f_rebours;
+private vector v_taille_chrono = cvector(0.06, 0.06, 0.0);
+object course_manager;
+private int i_Effect = -1;
+private int i_id_req = -1;
+private float f_time_bip;
+
+function track2 = "ReboursCasa_Reb_init";  // ReboursCasa_Reb_init = 0xE80013BE

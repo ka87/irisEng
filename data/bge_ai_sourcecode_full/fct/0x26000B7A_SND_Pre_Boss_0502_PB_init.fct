@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+TIME_Wait(0.5);
+AI_TrackCurChange("SND_Pre_Boss_0502_PB_go");  // SND_Pre_Boss_0502_PB_go = 0x26000B76

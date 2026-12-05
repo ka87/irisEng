@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+int i_SF_a_Changer[20] = (4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0AF5
+object des_targetdeplacement_entree_ = "ES_34_VF4_in.gao";  // flags 0x0BC9; ES_34_VF4_in.gao = 0x3D005430
+object des_targetdeplacement_sortie_ = "ES_34_VF4_out.gao";  // ES_34_VF4_out.gao = 0x3D005431
+int des_i_SF_a_Changer[20] = (14114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x4096
+text Nom_De_L_Entree_Radar = text(4294967295, 0);
+object des_pos_camera = "CAM_ES_34_VF4.gao";  // CAM_ES_34_VF4.gao = 0x3D005434
+float des_distance_je_rend_le_contr = 20.0;
+int des_numero_de_l_entree = 34;
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+int des_vers_entree_numero = 1;
+object des_o_perso_detect = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+float des_distance_je_change_de_map = 50.0;
+int des_vers_map_numero = 223;

@@ -1,0 +1,55 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_gao;
+float tf_coef;
+vector tv_point_A;
+vector tv_point_B;
+vector tv_point_C;
+vector tv_point_D;
+
+f_link_coef += f_speed * TIME_GetDt();
+label_5:
+tf_coef = f_link_coef / f_link_length;
+if (tf_coef >= 1.0)
+{
+    if (@o_last_wp OBJ_FlagsIdentityTest(131072))
+    {
+        @o_last_wp OBJ_Destroy();
+    }
+    o_last_wp = o_next_wp;
+    o_next_wp = @o_last_wp WAY_NetNextWP(n_net, o_last_wp, 3, 0);
+    f_link_coef -= f_link_length;
+    f_link_length = MATH_VecNorm(@o_next_wp OBJ_PosGet() - @o_last_wp OBJ_PosGet());
+    AI_Execute("Domz_Sansue_Domz_Sansue_exec_compute_wp");  // Domz_Sansue_Domz_Sansue_exec_compute_wp = 0x72006290
+    goto label_5;
+}
+tv_point_A = @o_last_wp OBJ_PosGet();
+tv_point_B = tv_point_A;
+if (@o_last_wp OBJ_FlagsIdentityTest(131072))
+{
+    tv_point_B += @o_last_wp OBJ_SightGet() * 1000.0;
+}
+else
+{
+    tv_point_B += @o_last_wp OBJ_SightGet() * (f_link_length * 0.33);
+}
+tv_point_D = @o_next_wp OBJ_PosGet();
+tv_point_C = tv_point_D;
+tv_point_C -= @o_next_wp OBJ_SightGet() * (f_link_length * 0.33);
+DBG_RenderVector(tv_point_A, tv_point_B - tv_point_A, 255);
+DBG_RenderVector(tv_point_B, tv_point_C - tv_point_B, 255);
+DBG_RenderVector(tv_point_C, tv_point_D - tv_point_C, 255);
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+tv_point_B += tv_point_C - tv_point_B * tf_coef;
+tv_point_C += tv_point_D - tv_point_C * tf_coef;
+DBG_RenderVector(tv_point_A, tv_point_B - tv_point_A, 65280);
+DBG_RenderVector(tv_point_B, tv_point_C - tv_point_B, 65280);
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+tv_point_B += tv_point_C - tv_point_B * tf_coef;
+DBG_RenderVector(tv_point_A, tv_point_B - tv_point_A, 16711680);
+OBJ_SightGeneralSet(tv_point_B - tv_point_A, cvector(0, 0, 1));
+tv_point_A += tv_point_B - tv_point_A * tf_coef;
+OBJ_PosSet(tv_point_A);
+OBJ_PosSet(tv_point_A);

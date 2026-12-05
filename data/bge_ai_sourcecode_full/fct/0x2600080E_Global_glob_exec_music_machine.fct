@@ -1,0 +1,26 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+ti_i = 0;
+while (ti_i < 4)
+{
+    if (i_snd_mm_instance[ti_i] != -1)
+    {
+        if (f_snd_mm_volume_tgt[ti_i] != f_snd_mm_volume_cur[ti_i])
+        {
+            if (f_snd_mm_volume_cur[ti_i] > f_snd_mm_volume_tgt[ti_i])
+            {
+                f_snd_mm_volume_cur[ti_i] = MATH_FloatMax(f_snd_mm_volume_cur[ti_i] - (f_snd_mm_vitessefade[ti_i] * TIME_GetDt()), f_snd_mm_volume_tgt[ti_i]);
+            }
+            else
+            {
+                f_snd_mm_volume_cur[ti_i] = MATH_FloatMin(f_snd_mm_volume_cur[ti_i] + (f_snd_mm_vitessefade[ti_i] * TIME_GetDt()), f_snd_mm_volume_tgt[ti_i]);
+            }
+            SND_VolSet(i_snd_mm_instance[ti_i], f_snd_mm_volume_cur[ti_i] * f_snd_mm_volume_ref[ti_i]);
+        }
+    }
+    ti_i++;
+}

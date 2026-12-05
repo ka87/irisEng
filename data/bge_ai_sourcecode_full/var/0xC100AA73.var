@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+float des_f_epaisseur_faisceau = 0.800000011920929;  // flags 0xCADE
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0xA0BE; SFX_light&smoke.gao = 0x62000F8F
+float des_i_samples = 1.0;  // flags 0x7698
+int des_i_submat = 4;  // flags 0x4D65
+int des_i_move = 1;  // flags 0x2331
+int des_i_numdest = 1;
+float des_f_radius = 0.5;  // flags 0x066C
+optim int des_i_specialflag = 2311;
+object des_o_Wall_GAO = "F_Mur_colmap_barriere_WP_01@bf7eed4.gao";  // F_Mur_colmap_barriere_WP_01@bf7eed4.gao = 0xC1015606
+int des_i_canreflect = 1;
+int des_mouvement = 1;
+int des_puissance = 5;
+int des_i_type = 1;
+int des_i_forceelec = 3;
+object des_ao_dest[20] = ("Debaras_recepteur2.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x066C; Debaras_recepteur2.gao = 0xC100A6DA
+int des_i_spark = 3;

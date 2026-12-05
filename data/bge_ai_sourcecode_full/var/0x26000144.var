@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+// declaration order: 6 7 3 8 4 5 2 1
+
+int i_SF_activation_de_lEmail[60][4];
+float i_SF_activation_delay[60];
+private int ti_loop;  // flags 0x0009
+private int ti_loop2;  // flags 0x0009
+private int ti_NbMails;
+private int ti_SF;  // flags 0x0009
+private int ti_note;  // flags 0x0009
+private int ti_note_array_id;  // flags 0x0009
+
+function track2 = "Detect_o_Email_doe_go";  // Detect_o_Email_doe_go = 0x26000143

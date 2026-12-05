@@ -1,0 +1,97 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos_fx;
+int ti_alimente;
+
+if (des_i_object == 2)
+{
+    if (!i_valide_take_alim || (i_valide_take_alim && (!des_o_valide_take || (des_o_valide_take && @des_o_valide_take OBJ_CapaTest(256)))))
+    {
+        ti_alimente = 1;
+    }
+    else
+    {
+        ti_alimente = 0;
+    }
+    if (ti_alimente)
+    {
+        if (OBJ_DrawMaskGet() & 8)
+        {
+            if (TIME_Elapsed(t_time_spark, t_delay_spark))
+            {
+                t_time_spark = TIME_Get();
+                t_delay_spark = MATH_RandFloat(0.2, 1.2);
+                spark = GFX_Add(9);
+                GFX_FlagSet(spark, 0, 1);
+                GFX_FlagSet(spark, 2, 1);
+                GFX_MaterialSet(spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+                GFX_Setf(spark, 9000, 1.047198);  // gold's constant; pi/3 rounded, not the nearest float
+                GFX_Setf(spark, 9001, 2);
+                GFX_Setf(spark, 9002, 5);
+                GFX_Setf(spark, 9003, 0.9);
+                GFX_Setf(spark, 9004, 1.0);
+                GFX_Setf(spark, 9005, 0.3);
+                GFX_Setf(spark, 9006, 0.6);
+                GFX_Setf(spark, 9007, 2);
+                GFX_Setf(spark, 9008, 0.005);
+                GFX_Seti(spark, 9100, 10);
+                GFX_Seti(spark, 9102, 8 + 16);
+                GFX_Setv(spark, 9200, OBJ_PosGet() + (OBJ_BankingGet() * MATH_RandFloat(-0.2, 0.2)));
+                GFX_Setv(spark, 9201, OBJ_SightGet());
+                GFX_Setv(spark, 9202, cvector(0, 0, -2));
+                GFX_Seti(spark, 9101, COLOR_Blend(0xC0C1E539, 0xC0DDE33C, MATH_RandFloat(0, 1)));
+                GFX_Setf(spark, 9009, 0.1);
+                GFX_Setf(spark, 9010, 0.3);
+            }
+            if (haloc == -1)
+            {
+                haloc = GFX_Add(21);
+                GFX_MaterialSet(haloc, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+                GFX_FlagSet(haloc, 4, 1);
+                GFX_Setf(haloc, 21002, 0.6);
+                GFX_Seti(haloc, 21103, 1);
+                GFX_Seti(haloc, 21101, 15639458);
+            }
+            GFX_Setf(haloc, 21000, MATH_RandFloat(0.2, 0.5));
+            GFX_Setv(haloc, 21200, OBJ_PosGet() + (OBJ_BankingGet() * MATH_RandFloat(-0.14, 0.14)));
+        }
+        else
+        {
+            GFX_Del(haloc);
+            haloc = -1;
+        }
+        if (halo == -1)
+        {
+            halo = GFX_Add(21);
+            GFX_MaterialSet(halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_FlagSet(halo, 4, 1);
+            GFX_Setf(halo, 21002, 0.4);
+            GFX_Seti(halo, 21103, 1);
+            GFX_Seti(halo, 21101, 14413617);
+            GFX_Setv(halo, 21200, OBJ_PosGet() + (OBJ_BankingGet() * 0.2));
+        }
+        GFX_Setf(halo, 21000, MATH_RandFloat(0.3, 0.5));
+        if (halob == -1)
+        {
+            halob = GFX_Add(21);
+            GFX_MaterialSet(halob, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_FlagSet(halob, 4, 1);
+            GFX_Setf(halob, 21002, 0.4);
+            GFX_Seti(halob, 21103, 1);
+            GFX_Seti(halob, 21101, 14413617);
+            GFX_Setv(halob, 21200, OBJ_PosGet() - (OBJ_BankingGet() * 0.2));
+        }
+        GFX_Setf(halob, 21000, MATH_RandFloat(0.3, 0.5));
+    }
+    else
+    {
+        GFX_Del(halo);
+        halo = -1;
+        GFX_Del(halob);
+        halob = -1;
+        GFX_Del(haloc);
+        haloc = -1;
+    }
+}

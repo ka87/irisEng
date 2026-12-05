@@ -1,0 +1,66 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+tm_msg = MSG_Get();
+o_FM = tm_msg.msg_sender;
+o_target = tm_msg.msg_gao;
+if (!o_target)
+{
+    o_target = o_FM;
+}
+if (tm_msg.msg_int1 == 666)
+{
+    i_stop_orientation = 1;
+}
+haloG = GFX_Add(21);
+GFX_FlagSet(haloG, 4, 1);
+GFX_MaterialSet(haloG, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(haloG, 21002, 0.8);
+GFX_Seti(haloG, 21103, 1);
+GFX_Seti(haloG, 21101, 0xFFC280BE);
+haloG_size = 0.0;
+XMEN_OnOff(1, 1);
+XMEN_SetSize(1, -1, 2);
+if (o_FM == "_PJ_Sally.gao")  // _PJ_Sally.gao = 0x71003F5A
+{
+    v_rot_vector = OBJ_SightGet();
+    v_rot_vectorRef = OBJ_BankingGet();
+    f_rot_speed = MATH_RandFloat(4.0, 7.0);
+    f_rot_speed = 5.0;
+    f_rayon_length_max = MATH_RandFloat(1.2, 1.5);
+    i_rot_sens = MATH_RandInt(-1, 2);
+    if (!i_rot_sens)
+    {
+        i_rot_sens = MATH_RandInt(-1, 2);
+    }
+    if (!i_rot_sens)
+    {
+        i_rot_sens = -1;
+    }
+    i_rot_sens = -1;
+    f_rot_speedREF = 0.06;
+    i_rot_sensREF = MATH_RandInt(-1, 2);
+    if (!i_rot_sensREF)
+    {
+        i_rot_sensREF = MATH_RandInt(-1, 2);
+    }
+    if (!i_rot_sensREF)
+    {
+        i_rot_sensREF = -1;
+    }
+    i_rot_sensREF = -1;
+    f_rayon_length = 0.01;
+    AI_TrackCurChangeNow("Sally_TeteChercheuses_stc_loop");  // Sally_TeteChercheuses_stc_loop = 0x26002A42
+}
+else
+{
+    DYN_On();
+    DYN_FlagsSet(4, 0);
+    DYN_FrictionSet(3);
+    i_init = 1;
+    AI_CBAdd(OBJ_Me(), 0, "Sally_TeteChercheuses_stc_go");  // Sally_TeteChercheuses_stc_go = 0x26002A2A
+    AI_TrackCurStop();
+}

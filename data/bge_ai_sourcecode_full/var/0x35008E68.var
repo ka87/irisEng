@@ -1,0 +1,79 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 70 model variable(s)
+
+// declaration order: 14 62 63 20 24 3 29 25 47 42 48 26 36 43 17 9 54 30 66 58 10 55 27 41 31 44 52 4 18 56 37 32 64 65 11 33 34 67 1 5 12 59 15 49 57 6 68 69 28 21 22 38 45 39 60 7 2 61 70 50 53 19 46 51 8 13 40 23 16 35
+
+int des_i_type_magnet;  // flags 0x0002
+int des_i_VertPasVert = 3;  // flags 0x0002
+int des_i_RougePasRouge = 3;  // flags 0x0002
+int des_i_TailleX = 2;  // flags 0x0008
+int des_i_TailleY = 2;  // flags 0x0008
+private object ao_magnets[30];
+private int i_index;
+private int i_nombre_magnets;  // flags 0x0009
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_SF_detruit;
+int des_i_bouffable = 1;  // flags 0x000A
+int des_i_poussable;  // flags 0x000A
+int des_i_deplacable = 1;  // flags 0x000A
+int des_alignement_axe_monde = 1;  // flags 0x000A
+int des_i_force_necessaire = 1;  // flags 0x0008
+int des_i_mur_case_jaune = 1;  // flags 0x000A
+int des_special_tag_value;  // flags 0x0002
+int des_tag_mode_special;  // flags 0x0002
+int SV_objet_position_ID = -1;  // flags 0x0008
+int SF_tentative_de_push;
+object des_objet_a_detruire1;  // flags 0x0008
+object des_objet_a_detruire2;  // flags 0x0008
+object des_objet_a_detruire3;  // flags 0x0008
+object des_objet_a_detruire4;  // flags 0x0008
+object des_tagoff_si_capaswich;  // flags 0x0008
+private int i_default_tag_type;  // flags 0x0009
+private vector v_offset_pos;  // flags 0x0009
+private message m_push;  // flags 0x0009
+private int i_force_exercee;  // flags 0x0009
+private object ao_pousseurs[5];  // flags 0x0009
+private object o_disappear;
+private int des_prio_de_collision = 10;  // flags 0x0009
+private int i_interdire_push;  // flags 0x000B
+private int i_allow_message;  // flags 0x000B
+private int i_instance;  // flags 0x0009
+private int i_instance1;  // flags 0x0009
+private int i_snd_flag;  // flags 0x0009
+int des_i_type;  // flags 0x000A
+private float f_temps;
+private int i_has_been_moved;  // flags 0x0003
+private int i_sound_instance = -1;
+private int i_snd_freq_solo = 7000;
+private int i_snd_freq1 = 8000;
+private int i_snd_freq2 = 666;
+private int i_blocked_by_grid;  // flags 0x0003
+int i_force_exercee_old;
+float f_speed;
+vector v_tag_free_offset;
+private vector v_paffed;
+private int i_paffed;  // flags 0x0003
+object o_wp_max;
+object o_prefetch;
+int i_prefetch;
+
+function track2 = "Objet_Poussable_obp_init";  // Objet_Poussable_obp_init = 0x35008E69

@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+int des_i_decors = 1;  // flags 0xFF82
+object des_o_gaomat = "SFX_light&smoke.gao";  // flags 0xFF6D; SFX_light&smoke.gao = 0x62000F8F
+int des_i_forcechaleur;  // flags 0xFF3A
+int des_i_numdest = 1;  // flags 0xFF61
+int des_i_forcelum;  // flags 0xFF50
+int des_i_forceinerte = 2;  // flags 0x07E3
+int des_i_generator = 1;  // flags 0x0080
+int des_i_specialflag = 3150;  // flags 0x07E3
+vector des_v_offset_rayon = cvector(0.0, 0.0, -1.0);  // flags 0x0080
+object des_o_Wall_GAO = "D_Mur_colmap_barriere_WP_01.gao";  // flags 0x07E3; D_Mur_colmap_barriere_WP_01.gao = 0x1000710F
+int des_i_canreflect = 1;  // flags 0x0080
+int des_i_alone = 2;  // flags 0x07E3
+int des_i_type = 1;  // flags 0x0080
+int des_i_forceelec = 2;  // flags 0x07E3
+object des_ao_dest[20] = ("D_SFX_Elec_01.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // flags 0x0080; D_SFX_Elec_01.gao = 0x10006BCB
+int des_i_spark = 3;

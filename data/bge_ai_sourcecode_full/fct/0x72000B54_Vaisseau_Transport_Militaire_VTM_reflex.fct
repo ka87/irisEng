@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+v_speed = DYN_SpeedGetVector();
+f_speed = MATH_VecNorm(v_speed);
+if (!MATH_VecNull(v_speed))
+{
+    v_normalized_speed = MATH_VecNormalize(v_speed);
+}
+else
+{
+    v_normalized_speed = OBJ_SightGet();
+}
+v_hor_speed = v_speed;
+v_hor_speed.z = 0;
+if (!MATH_VecNull(v_hor_speed))
+{
+    v_normalized_hor_speed = MATH_VecNormalize(v_hor_speed);
+}
+else
+{
+    v_normalized_hor_speed = OBJ_SightGet();
+}

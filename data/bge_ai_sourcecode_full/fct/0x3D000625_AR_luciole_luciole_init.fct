@@ -1,0 +1,33 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float time;
+object to_obj;
+int ti_sf;
+
+BV_MinSet(cvector(-0.2, -0.2, -0.2));
+BV_MaxSet(cvector(0.2, 0.2, 0.2));
+OBJ_FlagsIdentitySet(64, 0);
+to_obj = OBJ_Me();
+to_obj.des_int3 = 0;
+OBJ_InfoPhotoParamSet(4, 16, 0, 0, 0.05, 1, 0.5, 0.25);
+if (des_i_test_cycle)
+{
+    time = @"univers.oin" Planetes_CurHour;  // univers.oin = 0x71003FF9
+    if (time > 5 && time < 19)
+    {
+        i_forcehide = 1;
+    }
+    else
+    {
+        i_forcehide = 0;
+    }
+}
+canmove = 0;
+delay = TIME_Get();
+time_att = MATH_RandFloat(0, 1);
+des_i_first_wp = MATH_RandInt(0, des_i_num_points);
+wp_current = des_ao_allpoints[des_i_first_wp];
+i_cur_wp = des_i_first_wp;
+AI_TrackCurChangeNow("AR_luciole_luciole_move");  // AR_luciole_luciole_move = 0x3D000630

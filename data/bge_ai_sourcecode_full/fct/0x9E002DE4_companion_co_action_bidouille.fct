@@ -1,0 +1,199 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_sens;
+message tm_msg;
+int ti_SF;
+int ti_SF1;
+float tf_vol;
+float tf_delai;
+int ti_spark;
+
+tv_sens = cvector(0, 0, 0);
+i_interdit_action = 1 + 2 + 4 + 8;
+i_bidouille_fonctionne = 0;
+i_texte_dit = 0;
+OBJ_CapaSet(128, 0);
+meta (ANI_IsInBlend())
+{
+}
+if (2199 > 0)
+{
+    ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2199);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF = 0;
+}
+if (2377 > 0)
+{
+    ti_SF1 = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2377);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_SF1 = 0;
+}
+f_scale_lim = 1;
+if (i_slave_action_bidouille != 89)
+{
+    if (!ti_SF)
+    {
+        if (2864 > 0)
+        {
+            ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2864);  // univers.oin = 0x71003FF9
+        }
+        i_slave_action_bidouille = 30;
+    }
+}
+else
+{
+    if (!ti_SF1)
+    {
+        i_slave_action_bidouille = 30;
+    }
+}
+ACT_ActionSet(i_slave_action_bidouille);
+if (ti_SF)
+{
+    tm_msg.msg_id = 78;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = 0;
+    tm_msg.msg_int1 = 131072;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_vec1 = tv_sens;
+    tm_msg.msg_vec2 = OBJ_PosGet();
+    tm_msg.msg_float1 = 0;
+    tm_msg.msg_float2 = 1000;
+    @o_slave_actor_action MSG_Send(tm_msg);
+}
+if (i_slave_action_bidouille != 30)
+{
+    i_snd_decoupe = SND_Request(7, 0x18000000);
+    SND_PlayLooped(i_snd_decoupe);
+    f_bidouille_vol = SND_VolGet(i_snd_decoupe);
+    SND_VolSet(i_snd_decoupe, 0);
+}
+meta (!ACT_ActionFinished())
+{
+    if (i_slave_action_bidouille != 89)
+    {
+        tv_sens = -@o_slave_actor_action OBJ_SightGet();
+    }
+    else
+    {
+        tv_sens = @o_slave_actor_action OBJ_PosGet() - OBJ_PosGet();
+    }
+    MATH_VecSetHorzNormalize(tv_sens);
+    OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), tv_sens, 6 * TIME_GetDt()), cvector(0, 0, 1));
+    if (i_slave_action_bidouille == 30)
+    {
+        if (!i_texte_dit && (ANI_CurrentFrameGet(0) > 150 && ANI_CurrentFrameGet(0) < 200))
+        {
+            i_texte_dit = 1;
+            local_message_54.msg_id = 30;
+            local_message_54.msg_int1 = 35;
+            local_message_54.msg_int2 = 0;
+            local_message_54.msg_float1 = 1.5;
+            local_message_54.msg_vec1 = cvector(0, 0, 0);
+            local_message_54.msg_vec2 = cvector(0, 0, 0);
+            local_message_54.msg_sender = 0;
+            local_message_54.msg_gao = OBJ_Me();
+            @des_o_acteur_text MSG_Send(local_message_54);
+        }
+    }
+    else
+    {
+        if (OBJ_CustomBitsTest(1024))
+        {
+            tf_vol = SND_VolGet(i_snd_decoupe);
+            tf_vol = MATH_FloatBlend(tf_vol, f_bidouille_vol, 4 * TIME_GetDt());
+            SND_VolSet(i_snd_decoupe, tf_vol);
+        }
+        else
+        {
+            tf_vol = SND_VolGet(i_snd_decoupe);
+            tf_vol = MATH_FloatBlend(tf_vol, 0, 4 * TIME_GetDt());
+            SND_VolSet(i_snd_decoupe, tf_vol);
+        }
+        if (OBJ_CapaTest(1024))
+        {
+            OBJ_CapaSet(0, 1024);
+            SND_VolSet(i_snd_decoupe, f_bidouille_vol);
+            SND_RequestPlayRandomFreq(0, -1, 0.95, 1.05);
+            ti_spark = GFX_Add(9);
+            GFX_FlagSet(ti_spark, 0, 1);
+            GFX_FlagSet(ti_spark, 2, 1);
+            GFX_MaterialSet(ti_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(ti_spark, 9000, 0.785398);  // gold's constant; pi/4 rounded, not the nearest float
+            GFX_Setf(ti_spark, 9001, 4);
+            GFX_Setf(ti_spark, 9002, 6);
+            GFX_Setf(ti_spark, 9003, 0.95);
+            GFX_Setf(ti_spark, 9004, 0.1);
+            GFX_Setf(ti_spark, 9005, 0.4);
+            GFX_Setf(ti_spark, 9006, 0.8);
+            GFX_Setf(ti_spark, 9007, 2);
+            GFX_Setf(ti_spark, 9008, 0.001);
+            GFX_Seti(ti_spark, 9100, 10);
+            GFX_Seti(ti_spark, 9102, 8);
+            GFX_Setv(ti_spark, 9200, @o_module_PlugMainG OBJ_PosGet() + (@o_module_PlugMainG OBJ_BankingGet() * 0.3));
+            GFX_Setv(ti_spark, 9201, cvector(0, 0, 1));
+            GFX_Setv(ti_spark, 9202, cvector(0, 0, -2));
+            GFX_Seti(ti_spark, 9101, 0xC080A8B3);
+        }
+        if (OBJ_CapaTest(4096))
+        {
+            OBJ_CapaSet(0, 4096);
+            SND_VolSet(i_snd_decoupe, f_bidouille_vol);
+            SND_RequestPlayRandomFreq(1, -1, 0.95, 1.05);
+            ti_spark = GFX_Add(9);
+            GFX_FlagSet(ti_spark, 0, 1);
+            GFX_FlagSet(ti_spark, 2, 1);
+            GFX_MaterialSet(ti_spark, "SFX_light&smoke.gao", 5);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Setf(ti_spark, 9000, 0.785398);  // gold's pi/4
+            GFX_Setf(ti_spark, 9001, 4);
+            GFX_Setf(ti_spark, 9002, 6);
+            GFX_Setf(ti_spark, 9003, 0.95);
+            GFX_Setf(ti_spark, 9004, 0.1);
+            GFX_Setf(ti_spark, 9005, 0.4);
+            GFX_Setf(ti_spark, 9006, 0.8);
+            GFX_Setf(ti_spark, 9007, 2);
+            GFX_Setf(ti_spark, 9008, 0.001);
+            GFX_Seti(ti_spark, 9100, 20);
+            GFX_Seti(ti_spark, 9102, 8);
+            GFX_Setv(ti_spark, 9200, @o_module_PlugMainG OBJ_PosGet() + (@o_module_PlugMainG OBJ_BankingGet() * 0.3));
+            GFX_Setv(ti_spark, 9201, cvector(0, 0, 1));
+            GFX_Setv(ti_spark, 9202, cvector(0, 0, -2));
+            GFX_Seti(ti_spark, 9101, 0xC080A8B3);
+        }
+    }
+    OBJ_CustomBitsSet(0, 1024);
+}
+SND_Destroy(i_snd_decoupe);
+i_snd_decoupe = -1;
+if (i_slave_action_bidouille != 30)
+{
+    tm_msg.msg_id = 37;
+    tm_msg.msg_sender = OBJ_Me();
+    tm_msg.msg_gao = 0;
+    tm_msg.msg_int1 = 131072;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_vec1 = tv_sens;
+    tm_msg.msg_vec2 = OBJ_PosGet();
+    tm_msg.msg_float1 = 0;
+    tm_msg.msg_float2 = 1000;
+    @o_slave_actor_action MSG_Send(tm_msg);
+}
+f_scale_lim = 0;
+ACT_ActionSet(0);
+meta (ACT_ActionIsTransition())
+{
+}
+i_slave_order = 0;
+i_way_force_recompute = 1;
+OBJ_CustomBitsSet(0, 512 + 2048);
+i_interdit_action = 0;
+OBJ_CapaSet(0, 128);
+MSG_Clear();
+am_recieved[0].msg_id = 0;
+AI_TrackCurChange("companion_co_action_normal");  // companion_co_action_normal = 0x35001FF6

@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 4 5 1 2 3
+
+object o_Text;
+object o_Secundo;
+object o_SecundoFX;
+float f_Timer;
+int i_State;
+
+function track1 = "INV_SecundoEtLaFacture_firstinit";  // INV_SecundoEtLaFacture_firstinit = 0x4901FD03

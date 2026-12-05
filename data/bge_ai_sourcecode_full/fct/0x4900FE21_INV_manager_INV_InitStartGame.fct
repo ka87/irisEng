@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+OBJ_TextFlagSet(2, 1024);
+OBJ_TextFlagSet(3, 1024);
+OBJ_TextFlagSet(4, 1024);
+@ao_Case[0] g_color_4 = ac_Color[6];
+@ao_Case[1] g_color_4 = ac_Color[6];
+@ao_Case[2] g_color_4 = ac_Color[6];
+@ao_Case[4] g_color_4 = ac_Color[6];
+@ao_Case[5] g_color_4 = ac_Color[6];
+@ao_Case[6] g_color_4 = ac_Color[5];
+ai_Slice2Case[5] = 1000;
+ai_Slice2Case[6] = 1000;
+ai_Slice2Case[7] = 1000;
+ai_Slice2Case[8] = 1000;
+ai_Slice2Case[9] = 1000;
+ai_Slice2Case[10] = 1000;
+i_CurCase = 6;
+i_CurPos = 11;
+i_SelPerso = -1;

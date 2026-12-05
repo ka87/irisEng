@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (des_i_type == 3)
+{
+    f_angle = TIME_Get();
+    AI_CBAdd(OBJ_Me(), 2, "Ondulator_ond_rumble");  // Ondulator_ond_rumble = 0x3500ADE3
+}
+else
+{
+    des_f_periode = 1 / des_f_periode;
+    des_f_periode = des_f_periode * 6.28318501;  // gold's constant; 2*pi rounded, not the nearest float
+    AI_CBAdd(OBJ_Me(), 2, "Ondulator_ond_sinus");  // Ondulator_ond_sinus = 0x3500A952
+}
+AI_TrackCurStop();

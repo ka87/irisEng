@@ -1,0 +1,19 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 3 9 4 5 6 7 1 8 2
+
+object des_o_target = 1;
+int des_mode;  // flags 0x0002
+float des_f_distance;
+object des_o_object_capa;  // flags 0x0008
+int des_capa = 256;  // flags 0x0002
+int des_capa_mode;  // flags 0x0002
+int des_paf;  // flags 0x0002
+int des_puissance = 1;  // flags 0x0002
+float des_point_de_vie = 10.0;
+
+function track0 = "detect_o_dist_detect_o_dist_init";  // detect_o_dist_detect_o_dist_init = 0x720048E8

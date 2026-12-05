@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_pos;
+vector tv_init_pos;
+vector tv_speed;
+object to_collide_object;
+
+if (i_expulse_special)
+{
+    if (!f_time_air && COL_CollideType(128))
+    {
+        to_collide_object = COL_ObjectGet(128);
+        if (i_flag_ejection_allowed && @to_collide_object OBJ_FlagsIdentityTest(4))
+        {
+            f_time_air = TIME_Get();
+            SND_RequestPlay(0, -1.0);
+            tv_speed = @to_collide_object DYN_SpeedGetVector();
+            v_grav_speed = -tv_speed;
+            tv_speed *= 2.0;
+            tv_speed += OBJ_BankingGet() * (@to_collide_object DYN_SpeedGet() * 0.75);
+            DYN_GravitySet(cvector(0, 0, des_f_base_gravity));
+            DYN_SpeedSetVector(tv_speed);
+        }
+    }
+    return;
+}
+if (i_optim_VF)
+{
+    return;
+}
+AI_Execute("Objet_Flottant_OF_exec_GFX_Fire");  // Objet_Flottant_OF_exec_GFX_Fire = 0x72005E12
+AI_Execute("Objet_Flottant_OF_exec_GFX_Smoke");  // Objet_Flottant_OF_exec_GFX_Smoke = 0x72005E11
+if (des_mobilite)
+{
+    tv_pos = OBJ_PosGet();
+    tv_init_pos = OBJ_PosInitGet();
+    tv_init_pos.z = tv_pos.z;
+    OBJ_PosSet(tv_init_pos);
+}
+if (GFX_Airtrace != -1)
+{
+    tv_pos = OBJ_PosGet();
+    tv_pos.z = f_last_valid_water_Z + 0.2;
+    GFX_Setv(GFX_Airtrace, 12206, tv_pos);
+}
+if (SV_objet_position_ID > 0)
+{
+    tv_pos = OBJ_PosGet();
+    if (i_flag_in_water)
+    {
+        tv_pos.z = f_last_valid_water_Z + (0.2 + 1);
+    }
+    @"univers.oin" Special_vectors[SV_objet_position_ID] = tv_pos;  // univers.oin = 0x71003FF9
+}

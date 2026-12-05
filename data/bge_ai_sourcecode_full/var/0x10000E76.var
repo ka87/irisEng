@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int TAG_etage = 1;  // flags 0x0616
+int type_de_fonctionnement = 1;  // flags 0x4040
+object TAG_WP_extremite_1 = "OBJ_porte_bas_CouloirAscenc_Et1_WP2.gao";  // flags 0x3F00; OBJ_porte_bas_CouloirAscenc_Et1_WP2.gao = 0x26003A1F
+object TAG_WP_extremite_2 = "OBJ_porte_bas_CouloirAscenc_Et1_WP1.gao";  // flags 0xBF80; OBJ_porte_bas_CouloirAscenc_Et1_WP1.gao = 0x26003A20
+int SF_qui_me_commande = 2056;  // flags 0x4080
+object Capa_qui_me_commande1 = "OBJ_BNK_Interrupteur_Et1.gao";  // OBJ_BNK_Interrupteur_Et1.gao = 0x10000D51

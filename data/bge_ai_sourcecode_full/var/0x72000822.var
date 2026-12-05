@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+// declaration order: 6 4 1 3 7 2 5
+
+int des_f_sound_rayon;  // flags 0x0008
+float des_f_sound_delay;  // flags 0x0008
+object des_o_objet_a_tester;  // flags 0x0008
+int des_capa_a_tester = 1;  // flags 0x0002
+int des_mode;  // flags 0x0006
+private float f_time_last_activation;
+private int i_flag_already_played;
+
+function track0 = "Sound_Generator_SG_init";  // Sound_Generator_SG_init = 0x7200081D

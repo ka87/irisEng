@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_unused1;
+int ti_unused2;
+
+if (GFX_Halo != -1)
+{
+    GFX_Del(GFX_Halo);
+    GFX_Halo = -1;
+}
+GFX_Del(halo);
+GFX_Del(GFX_Lightning_1);
+GFX_Del(GFX_Lightning_2);
+OBJ_FlagInvisibleSet(1);
+TIME_Wait(0.100000001);
+OBJ_Destroy();

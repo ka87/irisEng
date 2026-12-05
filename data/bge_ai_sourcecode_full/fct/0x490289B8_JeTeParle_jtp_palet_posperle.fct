@@ -1,0 +1,61 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_sf;
+int ti_PerleVisible;
+object tete;
+vector v;
+
+if (des_o_jesuisla_desactive && des_o_jesuisla_active)
+{
+    ti_PerleVisible = 0;
+    if (2838 > 0)
+    {
+        ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2838);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_sf = 0;
+    }
+    if (!ti_sf)
+    {
+        ti_PerleVisible = 1;
+    }
+    else
+    {
+        if (2839 > 0)
+        {
+            ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2839);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_sf = 0;
+        }
+        if (ti_sf)
+        {
+            if (2840 > 0)
+            {
+                ti_sf = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 2840);  // univers.oin = 0x71003FF9
+            }
+            else
+            {
+                ti_sf = 0;
+            }
+            if (!ti_sf)
+            {
+                ti_PerleVisible = 1;
+            }
+        }
+    }
+    @des_o_jesuisla_desactive OBJ_FlagInvisibleSet(1 - ti_PerleVisible);
+    @des_o_jesuisla_active OBJ_FlagInvisibleSet(1 - ti_PerleVisible);
+    if (ti_PerleVisible)
+    {
+        tete = ANI_CanalObjectGet(0);
+        v = @tete OBJ_PosGet() + (0.5 * @tete OBJ_BankingGet());
+        v += 0.05 * @tete OBJ_SightGet();
+        @des_o_jesuisla_desactive OBJ_PosSet(v);
+        @des_o_jesuisla_active OBJ_PosSet(v);
+    }
+}

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!OBJ_CapaTest(0x200))
+{
+    @"_PJ_Camera.gao" VIEW_AssignObject(0);  // _PJ_Camera.gao = 0x71003F56
+    VIEW_FocaleSet(0, f_focal_normal);
+    WOR_RefreshVisibility(0);
+    AI_TrackCurChangeNow("camera_speciale_cs_init");  // camera_speciale_cs_init = 0x9E0007ED
+}
+VIEW_AssignObject(0);

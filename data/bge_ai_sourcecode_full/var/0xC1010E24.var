@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+float des_f_OFF_size_max = 0.10000000149011612;  // flags 0x0080
+float des_f_OFF_speed_min = 1.0;  // flags 0x0B7D
+float des_f_OFF_speed_max = 1.5;  // flags 0x0080
+float des_f_gravity;  // flags 0x0B7D
+float des_f_ON_speed_min = 1.0;  // flags 0x0080
+float des_f_ON_speed_max = 20.0;  // flags 0x0B7D
+float des_f_ON_size_min = 0.699999988079071;  // flags 0x0080
+float des_f_ON_size_max = 0.800000011920929;  // flags 0x0B7D
+object des_o_BV = "DEC_06_18_chotube2_flamme.gao";  // flags 0x0080; DEC_06_18_chotube2_flamme.gao = 0xC1010E26
+float des_f_wind;  // flags 0x0B7D
+float des_f_wind_current_speed_coef;  // flags 0x0080
+float des_f_OFF_size_min;

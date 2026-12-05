@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+private int des_bone_a_suivre = -1;  // flags 0x0005
+private float des_f_delai_fade_out = 1.0;  // flags 0x000B
+save private object des_perso_a_suivre = "Cine_SFX_Oeil_Snaponbone_D.gao";  // Cine_SFX_Oeil_Snaponbone_D.gao = 0xBF004405
+save private float des_f_delai_fade_in = 0.25;  // flags 0x0017
+save private float des_f_delai_OFF_min = 0.5;  // flags 0x001D
+reinit private float des_f_delai_OFF_max = 1.0;  // flags 0x0023
+reinit private float des_f_size = 0.4000000059604645;  // flags 0x0029
+reinit private float des_f_extraction = 0.20000000298023224;  // flags 0x002F
+save reinit private float des_f_delai_ON_min = 0.5;  // flags 0x0035
+save reinit private float des_f_freq = 5.0;  // flags 0x003B
+saveal private float des_f_delai_ON_max = 1.0;  // flags 0x0041
+saveal private color des_c_color_ON_1 = 0x0095B93B;  // flags 0x0047
+color des_c_color_ON_2 = 0x005A9513;

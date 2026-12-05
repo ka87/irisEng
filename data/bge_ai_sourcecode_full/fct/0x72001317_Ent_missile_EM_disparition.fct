@@ -1,0 +1,34 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+color tc_color;
+
+if (TIME_Elapsed(f_time_start, 1))
+{
+    AI_TrackStop(1);
+    COL_ColSetActivationSet(0, -1);
+    f_time_disp = TIME_Get();
+    f_size_halo = 2;
+    meta (!TIME_Elapsed(f_time_disp, 2))
+    {
+        f_largeur_X_men = MATH_FloatBlend(f_largeur_X_men, 0, 4 * TIME_GetDt());
+        XMEN_SetSize(0, -1, f_largeur_X_men);
+        f_size_halo = MATH_FloatMax(f_size_halo - (TIME_GetDt() * 6), 0);
+        GFX_Setf(GFX_Halo, 21000, f_size_halo);
+    }
+    if (GFX_Halo != -1)
+    {
+        GFX_Del(GFX_Halo);
+        GFX_Halo = -1;
+    }
+    OBJ_Destroy();
+}
+else
+{
+    tf_coef = 1 - (TIME_Get() - f_time_start);
+    tc_color = COLOR_Blend(0, c_color, tf_coef);
+    GFX_Seti(GFX_Halo, 4102, tc_color);
+    GFX_Setf(GFX_Halo, 4000, 12 * tf_coef);
+}

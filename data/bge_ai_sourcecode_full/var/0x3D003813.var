@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+object des_o_BV_zone = "ZON_Anemone.gao";  // flags 0x4F78; ZON_Anemone.gao = 0x3D003818
+float des_f_longueur = 6.0;  // flags 0xFFFF
+float des_f_dist_action = 3.5;  // flags 0x7874
+int des_i_mapetage = 1;
+object des_o_cine = "INV_PresMateria.gao";  // INV_PresMateria.gao = 0x3D003837

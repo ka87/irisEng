@@ -1,0 +1,51 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 42 model variable(s)
+
+// declaration order: 7 20 21 25 8 26 31 2 9 27 15 1 28 3 38 22 16 41 33 39 17 42 34 11 29 18 12 35 30 32 36 4 13 37 5 40 23 19 6 10 14 24
+
+float des_f_dist_centre_grav = 2.0;  // flags 0x0008
+float des_f_air_gravity = -1.5;  // flags 0x0008
+float des_f_air_friction = 0.9900000095367432;  // flags 0x0008
+object des_ao_concurrents[20];  // flags 0x0008
+int des_i_numconcurrents;
+network des_o_network;
+object des_o_text_3D;
+object des_o_course_mgr;
+private object o_all_way[200];
+private int i_num_way;
+private int i_cur_way;
+private int i_prev_way;
+private int i_next_way;
+private int i_real_next;
+private int i_real_next_choose;
+private object o_nextwp;
+private vector v_speed_sight;
+private vector v_blend_sight;
+private float f_speed_norm;
+private object o_concurrent;
+private float f_last_speed;
+private vector v_pos_togo;
+private vector v_pos_tochoose;
+private vector v_grav_pos;
+private vector v_grav_speed;
+private float f_time_choix;
+private float f_blend_speed;
+private float f_time_spark;
+private int i_gfxhalo1 = -1;
+private int i_gfxhalo2 = -1;
+private int i_gfxhalo3 = -1;
+private color c_save_col_mat;
+color c_init_col_mat = 0x0050F050;
+private color c_col_mat;
+private int i_mode_col;
+private float f_time_pub;
+private int i_cur_pub;
+private float blend_col;
+private int i_can_change_text;
+private float f_time_change_text = 5.0;
+private float f_time_halo_bleu;
+private vector v_blend_helice;
+
+function track0 = "course_fly_cf_init";  // course_fly_cf_init = 0x3D001011

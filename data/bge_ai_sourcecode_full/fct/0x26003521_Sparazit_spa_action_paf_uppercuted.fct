@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_int;
+object to_actor;
+message tm_msg;
+vector tv_offset;
+vector tv_speed;
+float tf_norm;
+float tf_angle;
+vector tv_test1;
+int ti_snd;
+vector tv_pos;
+
+i_fct_current_comport = 15;
+if (i_fct_current_comport_old != i_fct_current_comport)
+{
+    i_fct_current_comport_old = i_fct_current_comport;
+    COL_ColSetActivationSet(1 + 2, 64 + 16);
+    COL_ZoneSizeSet(1, cvector(1.9, 1.9, 1.9));
+    ti_snd = SND_RequestPlay(5, -1);
+    SND_FreqSet(ti_snd, SND_FreqGet(ti_snd) * MATH_RandFloat(0.8, 1.2));
+    i_on_ground = 1;
+    i_disable_matrix = 0;
+    i_flag_matrix_selected = 0;
+    f_time_uppercuted = 0;
+    ACT_ActionSet(14);
+}
+if (COL_CollideType(64) && !i_on_ground && @"GST_Global.gao" o_mode_matrix_acteur != o_me)  // GST_Global.gao = 0x710047BC
+{
+    i_disable_matrix = 1;
+    o_me.des_flags &= ~2097152;
+    DYN_FrictionVectorSet(cvector(5, 5, 0));
+    COL_ZoneSizeSet(1, cvector(1.4, 1.4, 1.4));
+    i_FM_flag_dangereux = 0;
+    i_FM_flag_invulnerable = 0;
+    AI_TrackCurChange("Sparazit_spa_action_2D");  // Sparazit_spa_action_2D = 0x7100F70F
+}
+else
+{
+    tv_speed = DYN_SpeedGetVector();
+    if (tv_speed.z <= 1)
+    {
+        i_on_ground = 0;
+    }
+    @"GST_Global.gao" i_mode_matrix = 1;  // GST_Global.gao = 0x710047BC
+    o_me.des_flags |= 2097152;
+    if (!@"GST_Global.gao" i_mode_matrix_aborted && (i_flag_matrix_selected || (@"GST_Board_panel.gao" mode_matrix_on == 1 && @"GST_Global.gao" o_mode_uppercuted_acteur == o_me)))  // GST_Global.gao = 0x710047BC; GST_Board_panel.gao = 0x6C00AD97
+    {
+        f_time_uppercuted = TIME_Get();
+        OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @"_PJ_Sally.gao" OBJ_PosGet() - OBJ_PosGet(), 15.0 * TIME_GetDt()), MATH_VecBlend(OBJ_BankingGet(), cvector(0, 0, 1), 10.0 * TIME_GetDt()));  // _PJ_Sally.gao = 0x71003F5A
+        i_flag_matrix_selected = 1;
+        DYN_GravitySet(cvector(0, 0, 0));
+        DYN_TractionSet(cvector(0, 0, 0));
+        DYN_SpeedSetVector(cvector(0, 0, 0));
+        tv_pos = OBJ_PosGet();
+        tv_pos.z = @"_PJ_Sally.gao" OBJ_PosGet().z + 0.8;  // _PJ_Sally.gao = 0x71003F5A
+        OBJ_PosSet(MATH_VecBlend(OBJ_PosGet(), tv_pos, 20.0 * TIME_GetDt()));
+    }
+    else
+    {
+        if (@"GST_Board_panel.gao" mode_matrix_on == 1 || (f_time_uppercuted && TIME_Elapsed(f_time_uppercuted, 0.5)))  // GST_Board_panel.gao = 0x6C00AD97
+        {
+            i_disable_matrix = 1;
+            DYN_GravitySet(cvector(0, 0, -40));
+        }
+    }
+}

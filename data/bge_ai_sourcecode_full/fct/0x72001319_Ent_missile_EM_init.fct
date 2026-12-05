@@ -1,0 +1,69 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+object to_sender;
+
+DYN_On();
+DYN_FlagsSet(4 + 16777216, 0);
+to_sender = OBJ_Me();
+m_msg = MSG_Get();
+while (m_msg.msg_id)
+{
+    to_sender = m_msg.msg_sender;
+    if (m_msg.msg_id == 1)
+    {
+        if (m_msg.msg_gao)
+        {
+            des_o_target = m_msg.msg_gao;
+        }
+        if (m_msg.msg_float1 >= 0)
+        {
+            des_f_rotation_speed_max = m_msg.msg_float1;
+        }
+        if (m_msg.msg_float2 >= 0)
+        {
+            des_f_init_speed = m_msg.msg_float2;
+        }
+        if (m_msg.msg_int1 >= 0)
+        {
+            des_f_life_time = m_msg.msg_int1;
+        }
+        if (m_msg.msg_int2 >= 0)
+        {
+            des_f_traction = m_msg.msg_int2;
+        }
+        if (!MATH_VecNull(m_msg.msg_vec1))
+        {
+            v_target_pos = m_msg.msg_vec1;
+        }
+        if (!MATH_VecNull(m_msg.msg_vec2))
+        {
+            tv_temp = m_msg.msg_vec2;
+            des_f_friction = tv_temp.x;
+        }
+    }
+    m_msg = MSG_Get();
+}
+OBJ_RegisterKill(des_o_target, des_o_target);
+BV_MinSet(cvector(-400, -400, -400));
+BV_MaxSet(cvector(400, 400, 400));
+m_msg.msg_id = 77;
+m_msg.msg_sender = OBJ_Me();
+m_msg.msg_gao = to_sender;
+m_msg.msg_int1 = 1;
+m_msg.msg_float1 = des_f_life_time;
+@des_o_target MSG_Send(m_msg);
+f_time_start = TIME_Get();
+DYN_GravitySet(des_v_gravity);
+DYN_FrictionSet(des_f_friction);
+DYN_SpeedSetVector(OBJ_SightGet() * des_f_init_speed);
+GFX_Halo = GFX_Add(21);
+GFX_FlagSet(GFX_Halo, 4, 1);
+GFX_MaterialSet(GFX_Halo, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+GFX_Setf(GFX_Halo, 21002, 0);
+GFX_Seti(GFX_Halo, 21103, 1);
+GFX_Setf(GFX_Halo, 21000, 2);
+AI_TrackChange(2, "Ent_missile_EM_comportement");  // Ent_missile_EM_comportement = 0x72001316
+AI_TrackCurChangeNow("Ent_missile_EM_reflex");  // Ent_missile_EM_reflex = 0x7200131A

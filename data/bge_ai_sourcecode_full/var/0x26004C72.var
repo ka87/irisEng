@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+float des_f_traction = 400.0;  // flags 0x4316
+float des_f_init_speed = 600.0;
+object o_mon_papa = "DUP_Bs1_Missile.gao";  // DUP_Bs1_Missile.gao = 0x26004C75
+float des_f_explosion_size_rand = 4.0;
+float f_size_halo = 100.0;
+int des_i_num_explosion = 22;
+object des_o_target = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+int des_drop = 3;
+object o_target = "_PJ_Enterprise.gao";  // _PJ_Enterprise.gao = 0x71003F3E
+float des_f_explosion_size = 15.0;  // flags 0x3F0C
+int des_puissance = 3;
+float f_size = 100.0;
+float des_f_rotation_speed = 4.5;

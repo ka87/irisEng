@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+// declaration order: 2 3 4 5 1
+
+int SF_1;
+int SF_2;
+int SF_3;
+int SF_4;
+private int i_mdf_play;
+
+function track2 = "SND_mdf_4SF_sm4_go";  // SND_mdf_4SF_sm4_go = 0x260004B7

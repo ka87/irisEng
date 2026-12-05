@@ -1,0 +1,88 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_indice;
+int ti_bitstate;
+int ti_tests_reussis;
+int ti_tests_a_reussir;
+
+if (!TIME_Elapsed(f_temps, f_frequence_test))
+{
+    return;
+}
+f_temps = TIME_Get();
+ti_tests_reussis = 0;
+ti_tests_a_reussir = 0;
+if (des_i_specialFlag_vrai1 > 0)
+{
+    ti_tests_a_reussir++;
+    if (des_i_specialFlag_vrai1 > 0)
+    {
+        ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialFlag_vrai1);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_bitstate = 0;
+    }
+    if (ti_bitstate)
+    {
+        ti_tests_reussis++;
+    }
+}
+if (des_i_specialFlag_vrai2 > 0)
+{
+    ti_tests_a_reussir++;
+    if (des_i_specialFlag_vrai2 > 0)
+    {
+        ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialFlag_vrai2);
+    }
+    else
+    {
+        ti_bitstate = 0;
+    }
+    if (ti_bitstate)
+    {
+        ti_tests_reussis++;
+    }
+}
+if (des_i_specialFlag_faux1 > 0)
+{
+    ti_tests_a_reussir++;
+    if (des_i_specialFlag_faux1 > 0)
+    {
+        ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialFlag_faux1);
+    }
+    else
+    {
+        ti_bitstate = 0;
+    }
+    if (!ti_bitstate)
+    {
+        ti_tests_reussis++;
+    }
+}
+if (des_i_specialFlag_faux2 > 0)
+{
+    ti_tests_a_reussir++;
+    if (des_i_specialFlag_faux2 > 0)
+    {
+        ti_bitstate = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], des_i_specialFlag_faux2);
+    }
+    else
+    {
+        ti_bitstate = 0;
+    }
+    if (!ti_bitstate)
+    {
+        ti_tests_reussis++;
+    }
+}
+if (ti_tests_reussis >= des_i_nbre_conditions)
+{
+    OBJ_CapaSet(256, 0);
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+}

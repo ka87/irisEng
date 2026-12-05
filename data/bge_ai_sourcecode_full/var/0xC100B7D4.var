@@ -1,0 +1,21 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 16 model variable(s)
+
+float SND_FX_Doppler = 0.4000000059604645;  // flags 0x073B
+int SND_stereo_souffle;
+int des_triche_xb26_status = 2;
+int des_SF_a_mettre_a_1[10] = (4054, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+int i_PLAN_liste_des_SF[31] = (1390, 1391, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+float SND_FX_Pourcentage = 0.4000000059604645;
+int SND_FX_Mode = 6;
+color i_Ambiant = 0xFF343C1D;
+color i_Ambiant2 = 0xFF4A5529;
+int des_triche_xb27_status = 2;
+object o_PLAN_liste_des_zones[31] = ("WP_CarteChangeEtage_15.gao", "DEC_salle_bossNazh.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // WP_CarteChangeEtage_15.gao = 0x49027F06; DEC_salle_bossNazh.gao = 0xC1013B64
+int des_numero_de_l_entree = 4;
+float sfx_Fog_near = 1.2000000476837158;
+int des_triche_domz_status = 2;
+int des_triche_xb25_status = 2;
+float sfx_Fog_far = 5.0;

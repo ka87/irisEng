@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+int SF_objet_HS = 2385;  // flags 0x3E33
+float des_f_speedrotation = 1.2000000476837158;  // flags 0x4039
+int SF_objet_Down = 2386;  // flags 0x3F80
+float des_f_bullrush_proposition = 10.0;
+int SV_objet_position_ID = 17;
+int des_i_point_de_vie = 20;  // flags 0x3E33
+object des_o_bullrush_zone = "ZON_Toupie_1.gao";  // ZON_Toupie_1.gao = 0x72002981
+int SV_objet_banking_ID = 18;

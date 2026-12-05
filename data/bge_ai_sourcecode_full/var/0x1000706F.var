@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_o_actor_capa[10] = ("TOR_LAUNCHER1.gao", "TOR_LAUNCHER1_1.gao", "TOR_LAUNCHER1_1_Mur.gao", "TOR_LAUNCHER1_Mur.gao", "TOR_LAUNCHER2.gao", "TOR_LAUNCHER2_2.gao", "TOR_LAUNCHER2_2_Mur.gao", "TOR_LAUNCHER2_Mur.gao", nobody, nobody);  // TOR_LAUNCHER1.gao = 0x7200076C; TOR_LAUNCHER1_1.gao = 0x10001182; TOR_LAUNCHER1_1_Mur.gao = 0x1000143B; TOR_LAUNCHER1_Mur.gao = 0x10001438; TOR_LAUNCHER2.gao = 0x10001162; TOR_LAUNCHER2_2.gao = 0x10001185; TOR_LAUNCHER2_2_Mur.gao = 0x1000143E; TOR_LAUNCHER2_Mur.gao = 0x10001441
+int des_i_type_test = 1;

@@ -1,0 +1,153 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_pied;
+object to_sally;
+object to_obj;
+message msg;
+int ti_allowed;
+text to_text;
+int ti_numpied;
+vector tv_temp;
+object to_bp;
+int ti_des_flags;
+
+if (AI_TrackCurGetNum() == 3)
+{
+    ti_numpied = 0;
+    to_pied = des_o_piedg;
+}
+else
+{
+    ti_numpied = 1;
+    to_pied = des_o_piedd;
+}
+push(ti_numpied);
+push(to_pied);
+AI_Execute("caisse_man_cm_exec_fight");   // caisse_man_cm_exec_fight = 0x5E000351
+if (!TIME_Elapsed(f_time_pied_att_msg, 0.5))
+{
+    return;
+}
+@to_pied DYN_On();
+@to_pied DYN_FlagsSet(4, 0);
+@to_pied DYN_GravitySet(des_v_gravity);
+tv_temp = @to_pied OBJ_PosInitGet() - @to_pied OBJ_PosGet();
+if (MATH_VecNorm(tv_temp) < 0.2)
+{
+    @to_pied DYN_TractionSet(cvector(0, 0, 0));
+}
+else
+{
+    @to_pied DYN_TractionSet(tv_temp);
+}
+@to_pied OBJ_BankingGeneralSet(@to_pied OBJ_SightGet(), -cvector(0, 0, 1));
+msg = @to_pied MSG_Get();
+@to_pied MSG_Clear();
+if (msg.msg_id == 37)
+{
+    if (msg.msg_int1 & 7 && msg.msg_int1 & 7 > 2)
+    {
+        @to_pied SND_Play(SND_Request(6 + MATH_RandInt(0, 2), 402653184 + 128));
+        ai_numpaf[ti_numpied]++;
+        if (ai_numpaf[ti_numpied] > i_cpt_sphere || msg.msg_int1 & 7 >= 5)
+        {
+            OBJ_CapaSet(256, 0);
+            @to_pied SND_Play(SND_Request(1, 402653184 + 128));
+            ai_numpaf[ti_numpied] = 0;
+            if (!i_chute)
+            {
+                ai_etat[ti_numpied] = 1;
+                if (msg.msg_int1 & 7 >= 5)
+                {
+                    af_speedmonte[ti_numpied] = des_f_speedmonte * 0.9;
+                    av_gravity[ti_numpied] = des_v_gravity;
+                    af_finhaut[ti_numpied] = 0.1;
+                    if (ai_etat[1 - ti_numpied])
+                    {
+                        ai_etat[1 - ti_numpied] = 1;
+                        af_speedmonte[1 - ti_numpied] = des_f_speedmonte * 0.9;
+                        av_gravity[1 - ti_numpied] = des_v_gravity;
+                        af_finhaut[1 - ti_numpied] = 0.1;
+                        if (1 - ti_numpied)
+                        {
+                            to_pied = des_o_piedd;
+                        }
+                        else
+                        {
+                            to_pied = des_o_piedg;
+                        }
+                        @to_pied DYN_SpeedSetVector(cvector(0, 0, 0));
+                    }
+                }
+                else
+                {
+                    if (msg.msg_int1 & 7 >= 3)
+                    {
+                        if (@"univers.oin" Perso_ID_status[1] == 1)  // univers.oin = 0x71003FF9
+                        {
+                            af_speedmonte[ti_numpied] = des_f_speedmonte / 1.5;
+                            av_gravity[ti_numpied] = des_v_gravity;
+                            af_finhaut[ti_numpied] = 0.01;
+                        }
+                        else
+                        {
+                            if (ai_etat[1 - ti_numpied])
+                            {
+                                ai_etat[1 - ti_numpied] = 1;
+                                af_speedmonte[1 - ti_numpied] = des_f_speedmonte * 0.9;
+                                av_gravity[1 - ti_numpied] = des_v_gravity;
+                                af_finhaut[1 - ti_numpied] = 0.1;
+                                if (1 - ti_numpied)
+                                {
+                                    to_pied = des_o_piedd;
+                                }
+                                else
+                                {
+                                    to_pied = des_o_piedg;
+                                }
+                                @to_pied DYN_SpeedSetVector(cvector(0, 0, 0));
+                            }
+                            af_speedmonte[ti_numpied] = des_f_speedmonte * 0.9;
+                            av_gravity[ti_numpied] = des_v_gravity;
+                            af_finhaut[ti_numpied] = 0.1;
+                        }
+                    }
+                }
+                f_delay_autre = TIME_Get();
+                i_cpt_paf_pied++;
+                AI_TrackCurChangeNow("caisse_man_cm_piedpaf");   // caisse_man_cm_piedpaf = 0x5E000330
+            }
+        }
+        else
+        {
+            if (!i_chute)
+            {
+                @to_pied SND_Play(SND_Request(3, 402653184 + 128));
+                if (AI_TrackCurGetNum() == 3)
+                {
+                    ti_numpied = 0;
+                    to_pied = des_o_piedg;
+                }
+                else
+                {
+                    ti_numpied = 1;
+                    to_pied = des_o_piedd;
+                }
+                @to_pied MSG_Clear();
+                ai_etat[ti_numpied] = 3;
+                af_speedmonte[ti_numpied] = des_f_speedmonte / 4;
+                av_gravity[ti_numpied] = cvector(0, 0, -15);
+                af_finhaut[ti_numpied] = 3;
+                @to_pied DYN_GravitySet(av_gravity[ti_numpied]);
+                @to_pied DYN_TractionSet(cvector(0, 0, 0));
+                @to_pied DYN_SpeedSetVector(cvector(0, 0, 2));
+                @to_pied OBJ_BankingGeneralSet(@to_pied OBJ_SightGet(), -cvector(0, 0, 1));
+                f_delay_autre = TIME_Get();
+                i_cpt_paf_pied++;
+                AI_TrackCurChangeNow("caisse_man_cm_piedpaf");
+            }
+        }
+    }
+}

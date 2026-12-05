@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2811;  // flags 0x7A77
+int des_i_cine_type = 3;  // flags 0x9D9A
+object des_o_actor_capa1 = "CINE_manivelle_events_AR.gao";  // flags 0x9497; CINE_manivelle_events_AR.gao = 0xD9006DF9
+int des_i_SndMdf_Ambiance;

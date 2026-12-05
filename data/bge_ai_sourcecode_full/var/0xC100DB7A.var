@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+int ai_consequences[20][3] = (1634, 1644, 0, 1636, 1646, 0, 1638, 1646, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x4D61
+int Valide_Effet_1_Question;  // flags 0x4D61
+text at_questionsReponses[20][2] = (text(3489673258, 232), text(3489673258, 233), text(3489673258, 234), text(3489673258, 235), text(3489673258, 236), text(3489673258, 237), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(3489673258, 242), text(3489673258, 243), text(3489673258, 244), text(3489673258, 245), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x4D61
+int des_i_animaux = 10;  // flags 0x4D61
+float f_dist_regard = 9.999999747378752e-05;  // flags 0x5B6E
+int i_compotement_specifique = 2;  // flags 0x5B6E
+int ai_conditions[20][4] = (11634, 12253, 0, 0, 11636, 2253, 12312, 0, 11638, 2312, 12255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1644, 1634, 0, 0, 1646, 2178, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x5B6E
+int ai_grisage[20] = (1635, 1637, 1639, 0, 0, 1645, 1647, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x3146
+int i_ne_tourne_que_la_tete = 1;  // flags 0x4D61
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));  // flags 0x3F54
+int des_i_sf_jesuis_la = 10057;  // flags 0x3F54

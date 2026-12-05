@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+int des_i_quartier_pietons = 1;  // flags 0x6E61
+int des_type_speed = 1;  // flags 0x7561
+float des_f_Y_min_offset = -2.0;  // flags 0x6575
+float des_f_Z_water_offset = -0.5;  // flags 0x736E
+float des_f_Y_max_offset = 4.0;
+float des_f_speed = 7.0;  // flags 0x6E6F
+vector des_v_friction = cvector(4.0, 4.0, 10.0);  // flags 0x6F69
+int i_water_z_categ0 = -1;  // flags 0x6972
+int i_water_z_categ1 = -1;  // flags 0x6569
+int des_water_trace;
+object des_o_bison_fute = "GST_BizonFute.gao";  // flags 0x5F6E; GST_BizonFute.gao = 0x3D0032F1
+int des_i_temps_echec = 400;
+object des_o_wp_of_net = "NET_Vehicules07.gao";  // flags 0x5F69; NET_Vehicules07.gao = 0x3D0032E7
+int des_mode = 1;  // flags 0x616C
+int des_ignore_player_aircraft = 1;

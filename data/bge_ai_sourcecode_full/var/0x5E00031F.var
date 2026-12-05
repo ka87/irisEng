@@ -1,0 +1,162 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 149 model variable(s)
+
+// declaration order: 97 84 98 48 73 85 27 16 113 58 140 123 17 114 49 78 59 86 105 18 87 60 38 21 74 115 75 133 8 39 61 19 22 124 28 106 62 29 30 9 141 116 88 99 50 1 79 142 117 89 134 2 51 52 118 135 63 76 64 107 65 31 90 125 10 66 40 91 53 32 23 100 80 41 42 20 11 12 101 67 119 136 120 77 126 127 33 108 81 109 68 143 92 110 24 144 13 25 93 145 82 3 4 54 14 34 128 5 121 102 122 103 104 83 43 55 129 146 137 130 56 6 44 45 26 147 69 148 7 94 138 35 15 36 70 131 95 46 71 37 47 132 111 139 57 112 72 96 149
+
+private vector tag_vectorpos;  // flags 0x0009
+private vector tag_vectorsight;  // flags 0x0009
+private int tag_flag;  // flags 0x000B
+private int tag_value = 64;  // flags 0x0009
+private int tag_change_value = 64;  // flags 0x0009
+private int tag_type;  // flags 0x0009
+private int tag_change_type;  // flags 0x0009
+private int tag_mode;  // flags 0x0009
+private int tag_change_mode;  // flags 0x0009
+private int tag_etage;  // flags 0x0009
+int tag_etage_force = -1;  // flags 0x0008
+private vector tag_2x2dyn_pos[4];  // flags 0x0009
+private float tag_size = 0.3499999940395355;  // flags 0x0009
+private float tag_change_size = 0.3499999940395355;  // flags 0x0009
+private vector tag_change_free_pos1;  // flags 0x0009
+private vector tag_free_pos1;  // flags 0x0009
+private vector tag_change_free_pos2;  // flags 0x0009
+private vector tag_free_pos2;
+int i_way_force_recompute = 1;  // flags 0x000A
+private int i_way_moving = 1;  // flags 0x000B
+private vector v_way_currentpos;  // flags 0x0009
+private vector v_way_destpos;  // flags 0x0009
+private vector v_way_case_next;  // flags 0x0009
+private vector v_way_case_dest;  // flags 0x0009
+private vector v_way_speed;  // flags 0x0009
+private vector v_way_sight;  // flags 0x0009
+private float f_way_blendrotate = 0.20000000298023224;  // flags 0x0009
+private int i_way_algo_limitdestpos = 10;  // flags 0x0009
+private int i_way_etage_dest;  // flags 0x0009
+private vector v_way_old_case;  // flags 0x0009
+private int i_way_search_around_destpos = 1;  // flags 0x000B
+private int i_way_destpos_error;  // flags 0x000B
+private float f_way_len_big = 20.0;  // flags 0x0009
+private float f_way_test_born = 4.0;  // flags 0x0009
+private int i_way_case_nbr = -1;  // flags 0x0009
+private float f_way_time_newcell;
+object des_o_cuisseg;
+object des_o_cuissed;
+object des_o_piedg;
+object des_o_piedd;
+object des_o_para;
+object des_o_Perle;
+object des_o_grille1;
+object des_o_grille2;
+object des_o_sphere;
+object des_o_missile;
+object des_o_faisceau;
+object des_o_PUM_sphere;
+object des_o_par_g;
+object des_o_par_d;
+object o_extremite_laser;
+float des_f_timepara;
+float des_f_timeattend = 2.0;
+float des_f_timerougit = 1.0;
+float des_f_timeshoot = 2.0;
+float des_f_attentechute = 10.0;
+float des_f_timechangemode = 1.0;
+float des_f_lenray = 25.0;
+int des_i_maxpaf = 4;
+float des_f_speedmonte = 2.0;
+float des_f_speedmontefort = 4.0;
+vector des_v_gravity = cvector(0.0, 0.0, -30.0);
+vector des_v_gravityfort = cvector(0.0, 0.0, -80.0);
+text des_t_fight_militaire;
+int des_i_special_flag;
+object des_o_sol;
+private message m_actual_msg;
+private int ai_numpaf[2];
+private int ai_etat[2];
+private float af_speedmonte[2];
+private vector av_gravity[2];
+private float af_finhaut[2];
+private int i_ideclaire;
+private float f_delay;
+private float f_delay_rayon;
+private float f_delay_autre;
+private int i_rougit;
+private int i_attend;
+private int i_paf_main;  // flags 0x0003
+private int i_chute;
+private int i_sallyderriere;
+private int i_sens = 1;
+private float f_delaysin;
+private float f_delaypara;
+private int i_grosshoot;
+private int ai_grillemorte[2];
+private float af_grillemorph[2];
+private float f_delaygrid;
+private int i_peutshoot;
+private int i_sound_monte[2];
+private int i_sound_laser_charge;
+private int i_sound_laser_go;
+private int i_shoot_premierefois;
+private int i_sound_laser_extremite;
+private int i_shoot;
+private int i_gfx_lightning;
+private int i_gfx_spark;
+private int i_gfx_flare;
+private object o_gfx_mat;
+private vector v_shoot_end;
+private vector v_shoot_start;
+private vector v_shoot_dir;
+private int i_cpt_paf_pied;
+private int i_cpt_sphere;
+private vector v_lim_left_dev;  // flags 0x0009
+private vector v_lim_right_dev;  // flags 0x0009
+private vector v_lim_left_der;  // flags 0x0009
+private vector v_lim_right_der;  // flags 0x0009
+private float f_lim_down;  // flags 0x0009
+private int i_shoot_follow;  // flags 0x000B
+private int i_shoot_missile;  // flags 0x000B
+private object o_shoot_missile_courant;  // flags 0x0009
+private float f_shoot_last_missile;  // flags 0x0009
+private float f_time_missile;  // flags 0x0009
+private float f_time_pied_att_msg;  // flags 0x0009
+private int i_must_die;  // flags 0x0003
+private float f_alfa_rot = 0.10000000149011612;  // flags 0x0009
+private int i_remonte_grille;  // flags 0x000B
+private int halo_canon = -1;  // flags 0x0009
+private object o_tgt_fight;
+private float f_cam_max_dist = 14.5;
+private float f_blend_div = 10.0;
+object des_o_cmap;
+private vector v_recul;
+private float f_recul_time;
+private object o_paf_flash_effect;
+private int i_coups_rates;
+private vector v_gauche_pos;
+private vector v_droite_pos;
+private vector tag_gauche_2x2dyn_pos[4];
+private vector tag_droite_2x2dyn_pos[4];
+private float time_par_g;
+private float time_par_d;
+private int i_shoot_genere;
+private vector v_gauche_banking;
+private vector v_droite_banking;
+private float f_dot;
+private float f_paf_recul;
+private float f_blend_sight_paf = 8.0;
+private int i_je_peux_prendre_paf = 1;  // flags 0x0003
+private message m_paf_sphere;
+private float f_blend_incline;
+private int i_init_2;
+private float Cf_Incline_Init = 0.15000000596046448;
+private float f_blend;
+private float f_time_init = -1.0;
+private int i_sens_mili;
+private vector v_decale;
+private float f_delay_rayon_sans_paf;
+
+function track0 = "caisse_man_cm_init";  // caisse_man_cm_init = 0x5E00031D
+function track1 = "caisse_man_cm_readmsg";  // caisse_man_cm_readmsg = 0x5E00033D
+function track2 = "caisse_man_cm_shoot";  // caisse_man_cm_shoot = 0x5E000326
+function track3 = "caisse_man_cm_piedinit";  // caisse_man_cm_piedinit = 0x9E003428
+function track4 = "caisse_man_cm_piedinit";  // caisse_man_cm_piedinit = 0x9E003428

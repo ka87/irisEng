@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_SPFlag_associe_vrai = 2346;  // flags 0x7475
+object des_o_actor_zone1 = "WP_AttOumi.gao";  // flags 0x276C; WP_AttOumi.gao = 0x3D003BC7
+object des_ai_perso_localisation[5] = ("Gam_Joueur_Oumi.gao", "_PJ_Sally.gao", nobody, nobody, nobody);  // flags 0x7120; Gam_Joueur_Oumi.gao = 0x26000197; _PJ_Sally.gao = 0x71003F5A
+float des_f_duree_dialogues[5] = (2.0, 2.0, 0.0, 0.0, 0.0);  // flags 0x2074
+int des_ai_son_associe[5] = (62, 63, 0, 0, 0);  // flags 0x2074
+text des_at_lignes_texte[5] = (text(3489673577, 57), text(3489673577, 58), text(0, 0), text(0, 0), text(0, 0));

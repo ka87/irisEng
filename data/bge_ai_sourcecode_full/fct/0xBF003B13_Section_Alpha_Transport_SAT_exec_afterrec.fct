@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_zoom = OBJ_ZoomGet();
+AI_Execute("Section_Alpha_Transport_SAT_exec_GFX_Glow");  // Section_Alpha_Transport_SAT_exec_GFX_Glow = 0x7200508A
+AI_Execute("Section_Alpha_Transport_SAT_exec_GFX_smoke");  // Section_Alpha_Transport_SAT_exec_GFX_smoke = 0x72005069
+AI_Execute("Section_Alpha_Transport_SAT_exec_GFX_Fire");  // Section_Alpha_Transport_SAT_exec_GFX_Fire = 0x7200506F

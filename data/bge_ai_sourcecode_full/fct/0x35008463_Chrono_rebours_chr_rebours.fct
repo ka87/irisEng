@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_taille_chrono;
+int ti_Effect;
+
+f_temps += TIME_GetDt();
+if (TIME_Elapsed(f_time_bip, f_temps_rebours / 2))
+{
+    if (course_manager && i_id_req == -1)
+    {
+        i_id_req = @course_manager SND_Request(0, 128);
+        @course_manager SND_Play(i_id_req);
+        OBJ_CapaSet(0, -1);
+        OBJ_CapaSet(1 << f_rebours, 0);
+    }
+}
+if (f_temps >= f_temps_rebours)
+{
+    OBJ_TextEffectSeti(0, -1, 0);
+    f_temps = 0;
+    if (f_rebours > 1)
+    {
+        f_time_bip = TIME_Get();
+        i_id_req = -1;
+        f_rebours--;
+        OBJ_TextFloatSet(0, f_rebours, 0);
+        OBJ_TextColorSet(0, 0, -1, 0xFF00BBFF);
+        OBJ_TextPageSet(0, 0, -1, 1, -1);
+        OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+        i_Effect = OBJ_TextEffectAdd(12, 0, 0, -1);
+        OBJ_TextEffectSetf(i_Effect, 1150, f_temps_rebours / 2);
+        OBJ_TextEffectSetf(i_Effect, 1151, 32);
+    }
+    else
+    {
+        f_time_bip = TIME_Get();
+        i_id_req = -1;
+        f_rebours = 1;
+        OBJ_TextSet(0, "GO !");
+        OBJ_TextColorSet(0, 0, -1, 0xFF0055FF);
+        OBJ_TextPageSet(0, 0, -1, 1, -1);
+        OBJ_TextSizeSet(0, 0, -1, cvector(-1, 0, 0));
+        i_Effect = OBJ_TextEffectAdd(12, 0, 0, -1);
+        OBJ_TextEffectSetf(i_Effect, 1150, f_temps_rebours / 2);
+        OBJ_TextEffectSetf(i_Effect, 1151, 32);
+        f_time_bip = TIME_Get();
+        i_id_req = -1;
+        meta (!TIME_Elapsed(f_time_bip, f_temps_rebours))
+        {
+            if (TIME_Elapsed(f_time_bip, f_temps_rebours / 2))
+            {
+                if (course_manager && i_id_req == -1)
+                {
+                    i_id_req = @course_manager SND_Request(1, 128);
+                    @course_manager SND_Play(i_id_req);
+                    @course_manager OBJ_CapaSet(1, 0);
+                    OBJ_CapaSet(0, -1);
+                    OBJ_CapaSet(1, 0);
+                }
+            }
+        }
+        OBJ_TextEffectSeti(0, -1, 0);
+        OBJ_TextDelete(0, 0, -1);
+        OBJ_Destroy();
+    }
+}

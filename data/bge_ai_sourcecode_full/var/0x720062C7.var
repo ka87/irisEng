@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 2 model variable(s)
+
+object des_hyllis = "env_plt_hillys.gao";  // env_plt_hillys.gao = 0x62000B29
+object des_sellen = "env_moon.gao";  // env_moon.gao = 0x62000B39

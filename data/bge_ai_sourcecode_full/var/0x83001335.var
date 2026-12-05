@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+int Mode = 1;
+int des_i_qui = -1;  // flags 0x952A
+int des_i_nbWps = 2;
+object des_o_tabWps[5] = ("WP_Occup_01.gao", "WP_Occup_02.gao", nobody, nobody, nobody);  // WP_Occup_01.gao = 0x83001332; WP_Occup_02.gao = 0x83001333

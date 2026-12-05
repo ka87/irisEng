@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+// declaration order: 5 1 10 4 8 13 7 11 12 2 6 3 14 9 15
+
+object des_o_detected_actor = 1;
+object des_o_spot_target;  // flags 0x0008
+object des_o_zone;  // flags 0x0008
+float des_f_angle = 20.0;  // flags 0x0008
+float des_f_catch_speed = 20.0;  // flags 0x0008
+float des_f_recherche_speed = 120.0;  // flags 0x0008
+float des_f_balade_speed = 80.0;  // flags 0x0008
+network des_n_network;  // flags 0x0008
+private vector v_spot_sight;
+private object o_detected_aircraft;
+private object o_current_waypoint;
+private object o_next_waypoint;
+private float f_time_vu;
+private float f_time_perdu;
+private int i_gfx_lightning = -1;
+
+function track2 = "Mirador_MIR_init";  // Mirador_MIR_init = 0x72000739

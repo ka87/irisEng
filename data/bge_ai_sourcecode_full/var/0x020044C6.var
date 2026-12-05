@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+save int des_i_cine_independante = 1;  // flags 0x001C
+save reinit private int des_i_SPFlag_associe_vrai = 2682;  // flags 0x003D
+saveal object des_o_actor_capa1 = "_PJ_Camera_Speciale.gao";  // flags 0x0058; _PJ_Camera_Speciale.gao = 0x9E0007E2
+saveal reinit private int des_i_capa_test1 = 128;  // flags 0x0067
+saveal reinit float des_f_aire_visibilite = 1.0;  // flags 0x007A
+object des_o_actor_visible1 = "INFO_Snake_eye01.gao";  // flags 0x0080; INFO_Snake_eye01.gao = 0x02001323
+int des_i_specialFlag_test2 = 2333;

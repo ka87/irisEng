@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+save private float des_f_OFF_size_max;
+save private float des_f_OFF_speed_min = 10.0;  // flags 0x001F
+reinit float des_f_OFF_speed_max = 40.0;  // flags 0x002C
+save reinit float des_f_detail = 3.0;  // flags 0x003C
+saveal private vector des_v_friction = cvector(0.02, 0.02, 0.0);  // flags 0x0049
+saveal private float des_f_ON_speed_min = 10.0;  // flags 0x0053
+saveal private float des_f_ON_speed_max = 200.0;  // flags 0x0059
+saveal reinit float des_f_ON_size_min = 4.0;  // flags 0x0064
+saveal reinit float des_f_ON_size_max = 8.0;  // flags 0x007E
+private float des_f_wind;  // flags 0x008B
+float des_f_OFF_size_min;

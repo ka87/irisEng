@@ -1,0 +1,76 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+object to_obj;
+
+COL_CrossableSet(0, -1);
+if (COL_RayObject_Dist(v_tuyere_pos, -@o_fuselage OBJ_BankingGet(), 200.0, 16384, 0, 0, 1 + 0x80000000))
+{
+    v_ground_pos = COL_RayObject_PosGet();
+    f_ground_Z = v_ground_pos.z;
+    if (f_fire_coef == 1.0)
+    {
+        OBJ_CapaSet(1, 0);
+    }
+    else
+    {
+        OBJ_CapaSet(0, 1);
+    }
+}
+else
+{
+    v_ground_pos = cvector(0.0, 0.0, -100000000000000.0);
+    f_ground_Z = v_ground_pos.z;
+    OBJ_CapaSet(0, 1);
+}
+if (OBJ_CapaTest(1))
+{
+    if (GFX_Smoke == -1)
+    {
+        GFX_Smoke = GFX_Add(13);
+        GFX_Seti(GFX_Smoke, 13100, 100);
+        GFX_Seti(GFX_Smoke, 13106, 10000000);
+        GFX_MaterialSet(GFX_Smoke, "SFX_explosion.gao", -1);  // SFX_explosion.gao = 0x9E0031D5
+        GFX_Seti(GFX_Smoke, 13101, 8);
+        GFX_Seti(GFX_Smoke, 13110, 9);
+        GFX_Seti(GFX_Smoke, 13111, 10);
+        GFX_Seti(GFX_Smoke, 13112, 8);
+        GFX_Setf(GFX_Smoke, 13000, 0.2);
+        GFX_Setf(GFX_Smoke, 13001, 0.4);
+        GFX_Setf(GFX_Smoke, 13002, 0.01);
+        GFX_Setf(GFX_Smoke, 13003, 0.15);
+        GFX_Setf(GFX_Smoke, 13004, 0.75);
+        GFX_Setf(GFX_Smoke, 13007, 5.0);
+        GFX_Seti(GFX_Smoke, 13103, 0xFF000000);
+        GFX_Seti(GFX_Smoke, 13104, 2110017);
+        GFX_Seti(GFX_Smoke, 13105, 0);
+        GFX_Seti(GFX_Smoke, 13107, 0);
+        GFX_Setv(GFX_Smoke, 13201, cvector(-1.0, -1.0, 0.0));
+        GFX_Setv(GFX_Smoke, 13202, cvector(1.0, 1.0, 0.0));
+        GFX_Setv(GFX_Smoke, 13203, cvector(0.05, 0.05, 0.05));
+        GFX_Setv(GFX_Smoke, 13204, cvector(1.0, 0.0, 0.0));
+        GFX_Setv(GFX_Smoke, 13205, cvector(0.0, 0.0, 0.0));
+        GFX_Setv(GFX_Smoke, 13206, cvector(0.0, 0.0, 0.0));
+        GFX_FlagSet(GFX_Smoke, 0, 1);
+        GFX_FlagSet(GFX_Smoke, 2, 1);
+        GFX_Setf(GFX_Smoke, 13012, 0.75);
+    }
+    tf_coef = MATH_VecNorm(v_ground_pos - v_tuyere_pos);
+    tf_coef = 1.0 - MATH_FloatMin(tf_coef / 200.0, 1.0);
+    GFX_Setf(GFX_Smoke, 13005, tf_coef * 8.0);
+    GFX_Setf(GFX_Smoke, 13006, tf_coef * 16.0);
+    GFX_Setf(GFX_Smoke, 13008, 0.01);
+    GFX_Setf(GFX_Smoke, 13009, tf_coef * 40.0);
+    GFX_Setf(GFX_Smoke, 13010, tf_coef * 100.0);
+    GFX_Setv(GFX_Smoke, 13200, v_ground_pos);
+}
+else
+{
+    if (GFX_Smoke != -1)
+    {
+        GFX_Seti(GFX_Smoke, 13106, 10);
+        GFX_Smoke = -1;
+    }
+}

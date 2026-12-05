@@ -1,0 +1,108 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+float tf_dist;
+int ti_flag_ok;
+
+tv_temp = @o_next_wp OBJ_PosGet() - OBJ_PosGet();
+tf_dist = MATH_VecNorm(tv_temp);
+ti_flag_ok = 0;
+if (tf_dist)
+{
+    tv_temp /= tf_dist;
+    if (MATH_VecDotProduct(@o_next_wp OBJ_PosGet() - OBJ_PosGet(), @o_next_wp OBJ_PosGet() - @o_current_wp OBJ_PosGet()) < 0.0)
+    {
+        ti_flag_ok = 1;
+    }
+    else
+    {
+        if (des_o_point_C)
+        {
+            v_speed = MATH_VecBlendRotate(v_speed, MATH_VecNormalize(@o_next_wp OBJ_PosGet() - OBJ_PosGet()), 4.0 * TIME_GetDt());
+            MATH_VecSetHorzNormalize(v_speed);
+        }
+    }
+}
+else
+{
+    ti_flag_ok = 1;
+}
+if (ti_flag_ok)
+{
+    f_cur_speed = MATH_FloatBlend(f_cur_speed, 0.0, des_f_inertie * TIME_GetDt());
+    if (f_cur_speed < 0.1 || (des_o_point_C && o_next_wp == des_o_point_B))
+    {
+        if (o_next_wp == des_o_point_A)
+        {
+            if (des_A_syncro_point)
+            {
+                OBJ_CapaSet(256, 0);
+            }
+            TIME_Wait(des_f_wait_A);
+            o_current_wp = des_o_point_A;
+            o_next_wp = des_o_point_B;
+            if (!des_o_point_C)
+            {
+                v_speed = MATH_VecNormalize(@o_next_wp OBJ_PosGet() - OBJ_PosGet());
+            }
+        }
+        else
+        {
+            if (o_next_wp == des_o_point_B)
+            {
+                if (des_B_syncro_point)
+                {
+                    OBJ_CapaSet(256, 0);
+                }
+                TIME_Wait(des_f_wait_B);
+                if (des_o_point_C)
+                {
+                    if (o_current_wp == des_o_point_A)
+                    {
+                        o_next_wp = des_o_point_C;
+                    }
+                    else
+                    {
+                        o_next_wp = des_o_point_A;
+                    }
+                }
+                else
+                {
+                    o_next_wp = des_o_point_A;
+                }
+                o_current_wp = des_o_point_B;
+                if (!des_o_point_C)
+                {
+                    v_speed = MATH_VecNormalize(@o_next_wp OBJ_PosGet() - OBJ_PosGet());
+                }
+            }
+            else
+            {
+                if (o_next_wp == des_o_point_C)
+                {
+                    if (des_C_syncro_point)
+                    {
+                        OBJ_CapaSet(256, 0);
+                    }
+                    TIME_Wait(des_f_wait_C);
+                    o_current_wp = des_o_point_C;
+                    o_next_wp = des_o_point_B;
+                }
+            }
+        }
+    }
+}
+else
+{
+    OBJ_CapaSet(0, 256);
+    f_cur_speed = MATH_FloatBlend(f_cur_speed, des_f_speed, des_f_inertie * TIME_GetDt());
+}
+if (TIME_Elapsed(f_time_paf, 1.0))
+{
+    tv_temp = v_speed;
+    tv_temp *= f_cur_speed;
+    tv_temp *= TIME_GetDt();
+    OBJ_PosSet(OBJ_PosGet() + tv_temp);
+}

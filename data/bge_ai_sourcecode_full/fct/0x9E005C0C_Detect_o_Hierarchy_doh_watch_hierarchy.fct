@@ -1,0 +1,56 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nb;
+int ti_ind;
+object to_sender;
+message tm_msg;
+object to_rien[10];
+
+i_nb_current = 0;
+for (ti_ind = 0; ti_ind < 10; ti_ind++)
+{
+    i_ind_plug[ti_ind] = 0;
+    if (o_snap[ti_ind])
+    {
+        @o_snap[ti_ind] OBJ_FlagInactiveSet(0);
+    }
+    if (o_childs[ti_ind] && (@o_childs[ti_ind] OBJ_HierarchyGet() == o_father_watch_child && @o_childs[ti_ind] OBJ_CapaTest(1)))
+    {
+        i_ind_plug[ti_ind] = 1;
+        i_nb_current++;
+    }
+}
+if (i_nb_current >= i_nb_child)
+{
+    if (o_object_to_inform)
+    {
+        to_sender = o_object_to_inform;
+    }
+    else
+    {
+        to_sender = OBJ_Me();
+    }
+    @to_sender OBJ_CapaSet(256, 0);
+    if (i_auto_desactive)
+    {
+        OBJ_FlagInactiveSet(1);
+    }
+}
+else
+{
+    if (i_nb_old != i_nb_current)
+    {
+        if (o_object_to_inform)
+        {
+            to_sender = o_object_to_inform;
+        }
+        else
+        {
+            to_sender = OBJ_Me();
+        }
+        @to_sender OBJ_CapaSet(512, 0);
+    }
+}
+i_nb_old = i_nb_current;

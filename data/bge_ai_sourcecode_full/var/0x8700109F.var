@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+object o_BV = "SND_Musique_Salle_Peyj.gao";  // SND_Musique_Salle_Peyj.gao = 0x87000F45
+float f_delay_add_min = 1.0;
+float f_delay_add_max = 2.0;
+int i_SF_Stop = 2471;
+int i_SF = 3930;
+float f_delay_init_min = 0.05000000074505806;
+float f_delay_init_max = 0.10000000149011612;

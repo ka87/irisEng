@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+float des_f_gravity;  // flags 0x2074
+float des_f_ON_speed_min = 1.0;  // flags 0x7061
+float des_f_ON_speed_max = 20.0;  // flags 0x6975
+float des_f_ON_size_min = 0.4000000059604645;  // flags 0xE974
+float des_f_ON_size_max = 1.0;  // flags 0x6175
+object des_o_BV = "SFX_flamme_tuyau2.gao";  // flags 0x6574; SFX_flamme_tuyau2.gao = 0xC101402F
+float des_f_wind;  // flags 0x2061
+float des_f_wind_current_speed_coef;

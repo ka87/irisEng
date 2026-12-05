@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+private float des_f_delai_fade_out;
+private int des_i_decoupage = 3;
+private float des_f_delai_fade_in;
+private float des_f_rayon = 0.20000000298023224;
+private object des_o_actor_capa = "Cine_SFX_ArcElec_01.gao";  // Cine_SFX_ArcElec_01.gao = 0x3500A7AF
+private float des_f_delai_ON_min = 0.25;
+private color des_c_color_ON_1 = 0x00FFBEBD;
+private float des_f_epaisseur = 0.07500000298023224;
+object des_o_wp_dest = "Cine_SFX_ArcElec_02.gao";  // Cine_SFX_ArcElec_02.gao = 0x3500A7B0

@@ -1,0 +1,84 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_GM_axe;
+vector tv_GM_IO;
+vector tv_GM_caisse_pos;
+vector tv_GM_speed;
+float tf_GM_speed;
+float tf_GM_A;
+float tf_GM_B;
+float tf_GM_C;
+float tf_GM_DELTA;
+
+tv_GM_caisse_pos = @o_caisse OBJ_PosGet() + (@o_caisse OBJ_BankingGet() * f_caisse_offset);
+tv_GM_speed = (tv_GM_caisse_pos - v_caisse_last_pos) / TIME_GetDt();
+if (i_flag_compute_new_caisse || MATH_VecNorm(v_caisse_last_speed - tv_GM_speed) > 0.05)
+{
+    f_time_compute = TIME_Get();
+    v_interception_pos = tv_GM_caisse_pos;
+    v_caisse_last_speed = tv_GM_speed;
+    tf_GM_speed = MATH_VecNorm(tv_GM_speed);
+    if (tf_GM_speed)
+    {
+        tv_GM_axe = tv_GM_speed / tf_GM_speed;
+        tv_GM_IO = OBJ_PosGet() - v_interception_pos;
+        tf_GM_A = tf_GM_speed * tf_GM_speed - (des_grue_speed * des_grue_speed);
+        tf_GM_B = -2 * MATH_VecDotProduct(tv_GM_axe, tv_GM_IO) * tf_GM_speed;
+        tf_GM_C = MATH_VecNorm(tv_GM_IO);
+        tf_GM_C *= tf_GM_C;
+        if (tf_GM_A == 0)
+        {
+            f_interception_delai = tf_GM_C / -tf_GM_B;
+            v_interception_pos += tv_GM_axe * (f_interception_delai * tf_GM_speed);
+            v_interception_dir = MATH_VecNormalize(v_interception_pos - OBJ_PosGet());
+        }
+        else
+        {
+            tf_GM_DELTA = tf_GM_B * tf_GM_B;
+            tf_GM_DELTA -= 4 * tf_GM_A * tf_GM_C;
+            if (tf_GM_DELTA > 0)
+            {
+                tf_GM_DELTA = MATH_FloatSqrt(tf_GM_DELTA);
+                f_interception_delai = MATH_FloatMax((-tf_GM_B + tf_GM_DELTA) / (2 * tf_GM_A), (-tf_GM_B - tf_GM_DELTA) / (2 * tf_GM_A));
+                v_interception_pos += tv_GM_axe * (f_interception_delai * tf_GM_speed);
+                v_interception_dir = MATH_VecNormalize(v_interception_pos - OBJ_PosGet());
+            }
+            else
+            {
+                if (!tf_GM_DELTA)
+                {
+                    f_interception_delai = -tf_GM_B / (2 * tf_GM_A);
+                    v_interception_pos += tv_GM_axe * (f_interception_delai * tf_GM_speed);
+                    v_interception_dir = MATH_VecNormalize(v_interception_pos - OBJ_PosGet());
+                }
+                else
+                {
+                    f_interception_delai = -1.0;
+                }
+            }
+        }
+    }
+    else
+    {
+        v_interception_dir = v_interception_pos - OBJ_PosGet();
+        f_interception_delai = MATH_VecNorm(v_interception_pos - OBJ_PosGet());
+        if (f_interception_delai)
+        {
+            v_interception_dir /= f_interception_delai;
+        }
+        f_interception_delai /= des_grue_speed;
+    }
+    if (i_flag_compute_new_caisse)
+    {
+        i_flag_compute_new_caisse = 0;
+        f_1st_interception_delai = f_interception_delai;
+    }
+}
+else
+{
+    f_interception_delai -= TIME_GetDt();
+}
+DBG_RenderVector(OBJ_PosGet(), v_interception_pos - OBJ_PosGet(), 255);
+v_caisse_last_pos = tv_GM_caisse_pos;

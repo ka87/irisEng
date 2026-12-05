@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+i_flag_je_desactive_la_camera = 1;
+@"GST_Board_panel.gao" OBJ_CustomBitsSet(512, 0);  // GST_Board_panel.gao = 0x6C00AD97
+if (@o_camera AI_IsModel("<0x8D005218>"))
+{
+    @o_camera OBJ_FlagInactiveSet(0);
+    @o_camera AI_ReinitVars();
+}
+else
+{
+    @"_PJ_Camera.gao" OBJ_FlagInactiveSet(1);  // _PJ_Camera.gao = 0x71003F56
+    @o_camera VIEW_AssignObject(0);
+}

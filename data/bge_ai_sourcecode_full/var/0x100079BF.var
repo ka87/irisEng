@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+saveal reinit private int interdire_separation_equipe;  // flags 0x0065
+int type_de_fonctionnement = 1;  // flags 0x7200
+object Capa_qui_me_commande1 = "E_WP_Detect_Actor_Large.gao";  // flags 0x7465; E_WP_Detect_Actor_Large.gao = 0x100079C8
+saveal reinit int ne_touche_pas_aux_colmaps = 1;  // flags 0x0074
+int i_nbr_track_ouverture = 2;

@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+o_use_object = 0;
+OBJ_TextFlagSet(12, 1024 | 16);
+OBJ_TextSet(13, "");
+o_look_object = 0;
+@"_PJ_Camera_Speciale.gao" OBJ_CapaSet(0, 1024);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+@"GST_Global.gao" MAT_MT_SetLocalAlpha(29, 0, 128);  // GST_Global.gao = 0x710047BC
+@"GST_Global.gao" MAT_MT_SetLocalAlpha(30, 0, 128);  // GST_Global.gao = 0x710047BC
+@"GST_Global.gao" MAT_MT_SetLocalAlpha(31, 0, 128);  // GST_Global.gao = 0x710047BC

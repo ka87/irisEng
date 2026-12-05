@@ -1,0 +1,83 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_loop;
+int ti_SF;
+int ti_note;
+int ti_note_array_id;
+
+if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], 50, 53, 0, 0))  // univers.oin = 0x71003FF9
+{
+    if (1750 + 22 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1750 + 22);  // univers.oin = 0x71003FF9
+    }
+    if (1750 + 23 > 0)
+    {
+        ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1750 + 23);  // univers.oin = 0x71003FF9
+    }
+}
+ti_loop = 0;
+ti_note_array_id = 0;
+while (ti_loop < 50)
+{
+    ti_note = i_numero_note_a_gerer[ti_loop];
+    if (ti_note == 0)
+    {
+        break;
+    }
+    if (1750 + ti_note > 0)
+    {
+        ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1750 + ti_note);  // univers.oin = 0x71003FF9
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (!ti_SF)
+    {
+        if (1700 + ti_note > 0)
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], 1700 + ti_note);  // univers.oin = 0x71003FF9
+        }
+        else
+        {
+            ti_SF = 0;
+        }
+        if (ti_SF)
+        {
+            if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], i_SF_desactivation_de_la_note[ti_loop][0], i_SF_desactivation_de_la_note[ti_loop][1], i_SF_desactivation_de_la_note[ti_loop][2], i_SF_desactivation_de_la_note[ti_loop][3]))  // univers.oin = 0x71003FF9
+            {
+                if (1750 + ti_note > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1750 + ti_note);  // univers.oin = 0x71003FF9
+                }
+            }
+            else
+            {
+                if (ti_note_array_id == 10)
+                {
+                    DBG_Error("trop de notes affichées simultanemant");
+                }
+                else
+                {
+                    @"INV_manager.gao" ai_Note[ti_note_array_id] = ti_note;  // INV_manager.gao = 0x4900FDB4
+                    ti_note_array_id++;
+                }
+            }
+        }
+        else
+        {
+            if (ARR_Bit4Test(@"univers.oin" Flag_speciaux_sauve[0], i_SF_activation_de_la_note[ti_loop][0], i_SF_activation_de_la_note[ti_loop][1], i_SF_activation_de_la_note[ti_loop][2], i_SF_activation_de_la_note[ti_loop][3]))  // univers.oin = 0x71003FF9
+            {
+                if (1700 + ti_note > 0)
+                {
+                    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 1700 + ti_note);  // univers.oin = 0x71003FF9
+                }
+            }
+        }
+    }
+    ti_loop++;
+}
+@"INV_manager.gao" i_NbNotes = ti_note_array_id;  // INV_manager.gao = 0x4900FDB4

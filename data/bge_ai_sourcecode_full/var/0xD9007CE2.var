@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 15 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x695F; _PJ_Sally.gao = 0x71003F5A
+saveal reinit private object des_pos_militaire = "ES_checkpoint_avant_fight_comp_init.gao";  // flags 0x0065; ES_checkpoint_avant_fight_comp_init.gao = 0xD9007CE0
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // flags 0x5F69; _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+int des_i_interdire_en_fight;  // flags 0x6964
+saveal reinit private int des_Carte_Etage = 1;  // flags 0x00FF
+int des_entree_cine_auto;  // flags 0x5F72
+int des_je_fais_aussi_sortie_de_m;  // flags 0x6F69
+int SF_validation = 3302;  // flags 0x5F69
+int des_mode_checkpoint = 1;  // flags 0x6972
+saveal reinit private object des_pos_camera = "ES_checkpoint_avant_fight_cam_init.gao";  // flags 0x00FF; ES_checkpoint_avant_fight_cam_init.gao = 0xD9007CE1
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x5F72; _PJ_Militaire.gao = 0x7100596B
+save reinit int des_numero_de_l_entree = 42;  // flags 0x0032
+object des_pos_sally = "ES_checkpoint_avant_fight_sally_init.gao";  // flags 0x5F69; ES_checkpoint_avant_fight_sally_init.gao = 0xD9007CDF
+object des_pos_peyj = "ES_checkpoint_avant_fight_comp_init.gao";  // flags 0x695F; ES_checkpoint_avant_fight_comp_init.gao = 0xD9007CE0
+int des_sortie_cine_auto;

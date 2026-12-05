@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (!des_o_obj_get_mat)
+{
+    des_o_obj_get_mat = OBJ_Me();
+}
+des_f_MAT_speed_U_ON /= 100;
+des_f_MAT_speed_U_OFF /= 100;
+des_f_MAT_speed_V_ON /= 100;
+des_f_MAT_speed_V_OFF /= 100;
+des_f_chaos_speed_U_min /= 100;
+des_f_chaos_speed_U_max /= 100;
+des_f_chaos_speed_V_min /= 100;
+des_f_chaos_speed_V_max /= 100;
+f_MAT_MT_U = @des_o_obj_get_mat MAT_MT_GetUV(des_i_num_mat, des_i_num_couche, 0);
+f_MAT_MT_V = @des_o_obj_get_mat MAT_MT_GetUV(des_i_num_mat, des_i_num_couche, 1);
+f_MAT_MT_Scale_U = @des_o_obj_get_mat MAT_MT_GetUV(des_i_num_mat, des_i_num_couche, 2);
+f_MAT_MT_Scale_V = @des_o_obj_get_mat MAT_MT_GetUV(des_i_num_mat, des_i_num_couche, 3);
+i_alpha = @des_o_obj_get_mat MAT_MT_GetLocalAlpha(des_i_num_mat, des_i_num_couche);
+if (OBJ_CapaTest(256))
+{
+    f_MAT_MT_U_speed = des_f_MAT_speed_U_ON;
+    f_MAT_MT_V_speed = des_f_MAT_speed_V_ON;
+}
+else
+{
+    f_MAT_MT_U_speed = des_f_MAT_speed_U_OFF;
+    f_MAT_MT_V_speed = des_f_MAT_speed_V_OFF;
+}
+if (OBJ_CapaTest(1))
+{
+    f_current_alpha = des_i_alpha_ON;
+}
+else
+{
+    f_current_alpha = des_i_alpha_OFF;
+}
+f_MAT_MT_U_pos = des_f_MAT_U;
+f_MAT_MT_V_pos = des_f_MAT_V;
+AI_CBAdd(des_o_obj_get_mat, 0, "SFX_Texture_Scroller_SFX_TS_before_display");  // SFX_Texture_Scroller_SFX_TS_before_display = 0x720048E0
+AI_CBAdd(des_o_obj_get_mat, 1, "SFX_Texture_Scroller_SFX_TS_after_display");  // SFX_Texture_Scroller_SFX_TS_after_display = 0x720048E1
+AI_TrackCurChangeNow("SFX_Texture_Scroller_SFX_TS_mode_comportement");  // SFX_Texture_Scroller_SFX_TS_mode_comportement = 0x720048D2

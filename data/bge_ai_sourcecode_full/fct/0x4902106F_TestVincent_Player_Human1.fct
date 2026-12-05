@@ -1,0 +1,116 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector joy;
+vector v0;
+vector x;
+vector y;
+float fjoy;
+object cam;
+
+if (ai_Pad[i_Player] == 1)
+{
+    if (IO_PadSet(1) == -1)
+    {
+        i_PadError = 1;
+        return;
+    }
+}
+if (ai_Stick[i_Player] == 0)
+{
+    joy = IO_JoyGetMove();
+}
+else
+{
+    if (ai_Stick[i_Player] == 1)
+    {
+        joy = IO_JoyGetMove1();
+    }
+}
+fjoy = (joy.x * joy.x) + (joy.y * joy.y);
+if (fjoy > 0.2)
+{
+    cam = VIEW_GetObject(0);
+    y = @cam OBJ_SightGet();
+    y.z = 0;
+    y = MATH_VecNormalize(y);
+    x = MATH_VecCrossProduct(y, cvector(0, 0, 1));
+    v0 = (y * joy.y) + (x * joy.x);
+    v_Orient[i_Player] = MATH_VecNormalize(v0);
+}
+if (i_UseForce)
+{
+    if (o_Orient[i_Player] != 0)
+    {
+        @o_Orient[i_Player] OBJ_MorphFactorSet(0, 1 - f_Str[i_Player]);
+    }
+    if (IO_ButtonPressed(ai_Bt[i_Player][0]))
+    {
+        f_Str[i_Player] += TIME_GetDt() * 2;
+        if (f_Str[i_Player] > 1)
+        {
+            f_Str[i_Player] = 1;
+        }
+    }
+    else
+    {
+        if (IO_ButtonJustReleased(ai_Bt[i_Player][0]))
+        {
+            if (i_PaletSel[i_Player] >= 0 && i_PaletSel[i_Player] < 8)
+            {
+                @ao_Palet[i_PaletSel[i_Player]] DYN_SpeedSetVector(v_Orient[i_Player] * (f_Str[i_Player] * 5));
+                local_int_38 = SND_Request(0, 128 + 402653184);
+                @ao_Palet[i_PaletSel[i_Player]] SND_Play(local_int_38);
+            }
+            f_Str[i_Player] = 0;
+            i_PaletOldSel[i_Player] = i_PaletSel[i_Player];
+            i_PaletSel[i_Player] = -1;
+            i_PlayerState[i_Player] = 0;
+            f_Delay[i_Player] = 1.5;
+        }
+    }
+}
+else
+{
+    if (o_Orient[i_Player] != 0)
+    {
+        @o_Orient[i_Player] OBJ_MorphFactorSet(0, 0);
+    }
+    if (IO_ButtonJustPressed(ai_Bt[i_Player][0]))
+    {
+        if (i_PaletSel[i_Player] >= 0 && i_PaletSel[i_Player] < 8)
+        {
+            @ao_Palet[i_PaletSel[i_Player]] DYN_SpeedSetVector(v_Orient[i_Player] * 3);
+            local_int_38 = SND_Request(0, 128 + 402653184);
+            @ao_Palet[i_PaletSel[i_Player]] SND_Play(local_int_38);
+        }
+        f_Str[i_Player] = 0;
+        i_PaletOldSel[i_Player] = i_PaletSel[i_Player];
+        i_PaletSel[i_Player] = -1;
+        i_PlayerState[i_Player] = 0;
+        f_Delay[i_Player] = 1.5;
+    }
+}
+if (i_UseSwap)
+{
+    AI_Execute("TestVincent_PaletChoose_Dir");  // TestVincent_PaletChoose_Dir = 0x49021066
+    if (Palet_choosen != -1)
+    {
+        @o_LightSwap[i_Player] OBJ_FlagInvisibleSet(0);
+        @o_LightSwap[i_Player] OBJ_PosSet(av_Pos[Palet_choosen]);
+        @o_LightSwap[i_Player] OBJ_SightSet(cvector(MATH_Cos(f_ChooseAngle[i_Player]), MATH_Sin(f_ChooseAngle[i_Player]), 0));
+        if (IO_ButtonJustPressed(ai_Bt[i_Player][1]))
+        {
+            i_PaletSel[i_Player] = Palet_choosen;
+            f_ChooseSpeed[i_Player] = 4;
+            i_PlayerState[i_Player] = 1;
+            f_Delay[i_Player] = 0.99;
+        }
+    }
+    else
+    {
+        @o_LightSwap[i_Player] OBJ_FlagInvisibleSet(1);
+    }
+}
+IO_PadSet(0);

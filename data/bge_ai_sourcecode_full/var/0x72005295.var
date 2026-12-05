@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+// declaration order: 6 2 4 3 5 1
+
+float des_f_length = 5.0;
+float des_f_speed = 2.0;
+object o_generateur;  // flags 0x0008
+private vector v_dest_pos;
+private float f_speed;
+private object o_copy;
+
+function track0 = "Repetitor_Repetitor_init";  // Repetitor_Repetitor_init = 0x72005293

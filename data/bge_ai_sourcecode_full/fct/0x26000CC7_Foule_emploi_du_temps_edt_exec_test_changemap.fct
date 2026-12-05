@@ -1,0 +1,28 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (@o_old_capa_wp OBJ_CapaTest(16))
+{
+    i_old_capa = 0;
+    i_cache = 1;
+    ACT_ActionSet(0);
+    OBJ_FlagsControlSet(2097152, 0);
+    COL_ColMapActivationSet(0, -1);
+    COL_ColSetActivationSet(0, -1);
+    DYN_GravitySet(cvector(0, 0, 0));
+    OBJ_BankingGeneralSet(@o_old_capa_wp OBJ_SightGet(), cvector(0, 0, 1));
+    tag_change_type = -1;
+    if (!@"GST_Global.gao" i_map_just_reset)  // GST_Global.gao = 0x710047BC
+    {
+        @"univers.oin" f_foule_time[i_perso_foule_id] = TIME_Get();  // univers.oin = 0x71003FF9
+        @"univers.oin" i_foule_entrance[i_perso_foule_id] = @o_old_capa_wp OBJ_CustomBitsGet() + i_occupation_indice;
+        if (!@"GST_Global.gao" i_map_just_reset)
+        {
+            DBG_TraceString("Heure de sortie de la map du perso");
+            DBG_TraceObject(OBJ_Me());
+            DBG_TraceFloat(f_current_hour);
+        }
+    }
+    AI_TrackCurChangeNow("Foule_emploi_du_temps_edt_occupation_nop");  // Foule_emploi_du_temps_edt_occupation_nop = 0x26000CC8
+}

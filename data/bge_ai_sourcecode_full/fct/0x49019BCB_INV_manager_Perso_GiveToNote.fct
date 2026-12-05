@@ -1,0 +1,47 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_note;
+int ti_id;
+
+ti_note = pop();
+if (ti_note != -2)
+{
+    i_NoteCur = ti_note;
+    i_NoteModif = 1;
+    i_NoteLock = 1;
+    f_NoteTime = 5;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}
+if (OBJ_TextCountMark(21, 0, -1, 1) > 1)
+{
+    OBJ_TextSet(20, txt_Gen t+ (i_SelPerso + 23));
+    OBJ_TextCharSet(21, -51, OBJ_TextCharGet(20, 0));
+}
+if (OBJ_TextCountMark(21, 0, -1, 2) > 1)
+{
+    OBJ_TextSet(20, txt_Object t+ i_SelObject);
+    OBJ_TextCharSet(21, -52, OBJ_TextCharGet(20, 0));
+}
+if (OBJ_TextCountMark(21, 0, -1, 3) > 1 && i_CurCase >= 7)
+{
+    ti_id = i_SelPerso;
+}
+else
+{
+    ti_id = i_PersoId[MATH_Modulo(i_CurCase + i_PersoOffset, i_PersoNumber)];
+}
+if (ti_id >= 1000)
+{
+    ti_id = ti_id - 1000;
+}
+OBJ_TextSet(20, txt_Gen t+ (ti_id + 23));
+OBJ_TextCharSet(21, -53, OBJ_TextCharGet(20, 0));
+OBJ_TextSet(20, "");
+if (ti_note == 175)
+{
+    OBJ_TextPosSet(21, 1, -1, cvector(0.079999998, 0, 0));
+}
+OBJ_TextSizeSet(21, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextAlign(21, 0, -1, 1);

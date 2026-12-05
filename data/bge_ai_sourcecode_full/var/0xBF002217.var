@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 7 model variable(s)
+
+float f_angle = 30.0;  // flags 0xFFFF
+float f_rebound = 0.5;  // flags 0xFFFF
+vector v_direction = cvector(0.0, 0.0, 1.0);  // flags 0xFFFF
+float f_speed_min = 7.0;  // flags 0xFFFF
+float f_speed_max = 10.0;  // flags 0xFFFF
+vector v_gravity = cvector(0.0, 0.0, -17.0);  // flags 0xFFFF
+int i_nb_max_rebonds = 2;

@@ -1,0 +1,309 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_new_sight;
+float tf_new_angle;
+float tf_norm;
+vector tv_my_pos;
+vector tv_enemy_pos;
+vector tv_1;
+vector tv_2;
+float tf_sgn;
+int ti_rand;
+object to_ray_wall;
+
+co_current_mode = 3;
+if (i_slave_autocancel)
+{
+    i_interdit_action = 1 + 4 + 2;
+}
+else
+{
+    i_interdit_action = 1;
+}
+if (o_shield)
+{
+    @o_shield OBJ_CapaSet(1, 2);
+    @o_shield COL_ColMapActivationSet(0, -1);
+}
+OBJ_CapaSet(0, 32);
+i_fight_shield = 0;
+if (i_slave_order == 1)
+{
+    i_OT_force_walk = 0;
+    if (i_slave_talk)
+    {
+        ti_rand = MATH_RandInt(0, 3);
+        local_message_50.msg_id = 30;
+        local_message_50.msg_int1 = 14 + ti_rand;
+        local_message_50.msg_int2 = 0;
+        local_message_50.msg_float1 = 1.2;
+        local_message_50.msg_vec1 = cvector(0, 0, 0);
+        local_message_50.msg_vec2 = cvector(0, 0, 0);
+        local_message_50.msg_sender = 0;
+        local_message_50.msg_gao = OBJ_Me();
+        @des_o_acteur_text MSG_Send(local_message_50);
+        i_slave_talk = 0;
+    }
+    i_slave_pousse_toi = i_slave_type & 2 >> 1;
+    i_slave_type &= 1;
+    i_way_force_recompute = 1;
+    f_way_time_force_recompute = 0;
+    OBJ_Me().des_object2 = o_slave_destination;
+    if (MATH_VecNull(v_slave_destination))
+    {
+        if (o_slave_actor_action)
+        {
+            v_slave_destination = @o_slave_actor_action OBJ_PosGet();
+        }
+        else
+        {
+            v_slave_destination = @o_slave_destination OBJ_PosGet();
+        }
+    }
+    v_way_case_dest = GRID_PosGet(v_slave_destination);
+    AI_TrackCurChangeNow("companion_co_slave_move_choise");  // companion_co_slave_move_choise = 0x6C00AA9D
+}
+else
+{
+    if (i_slave_order == 5)
+    {
+        if (i_slave_type == 13)
+        {
+            m_slave_last_order.msg_int1 = 0;
+            AI_TrackCurChange("companion_co_slave_push_take_eat");  // companion_co_slave_push_take_eat = 0x9E001606
+            return;
+        }
+        else
+        {
+            if (i_slave_type == 3)
+            {
+                i_slave_use_reseau = 0;
+                if (des_i_friend == 1)
+                {
+                    if (i_slave_talk)
+                    {
+                        ti_rand = MATH_RandInt(0, 3);
+                        local_message_50.msg_id = 30;
+                        local_message_50.msg_int1 = 14 + ti_rand;
+                        local_message_50.msg_int2 = 0;
+                        local_message_50.msg_float1 = 1.2;
+                        local_message_50.msg_vec1 = cvector(0, 0, 0);
+                        local_message_50.msg_vec2 = cvector(0, 0, 0);
+                        local_message_50.msg_sender = 0;
+                        local_message_50.msg_gao = OBJ_Me();
+                        @des_o_acteur_text MSG_Send(local_message_50);
+                        i_slave_talk = 0;
+                    }
+                    v_dash_dest_pos = @o_slave_actor_action OBJ_PosGet();
+                    if (MATH_VecNull(v_slave_destination))
+                    {
+                        tv_new_sight = @o_slave_actor_action OBJ_PosGet();
+                    }
+                    else
+                    {
+                        tv_new_sight = v_slave_destination;
+                    }
+                    tv_new_sight -= OBJ_PosGet() + cvector(0, 0, 1);
+                    tv_new_sight += cvector(0, 0, 0.1);
+                    to_ray_wall = COL_RayObject_Vector(OBJ_PosGet() + cvector(0, 0, 1), tv_new_sight, -1, 0, 0, 5);
+                    DBG_RenderVector(OBJ_PosGet() + cvector(0, 0, 1), tv_new_sight, 255);
+                    if (!to_ray_wall || to_ray_wall == o_slave_actor_action)
+                    {
+                        o_slave_destination = 0;
+                        OBJ_CustomBitsSet(0, 512 + 2048);
+                        i_slave_order = 0;
+                        m_slave_last_order.msg_int1 = 0;
+                        i_dash_init = 1;
+                        v_dash_traction = v_dash_dest_pos - OBJ_PosGet();
+                        f_time_col_bullrush = 0;
+                        v_dash_traction.z = 0;
+                        DYN_FrictionVectorSet(cvector(10, 5, 0));
+                        MATH_VecSetNorm(v_dash_traction, 6 * 5);
+                        v_dash_BV_Min = BV_MinGet();
+                        v_dash_BV_Max = BV_MaxGet();
+                        i_dash_init = 1;
+                        f_time_delai = TIME_Get();
+                        if (AI_TrackCurGetNum() != 2)
+                        {
+                            AI_TrackChange(2, "companion_co_action_BullRush");  // companion_co_action_BullRush = 0x9E001B2F
+                        }
+                        else
+                        {
+                            AI_TrackCurChangeNow("companion_co_action_BullRush");  // companion_co_action_BullRush = 0x9E001B2F
+                        }
+                        returntrack;
+                    }
+                    else
+                    {
+                        i_way_force_recompute = 1;
+                        f_way_time_force_recompute = 0;
+                        i_OT_force_walk = 0;
+                        v_slave_destination = @o_slave_actor_action OBJ_PosGet();
+                        v_way_case_dest = GRID_PosGet(v_slave_destination);
+                        v_way_case_dest.z = OBJ_PosGet().z;
+                        i_slave_order = 1;
+                        i_slave_pousse_toi = 1;
+                        AI_TrackCurChangeNow("companion_co_slave_move_choise");  // companion_co_slave_move_choise = 0x6C00AA9D
+                    }
+                }
+                else
+                {
+                    if (des_i_friend == 0)
+                    {
+                        if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)  // univers.oin = 0x71003FF9
+                        {
+                            @"univers.oin" Perso_ID_status[des_i_friend] = 0;
+                            old_companion_status = 0;
+                        }
+                        m_slave_last_order.msg_int1 = 0;
+                        AI_TrackCurChangeNow("companion_co_action_bidouille");  // companion_co_action_bidouille = 0x9E002DE4
+                    }
+                    else
+                    {
+                        i_slave_order = i_slave_order;
+                    }
+                }
+            }
+            else
+            {
+                if (i_slave_type == 4 || i_slave_type == 5)
+                {
+                    if (i_slave_type == 5)
+                    {
+                        i_slave_type = 4;
+                        i_CoupCul_retour = 0;
+                    }
+                    else
+                    {
+                        i_CoupCul_retour = 1;
+                    }
+                    i_slave_use_reseau = 0;
+                    tf_norm = OBJ_SqrDistHorz(o_slave_destination);
+                    if (tf_norm > f_slave_dist_min * f_slave_dist_min)
+                    {
+                        if (i_slave_talk)
+                        {
+                            ti_rand = MATH_RandInt(0, 3);
+                            local_message_50.msg_id = 30;
+                            local_message_50.msg_int1 = 14 + ti_rand;
+                            local_message_50.msg_int2 = 0;
+                            local_message_50.msg_float1 = 1.2;
+                            local_message_50.msg_vec1 = cvector(0, 0, 0);
+                            local_message_50.msg_vec2 = cvector(0, 0, 0);
+                            local_message_50.msg_sender = 0;
+                            local_message_50.msg_gao = OBJ_Me();
+                            @des_o_acteur_text MSG_Send(local_message_50);
+                            i_slave_talk = 0;
+                        }
+                        if (tf_norm > 9)
+                        {
+                            i_slave_run = 1;
+                        }
+                        else
+                        {
+                            i_slave_run = 0;
+                        }
+                        OBJ_Me().des_object2 = o_slave_destination;
+                        tv_enemy_pos = @o_slave_destination OBJ_PosGet();
+                        tv_my_pos = OBJ_PosGet();
+                        tv_enemy_pos.z = tv_my_pos.z;
+                        v_slave_destination = tv_my_pos - tv_enemy_pos;
+                        MATH_VecSetNorm(v_slave_destination, f_slave_dist_min);
+                        v_slave_destination += tv_enemy_pos;
+                        if (MATH_VecNull(v_slave_destination))
+                        {
+                            v_slave_destination = tv_enemy_pos;
+                        }
+                        v_way_case_dest = GRID_PosGet(v_slave_destination);
+                        v_way_case_dest.z = OBJ_PosGet().z;
+                        i_way_force_recompute = 1;
+                        i_OT_force_walk = 0;
+                        i_slave_order = 1;
+                        i_fight_CoupCul_impulse = 0;
+                        i_slave_order = 1;
+                        i_slave_autocancel = 0;
+                        i_slave_use_reseau = 0;
+                        i_slave_run = 1;
+                        i_slave_paf_cancel_vala = 0;
+                        i_slave_pousse_toi = 1;
+                        AI_TrackCurChangeNow("companion_co_slave_move_choise");  // companion_co_slave_move_choise = 0x6C00AA9D
+                    }
+                    OBJ_CustomBitsSet(0, 512 + 2048);
+                    i_slave_order = 5;
+                    o_CoupCul_target = o_slave_actor_action;
+                    i_fight_CoupCul_impulse = 0;
+                    if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)
+                    {
+                        @"univers.oin" Perso_ID_status[des_i_friend] = 0;
+                        old_companion_status = 0;
+                    }
+                    m_slave_last_order.msg_int1 = 0;
+                    AI_TrackCurChangeNow("companion_co_action_CoupCul");  // companion_co_action_CoupCul = 0x9E0035E6
+                }
+                else
+                {
+                    if (i_slave_type == 21)
+                    {
+                        if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)
+                        {
+                            @"univers.oin" Perso_ID_status[des_i_friend] = 0;
+                            old_companion_status = 0;
+                        }
+                        m_slave_last_order.msg_int1 = 0;
+                        i_slave_action_bidouille = 90;
+                        AI_TrackCurChangeNow("companion_co_action_bidouille");  // companion_co_action_bidouille = 0x9E002DE4
+                    }
+                    else
+                    {
+                        if (i_slave_type == 20)
+                        {
+                            if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)
+                            {
+                                @"univers.oin" Perso_ID_status[des_i_friend] = 0;
+                                old_companion_status = 0;
+                            }
+                            i_slave_action_bidouille = 91;
+                            m_slave_last_order.msg_int1 = 0;
+                            AI_TrackCurChangeNow("companion_co_action_bidouille");  // companion_co_action_bidouille = 0x9E002DE4
+                        }
+                        else
+                        {
+                            if (i_slave_type == 22)
+                            {
+                                if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)
+                                {
+                                    @"univers.oin" Perso_ID_status[des_i_friend] = 0;
+                                    old_companion_status = 0;
+                                }
+                                i_slave_action_bidouille = 89;
+                                f_scale_cle = 0.5;
+                                i_cle_must_desapear = 1;
+                                f_scale_lim = 0;
+                                m_slave_last_order.msg_int1 = 0;
+                                AI_TrackCurChangeNow("companion_co_action_bidouille");  // companion_co_action_bidouille = 0x9E002DE4
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+i_slave_mode = 0;
+OBJ_CustomBitsSet(0, 512 + 2048);
+i_way_force_recompute = 1;
+if (@"univers.oin" Perso_ID_status[des_i_friend] == 4)
+{
+    @"univers.oin" Perso_ID_status[des_i_friend] = 0;
+    old_companion_status = 0;
+}
+if (@"GST_Fight_Manager.gao" i_Evil_NbActor && des_i_friend < 2)  // GST_Fight_Manager.gao = 0x9E002FFA
+{
+    AI_TrackCurChangeNow("companion_co_action_fight");  // companion_co_action_fight = 0x9E0015B3
+}
+else
+{
+    AI_TrackCurChangeNow("companion_co_action_normal");  // companion_co_action_normal = 0x35001FF6
+}

@@ -1,0 +1,68 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_val;
+int ti_att;
+int ti_sf;
+
+TIME_Wait(0.1);
+i_with_time = 0;
+if (2718 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2718);  // univers.oin = 0x71003FF9
+}
+if (2789 > 0)
+{
+    ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 2789);  // univers.oin = 0x71003FF9
+}
+if (@"GST_Global.gao" o_joy_acteur)  // GST_Global.gao = 0x710047BC
+{
+    return;
+}
+ti_att = @"univers.oin" i_Hyllis_Attaques;  // univers.oin = 0x71003FF9
+if (ti_att == 0)
+{
+    ti_sf = 2721;
+}
+else
+{
+    if (ti_att == 1)
+    {
+        ti_sf = 126;
+    }
+    else
+    {
+        if (ti_att == 2)
+        {
+            ti_sf = 57;
+        }
+        else
+        {
+            if (ti_att == 3)
+            {
+                ti_sf = 2302;
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+}
+if (!des_ao_allgp[ti_att])
+{
+    return;
+}
+if (ti_sf > 0)
+{
+    ti_val = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], ti_sf);  // univers.oin = 0x71003FF9
+}
+else
+{
+    ti_val = 0;
+}
+if (ti_val)
+{
+    AI_TrackCurChangeNow("hyllis_gp_manager_hgm_loop");  // hyllis_gp_manager_hgm_loop = 0x3D001AE7
+}

@@ -1,0 +1,7 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+@o_old_capa_wp OBJ_CapaSet(0, -1);
+ACT_ActionSet(11);
+OBJ_BankingGeneralSet(MATH_VecBlendRotate(OBJ_SightGet(), @o_old_capa_wp OBJ_SightGet(), 3 * TIME_GetDt()), cvector(0, 0, 1));

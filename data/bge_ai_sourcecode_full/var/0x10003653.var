@@ -1,0 +1,6 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 1 model variable(s)
+
+object des_o_actor_capa[10] = ("LD_DEC_Inter_Geant_00.gao", "LD_DEC_Inter_Geant_01.gao", "LD_DEC_Inter_Geant_02.gao", nobody, nobody, nobody, nobody, nobody, nobody, nobody);  // LD_DEC_Inter_Geant_00.gao = 0x10003663; LD_DEC_Inter_Geant_01.gao = 0x10003662; LD_DEC_Inter_Geant_02.gao = 0x10003664

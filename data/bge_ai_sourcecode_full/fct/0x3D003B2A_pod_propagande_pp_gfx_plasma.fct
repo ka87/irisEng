@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (GFX_Plasma == -1)
+{
+    GFX_Plasma = GFX_Add(21);
+    GFX_FlagSet(GFX_Plasma, 4, 1);
+    GFX_MaterialSet(GFX_Plasma, "SFX_light&smoke.gao", 0);  // SFX_light&smoke.gao = 0x62000F8F
+    GFX_Setf(GFX_Plasma, 21000, f_rad_plasma);
+    GFX_Setf(GFX_Plasma, 21002, 1);
+    GFX_Seti(GFX_Plasma, 21101, 0x004040FF);
+    GFX_Seti(GFX_Plasma, 21103, 1);
+}
+GFX_Setv(GFX_Plasma, 21200, OBJ_PosGet() + cvector(0, 0, f_z_halo));

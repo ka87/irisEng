@@ -1,0 +1,24 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+float tf_dot_product;
+float tf_best_angle;
+
+tf_best_angle = -1;
+i_pod_index = 0;
+for (ti_i = 0; ti_i < 4; ti_i++)
+{
+    if (!@o_target g_object_540[ti_i])
+    {
+        o_plug = @o_target ANI_CanalObjectGet(4 + ti_i);
+        tf_dot_product = MATH_VecDotProduct(@o_plug OBJ_BankingGet(), MATH_VecNormalize(OBJ_PosGet() - @o_plug OBJ_PosGet()));
+        if (tf_dot_product > tf_best_angle)
+        {
+            tf_best_angle = tf_dot_product;
+            i_pod_index = ti_i;
+        }
+    }
+}
+o_plug = @o_target ANI_CanalObjectGet(4 + i_pod_index);

@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_i;
+
+for (ti_i = 0; ti_i < 10; ti_i++)
+{
+    if (des_num_action[ti_i])
+    {
+        i_nb_actions++;
+    }
+}
+AI_CBAdd(OBJ_Me(), 2, "action_pafeur_action_pafeur_after_rec");  // action_pafeur_action_pafeur_after_rec = 0x72004D24
+AI_TrackCurStop();

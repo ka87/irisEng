@@ -1,0 +1,14 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 9 model variable(s)
+
+save reinit private int des_i_SPFlag_associe_vrai = 2509;  // flags 0x00BD
+private optim int des_i_cine_type = 7;  // flags 0x010D
+reinit optim int des_i_HlpTxt_Interdit = 1;  // flags 0x0124
+saveal private optim int des_i_SndMdf_Voix;
+saveal private optim int des_i_blocage_joy = 1;  // flags 0x0157
+saveal private optim object des_o_actor_zone1 = "CINE_REVEIL_HH_EVENT.gao";  // flags 0x015D; CINE_REVEIL_HH_EVENT.gao = 0xBF00228B
+save optim float des_f_Fadergroup = 0.5;  // flags 0x0194
+object des_o_actor_detec1 = "_PJ_Sally.gao";  // flags 0x02F3; _PJ_Sally.gao = 0x71003F5A
+int des_i_specialFlag_test1 = 2312;

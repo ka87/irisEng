@@ -1,0 +1,82 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_instance;
+vector tv_pos;
+
+tv_pos = @o_main_ar_G OBJ_PosGet();
+tv_pos += @o_main_ar_G OBJ_BankingGet() * 2.0;
+tv_pos += @o_main_ar_G OBJ_HorizonGet() * 0.5;
+if (OBJ_CapaTest(1))
+{
+    if (!i_capture_phase)
+    {
+        if (GFX_Halo_1 == -1)
+        {
+            GFX_Halo_1 = GFX_Add(21);
+            GFX_FlagSet(GFX_Halo_1, 4, 1);
+            GFX_MaterialSet(GFX_Halo_1, "SFX_light&smoke.gao", 22);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Halo_1, 21100, 8);
+            GFX_Setf(GFX_Halo_1, 21002, 2.0);
+            GFX_Seti(GFX_Halo_1, 21103, 1);
+            GFX_Seti(GFX_Halo_1, 21102, 0);
+            GFX_Seti(GFX_Halo_1, 21101, 0xFFFFFFFF);
+            GFX_Setf(GFX_Halo_1, 21005, 0.3);
+            f_halo_size = 0;
+        }
+        if (GFX_Halo_1 != -1)
+        {
+            f_halo_size = MATH_FloatBlend(f_halo_size, 3.0, 1.0 * TIME_GetDt());
+            GFX_Setf(GFX_Halo_1, 21000, f_halo_size);
+            GFX_Setv(GFX_Halo_1, 21200, tv_pos);
+            if (f_halo_size > 2.5)
+            {
+                i_capture_phase++;
+            }
+        }
+    }
+    else
+    {
+        if (GFX_Capture_Mili == -1)
+        {
+            GFX_Capture_Mili = GFX_Add(1);
+            GFX_FlagSet(GFX_Capture_Mili, 0, 1);
+            GFX_FlagSet(GFX_Capture_Mili, 2, 1);
+            GFX_MaterialSet(GFX_Capture_Mili, "SFX_light&smoke.gao", 3);  // SFX_light&smoke.gao = 0x62000F8F
+            GFX_Seti(GFX_Capture_Mili, 1100, 13810020);
+            ti_instance = @des_acteur_texte SND_Request(9, 134217728 + 128);
+            SND_SetSndTrack(ti_instance, 1010);
+            @o_mili SND_PlaySoundOnTrack(ti_instance);
+        }
+        GFX_Setf(GFX_Capture_Mili, 1000, 0.5);
+        GFX_Setv(GFX_Capture_Mili, 1200, tv_pos);
+        GFX_Setv(GFX_Capture_Mili, 1201, @o_mili OBJ_PosGet() + @o_mili OBJ_BankingGet());
+        f_halo_size = MATH_FloatBlend(f_halo_size, 2.0, 2.0 * TIME_GetDt());
+        GFX_Setf(GFX_Halo_1, 21000, f_halo_size + MATH_RandFloat(-0.5, 0.5));
+        GFX_Setv(GFX_Halo_1, 21200, tv_pos);
+    }
+}
+else
+{
+    if (GFX_Capture_Mili != -1)
+    {
+        if (OBJ_CapaTest(2))
+        {
+            f_halo_size = MATH_FloatBlend(f_halo_size, 0.0, 10.0 * TIME_GetDt());
+            GFX_Setf(GFX_Halo_1, 21000, f_halo_size);
+            GFX_Setv(GFX_Halo_1, 21200, tv_pos);
+            GFX_Setv(GFX_Capture_Mili, 1200, tv_pos);
+            GFX_Setv(GFX_Capture_Mili, 1201, @o_mili OBJ_PosGet() + @o_mili OBJ_BankingGet());
+        }
+        else
+        {
+            GFX_Del(GFX_Capture_Mili);
+            GFX_Capture_Mili = -1;
+            GFX_Del(GFX_Halo_1);
+            GFX_Halo_1 = -1;
+            i_capture_phase = 0;
+            f_halo_size = 0;
+        }
+    }
+}

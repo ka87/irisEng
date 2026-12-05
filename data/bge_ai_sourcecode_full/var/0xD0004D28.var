@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+// 1 initial value(s) are bigfile keys the dump could not name; source would name the asset path, which needs the archive's file table
+
+object acteur_a_detecter = 1;  // flags 0x6169
+save reinit private object object_a_activer[5] = ("WP_Lecteur_Code_Photo.gao", nobody, nobody, nobody, nobody);  // WP_Lecteur_Code_Photo.gao = 0x1000370C
+int rend_invisible_aussi = 1;  // flags 0x5F69
+int SF_activation = 54;  // flags 0x5F67
+int i_active_ou_desactive = 2;

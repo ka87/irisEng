@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+color des_c_color = 0x0023280D;
+float des_f_hauteur_eau = 0.6000000238418579;
+color des_c_color_plouf = 0x00777C29;

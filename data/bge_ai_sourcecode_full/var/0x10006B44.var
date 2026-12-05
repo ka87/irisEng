@@ -1,0 +1,10 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 5 model variable(s)
+
+int active_dans_bv;  // flags 0x5F72
+object acteur_a_detecter = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+int i_bv_pivot = 1;  // flags 0x5F6F
+object object_a_activer1 = "A_ZONE_OT_HH.gao";  // flags 0x6E61; A_ZONE_OT_HH.gao = 0x10006B29
+object o_BV_a_qui = "A_WP_Desactive_OT.gao";  // A_WP_Desactive_OT.gao = 0x10006B43

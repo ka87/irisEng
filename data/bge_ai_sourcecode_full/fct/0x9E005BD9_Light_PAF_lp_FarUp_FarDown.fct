@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+f_near = MATH_FloatMax(0, f_near - (f_blend * TIME_GetDt()));
+f_far = MATH_FloatMax(0, f_far - (f_blend * TIME_GetDt()));
+LIGHT_NearFarSet(f_near, f_far);
+LIGHT_ColorSet(i_color);
+if (MATH_FloatNullEpsilon(f_far))
+{
+    OBJ_FlagInvisibleSet(1);
+    OBJ_Destroy();
+}

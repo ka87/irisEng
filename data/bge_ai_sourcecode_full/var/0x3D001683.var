@@ -1,0 +1,20 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 11 model variable(s)
+
+// declaration order: 1 3 2 5 11 6 8 9 4 7 10
+
+object des_o_wp1;
+object des_o_wp2;
+int des_i_etage;
+private object o_destwp;
+private vector v_posok;
+private vector v_speed;
+private vector v_speed_init = cvector(0.0, 0.0, 10.0);
+private vector v_grav = cvector(0.0, 0.0, -9.0);
+private vector v_speed_go = cvector(0.0, 0.0, 12.0);
+private vector v_grav_go = cvector(0.0, 0.0, -100.0);
+private vector v_pos_plat;
+
+function track0 = "AR_toota_AR_init";  // AR_toota_AR_init = 0x49027149

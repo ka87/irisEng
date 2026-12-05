@@ -1,0 +1,60 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+message tm_msg;
+
+AI_TrackStop(1);
+AI_TrackStop(0);
+AI_TrackStop(4);
+if (co_current_mode != 18)
+{
+    co_current_mode = 18;
+    if (!@"_PJ_Camera.gao" des_i_dynplan && (!1 || (1 && VIEW_Culled(0))))  // _PJ_Camera.gao = 0x71003F56
+    {
+        @"_PJ_Camera.gao" des_i_dynplan = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_f_timedynplan = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_o_viseedynplan = OBJ_Me();  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_f_zdynplan = 2;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_f_distdynplan = 3;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_v_offsetviseedynplan = cvector(0, 0, 0);  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_i_dynplanclickaftersight = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_i_dynplanclickafter = 1;  // _PJ_Camera.gao = 0x71003F56
+    }
+    if (i_slave_type == 10)
+    {
+        AI_TrackCurChangeNow("companion_co_action_explosion");  // companion_co_action_explosion = 0x9E003DAE
+        return;
+    }
+    o_xb_dupl = @o_xb OBJ_Duplicate(OBJ_PosGet());
+    @o_xb_dupl OBJ_BankingGeneralSet(OBJ_SightGet(), OBJ_BankingGet());
+    OBJ_RegisterKill(o_xb_dupl, o_xb_dupl);
+    tm_msg.msg_id = 43;
+    tm_msg.msg_int1 = 0;
+    tm_msg.msg_int2 = 0;
+    tm_msg.msg_float1 = 2;
+    @o_xb_dupl MSG_Send(tm_msg);
+    OBJ_FlagInvisibleSet(1);
+    COL_ColSetActivationSet(0, -1);
+    COL_ColMapActivationSet(0, -1);
+    DYN_Off();
+    if (!@"_PJ_Camera.gao" des_i_dynplan && (!1 || (1 && VIEW_Culled(0))))  // _PJ_Camera.gao = 0x71003F56
+    {
+        @"_PJ_Camera.gao" des_i_dynplan = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_f_timedynplan = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_o_viseedynplan = OBJ_Me();  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_f_zdynplan = 2;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_f_distdynplan = 3;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_v_offsetviseedynplan = cvector(0, 0, 0);  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_i_dynplanclickaftersight = 1;  // _PJ_Camera.gao = 0x71003F56
+        @"_PJ_Camera.gao" des_i_dynplanclickafter = 1;  // _PJ_Camera.gao = 0x71003F56
+    }
+    if (1500 + des_i_friend > 0)
+    {
+        ARR_BitClear(@"univers.oin" Flag_speciaux_sauve[0], 1500 + des_i_friend);  // univers.oin = 0x71003FF9
+    }
+    old_companion_status = @"univers.oin" Perso_ID_status[des_i_friend];  // univers.oin = 0x71003FF9
+    @"univers.oin" Perso_ID_status[des_i_friend] = 2;  // univers.oin = 0x71003FF9
+    AI_TrackChange(2, "companion_co_init_select_mode");  // companion_co_init_select_mode = 0x6C00AB4C
+    returntrack;
+}

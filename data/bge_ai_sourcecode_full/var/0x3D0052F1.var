@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+object des_o_jesuisla_desactive = "Passants_00_sMorsus.gao";  // flags 0x0080; Passants_00_sMorsus.gao = 0x26000F60
+int i_rot_mamago = 53;  // flags 0x06FF
+int des_i_etage;  // flags 0x0080
+text at_questionsReponses[20][2] = (text(3489673258, 288), text(3489673258, 289), text(3489673258, 382), text(3489673258, 383), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0), text(0, 0));  // flags 0x06FF
+int des_i_animaux = 53;  // flags 0x0080
+object des_o_jesuisla_active = "OBJ_Pancarte_morse.gao";  // flags 0x06FF; OBJ_Pancarte_morse.gao = 0x3D0052F5
+int i_compotement_specifique = 4;  // flags 0x0080
+int ai_conditions[20][4] = (57, 0, 0, 0, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x06FF
+int ai_grisage[20] = (524, 1541, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0080
+text at_question_reponse_OK[2] = (text(3489673258, 8), text(0, 0));  // flags 0x06FF
+int des_i_sf_jesuis_la = 57;  // flags 0x0080
+object des_o_panneau = "OBJ_Pancarte_morse.gao";  // OBJ_Pancarte_morse.gao = 0x3D0052F5

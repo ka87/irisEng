@@ -1,0 +1,44 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_menu;
+int ti_note;
+
+i_Bt[2] = 7;
+i_Bt[0] = -1;
+i_Bt[3] = 7;
+i_Bt[1] = -1;
+if (!i_CanSel || i_MenuSel >= i_Number)
+{
+    return;
+}
+if (i_EffectStep != -1)
+{
+    return;
+}
+if (i_SelPerso == 8)
+{
+    i_Bt[1] = 16;
+}
+ti_menu = i_Menu[i_MenuSel];
+if (ti_menu == 5 || ti_menu == 0)
+{
+    i_Bt[0] = 22;
+}
+if (ti_menu < 0 || ti_menu >= 1000)
+{
+    ti_note = 7;
+}
+else
+{
+    ti_note = ti_menu + 1000;
+}
+if (ti_note != -2)
+{
+    i_NoteCur = ti_note;
+    i_NoteModif = 0;
+    i_NoteLock = 0;
+    f_NoteTime = 0;
+    AI_Execute("INV_manager_Update_Note");  // INV_manager_Update_Note = 0x4900FF1D
+}

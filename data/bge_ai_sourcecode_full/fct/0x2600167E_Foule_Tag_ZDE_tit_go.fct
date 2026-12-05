@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_nbr_of_zdm;
+object ao_perso[20];
+
+ti_nbr_of_zdm = COL_ZDE_ZDEListGet(ao_perso[0], 1, 0, -1, 0, 1);
+if (ti_nbr_of_zdm > 1)
+{
+    OBJ_FlagsTypeSet(2, 0);
+    OBJ_Me().des_object2 = 0;
+}
+else
+{
+    if (ti_nbr_of_zdm)
+    {
+        OBJ_FlagsTypeSet(2, 0);
+        OBJ_Me().des_object2 = ao_perso[0];
+    }
+    else
+    {
+        OBJ_FlagsTypeSet(0, 2);
+    }
+}

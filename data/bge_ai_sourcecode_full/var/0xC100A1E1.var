@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_calc_vis = 1;  // flags 0x3F80
+object des_o_actor_activate[5] = ("CAM_sortie_secret.gao", nobody, nobody, nobody, nobody);  // flags 0x3F80; CAM_sortie_secret.gao = 0xC100A1E5
+float des_f_idealdist = 3.0;  // flags 0x3F80
+int des_i_user_to_mario;  // flags 0x3F80
+int des_i_user_ctrl = 1;  // flags 0x3F80
+int des_i_user_cut = 1;

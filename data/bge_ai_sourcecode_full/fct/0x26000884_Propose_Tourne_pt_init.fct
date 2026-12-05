@@ -1,0 +1,41 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_sv;
+int ti_SF;
+
+OBJ_FlagsIdentitySet(32768, 0);
+f_distance_propose *= f_distance_propose;
+f_time = TIME_Get() - 10;
+if (SV_objet_orientation_ID != -1)
+{
+    tv_sv = @"univers.oin" Special_vectors[SV_objet_orientation_ID];  // univers.oin = 0x71003FF9
+    if (!MATH_VecNullEpsilon(tv_sv))
+    {
+        OBJ_SightSet(tv_sv);
+    }
+}
+if (i_SF_Piller_en_Haut)
+{
+    if (i_SF_Piller_en_Haut > 0)
+    {
+        if (i_SF_Piller_en_Haut >= 10000)
+        {
+            ti_SF = 1 - ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Piller_en_Haut - 10000);
+        }
+        else
+        {
+            ti_SF = ARR_BitTest(@"univers.oin" Flag_speciaux_sauve[0], i_SF_Piller_en_Haut);
+        }
+    }
+    else
+    {
+        ti_SF = 0;
+    }
+    if (ti_SF)
+    {
+        AI_TrackChange(3, "Propose_Tourne_pt_evt");  // Propose_Tourne_pt_evt = 0x26004C68
+    }
+}
+AI_TrackCurChange("Propose_Tourne_pt_go");  // Propose_Tourne_pt_go = 0x26000881

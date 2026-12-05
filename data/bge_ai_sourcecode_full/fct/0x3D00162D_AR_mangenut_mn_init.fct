@@ -1,0 +1,16 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+int ti_temp;
+
+if (des_i_att_capa)
+{
+    if (!@des_o_att_capa OBJ_CapaTest(256))
+    {
+        return;
+    }
+    TIME_Wait(0.4);
+}
+AI_TrackCurChangeNow("AR_mangenut_mn_entre");   // AR_mangenut_mn_entre = 0x3D00163F

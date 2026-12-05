@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+text des_t_texte_attente = text(4294967295, 0);  // flags 0x40C0
+int des_companion_status_objectif = 1;
+object des_OT_a_activer_en_attente = "ZON_OT_fond_5_0.gao";  // ZON_OT_fond_5_0.gao = 0xD9005F91

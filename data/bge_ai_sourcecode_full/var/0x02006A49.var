@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+object des_o_actor_capa1 = "LD_G_Transfo_Kickable_NEW.gao";  // LD_G_Transfo_Kickable_NEW.gao = 0x02006BE3
+int des_i_capa_etat1;
+int des_i_ripley = 1;

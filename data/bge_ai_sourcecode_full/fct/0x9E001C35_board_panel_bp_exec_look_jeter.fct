@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+object to_obj;
+
+i_sally_action = -1;
+o_sally_contextuel = 0;
+if (i_objet_inventaire != -1 && (@"univers.oin" objet_status[i_objet_inventaire] & 4194304))  // univers.oin = 0x71003FF9
+{
+    i_use_action = 4;
+    i_acteur_pointe_visible = 1;
+    o_acteur_pointe = OBJ_Me();
+    o_use_object = OBJ_Me();
+}
+else
+{
+    v_look_jeter_destination = cvector(0, 0, 0);
+    return;
+}
+COL_SpecificCrossableSet(-1 - 128);
+to_obj = COL_RayObject_Dist(@"_PJ_Camera_Speciale.gao" OBJ_PosGet(), @"_PJ_Camera_Speciale.gao" OBJ_SightGet(), 20.0, -1, 0, 0 + 0, 1 + 0x80000000);  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+if (to_obj)
+{
+    v_look_jeter_destination = COL_RayObject_PosGet();
+}
+else
+{
+    to_obj = @"_PJ_Sally.gao" ANI_CanalObjectGet(2);  // _PJ_Sally.gao = 0x71003F5A
+    v_look_jeter_destination = @"_PJ_Camera_Speciale.gao" OBJ_PosGet() + (20.0 * @"_PJ_Camera_Speciale.gao" OBJ_SightGet());  // _PJ_Camera_Speciale.gao = 0x9E0007E2
+}

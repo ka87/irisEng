@@ -1,0 +1,15 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 10 model variable(s)
+
+float des_time_2 = 0.5;  // flags 0x6500
+private color des_color_1 = 0xFF038EF9;
+color des_color_2 = 0xFF0D86F2;  // flags 0x4653
+float des_Z_sol = -1.75;  // flags 0x6564
+save private float des_size_max = 0.20000000298023224;  // flags 0x0013
+saveal reinit float des_X = 1.0;
+private float des_Y = 1.0;  // flags 0x0003
+float des_Z = 1.0;  // flags 0x5F69
+float des_speed_min = 4.0;  // flags 0x6563
+float des_f_gravity = -15.0;

@@ -1,0 +1,42 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 33 model variable(s)
+
+// declaration order: 11 23 22 5 6 7 19 10 12 26 25 29 33 32 8 20 27 13 24 3 14 4 15 16 21 1 17 30 28 31 9 18 2
+
+color des_c_halo = 0xFF80F8AD;
+color des_c_particules = 0x8008370C;
+int des_i_autokill;  // flags 0x0002
+float des_f_altitude_sol;
+float des_f_generationrate = 0.009999999776482582;
+object des_o_ondedechoc;
+object des_o_explosion;
+private object o_ondedechoc;
+private object o_explosion;
+object des_o_anim_explosion;
+object des_o_gerbe;
+private object o_animexplosion;
+private object o_gerbe;
+private int GFX_Particules = -1;
+private int GFX_Halo_Burn_1 = -1;
+private int GFX_Flash = -1;
+private int i_Tempo_mort;
+private float f_time_GFX_Particules;
+private float f_speed;
+private vector v_last_pos;
+private color c_constant_old;
+private float old_factor;
+private color old_color;
+private color old_constantcolor0;
+private color old_constantcolor1;
+private int i_after;
+private float f_transparency_coef;
+private int i_meta;
+private float f_size;
+private int i_SFX_baton_Halo1;
+vector v_pos;
+color c_constant_old_2;
+color c_constante_new_2;
+
+function track0 = "SFX_Comete_SFX_Comete_init";  // SFX_Comete_SFX_Comete_init = 0x720046D9

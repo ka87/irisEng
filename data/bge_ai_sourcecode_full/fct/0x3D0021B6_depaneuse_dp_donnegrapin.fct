@@ -1,0 +1,39 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+vector tv_temp;
+vector tv_sight;
+
+en_route = 0;
+f_dest_speed = 0;
+f_inertie_speed = 4;
+i_grappin_donne = 1;
+i_replique = 23;
+meta (i_replique != 24)
+{
+}
+v_destpos = @o_end_wp OBJ_PosGet();
+TIME_Wait(3.0);
+if (2784 > 0)
+{
+    ARR_BitSet(@"univers.oin" Flag_speciaux_sauve[0], 2784);  // univers.oin = 0x71003FF9
+}
+o_ventouse = @des_ventouse OBJ_Duplicate(OBJ_PosGet());
+OBJ_RegisterKill(o_ventouse, o_ventouse);
+tv_sight = MATH_VecBlendRotate(-OBJ_SightGet(), OBJ_BankingGet(), 0.5);
+@o_ventouse OBJ_SightSet(tv_sight);
+m_msg.msg_id = 1;
+m_msg.msg_sender = OBJ_Me();
+m_msg.msg_gao = 0;
+m_msg.msg_float1 = -1.0;
+m_msg.msg_float2 = 0.0;
+m_msg.msg_int1 = 5;
+m_msg.msg_int2 = 50;
+m_msg.msg_vec1 = cvector(0.0, 10.0, 11.0);
+m_msg.msg_vec2 = cvector(0, 0, 0);
+@o_ventouse MSG_Send(m_msg);
+o_next_wp = o_end_wp;
+f_time_retour = TIME_Get();
+i_replique = 28;
+AI_TrackCurChangeNow("depaneuse_dp_retour");  // depaneuse_dp_retour = 0x3D0021C7

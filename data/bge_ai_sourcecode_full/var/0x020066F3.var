@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+int des_i_auto = 1;
+int des_i_carte_d_access = 22;  // flags 0x4060
+float des_f_time_on = 0.10000000149011612;
+int des_i_action_type_peyj = 13;  // flags 0x4234
+int des_i_action_type_mili = 13;
+float des_f_distmax_sally = 10.0;

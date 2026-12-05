@@ -1,0 +1,22 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+// declaration order: 8 7 9 10 3 1 4 13 5 12 2 6 11
+
+int des_i_mode;  // flags 0x000A
+int des_in_water;  // flags 0x0002
+int des_caisse = 1;  // flags 0x0002
+int des_dist_mode;  // flags 0x0002
+float des_f_traction = 20.0;
+float des_f_dist_near = 10.0;
+float des_f_dist_far = 200.0;
+float des_f_bruit;  // flags 0x0008
+float des_f_bruit_speed;
+object des_gao_list[30];
+private int i_nb_gao;
+private float f_bruit;
+private float f_bruit_angle;
+
+function track0 = "air_go_away_aga_int";  // air_go_away_aga_int = 0x72000B14

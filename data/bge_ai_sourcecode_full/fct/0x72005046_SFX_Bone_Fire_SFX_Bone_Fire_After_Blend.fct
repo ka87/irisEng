@@ -1,0 +1,12 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+if (OBJ_FlagsIdentityTest(0x20000))
+{
+    AI_Execute("SFX_Bone_Fire_SFX_Bone_Fire_exec_fire");  // SFX_Bone_Fire_SFX_Bone_Fire_exec_fire = 0x72005047
+}
+else
+{
+    AI_Execute("SFX_Bone_Fire_SFX_Bone_Fire_exec_smooth_fire");  // SFX_Bone_Fire_SFX_Bone_Fire_exec_smooth_fire = 0x7200543B
+}

@@ -1,0 +1,37 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+float tf_coef;
+vector tv_pos;
+
+if (!i_flag_en_deplacement)
+{
+    return;
+}
+if (des_visuel == 1)
+{
+    tv_pos = 2.5 * @o_visual OBJ_BankingGet();
+    tv_pos += @o_visual OBJ_SightGet();
+    COL_ZonePosSet(0, MATH_VecGlobalToLocal(tv_pos));
+    if (i_current_mode == 1)
+    {
+        tv_pos = -0.8 * @o_visual OBJ_SightGet();
+        tv_pos += 2.2 * @o_visual OBJ_BankingGet();
+        COL_ZonePosSet(4, MATH_VecGlobalToLocal(tv_pos));
+    }
+}
+else
+{
+    tf_coef = MATH_VecDotProduct(v_speed / 10, @o_visual OBJ_SightGet());
+    tf_coef = MATH_FloatLimit(tf_coef, -2, 2);
+    tv_pos = @o_visual OBJ_SightGet() * (1.3 + tf_coef);
+    tv_pos += 1.5 * @o_visual OBJ_BankingGet();
+    COL_ZonePosSet(0, MATH_VecGlobalToLocal(tv_pos));
+}
+if (des_visuel == 1)
+{
+    tv_pos = 0.5 * @o_visual OBJ_SightGet();
+    tv_pos += @o_visual OBJ_BankingGet();
+    COL_ZonePosSet(1, MATH_VecGlobalToLocal(tv_pos));
+}

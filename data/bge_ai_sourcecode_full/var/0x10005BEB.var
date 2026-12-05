@@ -1,0 +1,11 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 6 model variable(s)
+
+object o_wp_2_sortie_sally = "Ascenceur_Nazh_sortie_WP.gao";  // flags 0x3FA6; Ascenceur_Nazh_sortie_WP.gao = 0x10005BED
+int des_WP_2_entree;
+int des_wp_2_sortie_auto = 1;  // flags 0x0750
+int des_wp_2_mode_sortie;
+object o_wp_1 = "Ascenceur_Nazh_Bas_AI.gao";  // Ascenceur_Nazh_Bas_AI.gao = 0x10005BE3
+object o_wp_2 = "Ascenceur_Nazh_Haut.gao";  // Ascenceur_Nazh_Haut.gao = 0x10005BEA

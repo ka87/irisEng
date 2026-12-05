@@ -1,0 +1,9 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 4 model variable(s)
+
+object des_o_inter = "OBJ_Z1_Interrupteur_A.gao";  // OBJ_Z1_Interrupteur_A.gao = 0x3D0017DD
+optim int des_i_etage = 1;
+object des_o_pag = "LB_PagAnimal.gao";  // LB_PagAnimal.gao = 0x3D0017EA
+object des_o_pag1 = "LB_PagAnimal2.gao";  // LB_PagAnimal2.gao = 0x3D0017FE

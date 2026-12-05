@@ -1,0 +1,31 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int i;
+object to_obj;
+float tf_dist;
+vector tv_temp;
+
+i_dans_la_place = 0;
+to_obj = des_o_followed;
+if (!to_obj)
+{
+    to_obj = AI_MainActorGet(0);
+}
+if (des_i_mode == 1)
+{
+    AI_TrackCurChangeNow("Raskass_r_enter_zone");  // Raskass_r_enter_zone = 0x3D000CD8
+}
+if (!des_i_numzones)
+{
+    AI_TrackCurChangeNow("Raskass_r_enter_zone");
+}
+for (i = 0; i < des_i_numzones; i++)
+{
+    o_cur_zone = des_o_allzones[i];
+    if (@to_obj COL_BVObjectObject(o_cur_zone))
+    {
+        AI_TrackCurChangeNow("Raskass_r_enter_zone");
+    }
+}

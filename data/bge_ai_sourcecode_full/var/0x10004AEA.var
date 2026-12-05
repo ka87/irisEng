@@ -1,0 +1,8 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 3 model variable(s)
+
+int des_i_cine_independante = 1;  // flags 0x6165
+int des_i_SPFlag_associe_vrai = 2830;  // flags 0x6820
+object des_o_actor_capa1 = "EVT_Ouvre_Bouclier.gao";  // EVT_Ouvre_Bouclier.gao = 0x10004AE9

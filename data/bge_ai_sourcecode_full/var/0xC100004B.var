@@ -1,0 +1,13 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 8 model variable(s)
+
+color des_color_1 = 0xFFFFFFFF;  // flags 0x3F2A
+int des_i_decors = 1;  // flags 0x3ED1
+color des_c_const_allum = 0x00EA9D58;  // flags 0xBED1
+color des_color_2 = 0xFFFFFFFF;  // flags 0xBF2A
+object des_o_const_gao = "Toyolum02.gao";  // flags 0x3EAA; Toyolum02.gao = 0x8F0027C1
+int des_i_canreflect = 1;  // flags 0x3F51
+int des_i_type = 1;  // flags 0xBF51
+int des_i_spark = 3;

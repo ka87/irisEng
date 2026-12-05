@@ -1,0 +1,18 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 13 model variable(s)
+
+object o_mdf_son1 = "SND_Ambiance_Lune_base.gao";  // SND_Ambiance_Lune_base.gao = 0x87000F36
+object des_sally = "_PJ_Sally.gao";  // _PJ_Sally.gao = 0x71003F5A
+object des_pos_militaire = "ES_180_5_entree_POSM.gao";  // ES_180_5_entree_POSM.gao = 0xC10156B5
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_targetdeplacement_entree_ = "ES_180_5_entree_target.gao";  // ES_180_5_entree_target.gao = 0xC100B181
+object des_targetdeplacement_sortie_ = "ES_180_5_sortie_target.gao";  // ES_180_5_sortie_target.gao = 0xC100B180
+int des_Carte_Etage = 2;  // flags 0x41C8
+object des_pos_camera = "CAM_ES_passerelle.gao";  // CAM_ES_passerelle.gao = 0xC10139EB
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x3F80; _PJ_Militaire.gao = 0x7100596B
+int des_numero_de_l_entree = 5;
+object des_pos_peyj = "ES_180_5_entree_POSP.gao";  // ES_180_5_entree_POSP.gao = 0xC10156B6
+int des_vers_entree_numero = 5;
+int des_vers_map_numero = 192;

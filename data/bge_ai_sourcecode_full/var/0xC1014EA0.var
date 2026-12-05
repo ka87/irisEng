@@ -1,0 +1,25 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 20 model variable(s)
+
+object des_sally = "_PJ_Sally.gao";  // flags 0x7365; _PJ_Sally.gao = 0x71003F5A
+saveal reinit private int i_SF_a_Changer[20] = (4097, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0065
+int i_SF_a_valider_apres_CP = 4097;  // flags 0x5F6F
+object des_pos_militaire = "POS_HH_atterrissage.gao";  // flags 0x7473; POS_HH_atterrissage.gao = 0xC1014EA4
+object des_peyj = "_PJ_Peyj_le_petit_cochon.gao";  // _PJ_Peyj_le_petit_cochon.gao = 0x9E001C75
+object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x7275; _PJ_Enterprise.gao = 0x71003F3E
+int des_entree_cine_auto;
+int des_je_fais_aussi_sortie_de_m;  // flags 0x6163
+saveal reinit int i_auto_reactivate_checkpoint_ = 1;  // flags 0x0072
+int SF_validation = 4052;
+int des_mode_checkpoint = 1;  // flags 0x7365
+object des_militaire = "_PJ_Militaire.gao";  // flags 0x6E6F; _PJ_Militaire.gao = 0x7100596B
+object des_pos_enterprise = "POS_enterprise.gao";  // flags 0x5F6F; POS_enterprise.gao = 0xC1014EA2
+int des_numero_de_l_entree = 9;  // flags 0x7065
+object des_pos_sally = "ES_checkpoint_atterrissage.gao";  // ES_checkpoint_atterrissage.gao = 0xC1014E9F
+object des_pos_peyj = "POS_P_aterrissage.gao";  // flags 0x7565; POS_P_aterrissage.gao = 0xC1014EA3
+object des_aircraft = "_PJ_Aircraft.gao";  // _PJ_Aircraft.gao = 0x7100BBDC
+object des_o_perso_detect = "_PJ_Sally.gao";  // flags 0x5F69; _PJ_Sally.gao = 0x71003F5A
+int i_Collision_Pivot = 1;  // flags 0x6C61
+int des_sortie_cine_auto;

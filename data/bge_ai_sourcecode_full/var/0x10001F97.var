@@ -1,0 +1,17 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+// 12 model variable(s)
+
+save int i_SF_a_Changer[20] = (4114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0012
+reinit object des_targetdeplacement_entree_ = "ES_3_home_enterprise_In.gao";  // ES_3_home_enterprise_In.gao = 0x10001F9C
+reinit private object des_enterprise = "_PJ_Enterprise.gao";  // flags 0x002F; _PJ_Enterprise.gao = 0x71003F3E
+saveal int des_i_SF_a_Changer[20] = (14114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // flags 0x0040
+saveal reinit object des_pos_camera = "CAM_ES_3_home_enterprise.gao";  // flags 0x006E; CAM_ES_3_home_enterprise.gao = 0x10001FA6
+save reinit optim object des_pos_enterprise = "ES_3_home_enterprise.gao";  // flags 0x0136; ES_3_home_enterprise.gao = 0x10001F92
+save reinit optim float des_distance_je_rend_le_contr = 50.0;  // flags 0x013C
+saveal private optim int des_numero_de_l_entree = 3;  // flags 0x014F
+saveal private optim int des_vers_entree_numero = 3;  // flags 0x0155
+saveal private optim object des_o_perso_detect = "_PJ_Enterprise.gao";  // flags 0x015B; _PJ_Enterprise.gao = 0x71003F3E
+save reinit optim float des_distance_je_change_de_map = 10.0;  // flags 0x01BA
+int des_vers_map_numero = 31;

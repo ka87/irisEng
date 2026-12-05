@@ -1,0 +1,32 @@
+// IRISEng AI source
+// name = key and flags comments/decorations are there for reasons and
+// they SHOULDN'T BE REMOVED!
+
+int ti_ind;
+int ti_unused;
+
+OBJ_TextSet(0, " ");
+OBJ_TextFlagSet(0, 5 + 16 + 512);
+OBJ_TextPivotSet(0, cvector(0.165, 0.28, 5.0));
+OBJ_TextSizeSet(0, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextFlagSet(3, 0 + 4 + 16);
+OBJ_TextPivotSet(3, cvector(0.195, 0.255, 5.0));
+OBJ_TextSizeSet(3, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextFlagSet(10, 0 + 16 + 512);
+OBJ_TextSet(12, "Databank\nHAL Test");
+OBJ_TextColorSet(12, 0, -1, 0xFF6F6F6F);
+OBJ_TextFlagSet(12, 16 + 1024);
+OBJ_TextPosSet(12, 0, -1, cvector(0.06, 0.74, 0));
+OBJ_TextSizeSet(12, 0, -1, cvector(-1.0, 0, 0));
+OBJ_TextFlagSet(13, 16);
+OBJ_TextSet(27, "\p10\'\n");
+OBJ_TextInsert(27, -1, TEXT_ToString(TEXT_Get(1224838678, 8)));
+OBJ_TextSetExt(27, 1966080 + 1050, "", cvector(0.95, 0.85, 0));
+ti_ind = OBJ_TextEffectAdd(2, 27, 1, -1);
+OBJ_TextEffectSeti(ti_ind, 0, 1);
+OBJ_TextEffectSeti(ti_ind, 200, -1);
+OBJ_TextEffectSeti(ti_ind, 201, 0xFF4F4F4F);
+OBJ_TextEffectSetf(ti_ind, 250, 0.5);
+Boutonces_NbInv = 50;
+OBJ_TextAlphaSet(0, 0, -1, 0);
+OBJ_TextAlphaSet(3, 0, -1, 0);
