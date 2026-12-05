@@ -82,7 +82,7 @@ tAINode* AI_EvalFunc_OBJ_HasBeenKilled(tAINode* node)
 void AI_EvalFunc_OutputProgress_C(int num, void* values)
 {
     FILE* stream;
-    int magic;
+    static const char magic[4] = { 'S', 'F', 'T', '.' };
     char path[512];
 
     if (!DPT_b_UserPath("SFTime.sav", path, sizeof(path)))
@@ -90,8 +90,7 @@ void AI_EvalFunc_OutputProgress_C(int num, void* values)
     stream = fopen(path, "wb");
     if (stream)
     {
-        magic = '.TFS';
-        fwrite(&magic, 4u, 1u, stream);
+        fwrite(magic, 4u, 1u, stream);
         fwrite(&num, 4u, 1u, stream);
         fwrite(values, 4 * num, 1u, stream);
         fclose(stream);
