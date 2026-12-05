@@ -69,6 +69,11 @@ int OVL_b_CommandChar(int ch)
     return 1;
 }
 
+/* Whether the command field is up, which the focus path asks before
+   taking the devices back. */
+static int plt_cmdActive;
+int OVL_b_CommandActive(void) { return plt_cmdActive; }
+
 /* The profiler block the pump is timed into, and the clock it reads.
    Both are the engine's own types, so the headers declare them and
    only the bodies are here: what matters is that the pump still goes
@@ -292,6 +297,34 @@ static void focus(void)
     PLT_Pump();
     okEq(ENG_gb_ForcePauseEngine, 0, "getting it back unpauses");
     okEq(plt_acquired, 1, "and takes the devices again");
+}
+
+static void focusWithFieldUp(void)
+{
+    printf("-- the keyboard coming back while the command field is up\n");
+
+    PLT_Pump();
+    ENG_gb_ForcePauseEngine = 0;
+    plt_acquired = 0;
+    plt_unacquired = 0;
+    plt_cmdActive = 1;
+
+    push(SDL_EVENT_WINDOW_FOCUS_LOST);
+    PLT_Pump();
+    okEq(plt_unacquired, 1, "losing it still releases the devices");
+
+    push(SDL_EVENT_WINDOW_FOCUS_GAINED);
+    PLT_Pump();
+    okEq(ENG_gb_ForcePauseEngine, 0, "getting it back still unpauses");
+    /* The field works by leaving the devices released, so what is
+       typed arrives as text. Taking them back here left the field on
+       screen with the game reading the keyboard. */
+    okEq(plt_acquired, 0, "but the devices are left to the field");
+
+    plt_cmdActive = 0;
+    push(SDL_EVENT_WINDOW_FOCUS_GAINED);
+    PLT_Pump();
+    okEq(plt_acquired, 1, "and are taken again once it is down");
 }
 
 static void closing(void)
@@ -678,6 +711,7 @@ int main(void)
     borderlessTakesTheScreen();
     theLaunch();
     focus();
+    focusWithFieldUp();
     closing();
     typing();
     devices();

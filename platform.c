@@ -490,10 +490,19 @@ void* PLT_p_NativeWindow(void)
 static void PLT_l_Focus(int gained)
 {
     ENG_gb_ForcePauseEngine = gained ? 0 : 1;
-    if (gained)
-        pcINO_mouse_and_keyb_acquire();
-    else
+    if (!gained)
+    {
         pcINO_mouse_and_keyb_unacquire();
+        return;
+    }
+    /* Not while the command field is up. The field works by leaving
+       the devices released, so that what is typed arrives as text
+       rather than as game keys, and taking them back here put the
+       game back in charge of the keyboard with the field still on
+       screen: it stayed visible, accepted nothing, and the keys drove
+       the game instead. Closing the field takes them back itself. */
+    if (!OVL_b_CommandActive())
+        pcINO_mouse_and_keyb_acquire();
 }
 
 /* Asked to close, from the window's button or from the system. The old
