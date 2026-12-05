@@ -16,8 +16,6 @@
 int tweak_ae_no;
 int tweak_ae_view;
 int tweak_d3d_chrome = 1;
-int tweak_gl_cull;
-int tweak_gl_water_flip;
 int tweak_ae_nobands = 0;
 float tweak_mipmaplodbias = -0.60000002f;
 int tweak_perf;
@@ -74,21 +72,9 @@ struct sTweakElem tweaks[] = {
     {"ae_view", 0, &tweak_ae_view},
     /* Whether the Direct3D renderer asks the hardware for a unit
        normal while it draws a chrome-mapped material: 1 as it should,
-       0 as it was. Here to be turned off against a scene, the way the
-       other renderer's chrome question was settled. */
+       0 as it was. Kept only because the differential needs it off to
+       compare against a frozen copy that knows nothing about it. */
     {"d3d_chrome", 0, &tweak_d3d_chrome},
-    /* Which winding the OpenGL renderer culls: 0 as it decides, 1 no
-       culling at all, 2 the facing reversed. Kept rather than removed
-       with the bug it found -- the mapping it overrides is measured
-       rather than derived, so the next card that disagrees wants this
-       to hand. */
-    {"gl_cull", 0, &tweak_gl_cull},
-    /* Which way up the OpenGL renderer samples the water's
-       reflection: 0 as it decides, 1 the other way. Here for the same
-       reason as the line above -- the answer is a measurement on a
-       real scene, not something to be worked out from two APIs'
-       conventions. */
-    {"gl_water_flip", 0, &tweak_gl_water_flip},
     /* The pool panel: 1 puts it up and leaves it up, 0 takes it
        down. It reads the allocator's own accounting half a second at a
        time rather than every frame, so what it shows is a sample and

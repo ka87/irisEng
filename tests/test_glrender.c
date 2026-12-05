@@ -198,11 +198,6 @@ int   tweak_ae_nobands = 0;
 /* The two switches that turn the whole after-effects chain off.
    Both start off, as the game does. */
 int   tweak_ae_no = 0;
-/* The culling override, at the nought that leaves the renderer's own
-   mapping in force -- which is what every case here is written
-   against. */
-int   tweak_gl_cull = 0;
-
 /* ---- the water's engine side ----
  *
  * The simulation lives in water.c, which would bring the engine with
@@ -239,10 +234,6 @@ void WTR_WaterBlurNormal(Vec3* normals, int rowLength, int rowCount)
     (void)rowLength;
     (void)rowCount;
 }
-
-/* The water's own flip override, at the nought that leaves the
-   renderer's choice in force. */
-int   tweak_gl_water_flip = 0;
 
 /* The engine's answer about a bounding volume's kind, which the
    water's size test asks before choosing which number to read. It is a
@@ -404,7 +395,6 @@ static void glr_Reset(void)
     GL_l_ForgetTargets();
     GL_l_ForgetWater();
     pst_GlobalsWaterParams = NULL;
-    tweak_gl_water_flip = 0;
     tweak_water_blur_normal = 0;
     tweak_water_clip = 0;
     tweak_water_off = 0.0f;
@@ -6243,28 +6233,6 @@ static void caseWaterSampling(void)
     okNear(glr_R(GLR_W / 2, 3 * GLR_H / 4),
            vBottom < 0.5f ? GLR_WTR_LOW_R : GLR_WTR_HIGH_R,
            "and the lower row reads the other half");
-
-    /* The console's flip turns that over, and only that. Which way
-       round the default should be is a measurement on a real scene and
-       is not asserted anywhere -- that is what the tweak is for. What
-       is asserted is that nought means "where the shared arithmetic
-       says", which is what the other renderer does, and that one means
-       the other way. */
-    tweak_gl_water_flip = 1;
-    GL_PrepareWaterRendering();
-    glr_WaterPatternIntoReflection();
-    GLFN_glBindFramebuffer(GL_FRAMEBUFFER, glr_fbo);
-    GLFN_glViewport(0, 0, GLR_W, GLR_H);
-    GL_DrawWater(&glr_water);
-    GLFN_glBindFramebuffer(GL_FRAMEBUFFER, glr_fbo);
-    glr_Read();
-    okNear(glr_R(GLR_W / 2, GLR_H / 4),
-           vTop < 0.5f ? GLR_WTR_HIGH_R : GLR_WTR_LOW_R,
-           "with the flip on, the upper row reads the other half");
-    okNear(glr_R(GLR_W / 2, 3 * GLR_H / 4),
-           vBottom < 0.5f ? GLR_WTR_HIGH_R : GLR_WTR_LOW_R,
-           "and so does the lower");
-    tweak_gl_water_flip = 0;
 }
 
 static void caseWaterDirectionIsADirection(void)
