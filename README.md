@@ -26,7 +26,13 @@
 
 ### How to run
 
-1. Extract the latest release zip into a directory.
+<p align="center">
+  <a href="https://github.com/ka87/irisEng/releases/latest"><img src="https://img.shields.io/github/v/release/ka87/irisEng?label=latest%20release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL%20v3-blue" alt="GPL v3"></a>
+</p>
+
+1. Download and extract the [latest release](https://github.com/ka87/irisEng/releases/latest)
+   zip into a directory.
 2. You must legally own the **GOG version** of the game.
    The Steam and Ubisoft Connect (UPlay) versions are **not** compatible, and neither
    is the 20th Anniversary Edition.
