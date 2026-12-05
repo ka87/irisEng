@@ -3,10 +3,10 @@
 
 typedef struct sSpecialLookAtMdfStruct
 {
-    byte b1;
-    byte b2;
-    byte b3;
-    byte b4;
+    uint8_t b1;
+    uint8_t b2;
+    uint8_t b3;
+    uint8_t b4;
     int rank;
     struct sGameObjectMain* gao;
     float f1;
@@ -14,9 +14,9 @@ typedef struct sSpecialLookAtMdfStruct
     float f3;
 } tSpecialLookAtMdfStruct;
 
-void GAO_ModifierSpecialLookAt_Create(struct sGameObjectMain* a1, struct sModifier* a2, void* a3);
-void GAO_ModifierSpecialLookAt_Apply(struct sModifier* a1, void* a2);
-int GAO_ModifierSpecialLookAt_Load(struct sModifier* a1, char* a2);
-void GAO_ModifierSpecialLookAt_Destroy(tModifier* a1);
-void GAO_ModifierSpecialLookAt_Unapply(struct sModifier* a1, void* a2);
-void GAO_ModifierSpecialLookAt_Reinit(struct sModifier* a1);
+void GAO_ModifierSpecialLookAt_Create(struct sGameObjectMain* gao, struct sModifier* mdf, void* initData);
+void GAO_ModifierSpecialLookAt_Apply(struct sModifier* mdf, void* unk1);
+int GAO_ModifierSpecialLookAt_Load(struct sModifier* mdf, char* data);
+void GAO_ModifierSpecialLookAt_Destroy(tModifier* mdf);
+void GAO_ModifierSpecialLookAt_Unapply(struct sModifier* mdf, void* unk1);
+void GAO_ModifierSpecialLookAt_Reinit(struct sModifier* mdf);

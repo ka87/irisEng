@@ -1,4 +1,17 @@
 #include "math.h"
+
+/* The processor's own cycle counter, which is what every clock in here
+   is built on. Microsoft's compiler has __rdtsc as an intrinsic and
+   declares it in <intrin.h>; gcc and clang have the same intrinsic
+   under the same name in <x86intrin.h>. One name, two headers.
+
+   x86 either way, as the comment on f2iMagic in math.h is: this is a
+   32-bit x86 build. */
+#ifdef _WIN32
+#include <intrin.h>
+#else
+#include <x86intrin.h>
+#endif
 #include "time.h"
 #include "profiler.h"
 #include "engine.h"
@@ -96,9 +109,9 @@ void TIM_Clock_Update()
         dtTicks = 0.0099999998f;
     }
     TIM_dtTicks = dtTicks;
-    PRO_EngineRealDT.unk2 = TIM_dtTicks;
+    PRO_EngineRealDT.valueFloat = TIM_dtTicks;
     TIM_gf_dt = TIM_gf_SpeedFactor * dtTicks;
-    PRO_EngineDt.unk2 = TIM_gf_dt;
+    PRO_EngineDt.valueFloat = TIM_gf_dt;
        
     if (MAI_gst_MainHandles.displayData && (MAI_gst_MainHandles.displayData->presentationFlags & 0x800000) != 0)
         TIM_gf_dt = 0.016666666f;

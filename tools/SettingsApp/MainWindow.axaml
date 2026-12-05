@@ -1,0 +1,126 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="IrisEngSettings.MainWindow"
+        Title="IRISEng Settings Application"
+        Width="560" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.Styles>
+    <!-- The question mark beside each setting. A Button with a Flyout
+         rather than a ToolTip, because a tooltip wants hovering and
+         waiting; this opens on a click and stays open until the next
+         one, which is what somebody looking for an explanation
+         expects. -->
+    <Style Selector="Button.help">
+      <Setter Property="Width" Value="24"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="8,0,0,8"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="18" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+        ColumnDefinitions="150,*,Auto">
+
+    <!-- The renderer first, because it decides what the rest of this
+         window is showing: the screens and the resolutions are the
+         chosen renderer's own list, and the depth buffer is a setting
+         only one of them has. -->
+    <TextBlock Grid.Row="0" Grid.Column="0" Text="Renderer"
+               VerticalAlignment="Center" Margin="0,0,0,8"/>
+    <ComboBox Grid.Row="0" Grid.Column="1" x:Name="RendererBox"
+              HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+    <Button Grid.Row="0" Grid.Column="2" Classes="help" Content="?">
+      <Button.Flyout>
+        <Flyout>
+          <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="Which renderer the game draws through. Everything below is the chosen renderer's own list, so changing this reads the screens and resolutions again. Direct3D 9 is Windows only; OpenGL runs on Windows and on Linux. The install can ask for one in engine.ini, and this overrules it."/>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <TextBlock Grid.Row="1" Grid.Column="0" Text="Screen"
+               VerticalAlignment="Center" Margin="0,0,0,8"/>
+    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="AdapterBox"
+              HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+    <Button Grid.Row="1" Grid.Column="2" Classes="help" Content="?">
+      <Button.Flyout>
+        <Flyout>
+          <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="The screen the game opens on, named as its driver names it. What gets written is a position in a list, and the two renderers count their screens differently, which is why the list comes from the renderer chosen above rather than from the system."/>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <!-- Before the resolution, because it decides whether there is a
+         resolution to choose and what it would mean. -->
+    <TextBlock Grid.Row="2" Grid.Column="0" Text="Display"
+               VerticalAlignment="Center" Margin="0,0,0,8"/>
+    <ComboBox Grid.Row="2" Grid.Column="1" x:Name="ShowBox"
+              HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+    <Button Grid.Row="2" Grid.Column="2" Classes="help" Content="?">
+      <Button.Flyout>
+        <Flyout>
+          <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="Borderless fullscreen covers the whole screen at the screen's own resolution, with no mode change: it alt-tabs instantly and leaves a second monitor working. This is the default. Exclusive fullscreen takes the display mode chosen below, which is how the game shipped. Windowed opens an ordinary window at the size chosen below.&#10;&#10;A debugger being attached, and /WINDOWED on the command line, each force windowed whatever is chosen here."/>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <TextBlock Grid.Row="3" Grid.Column="0" x:Name="ModeLabel"
+               Text="Fullscreen resolution"
+               VerticalAlignment="Center" Margin="0,0,0,8"/>
+    <ComboBox Grid.Row="3" Grid.Column="1" x:Name="ModeBox"
+              HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+    <Button Grid.Row="3" Grid.Column="2" x:Name="ModeHelp" Classes="help"
+            Content="?">
+      <Button.Flyout>
+        <Flyout>
+          <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="In exclusive fullscreen, the display mode the game takes, with its refresh rate. Nothing above 60 Hz is offered: the engine counts every frame as at least 10 ms of game time, so a faster screen makes the game run fast rather than look smoother.&#10;&#10;In windowed mode, the size of the window. A window has no refresh rate of its own, so none is shown.&#10;&#10;Borderless fullscreen uses whatever the screen is already set to, so there is nothing to choose and this is hidden."/>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <TextBlock Grid.Row="4" Grid.Column="0" Text="Depth buffer"
+               x:Name="DepthLabel"
+               VerticalAlignment="Center" Margin="0,0,0,8"/>
+    <ComboBox Grid.Row="4" Grid.Column="1" x:Name="DepthBox"
+              HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+    <Button Grid.Row="4" Grid.Column="2" x:Name="DepthHelp" Classes="help"
+            Content="?">
+      <Button.Flyout>
+        <Flyout>
+          <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="The depth and stencil format Direct3D creates its device with. Only the formats this screen reports are offered, so a saved choice should not fail. The OpenGL renderer asks for its own, so this is hidden when that one is chosen, and whatever the file already held is written back untouched."/>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <CheckBox Grid.Row="5" Grid.Column="1" x:Name="MipMappingBox"
+              Content="Mip mapping"/>
+    <Button Grid.Row="5" Grid.Column="2" x:Name="MipHelp" Classes="help"
+            Content="?">
+      <Button.Flyout>
+        <Flyout>
+          <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="Whether textures are drawn with mip maps, which is smoother in the distance and slightly blurrier close up. Direct3D only, for the same reason as the depth buffer above."/>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <TextBlock Grid.Row="6" Grid.ColumnSpan="3" x:Name="StatusText"
+               TextWrapping="Wrap" MinHeight="20" Margin="0,14,0,10"
+               Opacity="0.7"/>
+
+    <Grid Grid.Row="7" Grid.ColumnSpan="3" ColumnDefinitions="Auto,*,Auto,Auto">
+      <Button Grid.Column="0" x:Name="DefaultsButton" Content="Defaults"
+              MinWidth="95"/>
+      <Button Grid.Column="2" x:Name="SaveButton" Content="Save"
+              MinWidth="95" Margin="0,0,8,0"/>
+      <Button Grid.Column="3" x:Name="CloseButton" Content="Close"
+              MinWidth="95"/>
+    </Grid>
+
+  </Grid>
+</Window>

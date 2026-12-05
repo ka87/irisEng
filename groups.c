@@ -24,6 +24,22 @@ void GRP_ObjDetachGroup(tGameObjectMain* gao)
                     currGao = (tGameObjectMain*)currElem->objectPtr;
                     if (!TAB_TableElemIsInvalid(currElem->objectPtr))
                     {
+                        tableElemStructPF* prev;
+
+                        /* A .gol can name the same object twice, and the
+                           data does. Its first slot has removed and freed
+                           it; reading it again was a use after free. The
+                           original read the pool's hole size over the
+                           flags here, saw bit 0 clear and stopped, which
+                           left the rest of the group alive -- and the bin
+                           streams were recorded with exactly that, so
+                           stopping is what keeps later loads in step. */
+                        for (prev = gao->extended->grp->tablePF->firstElemPtr; prev < currElem; prev++)
+                            if (prev->objectPtr == currElem->objectPtr)
+                                break;
+                        if (prev < currElem && currGao != gao)
+                            break;
+
                         if ((currGao->flags & 0x1) == 0)
                             break;
 
@@ -31,11 +47,12 @@ void GRP_ObjDetachGroup(tGameObjectMain* gao)
                         {
                             WOR_World_DetachObject(WOR_gpst_CurrentWorld, (tGameObjectMain*)currElem->objectPtr);
                             OBJ_GameObject_Remove(currGao, TRUE);
+
                         }
                     }
                 }
             }
-            LOA_DeleteAddress((int)gao->extended->grp);
+            LOA_DeleteAddress(HDL_ul_Handle(gao->extended->grp));
             OBJ_FreeGroup(gao->extended->grp);
         }
         gao->extended->grp = NULL;
@@ -67,7 +84,11 @@ tGameObjectMain* GRP_pst_CorresGAO(tGroup* group1, tGroup* group2, tGameObjectMa
     tGameObjectMain* retGao;
     tableElemStructPF* currElem;
     tableElemStructPF* lastElem;
-    int twoGroupMemoryPosDistance;
+    /* A byte distance between two tables' allocations, so the type a
+       pointer difference has: an int holds it only while the two are
+       within two gigabytes of each other, which is a property of the
+       allocator and not something this can rely on. */
+    ptrdiff_t twoGroupMemoryPosDistance;
 
     if (gaoOrGaoID == (tGameObjectMain*)1)
         return (tGameObjectMain*)1;
@@ -162,7 +183,7 @@ struct sGroup* GRP_ul_LoadGrpCallback(uint32_t offset)
     currReadPtr = BIG_pc_ReadFileTmp(offset, &size);
     golKey = LOA_ReadLong(&currReadPtr, 0, 1);
     
-    LOA_MakeFileRef(golKey, &grp->tablePF, OBJ_ul_World_LoadGolCallback, 1);
+    LOA_MakeFileRef(golKey, &grp->tablePF, (void* (*)(uint32_t))OBJ_ul_World_LoadGolCallback, 1);
     
     grp->unk2 = LOA_ReadLong(&currReadPtr, 0, 1);
     

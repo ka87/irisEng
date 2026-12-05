@@ -11,13 +11,9 @@ void SPG_Modifier_Unapply(tModifier* mdf, tGEOGRO* geogro)
     int i, j;
     unsigned int k, l;
     float specialFogFarCorrected;
-    unsigned int v34;
-    tGeoSprites* v35;
-    unsigned int v36;
-    int v37;
+    unsigned int remainder;
     Vec3* verticesCurrentBackup;
-    int v39;
-    int v40;
+    int spriteTotal;
     unsigned int colors[3];
     tSpgTrisToSpritesStruct ttspr;
     Vec3 point1;
@@ -52,15 +48,15 @@ void SPG_Modifier_Unapply(tModifier* mdf, tGEOGRO* geogro)
         return;
     }
 
-    if (spg->material == 0xffffffff)
-        spg->material = 0;
+    if (spg->material == (struct sGEOMAT*)LOA_ref_FromMarker(0xffffffff))
+        spg->material = NULL;
 
     QueryPerformanceCounter(&PerfCounterStruct[42]);
 
 
     pst_CurrentObj = geogro;
     if (spg->material)
-        pst_CurrentMat = (tGEOMAT*)(spg->material);
+        pst_CurrentMat = spg->material;
     else
         pst_CurrentMat = (tGEOMAT*)(((tGameObjectVisualObject*)(mdf->gao->basic->actorObjectOrVisualObject))->GROMAT);
     SPG_stIndxSp[0].globalRatio = spg->globalRatio;
@@ -92,10 +88,11 @@ void SPG_Modifier_Unapply(tModifier* mdf, tGEOGRO* geogro)
         } while (j);
     }
 
+    /* all four passes hold a quarter of the sprite table each */
+    SPG_stIndxSp[0].num = 64;
     SPG_stIndxSp[1].num = 64;
     SPG_stIndxSp[2].num = 64;
     SPG_stIndxSp[3].num = 64;
-    SPG_stIndxSp[4].num = 64;
     SPG_stIndxSp[0].matIdx = (uint8_t)spg->subElementData[0].matID;
     SPG_stIndxSp[1].matIdx = (uint8_t)spg->subElementData[1].matID;
     SPG_stIndxSp[2].matIdx = (uint8_t)spg->subElementData[2].matID;
@@ -116,7 +113,8 @@ void SPG_Modifier_Unapply(tModifier* mdf, tGEOGRO* geogro)
         SPG_SpritesIDX[i].size = 1.0f;
     }
 
-    for (i = 64; i >= 0; i--)
+    /* 64 entries per pass, so 0..63; the four passes cover 0..255 */
+    for (i = 63; i >= 0; i--)
     {
         SPG_SpritesIDX[i].size = SPG_SpritesIDX[i].size - f_RandomTable[(uint8_t)i] * spg->subElementData[0].noiseMultiplier;
         SPG_SpritesIDX[i + 64].size = SPG_SpritesIDX[i + 64].size - f_RandomTable[(uint8_t)i] * spg->subElementData[1].noiseMultiplier;
@@ -203,37 +201,25 @@ void SPG_Modifier_Unapply(tModifier* mdf, tGEOGRO* geogro)
         }
         if (gvBase)
         {
-            v34 = gvBase & 3;
-            SPG_stIndxSp[0].num = gvBase >> 2;
-            SPG_stIndxSp[1].num = gvBase >> 2;
-            SPG_stIndxSp[2].num = gvBase >> 2;
-            SPG_stIndxSp[3].num = gvBase >> 2;
-            if ((gvBase & 3) != 0)
-            {
-                v35 = &SPG_stIndxSp[v34];
-                v36 = gvBase & 3;
-                do
-                {
-                    v37 = v35[-1].num;
-                    --v35;
-                    --v34;
-                    --v36;
-                    v35->num = v37 + 1;
-                } while (v36);
-            }
+            remainder = gvBase & 3;
+            for (i = 0; i < 4; i++)
+                SPG_stIndxSp[i].num = gvBase >> 2;
+            for (i = 0; i < (int)remainder; i++)
+                SPG_stIndxSp[i].num++;
+
             verticesCurrentBackup = gpst_DX_stDD->verticesCurrent;
 
-            gvBase = v34 - 1;
+            gvBase = (unsigned int)-1;
             gpst_DX_stDD->verticesCurrent = SPG_gvCurrentStack;
 
-            v39 = SPG_stIndxSp[0].num + SPG_stIndxSp[3].num + SPG_stIndxSp[1].num + SPG_stIndxSp[2].num;
+            spriteTotal = SPG_stIndxSp[0].num + SPG_stIndxSp[3].num
+                        + SPG_stIndxSp[1].num + SPG_stIndxSp[2].num;
             if (SPG_gs_SpecialFogCOLOR)
             {
-                v40 = SPG_stIndxSp[0].num + SPG_stIndxSp[3].num + SPG_stIndxSp[1].num + SPG_stIndxSp[2].num;
                 if ((SPG_gs_SpecialFogCOLOR & 0x100) != 0)
-                    SPG_ComputeSpriteFog_Cull(SPG_gvStack, &SPG_gvCOLORStack[-v39], v40);
+                    SPG_ComputeSpriteFog_Cull(SPG_gvStack, &SPG_gvCOLORStack[-spriteTotal], spriteTotal);
                 else
-                    SPG_ComputeSpriteFog(SPG_gvStack, &SPG_gvCOLORStack[-v39], v40);
+                    SPG_ComputeSpriteFog(SPG_gvStack, &SPG_gvCOLORStack[-spriteTotal], spriteTotal);
             }
             if (SPG_stIndxSp[0].num)
                 MAT_DrawIndexedSprites(pst_CurrentObj, pst_CurrentMat, &SPG_stIndxSp[0]);
@@ -254,7 +240,7 @@ void SPG_InitModifier(tSpgMdfStruct* mdf)
 {
     mdf->noise = 0.0f;
     mdf->i1 = -1;
-    mdf->material = 0xffffffff;
+    mdf->material = (struct sGEOMAT*)LOA_ref_FromMarker(0xffffffff);
     mdf->materialMask = 0xffffffff;
     mdf->globalRatio = 1.0f;
     mdf->globalSize = 0.0099999998f;
@@ -284,7 +270,7 @@ void SPG_InitModifier(tSpgMdfStruct* mdf)
     mdf->flags = 1;
 }
 
-void SPG_Modifier_Create(struct sGameObjectMain* a1, struct sModifier* mdf, void* modifierDataToBeSet)
+void SPG_Modifier_Create(struct sGameObjectMain* gao, struct sModifier* mdf, void* modifierDataToBeSet)
 {
     int i;
 
@@ -296,7 +282,8 @@ void SPG_Modifier_Create(struct sGameObjectMain* a1, struct sModifier* mdf, void
         ulRandomInit = 1;
         for (i = 255; i >= 0; i--) {
             f_RandomTable[i] = (RND_JADErand() & 0xff) / 256.0f - 0.5f;
-        }        
+        }
+        f_RandomTable[256] = f_RandomTable[0];
     }
 
     if (modifierDataToBeSet)
@@ -375,10 +362,13 @@ int SPG_ul_Modifier_Load(struct sModifier* mdf, char* readptr)
             }
         }
     }
-    spg->material = 0xffffffff;
+    // not set: zero extended, because the comparison in the apply is
+    // against the literal and a sign extended one would not match it
+    spg->material = (struct sGEOMAT*)LOA_ref_FromMarker(0xffffffff);
 
-    return currReadPtr - readptr;
+    return (int)(currReadPtr - readptr);
 }
 
-void SPG_Modifier_Apply(tModifier* a1, tGEOGRO* a2) {
+void SPG_Modifier_Apply(tModifier* mdf, tGEOGRO* geogro)
+{
 }

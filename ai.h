@@ -1,8 +1,14 @@
 #pragma once
 #include "common.h"
+#include "handle.h"
 #include "gameobject.h"
 #include "textget.h"
 #include "math.h"
+
+#include "aiobjref.h"
+
+
+struct sWorld;
 
 typedef struct sAINode
 {
@@ -11,6 +17,27 @@ typedef struct sAINode
     char flags;
     char category;
 } tAINode;
+
+/* What one node occupies in a world file. It is a property of the
+   format and not of the struct above, and the two are only the same
+   size by coincidence -- so every place that steps through loaded node
+   data, or works out how many nodes a block holds, uses this and not
+   `sizeof(tAINode)`.
+   
+   The assertion is the tripwire. While the two agree it says nothing;
+   the moment the struct grows -- `val` has to hold an address on a
+   build with wide pointers, which is the reason to expect it -- the
+   build stops here, rather than silently reading every node at the
+   wrong offset and counting half of them. At that point the stride
+   below is still right and what needs looking at is each allocation
+   sized from a byte count. */
+#define AI_NODE_FILE_BYTES 8
+
+IRIS_STATIC_ASSERT(sizeof(tAINode) == AI_NODE_FILE_BYTES,
+               "a node in memory is no longer the size it is in a world "
+               "file; the stride is still AI_NODE_FILE_BYTES, but every "
+               "allocation sized from a node block's byte count has to "
+               "be converted to a node count first");
 
 typedef struct sAILocal
 {
@@ -22,8 +49,8 @@ typedef struct sAILocal
 
 typedef struct sVarStackElem
 {
-    __int16 type;
-    byte _gap[2];
+    int16_t type;
+    uint8_t _gap[2];
     char* ptr;
 } tVarStackElem;
 
@@ -45,8 +72,8 @@ typedef struct AIVarElem
 {
     int varOffset;
     unsigned int variableArrayCount;
-    __int16 variableType;
-    __int16 flags;
+    int16_t variableType;
+    int16_t flags;
 } AIVarElem;
 
 typedef struct AIVarNameElem
@@ -59,15 +86,15 @@ typedef struct sAIFunction
     struct sAINode* nodes;
     int stackOffsetNum; // function local stack size
     char* localStringConstsData; // string consts used in the function or an offset if ainode.val2 = 38; basically it's used for string format specifiers
-    __int16 usageCount;
-    byte pad[2];
+    int16_t usageCount;
+    uint8_t pad[2];
     int(*funcPtr)();
     int varsResolved;
 } tAIFunction;
 
 typedef struct sAIVars
 {
-    byte* varData;
+    uint8_t* varData;
     unsigned int varFullSizeToAlloc;
     AIVarElem* variables;
     unsigned int varNum;
@@ -83,8 +110,8 @@ typedef struct sAIModel
     struct sAIFunction** funcs;
     unsigned int funcNum;
     int16_t instanceCnt;
-    byte isResolved;
-    byte isDisabled;
+    uint8_t isResolved;
+    uint8_t isDisabled;
 } tAIModel;
 
 typedef struct sAiCBElemStruct
@@ -100,26 +127,26 @@ typedef struct sAI
     struct sAINode* instanceJumpNodes[5];
     struct sAIFunction* instanceCallBacks[5];
     float instanceCallBackTimeRemaining[5];
-    byte* instanceVarDataInitial;
-    byte* instanceVarDataCurrent;
+    uint8_t* instanceVarDataInitial;
+    uint8_t* instanceVarDataCurrent;
     int instanceAICBListNum;
     struct sAiCBElemStruct* instanceAICBList;
     struct sAIVars* varsInstance;   
-    uint16_t end;
-    uint16_t start;
+    uint16_t trackFirst;
+    uint16_t trackLast;
 } tAI;
 
 typedef struct sAIVarUnk
 {
-    byte _gap1[4];
+    uint8_t _gap1[4];
     int32_t i1;
     int32_t i2;
-    byte _gap2[8];
+    uint8_t _gap2[8];
 } tAIVarUnk;
 
 
 unsigned int AI_gi_SaveBufferSize;
-byte* AI_gpc_SaveBuffer;
+uint8_t* AI_gpc_SaveBuffer;
 
 int AI_C_Callback;
 
@@ -138,14 +165,14 @@ char AI_gac_UserStack[1024];
 extern tOfc_scriptengine_functions_types AI_gast_Types[23];
 extern tOfc_scriptengine_functions AI_gast_Categs[16];
 extern tOfc_scriptengine_functions AI_gast_Keywords[74];
-extern tOfc_scriptengine_functions AI_gast_Functions[847];
+extern tOfc_scriptengine_functions AI_gast_Functions[857];
 extern tOfc_scriptengine_functions AI_gast_Fields[27];
 
 extern int AI_CompiledAIEnabled;
 extern int AIUnivIsRunning;
 extern float AI_gf_Epsilon;
 
-int16_t AI_gaw_EnumLink[15815]; // 0x3dc7 => legmagasabb Evalfunction ID!!!
+int16_t AI_gaw_EnumLink[22009]; // 0x55f9 => legmagasabb Evalfunction ID!!!
 
 struct sAI* AI_gpst_CurrentInstance;
 struct sAI* AI_gpst_CurrentInstanceUltra;
@@ -156,39 +183,57 @@ struct sAIFunction* AI_gpst_CurrentFunction;
 int AI_gul_CurrentTrack;
 int AI_gi_RunFctLevel;
 
+// A builtin that ends the current evaluation returns one of the
+// interpreter's control codes where a node would go, and the code is
+// read back by comparing the slot against the literal it was written
+// as -- so it goes in zero extended, like any other marker in a
+// pointer slot.
+static __inline tAINode* AI_pst_ControlCode(int code)
+{
+    return (tAINode*)(uintptr_t)(uint32_t)code;
+}
+
 int AI_GetIntFromStack();
-int AI_PutIntToStack(int a1);
+int AI_PutIntToStack(int value);
 float AI_GetFloatFromStack();
-int AI_PutFloatToStack(float a1);
-Vec3* AI_GetVecFromStack(Vec3* a1);
-void AI_PutVecToStack(Vec3* a1);
-void AI_GetVarFromStack(void* dest, tVarStackElem* a2);
-char* AI_PushUserStack(void* a1, int16_t a2);
-void AI_PopUserStack(void* a1, tVarStackElem* a2);
-void AI_PutObjectToStack(void* a1, __int16 type);
-void AI_EvalVar(tVarStackElem* a1);
-void AI_EvalVarArray(tAINode* a1, char* a2);
-void AI_EvalVarArray2(tAINode* a1, char* a2);
-void AI_EvalVarArray3(tAINode* a1, char* a2);
-void AI_InitVarArray(tAINode* a1, char* a2);
-char* AI_EvalVarArray_C3(char* a1, int a2);
-char* AI_EvalVarArray_C7(char* a1, int a2);
-char* AI_EvalVarArray2_C(int a1, char* a2, int a3, int a4);
-char* AI_EvalVarArray_C2(char* a1, int a2);
-char* AI_EvalVarArray_C(int a1, char* a2, int num);
-void AI_RunNode(tAINode* a1);
-void AI_FreeInstance(tAI* a1);
-BOOL AI_SpecialWParam(char a1);
-BOOL AI_b_IsARef(int a1);
-int AI_ul_ResolveOneRef(int a1, int a2);
-void AI_ResolveInstanceRef(tAI* a1);
-void AI_ReinitInstance(tAI* a1);
-void AI_DuplicateInstance(struct sGameObjectMain* a1, struct sGameObjectMain* a2);
-void AI_ExecCallback(struct sGameObjectMain* a1, int id);
-void AI_ExecCallbackAll(struct sWorld* a1, int a2);
-void AI_MainCall(struct sWorld* a1);
+int AI_PutFloatToStack(float value);
+Vec3* AI_GetVecFromStack(Vec3* v);
+void AI_PutVecToStack(Vec3* v);
+void AI_GetVarFromStack(void* dest, tVarStackElem* vse);
+char* AI_PushUserStack(void *src, int16_t type);
+void AI_PopUserStack(void* dest, tVarStackElem* elemOut);
+void AI_PutObjectToStack(void* obj, int16_t type);
+char* AI_PopStackSlot(void);
+void* AI_GetObjectFromStack(void);
+/* An object onto the stack from a C variable holding its address, for
+   the reference types. AI_PutObjectToStack is for a value already in
+   the form a four-byte slot holds it. */
+void AI_PutRefToStack(void* object, int16_t type);
+/* The two values that name a main actor, turned into the actor. */
+void* AI_p_ActorOrObject(void* object);
+void AI_EvalVar(tVarStackElem* vse);
+void AI_EvalVarArray(tAINode* aiNode, char* data);
+void AI_EvalVarArray2(tAINode* aiNode, char* data);
+void AI_EvalVarArray3(tAINode* aiNode, char* data);
+void AI_InitVarArray(tAINode* aiNode, char* data);
+char* AI_EvalVarArray_C3(char* data, int idx);
+char* AI_EvalVarArray_C7(char* data, int idx);
+char* AI_EvalVarArray2_C(int type, char* data, int i, int j);
+char* AI_EvalVarArray_C2(char* data, int idx);
+char* AI_EvalVarArray_C(int type, char* data, int num);
+void AI_RunNode(tAINode* aiNode);
+void AI_FreeInstance(tAI* ai);
+BOOL AI_SpecialWParam(char w);
+BOOL AI_b_IsARef(int type);
+int AI_ul_ResolveOneRef(int type, int key);
+void AI_ResolveInstanceRef(tAI* ai);
+void AI_ReinitInstance(tAI* ai);
+void AI_DuplicateInstance(struct sGameObjectMain* srcGao, struct sGameObjectMain* destGao);
+void AI_ExecCallback(struct sGameObjectMain* gao, int id);
+void AI_ExecCallbackAll(struct sWorld* world, int callbackID);
+void AI_MainCall(struct sWorld* world);
 void AI_Reset();
-int AI_RunInstance(struct sAI* a1);
+int AI_RunInstance(struct sAI* ai);
 void AI_ReinitUniverse();
 struct sAI* AI_pst_LoadInstance(int key);
 struct sAI* AI_ul_CallbackLoadInstance(uint32_t Offset);
@@ -197,10 +242,10 @@ tAINode* AI_pst_RunFunction(tAIFunction* funcPtr, tAINode** jumpNode, int stackD
 
 //for compiled functions
 unsigned int AI_ul_RealResolveOneRef(int type, unsigned int key);
-unsigned int AI_ul_RealResolveOneRefObject(unsigned int a1);
+unsigned int AI_ul_RealResolveOneRefObject(unsigned int key);
 unsigned int AI_ul_RealResolveOneRefFunction(unsigned int key);
-BOOL AI_EvalFunc_AIIsModel_C(struct sGameObjectMain* a1, struct sAIModel* a2);
-void AI2C_ResolveBuffer(uint32_t* a1, void* a2, int a3);
+BOOL AI_EvalFunc_AIIsModel_C(struct sGameObjectMain* gao, struct sAIModel* model);
+void AI2C_ResolveBuffer(uint32_t* varPtr, void* gaoOrGaoIdxOrAIPtr, int varOffset);
 void AI2C_ResolveBufferByName(uint32_t* varPtr, void* gaoOrGaoIdxOrAIPtr, char* name);
 void* AI2C_ResolveBufferPtr(void* gaoOrGaoIdxOrAIPtr);
 struct sGameObjectMain* AI2C_CheckActorGao(struct sGameObjectMain* gao);
@@ -217,31 +262,34 @@ void AI2C_IntArraySetFromAI(struct sAI* aiPtr, char* name, int idx, int val);
 void AI2C_FloatArraySetFromAI(struct sAI* aiPtr, char* name, int idx, float val);
 struct sAI* AI2C_GetAIModelFromGao(void* gaoOrGaoIdxOrAIPtr);
 int AI_EvalKeyword_During_C();
-void AI2C_PushInt(int a1);
-char* AI2C_PushFloat(float a1);
-char* AI2C_PushVector(Vec3* a1);
-Vec3* AI2C_PopVector(Vec3* a1);
-char* AI2C_PushGameObject(struct sGameObjectMain* a1);
+void AI2C_PushInt(int i);
+char* AI2C_PushFloat(float f);
+char* AI2C_PushVector(Vec3* v);
+Vec3* AI2C_PopVector(Vec3* v);
+char* AI2C_PushGameObject(struct sGameObjectMain* gao);
 struct sGameObjectMain* AI2C_PopGameObject();
 int AI2C_PopInt();
 float AI2C_PopFloat();
-BOOL AI2C_VecEqNull(Vec3* a1);
-struct sGameObjectMain* AI2C_GetMainActor(void* a1);
-void AI2C_AssignVector(Vec3* a1, Vec3* a2);
-void AI2C_MultiplyVectorWithScalar(Vec3* a1, Vec3* a2, float a3);
-void AI2C_AddVector(Vec3* a1, Vec3* a2, Vec3* a3);
-float AI2C_VectorLen(Vec3* a1);
-void AI2C_SubstractVector(Vec3* dest, Vec3* a2, Vec3* a3);
-void AI2C_NormalizeEqVector(Vec3* a1);
-float AI2C_DotProductVector(Vec3* a1, Vec3* a2);
-void AI2C_NegateVector(Vec3* a1, Vec3* a2);
-BOOL AI2C_DistOfTwoPointsIsZero(Vec3* a2, Vec3* a3);
+BOOL AI2C_VecEqNull(Vec3* v);
+struct sGameObjectMain* AI2C_GetMainActor(void* actorIDOrGao);
+void AI2C_AssignVector(Vec3* dest, Vec3* src);
+void AI2C_MultiplyVectorWithScalar(Vec3* dest, Vec3* src, float scalar);
+void AI2C_AddVector(Vec3* dest, Vec3* src1, Vec3* src2);
+float AI2C_VectorLen(Vec3* v);
+void AI2C_SubstractVector(Vec3* dest, Vec3* src1, Vec3* src2);
+void AI2C_NormalizeEqVector(Vec3* v);
+float AI2C_DotProductVector(Vec3* vec1, Vec3* vec2);
+void AI2C_NegateVector(Vec3* dest, Vec3* src);
+BOOL AI2C_DistOfTwoPointsIsZero(Vec3* p1, Vec3* p2);
 
-tAINode* AI_dum(tAINode* a1);
-char* get_a_string_from_globalstack_sub_4D2040();
+tAINode* AI_dum(tAINode* aiNode);
+char* AI_GetStringFromStack();
 
 // FIXME, TODO: TEMP, should me moved to somewhere else
-void AI_EvalType_GetGAO(struct sGameObjectMain** a1, struct sGameObjectMain** a2);
+/* An object reference, between two four-byte slots: what is in one is
+   a handle for the object, or nought, or one of the two values that
+   name a main actor. */
+void AI_EvalType_GetGAO(uint32_t* src, uint32_t* dest);
 
 #define GAOKEY2AI(key) AI2C_GetAIModelFromGao((void*)AI_ul_RealResolveOneRefObject(key))
 #define GAORESOLVE(key) (struct sGameObjectMain*)AI_ul_RealResolveOneRefObject(key)

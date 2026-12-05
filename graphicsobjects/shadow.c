@@ -1,6 +1,6 @@
 #include "../memory.h"
+#include "../dbg.h"
 #include "gro_common.h"
-#include "../win/wingdi.h"
 #include "../modifiers/shadowmodifier.h"
 #include "shadow.h"
 
@@ -123,18 +123,18 @@ BOOL SDW_GET_SF(tGameObjectMain* gao, tGameObjectMain* gaoToBeCheckedAsParent)
 
 void SDW_Destroy()
 {
-    tShadowStruct* v0;
+    tShadowStruct* shadow;
 
-    if (gpst_DX_stDD)
+    if (!gpst_DX_stDD)
+        return;
+
+    SDW_Clear();
+    shadow = gpst_DX_stDD->shadowStruct;
+    if (shadow)
     {
-        SDW_Clear();
-        v0 = gpst_DX_stDD->shadowStruct;
-        if (v0)
-        {
-            MEM_Free(v0->shadowElems);
-            MEM_Free(v0);
-            gpst_DX_stDD->shadowStruct = NULL;
-        }
+        MEM_Free(shadow->shadowElems);
+        MEM_Free(shadow);
+        gpst_DX_stDD->shadowStruct = NULL;
     }
 }
 
@@ -278,17 +278,11 @@ void SDW_Display1ShadowOn1Object(tGEOGRO* geogro, tShadowElemStruct* sdes)
     tmpTCO.triangleNum = 0;
     tmpTCO.triangleChunkElems = triangleChunkElemsTmp;
     //tmpTCO.materialNum = 0;
-    D3DRenderParams.textureUVMode = 0;
-    if (textureStageTypeConfig[0].d3dTexCoordIndex)
-    {
-        textureStageTypeConfig[0].d3dTexCoordIndex = 0;
-        D3DRenderParams.d3dDev->lpVtbl->SetTextureStageState(D3DRenderParams.d3dDev, 0, D3DTSS_TEXCOORDINDEX, 0);
-    }
-    if (textureStageTypeConfig[0].d3dTextureTransformFlags)
-    {
-        textureStageTypeConfig[0].d3dTextureTransformFlags = 0;
-        D3DRenderParams.d3dDev->lpVtbl->SetTextureStageState(D3DRenderParams.d3dDev, 0, D3DTSS_TEXTURETRANSFORMFLAGS, 0);
-    }
+    GDI_gi_TextureUVMode = 0;
+    // the first stage's own, untransformed UVs; the renderer knows
+    // whether that is already in force
+    gpst_DX_stDD->SetTexCoordIndex(0, 0);
+    gpst_DX_stDD->SetTextureTransformFlags(0, 0);
 
     MATH_VecInvert(&ZVect, &ZVect);
 
@@ -327,13 +321,13 @@ void SDW_Display1ShadowOn1Object(tGEOGRO* geogro, tShadowElemStruct* sdes)
 void SDW_RenderShadow(tGdi_DisplayData* gdd, tGEOGRO* geogro, tShadowElemStruct* ses)
 {
     unsigned int i, sdwNum;
-    double v5;
     double xs;
     double ys;
 
     unsigned int clearFlag;
     int zEnableBackup;
-    unsigned int v24;
+    unsigned int column;
+    unsigned int row;
     float unusedShiftParams[4];
     Mtx4x4 viewMtx;
     Mtx4x4 gaoMtxInv;
@@ -345,15 +339,11 @@ void SDW_RenderShadow(tGdi_DisplayData* gdd, tGEOGRO* geogro, tShadowElemStruct*
     clearFlag = ses->sdwTexElemNum & 0x80000000;
     ses->sdwTexElemNum = sdwNum;
     
-    v24 = SDW_RDR_AND & sdwNum;
-    v5 = (double)(int)v24;
-    
-    if ((SDW_RDR_AND & sdwNum & 0x80000000) != 0) 
-        v5 = v5 + 4294967300.0;
-    
-    xs = (v5 + v5 + 1.0) * SDW_RDR_XS;
-    v24 = sdwNum >> SDW_RDR_SHIFT;
-    ys = ((double)v24 + (double)v24 + 1.0) * SDW_RDR_YS;
+    column = (unsigned int)(SDW_RDR_AND & sdwNum);
+    row = sdwNum >> SDW_RDR_SHIFT;
+
+    xs = ((double)column + (double)column + 1.0) * SDW_RDR_XS;
+    ys = ((double)row + (double)row + 1.0) * SDW_RDR_YS;
 
     unusedShiftParams[0] = (float)(xs - SDW_RDR_XS);
     unusedShiftParams[1] = (float)(ys - SDW_RDR_YS);
@@ -397,36 +387,24 @@ void SDW_RenderShadow(tGdi_DisplayData* gdd, tGEOGRO* geogro, tShadowElemStruct*
 
     gdd->SetViewMatrixSDW(&viewMtx, unusedShiftParams);
     gdd->TextureInit(-1, 0x2260, 0);
-    gdd->D3D_SetRenderTargetAndBackupPreviousSDW(ses->sdwTexElemNum, clearFlag);
+    gdd->SetRenderTargetAndBackupPreviousSDW(ses->sdwTexElemNum, clearFlag);
     gdd->bigBuffer->vertexColorArray = NULL;
     gdd->bigBuffer->colorMask = 0x00000000;
     gdd->bigBuffer->solidVertexColor = 0xffffffff;
     gpst_DX_stDD->bigBuffer->vertexColorArraySecond = NULL;
     gdd->TextureInit(-1, 0, 0);
     
-    zEnableBackup = renderStateConfig.d3d_zEnable;
+    zEnableBackup = gdd->i_ZEnable();
 
-    if (renderStateConfig.d3d_zEnable)
-    {
-        renderStateConfig.d3d_zEnable = 0;
-        D3DRenderParams.d3dDev->lpVtbl->SetRenderState(D3DRenderParams.d3dDev, D3DRS_ZENABLE, 0);
-    }
-    if (renderStateConfig.d3d_zWriteEnable)
-    {
-        renderStateConfig.d3d_zWriteEnable = 0;
-        D3DRenderParams.d3dDev->lpVtbl->SetRenderState(D3DRenderParams.d3dDev, D3DRS_ZWRITEENABLE, 0);
-    }
+    gdd->SetZEnable(0);
+    gdd->SetZWriteEnable(0);
 
     for (i = 0; i < geogro->triangleChunkCount; i++) {
         gdd->DrawElementIndexedTriangles(&geogro->triangleChunks[i], gdd->verticesCurrent, NULL, geogro->vertexNum);
     }
 
-    if (renderStateConfig.d3d_zEnable != zEnableBackup)
-    {
-        renderStateConfig.d3d_zEnable = zEnableBackup;
-        D3DRenderParams.d3dDev->lpVtbl->SetRenderState(D3DRenderParams.d3dDev, D3DRS_ZENABLE, zEnableBackup);
-    }
-    gdd->D3D_SetRenderTargetAndBackupPreviousSDW(-1, 0);
+    gdd->SetZEnable(zEnableBackup);
+    gdd->SetRenderTargetAndBackupPreviousSDW(-1, 0);
     gdd->bigBuffer->solidVertexColor = 0x00000000;
     gdd->bigBuffer->vertexColorArray = (int*)gdd->bigBuffer->data3FinalColorWithShadow;
     gdd->SetViewMatrix(gdd->ct.cam.viewMtxPtr_setInGRORender);
@@ -437,6 +415,13 @@ void SDW_DisplayShadowsOnCurrentObject(struct sGEOGRO* geogro)
 {
     int i;
     unsigned int flags = 0x204;
+
+    /* The console's shadow switch. Here rather than at the one call
+       site so that it covers whatever calls this next, and after the
+       gathering rather than before it, so the shadows stay attached to
+       their objects while they are not being drawn. */
+    if (!tweak_shadow)
+        return;
 
     if (gpst_DX_stDD->shadowStruct && gpst_DX_stDD->shadowStruct->maxShadowNum && (gpst_DX_stDD->drawMaskAllowedStuffCurrent & 0x10000) != 0
         && gpst_DX_stDD->currTargetGao != NULL && (gpst_DX_stDD->flags & 0x8000) == 0)

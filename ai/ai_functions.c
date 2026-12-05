@@ -25,7 +25,7 @@
 #include "ai_miscfunctions.h"
 #include "ai_gfxfunctions.h"
 
-tOfc_scriptengine_functions AI_gast_Functions[847] = {
+tOfc_scriptengine_functions AI_gast_Functions[857] = {
                                     { 0x1000,      0,  AI_EvalFunc_DbgTraceInt },
                                     { 0x1001,      0,  AI_EvalFunc_DbgTraceFloat },
                                     { 0x1002,      0,  AI_EvalFunc_DbgTraceVector },
@@ -159,6 +159,7 @@ tOfc_scriptengine_functions AI_gast_Functions[847] = {
                                     { 0x1B72,      0,  AI_EvalFunc_IoIsMouseBeingUsed },
                                     { 0x1B73,      0,  AI_EvalFunc_IoGetProtect },
                                     { 0x1B74,      0,  AI_EvalFunc_IoSetControlSubmode },
+                                    { 0x1B75,      0,  AI_EvalFunc_IoSetMouseSensitivity },
                                     { 0x1BBC,      0,  AI_EvalFunc_TIMEWait },
                                     { 0x1BBD,      0,  AI_EvalFunc_TIMEGet },
                                     { 0x1BBE,      0,  AI_EvalFunc_TIMEElapsed },
@@ -854,8 +855,9 @@ tOfc_scriptengine_functions AI_gast_Functions[847] = {
                                     { 0x3CF5,      0,  AI_EvalFunc_CIN_OnOff },
                                     { 0x3CF6,      0,  AI_EvalFunc_DBR_GetN },
                                     { 0x3CF7,      0,  AI_EvalFunc_ConsoleSpecificOption },
-                                    { 0x3D22,      0,  AI_EvalFunc_CIN_OnOff },
-                                    { 0x3D23,      0,  AI_EvalFunc_DbgClearLog },
+                                    { 0x3CF8,      0,  AI_EvalFunc_CIN_CutsceneMode },
+                                    { 0x3D22,      0,  AI_EvalFunc_GFX_FS_VideoStart },
+                                    { 0x3D23,      0,  AI_EvalFunc_GFX_FS_VideoStop },
                                     { 0x3D24,      0,  AI_EvalFunc_GFX_FS_VideoFinish },
                                     { 0x3D54,      0,  AI_EvalFunc_XMEN_OnOff },
                                     { 0x3D55,      0,  AI_EvalFunc_XMEN_SetSize },
@@ -871,6 +873,14 @@ tOfc_scriptengine_functions AI_gast_Functions[847] = {
                                     { 0x3DC2,      0,  AI_EvalFunc_NETServerCreate },
                                     { 0x3DC3,      0,  AI_dum },
                                     { 0x3DC4,      0,  AI_EvalFunc_NETServerCreate },
-                                    { 0x3DC5,      0,  AI_EvalFunc_pop_one_elem_put_zero_sub_4B4280 },
-                                    { 0x3DC6,      0,  AI_EvalFunc_WTR_put_zero_no_pop_sub_4B42C0 }
+                                    { 0x3DC5,      0,  AI_EvalFunc_PopArgPutZero },
+                                    { 0x3DC6,      0,  AI_EvalFunc_WTR_PutZero },
+                                    { 0x55F1,      0,  AI_EvalFunc_BGE_PC_Price_Compute },
+                                    { 0x55F2,      0,  AI_EvalFunc_BGE_PC_Price_Check },
+                                    { 0x55F3,      0,  AI_EvalFunc_BGE_PC_Samsue_Compute },
+                                    { 0x55F4,      0,  AI_EvalFunc_BGE_PC_Samsue_Check },
+                                    { 0x55F5,      0,  AI_EvalFunc_BGE_PC_Radio_Compute },
+                                    { 0x55F6,      0,  AI_EvalFunc_BGE_PC_Radio_Check },
+                                    { 0x55F7,      0,  AI_EvalFunc_BGE_PC_Robot_Compute },
+                                    { 0x55F8,      0,  AI_EvalFunc_BGE_PC_Robot_Check }
 };

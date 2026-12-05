@@ -12,14 +12,14 @@ typedef struct sGfxAnotherFlareData
     float f4;
     float totalTime;
     float angle;
-    byte flags;
-    byte b2;
-    byte inited;
+    uint8_t flags;
+    uint8_t b2;
+    uint8_t inited;
     char extraFlareElems;
     int color2;
     int color;
     float remainingTime;
 } tGfxAnotherFlareData;
 
-struct sGfxAnotherFlareData* GFX_AnotherFlare_Create(struct sGameObjectMain* a1);
-int GFX_i_AnotherFlare_Render(struct sGfxAnotherFlareData* a1);
+struct sGfxAnotherFlareData* GFX_AnotherFlare_Create(struct sGameObjectMain* gao);
+int GFX_i_AnotherFlare_Render(struct sGfxAnotherFlareData* afd);

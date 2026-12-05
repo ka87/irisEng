@@ -1,19 +1,23 @@
 #include "../gameobject.h"
+#include "../handle.h"
 #include "../gdi.h"
 #include "../textures.h"
 #include "../memory.h"
 #include "../inputoutput.h"
 #include "../photo.h"
-#include "../jpeg-6b/jpeglib.h"
+#include "../thirdparty/jpeg-6b/jpeglib.h"
 #include "ai_viewfunctions.h"
 #include "../dbg.h"
+#include "../datapath.h"
+#include "../cinebands.h"
+#include "../flatlayer.h"
 
 int VIEWSNAP_Slot = -1;
 
 void AI_EvalFunc_VIEWSnapshot_DoIt()
 {
     tJpegLibIntf jpgIntf;
-    tD3dRequestSnapshot rs;
+    tGdi_SnapshotRequest rs;
     int snapSlotBackup, quality;
     void* srcData;
 
@@ -67,7 +71,9 @@ void AI_EvalFunc_VIEWSnapshot_DoIt()
         }
         
         /*
-        FILE* fp1 = fopen("dbg.ppm", "wb");
+        char dbgPath[512];
+        FILE* fp1 = DPT_b_UserPath("dbg.ppm", dbgPath, sizeof(dbgPath))
+                    ? fopen(dbgPath, "wb") : NULL;
         if (fp1) {
             fprintf(fp1, "P6\n%d %d\n255\n", rs.width, rs.height);
             fwrite(rs.srcData, 1, rs.width * rs.height * 3, fp1);
@@ -96,7 +102,9 @@ void AI_EvalFunc_VIEWSnapshot_DoIt()
         } while ((int)lJADE_JPEG_INPOUT_FILE_LENGTH > 4096);
       
         /*
-        FILE* fp2 = fopen("dbg.jpg", "wb");
+        char dbgPath2[512];
+        FILE* fp2 = DPT_b_UserPath("dbg.jpg", dbgPath2, sizeof(dbgPath2))
+                    ? fopen(dbgPath2, "wb") : NULL;
         if (fp2) {
             fwrite(rs.srcData, 1, lJADE_JPEG_INPOUT_FILE_LENGTH, fp2);
             fclose(fp2);
@@ -115,15 +123,15 @@ void AI_EvalFunc_VIEWSnapshot_C(int slotID)
     VIEWSNAP_Slot = slotID;
 }
 
-tAINode* AI_EvalFunc_VIEWSnapshot(tAINode* a1)
+tAINode* AI_EvalFunc_VIEWSnapshot(tAINode* node)
 {
     int slotID = AI_GetIntFromStack();
 
     AI_EvalFunc_VIEWSnapshot_C(slotID);
-    return a1 + 1;
+    return node + 1;
 }
 
-int AI_EvalFunc_VIEWAnalyser_C(struct sGameObjectMain* a1, int mission)
+int AI_EvalFunc_VIEWAnalyser_C(struct sGameObjectMain* gao, int mission)
 {
     if (!WOR_gpst_CurrentWorld)
         return 0;
@@ -177,7 +185,12 @@ tAINode* AI_EvalFunc_VIEWAssignObject(tAINode* aiNode)
     AI_gpst_CurrentInstanceUltra = AI_gpst_CurrentInstance;
 
     viewIdx = AI_GetIntFromStack();
-    tmp[0] = (int)AI_EvalFunc_VIEWAssignObject_C(ultraBak, viewIdx);
+    /* The slot an object goes on the stack in is four bytes, so what
+       goes in it is a handle. The accessor on the way out resolves
+       one; a truncated address would come back out of it unchanged
+       and name nothing. */
+    tmp[0] = (int)HDL_ul_Handle(
+        AI_EvalFunc_VIEWAssignObject_C(ultraBak, viewIdx));
 
     AI_PutObjectToStack(tmp, AI_gaw_EnumLink[40]);
 
@@ -207,7 +220,7 @@ tAINode* AI_EvalFunc_VIEWCreate(tAINode* aiNode)
     return aiNode + 1;
 }
 
-tAINode* AI_EvalFunc_VIEWDestroy(tAINode* a1)
+tAINode* AI_EvalFunc_VIEWDestroy(tAINode* node)
 {
     int viewIdx;
 
@@ -221,7 +234,7 @@ tAINode* AI_EvalFunc_VIEWDestroy(tAINode* a1)
         WOR_gpst_CurrentWorld->viewPtr[viewIdx].flags &= (uint32_t)~1;
         WOR_gpst_CurrentWorld->viewPtr[viewIdx].viewFunctionPtr = NULL;
     }
-    return a1 + 1;
+    return node + 1;
 }
 
 struct sGameObjectMain* AI_EvalFunc_VIEWGetObject_C(int viewIdx)
@@ -238,7 +251,7 @@ tAINode* AI_EvalFunc_VIEWGetObject(tAINode* aiNode)
     int tmp[5];
 
     viewIdx = AI_GetIntFromStack();
-    tmp[0] = (int)AI_EvalFunc_VIEWGetObject_C(viewIdx);
+    tmp[0] = (int)HDL_ul_Handle(AI_EvalFunc_VIEWGetObject_C(viewIdx));
 
     AI_PutObjectToStack(tmp, AI_gaw_EnumLink[40]);
 
@@ -403,6 +416,15 @@ tAINode* AI_EvalFunc_VIEWViewportSizeGet(tAINode* aiNode)
     return aiNode + 1;
 }
 
+/* The shape of the surface the view is drawn on, as the 2D layer sees
+   it: height over width, which is what the letterbox decision takes. */
+static float AI_l_ViewYoverX(const tDDCamStruct* cam)
+{
+    if (cam->width <= 0.0f)
+        return 0.0f;
+    return cam->height / cam->width;
+}
+
 void AI_EvalFunc_VIEW3dWorldTo2d_C(int viewIdx, Vec3 *vec3d, Vec3 *vec2d)
 {
   tDDCamStruct *cam;
@@ -420,9 +442,19 @@ void AI_EvalFunc_VIEW3dWorldTo2d_C(int viewIdx, Vec3 *vec3d, Vec3 *vec2d)
       cam->viewMtxPtr_setInGRORender = &cam->cameraMtx;
       
       SOFT_TransformAndProject(vec2d, vec3d, 1, cam);
-      
+
+      /* The projection above goes through the camera's own factors,
+         which carry the letterbox zoom, so what comes back is where
+         the point appears on the zoomed screen. A script hands this
+         to the 2D layer -- a text pivot, a string's position -- and
+         that layer applies the zoom itself, so it has to come off
+         here or it lands twice. */
+      CIN_StripFillPointBack(&vec2d->x, &vec2d->y, cam->centerX, cam->centerY,
+                             AI_l_ViewYoverX(cam));
+
       vec2d->x = (vec2d->x - cam->centerX) / cam->width + 0.5f;
       vec2d->y = (cam->centerY - vec2d->y) / cam->height + 0.5f;
+      vec2d->x = FLY_f_ToLayoutX(vec2d->x, (int)cam->width, (int)cam->height);
   }
 }
 
@@ -457,8 +489,16 @@ void AI_EvalFunc_VIEW2dTo3d_C(int viewIdx, Vec3* vec2d, Vec3* vec3d)
     else
         cam = &WOR_gpst_CurrentWorld->viewPtr[viewIdx].displayData->ct.cam;
 
+    cam2d.x = FLY_f_FromLayoutX(cam2d.x, (int)cam->width, (int)cam->height);
     cam2d.x = cam->centerX + (cam2d.x - 0.5f) * cam->width;
     cam2d.y = cam->centerY - (cam2d.y - 0.5f) * cam->height;
+
+    /* The script's 2D is the frame the layer is laid out in, so the
+       zoom goes on here, before an unprojection that takes it off
+       again -- which is what puts the object where the 2D element it
+       belongs with is drawn. */
+    CIN_StripFillPoint(&cam2d.x, &cam2d.y, cam->centerX, cam->centerY,
+                       AI_l_ViewYoverX(cam));
 
     CAM_2Dto3DCamera(cam, &cam3D, &cam2d);
     MATH_TransformVertex(vec3d, &cam->objectMtx, &cam3D);

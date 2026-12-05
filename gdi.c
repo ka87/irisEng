@@ -1,15 +1,47 @@
+#include "common.h"
 #include "memory.h"
 #include "loading.h"
 #include "textures.h"
 #include "time.h"
-#include "win/wingdi.h"
+#include "platform/glrender.h"
+#include "platform/d3drow.h"
 #include "materialanddraw.h"
 #include "gdi.h"
 #include "water.h"
 #include "strings.h"
 #include "engine.h"
+#include "settings.h"
+#include "dbg.h"
+#include "renderers.h"
 
 float GDI_gaf_ScreenRatio[4] = { 1.0f, 1.0f,  (3.0f / 4.0f), (9.0f / 16.0f) };
+
+/* The fade's timer, reached from either renderer -- see gdi.h for why
+   it lives here and why there is only one of it. The storage is
+   private to this file: the two functions below are the whole of the
+   way to it. */
+static int GDI_l_i_AeFadeOpacity = 0;
+
+int GDI_i_AeFadeOpacity(void)
+{
+    return GDI_l_i_AeFadeOpacity;
+}
+
+void GDI_AeFadeOpacitySet(int opacity)
+{
+    GDI_l_i_AeFadeOpacity = opacity;
+}
+
+void GDI_DepthBlurRampRebuild(void)
+{
+    if (MAI_gst_MainHandles.displayData
+        && MAI_gst_MainHandles.displayData->RebuildDepthBlurRamp)
+        MAI_gst_MainHandles.displayData->RebuildDepthBlurRamp();
+}
+
+/* Settings, not renderer state -- see gdi.h. */
+int   GDI_gi_Widescreen = 1;
+float GDI_gf_RefYoverX = 0.75f;
 float MAT_C_f_10Bits = 12288.0f;
 float MAT_C_f_8Bits = 49152.0f;
 
@@ -42,7 +74,7 @@ BOOL GDI_l_DetachWorld(struct sGdi_DisplayData* dd)
     if (!dd->CurrentWorld) return TRUE;
 
     gpst_DX_stDD = dd;
-    dd->D3D_ReleaseTextures(dd);
+    dd->ReleaseTextures(dd);
     TEX_Procedural_Reinit(dd);
     TEX_Anim_Reinit();
     dd->CurrentWorld = NULL;
@@ -80,27 +112,26 @@ unsigned int MAT_GetRotation_INT(int transform1, unsigned int transform2)
     return transform2 & 1 | (4 * (transform1 & 1)) | ((transform1 & 0x10000 | (transform2 >> 2) & 0x4000) >> 13);
 }
 
-void MAT_ComputeRotationMatrix(tMultiTextureElemStruct* a1, tMatDecompressedStruct* a2)
+void MAT_ComputeRotationMatrix(tMultiTextureElemStruct* texElem, tMatDecompressedStruct* mat)
 {
-    char iret;
-    float sin1;
-    float sin2;
-    float f1, f2, f3, f4, f5;
+    char rot;
+    float sinA;
+    float cosA;
+    float x0, y0, x1, y1;
 
-    iret = MAT_GetRotation_INT(a1->transform1, a1->transform2);
-    sin1 = MAT_SinTable[iret & 0xF];
-    sin2 = MAT_SinTable[(iret + 4) & 0xF];
+    rot = MAT_GetRotation_INT(texElem->transform1, texElem->transform2);
+    sinA = MAT_SinTable[rot & 0xF];
+    cosA = MAT_SinTable[(rot + 4) & 0xF];
 
-    f1 = a2->f1;
-    f2 = a2->f1;
-    f3 = a2->f3;
-    f4 = a2->f2;
-    f5 = a2->f4;
+    x0 = mat->f1;
+    y0 = mat->f3;
+    x1 = mat->f2;
+    y1 = mat->f4;
 
-    a2->f1 = (float)(f1 * sin2 - f3 * sin1);
-    a2->f2 = (float)(f4 * sin2 - f5 * sin1);
-    a2->f3 = (float)(f3 * sin2 + f2 * sin1);
-    a2->f4 = (float)(f5 * sin2 + f4 * sin1);
+    mat->f1 = (float)(x0 * cosA - y0 * sinA);
+    mat->f2 = (float)(x1 * cosA - y1 * sinA);
+    mat->f3 = (float)(y0 * cosA + x0 * sinA);
+    mat->f4 = (float)(y1 * cosA + x1 * sinA);
 }
 
 void MAT_UVDecompress(struct sMultiTextureElemStruct* mte, struct sMatDecompressedStruct* matds)
@@ -141,7 +172,7 @@ void MAT_UV_Compute_OBJ1(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTriangleChun
     else
     {
         dd->flags &= ~0x2;
-        dd->bigBuffer->UVData = (byte*)geogro->UVs;
+        dd->bigBuffer->UVData = (uint8_t*)geogro->UVs;
     }
 }
 
@@ -168,7 +199,7 @@ void MAT_UV_Compute_OBJ2(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTriangleChun
             else
                 dd->flags |= 0x2;
 
-            dd->bigBuffer->UVData = (byte*)geogro->UVs;
+            dd->bigBuffer->UVData = (uint8_t*)geogro->UVs;
         }
     }
 }
@@ -197,7 +228,7 @@ void MAT_UV_Compute_FACE_MAP(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTriangle
 void MAT_UV_Compute_Default(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTriangleChunks* gtc, unsigned int unk)
 {
     dd->flags &= ~0x2;
-    dd->bigBuffer->UVData = (byte*)geogro->UVs;
+    dd->bigBuffer->UVData = (uint8_t*)geogro->UVs;
 }
 
 void MAT_UV_Compute_DF_GIZMO(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTriangleChunks* gtc, unsigned int unk)
@@ -213,7 +244,7 @@ void MAT_UV_Compute_DF_GIZMO(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTriangle
         .z = 0.0f
     };    
 
-    dd->bigBuffer->UVData = (byte*)geogro->UVs;
+    dd->bigBuffer->UVData = (uint8_t*)geogro->UVs;
 
     MATH_InvertMatrix(&invMtx, dd->matrixStack.actMatrixElem);
     MATH_TransformVertex(&mtxInLocal, &invMtx, &mtxInLocal);
@@ -299,7 +330,7 @@ void MAT_UV_Compute_PHONG_GIZMO(tGdi_DisplayData* dd, tGEOGRO* geogro, tGeoTrian
     Vec3 uVec, vVec;
     Mtx4x4 currGaoLocalMtx;
 
-    dd->bigBuffer->UVData = (byte*)geogro->UVs;
+    dd->bigBuffer->UVData = (uint8_t*)geogro->UVs;
     
     uVec.z = 0.0f;
     uVec.y = 0.0f;
@@ -433,12 +464,12 @@ void GDI_TransformUnsupportedRawPal(tGdi_DisplayData* dd, tEngTexListElemStruct*
 
 void GDI_l_AttachWorld(struct sGdi_DisplayData* dxdd, struct sWorld* world)
 {
-    tMatSpriteElem* v9;
+    tMatSpriteElem* matSprite;
     tTexAnimatedElem* animTex;
     int16_t texIdx;     
     tEngTexIntermediateStruct* texElemsIntermediateStore;
     int elemNum;
-    byte* usedTextureIndices;
+    uint8_t* usedTextureIndices;
     int16_t selectedTexIdx;
     int startIdx;
     BOOL restartNeeded = FALSE;
@@ -497,9 +528,9 @@ RESTART:
                 if (texElemsIntermediateStore[i].tp.type == 4)
                 {
                     TEX_gst_GlobalList.texElems[i].texElemFlag |= 0x20;
-                    v9 = texElemsIntermediateStore[i].tp.matSpriteParams.matSprite;
-                    TEX_gst_GlobalList.texElems[i].imgLink.ptr = v9;
-                    selectedTexIdx = v9->texIdx;
+                    matSprite = texElemsIntermediateStore[i].tp.matSpriteParams.matSprite;
+                    TEX_gst_GlobalList.texElems[i].imgLink.ptr = matSprite;
+                    selectedTexIdx = matSprite->texIdx;
                 }
                 else {
                     texElemsIntermediateStore[i].flags &= ~0x10;
@@ -728,7 +759,7 @@ void GDI_BeforeDisplay(tGdi_DisplayData* dxdd)
     PRO_PerfCounterStartBlock(&dxdd->rasters[15]);
 
     gpst_DX_stDD = dxdd;
-    D3D_BeginSceneCall();
+    dxdd->BeginScene();
 
     if ((dxdd->presentationFlags & 0x80) == 0)
     {
@@ -748,12 +779,18 @@ void GDI_BeforeDisplay(tGdi_DisplayData* dxdd)
         }
         
         dxdd->Request(1, &dxdd->fog);        
-        ++dxdd->rasters[4].unk1;
+        /* The engine's render count: particle generators, procedural
+           textures and geometry strips each keep their own copy and
+           compare it against this to tell one frame from the next.
+           It lives in the first word of raster 4, which is that
+           raster's display kind, so the row for it reads as
+           whichever kind the count has reached. */
+        ++dxdd->rasters[4].kind;
     }
     // TODO FIXME biztos jók ezek?
-    dxdd->rasters[0].unk2 = (float)dxdd->winWidth;
-    dxdd->rasters[1].unk2 = (float)dxdd->winHeight;
-    dxdd->rasters[2].unk2 = (float)dxdd->rasters[4].unk1;
+    dxdd->rasters[0].valueFloat = (float)dxdd->winWidth;
+    dxdd->rasters[1].valueFloat = (float)dxdd->winHeight;
+    dxdd->rasters[2].valueFloat = (float)dxdd->rasters[4].kind;
 
     CAM_AssignCameraToDevice(&dxdd->ddcs2, &dxdd->ct, dxdd->winWidth, dxdd->winHeight);
     dxdd->SetProjectionMatrix(&dxdd->ct.cam);
@@ -764,38 +801,151 @@ void GDI_BeforeDisplay(tGdi_DisplayData* dxdd)
     PRO_PerfCounterEndBlock(&dxdd->rasters[15]);    
 }
 
+/* The renderers, in the order they are preferred when nothing has
+   asked for one by name. Adding a renderer is a row here and a fill
+   function of its own; nothing else in the engine learns about it,
+   because everything the engine draws through is the interface the
+   fill function writes into.
+
+   A renderer says for itself whether it can run on this machine, so
+   asking for one that cannot is not a failure: the ini is a
+   preference, and the first renderer that can run is what the game
+   gets.
+
+   A renderer whose row is written here cannot be one this file knows
+   the types of -- that is what made the Direct3D row leave, since
+   writing it meant including headers that do not exist off Windows.
+   Its row is in platform/d3drow.c and is declared in terms of the
+   interface alone. */
+static void GDI_l_FillGL(struct sGdi_DisplayData* dd);
+
+static const tGdi_Renderer gdi_renderers[] = {
+#if GDI_HAVE_D3D
+    { "d3d", "Direct3D 9", D3D_FillRenderer, D3D_b_Available },
+#endif
+    { "gl", "OpenGL core", GDI_l_FillGL, GL_b_Available },
+};
+
+/* Direct3D is first where there is one, so it is what the fallback
+   lands on and what the game gets when the ini asks for nothing. The
+   OpenGL row is reached by asking for it, and declines itself on a
+   machine that cannot give it a context it can use.
+
+   Where there is no Direct3D the table is the OpenGL row alone, and
+   an ini that asks for "d3d" gets the same answer as an ini that asks
+   for a renderer that cannot run: the preference is not met, it is
+   said in the log, and the game draws through what there is. */
+
+#define GDI_RENDERERNUM ((int)(sizeof(gdi_renderers) / sizeof(gdi_renderers[0])))
+
+const tGdi_Renderer* GDI_gpst_Renderer;
+
 void GDI_fnl_InitInterface(struct sGdi_DisplayData* dd)
 {
-    dd->CreateDevice = D3D_pst_CreateDevice;
-    dd->DestroyDevice = D3D_DestroyDevice;
-    dd->Init = D3D_l_Init;
-    dd->Close = D3D_l_Close;
-    dd->ReadaptDisplay = D3D_l_ReadaptDisplay;
-    dd->Clear = D3D_Clear;
-    dd->Flip = D3D_Flip;
-    dd->SetViewMatrix = D3D_SetViewMatrix;
-    dd->SetProjectionMatrix = D3D_SetProjectionMatrix;
-    dd->DrawElementIndexedTriangles = D3D_l_DrawElementIndexedTriangles;
-    dd->DrawSprites = D3D_DrawSprites;
-    dd->Request = D3D_l_Request;
-    dd->TextureInit = D3D_l_Texture_Init;
-    dd->TextureStore = D3D_l_Texture_Store;
-    dd->PaletteLoad = D3D_Palette_Load;
-    dd->SetTexturePalette = D3D_Set_Texture_Palette;
-    dd->TextureUnload = D3D_Texture_Unload;
-    dd->SetTextureTarget = D3D_SetTextureTarget;
-    dd->D3D_ReleaseTextures = D3D_ReleaseTextures;
-    dd->D3D_SetRenderTargetAndBackupPreviousSDW = D3D_SetRenderTargetAndBackupPreviousSDW;
-    dd->SetViewMatrixSDW = D3D_SetViewMatrix_SDW;
+    const tGdi_Renderer* r = GDI_pst_PickRenderer(gdi_renderers,
+                                                 GDI_RENDERERNUM,
+                                                 SET_pc_Backend());
+
+    if (!r)
+    {
+        /* cannot happen while a renderer that always runs is in the
+           table, and worth saying rather than drawing through a table
+           of null pointers if it ever does */
+        DBG_OutputDebugString("GDI: no renderer can run here\n");
+        return;
+    }
+
+    GDI_gpst_Renderer = r;
+    DBG_OutputDebugString("GDI: renderer is %s\n", r->description);
+    r->FillInterface(dd);
+}
+
+static void GDI_l_FillGL(struct sGdi_DisplayData* dd)
+{
+    /* Every entry, in the order the interface declares them. A row
+       that leaves one NULL is a crash rather than a missing feature,
+       and tests/run_renderers.sh checks that neither row does. */
+    dd->CreateDevice = (void*(*)(void))GL_p_CreateDevice;
+    dd->DestroyDevice = (void(*)(void*))GL_DestroyDevice;
+    dd->Init = GL_Init;
+    dd->Close = GL_Close;
+    dd->ReadaptDisplay = GL_ReadaptDisplay;
+    dd->Clear = GL_Clear;
+    dd->Flip = GL_Flip;
+    dd->SetViewMatrix = GL_SetViewMatrix;
+    dd->SetProjectionMatrix = GL_SetProjectionMatrix;
+    dd->DrawElementIndexedTriangles = GL_DrawElementIndexedTriangles;
+    dd->Request = GL_Request;
+    dd->TextureInit = GL_TextureInit;
+    dd->DrawSprites = GL_DrawSprites;
+    dd->TextureStore = GL_TextureStore;
+    dd->PaletteLoad = GL_PaletteLoad;
+    dd->SetTexturePalette = GL_SetTexturePalette;
+    dd->TextureUnload = GL_TextureUnload;
+    dd->SetTextureTarget = GL_SetTextureTarget;
+    dd->ReleaseTextures = GL_ReleaseTextures;
+    dd->SetRenderTargetAndBackupPreviousSDW = GL_SetRenderTargetAndBackupPreviousSDW;
+    dd->SetViewMatrixSDW = GL_SetViewMatrixSDW;
+    dd->SetZEnable = GL_SetZEnable;
+    dd->i_ZEnable = GL_i_ZEnable;
+    dd->SetZWriteEnable = GL_SetZWriteEnable;
+    dd->SetTexCoordIndex = GL_SetTexCoordIndex;
+    dd->SetTextureTransformFlags = GL_SetTextureTransformFlags;
+    dd->SetTexCoordMatrix = GL_SetTexCoordMatrix;
+    dd->b_VideoDisplayCreate = GL_b_VideoDisplayCreate;
+    dd->VideoDisplayClose = GL_VideoDisplayClose;
+    dd->b_VideoFrameLock = GL_b_VideoFrameLock;
+    dd->VideoFrameUnlock = GL_VideoFrameUnlock;
+    dd->VideoFramePresent = GL_VideoFramePresent;
+    dd->p_SunSamplerCreate = GL_p_SunSamplerCreate;
+    dd->SunSamplerDestroy = GL_SunSamplerDestroy;
+    dd->b_SunSamplerReady = GL_b_SunSamplerReady;
+    dd->b_SunSamplingNow = GL_b_SunSamplingNow;
+    dd->SunSampleQueue = GL_SunSampleQueue;
+    dd->b_SunSampleRead = GL_b_SunSampleRead;
+    dd->SunEffectOnOff = GL_SunEffectOnOff;
+    dd->b_CanDiffuse2x = GL_b_CanDiffuse2x;
+    dd->b_WantsNoFlare = GL_b_WantsNoFlare;
+    dd->b_NoZonAlpha = GL_b_NoZonAlpha;
+    dd->b_DepthBlurOn = GL_b_DepthBlurOn;
+    dd->GetDrawingSize = GL_GetDrawingSize;
+    dd->SetCanDiffuse2x = GL_SetCanDiffuse2x;
+    dd->SetWantsNoFlare = GL_SetWantsNoFlare;
+    dd->SetNoZonAlpha = GL_SetNoZonAlpha;
+    dd->b_GeometryHasCache = GL_b_GeometryHasCache;
+    dd->DiscardGeometryCache = GL_DiscardGeometryCache;
+    /* The OpenGL renderer builds its buffers when a piece of geometry
+       is first drawn and has nothing to do here. Answered rather than
+       left null, so the engine's call needs no guard. */
+    dd->BuildGeometryCaches = GL_BuildGeometryCaches;
+    /* The OpenGL renderer reads the settings every frame and uploads
+       the ramp again when they differ from the ones it drew with
+       last, so it has nothing to do when told. Answered rather than
+       left null, as above. */
+    dd->RebuildDepthBlurRamp = GL_RebuildDepthBlurRamp;
+    /* The OpenGL renderer has no scene to open: its draw calls set up
+       what they need as they come. Answered rather than left null, as
+       above. */
+    dd->BeginScene = GL_BeginScene;
+    dd->b_Ready = GL_b_Ready;
+    dd->sz_Name = GL_sz_Name;
+    dd->AfterEffects = GL_PC_AE;
+    dd->OverlayBegin = GL_OverlayBegin;
+    dd->OverlayDrawQuads = GL_OverlayDrawQuads;
+    dd->OverlayEnd = GL_OverlayEnd;
+    dd->p_CreateAlphaTexture = GL_p_CreateAlphaTexture;
+    dd->DestroyAlphaTexture = GL_DestroyAlphaTexture;
+    dd->OverlayDrawTexturedQuads = GL_OverlayDrawTexturedQuads;
+    dd->PrepareWaterRendering = GL_PrepareWaterRendering;
+    dd->DrawWater = GL_DrawWater;
 }
 
 void GDI_DetachDisplay(struct sGdi_DisplayData* dd)
 {
-    RECT rect;
-
-    if (GDI_gl_ReadaptOperation)
-        GetClientRect(dd->hwnd, &rect);
-
+    /* A readapt used to ask the window for its client rectangle here
+       and put the answer in a local nothing read. The call has no
+       other effect, so it is gone rather than carried over -- it was
+       the last thing in this file that was Windows' own. */
     dd->hwnd = NULL;
 
     if (!GDI_gl_ReadaptOperation)
@@ -814,8 +964,7 @@ void GDI_AttachDisplay(tGdi_DisplayData* dd, HWND hwnd)
     
     dd->hwnd = hwnd;
     dd->Init(dd->hwnd, dd);
-    dd->winWidth = D3DRenderParams.Rect.right - D3DRenderParams.Rect.left;
-    dd->winHeight = D3DRenderParams.Rect.bottom - D3DRenderParams.Rect.top;
+    dd->GetDrawingSize(&dd->winWidth, &dd->winHeight);
 
     if (dd->winWidth <= dd->winHeight)
         biggerDimension = (float)dd->winHeight;
@@ -861,9 +1010,16 @@ void GDI_DestroyDisplayData(struct sGdi_DisplayData* dd)
     MEM_Free(dd->rasters);
     MEM_FreeAlign(dd);
 
+    /* The display is gone, so the global must not still name it: the
+       engine closes after the display does, and GEO_FreeContent then
+       read DiscardGeometryCache out of the freed block and called it.
+       It checks for NULL -- no display, no cache -- which is the truth
+       once the device has been destroyed. */
+    if (gpst_DX_stDD == dd)
+        gpst_DX_stDD = NULL;
 }
 
-void s_Display(HWND a1, tGdi_DisplayData* dxdd)
+void s_Display(HWND hwnd, tGdi_DisplayData* dxdd)
 {
     DisplayAttach(dxdd);
     GDI_BeforeDisplay(dxdd);

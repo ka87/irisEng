@@ -209,13 +209,13 @@ void SOFT_ZList_Unlock()
     ZList_Locked = FALSE;
 }
 
-void SOFT_TransformInComputingBuffer(tBigBufferStruct* a1, Vec3* vertices, int vertexNum, tDDContainerStruct* a4)
+void SOFT_TransformInComputingBuffer(tBigBufferStruct* bigBuf, Vec3* vertices, int vertexNum, tDDContainerStruct* container)
 {
     int i;
-    Vec3* buffer = (Vec3*)a1->data6;
+    Vec3* buffer = (Vec3*)bigBuf->data6;
 
     for (i = 0; i < vertexNum; i++) {
-        MATH_TransformVertex(&buffer[i], a4->cam.viewMtxPtr_setInGRORender, &vertices[i]);
+        MATH_TransformVertex(&buffer[i], container->cam.viewMtxPtr_setInGRORender, &vertices[i]);
     }
 }
 
@@ -248,7 +248,7 @@ struct sZListElem* SOFT_pst_ZList_AddNode(float z, int num, int isObject)
 
     if (!isObject)
     {
-        if ((int)(zListData->objElems) > (int)zListData->currMeshOffset) // a meshelems után az objelems jön, szóval ha megtelt a meshElems, akkor a currMeshOffset rálóg az objelemsre. Ezzel nézi meg ohgy megtelt-e
+        if ((char*)zListData->objElems > (char*)zListData->currMeshOffset) // a meshelems után az objelems jön, szóval ha megtelt a meshElems, akkor a currMeshOffset rálóg az objelemsre. Ezzel nézi meg ohgy megtelt-e
         {
             zListData->currPtr->data = zListData->currMeshOffset;
             zListData->currMeshOffset += num;
@@ -263,7 +263,7 @@ struct sZListElem* SOFT_pst_ZList_AddNode(float z, int num, int isObject)
 
     if (isObject == 1)
     {
-        if ((int)(&zListData[1]) > (int)zListData->currObjOffset) // ezzel azt nézi meg, hogy mivel az objElems amire az objoffset mutat nem nagyobb-e mint az egé struktúra. Az objElems a struktúravégén van, szóval ha már több nem fér bele akkor túllóg a struktúrán
+        if ((char*)&zListData[1] > (char*)zListData->currObjOffset) // ezzel azt nézi meg, hogy mivel az objElems amire az objoffset mutat nem nagyobb-e mint az egé struktúra. Az objElems a struktúravégén van, szóval ha már több nem fér bele akkor túllóg a struktúrán
         {
             zListData->currPtr->data = zListData->currObjOffset;
             ++zListData->currObjOffset;
@@ -400,13 +400,13 @@ void SOFT_ZList_Draw()
             {
                 do
                 {
-                    if ((int)(pCurrZElem->data) >= (int)(zListData->objElems)) // check type by offset in struct
+                    if ((char*)pCurrZElem->data >= (char*)zListData->objElems) // check type by offset in struct
                     {
                         if (ZList_V != GFX_gpst_Geo->vertices)
                         {
-                            GFX_gpst_Geo->vertexNum = ZList_V - GFX_gpst_Geo->vertices;
-                            GFX_gpst_Geo->uvNum = ZList_UVs - GFX_gpst_Geo->UVs;
-                            GFX_gpst_Geo->triangleChunks->triangleNum = ZList_T - GFX_gpst_Geo->triangleChunks->triangleChunkElems;
+                            GFX_gpst_Geo->vertexNum = (uint32_t)(ZList_V - GFX_gpst_Geo->vertices);
+                            GFX_gpst_Geo->uvNum = (uint32_t)(ZList_UVs - GFX_gpst_Geo->UVs);
+                            GFX_gpst_Geo->triangleChunks->triangleNum = (uint32_t)(ZList_T - GFX_gpst_Geo->triangleChunks->triangleChunkElems);
                             gpst_DX_stDD->verticesCurrent = GFX_gpst_Geo->vertices;
                             MAT_DrawIndexedTriangle(GFX_gpst_Geo, ZList_Mat, GFX_gpst_Geo->triangleChunks);
                             ZList_T = GFX_gpst_Geo->triangleChunks->triangleChunkElems;
@@ -415,7 +415,7 @@ void SOFT_ZList_Draw()
                             ZList_RLIs = (int*)gpst_DX_stDD->bigBuffer->data3FinalColorWithShadow;
                         }
 
-                        ++gpst_DX_stDD->rasters[11].unk2;
+                        ++gpst_DX_stDD->rasters[11].valueFloat;
 
                         currGao = ((tZListObjElem*)(pCurrZElem->data))->gao;
                         gpst_DX_stDD->drawMaskAllowedStuffCurrent = pCurrZElem->renderingFlags;
@@ -449,7 +449,7 @@ void SOFT_ZList_Draw()
                     else
                     {
 
-                        ++gpst_DX_stDD->rasters[12].unk2;
+                        ++gpst_DX_stDD->rasters[12].valueFloat;
 
                         if (pCurrZElem->renderingFlags != gpst_DX_stDD->drawMaskAllowedStuffCurrent
                             || ZList_Mat != pCurrZElem->geomat
@@ -457,9 +457,9 @@ void SOFT_ZList_Draw()
                         {
                             if (ZList_V != GFX_gpst_Geo->vertices)
                             {
-                                GFX_gpst_Geo->vertexNum = ZList_V - GFX_gpst_Geo->vertices;
-                                GFX_gpst_Geo->uvNum = ZList_UVs - GFX_gpst_Geo->UVs;
-                                GFX_gpst_Geo->triangleChunks->triangleNum = ZList_T - GFX_gpst_Geo->triangleChunks->triangleChunkElems;
+                                GFX_gpst_Geo->vertexNum = (uint32_t)(ZList_V - GFX_gpst_Geo->vertices);
+                                GFX_gpst_Geo->uvNum = (uint32_t)(ZList_UVs - GFX_gpst_Geo->UVs);
+                                GFX_gpst_Geo->triangleChunks->triangleNum = (uint32_t)(ZList_T - GFX_gpst_Geo->triangleChunks->triangleChunkElems);
                                 gpst_DX_stDD->verticesCurrent = GFX_gpst_Geo->vertices;
                                 MAT_DrawIndexedTriangle(GFX_gpst_Geo, ZList_Mat, GFX_gpst_Geo->triangleChunks);
                                 ZList_T = GFX_gpst_Geo->triangleChunks->triangleChunkElems;
@@ -480,7 +480,7 @@ void SOFT_ZList_Draw()
                             i_Identity = TRUE;
                         }
 
-                        ZList_T->uv1 = (uint16_t)(((int)ZList_V - (int)(GFX_gpst_Geo->vertices)) / sizeof(Vec3));
+                        ZList_T->uv1 = (uint16_t)(ZList_V - GFX_gpst_Geo->vertices);
                         ZList_T->v1 = ZList_T->uv1;
                         ZList_T->uv2 = ZList_T->v1 + 1;
                         ZList_T->v2 = ZList_T->uv2;
@@ -515,9 +515,9 @@ void SOFT_ZList_Draw()
     
     if (ZList_V != GFX_gpst_Geo->vertices)
     {
-        GFX_gpst_Geo->vertexNum = ZList_V - GFX_gpst_Geo->vertices;
-        GFX_gpst_Geo->uvNum = ZList_UVs - GFX_gpst_Geo->UVs;
-        GFX_gpst_Geo->triangleChunks->triangleNum = ZList_T - GFX_gpst_Geo->triangleChunks->triangleChunkElems;
+        GFX_gpst_Geo->vertexNum = (uint32_t)(ZList_V - GFX_gpst_Geo->vertices);
+        GFX_gpst_Geo->uvNum = (uint32_t)(ZList_UVs - GFX_gpst_Geo->UVs);
+        GFX_gpst_Geo->triangleChunks->triangleNum = (uint32_t)(ZList_T - GFX_gpst_Geo->triangleChunks->triangleChunkElems);
         gpst_DX_stDD->verticesCurrent = GFX_gpst_Geo->vertices;
         MAT_DrawIndexedTriangle(GFX_gpst_Geo, ZList_Mat, GFX_gpst_Geo->triangleChunks);
         ZList_T = GFX_gpst_Geo->triangleChunks->triangleChunkElems;

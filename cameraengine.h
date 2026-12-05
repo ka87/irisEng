@@ -36,14 +36,14 @@ typedef struct sDDCamStruct
     Mtx4x4 cameraMtx;
     Mtx4x4 projectionMtx;
     Mtx4x4* viewMtxPtr_setInGRORender;
-    byte gapC81b[12];
+    uint8_t gapC81b[12];
 } tDDCamStruct;
 
 typedef struct sDDContainerStructForIDA
 {
     tDDCamStruct cam;
     tDDCamStruct camBackup;
-    byte gapC81c[12];
+    uint8_t gapC81c[12];
 } tDDContainerStruct;
 
 typedef struct sDDContainerStruct2ForIDA
@@ -51,9 +51,9 @@ typedef struct sDDContainerStruct2ForIDA
     int32_t flags2;
     float pixelYoverX;
     float manualScreenRatio;
-    byte gapB4_unused[16];
+    uint8_t gapB4_unused[16];
     int32_t selectedScreenRatio;
-    byte gapC8_unused[8];
+    uint8_t gapC8_unused[8];
 } tDDContainerStruct2ForIDA;
 
 Vec3 g_stGlobalNormPlaneUp;
@@ -70,11 +70,11 @@ float g_fDistance;
 tDDCamStruct CAM_gst_IsoNoClip;
 
 
-void CAM_AssignCameraToDevice(tDDContainerStruct2ForIDA* a1, tDDContainerStruct* a2, int winWidth, int winHeight);
-void CAM_2Dto3D(struct sDDCamStruct* a1, Vec3* a2, Vec3* a3);
+void CAM_AssignCameraToDevice(tDDContainerStruct2ForIDA* srcdd, tDDContainerStruct* dstdd, int winWidth, int winHeight);
+void CAM_2Dto3D(struct sDDCamStruct* cam, Vec3* dest, Vec3* src);
 void CAM_2Dto3DCamera(struct sDDCamStruct* cam, Vec3* cam3D, Vec3* cam2D);
-void CAM_2Dto3DCamera2(struct sDDCamStruct* a1, Vec3* a2, Vec3* a3);
-void CAM_Engine_ComputePlans(tDDContainerStruct* a1);
-int CAM_SetCameraMatrix(tDDContainerStruct* a1, Mtx4x4* a2);
-void CAM_Inverse(tDDContainerStruct* a1);
-void CAM_Engine_Init(tDDContainerStruct* a1);
+void CAM_2Dto3DCamera2(struct sDDCamStruct* cam, Vec3* cam3D, Vec3* cam2D);
+void CAM_Engine_ComputePlans(tDDContainerStruct* dd);
+int CAM_SetCameraMatrix(tDDContainerStruct* ddc, Mtx4x4* mtx);
+void CAM_Inverse(tDDContainerStruct* ddc);
+void CAM_Engine_Init(tDDContainerStruct* dd);

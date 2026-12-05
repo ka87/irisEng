@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Not net10.0-windows, and no Windows Forms: the window is
+         Avalonia and this builds and runs on Linux too, where the
+         mode list comes from SDL or the kernel. The Direct3D backend
+         is plain P/Invoke rather than anything that needs the Windows
+         Desktop pack, and it is only ever asked for on Windows. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>irisEngSettings</AssemblyName>
+    <RootNamespace>IrisEngSettings</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The sources name their own usings and are kept that way. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- One file out, rather than an exe and a heap of Avalonia DLLs.
+
+       These all belong to publish and none of them changes what
+       `dotnet build` does, which is deliberate: a build is for working
+       on the program and wants its assemblies loose and its symbols
+       beside them. `dotnet publish -c Release -r win-x64` is what
+       produces the one file, and the README has the rest of it.
+
+       SelfContained and the runtime identifier are *not* set here. A
+       RID in the project would pin it to one platform, which is the
+       thing that was just taken out of this file, and SelfContained
+       would make an ordinary build copy the whole runtime into bin:
+       more files rather than fewer, which is the opposite of the point.
+       Both belong on the publish command, where the answer depends on
+       who the file is for.
+
+       Compression costs a little start-up time and roughly halves the
+       self-contained file. Not trimming: Avalonia finds its own types
+       through reflection, and a trimmed build of it fails by throwing
+       at the window rather than by failing to build, which is the
+       worst way for this to go wrong. -->
+  <PropertyGroup>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+
+    <!-- The symbols go inside the assembly instead of sitting beside
+         it, so a published folder is the one file and nothing else. -->
+    <DebugType>embedded</DebugType>
+
+    <!-- Avalonia ships its messages in a dozen languages and this
+         program is in one. Without this they arrive as a satellite
+         assembly per language, in a subfolder each, which is a good
+         part of what makes the output look like a lot of files. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- No bitness and no runtime identifier.
+
+       This used to pin itself to x86 and win-x86, because the engine
+       was 32-bit on Windows and an adapter can offer a different mode
+       list to a 32-bit caller than to a 64-bit one: the stored mode is
+       an index into that list, so the program had to ask as the engine
+       would. The engine runs as 64-bit now, and the default build is
+       the same bitness as the machine it is built on, which is the
+       engine's. Pinning it to x86 would now be the thing that made the
+       two disagree.
+
+       Nothing here is Windows-only either. The window is Avalonia, the
+       Direct3D backend is plain P/Invoke that is only ever called on
+       Windows, and the OpenGL backend asks SDL, the system or the
+       kernel. So there is no condition on the operating system and no
+       second property group: one build, both platforms. -->
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.10" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.10" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.10" />
+    <!-- Avalonia's X11 backend brings this in, and the version it asks
+         for carries GHSA-xrw6-gwf8-vvr9. Named here only to raise it
+         to the patched 0.21.x; nothing in this program calls it, and
+         on Windows it is never loaded. Remove it once Avalonia itself
+         asks for 0.21.3 or later. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+  </ItemGroup>
+
+</Project>

@@ -127,13 +127,21 @@ void BAS_binsert(unsigned int key, int val, BASStruct* bas)
             }
             else
             {
-                memcpy(&sgpst_Prev[2], &sgpst_Prev[1], sizeof(BASKeyValStruct) * (((int)&currKeyValPtr[-1] + sizeof(BASKeyValStruct) * originalActElemNum - (int)sgpst_Prev) >> 3));
+                /* How many elements from the one after sgpst_Prev to
+                   the last one in use. This one makes room and so
+                   writes one element further up than it reads, which
+                   is why its count is one more than the delete's
+                   below. */
+                memmove(&sgpst_Prev[2], &sgpst_Prev[1],
+                        sizeof(BASKeyValStruct)
+                            * (size_t)(&currKeyValPtr[originalActElemNum - 1]
+                                       - sgpst_Prev));
                 currKeyValPtr = sgpst_Prev + 1;
             }
         }
         else
         {
-            memcpy(&currKeyValPtr[1], currKeyValPtr, sizeof(BASKeyValStruct) * originalActElemNum);
+            memmove(&currKeyValPtr[1], currKeyValPtr, sizeof(BASKeyValStruct) * originalActElemNum);
         }
     }
     else
@@ -161,14 +169,21 @@ void BAS_bdelete(int key, BASStruct* bas)
             {
                 if (sgpst_Prev != &keyValPtr[actElemNum - 2])
                 {
-                    memcpy(&sgpst_Prev[1], &sgpst_Prev[2], sizeof(BASKeyValStruct) * (((int)&keyValPtr[-1] + sizeof(BASKeyValStruct) * actElemNum - (int)sgpst_Prev) >> 3));
+                    /* The elements above the one being deleted, which
+                       is one fewer than the distance to the last
+                       element: the last element moves down into the
+                       slot before it and nothing is read past it. */
+                    memmove(&sgpst_Prev[1], &sgpst_Prev[2],
+                            sizeof(BASKeyValStruct)
+                                * (size_t)(&keyValPtr[actElemNum - 2]
+                                           - sgpst_Prev));
                     --bas->actElemNum;
                     return;
                 }
             }
             else
             {
-                memcpy(keyValPtr, &keyValPtr[1], sizeof(BASKeyValStruct) * actElemNum - 8);
+                memmove(keyValPtr, &keyValPtr[1], sizeof(BASKeyValStruct) * actElemNum - 8);
             }
             --bas->actElemNum;
         }
@@ -194,49 +209,56 @@ void BAS_bdeletegetval(int key, BASStruct* bas, int* val)
             {
                 if (sgpst_Prev != &keyValPtr[actElemNum - 2])
                 {
-                    memcpy(&sgpst_Prev[1], &sgpst_Prev[2], sizeof(BASKeyValStruct) * (((int)&keyValPtr[-1] + sizeof(BASKeyValStruct) * actElemNum - (int)sgpst_Prev) >> 3));
+                    /* The elements above the one being deleted, which
+                       is one fewer than the distance to the last
+                       element: the last element moves down into the
+                       slot before it and nothing is read past it. */
+                    memmove(&sgpst_Prev[1], &sgpst_Prev[2],
+                            sizeof(BASKeyValStruct)
+                                * (size_t)(&keyValPtr[actElemNum - 2]
+                                           - sgpst_Prev));
                     --bas->actElemNum;
                     return;
                 }
             }
             else
             {
-                memcpy(keyValPtr, &keyValPtr[1], sizeof(BASKeyValStruct) * actElemNum - sizeof(BASKeyValStruct));
+                memmove(keyValPtr, &keyValPtr[1], sizeof(BASKeyValStruct) * actElemNum - sizeof(BASKeyValStruct));
             }
             --bas->actElemNum;
         }
     }
 }
 
-void BAS_binit(BASStruct* a1, int elemNum)
+void BAS_binit(BASStruct* bas, int elemNum)
 {
-    a1->keyValPtr = 0;
-    a1->actElemNum = 0;
-    a1->maxElemNum = elemNum;
-    a1->elemNumToAddWhenFull = elemNum;
+    bas->keyValPtr = 0;
+    bas->actElemNum = 0;
+    bas->maxElemNum = elemNum;
+    bas->elemNumToAddWhenFull = elemNum;
     if (elemNum)
-        a1->keyValPtr = (BASKeyValStruct*)MEM_p_Alloc(sizeof(BASKeyValStruct) * elemNum);
+        bas->keyValPtr = (BASKeyValStruct*)MEM_p_Alloc(sizeof(BASKeyValStruct) * elemNum);
 }
 
-void BAS_bfree(BASStruct* a1)
+void BAS_bfree(BASStruct* bas)
 {
-    if (a1->keyValPtr)
-        MEM_Free(a1->keyValPtr);
-    a1->keyValPtr = NULL;
-    a1->maxElemNum = 0;
-    a1->actElemNum = 0;
+    if (bas->keyValPtr)
+        MEM_Free(bas->keyValPtr);
+    bas->keyValPtr = NULL;
+    bas->maxElemNum = 0;
+    bas->actElemNum = 0;
 }
 
-int BAS_barray_callback(const void* a1, const void* a2)
+int BAS_barray_callback(const void* left, const void* right)
 {
-    if (*(int *)a2 <= *(int *)a1)
-        return *(int*)a2 < *(int*)a1;
+    if (*(int *)right <= *(int *)left)
+        return *(int*)right < *(int*)left;
     else
         return -1;
 }
 
-void BAS_bsort(BASStruct* a1)
+void BAS_bsort(BASStruct* bas)
 {
-    qsort((void *)a1->keyValPtr, a1->actElemNum, sizeof(BASKeyValStruct), BAS_barray_callback);
+    qsort((void *)bas->keyValPtr, bas->actElemNum, sizeof(BASKeyValStruct), BAS_barray_callback);
 }
 

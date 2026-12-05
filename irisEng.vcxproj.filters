@@ -1,6 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="FreeType">
+      <UniqueIdentifier>{8f1d5c0a-1b2e-4d7a-9c3f-0e5a7b6d4c21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="zlib">
+      <UniqueIdentifier>{3c7a9e14-5d62-4b08-8f31-6a2b4c9d7e05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libpng">
+      <UniqueIdentifier>{9b4e2f73-08ac-4d15-b6e2-51c3a8f0d492}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
     <Filter Include="Source Files">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;def;odl;idl;hpj;bat;asm;asmx</Extensions>
@@ -43,20 +54,11 @@
     <Filter Include="Source Files\graphicsobjects">
       <UniqueIdentifier>{7f4d0d1f-57cc-43fb-8c0a-6d06bd85c322}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\ai\ai_bge">
-      <UniqueIdentifier>{6e35f6cd-d149-4c65-8922-336ca2174d46}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files\ai\ai_bge">
-      <UniqueIdentifier>{e5a79314-a91b-479a-aa2b-87162a320ab4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\win">
+    <Filter Include="Source Files\platform">
       <UniqueIdentifier>{1c31368a-05ce-42e3-a10b-48af148bccff}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\win">
+    <Filter Include="Header Files\platform">
       <UniqueIdentifier>{c0197d3c-c1ce-4b7d-89e7-40b8ad6edc01}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files\win\eax">
-      <UniqueIdentifier>{0a098c31-f1cb-43e9-baa1-77b318fac9e5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -81,13 +83,16 @@
     <ClCompile Include="dbg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="depthblur.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="bigfiles.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="textures.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="minilzo\minilzo.c">
+    <ClCompile Include="thirdparty\minilzo\minilzo.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="sound.c">
@@ -162,6 +167,105 @@
     <ClCompile Include="photo.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="renderers.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="settings.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="font.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fog.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cinebands.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aecolor.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aeframe.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="datapath.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fileio.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="debugkeys.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="flatlayer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="projection.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="geovertex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="geosprite.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rasterstate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="matrixmath.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\d3dtex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\glload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\glshader.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\glrender.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftsystem.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftinit.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftdebug.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftbase.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftbitmap.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftglyph.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftmm.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\truetype\truetype.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\sfnt\sfnt.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\smooth\smooth.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\autofit\autofit.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\psnames\psnames.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\gzip\ftgzip.c">
+      <Filter>FreeType</Filter>
+    </ClCompile>
     <ClCompile Include="inputoutput.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -174,142 +278,175 @@
     <ClCompile Include="water.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcapimin.c">
+    <ClCompile Include="watermesh.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="waterreflect.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aefade.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aehue.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aemaster.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aemotion.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="aftereffects\aezoom2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="perfbars.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\perfdisplay.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pngsave.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="watersmooth.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="thirdparty\jpeg-6b\jcapimin.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcapistd.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcapistd.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jccoefct.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jccoefct.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jccolor.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jccolor.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcdctmgr.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcdctmgr.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jchuff.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jchuff.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcphuff.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcphuff.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcprepct.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcprepct.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jctrans.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jctrans.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcsample.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcsample.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdapimin.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdapimin.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdapistd.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdapistd.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdatadst.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdatadst.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdatasrc.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdatasrc.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdcoefct.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdcoefct.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdcolor.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdcolor.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jddctmgr.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jddctmgr.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdhuff.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdhuff.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdinput.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdinput.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdmainct.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdmainct.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdmarker.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdmarker.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdmaster.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdmaster.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdmerge.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdmerge.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdphuff.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdphuff.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdpostct.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdpostct.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdsample.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdsample.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jdtrans.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jdtrans.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jerror.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jerror.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jfdctflt.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jfdctflt.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jfdctfst.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jfdctfst.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jidctint.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jidctint.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jidctred.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jidctred.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jmemmgr.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jmemmgr.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jquant1.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jquant1.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jquant2.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jquant2.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jutils.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jutils.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcomapi.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcomapi.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jfdctint.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jfdctint.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcmarker.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcmarker.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcparam.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcparam.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcinit.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcinit.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcmaster.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcmaster.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jidctflt.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jidctflt.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jidctfst.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jidctfst.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jcmainct.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jcmainct.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
-    <ClCompile Include="jpeg-6b\jmemjade.c">
+    <ClCompile Include="thirdparty\jpeg-6b\jmemjade.c">
       <Filter>Source Files\jpeg-6b</Filter>
     </ClCompile>
     <ClCompile Include="gfx.c">
@@ -415,6 +552,9 @@
       <Filter>Source Files\modifiers</Filter>
     </ClCompile>
     <ClCompile Include="materialanddraw.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="materialuv.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="lights.c">
@@ -597,452 +737,110 @@
     <ClCompile Include="ai\ai_miscfunctions.c">
       <Filter>Source Files\ai</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_charlie.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\d3drender.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_crochax.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\d3daftereffects.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_depanneuse.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\d3drow.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_gamemploi.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\d3dsun.c">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_jeteparle.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\d3dvideo.c">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_luciole.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\inputbackend.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_ratbleu.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\sndbackend.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_spectre.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\syscompat.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vaisseau_hyllis.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="platform\adpcm.c">
+      <Filter>Source Files\platform</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vendeur.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\adler32.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_wafwaf.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\compress.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_aircraft.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\crc32.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_aircraft_ventouse.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\deflate.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_camera.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\infback.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_combat.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\inffast.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_companion.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\inflate.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_detectors.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\inftrees.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_distrib_crunsh.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\trees.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_es_au_sol.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\uncompr.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\zlib\zutil.c">
+      <Filter>zlib</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_board_panel.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\png.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_carte.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngerror.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_hyllis_manager.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngget.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_managers.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngmem.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_mapmanager.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngpread.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_helper_text.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngread.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_hovercraft_shoot.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngrio.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_indice_avancement_jeu.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngrtran.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lights.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngrutil.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lipsync_auto.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngset.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_mirror.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngtrans.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_misc.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngwio.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_monstroplante.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngwrite.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_object_floatingobj.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngwtran.c">
+      <Filter>libpng</Filter>
     </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_objects.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_perle.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_porte.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sally.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_arrose.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_pas_poussiere.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sound.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_switch.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compliedscripts_actor_mouette.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_e3.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_main_logo.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_manager.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_disapear2.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_xmen.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_secundo_et_la_facture.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_photo.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_letters.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_flashtexture.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_changecolor.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_cacheobject.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="win\wingdi.c">
-      <Filter>Source Files\win</Filter>
-    </ClCompile>
-    <ClCompile Include="win\wingdi_aftereffects.c">
-      <Filter>Source Files\win</Filter>
-    </ClCompile>
-    <ClCompile Include="win\wininputoutput.c">
-      <Filter>Source Files\win</Filter>
-    </ClCompile>
-    <ClCompile Include="win\winsound.c">
-      <Filter>Source Files\win</Filter>
-    </ClCompile>
-    <ClCompile Include="win\adpcm.c">
-      <Filter>Source Files\win</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_armoire.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_indice_jeu_local.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lecteur_code.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_porte_armoire.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_sfndelay.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_phare.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_musique_jour_nuit_zone.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_mobile.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_random_track_player.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_grillon_cigales.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_mdf_periode.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_musicfight.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_mdf_bvfrontiere.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_domz_sansue.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_onde_de_choc.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_plouf.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_pod_de_reparation.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_bison_fute.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_cv_aircraft.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_laser.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_pompier.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_porte_anti_domz.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_hyllis_meteor.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_eclaire.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_monstroplante_death.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_jauge_ennemi.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sally_tetechercheuses.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_fragments.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_projectile.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_object_scalator.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_gao_shaker.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ascenseur_nazh.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_section_alpha_transport.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_afx_manager.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_redflash.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_enterprise.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_nrj_pure.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_dead_if_invisible.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ent_shoot_simple.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ent_shoot_follower.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ent_missile.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_caisse_man_missile.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_garde_barriere_entrepot.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_goutte_o.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_raskass.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_twin_ion_engine.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_dogfight_manager.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_fun_baleine.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_jumping_snake.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_hyllis_meteor_manager.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_pilot_wing_ring.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vaisseau_transport_militaire.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_bouee_anti_aircraft.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_garde_barriere_mine.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_torpille.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_tir_blok_hyllis.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_dca.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vaisseau_hyllis_flic.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_flic_tir.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_es_ciel.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_des_tourelle_laser.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_garde_anti_vaiseeau.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_ticpoil.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_etoile_filante.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_videoplayer.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_bv_active_desactive.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_zone_ordre_vala.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snap_on_actor.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_activateur.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_activateur_avec_sf.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_mdf_sf.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_capawatch_randomplay.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_action_reaction.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_get_object_on_ground.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lecteur_carte.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_barrique.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_generateur_lanceur.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_objet_genere.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_disapear.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_smoke.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_flash.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_activator_simple.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_info_animaux.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_main_newgame.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_main_menu.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_frisbee.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_dome_hyllis.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_sally_shield.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
-    </ClCompile>
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_loop_vol_freq_capa.c">
-      <Filter>Source Files\ai\ai_bge</Filter>
+    <ClCompile Include="thirdparty\libpng\pngwutil.c">
+      <Filter>libpng</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1070,19 +868,22 @@
     <ClInclude Include="dbg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="depthblur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="bigfiles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="textures.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="minilzo\lzoconf.h">
+    <ClInclude Include="thirdparty\minilzo\lzoconf.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="minilzo\lzodefs.h">
+    <ClInclude Include="thirdparty\minilzo\lzodefs.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="minilzo\minilzo.h">
+    <ClInclude Include="thirdparty\minilzo\minilzo.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="sound.h">
@@ -1160,6 +961,63 @@
     <ClInclude Include="photo.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="renderers.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="settings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="font.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="fog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="cinebands.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aecolor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aeframe.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="datapath.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="fileio.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="debugkeys.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="flatlayer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="projection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="geovertex.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="matrixmath.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\d3dtex.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\glcore.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\glload.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\glshader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\glrender.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="inputoutput.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1169,46 +1027,82 @@
     <ClInclude Include="water.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\cderror.h">
+    <ClInclude Include="watermesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="waterreflect.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aefade.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aehue.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aemaster.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aemotion.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="aftereffects\aezoom2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pngsave.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="version.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="perfbars.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\perfdisplay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="watersmooth.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="thirdparty\jpeg-6b\cderror.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\cdjpeg.h">
+    <ClInclude Include="thirdparty\jpeg-6b\cdjpeg.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jchuff.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jchuff.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jdct.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jdct.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jdhuff.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jdhuff.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jerror.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jerror.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jinclude.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jinclude.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jmemsys.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jmemsys.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jmorecfg.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jmorecfg.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jpegint.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jpegint.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jpeglib.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jpeglib.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jversion.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jversion.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\transupp.h">
+    <ClInclude Include="thirdparty\jpeg-6b\transupp.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
-    <ClInclude Include="jpeg-6b\jconfig.h">
+    <ClInclude Include="thirdparty\jpeg-6b\jconfig.h">
       <Filter>Header Files\jpeg-6b</Filter>
     </ClInclude>
     <ClInclude Include="gfx\gfxcarte.h">
@@ -1466,23 +1360,29 @@
     <ClInclude Include="ai\ai_gfxfunctions.h">
       <Filter>Header Files\ai</Filter>
     </ClInclude>
-    <ClInclude Include="ai\ai_bge\ai_compiledscripts_inc.h">
-      <Filter>Header Files\ai\ai_bge</Filter>
+    <ClInclude Include="platform\adpcm.h">
+      <Filter>Header Files\platform</Filter>
     </ClInclude>
-    <ClInclude Include="win\eax\eax.h">
-      <Filter>Header Files\win\eax</Filter>
+    <ClInclude Include="platform\sndbackend.h">
+      <Filter>Header Files\platform</Filter>
     </ClInclude>
-    <ClInclude Include="win\adpcm.h">
-      <Filter>Header Files\win</Filter>
+    <ClInclude Include="platform\syscompat.h">
+      <Filter>Header Files\platform</Filter>
     </ClInclude>
-    <ClInclude Include="win\winsound.h">
-      <Filter>Header Files\win</Filter>
+    <ClInclude Include="platform\inputbackend.h">
+      <Filter>Header Files\platform</Filter>
     </ClInclude>
-    <ClInclude Include="win\wininputoutput.h">
-      <Filter>Header Files\win</Filter>
+    <ClInclude Include="platform\d3drow.h">
+      <Filter>Header Files\platform</Filter>
     </ClInclude>
-    <ClInclude Include="win\wingdi.h">
-      <Filter>Header Files\win</Filter>
+    <ClInclude Include="platform\d3dsun.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\d3dvideo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\d3drender.h">
+      <Filter>Header Files\platform</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

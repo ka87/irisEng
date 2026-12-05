@@ -1,4 +1,5 @@
 #include "memory.h"
+#include "handle.h"
 #include "bigfiles.h"
 #include "loading.h"
 #include "time.h"
@@ -17,40 +18,40 @@ int AIUnivIsRunning = 1;
 
 int AI_GetIntFromStack()
 {
-    double v1;
+    double rounded;
 
     AI_gul_SizeGlobalStack -= 32;
     if (AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack--].type != 2)
         return *(int32_t*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    v1 = *(float*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] + MATH_gd_magicDoubleForRound;
-    return (int32_t)v1;
+    rounded = *(float*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] + MATH_gd_magicDoubleForRound;
+    return *(int32_t*)&rounded;
 }
 
-int AI_PutIntToStack(int a1)
+int AI_PutIntToStack(int value)
 {
-    tVarStackElem* v2;
-    char* v3;
+    tVarStackElem* elem;
+    char* slot;
 
-    v3 = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    *(int32_t*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] = a1;
+    slot = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
+    *(int32_t*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] = value;
     AI_gul_SizeGlobalStack += 32;
-    v2 = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
-    v2->type = 1;
-    v2->ptr = v3;
+    elem = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
+    elem->type = 1;
+    elem->ptr = slot;
     return ++AI_gul_SizeGlobalVarStack;
 }
 
-int AI_PutFloatToStack(float a1)
+int AI_PutFloatToStack(float value)
 {
-    tVarStackElem* v2;
-    char* v3;
+    tVarStackElem* elem;
+    char* slot;
 
-    v3 = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    *(float*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] = a1;
+    slot = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
+    *(float*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] = value;
     AI_gul_SizeGlobalStack += 32;
-    v2 = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
-    v2->type = 2;
-    v2->ptr = v3;
+    elem = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
+    elem->type = 2;
+    elem->ptr = slot;
     return ++AI_gul_SizeGlobalVarStack;
 }
 
@@ -64,27 +65,51 @@ float AI_GetFloatFromStack()
 
 void AI_PutVecToStack(Vec3* v)
 {
-    tVarStackElem* v1;
-    char* v2;
+    tVarStackElem* elem;
+    char* slot;
 
-    v2 = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
+    slot = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
     *(Vec3*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack] = *v;
     AI_gul_SizeGlobalStack += 32;
-    v1 = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
-    v1->type = 3;
-    v1->ptr = v2;
+    elem = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
+    elem->type = 3;
+    elem->ptr = slot;
     ++AI_gul_SizeGlobalVarStack;
 }
 
 Vec3* AI_GetVecFromStack(Vec3* v)
 {
-    Vec3* v2;
+    Vec3* slot;
 
     AI_gul_SizeGlobalStack -= 32;
     --AI_gul_SizeGlobalVarStack;
-    v2 = (Vec3*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
+    slot = (Vec3*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
     *v = *(Vec3*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    return v2;
+    return slot;
+}
+
+// Unwinds one element and hands back the slot it occupied, for a value
+// the stack keeps inline rather than behind a pointer -- a vector, say.
+// Spelled out by hand at 218 sites across ai/.
+char* AI_PopStackSlot(void)
+{
+    AI_gul_SizeGlobalStack -= 32;
+    --AI_gul_SizeGlobalVarStack;
+    return &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
+}
+
+/* The object counterpart of AI_PutObjectToStack, and the one place a
+   slot's four bytes become an address.
+ *
+ * Everything the value passed through on the way here -- the variable
+ * block it was loaded into, the scratch a keyword copied it to, the
+ * stack slot it was pushed onto -- is four bytes wide and fixed that
+ * way by the file formats, so all of them hold a handle. A C variable
+ * is the first thing wide enough to hold the address itself, and this
+ * is where one is handed to it. */
+void* AI_GetObjectFromStack(void)
+{
+    return HDL_p_Pointer(*(uint32_t*)AI_PopStackSlot());
 }
 
 void AI_GetVarFromStack(void* dest, tVarStackElem* vse)
@@ -95,90 +120,130 @@ void AI_GetVarFromStack(void* dest, tVarStackElem* vse)
     AI_gul_SizeGlobalStack -= 32;
 }
 
-void AI_PutObjectToStack(void* a1, int16_t type)
-{
-    tVarStackElem* v2;
-    char* a2;
+/* A value of this type onto the stack, from wherever it already is in
+   the form a slot holds it: another slot, a scratch buffer, a node's
+   own operand. A reference in any of those is a handle, so nothing is
+   converted here.
 
-    a2 = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    AI_gast_Types[type].funcptr(a1, &AI_gac_GlobalStack[AI_gul_SizeGlobalStack]);
+   AI_PutRefToStack below is the entry point for the other case, where
+   what the caller has is a C variable holding the object's address.
+   The two cannot be one function: both arrive as a void*, and which
+   one it is cannot be told from the pointer. */
+void AI_PutObjectToStack(void* obj, int16_t type)
+{
+    tVarStackElem* elem;
+    char* slot;
+
+    slot = &AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
+    AI_gast_Types[type].funcptr(obj, &AI_gac_GlobalStack[AI_gul_SizeGlobalStack]);
     AI_gul_SizeGlobalStack += 32;
-    v2 = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
-    v2->type = type;
-    v2->ptr = a2;
+    elem = &AI_gast_GlobalVarStruct[AI_gul_SizeGlobalVarStack + 1];
+    elem->type = type;
+    elem->ptr = slot;
     ++AI_gul_SizeGlobalVarStack;
 }
 
-void AI_PopUserStack(void* a1, tVarStackElem* a2)
-{
-    memset(a1, 0, sizeof(uint32_t) * 3);
+/* An object onto the stack from a C variable holding its address: the
+   counterpart of AI_GetObjectFromStack, and the one place an address
+   becomes the four bytes a slot holds.
 
-    a2->type = AI_gast_UserVarStack[--AI_gul_SizeUserVarStack].type;
-    a2->ptr = AI_gast_UserVarStack[AI_gul_SizeUserVarStack].ptr;
-    AI_gast_Types[a2->type].funcptr(a2->ptr, a1);
-    AI_gul_SizeUserStack -= AI_gast_Types[a2->type].dataTypeSize;
+   Only for the reference types, which is every caller it has -- a
+   vector or a message is already in a slot's form wherever it sits,
+   and goes through AI_PutObjectToStack. */
+void AI_PutRefToStack(void* object, int16_t type)
+{
+    uint32_t handle = HDL_ul_Handle(object);
+
+    AI_PutObjectToStack(&handle, type);
 }
 
-char* AI_PushUserStack(void *a1, int16_t a2)
+/* The two values that name a main actor rather than referring to an
+   object, once what holds them is a C variable.
+
+   An object reference is normalised where it is read out of a slot, so
+   by the time one reaches a C variable it should already be the actor
+   it named. This is the belt to that braces: it costs two comparisons
+   and it does not rest on an argument about which paths a value can
+   have taken to get here. */
+void* AI_p_ActorOrObject(void* object)
+{
+    if (object == (void*)(uintptr_t)AI_MAIN_ACTOR_FIRST)
+        return AI_MainActor[0];
+    if (object == (void*)(uintptr_t)AI_MAIN_ACTOR_SECOND)
+        return AI_MainActor[1];
+    return object;
+}
+
+void AI_PopUserStack(void* dest, tVarStackElem* elemOut)
+{
+    memset(dest, 0, sizeof(uint32_t) * 3);
+
+    elemOut->type = AI_gast_UserVarStack[--AI_gul_SizeUserVarStack].type;
+    elemOut->ptr = AI_gast_UserVarStack[AI_gul_SizeUserVarStack].ptr;
+    AI_gast_Types[elemOut->type].funcptr(elemOut->ptr, dest);
+    AI_gul_SizeUserStack -= AI_gast_Types[elemOut->type].dataTypeSize;
+}
+
+char* AI_PushUserStack(void *src, int16_t type)
 {
     char* result;
-    tVarStackElem* v3;
-    char* v4;
+    tVarStackElem* elem;
+    char* slot;
 
-    v4 = &AI_gac_UserStack[AI_gul_SizeUserStack];
-    AI_gast_Types[a2].funcptr(a1, &AI_gac_UserStack[AI_gul_SizeUserStack]);
-    AI_gul_SizeUserStack += AI_gast_Types[a2].dataTypeSize;
-    v3 = &AI_gast_UserVarStack[AI_gul_SizeUserVarStack];
-    v3->type = a2;
-    result = v4;
-    v3->ptr = v4;
+    slot = &AI_gac_UserStack[AI_gul_SizeUserStack];
+    AI_gast_Types[type].funcptr(src, &AI_gac_UserStack[AI_gul_SizeUserStack]);
+    AI_gul_SizeUserStack += AI_gast_Types[type].dataTypeSize;
+    elem = &AI_gast_UserVarStack[AI_gul_SizeUserVarStack];
+    elem->type = type;
+    result = slot;
+    elem->ptr = slot;
     ++AI_gul_SizeUserVarStack;
     return result;
 }
 
 int AI2C_PopInt()
 {
-    int v0;
-    int a1[13];
-    tVarStackElem a2;
+    int asInt;
+    int buf[13];
+    tVarStackElem elem;
 
-    AI_PopUserStack(a1, &a2);
-    if (a2.type != 2)
-        return a1[0];
-    v0 = (int32_t)*(float*)a1;
-    return v0;
+    AI_PopUserStack(buf, &elem);
+    if (elem.type != 2)
+        return buf[0];
+    asInt = (int32_t)*(float*)buf;
+    return asInt;
 }
 
 float AI2C_PopFloat()
 {
-    float v2[13];
-    tVarStackElem a2;
+    float buf[13];
+    tVarStackElem elem;
 
-    AI_PopUserStack(v2, &a2);
-    if (a2.type != 1)
-        return v2[0];
-    return (float)*((int32_t*)(&v2[0]));
+    AI_PopUserStack(buf, &elem);
+    if (elem.type != 1)
+        return buf[0];
+    return (float)*((int32_t*)(&buf[0]));
 }
 
 struct sGameObjectMain* AI2C_PopGameObject()
 {
-    tGameObjectMain* a1[13];
-    tVarStackElem a2;
+    tGameObjectMain* buf[13];
+    tVarStackElem elem;
 
-    AI_PopUserStack(a1, &a2);
-    return a1[0];
+    AI_PopUserStack(buf, &elem);
+    return buf[0];
 }
 
 Vec3* AI2C_PopVector(Vec3* v)
 {
-    char* v2;
-    int v3[13];
+    char* slot;
+    int buf[13];
     tVarStackElem vse;
 
-    AI_PopUserStack(v3, &vse);
-    v2 = vse.ptr;
+    AI_PopUserStack(buf, &vse);
+    slot = vse.ptr;
     *v = *(Vec3*)vse.ptr;
-    return (Vec3*)v2;
+    return (Vec3*)slot;
 }
 
 void AI2C_PushInt(int i)
@@ -196,19 +261,19 @@ char* AI2C_PushVector(Vec3* v)
     return AI_PushUserStack(v, 3);
 }
 
-char* AI2C_PushGameObject(struct sGameObjectMain* a1)
+char* AI2C_PushGameObject(struct sGameObjectMain* gao)
 {
-    return AI_PushUserStack(&a1, AI_gaw_EnumLink[40]);// ai_evalType_GetGao
+    return AI_PushUserStack(&gao, AI_gaw_EnumLink[40]);// ai_evalType_GetGao
 }
 
-void AI2C_AddVector(Vec3* dest, Vec3* v1, Vec3* v2)
+void AI2C_AddVector(Vec3* dest, Vec3* src1, Vec3* src2)
 {
-    MATH_VecAddVec(dest, v1, v2);
+    MATH_VecAddVec(dest, src1, src2);
 }
 
-void AI2C_SubstractVector(Vec3* dest, Vec3* v1, Vec3* v2)
+void AI2C_SubstractVector(Vec3* dest, Vec3* src1, Vec3* src2)
 {
-    MATH_SubstractVec(dest, v1, v2);
+    MATH_SubstractVec(dest, src1, src2);
 }
 
 void AI2C_AssignVector(Vec3* dest, Vec3* src)
@@ -230,9 +295,9 @@ void AI2C_MultiplyVectorWithScalar(Vec3* dest, Vec3* src, float scalar)
     dest->z = src->z * scalar;
 }
 
-float AI2C_DotProductVector(Vec3* v1, Vec3* v2)
+float AI2C_DotProductVector(Vec3* vec1, Vec3* vec2)
 {
-    return v2->z * v1->z + v2->y * v1->y + v1->x * v2->x;
+    return vec2->z * vec1->z + vec2->y * vec1->y + vec1->x * vec2->x;
 }
 
 float AI2C_VectorLen(Vec3* v)
@@ -249,30 +314,30 @@ struct sGameObjectMain* AI2C_GetMainActor(void* actorIDOrGao)
 {
     if (!actorIDOrGao)
         return NULL;
-    if ((uint32_t)actorIDOrGao <= 2)
-        actorIDOrGao = AI_MainActor[(uint32_t)actorIDOrGao - 1];
+    if ((uintptr_t)actorIDOrGao <= 2)
+        actorIDOrGao = AI_MainActor[(uintptr_t)actorIDOrGao - 1];
     return actorIDOrGao;
 }
 
-char* AI_EvalVarArray_C(int a1, char* a2, int num)
+char* AI_EvalVarArray_C(int type, char* data, int num)
 {
-    return &a2[AI_gast_Types[a1].dataTypeSize * num + 4];
+    return &data[AI_gast_Types[type].dataTypeSize * num + 4];
 }
 
-char* AI_EvalVarArray2_C(int a1, char* a2, int a3, int a4)
+char* AI_EvalVarArray2_C(int type, char* data, int i, int j)
 {
-    return &a2[(a3 + *((int32_t*)a2 + 1) * a4) * AI_gast_Types[a1].dataTypeSize + 8];
+    return &data[(i + *((int32_t*)data + 1) * j) * AI_gast_Types[type].dataTypeSize + 8];
 }
 
-char* AI_EvalVarArray_C2(char* a1, int a2)
+char* AI_EvalVarArray_C2(char* data, int idx)
 {
-    return &a1[AI_gast_Types[2].dataTypeSize * a2 + 4];
+    return &data[AI_gast_Types[2].dataTypeSize * idx + 4];
 }
 
-char* AI_EvalVarArray3_C(int a1, char* a2, int a3, int a4, int a5)
+char* AI_EvalVarArray3_C(int type, char* data, int i, int j, int k)
 {
-    return &a2[(*((int32_t*)a2 + 2) * *((int32_t*)a2 + 1) * a5 + a3 + *((int32_t*)a2 + 2) * a4)
-        * AI_gast_Types[a1].dataTypeSize + 12];
+    return &data[(*((int32_t*)data + 2) * *((int32_t*)data + 1) * k + i + *((int32_t*)data + 2) * j)
+        * AI_gast_Types[type].dataTypeSize + 12];
 }
 
 void AI_EvalVar(tVarStackElem* vse)
@@ -287,74 +352,74 @@ void AI_EvalVar(tVarStackElem* vse)
     ++AI_gul_SizeGlobalVarStack;
 }
 
-void AI_EvalVarArray(tAINode* aiNode, char* a2)
+void AI_EvalVarArray(tAINode* aiNode, char* data)
 {
     int dest[13];
-    tVarStackElem a2a;
+    tVarStackElem elem;
 
-    AI_GetVarFromStack(dest, &a2a);
-    a2a.type = aiNode->val2;
-    a2a.ptr = AI_EvalVarArray_C(a2a.type, a2, dest[0]);
-    AI_EvalVar(&a2a);
+    AI_GetVarFromStack(dest, &elem);
+    elem.type = aiNode->val2;
+    elem.ptr = AI_EvalVarArray_C(elem.type, data, dest[0]);
+    AI_EvalVar(&elem);
 }
 
-void AI_EvalVarArray2(tAINode* aiNode, char* a2)
+void AI_EvalVarArray2(tAINode* aiNode, char* data)
 {
     int dest[13];
-    tVarStackElem v3;
-    int v4[13];
-    tVarStackElem a2a;
+    tVarStackElem elemJ;
+    int idxJ[13];
+    tVarStackElem elem;
 
-    AI_GetVarFromStack(dest, &a2a);
-    AI_GetVarFromStack(v4, &v3);
-    a2a.type = aiNode->val2;
-    a2a.ptr = AI_EvalVarArray2_C(a2a.type, a2, dest[0], v4[0]);
-    AI_EvalVar(&a2a);
+    AI_GetVarFromStack(dest, &elem);
+    AI_GetVarFromStack(idxJ, &elemJ);
+    elem.type = aiNode->val2;
+    elem.ptr = AI_EvalVarArray2_C(elem.type, data, dest[0], idxJ[0]);
+    AI_EvalVar(&elem);
 }
 
-void AI_EvalVarArray3(tAINode* aiNode, char* a2)
+void AI_EvalVarArray3(tAINode* aiNode, char* data)
 {
-    tVarStackElem v2;
+    tVarStackElem elemK;
     int dest[13];
-    tVarStackElem v4;
-    int v5[13];
-    int v6[13];
-    tVarStackElem a2a;
+    tVarStackElem elemJ;
+    int idxJ[13];
+    int idxK[13];
+    tVarStackElem elem;
 
-    AI_GetVarFromStack(dest, &a2a);
-    AI_GetVarFromStack(v5, &v4);
-    AI_GetVarFromStack(v6, &v2);
-    a2a.type = aiNode->val2;
-    a2a.ptr = AI_EvalVarArray3_C(a2a.type, a2, dest[0], v5[0], v6[0]);
-    AI_EvalVar(&a2a);
+    AI_GetVarFromStack(dest, &elem);
+    AI_GetVarFromStack(idxJ, &elemJ);
+    AI_GetVarFromStack(idxK, &elemK);
+    elem.type = aiNode->val2;
+    elem.ptr = AI_EvalVarArray3_C(elem.type, data, dest[0], idxJ[0], idxK[0]);
+    AI_EvalVar(&elem);
 }
 
-void AI_InitVarArray(tAINode* aiNode, char* a2)
+void AI_InitVarArray(tAINode* aiNode, char* data)
 {
     int dest[13];
-    tVarStackElem a2a;
+    tVarStackElem elem;
     int i;
-    int v5;
-    char* v6;
+    int count;
+    char* out;
 
-    AI_GetVarFromStack(dest, &a2a);
-    v5 = dest[0];
-    v6 = a2;
-    for (i = 0; i < v5; ++i)
+    AI_GetVarFromStack(dest, &elem);
+    count = dest[0];
+    out = data;
+    for (i = 0; i < count; ++i)
     {
-        AI_GetVarFromStack(dest, &a2a);
-        *(int32_t*)&v6[4 * i] = dest[0];
+        AI_GetVarFromStack(dest, &elem);
+        *(int32_t*)&out[4 * i] = dest[0];
     }
 }
 
-char* AI_EvalVarArray_C3(char* a1, int a2)
+char* AI_EvalVarArray_C3(char* data, int idx)
 {
-    return &a1[AI_gast_Types[3].dataTypeSize * a2 + 4];
+    return &data[AI_gast_Types[3].dataTypeSize * idx + 4];
 }
 
-char* AI_EvalVarArray_C7(char* a1, int a2)
+char* AI_EvalVarArray_C7(char* data, int idx)
 {
-    return &a1[AI_gast_Types[7].dataTypeSize * a2 + 4];
+    return &data[AI_gast_Types[7].dataTypeSize * idx + 4];
 }
 
 void AI_Reset()
@@ -379,20 +444,20 @@ void AI_ReinitInstance(tAI* ai)
     unsigned int arrayDimensionNum;
     unsigned int variableArrayCount;
     int varOffset;
-    byte* ivData;
+    uint8_t* ivData;
 
     if (!ai || !ai->model) return;
 
     if (WOR_gst_Universe.univAIInstance != ai)
     {
-        ai->start = 0;
-        ai->end = 5;
+        ai->trackLast = 0;
+        ai->trackFirst = 5;
         for (i = 0; i < 5; i++)
         {
-            if (ai->model->vars->callBacks[i] && i < ai->end)
-                ai->end = i;
-            if (ai->model->vars->callBacks[i] && i > ai->start)
-                ai->start = i;
+            if (ai->model->vars->callBacks[i] && i < ai->trackFirst)
+                ai->trackFirst = i;
+            if (ai->model->vars->callBacks[i] && i > ai->trackLast)
+                ai->trackLast = i;
             if (ai->model->vars)
                 ai->instanceCallBacks[i] = ai->model->vars->callBacks[i];
             else
@@ -449,9 +514,38 @@ void AI_ReinitUniverse()
     AI_ReinitInstance(WOR_gst_Universe.univAIInstance);
 }
 
-BOOL AI_SpecialWParam(char a1)
+BOOL AI_SpecialWParam(char w)
 {
-    return a1 == 24;
+    return w == 24;
+}
+
+/* Give back the handles AI_ResolveAllFctRef took for a function's
+   string constants.
+ *
+ * It took one per node that holds a string, and the layer answers with
+ * the same handle for the same address, so this is one release per
+ * address. Without it a world reloaded enough times would run the
+ * index space down, since the block lands somewhere new each time.
+ *
+ * The walk has to use the remapped ids: the resolve rewrites every
+ * node's category and val2 through AI_gaw_EnumLink as it goes, which
+ * is why the read side compares against AI_gaw_EnumLink[38] rather
+ * than 38. The terminator keeps its own category, because the resolve
+ * stops when it sees it rather than rewriting it. */
+static void AI_ReleaseStringConsts(tAIFunction* func)
+{
+    tAINode* node;
+
+    if (!func->nodes || !func->localStringConstsData)
+        return;
+    /* bit 2 of the first node is what the resolve sets when it has run;
+       a function that never resolved took no handles. */
+    if ((func->nodes->flags & 0x4) == 0)
+        return;
+    for (node = func->nodes; node->category != 31; ++node)
+        if (node->category == (char)AI_gaw_EnumLink[1]
+            && node->val2 == AI_gaw_EnumLink[38])
+            HDL_Release(HDL_p_Pointer((uint32_t)node->val));
 }
 
 unsigned int AI_ul_RealResolveOneRef(int type, unsigned int key)
@@ -516,7 +610,16 @@ void AI_ResolveAllFctRef(tAIModel* aiModel)
                         if (currNode->category == 1)
                         {
                             if (currNode->val2 == 38)
-                                currNode->val += (int)aiModel->funcs[i]->localStringConstsData;
+                                // val is an offset into the function's
+                                // string constants and has four bytes
+                                // to hold the result, which an address
+                                // does not fit. A handle does, and the
+                                // read side already resolves one:
+                                // AI_GetStringFromStack takes this
+                                // word through HDL_p_Pointer.
+                                currNode->val = (int)HDL_ul_Handle(
+                                    aiModel->funcs[i]->localStringConstsData
+                                    + currNode->val);
                             else
                                 currNode->val = AI_ul_ResolveOneRef(currNode->val2, currNode->val);
                         }
@@ -531,13 +634,13 @@ void AI_ResolveAllFctRef(tAIModel* aiModel)
     }
 }
 
-void AI_ResolveVarRef(void* a1, byte* allVarData, AIVarNameElem* a3, AIVarElem* varElems, unsigned int num, int a6)
+void AI_ResolveVarRef(void* unused, uint8_t* allVarData, AIVarNameElem* varNames, AIVarElem* varElems, unsigned int num, int remapTypes)
 {
     unsigned int i;
     signed int j;
     int16_t varType;
-    byte* varData;
-    byte* actVarData;
+    uint8_t* varData;
+    uint8_t* actVarData;
 
     if (allVarData)
     {
@@ -545,7 +648,7 @@ void AI_ResolveVarRef(void* a1, byte* allVarData, AIVarNameElem* a3, AIVarElem* 
         {
             varData = &allVarData[varElems[i].varOffset];
             varType = varElems[i].variableType;
-            if (!a6)
+            if (!remapTypes)
                 varType = AI_gast_Types[varType].funcid;
             if (AI_b_IsARef(varType))
             {
@@ -553,7 +656,7 @@ void AI_ResolveVarRef(void* a1, byte* allVarData, AIVarNameElem* a3, AIVarElem* 
                 for (j = 0; j < (signed int)(varElems[i].variableArrayCount & 0x3fffffff); j++)
                     *(int32_t*)&actVarData[4 * j] = AI_ul_ResolveOneRef(varType, *(int32_t*)&actVarData[4 * j]);
             }
-            if (a6)
+            if (remapTypes)
                 varElems[i].variableType = AI_gaw_EnumLink[varElems[i].variableType];
         }
     }
@@ -590,7 +693,7 @@ void AI_ResolveCarDecHiHiEditor(tAI* ai)
         {
 
             for (j = 0; j < ai->varsInstance->varNum; j++) {
-                if (!_stricmp(ai->model->vars->varNames[i].varName, ai->varsInstance->varNames[j].varName)) break;
+                if (!strcasecmp(ai->model->vars->varNames[i].varName, ai->varsInstance->varNames[j].varName)) break;
             }
 
             if (j != ai->varsInstance->varNum)
@@ -632,7 +735,7 @@ void AI_FreeVarDes(tAIVars* aiVars)
 {
     if (aiVars)
     {
-        LOA_DeleteAddress((int)aiVars);
+        LOA_DeleteAddress(HDL_ul_Handle(aiVars));
         if (aiVars->varData)
             MEM_Free(aiVars->varData);
         if (aiVars->variables)
@@ -655,9 +758,9 @@ void AI_InstanceAfterLoading(tAI* ai)
         if (ai->model->vars)
         {
             if (ai->model->vars->varFullSizeToAlloc)
-                ai->instanceVarDataCurrent = (byte*)MEM_p_Alloc(ai->model->vars->varFullSizeToAlloc);
+                ai->instanceVarDataCurrent = (uint8_t*)MEM_p_Alloc(ai->model->vars->varFullSizeToAlloc);
             if (ai->model->vars->varFullSizeToAlloc)
-                ai->instanceVarDataInitial = (byte*)MEM_p_Alloc(ai->model->vars->varFullSizeToAlloc);
+                ai->instanceVarDataInitial = (uint8_t*)MEM_p_Alloc(ai->model->vars->varFullSizeToAlloc);
             if (ai->varsInstance)
             {
                 AI_ResolveCarDecHiHiEditor(ai);
@@ -693,9 +796,14 @@ tAINode* AI_pst_RunFunction(tAIFunction* funcPtr, tAINode** jumpNode, int stackD
     AI_gppst_CurrentJumpNode = jumpNode;
     AI_gpst_CurrentFunction = funcPtr;
     if (AI_CompiledAIEnabled && funcPtr->funcPtr)
-        return (tAINode*)funcPtr->funcPtr();
+        /* A compiled function answers with a small number in the node
+           channel rather than a node -- the loop below separates the
+           two with `>= 7`, and the keywords return 0, 1, 2, 4 and 6 the
+           same way. So this widens a marker and does not carry an
+           address, and saying so is what stops it reading as one. */
+        return (tAINode*)(uintptr_t)funcPtr->funcPtr();
     AI_gul_SizeLocalStack += stackDecrease;
-    for (i = *jumpNode; (unsigned int)i >= 7 && i->category != 31; i = AI_gast_Categs[i->category].funcptr(i))
+    for (i = *jumpNode; (uintptr_t)i >= 7 && i->category != 31; i = AI_gast_Categs[i->category].funcptr(i))
         AI_gppst_CurrentJumpNode = jumpNode;
     AI_gul_SizeLocalStack -= stackDecrease;
     return i;
@@ -705,7 +813,7 @@ void AI_RunNode(tAINode* aiNode)
 {
     if (!aiNode->val && AI_gast_Categs[aiNode[1].category].funcid == 2 /*AI_EvalCateg_Keyword*/ && AI_gast_Keywords[aiNode[1].val2].funcid == 2054 /*AI_EvalKeyword_Ultra*/)
         aiNode += 2; // skip ultra set
-    while ((unsigned int)aiNode > 7 && aiNode->category != 31)
+    while ((uintptr_t)aiNode > 7 && aiNode->category != 31)
         aiNode = AI_gast_Categs[aiNode->category].funcptr(aiNode);
 }
 
@@ -727,7 +835,7 @@ int AI_RunInstance(struct sAI* ai)
     AI_gpst_CurrentInstance = ai;
     AI_gi_RunFctLevel = 0;
     
-    for (i = ai->end; i < ai->start + 1; i++)
+    for (i = ai->trackFirst; i < ai->trackLast + 1; i++)
     {
         AI_gul_SizeGlobalStack = 0;
         AI_gul_SizeGlobalVarStack = 0;
@@ -920,9 +1028,9 @@ void AI_FreeModel(tAIModel* aiModel)
     unsigned int i;
 
     for (i = 0; i < aiModel->funcNum; i++)
-        LOA_DeleteAddress((int)aiModel->funcs[i]);
+        LOA_DeleteAddress(HDL_ul_Handle(aiModel->funcs[i]));
 
-    LOA_DeleteAddress((int)aiModel);
+    LOA_DeleteAddress(HDL_ul_Handle(aiModel));
     AI_FreeVarDes(aiModel->vars);
 
     for (i = 0; i < aiModel->funcNum; i++)
@@ -931,6 +1039,8 @@ void AI_FreeModel(tAIModel* aiModel)
         {
             if (!--aiModel->funcs[i]->usageCount)
             {
+                // before the nodes go, because the handles are in them
+                AI_ReleaseStringConsts(aiModel->funcs[i]);
                 if (aiModel->funcs[i]->nodes)
                     MEM_FreeAlign(aiModel->funcs[i]->nodes);
                 if (aiModel->funcs[i]->localStringConstsData)
@@ -951,7 +1061,7 @@ void AI_FreeInstance(tAI* ai)
     {
         if (!--ai->model->instanceCnt)
             AI_FreeModel(ai->model);
-        LOA_DeleteAddress((int)ai);
+        LOA_DeleteAddress(HDL_ul_Handle(ai));
         if (ai->instanceAICBList)
             MEM_Free(ai->instanceAICBList);
         if (ai->varsInstance)
@@ -980,8 +1090,8 @@ void AI_DuplicateInstance(struct sGameObjectMain* srcGao, struct sGameObjectMain
         
         if (newAI->model->vars->varFullSizeToAlloc)
         {
-            newAI->instanceVarDataCurrent = (byte*)MEM_p_Alloc(newAI->model->vars->varFullSizeToAlloc);
-            newAI->instanceVarDataInitial = (byte*)MEM_p_Alloc(newAI->model->vars->varFullSizeToAlloc);
+            newAI->instanceVarDataCurrent = (uint8_t*)MEM_p_Alloc(newAI->model->vars->varFullSizeToAlloc);
+            newAI->instanceVarDataInitial = (uint8_t*)MEM_p_Alloc(newAI->model->vars->varFullSizeToAlloc);
             if (srcAI->instanceVarDataInitial)
                 memcpy(newAI->instanceVarDataInitial, srcAI->instanceVarDataInitial, newAI->model->vars->varFullSizeToAlloc);
         }
@@ -994,7 +1104,7 @@ void AI_DuplicateInstance(struct sGameObjectMain* srcGao, struct sGameObjectMain
 
             if (newAIVars->varFullSizeToAlloc)
             {
-                newAIVars->varData = (byte*)MEM_p_Alloc(newAIVars->varFullSizeToAlloc);
+                newAIVars->varData = (uint8_t*)MEM_p_Alloc(newAIVars->varFullSizeToAlloc);
                 memcpy(newAIVars->varData, srcAI->varsInstance->varData, newAIVars->varFullSizeToAlloc);
             }
             if (newAIVars->varNum)
@@ -1011,9 +1121,9 @@ void AI_DuplicateInstance(struct sGameObjectMain* srcGao, struct sGameObjectMain
     }
 }
 
-unsigned int AI_ul_RealResolveOneRefObject(unsigned int a1)
+unsigned int AI_ul_RealResolveOneRefObject(unsigned int key)
 {
-    return AI_ul_RealResolveOneRef(40, a1);
+    return AI_ul_RealResolveOneRef(40, key);
 }
 
 unsigned int AI_ul_RealResolveOneRefFunction(unsigned int key)
@@ -1033,6 +1143,96 @@ static void AI_SideloadDone(char* sideData, int speedMode)
     }
 }
 
+/* How much of the chunk is still ahead of the cursor. Zero for a
+   cursor at or past the end, and for a chunk with no data at all. */
+static unsigned int AI_ui_BytesLeft(const char* rawData, int size,
+                                    const char* currOffset)
+{
+    size_t read;
+
+    if (!rawData || size <= 0 || currOffset < rawData)
+        return 0;
+    read = (size_t)(currOffset - rawData);
+    if (read >= (size_t)size)
+        return 0;
+    return (unsigned int)((size_t)size - read);
+}
+
+/* Whether a field a mode-2 read may skip is in the chunk at all. A
+   binarized world read in speed mode does not carry one, so there are
+   no bytes there to measure. */
+static int AI_b_Mode2Present(void)
+{
+    return !(LOA_gb_SpeedMode && BIG_gi_ReadMode == 2);
+}
+
+/* A node block the world records the length of and does not carry,
+   which is a world binarized with the key compiled in and not a damaged
+   one. */
+static tAIFunction* AI_pst_FunctionNotCarried(tAIFunction* func, int key,
+                                              unsigned int nodeSizeSum,
+                                              int size, char* sideData,
+                                              int sideSpeedMode)
+{
+    DBG_OutputDebugString("AI: %08x: no node block, %u claimed (%u nodes)"
+        " in %d%s\n", key, nodeSizeSum,
+        nodeSizeSum / AI_NODE_FILE_BYTES, size,
+        func->funcPtr ? ", has fn" : ", made empty");
+
+    func->stackOffsetNum = 0;
+    func->localStringConstsData = NULL;
+    /* Compiled in: it runs from its own C and is never given a block. */
+    if (!func->funcPtr)
+    {
+        if (!func->nodes)
+            func->nodes = (tAINode*)MEM_p_AllocAligned(AI_NODE_FILE_BYTES, 64);
+        func->nodes[0].val      = 0;
+        func->nodes[0].val2     = 0;
+        func->nodes[0].flags    = 0;
+        func->nodes[0].category = 31;
+    }
+
+    AI_SideloadDone(sideData, sideSpeedMode);
+    return func;
+}
+
+/* A length the chunk cannot honour: name it and leave the behaviour
+   empty, the same repair as the missing end node below. A NULL node
+   block is handed straight to the walk elsewhere, so one that is not
+   compiled in gets a block holding only the terminator. Takes the
+   sideload state so a caller cannot return through here without
+   releasing it. */
+static tAIFunction* AI_pst_FunctionTruncated(tAIFunction* func, int key,
+                                             const char* field,
+                                             unsigned int wanted,
+                                             unsigned int left,
+                                             int size,
+                                             char* sideData,
+                                             int sideSpeedMode)
+{
+    /* Where the chunk came from separates a bad file from a bad record,
+       so the line names it. */
+    DBG_OutputDebugString("AI: %08x: %s %u > %u left of %d, %s%s\n",
+        key, field, wanted, left, size,
+        sideData ? "side" : "world",
+        AI_b_Mode2Present() ? "" : ", fast");
+
+    func->stackOffsetNum = 0;
+    func->localStringConstsData = NULL;
+    if (!func->funcPtr)
+    {
+        if (!func->nodes)
+            func->nodes = (tAINode*)MEM_p_AllocAligned(AI_NODE_FILE_BYTES, 64);
+        func->nodes[0].val      = 0;
+        func->nodes[0].val2     = 0;
+        func->nodes[0].flags    = 0;
+        func->nodes[0].category = 31;
+    }
+
+    AI_SideloadDone(sideData, sideSpeedMode);
+    return func;
+}
+
 tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
 {
     tAINode* currNode;
@@ -1047,7 +1247,7 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
     char* sideData = NULL;
     int sideSize = 0, sideSpeedMode = 0;
 
-    aiFunc = (tAIFunction*)LOA_ul_SearchAddress(offset);
+    aiFunc = (tAIFunction*)LOA_p_FromStored(LOA_ul_SearchAddress(offset));
     if (aiFunc == (tAIFunction*)-1)
     {
         newAiFunc = (tAIFunction*)MEM_p_Alloc(sizeof(tAIFunction));
@@ -1081,7 +1281,12 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
         
         if (size)
         {
-            newAiFunc->stackOffsetNum = LOA_ReadLong(&currOffset, 0, 1);
+            unsigned int left;
+            unsigned int nodeNum;
+
+            /* The behaviour's own C before a byte is read: it runs
+               from that whatever the chunk holds, and the checks below
+               want to know whether there is one. */
             DBG_OutputDebugString("Trying to load function with key: 0x%x\n", currKey);
             /* A key the sideload folder names runs from its nodes,
                whatever the transcription has for it. That is how a
@@ -1104,45 +1309,150 @@ tAIFunction* AI_ul_CallbackLoadFunction(uint32_t offset)
             else {
                 DBG_OutputDebugString("...ok\n", currKey);
             }
+
+            /* Every length below is read out of the chunk, and the
+               original compared none of them with what was left of it,
+               so a chunk that is not this behaviour hands the parse its
+               own figures. Measure each against the bytes that
+               remain. */
+            left = AI_ui_BytesLeft(rawData, size, currOffset);
+            if (left < 2 * sizeof(uint32_t))
+                return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                    "header",
+                    (unsigned int)(2 * sizeof(uint32_t)), left, size,
+                    sideData, sideSpeedMode);
+
+            newAiFunc->stackOffsetNum = LOA_ReadLong(&currOffset, 0, 1);
             nodeSizeSum = LOA_ReadLong(&currOffset, 0, 1);
             newAiFunc->nodes = NULL;
             if (nodeSizeSum)
             {
                 if (!newAiFunc->funcPtr || (!LOA_gb_SpeedMode || BIG_gi_ReadMode != 2))
                 {
+                    nodeNum = nodeSizeSum / AI_NODE_FILE_BYTES;
+
+                    left = AI_ui_BytesLeft(rawData, size, currOffset);
+                    if (nodeSizeSum > left)
+                        return AI_pst_FunctionNotCarried(newAiFunc, currKey,
+                            nodeSizeSum, size, sideData, sideSpeedMode);
+
                     if (!newAiFunc->funcPtr)
-                        newAiFunc->nodes = (tAINode*)MEM_p_AllocAligned(nodeSizeSum, 64);
+                        /* Room for a node even when the length is less
+                           than one, so the terminator below has
+                           somewhere to go. */
+                        newAiFunc->nodes = (tAINode*)MEM_p_AllocAligned(
+                            (nodeNum ? nodeNum : 1) * AI_NODE_FILE_BYTES, 64);
 
                     currNode = newAiFunc->nodes;
-                    for (i = 0; i < (nodeSizeSum / sizeof(tAINode)); i++) // an AINode is 8 bytes long
+                    for (i = 0; i < nodeNum; i++)
                     {
                         if (newAiFunc->funcPtr)
-                            LOA_ReadAINode(&currOffset, 0, 2); 
+                            LOA_ReadAINode(&currOffset, 0, 2);
                         else
                             LOA_ReadAINode(&currOffset, currNode++, 1);
                     }
+
+                    /* The node walk that resolves references ends at a node
+                       whose category is 31 and has nothing else to stop it, so
+                       a block without one is walked until something further up
+                       memory happens to hold 31 -- rewriting a category and a
+                       val2 every eight bytes on the way. A block only reaches
+                       here when the behaviour has no compiled function, and
+                       then its node data may be absent, so check for the end
+                       node and make the function an empty one if it is missing.
+                       An empty function is what a behaviour with no code is. */
+                    if (newAiFunc->nodes)
+                    {
+                        unsigned int n;
+
+                        for (n = 0; n < nodeNum; n++)
+                            if (newAiFunc->nodes[n].category == 31)
+                                break;
+
+                        if (n == nodeNum)
+                        {
+                            DBG_OutputDebugString("AI: %08x has no compiled"
+                                " function and its %u nodes carry no end node;"
+                                " running it as an empty function\n",
+                                currKey, nodeNum);
+
+                            newAiFunc->nodes[0].val      = 0;
+                            newAiFunc->nodes[0].val2     = 0;
+                            newAiFunc->nodes[0].flags    = 0;
+                            newAiFunc->nodes[0].category = 31;
+                        }
+                    }
                 }
+            }
+            /* Only when the field is in the record; where it is not,
+               the read below answers nought and advances nothing, so
+               the length check cannot misfire either. */
+            if (AI_b_Mode2Present())
+            {
+                left = AI_ui_BytesLeft(rawData, size, currOffset);
+                if (left < sizeof(uint32_t))
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "extra len",
+                        (unsigned int)sizeof(uint32_t), left, size,
+                        sideData, sideSpeedMode);
             }
             extraAiNodeSizeSum = LOA_ReadLong(&currOffset, 0, 2);
             if (extraAiNodeSizeSum)
             {
-                for (i = 0; i < (extraAiNodeSizeSum / sizeof(tAINode)); i++)
+                left = AI_ui_BytesLeft(rawData, size, currOffset);
+                if (extraAiNodeSizeSum > left)
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "extra block", extraAiNodeSizeSum, left, size,
+                        sideData, sideSpeedMode);
+
+                for (i = 0; i < (extraAiNodeSizeSum / AI_NODE_FILE_BYTES); i++)
                 {
                     LOA_ReadAINode(&currOffset, 0, 2);
                 }
             }
+            left = AI_ui_BytesLeft(rawData, size, currOffset);
+            if (left < sizeof(uint32_t))
+                return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                    "str len", (unsigned int)sizeof(uint32_t),
+                    left, size, sideData, sideSpeedMode);
+
             binarizedLocalDataSize = LOA_ReadLong(&currOffset, 0, 1);
             newAiFunc->localStringConstsData = NULL;
             if (binarizedLocalDataSize)
             {
+                left = AI_ui_BytesLeft(rawData, size, currOffset);
+                if (binarizedLocalDataSize < 0
+                    || (unsigned int)binarizedLocalDataSize > left)
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "str block", (unsigned int)binarizedLocalDataSize,
+                        left, size, sideData, sideSpeedMode);
+
                 newAiFunc->localStringConstsData = (char*)MEM_p_Alloc(binarizedLocalDataSize);
                 LOA_ReadString(&currOffset, (char*)newAiFunc->localStringConstsData, binarizedLocalDataSize, 1);
             }
-            if (!LOA_gb_SpeedMode && currOffset != &rawData[size])
+            /* The original tested the cursor against the end for
+               inequality, which also passes past it; the question is
+               whether anything is left. Speed mode being off is what
+               lets this block run, and that is the stronger of the two
+               conditions a mode-2 read skips on, so every read in here
+               advances. */
+            left = AI_ui_BytesLeft(rawData, size, currOffset);
+            if (!LOA_gb_SpeedMode && left)
             {
+                if (left < sizeof(uint32_t))
+                    return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                        "local len", (unsigned int)sizeof(uint32_t),
+                        left, size, sideData, sideSpeedMode);
+
                 localDataNodeNum = LOA_ReadLong(&currOffset, 0, 2);
                 if (localDataNodeNum)
                 {
+                    left = AI_ui_BytesLeft(rawData, size, currOffset);
+                    if (localDataNodeNum > left)
+                        return AI_pst_FunctionTruncated(newAiFunc, currKey,
+                            "locals", localDataNodeNum, left, size,
+                            sideData, sideSpeedMode);
+
                     for (i = 0; i < localDataNodeNum / sizeof(tAILocal); i++)
                         LOA_ReadAILocal(&currOffset, 0, 2);
                 }
@@ -1257,12 +1567,12 @@ tAIVars* AI_ul_CallbackLoadVars(uint32_t offset)
             {
                 if (varUnkData[i].i1)
                 {
-                    len = strlen(currReadPtr) + 1;
+                    len = (unsigned int)(strlen(currReadPtr) + 1);
                     LOA_ReadString(&currReadPtr, 0, len, 2);
                 }
                 if (varUnkData[i].i2)
                 {
-                    len = strlen(currReadPtr) + 1;
+                    len = (unsigned int)(strlen(currReadPtr) + 1);
                     LOA_ReadString(&currReadPtr, 0, len, 2);
                 }
             }
@@ -1278,7 +1588,7 @@ tAIVars* AI_ul_CallbackLoadVars(uint32_t offset)
     if (variableDefaultValueSizeSum)
     {
         currVarDataPtr = (char*)MEM_p_Alloc(variableDefaultValueSizeSum);
-        aiVars->varData = (byte*)currVarDataPtr;
+        aiVars->varData = (uint8_t*)currVarDataPtr;
         
         LOA_ul_FileTypeSize_35 += variableDefaultValueSizeSum;
 
@@ -1319,8 +1629,8 @@ tAIVars* AI_ul_CallbackLoadVars(uint32_t offset)
                     for (j = 0; j < arrayElemNum; j++)
                     {
                         msg = (tMessage*)currVarDataPtr;
-                        msg->gao = (tGameObjectMain*)LOA_ReadLong(&currReadPtr, 0, 1);
-                        msg->gao2 = (tGameObjectMain*)LOA_ReadLong(&currReadPtr, 0, 1);
+                        LOA_ReadLong(&currReadPtr, &msg->gao, 1);
+                        LOA_ReadLong(&currReadPtr, &msg->gao2, 1);
                         LOA_ReadVector(&currReadPtr, &msg->v1, 1);
                         LOA_ReadVector(&currReadPtr, &msg->v2, 1);
                         msg->f2 = LOA_ReadFloat(&currReadPtr, 0, 1);
@@ -1328,7 +1638,7 @@ tAIVars* AI_ul_CallbackLoadVars(uint32_t offset)
                         msg->Int1 = LOA_ReadLong(&currReadPtr, 0, 1);
                         msg->Int2 = LOA_ReadLong(&currReadPtr, 0, 1);
                         msg->msgID = LOA_ReadLong(&currReadPtr, 0, 1);
-                        currVarDataPtr += sizeof(tMessage);
+                        currVarDataPtr += MSG_FILE_BYTES;
                     }
                     break;
                 case 44:
@@ -1349,7 +1659,7 @@ tAIVars* AI_ul_CallbackLoadVars(uint32_t offset)
     {
         funcKey = LOA_ReadLong(&currReadPtr, 0, 1);
         if (funcKey)
-            LOA_MakeFileRef(funcKey, &aiVars->callBacks[i], AI_ul_CallbackLoadFunction, 1);
+            LOA_MakeFileRef(funcKey, &aiVars->callBacks[i], (void* (*)(uint32_t))AI_ul_CallbackLoadFunction, 1);
     }
 
     aiVars->instanceFuncNum = 0;
@@ -1369,7 +1679,7 @@ tAIVars* AI_ul_CallbackLoadVars(uint32_t offset)
             {
                 funcKey = LOA_ReadLong(&currReadPtr, 0, 1);
                 if (funcKey)
-                    LOA_MakeFileRef(funcKey, &aiVars->instanceFuncs[i], AI_ul_CallbackLoadFunction, 1);
+                    LOA_MakeFileRef(funcKey, &aiVars->instanceFuncs[i], (void* (*)(uint32_t))AI_ul_CallbackLoadFunction, 1);
                 else
                     aiVars->instanceFuncs[i] = NULL;
             }
@@ -1390,12 +1700,23 @@ tAIModel* AI_ul_CallbackLoadModel(uint32_t offset)
     unsigned int i;
     int key;
     char* currReadPtr;
+    char* sideData = NULL;
+    int sideSize = 0, sideSpeedMode = 0;
 
     aiModel = (tAIModel*)MEM_p_Alloc(sizeof(tAIModel));
     LOA_ul_FileTypeSize_36 += sizeof(tAIModel);
     
     memset(aiModel, 0, sizeof(tAIModel));
     readPtr = BIG_pc_ReadFileTmp(offset, &size);
+
+    sideData = SIDE_pc_ReadByKey(LOA_ul_GetCurrentKey(), &sideSize);
+    if (sideData)
+    {
+        readPtr = sideData;
+        size = sideSize;
+        sideSpeedMode = LOA_gb_SpeedMode;
+        LOA_gb_SpeedMode = 0;
+    }
     
     currReadPtr = readPtr;
     funcNum = 0;
@@ -1405,7 +1726,7 @@ tAIModel* AI_ul_CallbackLoadModel(uint32_t offset)
         LOA_ReadLong(&currReadPtr, 0, 4);
         LOA_ReadCharArray(&currReadPtr, typeIdentifier, 4, 4);
         typeIdentifier[4] = '\0'; // to be able to use stricmp
-        if (!_stricmp(typeIdentifier, ".ofc"))        
+        if (!strcasecmp(typeIdentifier, ".ofc"))        
             ++funcNum;
     }
     
@@ -1413,8 +1734,14 @@ tAIModel* AI_ul_CallbackLoadModel(uint32_t offset)
     
     if (funcNum)
     {
-        aiModel->funcs = (tAIFunction**)MEM_p_Alloc(4 * funcNum);
-        LOA_ul_FileTypeSize_36 += 4 * funcNum;
+        aiModel->funcs = (tAIFunction**)MEM_p_Alloc(
+                    sizeof(*aiModel->funcs) * funcNum);
+        /* Host pointers, so the total follows the allocation. Nothing
+           of this array is read: the file holds eight-byte key and
+           type records, the .ofc ones get a slot, and LOA_MakeFileRef
+           writes a resolved pointer into each. The 4 is what a pointer
+           measured when the figure was written. */
+        LOA_ul_FileTypeSize_36 += IRIS_SIZEOF(tAIFunction*, 4) * funcNum;
     }
     
     aiModel->funcNum = funcNum;
@@ -1428,16 +1755,22 @@ tAIModel* AI_ul_CallbackLoadModel(uint32_t offset)
         if (key)
         {
             typeIdentifier[4] = '\0';
-            if (!_stricmp(typeIdentifier, ".ova"))
+            if (!strcasecmp(typeIdentifier, ".ova"))
             {
-                LOA_MakeFileRef(key, &(aiModel->vars), AI_ul_CallbackLoadVars, 1);
+                LOA_MakeFileRef(key, &(aiModel->vars), (void* (*)(uint32_t))AI_ul_CallbackLoadVars, 1);
             }
-            else if (!_stricmp(typeIdentifier, ".ofc"))
+            else if (!strcasecmp(typeIdentifier, ".ofc"))
             {
-                LOA_MakeFileRef(key, &(aiModel->funcs[idx++]), AI_ul_CallbackLoadFunction, 1);
+                /* 1 | 8: every reference is counted, including the ones the
+                   loader already has in its cache, because AI_FreeModel
+                   releases every entry of this list. Without the 8 a
+                   function shared by two models, or named twice in one,
+                   was freed while still referenced. */
+                LOA_MakeFileRef(key, &(aiModel->funcs[idx++]), (void* (*)(uint32_t))AI_ul_CallbackLoadFunction, 1 | 8);
             }
         }
     }
+    AI_SideloadDone(sideData, sideSpeedMode);
     return aiModel;
 }
 
@@ -1447,6 +1780,8 @@ struct sAI* AI_ul_CallbackLoadInstance(uint32_t offset)
     tAI* aiPtr;
     int size; 
     int key; 
+    char* sideData = NULL;
+    int sideSize = 0, sideSpeedMode = 0;
 
     aiPtr = (tAI*)MEM_p_Alloc(sizeof(tAI));
     LOA_ul_FileTypeSize_36 += sizeof(tAI);
@@ -1455,13 +1790,23 @@ struct sAI* AI_ul_CallbackLoadInstance(uint32_t offset)
 
     readPtr = BIG_pc_ReadFileTmp(offset, &size);
 
+    sideData = SIDE_pc_ReadByKey(LOA_ul_GetCurrentKey(), &sideSize);
+    if (sideData)
+    {
+        readPtr = sideData;
+        size = sideSize;
+        sideSpeedMode = LOA_gb_SpeedMode;
+        LOA_gb_SpeedMode = 0;
+    }
+
     key = LOA_ReadLong(&readPtr, 0, 1);
     if (key && key != -1)
-        LOA_MakeFileRef(key, &(aiPtr->model), AI_ul_CallbackLoadModel, 1);
+        LOA_MakeFileRef(key, &(aiPtr->model), (void* (*)(uint32_t))AI_ul_CallbackLoadModel, 1);
     key = LOA_ReadLong(&readPtr, 0, 1);
     if (key && key != -1)
-        LOA_MakeFileRef(key, &(aiPtr->varsInstance), AI_ul_CallbackLoadVars, 9);
-    
+        LOA_MakeFileRef(key, &(aiPtr->varsInstance), (void* (*)(uint32_t))AI_ul_CallbackLoadVars, 9);
+
+    AI_SideloadDone(sideData, sideSpeedMode);
     return aiPtr;
 }
 
@@ -1489,7 +1834,7 @@ void AI_AllocateSaveBuffer(tAI* aiPtr)
         }
         if (sizeToAlloc)
         {
-            AI_gpc_SaveBuffer = (byte*)MEM_p_Alloc(sizeToAlloc);
+            AI_gpc_SaveBuffer = (uint8_t*)MEM_p_Alloc(sizeToAlloc);
             AI_gi_SaveBufferSize = sizeToAlloc;
         }
     }
@@ -1501,7 +1846,7 @@ struct sAI* AI_pst_LoadInstance(int key)
 
     aiPtr = NULL;
     MEM_gb_EnableTmp = TRUE;
-    LOA_MakeFileRef(key, &aiPtr, AI_ul_CallbackLoadInstance, 1);
+    LOA_MakeFileRef(key, &aiPtr, (void* (*)(uint32_t))AI_ul_CallbackLoadInstance, 1);
     LOA_Resolve();
     MEM_gb_EnableTmp = FALSE;
     if (!aiPtr)
@@ -1549,8 +1894,8 @@ void AI2C_ResolveBuffer(uint32_t* varPtr, void* gaoOrGaoIdxOrAIPtr, int varOffse
         gao = (tGameObjectMain*)gaoOrGaoIdxOrAIPtr;
         if (gaoOrGaoIdxOrAIPtr)
         {
-            if ((unsigned int)gaoOrGaoIdxOrAIPtr <= 2)
-                gao = AI_MainActor[(uint32_t)gaoOrGaoIdxOrAIPtr - 1];
+            if ((uintptr_t)gaoOrGaoIdxOrAIPtr <= 2)
+                gao = AI_MainActor[(uintptr_t)gaoOrGaoIdxOrAIPtr - 1];
         }
         else
         {
@@ -1558,7 +1903,11 @@ void AI2C_ResolveBuffer(uint32_t* varPtr, void* gaoOrGaoIdxOrAIPtr, int varOffse
         }
         aiPtr = gao->extended->AIInstance;
     }
-    *varPtr = (uint32_t)&aiPtr->instanceVarDataCurrent[varOffset];
+    /* The out-param is four bytes and the generated callers declare it,
+       so what goes in it is a handle rather than an address: the same
+       value where pointers already fit, and resolvable instead of
+       truncated where they do not. */
+    *varPtr = HDL_ul_Handle(&aiPtr->instanceVarDataCurrent[varOffset]);
 }
 
 void* AI2C_ResolveBufferPtr(void* gaoOrGaoIdxOrAIPtr)
@@ -1575,8 +1924,8 @@ void* AI2C_ResolveBufferPtr(void* gaoOrGaoIdxOrAIPtr)
         gao = (tGameObjectMain*)gaoOrGaoIdxOrAIPtr;
         if (gaoOrGaoIdxOrAIPtr)
         {
-            if ((unsigned int)gaoOrGaoIdxOrAIPtr <= 2)
-                gao = AI_MainActor[(uint32_t)gaoOrGaoIdxOrAIPtr - 1];
+            if ((uintptr_t)gaoOrGaoIdxOrAIPtr <= 2)
+                gao = AI_MainActor[(uintptr_t)gaoOrGaoIdxOrAIPtr - 1];
         }
         else
         {
@@ -1594,7 +1943,7 @@ void* AI2C_VarGetFromAI(struct sAI* aiPtr, char* name) {
         return NULL;
 
     for (i = 0; i < aiPtr->model->vars->varNum; i++) {
-        if (!_strcmpi(aiPtr->model->vars->varNames[i].varName, name)) {
+        if (!strcasecmp(aiPtr->model->vars->varNames[i].varName, name)) {
             return (void*)&aiPtr->instanceVarDataCurrent[aiPtr->model->vars->variables[i].varOffset];
         }
     }
@@ -1609,7 +1958,7 @@ void* AI2C_VarArrayGetFromAI(struct sAI* aiPtr, char* name, int idx) {
         return NULL;
 
     for (i = 0; i < aiPtr->model->vars->varNum; i++) {
-        if (!_strcmpi(aiPtr->model->vars->varNames[i].varName, name)) {
+        if (!strcasecmp(aiPtr->model->vars->varNames[i].varName, name)) {
             return (void*)AI_EvalVarArray_C(aiPtr->model->vars->variables[i].variableType, &aiPtr->instanceVarDataCurrent[aiPtr->model->vars->variables[i].varOffset], idx);
         }
     }
@@ -1624,7 +1973,7 @@ void* AI2C_VarArrayC3GetFromAI(struct sAI* aiPtr, char* name, int idx) {
         return NULL;
 
     for (i = 0; i < aiPtr->model->vars->varNum; i++) {
-        if (!_strcmpi(aiPtr->model->vars->varNames[i].varName, name)) {
+        if (!strcasecmp(aiPtr->model->vars->varNames[i].varName, name)) {
             return (void*)AI_EvalVarArray_C3(&aiPtr->instanceVarDataCurrent[aiPtr->model->vars->variables[i].varOffset], idx);
         }
     }
@@ -1633,24 +1982,23 @@ void* AI2C_VarArrayC3GetFromAI(struct sAI* aiPtr, char* name, int idx) {
     return NULL;
 }
 
-struct sGameObjectMain* AI2C_CheckActorGao(struct sGameObjectMain* gao) { // TODO:FIXME UA mint AI_EvalType_GetGAO
-    if (gao)
-    {
-        if ((unsigned int)gao <= 2)
-            return AI_MainActor[(uint32_t)gao - 1];
-    }
-    return gao;
+/* The compiled-script path's spelling of the same rule, kept so that
+   there is one copy of it rather than two. */
+struct sGameObjectMain* AI2C_CheckActorGao(struct sGameObjectMain* gao) {
+    return (struct sGameObjectMain*)AI_p_ActorOrObject(gao);
 }
 
 struct sGameObjectMain* AI2C_GaoGetFromAI(struct sAI* aiPtr, char* name) {
-    tGameObjectMain* ret = *(tGameObjectMain**)AI2C_VarGetFromAI(aiPtr, name);
+    /* An object variable is a four-byte reference slot, so the slot is
+       one word and not a pointer: the two values that name a main
+       actor are answered as that actor, and anything else is resolved.
+       Reading the slot as a pointer took the next four bytes of the
+       variable block with it. */
+    uint32_t stored = *(uint32_t*)AI2C_VarGetFromAI(aiPtr, name);
 
-    if (ret)
-    {
-        if ((unsigned int)ret <= 2)
-            return AI_MainActor[(uint32_t)ret - 1];
-    }
-    return ret;
+    if (stored && stored <= 2)
+        return AI_MainActor[stored - 1];
+    return (tGameObjectMain*)HDL_p_Pointer(stored);
 }
 
 void AI2C_IntSetFromAI(struct sAI* aiPtr, char* name, int val) {
@@ -1666,11 +2014,18 @@ void AI2C_VecSetFromAI(struct sAI* aiPtr, char* name, Vec3* val) {
 }
 
 void AI2C_GaoSetFromAI(struct sAI* aiPtr, char* name, struct sGameObjectMain* val) {
-    *(tGameObjectMain**)AI2C_VarGetFromAI(aiPtr, name) = val;
+    /* Four bytes, so a handle and not the address. */
+    *(uint32_t*)AI2C_VarGetFromAI(aiPtr, name) = HDL_ul_Handle(val);
 }
 
 void AI2C_TextGetSetFromAI(struct sAI* aiPtr, char* name, struct sTextGet* val) {
-    *(tTextGet**)AI2C_VarGetFromAI(aiPtr, name) = val;
+    /* A text variable's slot holds a tTextGet, not a pointer to one:
+       the type declares eight bytes and the struct is two four-byte
+       fields. So the value is copied in, as AI2C_VecSetFromAI copies a
+       vector -- storing the argument's address here was wrong at every
+       width, and wrote four bytes past the slot where pointers are
+       eight. */
+    *(tTextGet*)AI2C_VarGetFromAI(aiPtr, name) = *val;
 }
 
 void AI2C_IntArraySetFromAI(struct sAI* aiPtr, char* name, int idx, int val) {
@@ -1693,8 +2048,8 @@ struct sAI* AI2C_GetAIModelFromGao(void* gaoOrGaoIdxOrAIPtr) {
         gao = (tGameObjectMain*)gaoOrGaoIdxOrAIPtr;
         if (gaoOrGaoIdxOrAIPtr)
         {
-            if ((unsigned int)gaoOrGaoIdxOrAIPtr <= 2)
-                gao = AI_MainActor[(uint32_t)gaoOrGaoIdxOrAIPtr - 1];
+            if ((uintptr_t)gaoOrGaoIdxOrAIPtr <= 2)
+                gao = AI_MainActor[(uintptr_t)gaoOrGaoIdxOrAIPtr - 1];
         }
         else
         {
@@ -1720,8 +2075,8 @@ void AI2C_ResolveBufferByName(uint32_t* varPtr, void* gaoOrGaoIdxOrAIPtr, char* 
         gao = (tGameObjectMain*)gaoOrGaoIdxOrAIPtr;
         if (gaoOrGaoIdxOrAIPtr)
         {
-            if ((unsigned int)gaoOrGaoIdxOrAIPtr <= 2)
-                gao = AI_MainActor[(uint32_t)gaoOrGaoIdxOrAIPtr - 1];
+            if ((uintptr_t)gaoOrGaoIdxOrAIPtr <= 2)
+                gao = AI_MainActor[(uintptr_t)gaoOrGaoIdxOrAIPtr - 1];
         }
         else
         {
@@ -1734,8 +2089,11 @@ void AI2C_ResolveBufferByName(uint32_t* varPtr, void* gaoOrGaoIdxOrAIPtr, char* 
         return;
 
     for (i = 0; i < aiPtr->model->vars->varNum; i++) {
-        if (!_strcmpi(aiPtr->model->vars->varNames[i].varName, name)) {
-            *varPtr = (uint32_t)&aiPtr->instanceVarDataCurrent[aiPtr->model->vars->variables[i].varOffset];
+        if (!strcasecmp(aiPtr->model->vars->varNames[i].varName, name)) {
+            /* A handle, as in AI2C_ResolveBuffer above. */
+            *varPtr = HDL_ul_Handle(
+                &aiPtr->instanceVarDataCurrent[
+                    aiPtr->model->vars->variables[i].varOffset]);
             return;
         }
     }
@@ -1752,11 +2110,11 @@ BOOL AI2C_VecEqNull(Vec3* v)
     return fabs(v->z) == 0.0f;
 }
 
-BOOL AI2C_DistOfTwoPointsIsZero(Vec3* v1, Vec3* v2)
+BOOL AI2C_DistOfTwoPointsIsZero(Vec3* p1, Vec3* p2)
 {
     Vec3 dest;
 
-    MATH_SubstractVec(&dest, v1, v2);
+    MATH_SubstractVec(&dest, p1, p2);
 
     if (fabs(dest.x) != 0.0f)
         return FALSE;

@@ -1,26 +1,6 @@
 #pragma once
-#include <d3d9.h>
 #include "../gameobject.h"
 #include "../gfx.h"
-
-typedef struct sGfxSunD3DSpecificDataInner
-{
-    IDirect3DSurface9* d3dppSurface;
-    int bitMask;
-    float alphaThreshold;
-} tGfxSunD3DSpecificDataInner;
-
-typedef struct sGfxSunD3DSpecificData
-{
-    int ptrElemSize;
-    int maxElemNum;
-    tGfxSunD3DSpecificDataInner* currPtrInner;
-    tGfxSunD3DSpecificDataInner* firstPtrInner;
-    tGfxSunD3DSpecificDataInner* ptr;
-    tGfxSunD3DSpecificDataInner elems[3];
-    IDirect3DTexture9* d3dTexture;
-    IDirect3DSurface9* d3dRenderTarget;
-} tGfxSunD3DSpecificData;
 
 typedef struct sGfxSunDataInner
 {
@@ -30,9 +10,9 @@ typedef struct sGfxSunDataInner
     float i4;
     float i5;
     float colorFactor;
-    byte colorID;
-    byte colorID2;
-    byte _gap[2];
+    uint8_t colorID;
+    uint8_t colorID2;
+    uint8_t _gap[2];
 } tGfxSunDataInner;
 
 typedef struct sGfxSunData
@@ -52,36 +32,33 @@ typedef struct sGfxSunData
     float multiplier;
     float i16;
     float i17;
-    byte gap1[4];
+    uint8_t gap1[4];
     int num;
     int color;
     int flags;
-    byte b1;
-    byte b2;
+    uint8_t b1;
+    uint8_t b2;
     tGfxSunDataInner elems[32];
-    byte gap2[2688];
+    uint8_t gap2[2688];
     float rayLums[8];
     int alphaThresholdFlags;
     Vec3 v2;
-    tGfxSunD3DSpecificData d3dStuff;
+    /* The renderer's own state for this sun's occlusion test: it
+       made it, it owns it, and nothing here looks inside. */
+    void* sampler;
 } tGfxSunData;
 
-typedef struct sD3dStrectRectUnkStruct
-{
-    int x;
-    int y;
-} tD3dStrectRectUnkStruct;
-
-typedef struct sD3dStrectRectUnkStructFloats
+/* One of the ring of offsets the occlusion test looks at, around the
+   sun and scaled by its multiplier. */
+typedef struct sGfxSunRingOffset
 {
     float x;
     float y;
-} tD3dStrectRectUnkStructFloats;
+} tGfxSunRingOffset;
 
-int gSunEffectOnOffArray[16];
 int sunUnkCnt;
 
-struct sGfxSunData* GFX_Sun_Create();
-void GFX_Sun_Destroy(struct sGfxSunD3DSpecificData* a1);
-void GFX_Sun_Render(struct sGfxSunData* a1);
-void GFX_Sun_Seti(struct sGfxSunData* a1, int a2);
+struct sGfxSunData* GFX_Sun_Create(void);
+void GFX_Sun_Destroy(struct sGfxSunData* sun);
+void GFX_Sun_Render(struct sGfxSunData* sun);
+void GFX_Sun_Seti(struct sGfxSunData* sun, int id);

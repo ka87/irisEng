@@ -4,14 +4,14 @@
 
 typedef struct sSpgSpriteMapperStruct
 {
-    byte b1;
-    byte b2;
-    byte b3;
-    byte b4;
-    byte b5;
-    byte b6;
-    byte b7;
-    byte b8;
+    uint8_t b1;
+    uint8_t b2;
+    uint8_t b3;
+    uint8_t b4;
+    uint8_t b5;
+    uint8_t b6;
+    uint8_t b7;
+    uint8_t b8;
 } tSpgSpriteMapperStruct;
 
 typedef struct sSpgUnkStruct
@@ -26,7 +26,10 @@ typedef struct sSpgUnkStruct
 typedef struct sSpgMdfStruct
 {
     int i1;
-    int material;
+    // the material to draw the sprites with, which nothing in this
+    // engine sets: the loader writes the not-set marker and the apply
+    // normalises that to none, so the override is never taken
+    struct sGEOMAT* material;
     float globalSize;
     float globalRatio;
     float extraction;
@@ -48,8 +51,8 @@ float SPG_gs_SpecialFogNear;
 float SPG_gs_SpecialFogFar;
 short SPG_FIndx;
 
-void SPG_Modifier_Unapply(tModifier* a1, tGEOGRO* a2);
-void SPG_Modifier_Create(struct sGameObjectMain* a1, struct sModifier* a2, void* a3);
-void SPG_Modifier_Destroy(tModifier* a1);
-int SPG_ul_Modifier_Load(struct sModifier* arg0, char* a2);
-void SPG_Modifier_Apply(tModifier* a1, tGEOGRO* a2);
+void SPG_Modifier_Unapply(tModifier* mdf, tGEOGRO* geogro);
+void SPG_Modifier_Create(struct sGameObjectMain* gao, struct sModifier* mdf, void* modifierDataToBeSet);
+void SPG_Modifier_Destroy(tModifier* mdf);
+int SPG_ul_Modifier_Load(struct sModifier* mdf, char* readptr);
+void SPG_Modifier_Apply(tModifier* mdf, tGEOGRO* geogro);

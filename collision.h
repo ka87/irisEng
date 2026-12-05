@@ -1,5 +1,9 @@
 #pragma once
 #include "common.h"
+#include "aiobjref.h"
+
+struct sGameObjectCollMain;
+struct tableDescStruct;
 
 typedef struct sColCylinder
 {
@@ -24,40 +28,40 @@ typedef struct sColBox
 
 typedef struct sColInstanceElem
 {
-    byte colFlags;
-    byte elemType;
-    byte unk1;
-    byte design;
+    uint8_t colFlags;
+    uint8_t elemType;
+    uint8_t unk1;
+    uint8_t design;
     void *elemShapePtr;
 } tColInstanceElem;
 
 typedef struct sColInstSet
 {
-    byte instElemNum;
-    byte unk1;
+    uint8_t instElemNum;
+    uint8_t unk1;
     int16_t instanceNum;
     struct sColInstanceElem* colInstElems;
-    byte* zoneIDs;
+    uint8_t* zoneIDs;
     int unk2;
 } tColInstSet;
 
 typedef struct sColInstance
 {
     struct sColInstSet* colSet;
-    byte zoneNum;
-    byte sharedZoneNum;
-    byte instElemNum;
-    byte priority;
+    uint8_t zoneNum;
+    uint8_t sharedZoneNum;
+    uint8_t instElemNum;
+    uint8_t priority;
     struct sColInstanceElem** selectedInstElemPtrs;
     struct sColInstanceElem* colInstElems;
     uint16_t activationFlags;
     uint16_t instElemBitmask;
     int16_t crossable;
     int16_t flag;
-    byte minLod;
-    byte maxLod;
-    byte unk1;
-    byte backface;
+    uint8_t minLod;
+    uint8_t maxLod;
+    uint8_t unk1;
+    uint8_t backface;
     int wallPush;
     Mtx4x4* mtx;
     Vec3 backFaceVec;
@@ -68,8 +72,8 @@ typedef struct sCobGameMaterialElems
     int flags;
     float slide;
     float rebound;
-    byte sound;
-    byte b2; // read but unused
+    uint8_t sound;
+    uint8_t b2; // read but unused
     int16_t id;
 } tCobGameMaterialElems;
 
@@ -83,8 +87,8 @@ typedef struct sCobGameMaterial
 
 typedef struct sColCollisionObject
 {
-    byte objectType;
-    byte flags;
+    uint8_t objectType;
+    uint8_t flags;
     int16_t usageCount;
     struct sCobGameMaterial* gameMaterial;
     void *objectPtrByType;
@@ -92,10 +96,10 @@ typedef struct sColCollisionObject
 
 typedef struct sColMap
 {
-    byte colObjectID;
+    uint8_t colObjectID;
     uint8_t activation;
-    byte b3; // read but unused
-    byte b4; // read but unused
+    uint8_t b3; // read but unused
+    uint8_t b4; // read but unused
     struct sColCollisionObject** collisionObjectPtr;
 } tColMap;
 
@@ -112,9 +116,9 @@ typedef struct sCobMeshTriangleElem
 typedef struct sCobMeshChunkElem
 {
     uint16_t elemNum;
-    byte designVal;
+    uint8_t designVal;
     int16_t flags;
-    byte _pad[2];
+    uint8_t _pad[2];
     int gameMaterialElemID;
     struct sCobMeshTriangleElem* triangleElems;
 } tCobMeshChunkElem;
@@ -183,7 +187,7 @@ typedef struct sRecordElem
     int flags;
     int triangleChunkElemID;
     int16_t triangleChunkID;
-    byte designVal;
+    uint8_t designVal;
 } tRecordElem;
 
 typedef struct sColGlobal
@@ -205,15 +209,15 @@ typedef struct sColGlobal
     Vec3 moveVec;
     Vec3 moveVecUnit;
     struct sGameObjectMain* colMapGao;
-    byte gap1[12];
+    uint8_t gap1[12];
     struct sColMap* colMap;
     struct sColCollisionObject* collisionObjectPtr;
     struct sCobMeshChunkElem* cobMeshChunkElem;
     struct sCobMeshTriangleElem* cobMeshTriangleElem;
     Mtx4x4* colMapGaoMatrices;
-    byte gap2[12];
+    uint8_t gap2[12];
     Mtx4x4 colMapGaoInvMatrix;
-    byte gap3[8];
+    uint8_t gap3[8];
     Vec3 colMapEdgeNormalVec;
     float wallCosAngle;
     float maxStepSize;
@@ -221,15 +225,15 @@ typedef struct sColGlobal
     Vec3* ptrSetToVec6InZDMZDRGravityNeg;
     int recordCountBackup;
     struct sGameObjectMain* gaosNeededToBeRecomputed[50];
-    byte gaosNeededToBeRecomputedNum;
-    byte gap4[3];
+    uint8_t gaosNeededToBeRecomputedNum;
+    uint8_t gap4[3];
     int firstRecordToRecompute;
     int recomputeNeeded;
-    byte gap5[12];
+    uint8_t gap5[12];
     int COL_gb_SpecialCamera;
     int COL_gb_AfterEngine;
-    byte COL_uc_RecomputingLoop;
-    byte gap6[3];
+    uint8_t COL_uc_RecomputingLoop;
+    uint8_t gap6[3];
 } tColGlobal;
 
 typedef struct sColRayGlobal
@@ -239,7 +243,7 @@ typedef struct sColRayGlobal
     struct sGameObjectMain* colMapGao;
     Vec3* sourcePoint;
     Vec3* direction;
-    byte gap[4];
+    uint8_t gap[4];
     float distance;
     int skipRayCast;
     int skipCrossable;
@@ -262,73 +266,73 @@ int ColMapPoints;
 
 extern int COL_ul_SnP_RefreshType;
 
-void COL_AllocDetectionList(struct sGameObjectMain* a1);
-void COL_FreeDetectionList(struct sGameObjectCollMain* a1);
+void COL_AllocDetectionList(struct sGameObjectMain* gao);
+void COL_FreeDetectionList(struct sGameObjectCollMain* coll);
 BOOL COL_BV_PivotCollide(struct sGameObjectMain* gao1, struct sGameObjectMain* gao2, BOOL reverse);
-void COL_Free(struct sGameObjectMain* a1);
-int COL_AllocColMap(struct sGameObjectMain* a1);
-void COL_FreeColMap(struct sGameObjectCollMain* a1);
-void COL_FreeInstance(struct sGameObjectCollMain* a1);
-void COL_DuplicateInstance(struct sGameObjectMain* a1, struct sGameObjectMain* a2);
-void COL_DuplicateColMap(struct sGameObjectMain* a1, struct sGameObjectMain* a2);
-void COL_ResolveRefs(struct sGameObjectMain* a1);
-void COL_Reinit(struct sGameObjectMain* a1);
-void COL_MainCall(struct sWorld* a1);
-void COL_OneCall(struct sGameObjectMain* a1, int a2);
-BOOL COL_b_BVIn(struct sGameObjectMain* a1, struct sGameObjectMain* a2);
+void COL_Free(struct sGameObjectMain* gao);
+int COL_AllocColMap(struct sGameObjectMain* gao);
+void COL_FreeColMap(struct sGameObjectCollMain* coll);
+void COL_FreeInstance(struct sGameObjectCollMain* coll);
+void COL_DuplicateInstance(struct sGameObjectMain* dest, struct sGameObjectMain* src);
+void COL_DuplicateColMap(struct sGameObjectMain* dest, struct sGameObjectMain* src);
+void COL_ResolveRefs(struct sGameObjectMain* gao);
+void COL_Reinit(struct sGameObjectMain* gao);
+void COL_MainCall(struct sWorld* world);
+void COL_OneCall(struct sGameObjectMain* gao, int firstRecord);
+BOOL COL_b_BVIn(struct sGameObjectMain* outerGao, struct sGameObjectMain* innerGao);
 BOOL COL_b_BVOverlap(struct sGameObjectMain* gao1, struct sGameObjectMain* gao2, BOOL OBBoxOfFirstGao, BOOL OBBoxOfSecondGao, BOOL useSnP);
 void COL_InitModule();
 struct sColInstance* COL_ul_CallBackLoadInstance(uint32_t Offset);
 struct sColMap* COL_ul_CallBackLoadColMap(uint32_t Offset);
-struct sGameObjectMain* COL_RayBV(struct tableDescStruct* a1, Vec3* a2, Vec3* a3, float a4, int a5, int a6, int whatToTest, int a8);
-struct sGameObjectMain* COL_Visual_RayCast(struct sWorld* a1, struct sGameObjectMain* a2, Vec3* a3, Vec3* a4, float a5, int flagMustHave, int flagMustNothave, int whatToTest, int* a9, int a10);
-struct sGameObjectMain* COL_ColMap_RayCast(struct sWorld* a1, struct sGameObjectMain* a2, Vec3* a3, Vec3* a4, float a5, int a6, int a7, int a8, int* a9, int a10, int a11, int a12, int a13, int a14);
-int COL_Report_CollideType(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-void COL_Report_GetNormal(struct sGameObjectMain* a1, struct sWorld* a2, Vec3* a3, int a4);
-struct sGameObjectMain* COL_Report_GetCOBGameObject(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-int COL_GameMaterial_GetFlags(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-float COL_GameMaterial_GetSlide(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-float COL_GameMaterial_GetRebound(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-byte COL_GameMaterial_GetSound(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-void COL_ComputeJumpPoint(struct sGameObjectMain* a1, Vec3* a2, float a3, int a4, int a5);
-int COL_Report_GetZDMGameObjectList(struct sGameObjectMain* a1, struct sWorld* a2, struct sGameObjectMain** a3, Vec3* a4, int a5);
-void COL_RayCompute(Vec3* a1, struct sWorld* a2, struct sGameObjectMain* a3, Vec3* a4, Vec3* a5, int a6, int a7, int a8, int a9, unsigned int* a10);
-struct sGameObjectMain* COL_Report_GetBestWallGOInDirection(struct sGameObjectMain* a1, struct sWorld* a2, Vec3* a3, float a4, int* a5);
-Vec3* COL_Report_GetCollidedPoint(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-Vec3* COL_Report_GMat_GetCollidedPoint(struct sGameObjectMain* a1, struct sWorld* a2, int a3, int* a4);
-int COL_Report_GetAllReportsNormal(struct sGameObjectMain* a1, struct sWorld* a2, Vec3* a3, int a4);
-int COL_VisibleObjectListCreate(struct sWorld* a1, int flagMustHave, int flagMustNothave, int whatToTest, struct sGameObjectMain** a5);
-int COL_Report_GetNumberOfReports(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-void COL_Report_ComputeResultingNormal(struct sGameObjectMain* a1, struct sWorld* a2, int a3, Vec3* a4);
-struct sGameObjectMain* COL_Report_GetBestWallGOInDirectionSpecial(struct sGameObjectMain* a1, struct sWorld* a2, Vec3* a3, float a4, int* a5);
-int16_t COL_GameMaterial_GetID(struct sGameObjectMain* a1, struct sWorld* a2, uint16_t a3);
-int COL_Report_GetNumberOfReportsAndRanks(struct sGameObjectMain* a1, struct sWorld* a2, int a3, unsigned int a4, int* a5);
-int COL_Report_b_ObjectsAreColliding(struct sGameObjectMain* a1, struct sGameObjectMain* a2, struct sWorld* a3);
-struct sGameObjectMain* COL_Visual_RayCast_OneObject(struct sGameObjectMain* a1, Vec3* rayV1, Vec3* rayV2, float rayF1, int flagMustHave, int flagMustNothave, int whatToTest, int* type7, int type1, int a10, int type6);
-int COL_Report_ul_BestReportGet(struct sGameObjectMain* a1, struct sWorld* a2, int a3, int a4);
-BOOL COL_Report_HasGMat(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
-byte COL_GetDesign(struct sGameObjectMain* a1, struct sWorld* a2, int32_t a3);
-BOOL COL_ZDE_ZDECollide(struct sGameObjectMain* a1, uint8_t a2, uint8_t a3, struct sGameObjectMain* a4);
-BOOL COL_ZDE_BVCollide(struct sGameObjectMain* a1, uint8_t a2, struct sGameObjectMain* a3, int a4);
-int COL_ZDE_PivotCollide(struct sGameObjectMain* a1, uint8_t id, struct sGameObjectMain* a3, int direction);
-int COL_ZDE_BVCenterCollide(struct sGameObjectMain* a1, uint8_t a2, struct sGameObjectMain* a3, int a4);
-struct sGameObjectMain* COL_GetFirstObjectInRange(struct sWorld* a1, Vec3* a2, float a3, int a4, int a5, int a6);
-int COL_ListCreate(struct sGameObjectMain* a1, int flagMustHave, int flagMustNothave, int whatToTest, char id, struct sWorld* a6, struct sGameObjectMain** a7, char a3);
-int COL_TriangleCollision(Vec3* a1, Vec3* src, Vec3* a3, Vec3* a4, struct sWorld* a5, int flagMustHave, int flagMustNothave, int whatToTest);
-void COL_SwapToSpecific(struct sGameObjectMain* a1, uint8_t a2);
-int COL_ListCreateDistance(int flagMustHave, int flagMustNothave, int whatToTest, struct sWorld* a4, struct sGameObjectMain** a5, Vec3* a6, float a7, char a8);
-void COL_ZDx_SpecificPosSet(struct sGameObjectMain* a1, uint8_t a2, Vec3* a3);
-void COL_ZDx_SpecificSizeSet(struct sGameObjectMain* a1, uint8_t a2, Vec3* a3);
-float COL_ZDx_SizeGet(struct sGameObjectMain* a1, uint8_t a2);
-void COL_ZDx_PosGet(struct sGameObjectMain* a1, uint8_t a2, Vec3* a3);
-void COL_GeoColMap_PosSet(struct sGameObjectMain* a1, uint8_t a2, Vec3* a3);
-int COL_Report_ul_GMatReportGet(struct sGameObjectMain* a1, struct sWorld* a2, int a3);
+struct sGameObjectMain* COL_RayBV(struct tableDescStruct* table, Vec3* rayOrigin, Vec3* rayDir, float rayDistance, int flagMustHave, int flagMustNothave, int whatToTest, int skipCrossObjects);
+struct sGameObjectMain* COL_Visual_RayCast(struct sWorld* world, struct sGameObjectMain* skipGao, Vec3* source, Vec3* direction, float maxDist, int flagMustHave, int flagMustNothave, int whatToTest, int* ignoreResult, int skipRayCast);
+struct sGameObjectMain* COL_ColMap_RayCast(struct sWorld* world, struct sGameObjectMain* excludeGao, Vec3* rayOrigin, Vec3* rayDir, float rayDistance, int flagMustHave, int flagMustNothave, int whatToTest, int* outClearPath, int skipRayCast, int skipCrossable, int skipCamera, int skipFlagX, int useUserCrossable);
+int COL_Report_CollideType(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+void COL_Report_GetNormal(struct sGameObjectMain* gao, struct sWorld* world, Vec3* outNormal, int reportFilter);
+struct sGameObjectMain* COL_Report_GetCOBGameObject(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+int COL_GameMaterial_GetFlags(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+float COL_GameMaterial_GetSlide(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+float COL_GameMaterial_GetRebound(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+uint8_t COL_GameMaterial_GetSound(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+void COL_ComputeJumpPoint(struct sGameObjectMain* gao, Vec3* outPoint, float margin, int down, int useLastRayHit);
+int COL_Report_GetZDMGameObjectList(struct sGameObjectMain* gao, struct sWorld* world, tAIObjOut* outList, Vec3* direction, int reportFilter);
+void COL_RayCompute(Vec3* offsetOut, struct sWorld* world, struct sGameObjectMain* gao, Vec3* source, Vec3* direction, int flagMustHave, int flagMustNothave, int whatToTest, int skipRayCast, unsigned int* resultFlags);
+struct sGameObjectMain* COL_Report_GetBestWallGOInDirection(struct sGameObjectMain* gao, struct sWorld* world, Vec3* direction, float minCos, int* outRank);
+Vec3* COL_Report_GetCollidedPoint(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+Vec3* COL_Report_GMat_GetCollidedPoint(struct sGameObjectMain* gao, struct sWorld* world, int gameMaterialMask, int* outRank);
+int COL_Report_GetAllReportsNormal(struct sGameObjectMain* gao, struct sWorld* world, Vec3* outNormals, int reportFilter);
+int COL_VisibleObjectListCreate(struct sWorld* world, int flagMustHave, int flagMustNothave, int whatToTest, tAIObjOut* outList);
+int COL_Report_GetNumberOfReports(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+void COL_Report_ComputeResultingNormal(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter, Vec3* outNormal);
+struct sGameObjectMain* COL_Report_GetBestWallGOInDirectionSpecial(struct sGameObjectMain* gao, struct sWorld* world, Vec3* direction, float minCos, int* outRank);
+int16_t COL_GameMaterial_GetID(struct sGameObjectMain* gao, struct sWorld* world, uint16_t reportFilter);
+int COL_Report_GetNumberOfReportsAndRanks(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter, unsigned int maxRanks, int* outRanks);
+int COL_Report_b_ObjectsAreColliding(struct sGameObjectMain* gao1, struct sGameObjectMain* gao2, struct sWorld* world);
+struct sGameObjectMain* COL_Visual_RayCast_OneObject(struct sGameObjectMain* gao, Vec3* rayOrigin, Vec3* rayDir, float rayDistance, int flagMustHave, int flagMustNothave, int whatToTest, int* outClearPath, int skipRayCast, int skipBVTest, int skipTransform);
+int COL_Report_ul_BestReportGet(struct sGameObjectMain* gao, struct sWorld* world, int flagsWanted, int flagsRejected);
+BOOL COL_Report_HasGMat(struct sGameObjectMain* gao, struct sWorld* world, int reportFilter);
+uint8_t COL_GetDesign(struct sGameObjectMain* gao, struct sWorld* world, int32_t reportFilter);
+BOOL COL_ZDE_ZDECollide(struct sGameObjectMain* gao1, uint8_t id1, uint8_t id2, struct sGameObjectMain* gao2);
+BOOL COL_ZDE_BVCollide(struct sGameObjectMain* gao1, uint8_t id, struct sGameObjectMain* gao2, int direction);
+int COL_ZDE_PivotCollide(struct sGameObjectMain* gao1, uint8_t id, struct sGameObjectMain* gao2, int direction);
+int COL_ZDE_BVCenterCollide(struct sGameObjectMain* gao1, uint8_t id, struct sGameObjectMain* gao2, int direction);
+struct sGameObjectMain* COL_GetFirstObjectInRange(struct sWorld* world, Vec3* pos, float range, int flagMustHave, int flagMustNothave, int whatToTest);
+int COL_ListCreate(struct sGameObjectMain* gao, int flagMustHave, int flagMustNothave, int whatToTest, char id, struct sWorld* world, tAIObjOut* outList, char mode);
+int COL_TriangleCollision(Vec3* corner1, Vec3* corner2, Vec3* corner3, Vec3* outPoint, struct sWorld* world, int flagMustHave, int flagMustNothave, int whatToTest);
+void COL_SwapToSpecific(struct sGameObjectMain* gao, uint8_t id);
+int COL_ListCreateDistance(int flagMustHave, int flagMustNothave, int whatToTest, struct sWorld* world, tAIObjOut* outList, Vec3* pos, float range, char maxCount);
+void COL_ZDx_SpecificPosSet(struct sGameObjectMain* gao, uint8_t id, Vec3* pos);
+void COL_ZDx_SpecificSizeSet(struct sGameObjectMain* gao, uint8_t id, Vec3* size);
+float COL_ZDx_SizeGet(struct sGameObjectMain* gao, uint8_t id);
+void COL_ZDx_PosGet(struct sGameObjectMain* gao, uint8_t id, Vec3* outPos);
+void COL_GeoColMap_PosSet(struct sGameObjectMain* gao, uint8_t cobIndex, Vec3* pos);
+int COL_Report_ul_GMatReportGet(struct sGameObjectMain* gao, struct sWorld* world, int gameMaterialMask);
 float col_sqrlen_sub_409560(Vec3* a1, Vec3* a2);
 
-int INT_PointInTriangle(Vec3* a1, Vec3* a2, Vec3* a3, Vec3* a4, Vec3* a5, byte* a6);
-BOOL INT_SphereAABBox(Vec3* a1, float a2, Vec3* a3, Vec3* a4);
+int INT_PointInTriangle(Vec3* point, Vec3* p1, Vec3* p2, Vec3* p3, Vec3* normal, uint8_t* edgeOut);
+BOOL INT_SphereAABBox(Vec3* center, float radius, Vec3* boxMin, Vec3* boxMax);
 
-void COL_OK3_Build(void* aa, int type, int a3);
+void COL_OK3_Build(void* object, int type, int rebuild);
 
-void REC_MainCall(struct sWorld* a1, int a2);
+void REC_MainCall(struct sWorld* world, int firstRecord);
 

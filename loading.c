@@ -4,8 +4,13 @@
 #include "basic_array.h"
 #include "sound.h"
 #include "dbg.h"
+#include "graphicsobjects/gro_common.h"
 #include "textget.h"
 #include "loading.h"
+#include "fileio.h"
+#include "settings.h"
+#include "datapath.h"
+#include "loadstat.h"
 
 int LOA_gb_CompressBin = 1;
 
@@ -73,7 +78,7 @@ int LOA_ReadLong(char** offset, uint32_t* retVal, char readMode)
 uint16_t LOA_ReadShort(char** offset, uint16_t* retVal, char readMode)
 {
     int size;
-    __int16 result;
+    int16_t result;
 
     size = 2;
     result = 0;
@@ -87,7 +92,7 @@ uint16_t LOA_ReadShort(char** offset, uint16_t* retVal, char readMode)
     return result;
 }
 
-float LOA_ReadFloat(char** offset, float* a2, char readMode)
+float LOA_ReadFloat(char** offset, float* out, char readMode)
 {
     float result;
     int size;
@@ -103,8 +108,8 @@ float LOA_ReadFloat(char** offset, float* a2, char readMode)
         size = 4;
     }
     *offset += size;
-    if (a2)
-        *a2 = result;
+    if (out)
+        *out = result;
     return result;
 }
 
@@ -235,7 +240,7 @@ void LOA_ReadAINode(char** offset, tAINode* retVal, int readMode)
     }
     else if ((readMode & 2) == 0 || !LOA_gb_SpeedMode || BIG_gi_ReadMode != 2)
     {
-        *offset += sizeof(tAINode);
+        *offset += AI_NODE_FILE_BYTES;
     }
 }
 
@@ -254,7 +259,7 @@ void LOA_ReadAILocal(char** offset, tAILocal* retVal, int readMode)
     }
 }
 
-void LOA_MakeFileRef(int key, void** retVal, void* (*func)(uint32_t), char flags)
+void LOA_MakeFileRef(int key, void* retVal, void* (*func)(uint32_t), char flags)
 {
     int lastRef;
     loaStackElem* stackElem;
@@ -262,7 +267,7 @@ void LOA_MakeFileRef(int key, void** retVal, void* (*func)(uint32_t), char flags
     if (!key || key == -1)
     {
         if (retVal)
-            *retVal = 0;
+            *(void**)retVal = 0;
     }
     else
     {
@@ -277,28 +282,38 @@ void LOA_MakeFileRef(int key, void** retVal, void* (*func)(uint32_t), char flags
     }
 }
 
-uint8_t LOA_HashPos(uint32_t a1)
+uint8_t LOA_HashPos(uint32_t pos)
 {
-    return (a1 >> 8) + a1;
+    return (pos >> 8) + pos;
 }
 
-int LOA_ul_SearchAddress(int a1)
+int LOA_ul_SearchAddress(int pos)
 {
-    uint8_t hash = LOA_HashPos(a1);
-    return BAS_bsearch(a1, &LOA_gst_Array[hash]);
+    uint8_t hash = LOA_HashPos(pos);
+    return BAS_bsearch(pos, &LOA_gst_Array[hash]);
 }
 
-void LOA_DeleteAddress(int a1)
+/* The parameter is what the store holds against the thing, which is a
+   handle on a build with wide pointers and the address itself where
+   they already fit -- so what a caller passes is HDL_ul_Handle of the
+   thing, not the thing. The name says position and never meant one:
+   the lookup below is the by-value array.
+
+   The handle goes with the entry. A caller asking for an address the
+   store never had made one by asking for its handle, so giving it up
+   here is what keeps that from accumulating. */
+void LOA_DeleteAddress(int pos)
 {
     uint8_t hash;
     uint32_t val = 0;
 
-    BAS_bdeletegetval(a1, &LOA_gst_InvArray, &val);
+    BAS_bdeletegetval(pos, &LOA_gst_InvArray, &val);
     if (val)
     {
         hash = LOA_HashPos(val);
         BAS_bdeletegetval(val, &LOA_gst_Array[hash], &val);
     }
+    HDL_Release(HDL_p_Pointer((uint32_t)pos));
 }
 
 void LOA_AddPosAddress(unsigned int pos, unsigned int address)
@@ -315,17 +330,17 @@ int LOA_ul_GetCurrentKey()
     return LOA_gast_Stack[LOA_gi_CurRef].key;
 }
 
-BOOL LOA_IsSpecial(unsigned int a1)
+BOOL LOA_IsSpecial(unsigned int key)
 {
     if (BIG_gi_ReadMode)
-        return BAS_bsearch(a1, &LOA_gst_SpecialArray) != -1;
+        return BAS_bsearch(key, &LOA_gst_SpecialArray) != -1;
     else
         return FALSE;
 }
 
-void LOA_AddKeyToSpecialArray(int a1)
+void LOA_AddKeyToSpecialArray(int key)
 {
-    BAS_binsert(a1, 1, &LOA_gst_SpecialArray);
+    BAS_binsert(key, 1, &LOA_gst_SpecialArray);
 }
 
 void LOA_KillSpecialArray()
@@ -337,6 +352,7 @@ void LOA_Resolve()
 {
     loaStackElem* currElem;
     int position;
+    int stored;
     void* addr;
     void** retValPtr;
     char tmpStr[100];
@@ -357,15 +373,46 @@ void LOA_Resolve()
         }
         else
         {
-            addr = (void*)LOA_ul_SearchAddress(position);
-            if (addr == (void*)-1)
+            stored = LOA_ul_SearchAddress(position);
+            if (stored == LOA_ADDRESS_NOT_FOUND)
             {
                 addr = (void*)(currElem->funcPtr)(position);
                 if ((currElem->flags & 4) == 0)
                 {
                     if (position)
-                        LOA_AddPosAddress(position, (unsigned int)addr);
+                        LOA_AddPosAddress(position, HDL_ul_Handle(addr));
                 }
+            }
+            else
+            {
+                addr = LOA_p_FromStored(stored);
+                /* Flag 8: the callback counts its own references, so it
+                   is called for a file that is already loaded too. It
+                   finds the address itself and reads nothing. */
+                if ((currElem->flags & 8) != 0)
+                    addr = (void*)(currElem->funcPtr)(position);
+            }
+            /* A graphics object reached through a reference always
+               has an interface, so one without is not the object the
+               reference asked for. Naming the key here is half of it;
+               the other half is whether the address came out of the
+               store or off a fresh load, which is the difference
+               between a stale entry and a broken loader. */
+            if (currElem->funcPtr
+                    == (void* (*)(uint32_t))GEO_ul_Load_ObjectCallback
+                && addr && !((tGroGeneric*)addr)->intf)
+            {
+                char where[160];
+
+                MEM_DescribeBlock(addr, where, sizeof(where));
+                DBG_OutputDebugString(
+                    "gro ref: key %#x at position %#x resolved to %p with no "
+                    "interface -- %s (stored %#x), %s\n",
+                    currElem->key, position, addr,
+                    stored == LOA_ADDRESS_NOT_FOUND
+                        ? "freshly loaded"
+                        : "handed back by the store",
+                    (unsigned int)stored, where);
             }
             retValPtr = currElem->retValPtr;
             if (retValPtr)
@@ -376,12 +423,11 @@ void LOA_Resolve()
     BIG_gb_CanCache = 0;
 }
 
-fpos_t call_fgetpos(FILE* Stream)
+/* Where in the file we are, as a number. fgetpos answers with an
+   opaque token instead, which cannot be turned into one. */
+long long call_fgetpos(FILE* Stream)
 {
-    fpos_t pos;
-
-    fgetpos(Stream, &pos);
-    return pos;
+    return FIO_i64_Tell(Stream);
 }
 
 void LOA_LoadSpecialArray()
@@ -390,9 +436,15 @@ void LOA_LoadSpecialArray()
     unsigned int len;
     unsigned int num;
     int key;
+    char spePath[512];
 
     BAS_binit(&LOA_gst_SpecialArray, 4000);
-    fp = fopen("jade.spe", "rb");
+    /* jade.spe unless engine.ini names another, and beside the
+       executable rather than in the working directory -- it is part
+       of the install like the big file. */
+    if (!DPT_b_ExePath(SET_pc_SpecialArray(), spePath, sizeof(spePath)))
+        return;
+    fp = fopen(spePath, "rb");
     if (fp)
     {
         BIG_fseek(fp, 0, 2);
@@ -403,7 +455,9 @@ void LOA_LoadSpecialArray()
             num = ((len - 1) >> 2) + 1;
             do
             {
-                fread(&key, 4u, 1u, fp);
+                size_t got = fread(&key, 4u, 1u, fp);
+
+                (void)got;
                 LOA_AddKeyToSpecialArray(key);
                 --num;
             } while (num);
@@ -450,7 +504,7 @@ void LOA_AfterLoading()
 void LOA_BeginSpeedMode(int key)
 {
     int binKey;
-    unsigned int v2;
+    unsigned int pos;
 
     if (ENG_PlatformID == 2)
     {
@@ -478,6 +532,7 @@ void LOA_BeginSpeedMode(int key)
     }
     if (!LOA_ul_BinKey && (key == 0xFF800000 || key == 0xFF400000 || (key & 0xFF000000) == 0xFE000000))
         return;
+    LOA_sb_ActivateSoundLoadAfterBin = 0;
     if (key == 0xFF400000)
     {
         gi_TestBin = 4;
@@ -508,25 +563,25 @@ void LOA_BeginSpeedMode(int key)
             binKey = key & 0xFFFFF | 0xFF000000;
             LOA_gb_CompressBin = 1;
             LOA_sb_ActivateSoundLoadAfterBin = 1;
-            goto LABEL_31;
         }
-        gi_TestBin = 2;
-        binKey = (key ^ LOA_ul_BinKey) & 0xFFFFF ^ key;
-        LOA_gb_CompressBin = 1;
+        else
+        {
+            gi_TestBin = 2;
+            binKey = (key ^ LOA_ul_BinKey) & 0xFFFFF ^ key;
+            LOA_gb_CompressBin = 1;
+        }
     }
-    LOA_sb_ActivateSoundLoadAfterBin = 0;
-LABEL_31:
     LOA_ul_BinKey = binKey;
     BIG_gi_ReadSeek = 0;
     BIG_gp_ReadBuffer = 0;
     BIG_gp_CompressedBuffer = 0;
     BIG_gi_ReadSize = 0;
     BIG_gi_ReadMode = 0;
-    v2 = BIG_ul_SearchKeyToPos(binKey);           // speedmodeban (ami itt mindig lesz) a key-el tér vissza
+    pos = BIG_ul_SearchKeyToPos(binKey);           // speedmodeban (ami itt mindig lesz) a key-el tér vissza
                                                   // 
-    if (v2 != -1)                               // szóval ez itt mindig teljesül
+    if (pos != -1)                               // szóval ez itt mindig teljesül
     {
-        BIG_gul_ReadPos = v2;
+        BIG_gul_ReadPos = pos;
         BIG_gi_ReadMode = 2;
         BIG_gi_ReadSize = 0x200000;
         BIG_gi_ReadSeek = 0;
@@ -567,7 +622,7 @@ void LOA_CloseModule(void)
 
 void LOA_EndSpeedMode()
 {
-    int v0;
+    int langKey;
 
     if (LOA_gb_SpeedMode)
     {
@@ -595,9 +650,9 @@ void LOA_EndSpeedMode()
             SND_LoadAllSounds();
             if (LOA_gb_SpeedMode)
             {
-                v0 = LOA_ul_BinKey & 0xFFFFF | ((((TEXT_gst_Global.language & 0xff) + 1) | 0xFFFFFFE0) << 20);
-                LOA_BeginSpeedMode(v0);
-                SND_HeaderLoadArray(&SND_gst_HeaderArray, v0);
+                langKey = LOA_ul_BinKey & 0xFFFFF | ((((TEXT_gst_Global.language & 0xff) + 1) | 0xFFFFFFE0) << 20);
+                LOA_BeginSpeedMode(langKey);
+                SND_HeaderLoadArray(&SND_gst_HeaderArray, langKey);
                 LOA_EndSpeedMode();
             }
             else
@@ -613,4 +668,49 @@ void LOA_EndSpeedMode()
 BOOL isSpeedModeAndBinFile()
 {
     return LOA_gb_SpeedMode && BIG_gi_ReadMode == 2;
+}
+
+/* The twenty tallies for a display, in the order the loader numbers
+   them. Each label says what the counter is fed by, and the list is
+   here rather than in the overlay because what a counter counts is
+   the loader's business.
+ */
+int LOA_i_FileTypeStat(tLoaFileTypeStat* out, int cap)
+{
+    static const struct
+    {
+        const unsigned long* counter;
+        const char*          label;
+    } rows[LOA_FILETYPE_COUNT] = {
+        { &LOA_ul_FileTypeSize_20, "geo vertices" },
+        { &LOA_ul_FileTypeSize_21, "geo normals" },
+        { &LOA_ul_FileTypeSize_22, "geo colours" },
+        { &LOA_ul_FileTypeSize_23, "geo UVs" },
+        { &LOA_ul_FileTypeSize_24, "geo triangles" },
+        { &LOA_ul_FileTypeSize_25, "geo MRM UVs" },
+        { &LOA_ul_FileTypeSize_26, "geo skin" },
+        { &LOA_ul_FileTypeSize_27, "GAO colours" },
+        { &LOA_ul_FileTypeSize_28, "geo chunk list" },
+        { &LOA_ul_FileTypeSize_29, "GAO matrices" },
+        { &LOA_ul_FileTypeSize_30, "event elements" },
+        { &LOA_ul_FileTypeSize_31, "event track data" },
+        { &LOA_ul_FileTypeSize_32, "event lists" },
+        { &LOA_ul_FileTypeSize_33, "event list elems" },
+        { &LOA_ul_FileTypeSize_34, "GAO parts" },
+        { &LOA_ul_FileTypeSize_35, "AI variables" },
+        { &LOA_ul_FileTypeSize_36, "AI models" },
+        { &LOA_ul_FileTypeSize_37, "GAO objects" },
+        { &LOA_ul_FileTypeSize_38, "collision, SnP" },
+        { &LOA_ul_FileTypeSize_39, "world grid" },
+    };
+    int i;
+    int num = 0;
+
+    for (i = 0; i < LOA_FILETYPE_COUNT && num < cap; i++)
+    {
+        out[num].label = rows[i].label;
+        out[num].bytes = *rows[i].counter;
+        num++;
+    }
+    return num;
 }

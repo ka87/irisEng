@@ -12,13 +12,13 @@ typedef struct sWayNetwork
 
 typedef struct sWayElemInnerElem
 {
-    __int16 capa;
-    __int16 capaBackup;
+    int16_t capa;
+    int16_t capaBackup;
     float weight;
     struct sGameObjectMain* gao;
-    byte design;
-    byte designBackup;
-    __int16 s3;
+    uint8_t design;
+    uint8_t designBackup;
+    int16_t s3;
 } tWayElemInnerElem;
 
 typedef struct sWayElem
@@ -44,13 +44,13 @@ BASStruct WAY_gst_Seen;
 struct sWorld* gpst_CurrentWorld;
 int WAY_gi_ShortParams;
 
-void WAY_FreeStruct(struct sWay* a1);
-void WAY_ReinitLinks(struct sWay* a1);
-void WAY_RemoveAllNetworks(tWayAllNetworks* a1);
-tWayAllNetworks* WAY_ul_AllNetWorksCallback(uint32_t Offset);
+void WAY_FreeStruct(struct sWay* way);
+void WAY_ReinitLinks(struct sWay* way);
+void WAY_RemoveAllNetworks(tWayAllNetworks* allNetworks);
+tWayAllNetworks* WAY_ul_AllNetWorksCallback(uint32_t offset);
 void WAY_InitModule();
 void WAY_CloseModule();
-struct sWayElem* WAY_pst_SearchLinkList(struct sGameObjectMain* a1, struct sWayNetwork* a2);
-struct sWayElemInnerElem* WAY_pst_SearchOneLinkInList(struct sWayElem* a1, struct sGameObjectMain* a2);
-void WAY_ComputePoundNetworks(struct sWorld* a1);
-struct sWay* WAY_ul_AllLinkListsCallback(uint32_t Offset);
+struct sWayElem* WAY_pst_SearchLinkList(struct sGameObjectMain* wp, struct sWayNetwork* network);
+struct sWayElemInnerElem* WAY_pst_SearchOneLinkInList(struct sWayElem* linkList, struct sGameObjectMain* wp);
+void WAY_ComputePoundNetworks(struct sWorld* world);
+struct sWay* WAY_ul_AllLinkListsCallback(uint32_t offset);

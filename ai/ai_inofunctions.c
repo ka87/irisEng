@@ -5,367 +5,343 @@
 #include "ai_inofunctions.h"
 #include "../dbg.h"
 
-int AI_EvalFunc_IoGetProtect_C(int a1)
+// The copy protection check is gone; the builtin reports whatever the
+// script passed it.
+int AI_EvalFunc_IoGetProtect_C(int state)
 {
-    return a1;
+    return state;
 }
 
-tAINode* AI_EvalFunc_IoGetProtect(tAINode* a1)
+tAINode* AI_EvalFunc_IoGetProtect(tAINode* node)
 {
-    int v1;
-    int v2;
+    int state;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoGetProtect_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    state = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoGetProtect_C(state));
+    return node + 1;
 }
 
-BOOL AI_EvalFunc_IoKeyPressed_C(char a1)
+BOOL AI_EvalFunc_IoKeyPressed_C(char key)
 {
-    return INO_b_IsKeyPressed(a1) != 0;
+    return INO_b_IsKeyPressed(key) != 0;
 }
 
-tAINode* AI_EvalFunc_IoKeyPressed(tAINode* a1)
+tAINode* AI_EvalFunc_IoKeyPressed(tAINode* node)
 {
-    char v1;
-    int v2;
+    char key;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoKeyPressed_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    key = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoKeyPressed_C(key));
+    return node + 1;
 }
 
-BOOL AI_EvalFunc_IoKeyJustPressed_C(char a1)
+BOOL AI_EvalFunc_IoKeyJustPressed_C(char key)
 {
-    return INO_b_IsKeyJustPressed(a1);
+    return INO_b_IsKeyJustPressed(key);
 }
 
-tAINode* AI_EvalFunc_IoKeyJustPressed(tAINode* a1)
+tAINode* AI_EvalFunc_IoKeyJustPressed(tAINode* node)
 {
-    char v1;
-    int v2;
+    char key;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoKeyJustPressed_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    key = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoKeyJustPressed_C(key));
+    return node + 1;
 }
 
-BOOL AI_EvalFunc_IoKeyJustReleased_C(char a1)
+BOOL AI_EvalFunc_IoKeyJustReleased_C(char key)
 {
-    return INO_b_IsKeyJustReleased(a1);
+    return INO_b_IsKeyJustReleased(key);
 }
 
-tAINode* AI_EvalFunc_IoKeyJustReleased(tAINode* a1)
+tAINode* AI_EvalFunc_IoKeyJustReleased(tAINode* node)
 {
-    char v1;
-    int v2;
+    char key;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoKeyJustReleased_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    key = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoKeyJustReleased_C(key));
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoPadSet(tAINode* a1)
+tAINode* AI_EvalFunc_IoPadSet(tAINode* node)
 {
-    int v1;
-    int v2;
+    int pad;
 
-    v1 = AI_GetIntFromStack();
-    v2 = INO_i_SetCurrentPad(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    pad = AI_GetIntFromStack();
+    AI_PutIntToStack(INO_i_SetCurrentPad(pad));
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoPadGet(tAINode* a1)
+tAINode* AI_EvalFunc_IoPadGet(tAINode* node)
 {
-    int v1;
-
-    v1 = INO_i_GetCurrentPad();
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    AI_PutIntToStack(INO_i_GetCurrentPad());
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoButtonPressed(tAINode* a1)
+tAINode* AI_EvalFunc_IoButtonPressed(tAINode* node)
 {
-    int v1;
-    int v2;
+    int button;
 
-    v1 = AI_GetIntFromStack();
-    v2 = INO_b_IoButtonPressed(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    button = AI_GetIntFromStack();
+    AI_PutIntToStack(INO_b_IoButtonPressed(button));
+    return node + 1;
 }
 
-void AI_EvalFunc_IoJoyGetMove_C(Vec3* a1)
+void AI_EvalFunc_IoJoyGetMove_C(Vec3* move)
 {
-    INO_Joystick_Move(a1, 0);
+    INO_Joystick_Move(move, 0);
 }
 
-tAINode* AI_EvalFunc_IoJoyGetMove(tAINode* a1)
+tAINode* AI_EvalFunc_IoJoyGetMove(tAINode* node)
 {
-    Vec3 a1a;
+    Vec3 move;
 
-    AI_EvalFunc_IoJoyGetMove_C(&a1a);
-    AI_PutVecToStack(&a1a);
-    return a1 + 1;
+    AI_EvalFunc_IoJoyGetMove_C(&move);
+    AI_PutVecToStack(&move);
+    return node + 1;
 }
 
-void AI_EvalFunc_IoJoyGetMove1_C(Vec3* a1)
+void AI_EvalFunc_IoJoyGetMove1_C(Vec3* move)
 {
-    INO_Joystick_Move(a1, 1);
+    INO_Joystick_Move(move, 1);
 }
 
-tAINode* AI_EvalFunc_IoJoyGetMove1(tAINode* a1)
+tAINode* AI_EvalFunc_IoJoyGetMove1(tAINode* node)
 {
-    Vec3 a1a;
+    Vec3 move;
 
-    AI_EvalFunc_IoJoyGetMove1_C(&a1a);
-    AI_PutVecToStack(&a1a);
-    return a1 + 1;
+    AI_EvalFunc_IoJoyGetMove1_C(&move);
+    AI_PutVecToStack(&move);
+    return node + 1;
 }
 
-BOOL AI_EvalFunc_IoButtonJustPressed_C(int a1)
+BOOL AI_EvalFunc_IoButtonJustPressed_C(int button)
 {
-    return INO_b_Joystick_IsButtonJustDown(a1);
+    return INO_b_Joystick_IsButtonJustDown(button);
 }
 
-tAINode* AI_EvalFunc_IoButtonJustPressed(tAINode* a1)
+tAINode* AI_EvalFunc_IoButtonJustPressed(tAINode* node)
 {
-    int v1;
-    int v2;
+    int button;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoButtonJustPressed_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    button = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoButtonJustPressed_C(button));
+    return node + 1;
 }
 
-BOOL AI_EvalFunc_IoButtonJustReleased_C(int a1)
+BOOL AI_EvalFunc_IoButtonJustReleased_C(int button)
 {
-    return INO_b_Joystick_IsButtonJustUp(a1);
+    return INO_b_Joystick_IsButtonJustUp(button);
 }
 
-tAINode* AI_EvalFunc_IoButtonJustReleased(tAINode* a1)
+tAINode* AI_EvalFunc_IoButtonJustReleased(tAINode* node)
 {
-    int v1;
-    int v2;
+    int button;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoButtonJustReleased_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    button = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoButtonJustReleased_C(button));
+    return node + 1;
 }
 
-int AI_EvalFunc_IoJoyFreeze_C(int a1)
+// The engine keeps the inverse of what the script asks for, so both the
+// argument and the result are inverted. Returns the mask that was in
+// force, so a script can put it back.
+//
+// Through the game's own mask rather than the live one: while the
+// input is suspended the live mask is not the game's to read or
+// write, and a script that saved it would put the suspension back
+// later as though it had chosen it.
+int AI_EvalFunc_IoJoyFreeze_C(int allowed)
 {
-    int v2;
+    int previous;
 
-    v2 = ~INO_l_JoystickMask;
-    INO_l_JoystickMask = ~a1;
-    return v2;
+    previous = ~INO_i_GameJoystickMask();
+    INO_GameJoystickMaskSet(~allowed);
+    return previous;
 }
 
-tAINode* AI_EvalFunc_IoJoyFreeze(tAINode* a1)
+tAINode* AI_EvalFunc_IoJoyFreeze(tAINode* node)
 {
-    int v1;
-    int v2;
+    int allowed;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoJoyFreeze_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    allowed = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoJoyFreeze_C(allowed));
+    return node + 1;
 }
 
-int AI_EvalFunc_IoJoyDir_C(int a1)
+// Returns the direction in force; -1 only reads it.
+int AI_EvalFunc_IoJoyDir_C(int dir)
 {
-    int v2;
+    int previous;
 
-    v2 = INO_l_JoystickDir;
-    if (a1 != -1)
-        INO_l_JoystickDir = a1;
-    return v2;
+    previous = INO_l_JoystickDir;
+    if (dir != -1)
+        INO_l_JoystickDir = dir;
+    return previous;
 }
 
-tAINode* AI_EvalFunc_IoJoyDir(tAINode* a1)
+tAINode* AI_EvalFunc_IoJoyDir(tAINode* node)
 {
-    int v1;
-    int v2;
+    int dir;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoJoyDir_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    dir = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoJoyDir_C(dir));
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoJoySimulate(tAINode* a1)
+tAINode* AI_EvalFunc_IoJoySimulate(tAINode* node)
 {
-    int v1;
-    int v3;
-    Vec3* a4;
-    Vec3* a3;
+    Vec3* move1;
+    Vec3* move;
+    int buttons;
+    int pad;
 
-    AI_gul_SizeGlobalStack -= 32;
-    --AI_gul_SizeGlobalVarStack;
-    a4 = (Vec3*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    AI_gul_SizeGlobalStack -= 32;
-    --AI_gul_SizeGlobalVarStack;
-    a3 = (Vec3*)&AI_gac_GlobalStack[AI_gul_SizeGlobalStack];
-    v3 = AI_GetIntFromStack();
-    v1 = AI_GetIntFromStack();
-    INO_JoySimulate(v1, v3, a3, a4);
-    return a1 + 1;
+    // the two vectors are read where the stack keeps them rather than
+    // copied out
+    move1 = (Vec3*)AI_PopStackSlot();
+    move = (Vec3*)AI_PopStackSlot();
+    buttons = AI_GetIntFromStack();
+    pad = AI_GetIntFromStack();
+    INO_JoySimulate(pad, buttons, move, move1);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoPifSet(tAINode* a1)
+tAINode* AI_EvalFunc_IoPifSet(tAINode* node)
 {
-    int v1;
+    int pif;
 
-    v1 = AI_GetIntFromStack();
-    INO_PifSet(v1);
-    return a1 + 1;
+    pif = AI_GetIntFromStack();
+    INO_PifSet(pif);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoPafSet(tAINode* a1)
+tAINode* AI_EvalFunc_IoPafSet(tAINode* node)
 {
-    int v1;
-    int v3;
+    int paf;
+    int value;
 
-    v3 = AI_GetIntFromStack();
-    v1 = AI_GetIntFromStack();
-    INO_PafSet(v1, v3);
-    return a1 + 1;
+    value = AI_GetIntFromStack();
+    paf = AI_GetIntFromStack();
+    INO_PafSet(paf, value);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoPifPafEnable(tAINode* a1)
+tAINode* AI_EvalFunc_IoPifPafEnable(tAINode* node)
 {
-    int v1;
-    int v2;
+    int enable;
 
-    v1 = AI_GetIntFromStack();
-    v2 = INO_i_PifPafEnable(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    enable = AI_GetIntFromStack();
+    AI_PutIntToStack(INO_i_PifPafEnable(enable));
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoDiscErrorGet(tAINode* a1)
+tAINode* AI_EvalFunc_IoDiscErrorGet(tAINode* node)
 {
-    int v1;
-
-    v1 = INO_i_GetDiscError();
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    AI_PutIntToStack(INO_i_GetDiscError());
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoSetControlMode(tAINode* a1)
+tAINode* AI_EvalFunc_IoSetControlMode(tAINode* node)
 {
-    int v1;
+    int mode;
 
-    v1 = AI_GetIntFromStack();
-    INO_SetControlMode(v1);
-    return a1 + 1;
+    mode = AI_GetIntFromStack();
+    INO_SetControlMode(mode);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoSetControlSubmode(tAINode* a1)
+tAINode* AI_EvalFunc_IoSetControlSubmode(tAINode* node)
 {
-    int v1;
+    int submode;
 
-    v1 = AI_GetIntFromStack();
-    INO_SetControlSubmode(v1);
-    return a1 + 1;
+    submode = AI_GetIntFromStack();
+    INO_SetControlSubmode(submode);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoIsMouseBeingUsed(tAINode* a1)
+tAINode* AI_EvalFunc_IoSetMouseSensitivity(tAINode* node)
 {
-    int v1;
+    float sensitivity;
 
-    v1 = INO_i_IsMouseBeingUsed();
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    sensitivity = AI_GetFloatFromStack();
+    INO_SetMouseSensitivity(sensitivity);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoDemoGeti(tAINode* a1)
+tAINode* AI_EvalFunc_IoIsMouseBeingUsed(tAINode* node)
 {
-    int v1;
-    int v2;
-
-    v1 = AI_GetIntFromStack();
-    v2 = Demo_Geti(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    AI_PutIntToStack(INO_i_IsMouseBeingUsed());
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_IoDemoSeti(tAINode* a1)
+tAINode* AI_EvalFunc_IoDemoGeti(tAINode* node)
 {
-    int v1;
-    int v2;
+    int field;
 
-    v1 = AI_GetIntFromStack();
-    v2 = Demo_Seti(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    field = AI_GetIntFromStack();
+    AI_PutIntToStack(Demo_Geti(field));
+    return node + 1;
 }
 
+tAINode* AI_EvalFunc_IoDemoSeti(tAINode* node)
+{
+    int field;
+
+    field = AI_GetIntFromStack();
+    AI_PutIntToStack(Demo_Seti(field));
+    return node + 1;
+}
+
+// A bit per language that the installed game has text for.
 int AI_EvalFunc_IoGameLangGet_C()
 {
-    int v1;
-    int v2;
+    int present;
+    int lang;
 
-    v2 = 0;
-    v1 = 0;
-    while (v2 < 11)
+    present = 0;
+    for (lang = 0; lang < 11; ++lang)
     {
-        if (INO_b_LanguageIsPresent(v2))
-            v1 |= 1 << v2;
-        ++v2;
+        if (INO_b_LanguageIsPresent(lang))
+            present |= 1 << lang;
     }
-    return v1;
+    return present;
 }
 
-tAINode* AI_EvalFunc_IoGameLangGet(tAINode* a1)
+tAINode* AI_EvalFunc_IoGameLangGet(tAINode* node)
 {
-    int v1;
-
-    v1 = AI_EvalFunc_IoGameLangGet_C();
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    AI_PutIntToStack(AI_EvalFunc_IoGameLangGet_C());
+    return node + 1;
 }
 
-int AI_EvalFunc_IoGameLangSet_C(int a1)
+int AI_EvalFunc_IoGameLangSet_C(int lang)
 {
-    if (!INO_b_LanguageIsPresent(a1))
+    if (!INO_b_LanguageIsPresent(lang))
         return -1;
 
-    TEXT_ChangeLang(a1);
+    TEXT_ChangeLang(lang);
     return 0;
 }
 
-tAINode* AI_EvalFunc_IoGameLangSet(tAINode* a1)
+tAINode* AI_EvalFunc_IoGameLangSet(tAINode* node)
 {
-    int v1;
-    int v2;
+    int lang;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoGameLangSet_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    lang = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoGameLangSet_C(lang));
+    return node + 1;
 }
 
+// The console language is a console notion; on PC these two report a
+// fixed answer and the setter ignores its argument.
 int AI_EvalFunc_IoConsLangGet_C()
 {
-    return AI_EvalFunc_WORLoaded_C(); // TODO FIXME ez igy gáz
+    return 1;
 }
 
-tAINode* AI_EvalFunc_IoConsLangGet(tAINode* a1)
+tAINode* AI_EvalFunc_IoConsLangGet(tAINode* node)
 {
-    int v1;
-
-    v1 = AI_EvalFunc_IoConsLangGet_C();
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    AI_PutIntToStack(AI_EvalFunc_IoConsLangGet_C());
+    return node + 1;
 }
 
 int AI_EvalFunc_IoConsLangSet_C()
@@ -373,239 +349,267 @@ int AI_EvalFunc_IoConsLangSet_C()
     return 0;
 }
 
-tAINode* AI_EvalFunc_IoConsLangSet(tAINode* a1)
+tAINode* AI_EvalFunc_IoConsLangSet(tAINode* node)
 {
-    int v1;
-
     AI_GetIntFromStack();
-    v1 = AI_EvalFunc_IoConsLangSet_C();
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    AI_PutIntToStack(AI_EvalFunc_IoConsLangSet_C());
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_SAVEPhotoDel(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEPhotoDel(tAINode* node)
 {
-    int v1;
+    int photo;
 
-    v1 = AI_GetIntFromStack();
-    SAV_PhotoDel(v1);
-    return a1 + 1;
+    photo = AI_GetIntFromStack();
+    SAV_PhotoDel(photo);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_SAVEPhotoDecal(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEPhotoDecal(tAINode* node)
 {
-    int v1;
-    int v3;
+    int from;
+    int to;
 
-    v3 = AI_GetIntFromStack();
-    v1 = AI_GetIntFromStack();
-    SAV_PhotoDecal(v1, v3);
-    return a1 + 1;
+    to = AI_GetIntFromStack();
+    from = AI_GetIntFromStack();
+    SAV_PhotoDecal(from, to);
+    return node + 1;
 }
 
-int AI_EvalFunc_SAVEDataGet_C(int a1, int a2)
+/* How many slots SAV_gst_Data holds. */
+#define SAV_DATA_SLOT_NUM ((int)(sizeof(SAV_gst_Data) / sizeof(SAV_gst_Data[0])))
+
+/* The save slot accessor the menus read every field through.
+
+   Selectors below 100 are one field of the slot's index record each.
+   Selectors 100..115 are the sixteen characters of the slot's code,
+   which is not stored anywhere: it is derived from four of the
+   record's words and the play time, folded, and then scrambled. */
+int AI_EvalFunc_SAVEDataGet_C(int slot, int field)
 {
+    /* The scramble keys. Which one a pass uses is chosen by the
+       seconds, so a slot saved a second later gets a different code. */
+    static const int savKeys[8] = { 37, 31, 29, 23, 19, 17, 11, 7 };
+
+    int code[16];
     int result;
-    int v3[87];
-    int v4;
-    int v5;
-    int v6;
-    int v7[8];
-    int v8;
-    int v9;
-    int v10[11];
-    int v11;
-    int v12;
-    int v13;
-    int v14;
-    int v15;
-    int v16;
-    int v17;
-    int v18;
-    int v19;
-    int v20;
-    unsigned int v21;
+    unsigned int used;
+    int i1, i2, i3, i8, i9;
+    int totalMinutes;
+    int total;
+    unsigned int fold;
+    int key, keyBack;
+    int pos, bit, word;
+    int posBack, bitBack, wordBack;
+    int bitValue, bitValueBack;
     int i;
 
-    if (a2 < 100)
+    /* Deliberate divergence: everything below indexes SAV_gst_Data
+       with the slot unchecked, so a slot past the end reads whatever
+       global follows the array. Refuse the read instead and report
+       it, with the AI instance whose variable block supplied the
+       index: no script writes a slot out of range, so the block
+       either was overwritten or was read from the wrong base, and
+       the instance says which. The report stops after a few, so a
+       behaviour that runs every frame cannot flood the log. */
+    if (slot < 0 || slot >= SAV_DATA_SLOT_NUM)
     {
-        v3[86] = a2;
-        switch (a2)
+        static int reported;
+
+        if (reported < 8)
+        {
+            ++reported;
+            DBG_OutputDebugString(
+                "SAVEDataGet: slot %d out of 0..%d, field %d"
+                " (instance %p, vars %p)\n",
+                slot, SAV_DATA_SLOT_NUM - 1, field,
+                (void*)AI_gpst_CurrentInstance,
+                (void*)(AI_gpst_CurrentInstance
+                            ? AI_gpst_CurrentInstance->instanceVarDataCurrent
+                            : 0));
+        }
+        return 0;
+    }
+
+    if (field < 100)
+    {
+        switch (field)
         {
         case 0:
             SAV_LoadData(0);
             result = 0;
             break;
         case 1:
-            v21 = 0;
+            used = 0;
             for (i = 0; i < 10; ++i)
             {
                 if (SAV_gst_Data[i].superiorAtOrdering)
-                    ++v21;
+                    ++used;
             }
-            result = v21;
+            result = (int)used;
             break;
         case 2:
-            result = SAV_gst_Data[a1].superiorAtOrdering;
+            result = SAV_gst_Data[slot].superiorAtOrdering;
             break;
         case 3:
-            result = SAV_gst_Data[a1].s1;
+            result = SAV_gst_Data[slot].worldId;
             break;
         case 4:
-            result = SAV_gst_Data[a1].s2;
+            result = SAV_gst_Data[slot].worldEntranceId;
             break;
         case 5:
-            result = SAV_gst_Data[a1].sec;
+            result = SAV_gst_Data[slot].sec;
             break;
         case 6:
-            result = SAV_gst_Data[a1].min;
+            result = SAV_gst_Data[slot].min;
             break;
         case 7:
-            result = SAV_gst_Data[a1].hour;
+            result = SAV_gst_Data[slot].hour;
             break;
         case 8:
-            result = SAV_gst_Data[a1].mday;
+            result = SAV_gst_Data[slot].mday;
             break;
         case 9:
-            result = SAV_gst_Data[a1].month + 1;
+            result = SAV_gst_Data[slot].month + 1;
             break;
         case 10:
-            result = SAV_gst_Data[a1].year;
+            result = SAV_gst_Data[slot].year;
             break;
         case 11:
-            result = SAV_gst_Data[a1].s3;
+            result = SAV_gst_Data[slot].s3;
             break;
         case 12:
-            result = SAV_gst_Data[a1].s4;
+            result = SAV_gst_Data[slot].s4;
             break;
         case 13:
-            result = SAV_gst_Data[a1].i1;
+            result = SAV_gst_Data[slot].playTimeSeconds;
             break;
         case 14:
             SAV_LoadData(1);
             result = 0;
             break;
         case 20:
-            result = SAV_gst_Data[a1].i2;
+            result = SAV_gst_Data[slot].progressCounts;
             break;
         case 21:
-            result = SAV_gst_Data[a1].i3;
+            result = SAV_gst_Data[slot].miniGameBestScore;
             break;
         case 22:
-            result = SAV_gst_Data[a1].i4;
+            result = SAV_gst_Data[slot].raceBestTime1;
             break;
         case 23:
-            result = SAV_gst_Data[a1].i5;
+            result = SAV_gst_Data[slot].raceBestTime2;
             break;
         case 24:
-            result = SAV_gst_Data[a1].i6;
+            result = SAV_gst_Data[slot].raceBestTime3;
             break;
         case 25:
-            result = SAV_gst_Data[a1].i7;
+            result = SAV_gst_Data[slot].raceBestTime4;
             break;
         case 26:
-            result = SAV_gst_Data[a1].i8;
+            result = SAV_gst_Data[slot].codeChars;
             break;
         case 27:
-            result = SAV_gst_Data[a1].i9;
+            result = SAV_gst_Data[slot].deathCount;
             break;
         default:
             result = 0;
             break;
         }
+        return result;
     }
-    else
+
+    if (field > 115)
+        return 0;
+
+    i1 = SAV_gst_Data[slot].playTimeSeconds;
+    i2 = SAV_gst_Data[slot].progressCounts;
+    i3 = SAV_gst_Data[slot].miniGameBestScore;
+    i8 = SAV_gst_Data[slot].codeChars;
+    i9 = SAV_gst_Data[slot].deathCount;
+
+    /* Thirteen six-bit groups out of four of the record's words. Three
+       of them are stitched out of two or three separate runs of bits. */
+    code[0]  = (i2 & 0x7E0000) >> 17;
+    code[1]  = ((i2 & 0x10000) >> 11) | ((i2 & 0x3) << 3)
+             | ((i3 & 0x7000000) >> 24);
+    code[2]  = (i2 & 0x3F00) >> 8;
+    code[3]  = (i3 & 0xFC0000) >> 18;
+    code[4]  = (i3 & 0x3F000) >> 12;
+    code[5]  = (i3 & 0xFC0) >> 6;
+    code[6]  = i3 & 0x3F;
+    code[7]  = (i9 & 0xFC) >> 2;
+    code[8]  = ((i9 & 0x3) << 4) | ((i8 & 0x1E000000) >> 25);
+    code[9]  = ((i8 & 0x1000000) >> 19) | ((i8 & 0x1F00) >> 8);
+    code[10] = ((i8 & 0x1F0000) >> 14) | ((i8 & 0xC) >> 2);
+    code[11] = (i8 & 0x3) << 4;                 /* the fold completes it */
+
+    /* Three more are the play time. The hours saturate rather than
+       carry, so a slot past 63 hours stops counting them. */
+    code[15] = i1 % 60;
+    totalMinutes = (i1 - code[15]) / 60;
+    code[13] = totalMinutes % 60;
+    code[14] = (totalMinutes - code[13]) / 60;
+    if (code[14] > 63)
+        code[14] = 63;
+
+    /* A ten-bit fold of everything that went in, so that a code with a
+       character altered does not read back as a valid one. */
+    total = i2 + i3 + i8 + i9 + code[13] + code[14] + code[15];
+    fold = ((unsigned int)(total & 0xFFC00000) >> 22)
+         + ((total & 0x3FF000) >> 12)
+         + ((total & 0xFFC) >> 2)
+         + (total & 0x3);
+    code[11] |= (fold & 0x3C0) >> 6;
+    code[12] = fold & 0x3F;
+
+    /* The scramble treats code[0..14] as one ninety-bit field, six bits
+       to the entry. code[15] is left out of it and used as the key, so
+       it is the one group that still reads as the seconds afterwards. */
+    key = savKeys[code[15] & 0x7];
+    for (i = 0; i < 40; ++i)
     {
-        v7[0] = 7;
-        v7[1] = 11;
-        v7[2] = 17;
-        v7[3] = 19;
-        v7[4] = 23;
-        v7[5] = 29;
-        v7[6] = 31;
-        v7[7] = 37;
-        if (a2 <= 115)
-        {
-            v10[0] = (SAV_gst_Data[a1].i2 & 0x7E0000) >> 17;
-            v10[1] = ((SAV_gst_Data[a1].i3 & 0x7000000) >> 24) | (8 * (SAV_gst_Data[a1].i2 & 3)) | ((SAV_gst_Data[a1].i2 & 0x10000) >> 11);
-            v10[2] = (SAV_gst_Data[a1].i2 & 0x3F00) >> 8;
-            v10[3] = (SAV_gst_Data[a1].i3 & 0xFC0000) >> 18;
-            v10[4] = (SAV_gst_Data[a1].i3 & 0x3F000) >> 12;
-            v10[5] = (SAV_gst_Data[a1].i3 & 0xFC0) >> 6;
-            v10[6] = SAV_gst_Data[a1].i3 & 0x3F;
-            v10[7] = (SAV_gst_Data[a1].i9 & 0xFC) >> 2;
-            v10[8] = ((SAV_gst_Data[a1].i8 & 0x1E000000) >> 25) | (16 * (SAV_gst_Data[a1].i9 & 3));
-            v10[9] = ((SAV_gst_Data[a1].i8 & 0x1F00) >> 8) | ((SAV_gst_Data[a1].i8 & 0x1000000) >> 19);
-            v10[10] = ((SAV_gst_Data[a1].i8 & 0xC) >> 2) | ((SAV_gst_Data[a1].i8 & 0x1F0000) >> 14);
-            v11 = 16 * (SAV_gst_Data[a1].i8 & 3);
-            v15 = SAV_gst_Data[a1].i1 % 60;
-            i = (SAV_gst_Data[a1].i1 - v15) / 60;
-            v13 = i % 60;
-            v14 = (i - i % 60) / 60;
-            if (v14 > 63)
-                v14 = 63;
-            i = SAV_gst_Data[a1].i2;
-            i += SAV_gst_Data[a1].i3;
-            i += SAV_gst_Data[a1].i8;
-            i += SAV_gst_Data[a1].i9;
-            i += v13;
-            i += v14;
-            i += v15;
-            v21 = (i & 3) + ((i & 0xFFC) >> 2) + ((i & 0x3FF000) >> 12) + ((i & 0xFFC00000) >> 22);
-            v11 |= (int)(((i & 3) + ((i & 0xFFC) >> 2) + ((i & 0x3FF000) >> 12) + ((i & 0xFFC00000) >> 22)) & 0x3C0) >> 6;
-            v12 = ((i & 3)
-                + (unsigned __int8)((i & 0xFFC) >> 2)
-                + (unsigned __int8)((i & 0x3FF000) >> 12)
-                + (unsigned __int8)((i & 0xFFC00000) >> 22)) & 0x3F;
-            v16 = v7[v15 & 7];
-            for (i = 0; i < 40; ++i)
-            {
-                v17 = v16 * (i + 1) % 90;
-                v20 = v17 % 6;
-                v19 = (v17 - v17 % 6) / 6;
-                v8 = ~((v10[v19] >> (v17 % 6)) & 1);
-                v10[(v17 - v20) / 6] = ((v8 & 1) << (v17 % 6)) | ~(1 << (v17 % 6)) & v10[(v17 - v20) / 6];
-                v10[v19] &= 0x3Fu;
-            }
-            v17 = (v15 >> 3) & 7;
-            v16 = v7[v17];
-            v18 = v7[7 - v17];
-            for (i = 0; i < 30; ++i)
-            {
-                v17 = ((i + 1) * v16 + 45) % 90;
-                v20 = v17 % 6;
-                v19 = (v17 - v17 % 6) / 6;
-                v5 = ((i + 1) * v18 + 45) % 90;
-                v4 = v5 % 6;
-                v9 = (v5 - v5 % 6) / 6;
-                v8 = (v10[v19] >> (v17 % 6)) & 1;
-                v6 = (v10[v9] >> (v5 % 6)) & 1;
-                v10[(v17 - v20) / 6] = (v6 << (v17 % 6)) | ~(1 << (v17 % 6)) & v10[(v17 - v20) / 6];
-                v10[v9] = (v8 << v4) | ~(1 << v4) & v10[v9];
-            }
-            for (i = 0; i < 6; ++i)
-            {
-                v17 = 13 * (i + 1);
-                v20 = v17 % 6;
-                v19 = (v17 - v17 % 6) / 6;
-                v4 = i;
-                v9 = 15;
-                v8 = (v10[v19] >> (v17 % 6)) & 1;
-                v6 = (v15 >> i) & 1;
-                v10[(v17 - v20) / 6] = (v6 << (v17 % 6)) | ~(1 << (v17 % 6)) & v10[(v17 - v20) / 6];
-                v10[v9] = (v8 << v4) | ~(1 << v4) & v10[v9];
-            }
-            result = v3[a2];
-        }
-        else
-        {
-            result = 0;
-        }
+        pos = ((i + 1) * key) % 90;
+        bit = pos % 6;
+        word = (pos - bit) / 6;
+        bitValue = ~((code[word] >> bit) & 1);
+        code[word] = (code[word] & ~(1 << bit)) | ((bitValue & 1) << bit);
+        code[word] &= 0x3F;
     }
-    return result;
+
+    key = savKeys[(code[15] >> 3) & 0x7];
+    keyBack = savKeys[7 - ((code[15] >> 3) & 0x7)];
+    for (i = 0; i < 30; ++i)
+    {
+        pos = (key * (i + 1) + 45) % 90;
+        bit = pos % 6;
+        word = (pos - bit) / 6;
+        posBack = (keyBack * (i + 1) + 45) % 90;
+        bitBack = posBack % 6;
+        wordBack = (posBack - bitBack) / 6;
+        bitValue = (code[word] >> bit) & 1;
+        bitValueBack = (code[wordBack] >> bitBack) & 1;
+        code[word] = (code[word] & ~(1 << bit)) | (bitValueBack << bit);
+        code[wordBack] = (code[wordBack] & ~(1 << bitBack))
+                       | (bitValue << bitBack);
+    }
+
+    /* And six bits traded with the key group itself. */
+    for (i = 0; i < 6; ++i)
+    {
+        pos = 13 * (i + 1);
+        bit = pos % 6;
+        word = (pos - bit) / 6;
+        bitValue = (code[word] >> bit) & 1;
+        bitValueBack = (code[15] >> i) & 1;
+        code[word] = (code[word] & ~(1 << bit)) | (bitValueBack << bit);
+        code[15] = (code[15] & ~(1 << i)) | (bitValue << i);
+    }
+
+    return code[field - 100];
 }
 
-tAINode* AI_EvalFunc_SAVEDataGet(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEDataGet(tAINode* node)
 {
     int v1;
     int v2;
@@ -615,258 +619,276 @@ tAINode* AI_EvalFunc_SAVEDataGet(tAINode* a1)
     v1 = AI_GetIntFromStack();
     v2 = AI_EvalFunc_SAVEDataGet_C(v1, v4);
     AI_PutIntToStack(v2);
-    return a1 + 1;
+    return node + 1;
 }
 
+// A saved variable's storage is its array-dimension words followed by
+// the elements: the top two bits of variableArrayCount are the number
+// of dimensions and the low thirty the element count.
+static unsigned int AI_l_SaveVarDims(AIVarElem* var)
+{
+    return var->variableArrayCount >> 30;
+}
+
+static int AI_l_SaveVarBytes(AIVarElem* var)
+{
+    return AI_gast_Types[var->variableType].dataTypeSize
+           * (int)(var->variableArrayCount & 0x3FFFFFFF);
+}
+
+// Copies the universe instance's saved variables -- the ones flagged
+// 0x10 -- into the save buffer, and validates the photos with them.
 void AI_EvalFunc_SAVEValidate_C()
 {
-    int v1;
-    unsigned int v2;
-    unsigned int v3;
-    tAIVars* v4;
-    int v5;
+    tAIVars* vars;
+    AIVarElem* var;
+    unsigned int dims;
     unsigned int i;
-    int v7;
+    int offset;
+    int at;
 
-    v4 = WOR_gst_Universe.univAIInstance->model->vars;
-    v7 = 0;
-    for (i = 0; i < v4->varNum; ++i)
+    vars = WOR_gst_Universe.univAIInstance->model->vars;
+    at = 0;
+    for (i = 0; i < vars->varNum; ++i)
     {
-        v1 = AI_gast_Types[v4->variables[i].variableType].dataTypeSize;
-        v5 = v4->variables[i].varOffset;
-        v3 = v4->variables[i].variableArrayCount;
-        v2 = v3 >> 30;
-        if ((v4->variables[i].flags & 0x10) != 0)
+        var = &vars->variables[i];
+        dims = AI_l_SaveVarDims(var);
+        offset = var->varOffset;
+        if ((var->flags & 0x10) == 0)
+            continue;
+
+        if (dims)
         {
-            if (v2)
-            {
-                memcpy(&AI_gpc_SaveBuffer[v7], &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[v5], 4 * v2);
-                v7 += 4 * v2;
-            }
-            memcpy(&AI_gpc_SaveBuffer[v7], &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[4 * v2 + v5], v1 * (v3 & 0x3FFFFFFF));
-            v7 += v1 * (v3 & 0x3FFFFFFF);
+            memcpy(&AI_gpc_SaveBuffer[at],
+                   &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[offset],
+                   4 * dims);
+            at += 4 * dims;
         }
+        memcpy(&AI_gpc_SaveBuffer[at],
+               &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[4 * dims + offset],
+               AI_l_SaveVarBytes(var));
+        at += AI_l_SaveVarBytes(var);
     }
     SAV_PhotoValidate();
 }
 
-tAINode* AI_EvalFunc_SAVEValidate(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEValidate(tAINode* node)
 {
     AI_EvalFunc_SAVEValidate_C();
-    return a1 + 1;
+    return node + 1;
 }
 
+// The same for the variables flagged 0x40, which share the buffer with
+// the 0x10 ones: a 0x10 variable is skipped over rather than written,
+// so both sets land where SAVEValidate would have put them.
 void AI_EvalFunc_SAVEValidateAl_C()
 {
-    int v0;
-    unsigned int v1;
-    unsigned int v2;
-    tAIVars* v3;
-    int v4;
+    tAIVars* vars;
+    AIVarElem* var;
+    unsigned int dims;
     unsigned int i;
-    int v6;
+    int offset;
+    int at;
 
-    v3 = WOR_gst_Universe.univAIInstance->model->vars;
-    v6 = 0;
-    for (i = 0; i < v3->varNum; ++i)
+    vars = WOR_gst_Universe.univAIInstance->model->vars;
+    at = 0;
+    for (i = 0; i < vars->varNum; ++i)
     {
-        v0 = AI_gast_Types[v3->variables[i].variableType].dataTypeSize;
-        v4 = v3->variables[i].varOffset;
-        v2 = v3->variables[i].variableArrayCount;
-        v1 = v2 >> 30;
-        if ((v3->variables[i].flags & 0x40) != 0)
+        var = &vars->variables[i];
+        dims = AI_l_SaveVarDims(var);
+        offset = var->varOffset;
+
+        if ((var->flags & 0x40) != 0)
         {
-            if (v1)
+            if (dims)
             {
-                memcpy(&AI_gpc_SaveBuffer[v6], &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[v4], 4 * v1);
-                v6 += 4 * v1;
+                memcpy(&AI_gpc_SaveBuffer[at],
+                       &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[offset],
+                       4 * dims);
+                at += 4 * dims;
             }
-            memcpy(
-                &AI_gpc_SaveBuffer[v6],
-                &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[4 * v1 + v4],
-                v0 * (v2 & 0x3FFFFFFF));
-            v6 += v0 * (v2 & 0x3FFFFFFF);
+            memcpy(&AI_gpc_SaveBuffer[at],
+                   &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[4 * dims + offset],
+                   AI_l_SaveVarBytes(var));
+            at += AI_l_SaveVarBytes(var);
         }
-        else if ((v3->variables[i].flags & 0x10) != 0)
+        else if ((var->flags & 0x10) != 0)
         {
-            if (v1)
-                v6 += 4 * v1;
-            v6 += v0 * (v2 & 0x3FFFFFFF);
+            if (dims)
+                at += 4 * dims;
+            at += AI_l_SaveVarBytes(var);
         }
     }
 }
 
-tAINode* AI_EvalFunc_SAVEValidateAl(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEValidateAl(tAINode* node)
 {
     AI_EvalFunc_SAVEValidateAl_C();
-    return a1 + 1;
+    return node + 1;
 }
 
+// SAVEValidate the other way round: the buffer back into the variables.
 void AI_EvalFunc_SAVEUnvalidate_C()
 {
-    int v0;
-    unsigned int v1;
-    unsigned int v2;
-    tAIVars* v3;
-    int v4;
+    tAIVars* vars;
+    AIVarElem* var;
+    unsigned int dims;
     unsigned int i;
-    int v6;
+    int offset;
+    int at;
 
-    v3 = WOR_gst_Universe.univAIInstance->model->vars;
-    v6 = 0;
-    for (i = 0; i < v3->varNum; ++i)
+    vars = WOR_gst_Universe.univAIInstance->model->vars;
+    at = 0;
+    for (i = 0; i < vars->varNum; ++i)
     {
-        v0 = AI_gast_Types[v3->variables[i].variableType].dataTypeSize;
-        v4 = v3->variables[i].varOffset;
-        v2 = v3->variables[i].variableArrayCount;
-        v1 = v2 >> 30;
-        if ((v3->variables[i].flags & 0x10) != 0)
+        var = &vars->variables[i];
+        dims = AI_l_SaveVarDims(var);
+        offset = var->varOffset;
+        if ((var->flags & 0x10) == 0)
+            continue;
+
+        if (dims)
         {
-            if (v1)
-            {
-                memcpy(&WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[v4], &AI_gpc_SaveBuffer[v6], 4 * v1);
-                v6 += 4 * v1;
-            }
-            memcpy(
-                &WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[4 * v1 + v4],
-                &AI_gpc_SaveBuffer[v6],
-                v0 * (v2 & 0x3FFFFFFF));
-            v6 += v0 * (v2 & 0x3FFFFFFF);
+            memcpy(&WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[offset],
+                   &AI_gpc_SaveBuffer[at],
+                   4 * dims);
+            at += 4 * dims;
         }
+        memcpy(&WOR_gst_Universe.univAIInstance->instanceVarDataCurrent[4 * dims + offset],
+               &AI_gpc_SaveBuffer[at],
+               AI_l_SaveVarBytes(var));
+        at += AI_l_SaveVarBytes(var);
     }
     SAV_PhotoUnvalidate();
 }
 
-tAINode* AI_EvalFunc_SAVEUnvalidate(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEUnvalidate(tAINode* node)
 {
     AI_EvalFunc_SAVEUnvalidate_C();
-    return a1 + 1;
+    return node + 1;
 }
 
-void AI_EvalFunc_SAVESaveSlotExt_C(int a1, int a2, int a3, int a4)
+// A slot id of zero or more writes the slot descriptor and asks the
+// card for a save; a negative one instead records which save-data
+// fields the next save takes its three values from.
+void AI_EvalFunc_SAVESaveSlotExt_C(int slotOrMode, int value1, int value2, int value3)
 {
-
-    if (a1 >= 0)
+    if (slotOrMode >= 0)
     {
-        INO_gst_SavSlotDesc.id = a1;
-        INO_gst_SavSlotDesc.i2 = a2;
-        INO_gst_SavSlotDesc.i3 = a3;
-        INO_gst_SavSlotDesc.i4 = a4;
+        INO_gst_SavSlotDesc.id = slotOrMode;
+        INO_gst_SavSlotDesc.worldId = value1;
+        INO_gst_SavSlotDesc.worldEntranceId = value2;
+        INO_gst_SavSlotDesc.playTimeSeconds = value3;
         INO_SavSetCardStatus(SAVE_gi_DefaultSlot, 16);
+        return;
     }
-    else
+
+    switch (slotOrMode)
     {
-        switch (a1)
-        {
-        case -1:
-            SAV_idx_Field_i2 = a2;
-            SAV_idx_Field_i3 = a3;
-            SAV_idx_Field_i8 = a4;
-            break;
-        case -2:
-            SAV_idx_Field_i4 = a2;
-            SAV_idx_Field_i5 = a3;
-            SAV_idx_Field_i6 = a4;
-            break;
-        case -3:
-            SAV_idx_Field_i4 = a2;
-            SAV_idx_Field_i9 = a3;
-            break;
-        }
+    case -1:
+        SAV_idx_ProgressCounts = value1;
+        SAV_idx_MiniGameBestScore = value2;
+        SAV_idx_CodeChars = value3;
+        break;
+    case -2:
+        SAV_idx_RaceBestTime1 = value1;
+        SAV_idx_RaceBestTime2 = value2;
+        SAV_idx_RaceBestTime3 = value3;
+        break;
+    case -3:
+        SAV_idx_RaceBestTime1 = value1;
+        SAV_idx_DeathCount = value2;
+        break;
     }
 }
 
-tAINode* AI_EvalFunc_SAVESaveSlotExt(tAINode* a1)
+tAINode* AI_EvalFunc_SAVESaveSlotExt(tAINode* node)
 {
-    int v2;
-    int v3;
-    int v4;
-    int v5;
+    int slotOrMode;
+    int value1;
+    int value2;
+    int value3;
 
-    v5 = AI_GetIntFromStack();
-    v2 = AI_GetIntFromStack();
-    v3 = AI_GetIntFromStack();
-    v4 = AI_GetIntFromStack();
-    AI_EvalFunc_SAVESaveSlotExt_C(v4, v3, v2, v5);
-    return a1 + 1;
+    value3 = AI_GetIntFromStack();
+    value2 = AI_GetIntFromStack();
+    value1 = AI_GetIntFromStack();
+    slotOrMode = AI_GetIntFromStack();
+    AI_EvalFunc_SAVESaveSlotExt_C(slotOrMode, value1, value2, value3);
+    return node + 1;
 }
 
-void AI_EvalFunc_SAVESaveSlot_C(int a1, int a2, int a3)
+void AI_EvalFunc_SAVESaveSlot_C(int slotOrMode, int value1, int value2)
 {
-    AI_EvalFunc_SAVESaveSlotExt_C(a1, a2, a3, 0);
+    AI_EvalFunc_SAVESaveSlotExt_C(slotOrMode, value1, value2, 0);
 }
 
-tAINode* AI_EvalFunc_SAVESaveSlot(tAINode* a1)
+tAINode* AI_EvalFunc_SAVESaveSlot(tAINode* node)
 {
-    int v1;
-    int v3;
-    int v4;
+    int slotOrMode;
+    int value1;
+    int value2;
 
-    v3 = AI_GetIntFromStack();
-    v4 = AI_GetIntFromStack();
-    v1 = AI_GetIntFromStack();
-    AI_EvalFunc_SAVESaveSlot_C(v1, v4, v3);
-    return a1 + 1;
+    value2 = AI_GetIntFromStack();
+    value1 = AI_GetIntFromStack();
+    slotOrMode = AI_GetIntFromStack();
+    AI_EvalFunc_SAVESaveSlot_C(slotOrMode, value1, value2);
+    return node + 1;
 }
 
-void AI_EvalFunc_SAVELoadSlot_C(int a1)
+void AI_EvalFunc_SAVELoadSlot_C(int slot)
 {
-    INO_gst_SavSlotDesc.id = a1;
+    INO_gst_SavSlotDesc.id = slot;
     INO_SavSetCardStatus(SAVE_gi_DefaultSlot, 12);
 }
 
-tAINode* AI_EvalFunc_SAVELoadSlot(tAINode* a1)
+tAINode* AI_EvalFunc_SAVELoadSlot(tAINode* node)
 {
-    int v2;
+    int slot;
 
-    v2 = AI_GetIntFromStack();
-    AI_EvalFunc_SAVELoadSlot_C(v2);
-    return a1 + 1;
+    slot = AI_GetIntFromStack();
+    AI_EvalFunc_SAVELoadSlot_C(slot);
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_SAVENewGame(tAINode* a1)
+tAINode* AI_EvalFunc_SAVENewGame(tAINode* node)
 {
     SAV_PhotoInit();
-    return a1 + 1;
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_SAVEGetCardStatus(tAINode* a1)
+tAINode* AI_EvalFunc_SAVEGetCardStatus(tAINode* node)
 {
-    int v1;
-    char dest[52];
-    tVarStackElem a2;
-    int v5;
+    char converted[52];
+    tVarStackElem var;
+    int slot;
 
-    AI_GetVarFromStack(dest, &a2);
-    v5 = AI_GetIntFromStack();
-    v1 = INO_i_SavGetCardStatus(v5, (int*)a2.ptr);
-    AI_PutIntToStack(v1);
-    return a1 + 1;
+    AI_GetVarFromStack(converted, &var);
+    slot = AI_GetIntFromStack();
+    AI_PutIntToStack(INO_i_SavGetCardStatus(slot, (int*)var.ptr));
+    return node + 1;
 }
 
-tAINode* AI_EvalFunc_SAVESetCardStatus(tAINode* a1)
+tAINode* AI_EvalFunc_SAVESetCardStatus(tAINode* node)
 {
-    int v1;
-    int v3;
+    int slot;
+    int status;
 
-    v3 = AI_GetIntFromStack();
-    v1 = AI_GetIntFromStack();
-    INO_SavSetCardStatus(v1, v3);
-    return a1 + 1;
+    status = AI_GetIntFromStack();
+    slot = AI_GetIntFromStack();
+    INO_SavSetCardStatus(slot, status);
+    return node + 1;
 }
 
-BOOL AI_EvalFunc_IoKeyReleased_C(char a1)
+BOOL AI_EvalFunc_IoKeyReleased_C(char key)
 {
-    return INO_b_IsKeyReleased(a1) != 0;
+    return INO_b_IsKeyReleased(key) != 0;
 }
 
-tAINode* AI_EvalFunc_IoKeyReleased(tAINode* a1)
+tAINode* AI_EvalFunc_IoKeyReleased(tAINode* node)
 {
-    char v1;
-    int v2;
+    char key;
 
-    v1 = AI_GetIntFromStack();
-    v2 = AI_EvalFunc_IoKeyReleased_C(v1);
-    AI_PutIntToStack(v2);
-    return a1 + 1;
+    key = AI_GetIntFromStack();
+    AI_PutIntToStack(AI_EvalFunc_IoKeyReleased_C(key));
+    return node + 1;
 }

@@ -1,4 +1,5 @@
 #include "../memory.h"
+#include "../dbg.h"
 #include "../loading.h"
 #include "../bigfiles.h"
 #include "../gdi.h"
@@ -30,7 +31,7 @@ int GRO_l_Struct_Load(tGroGeneric* gro, char* readptr)
     gro->usageCount = 0;
     additionalLength = LOA_ReadLong(&readptr, 0, 2);
 
-    return (int)readptr - (int)readPtrBak + additionalLength;
+    return (int)(readptr - readPtrBak) + additionalLength;
 }
 
 tGroGeneric* GRO_p_UnknownCreateDefault()
@@ -52,7 +53,7 @@ void GRO_UnknownDestroy(tGroGeneric* gro)
 {
     if (gro->usageCount <= 0)
     {
-        LOA_DeleteAddress((int)gro);
+        LOA_DeleteAddress(HDL_ul_Handle(gro));
         MEM_Free(gro);
     }
 }
@@ -95,7 +96,7 @@ void GRO_Struct_InitInterfaces()
     {
         intf->id = i;
         intf->Create = GRO_p_UnknownCreateDefault;
-        intf->CreateFromBuffer = GRO_p_UnknownCreateFromBuffer;
+        intf->CreateFromBuffer = (struct sGroGeneric * (*)(struct sGroGeneric *, char **, struct sWorld *))GRO_p_UnknownCreateFromBuffer;
         intf->Duplicate = GRO_UnknownDuplicate;
         intf->Destroy = GRO_UnknownDestroy;
         intf->HasSomethingToRender = GRO_l_UnknowHasSomethingToRender;
@@ -136,7 +137,21 @@ struct sGroGeneric* GEO_ul_Load_ObjectCallback(uint32_t offset)
     data += GRO_l_Struct_Load(&gro, data);
 
     groStruct = gro.intf->CreateFromBuffer(&gro, &data, WOR_gpst_WorldToLoadIn);
-    
+
+    /* Every creator sets an interface before it returns, so an object
+       without one did not come from one of them. Said here, where the
+       key is still in hand: a reference to such an object faults a long
+       way from the load, with nothing left to say which file it was. */
+    if (!groStruct || !groStruct->intf)
+    {
+        char where[160];
+
+        MEM_DescribeBlock(groStruct, where, sizeof(where));
+        DBG_OutputDebugString(
+            "gro: key %#x at %#x loaded as %p, which has no interface -- %s\n",
+            LOA_ul_GetCurrentKey(), offset, (void*)groStruct, where);
+    }
+
     if ((!LOA_gb_SpeedMode || BIG_gi_ReadMode != 2) && gro.intf->id == 1)
     {
         COL_OK3_Build((tGameObjectMain*)groStruct, 0, 0);
@@ -179,38 +194,31 @@ void GRO_PushLookAtMatrix(tGdi_DisplayData* dd, tGameObjectMain* gao)
 {
     Vec3 banking;
     Vec3 sight;
+    Vec3 swapped;
+    Vec3 scale;
     Mtx4x4 rotMtx;
 
     PRO_PerfCounterStartBlock(&dd->rasters[23]);
 
-    sight.x = gao->matrices->Pos.x - dd->ct.cam.objectMtx.Pos.x;
-    sight.y = gao->matrices->Pos.y - dd->ct.cam.objectMtx.Pos.y;
-    sight.z = gao->matrices->Pos.z - dd->ct.cam.objectMtx.Pos.z;
-    banking.x = dd->ct.cam.objectMtx.v2.x * -1.0f;
-    banking.y = dd->ct.cam.objectMtx.v2.y * -1.0f;
-    banking.z = dd->ct.cam.objectMtx.v2.z * -1.0f;
+    MATH_SubstractVec(&sight, &gao->matrices->Pos, &dd->ct.cam.objectMtx.Pos);
+    MATH_VecInvert(&banking, &dd->ct.cam.objectMtx.v2);
 
     MATH_MakeRotationMatrix_UsingSight(&rotMtx, &sight, &banking, 1);
-    
-    banking.x = rotMtx.v2.x * -1.0f;
-    banking.y = rotMtx.v2.y * -1.0f;
-    banking.z = rotMtx.v2.z * -1.0f;
-    
-    rotMtx.v2.x = rotMtx.v3.x;
-    rotMtx.v2.y = rotMtx.v3.y;
-    rotMtx.v2.z = rotMtx.v3.z;
 
-    rotMtx.v3.x = banking.x;
-    rotMtx.v3.y = banking.y;
-    rotMtx.v3.z = banking.z;
+    // the rotation comes back with its second and third axes the other
+    // way round from what the matrix stack wants, and the new third axis
+    // points the other way
+    MATH_VecInvert(&swapped, &rotMtx.v2);
+    rotMtx.v2 = rotMtx.v3;
+    rotMtx.v3 = swapped;
 
     rotMtx.Pos = gao->matrices->Pos;
     rotMtx.mtxflag |= 0x2;
 
     if ((OBJ_pst_GetAbsoluteMatrix(gao)->mtxflag & 0x8) != 0)
     {
-        MATH_GetScale(&banking, OBJ_pst_GetAbsoluteMatrix(gao));
-        MATH_SetScale(&rotMtx, &banking);
+        MATH_GetScale(&scale, OBJ_pst_GetAbsoluteMatrix(gao));
+        MATH_SetScale(&rotMtx, &scale);
     }
 
     PRO_PerfCounterEndBlock(&dd->rasters[23]);
@@ -243,7 +251,7 @@ void GRO_Render(struct sGameObjectMain* gao)
         dd->bigBuffer->flags = 0;
         if (geogro->intf->HasSomethingToRender(gaovo, &groRet))
         {
-            ++(dd->rasters[3].unk2);
+            ++(dd->rasters[3].valueFloat);
             if ((dd->presentationFlags & 0x80) != 0)
             {
                 PRO_PerfCounterStartBlock(&dd->rasters[24]);

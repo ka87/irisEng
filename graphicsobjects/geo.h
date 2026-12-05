@@ -1,12 +1,26 @@
 #pragma once
-#include <d3d9.h>
 #include "gro_common.h"
 #include "../common.h"
 
+/* Named below in a parameter list and nowhere else, so without this
+   each prototype would declare a type of its own, scoped to itself:
+   two functions taking "the same" pointer would not agree, and
+   assigning one to the other is a type error rather than the
+   intended opaque handle. */
+struct sGroGeneric;
+
+/* The renderer's buffers for a piece of geometry live in tGEOGRO
+   below. They belong to whichever renderer made them, they mean
+   nothing to anyone else, and nothing in the engine does anything
+   with them but hand them back -- so they are opaque handles here,
+   and this header, which most of the engine includes, names no
+   renderer's types and needs no renderer's API. Each renderer casts
+   them to its own. */
+
 typedef struct sGeoTriangleStripElem
 {
-    unsigned __int16 triangleIdx;
-    unsigned __int16 uvIdx;
+    uint16_t triangleIdx;
+    uint16_t uvIdx;
 } tGeoTriangleStripElem;
 
 typedef struct sGeoTriangleStrip
@@ -65,7 +79,7 @@ typedef struct sGeoTriangleChunks
     uint16_t* MRMUVIndices;
     struct sGeoMRMUVIndexElem* MRMUVIndexElems;
     struct sGeoWholeTriangleStripBlock* triangleStripBlock;
-    byte gap1[4];
+    uint8_t gap1[4];
 } tGeoTriangleChunks;
 
 typedef struct sGeoUVElem
@@ -95,7 +109,7 @@ typedef struct sGeoSknElem
     uint16_t multiPartElemID;
     uint16_t num;
     int32_t* weightsAndIndicesPtr;
-    byte gap[8];
+    uint8_t gap[8];
 } tGeoSknElem;
 
 typedef struct sGeoSknSub1
@@ -113,9 +127,9 @@ typedef struct sGeoSkn
 /*
 typedef struct sGeoSub6
 {
-    __int16 triangleChunkID;
-    unsigned __int16 num;
-    __int16* triangleChunkElemIDs;
+    int16_t triangleChunkID;
+    uint16_t num;
+    int16_t* triangleChunkElemIDs;
 } tGeoSub6;
 
 typedef struct sGeoSub5
@@ -153,21 +167,22 @@ typedef struct sGEOGRO
     unsigned int spritesNum;
     struct sGeoSprites* spritesPtr;
     struct sCobOK3* collisionPtr; /* struct sGeoCollisionMain */
-    IDirect3DVertexBuffer9* d3dvb;
-    IDirect3DVertexBuffer9* d3dvb2;
-    byte gap4b[4]; // ez mi??? a PC_FreeABackCache-nél ez a release ki van kommentezve mert nemtudom mi TODO FIXME
-    int d3dUVVBNum;
-    IDirect3DVertexBuffer9** d3dUVVB;
-    IDirect3DIndexBuffer9* d3dIndexBuf;
+    /* the renderer's own, opaque to everything outside it */
+    void* vertexBuffer;
+    void* vertexBuffer2;
+    uint8_t gap4b[4]; // ez mi??? a PC_FreeABackCache-nél ez a release ki van kommentezve mert nemtudom mi TODO FIXME
+    int uvBufferNum;
+    void** uvBuffers;
+    void* indexBuffer;
 } tGEOGRO;
 
-void GEO_MRM_SetNumberOfPoints_Percent(struct sGEOGRO* a1, float a2);
-void GEO_UseNormals(struct sGEOGRO* a1);
-void GEO_ComputeNormals(struct sGEOGRO* a1);
-void GEO_SKN_ComputeNormals(struct sGEOGRO* a1, Vec3* a2);
-struct sGEOGRO* GEO_pst_Create(int a1, int a2, int a3, int* a4);
-void GEO_AllocElementContent(struct sGeoTriangleChunks* a1);
-void GEO_Free(struct sGroGeneric* a1);
-int GEO_l_GetNumberOfTriangles(struct sGEOGRO* a1);
-struct sGEOMAT* GEO_GetMaterial(struct sGEOMAT* a1, int a2);
+void GEO_MRM_SetNumberOfPoints_Percent(struct sGEOGRO* geo, float quality);
+void GEO_UseNormals(struct sGEOGRO* geogro);
+void GEO_ComputeNormals(struct sGEOGRO* geo);
+void GEO_SKN_ComputeNormals(struct sGEOGRO* geo, Vec3* vertices);
+struct sGEOGRO* GEO_pst_Create(int vertexNum, int uvNum, int triangleChunkNum, int* vertexColors);
+void GEO_AllocElementContent(struct sGeoTriangleChunks* tc);
+void GEO_Free(struct sGroGeneric* geo);
+int GEO_l_GetNumberOfTriangles(struct sGEOGRO* geo);
+struct sGEOMAT* GEO_GetMaterial(struct sGEOMAT* mat, int idx);
 void GEO_Init();

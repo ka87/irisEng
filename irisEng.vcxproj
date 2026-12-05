@@ -17,9 +17,17 @@
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="DebugWithASAN|Win32">
+      <Configuration>DebugWithASAN</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DebugWithASAN|x64">
+      <Configuration>DebugWithASAN</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <VCProjectVersion>16.0</VCProjectVersion>
+    <VCProjectVersion>18.0</VCProjectVersion>
     <ProjectGuid>{22724152-77A3-459E-9E8C-FAAC352571E7}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>bgeEng</RootNamespace>
@@ -30,27 +38,43 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|Win32'" Label="Configuration">
+    <!-- A debugging build with the sanitizer and the debugging
+         allocator, kept apart from Debug so that Debug stays a plain
+         debugging build: this one is several times slower and cannot
+         carry edit and continue. -->
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
@@ -70,11 +94,17 @@
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <IncludePath>C:\BinkSDK;$(DXSDK_DIR)Include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\BinkSDK;$(SolutionDir)\irisEng\win\eax;$(DXSDK_DIR)Lib\x86;$(LibraryPath)</LibraryPath>
+    <LibraryPath>C:\BinkSDK;$(DXSDK_DIR)Lib\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
@@ -82,9 +112,20 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
     <IncludePath>C:\BinkSDK;$(DXSDK_DIR)Include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\BinkSDK;$(SolutionDir)\irisEng\win\eax;$(DXSDK_DIR)Lib\x86;$(LibraryPath)</LibraryPath>
+    <LibraryPath>C:\BinkSDK;$(DXSDK_DIR)Lib\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|Win32'">
+    <!-- Off because the sanitizer will not link beside it; see the note
+         on EnableASAN below. -->
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>C:\BinkSDK;$(DXSDK_DIR)Include;$(IncludePath)</IncludePath>
+    <LibraryPath>C:\BinkSDK;$(DXSDK_DIR)Lib\x86;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|x64'">
+    <!-- Off for the same reason as the Win32 one above. -->
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -92,14 +133,32 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL3\include;$(ProjectDir)thirdparty\ffmpeg\x32\include;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>winmm.lib;dxguid.lib;dinput8.lib;d3d9.lib;d3dx9.lib;binkw32.lib;eaxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- The prebuilt libav libraries are not built by this project and
+           not built by this compiler, and much of them is hand-written
+           assembly, so their objects carry no safe exception handler
+           table. On x86 the linker builds that table for the image and
+           then refuses any object that cannot contribute to it:
+             swresample.lib(..) : error LNK2026: module unsafe for SAFESEH image
+           The table is a property of the whole image, so the only answer
+           is to not ask for one. It is here as well as in Release even
+           though Debug links without complaint today: Debug links
+           incrementally, and an incremental link builds no table, which
+           is the only reason it does not. -->
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\ffmpeg\x32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;dxguid.lib;d3d9.lib;opengl32.lib;avcodec.lib;avformat.lib;avutil.lib;swscale.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy /d /y "$(ProjectDir)thirdparty\ffmpeg\x32\bin\*.dll" "$(OutDir)"</Command>
+      <Message>Copying the libav DLLs next to the exe</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -107,13 +166,139 @@
       </PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL3\include;$(ProjectDir)thirdparty\ffmpeg\x64\include;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <!-- Windows, as the Win32 configurations are: main.c has a
+           WinMain under _WIN32 and no main at all, which MSVC
+           defines on x64 too. A Console link looks for main and
+           does not find one. -->
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\ffmpeg\x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;dxguid.lib;d3d9.lib;opengl32.lib;avcodec.lib;avformat.lib;avutil.lib;swscale.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy /d /y "$(ProjectDir)thirdparty\ffmpeg\x64\bin\*.dll" "$(OutDir)"</Command>
+      <Message>Copying the libav DLLs next to the exe</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <!-- IRIS_MEM_DEBUG puts the pool allocator aside and gives every
+           engine block its own allocation, so a write past one lands in
+           the sanitizer's red zone rather than in the next engine
+           object, and a block handed back twice is named where it
+           happens. -->
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;IRIS_MEM_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <!-- AddressSanitizer, which is where the red zone after each
+           block, the quarantine on freed ones and the stacks of the
+           allocation, the free and the access come from. The three
+           below are not preferences: it will not build beside any of
+           them. Edit and continue writes a different kind of debug
+           information, the runtime checks instrument the same frames
+           the sanitizer does, and an incremental link leaves thunks it
+           cannot see through. -->
+      <EnableASAN>true</EnableASAN>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL3\include;$(ProjectDir)thirdparty\ffmpeg\x32\include;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- The prebuilt libav libraries carry no safe exception handler
+           table, and on x86 the linker refuses any object that cannot
+           contribute to the one it is building for the image. The table
+           is a property of the whole image, so the only answer is to
+           not ask for one. Debug|Win32 carries this for the same
+           reason; here it is not optional either way, because the link
+           is not incremental and so would build the table. -->
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\ffmpeg\x32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;dxguid.lib;d3d9.lib;opengl32.lib;avcodec.lib;avformat.lib;avutil.lib;swscale.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <!-- As the x64 one, with the 32-bit runtime. Which host directory
+           holds it depends on the toolchain the IDE is running, so both
+           are tried before giving up. -->
+      <Command>xcopy /d /y "$(ProjectDir)thirdparty\ffmpeg\x32\bin\*.dll" "$(OutDir)"
+if exist "$(VCToolsInstallDir)bin\Hostx64\x86\clang_rt.asan_dynamic-i386.dll" (
+  copy /y "$(VCToolsInstallDir)bin\Hostx64\x86\clang_rt.asan_dynamic-i386.dll" "$(OutDir)" &gt;nul
+) else if exist "$(VCToolsInstallDir)bin\Hostx86\x86\clang_rt.asan_dynamic-i386.dll" (
+  copy /y "$(VCToolsInstallDir)bin\Hostx86\x86\clang_rt.asan_dynamic-i386.dll" "$(OutDir)" &gt;nul
+) else (
+  echo NOTE: clang_rt.asan_dynamic-i386.dll is not in this toolchain, so AddressSanitizer is not installed.
+  echo       Add "C++ AddressSanitizer" in the Visual Studio Installer, or clear Enable Address Sanitizer
+  echo       for this configuration. IRIS_MEM_DEBUG alone still separates every block.
+)</Command>
+      <Message>Copying the libav DLLs and the sanitizer runtime next to the exe</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugWithASAN|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <!-- IRIS_MEM_DEBUG puts the pool allocator aside and gives every
+           engine block its own allocation, so a write past one lands in
+           the sanitizer's red zone rather than in the next engine
+           object, and a block handed back twice is named where it
+           happens. -->
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;IRIS_MEM_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <!-- AddressSanitizer, which is where the red zone after each
+           block, the quarantine on freed ones and the stacks of the
+           allocation, the free and the access come from. The three
+           below are not preferences: it will not build beside any of
+           them. Edit and continue writes a different kind of debug
+           information, the runtime checks instrument the same frames
+           the sanitizer does, and an incremental link leaves thunks it
+           cannot see through. -->
+      <EnableASAN>true</EnableASAN>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL3\include;$(ProjectDir)thirdparty\ffmpeg\x64\include;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <!-- Windows, as the other configurations are: main.c has a
+           WinMain under _WIN32 and no main at all, which MSVC defines
+           on x64 too. A Console link looks for main and does not find
+           one. -->
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\ffmpeg\x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;dxguid.lib;d3d9.lib;opengl32.lib;avcodec.lib;avformat.lib;avutil.lib;swscale.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <!-- The sanitizer's own runtime goes next to the exe as well. It
+           ships with the compiler rather than with the program, and
+           nothing puts it on the path: without it the exe does not
+           start at all, and the only thing said about it is that a
+           dependent DLL was not found.
+
+           Copied rather than relied upon, so that the exe also runs
+           from outside the IDE. If it is not there to copy, the
+           sanitizer component is not installed: the message below says
+           so, and the build still finishes, because IRIS_MEM_DEBUG on
+           its own is most of the point and needs nothing. -->
+      <Command>xcopy /d /y "$(ProjectDir)thirdparty\ffmpeg\x64\bin\*.dll" "$(OutDir)"
+if exist "$(VCToolsInstallDir)bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" (
+  copy /y "$(VCToolsInstallDir)bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" "$(OutDir)" &gt;nul
+) else (
+  echo NOTE: clang_rt.asan_dynamic-x86_64.dll is not in this toolchain, so AddressSanitizer is not installed.
+  echo       Add "C++ AddressSanitizer" in the Visual Studio Installer, or clear Enable Address Sanitizer
+  echo       for this configuration. IRIS_MEM_DEBUG alone still separates every block.
+)</Command>
+      <Message>Copying the libav DLLs and the sanitizer runtime next to the exe</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
@@ -123,16 +308,27 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL3\include;$(ProjectDir)thirdparty\ffmpeg\x32\include;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>winmm.lib;dxguid.lib;dinput8.lib;d3d9.lib;d3dx9.lib;binkw32.lib;eaxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- See the note in the Debug|Win32 block. This is the
+           configuration it actually matters in: the two optimisations
+           above rule out an incremental link, so the table is built
+           here and the libav objects fail it. -->
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\ffmpeg\x32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;dxguid.lib;d3d9.lib;opengl32.lib;avcodec.lib;avformat.lib;avutil.lib;swscale.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy /d /y "$(ProjectDir)thirdparty\ffmpeg\x32\bin\*.dll" "$(OutDir)"</Command>
+      <Message>Copying the libav DLLs next to the exe</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -142,15 +338,26 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\SDL3\include;$(ProjectDir)thirdparty\ffmpeg\x64\include;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <!-- Windows, as the Win32 configurations are: main.c has a
+           WinMain under _WIN32 and no main at all, which MSVC
+           defines on x64 too. A Console link looks for main and
+           does not find one. -->
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>$(ProjectDir)thirdparty\ffmpeg\x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;dxguid.lib;d3d9.lib;opengl32.lib;avcodec.lib;avformat.lib;avutil.lib;swscale.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy /d /y "$(ProjectDir)thirdparty\ffmpeg\x64\bin\*.dll" "$(OutDir)"</Command>
+      <Message>Copying the libav DLLs next to the exe</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="actions.c" />
@@ -158,150 +365,6 @@
     <ClCompile Include="ai\ai_aifunctions.c" />
     <ClCompile Include="ai\ai_animationfunctions.c" />
     <ClCompile Include="ai\ai_arrfunctions.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_action_reaction.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_activateur.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_activateur_avec_sf.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_activator_simple.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_charlie.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_crochax.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_cv_aircraft.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_depanneuse.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_domz_sansue.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_enterprise.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_fun_baleine.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_gamemploi.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_garde_anti_vaiseeau.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_garde_barriere_entrepot.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_garde_barriere_mine.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_jeteparle.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_jumping_snake.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_luciole.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_pod_de_reparation.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_pompier.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_raskass.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_ratbleu.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_section_alpha_transport.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_spectre.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_ticpoil.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_torpille.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_twin_ion_engine.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vaisseau_hyllis.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vaisseau_hyllis_flic.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vaisseau_transport_militaire.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_vendeur.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_actor_wafwaf.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_afx_manager.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_aircraft.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_aircraft_ventouse.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_armoire.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ascenseur_nazh.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_barrique.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_bison_fute.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_bouee_anti_aircraft.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_bv_active_desactive.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_caisse_man_missile.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_camera.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_combat.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_companion.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_dca.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_dead_if_invisible.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_des_tourelle_laser.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_detectors.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_distrib_crunsh.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_dogfight_manager.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_e3.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ent_missile.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ent_shoot_follower.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_ent_shoot_simple.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_es_au_sol.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_es_ciel.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_etoile_filante.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_flic_tir.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_frisbee.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_gao_shaker.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_generateur_lanceur.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_get_object_on_ground.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_board_panel.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_carte.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_hyllis_manager.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_managers.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_global_mapmanager.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_grillon_cigales.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_helper_text.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_hovercraft_shoot.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_hyllis_meteor.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_hyllis_meteor_manager.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_indice_avancement_jeu.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_indice_jeu_local.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_info_animaux.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_cacheobject.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_manager.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_photo.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_inv_secundo_et_la_facture.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_jauge_ennemi.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_laser.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lecteur_carte.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lecteur_code.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_letters.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lights.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_lipsync_auto.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_main_logo.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_main_menu.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_main_newgame.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_mirror.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_misc.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_mobile.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_monstroplante.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_monstroplante_death.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_nrj_pure.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_objects.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_object_floatingobj.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_object_scalator.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_objet_genere.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_onde_de_choc.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_perle.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_pilot_wing_ring.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_porte.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_porte_anti_domz.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_porte_armoire.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_projectile.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_random_track_player.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sally.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sally_tetechercheuses.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_arrose.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_changecolor.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_disapear.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_disapear2.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_dome_hyllis.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_eclaire.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_flash.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_flashtexture.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_fragments.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_goutte_o.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_pas_poussiere.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_phare.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_plouf.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_redflash.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_smoke.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_xmen.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snap_on_actor.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_capawatch_randomplay.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_mdf_bvfrontiere.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_mdf_periode.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_mdf_sf.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_musicfight.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_musique_jour_nuit_zone.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_sfndelay.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sound.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_switch.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_tir_blok_hyllis.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_videoplayer.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_zone_ordre_vala.c" />
-    <ClCompile Include="ai\ai_bge\ai_compliedscripts_actor_mouette.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_sfx_sally_shield.c" />
-    <ClCompile Include="ai\ai_bge\ai_compiledscripts_snd_loop_vol_freq_capa.c" />
     <ClCompile Include="ai\ai_categories.c" />
     <ClCompile Include="ai\ai_colfunctions.c" />
     <ClCompile Include="ai\ai_compiledscripts.c" />
@@ -338,11 +401,31 @@
     <ClCompile Include="collision.c" />
     <ClCompile Include="common.c" />
     <ClCompile Include="dbg.c" />
+    <ClCompile Include="depthblur.c" />
     <ClCompile Include="dynamics.c" />
     <ClCompile Include="engine.c" />
+    <ClCompile Include="editorcamera.c" />
     <ClCompile Include="events.c" />
     <ClCompile Include="gameobject.c" />
     <ClCompile Include="gdi.c" />
+    <ClCompile Include="font.c" />
+    <ClCompile Include="fog.c" />
+    <ClCompile Include="cinebands.c" />
+    <ClCompile Include="aftereffects\aecolor.c" />
+    <ClCompile Include="aftereffects\aeframe.c" />
+    <ClCompile Include="datapath.c" />
+    <ClCompile Include="fileio.c" />
+    <ClCompile Include="debugkeys.c" />
+    <ClCompile Include="flatlayer.c" />
+    <ClCompile Include="projection.c" />
+    <ClCompile Include="geovertex.c" />
+    <ClCompile Include="geosprite.c" />
+    <ClCompile Include="rasterstate.c" />
+    <ClCompile Include="matrixmath.c" />
+    <ClCompile Include="platform\d3dtex.c" />
+    <ClCompile Include="platform\glload.c" />
+    <ClCompile Include="platform\glshader.c" />
+    <ClCompile Include="platform\glrender.c" />
     <ClCompile Include="gfx.c" />
     <ClCompile Include="gfx\gfxanotherflare.c" />
     <ClCompile Include="gfx\gfxborderfade.c" />
@@ -376,60 +459,64 @@
     <ClCompile Include="graphicsobjects\way.c" />
     <ClCompile Include="grid.c" />
     <ClCompile Include="groups.c" />
+    <ClCompile Include="handle.c" />
+    <ClCompile Include="renderers.c" />
+    <ClCompile Include="settings.c" />
     <ClCompile Include="inputoutput.c" />
-    <ClCompile Include="jpeg-6b\jcapimin.c" />
-    <ClCompile Include="jpeg-6b\jcapistd.c" />
-    <ClCompile Include="jpeg-6b\jccoefct.c" />
-    <ClCompile Include="jpeg-6b\jccolor.c" />
-    <ClCompile Include="jpeg-6b\jcdctmgr.c" />
-    <ClCompile Include="jpeg-6b\jchuff.c" />
-    <ClCompile Include="jpeg-6b\jcinit.c" />
-    <ClCompile Include="jpeg-6b\jcmainct.c" />
-    <ClCompile Include="jpeg-6b\jcmarker.c" />
-    <ClCompile Include="jpeg-6b\jcmaster.c" />
-    <ClCompile Include="jpeg-6b\jcomapi.c" />
-    <ClCompile Include="jpeg-6b\jcparam.c" />
-    <ClCompile Include="jpeg-6b\jcphuff.c" />
-    <ClCompile Include="jpeg-6b\jcprepct.c" />
-    <ClCompile Include="jpeg-6b\jcsample.c" />
-    <ClCompile Include="jpeg-6b\jctrans.c" />
-    <ClCompile Include="jpeg-6b\jdapimin.c" />
-    <ClCompile Include="jpeg-6b\jdapistd.c" />
-    <ClCompile Include="jpeg-6b\jdatadst.c" />
-    <ClCompile Include="jpeg-6b\jdatasrc.c" />
-    <ClCompile Include="jpeg-6b\jdcoefct.c" />
-    <ClCompile Include="jpeg-6b\jdcolor.c" />
-    <ClCompile Include="jpeg-6b\jddctmgr.c" />
-    <ClCompile Include="jpeg-6b\jdhuff.c" />
-    <ClCompile Include="jpeg-6b\jdinput.c" />
-    <ClCompile Include="jpeg-6b\jdmainct.c" />
-    <ClCompile Include="jpeg-6b\jdmarker.c" />
-    <ClCompile Include="jpeg-6b\jdmaster.c" />
-    <ClCompile Include="jpeg-6b\jdmerge.c" />
-    <ClCompile Include="jpeg-6b\jdphuff.c" />
-    <ClCompile Include="jpeg-6b\jdpostct.c" />
-    <ClCompile Include="jpeg-6b\jdsample.c" />
-    <ClCompile Include="jpeg-6b\jdtrans.c" />
-    <ClCompile Include="jpeg-6b\jerror.c" />
-    <ClCompile Include="jpeg-6b\jfdctflt.c" />
-    <ClCompile Include="jpeg-6b\jfdctfst.c" />
-    <ClCompile Include="jpeg-6b\jfdctint.c" />
-    <ClCompile Include="jpeg-6b\jidctflt.c" />
-    <ClCompile Include="jpeg-6b\jidctfst.c" />
-    <ClCompile Include="jpeg-6b\jidctint.c" />
-    <ClCompile Include="jpeg-6b\jidctred.c" />
-    <ClCompile Include="jpeg-6b\jmemjade.c" />
-    <ClCompile Include="jpeg-6b\jmemmgr.c" />
-    <ClCompile Include="jpeg-6b\jquant1.c" />
-    <ClCompile Include="jpeg-6b\jquant2.c" />
-    <ClCompile Include="jpeg-6b\jutils.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcapimin.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcapistd.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jccoefct.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jccolor.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcdctmgr.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jchuff.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcinit.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcmainct.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcmarker.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcmaster.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcomapi.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcparam.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcphuff.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcprepct.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jcsample.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jctrans.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdapimin.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdapistd.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdatadst.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdatasrc.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdcoefct.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdcolor.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jddctmgr.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdhuff.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdinput.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdmainct.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdmarker.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdmaster.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdmerge.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdphuff.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdpostct.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdsample.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jdtrans.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jerror.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jfdctflt.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jfdctfst.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jfdctint.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jidctflt.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jidctfst.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jidctint.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jidctred.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jmemjade.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jmemmgr.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jquant1.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jquant2.c" />
+    <ClCompile Include="thirdparty\jpeg-6b\jutils.c" />
     <ClCompile Include="lights.c" />
     <ClCompile Include="loading.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="materialanddraw.c" />
+    <ClCompile Include="materialuv.c" />
     <ClCompile Include="math.c" />
     <ClCompile Include="memory.c" />
-    <ClCompile Include="minilzo\minilzo.c" />
+    <ClCompile Include="thirdparty\minilzo\minilzo.c" />
     <ClCompile Include="modifiers.c" />
     <ClCompile Include="modifiers\crushmodifier.c" />
     <ClCompile Include="modifiers\explodemodifier.c" />
@@ -459,6 +546,8 @@
     <ClCompile Include="particlegenerator.c" />
     <ClCompile Include="photo.c" />
     <ClCompile Include="proceduraltextures.c" />
+    <ClCompile Include="platform.c" />
+    <ClCompile Include="sndplatform.c" />
     <ClCompile Include="profiler.c" />
     <ClCompile Include="sectors.c" />
     <ClCompile Include="sideload.c" />
@@ -474,13 +563,211 @@
     <ClCompile Include="time.c" />
     <ClCompile Include="view.c" />
     <ClCompile Include="water.c" />
+    <ClCompile Include="watermesh.c" />
+    <ClCompile Include="waterreflect.c" />
+    <ClCompile Include="aftereffects\aefade.c" />
+    <ClCompile Include="aftereffects\aehue.c" />
+    <ClCompile Include="aftereffects\aemaster.c" />
+    <ClCompile Include="aftereffects\aemotion.c" />
+    <ClCompile Include="aftereffects\aezoom2.c" />
+    <ClCompile Include="perfbars.c" />
+    <ClCompile Include="platform\perfdisplay.c" />
+    <ClCompile Include="pngsave.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="watersmooth.c" />
     <ClCompile Include="ways.c" />
-    <ClCompile Include="win\adpcm.c" />
-    <ClCompile Include="win\wingdi.c" />
-    <ClCompile Include="win\wingdi_aftereffects.c" />
-    <ClCompile Include="win\wininputoutput.c" />
-    <ClCompile Include="win\winsound.c" />
+    <ClCompile Include="platform\adpcm.c" />
+    <ClCompile Include="platform\d3drender.c" />
+    <ClCompile Include="platform\d3daftereffects.c" />
+    <ClCompile Include="platform\d3drow.c" />
+    <ClCompile Include="platform\d3dsun.c" />
+    <ClCompile Include="platform\d3dvideo.c" />
+    <ClCompile Include="platform\inputbackend.c" />
+    <ClCompile Include="platform\overlay.c" />
+    <ClCompile Include="platform\sndvideo.c" />
+    <ClCompile Include="video.c" />
+    <ClCompile Include="platform\sndbackend.c" />
+    <ClCompile Include="platform\syscompat.c" />
     <ClCompile Include="world.c" />
+    <!-- FreeType, vendored in thirdparty/freetype. Each of these is an
+         amalgamation that includes its own siblings, so these thirteen
+         are the whole library at this configuration. See that folder's
+         README.md for how the set was derived. -->
+    <ClCompile Include="thirdparty\freetype\src\base\ftsystem.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftinit.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftdebug.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftbase.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftbitmap.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftglyph.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\base\ftmm.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\truetype\truetype.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\sfnt\sfnt.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\smooth\smooth.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\autofit\autofit.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\psnames\psnames.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\freetype\src\gzip\ftgzip.c">
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;FT_CONFIG_MODULES_H=&lt;ftmodule.h&gt;;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\freetype\iriseng;$(ProjectDir)thirdparty\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <!-- zlib and libpng, vendored in thirdparty/zlib and
+         thirdparty/libpng: the screenshot and savegame-photo
+         writer in pngsave.c is built on them. Warnings are off
+         because neither is our code to fix. See each folder's
+         README.md for the version and how the set was derived. -->
+    <ClCompile Include="thirdparty\zlib\adler32.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\compress.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\crc32.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\deflate.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\infback.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\inffast.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\inflate.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\inftrees.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\trees.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\uncompr.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\zlib\zutil.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\png.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngerror.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngget.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngmem.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngpread.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngread.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngrio.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngrtran.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngrutil.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngset.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngtrans.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngwio.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngwrite.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngwtran.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="thirdparty\libpng\pngwutil.c">
+      <AdditionalIncludeDirectories>$(ProjectDir)thirdparty\zlib;$(ProjectDir)thirdparty\libpng;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ai.h" />
@@ -488,7 +775,6 @@
     <ClInclude Include="ai\ai_aifunctions.h" />
     <ClInclude Include="ai\ai_animationfunctions.h" />
     <ClInclude Include="ai\ai_arrfunctions.h" />
-    <ClInclude Include="ai\ai_bge\ai_compiledscripts_inc.h" />
     <ClInclude Include="ai\ai_colfunctions.h" />
     <ClInclude Include="ai\ai_compiledscripts.h" />
     <ClInclude Include="ai\ai_debugfunctions.h" />
@@ -518,8 +804,10 @@
     <ClInclude Include="collision.h" />
     <ClInclude Include="common.h" />
     <ClInclude Include="dbg.h" />
+    <ClInclude Include="depthblur.h" />
     <ClInclude Include="dynamics.h" />
     <ClInclude Include="engine.h" />
+    <ClInclude Include="editorcamera.h" />
     <ClInclude Include="events.h" />
     <ClInclude Include="gameobject.h" />
     <ClInclude Include="gdi.h" />
@@ -556,29 +844,52 @@
     <ClInclude Include="graphicsobjects\way.h" />
     <ClInclude Include="grid.h" />
     <ClInclude Include="groups.h" />
+    <ClInclude Include="handle.h" />
+    <ClInclude Include="renderers.h" />
+    <ClInclude Include="settings.h" />
+    <ClInclude Include="font.h" />
+    <ClInclude Include="fog.h" />
+    <ClInclude Include="cinebands.h" />
+    <ClInclude Include="aftereffects\aecolor.h" />
+    <ClInclude Include="aftereffects\aeframe.h" />
+    <ClInclude Include="datapath.h" />
+    <ClInclude Include="fileio.h" />
+    <ClInclude Include="debugkeys.h" />
+    <ClInclude Include="flatlayer.h" />
+    <ClInclude Include="projection.h" />
+    <ClInclude Include="geovertex.h" />
+    <ClInclude Include="geosprite.h" />
+    <ClInclude Include="rasterstate.h" />
+    <ClInclude Include="matrixmath.h" />
+    <ClInclude Include="platform\d3dtex.h" />
+    <ClInclude Include="platform\glcore.h" />
+    <ClInclude Include="platform\glload.h" />
+    <ClInclude Include="platform\glshader.h" />
+    <ClInclude Include="platform\glrender.h" />
     <ClInclude Include="inputoutput.h" />
-    <ClInclude Include="jpeg-6b\cderror.h" />
-    <ClInclude Include="jpeg-6b\cdjpeg.h" />
-    <ClInclude Include="jpeg-6b\jchuff.h" />
-    <ClInclude Include="jpeg-6b\jconfig.h" />
-    <ClInclude Include="jpeg-6b\jdct.h" />
-    <ClInclude Include="jpeg-6b\jdhuff.h" />
-    <ClInclude Include="jpeg-6b\jerror.h" />
-    <ClInclude Include="jpeg-6b\jinclude.h" />
-    <ClInclude Include="jpeg-6b\jmemsys.h" />
-    <ClInclude Include="jpeg-6b\jmorecfg.h" />
-    <ClInclude Include="jpeg-6b\jpegint.h" />
-    <ClInclude Include="jpeg-6b\jpeglib.h" />
-    <ClInclude Include="jpeg-6b\jversion.h" />
-    <ClInclude Include="jpeg-6b\transupp.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\cderror.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\cdjpeg.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jchuff.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jconfig.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jdct.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jdhuff.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jerror.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jinclude.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jmemsys.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jmorecfg.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jpegint.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jpeglib.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\jversion.h" />
+    <ClInclude Include="thirdparty\jpeg-6b\transupp.h" />
     <ClInclude Include="lights.h" />
     <ClInclude Include="loading.h" />
     <ClInclude Include="materialanddraw.h" />
     <ClInclude Include="math.h" />
+    <ClInclude Include="memdebug.inc" />
     <ClInclude Include="memory.h" />
-    <ClInclude Include="minilzo\lzoconf.h" />
-    <ClInclude Include="minilzo\lzodefs.h" />
-    <ClInclude Include="minilzo\minilzo.h" />
+    <ClInclude Include="thirdparty\minilzo\lzoconf.h" />
+    <ClInclude Include="thirdparty\minilzo\lzodefs.h" />
+    <ClInclude Include="thirdparty\minilzo\minilzo.h" />
     <ClInclude Include="modifiers.h" />
     <ClInclude Include="modifiers\crushmodifier.h" />
     <ClInclude Include="modifiers\explodemodifier.h" />
@@ -606,6 +917,8 @@
     <ClInclude Include="modifiers\xmenmodifier.h" />
     <ClInclude Include="particlegenerator.h" />
     <ClInclude Include="photo.h" />
+    <ClInclude Include="platform.h" />
+    <ClInclude Include="sndplatform.h" />
     <ClInclude Include="profiler.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="sectors.h" />
@@ -622,12 +935,30 @@
     <ClInclude Include="time.h" />
     <ClInclude Include="view.h" />
     <ClInclude Include="water.h" />
+    <ClInclude Include="watermesh.h" />
+    <ClInclude Include="waterreflect.h" />
+    <ClInclude Include="aftereffects\aefade.h" />
+    <ClInclude Include="aftereffects\aehue.h" />
+    <ClInclude Include="aftereffects\aemaster.h" />
+    <ClInclude Include="aftereffects\aemotion.h" />
+    <ClInclude Include="aftereffects\aezoom2.h" />
+    <ClInclude Include="pngsave.h" />
+    <ClInclude Include="version.h" />
+    <ClInclude Include="perfbars.h" />
+    <ClInclude Include="platform\perfdisplay.h" />
+    <ClInclude Include="watersmooth.h" />
     <ClInclude Include="ways.h" />
-    <ClInclude Include="win\adpcm.h" />
-    <ClInclude Include="win\eax\eax.h" />
-    <ClInclude Include="win\wingdi.h" />
-    <ClInclude Include="win\wininputoutput.h" />
-    <ClInclude Include="win\winsound.h" />
+    <ClInclude Include="platform\adpcm.h" />
+    <ClInclude Include="platform\d3drow.h" />
+    <ClInclude Include="platform\d3dsun.h" />
+    <ClInclude Include="platform\d3dvideo.h" />
+    <ClInclude Include="platform\d3drender.h" />
+    <ClInclude Include="platform\inputbackend.h" />
+    <ClInclude Include="platform\overlay.h" />
+    <ClInclude Include="video.h" />
+    <ClInclude Include="platform\sndvideo.h" />
+    <ClInclude Include="platform\sndbackend.h" />
+    <ClInclude Include="platform\syscompat.h" />
     <ClInclude Include="world.h" />
   </ItemGroup>
   <ItemGroup>
@@ -637,7 +968,25 @@
     <Image Include="iriseng.ico" />
     <Image Include="iriseng.png" />
   </ItemGroup>
+  <!-- SDL3, built from the vendored source rather than linked against a
+       copy installed on the machine. Its own project is used as it
+       ships, so updating SDL is replacing a directory; referencing it
+       here is what builds it first and puts SDL3.dll beside the exe. -->
+  <ItemGroup>
+    <ProjectReference Include="thirdparty\SDL3\VisualC\SDL\SDL.vcxproj">
+      <Project>{81ce8daf-ebb2-4761-8e45-b71abcca8c68}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <!-- The x64 configurations link the five libav libraries out of
+       thirdparty\ffmpeg\x64, which is not committed. Without this the
+       first sign of its absence is five unresolved externals at the
+       link, which says nothing about what to do; with it the build
+       stops before compiling and names the file that explains. -->
+  <Target Name="CheckLibavX64" BeforeTargets="ClCompile" Condition="'$(Platform)'=='x64'">
+    <Error Condition="!Exists('$(ProjectDir)thirdparty\ffmpeg\x64\lib\avcodec.lib')"
+           Text="The 64-bit libav libraries are not in thirdparty\ffmpeg\x64. Put a win64 LGPL shared build's include, lib and bin there, laid out as thirdparty\ffmpeg\x32 is; thirdparty\ffmpeg\x64\README.md says which build and what goes where. The Win32 configurations are unaffected." />
+  </Target>
 </Project>

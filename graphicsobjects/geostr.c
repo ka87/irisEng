@@ -3,2315 +3,1393 @@
 #include "../strings.h"
 #include "../time.h"
 #include "geostr.h"
+#include "../flatlayer.h"
 
 unsigned int ul_SubMatOrder[] = { 8, 9, 0x0D, 0x10, 0x0A, 0x0B, 0x0C, 0x0E, 0x0F, 0, 1, 2, 3, 4, 5, 6, 7, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17 };
 
 tGEOSTRStruct* STR_pst_Create()
 {
-    tGEOSTRStruct* v0;
-    tGEOSTRStringData* v1;
-    unsigned int v2;
+    tGEOSTRStruct* str;
 
-    v0 = (tGEOSTRStruct*)MEM_p_Alloc(sizeof(tGEOSTRStruct));
-    memset(v0, 0, sizeof(tGEOSTRStruct));
-    GRO_Struct_Init((tGroGeneric*)v0, 10);
-    v0->stringNum = 32;
-    v1 = (tGEOSTRStringData*)MEM_p_Alloc(32 * sizeof(tGEOSTRStringData));
-    v0->stringData = v1;
-    memset(v1, 0, 32 * sizeof(tGEOSTRStringData));
-    v0->effectsNum = 0;
-    v2 = 40 * v0->stringNum;
-    v0->maxEffectsNum = 32;
-    v0->width = 640;
-    v0->height = 480;
-    memset(v0->effect, 0, v2);
-    v0->fontMaterialID = -1;
-    return v0;
+    str = (tGEOSTRStruct*)MEM_p_Alloc(sizeof(tGEOSTRStruct));
+    memset(str, 0, sizeof(tGEOSTRStruct));
+    GRO_Struct_Init((tGroGeneric*)str, 10);
+
+    str->stringNum = 32;
+    str->stringData = (tGEOSTRStringData*)MEM_p_Alloc(32 * sizeof(tGEOSTRStringData));
+    memset(str->stringData, 0, 32 * sizeof(tGEOSTRStringData));
+
+    str->effectsNum = 0;
+    str->maxEffectsNum = 32;
+    memset(str->effect, 0, 40 * str->stringNum);
+
+    str->width = 640;
+    str->height = 480;
+    str->fontMaterialID = -1;
+    return str;
 }
 
-struct sGroGeneric* STR_p_CreateFromBuffer(struct sGroGeneric* _C, char** a1, struct sWorld* world)
+struct sGroGeneric* STR_p_CreateFromBuffer(struct sGroGeneric* gro, char** readptr,
+                                           struct sWorld* world)
 {
-    tGEOSTRStruct* v2;
-    int v3;
-    tGEOSTRLetter* v4;
-    tGEOSTRStruct* result;
+    tGEOSTRStruct* str;
+    int letterNum;
 
-    v2 = STR_pst_Create();
-    v3 = LOA_ReadLong(a1, 0, 1);
-    v2->unkNum = v3;
-    if (v3)
-        v2->letters = (tGEOSTRLetter*)MEM_p_Alloc(sizeof(tGEOSTRLetter) * v3);
+    str = STR_pst_Create();
+    letterNum = LOA_ReadLong(readptr, 0, 1);
+    str->unkNum = letterNum;
+
+    if (letterNum)
+        str->letters = (tGEOSTRLetter*)MEM_p_Alloc(sizeof(tGEOSTRLetter) * letterNum);
     else
-        v2->letters = 0;
-    v4 = v2->letters;
-    if (v4)
+        str->letters = 0;
+
+    if (!str->letters)
     {
-        if (v4 < &v4[v2->unkNum])
-            memset(v4, 0, ((sizeof(tGEOSTRLetter) * v2->unkNum - 1) & 0xFFFFFFF0) + sizeof(tGEOSTRLetter));
-        result = v2;
+        str->unkNum = 0;
+        return (tGroGeneric*)str;
     }
-    else
-    {
-        v2->unkNum = 0;
-        result = v2;
-    }
-    return (tGroGeneric*)result;
+
+    if (str->unkNum > 0)
+        memset(str->letters, 0, sizeof(tGEOSTRLetter) * str->unkNum);
+    return (tGroGeneric*)str;
 }
 
-void STR_Free(struct sGroGeneric* a1)
+void STR_Free(struct sGroGeneric* gro)
 {
-    tGEOSTRStruct* a1a;
-    if (a1 && a1->intf->id == 10 && a1->usageCount <= 0)
-    {
-        a1a = (tGEOSTRStruct*)a1;
-        //nullsub_32();
-        if (a1a->unkNum)
-            MEM_Free(a1a->letters);
-        if (a1a->stringNum)
-            MEM_Free(a1a->stringData);
-        LOA_DeleteAddress((int)a1a);
-        MEM_Free(a1a);
-    }
+    tGEOSTRStruct* str;
+
+    if (!gro || gro->intf->id != 10 || gro->usageCount > 0)
+        return;
+
+    str = (tGEOSTRStruct*)gro;
+    if (str->unkNum)
+        MEM_Free(str->letters);
+    if (str->stringNum)
+        MEM_Free(str->stringData);
+    LOA_DeleteAddress(HDL_ul_Handle(str));
+    MEM_Free(str);
 }
 
-int STR_l_HasSomethingToRender(struct sGameObjectVisualObject* a1, struct sGroGeneric** a2)
+int STR_l_HasSomethingToRender(struct sGameObjectVisualObject* gaovo, struct sGroGeneric** gro)
 {
-    *a2 = NULL;
+    *gro = NULL;
     return 1;
 }
 
-void STR_Reinit(struct sGroGeneric* a1)
+void STR_Reinit(struct sGroGeneric* gro)
 {
-    tGEOSTRStruct* a1a = (tGEOSTRStruct*)a1;
+    tGEOSTRStruct* str;
 
-    memset(a1a->stringData, 0, sizeof(tGEOSTRStringData) * a1a->stringNum);
-    a1a->effectsNum = 0;
+    str = (tGEOSTRStruct*)gro;
+    memset(str->stringData, 0, sizeof(tGEOSTRStringData) * str->stringNum);
+    str->effectsNum = 0;
 }
 
-int STR_l_Effect_Treat(tGEOSTRStruct* a1, tGEOSTREffectStruct* inner1)
+static int STR_l_Effect_LetterSpan(tStrEffectRun* run)
 {
-    tGEOSTRStringData* v3;
-    int result;
-    int v5;
-    tGEOSTRLetter* v6;
-    tGEOSTRLetter* v7;
-    int v8;
-    int v9;
-    unsigned int* v10;
-    unsigned int v11; 
-    unsigned int v12; 
-    unsigned int* v13;
-    unsigned int v14; 
-    int* i;
-    double v16;
-    BOOL v17; 
-    int v18; 
-    unsigned int v19;
-    int* v20;
-    unsigned int v21;
-    unsigned int* v22;
-    double v23;
-    int v24; 
-    int v25;
-    Vec3* v26;
-    Vec3* v27;
-    Vec3* v28;
-    int* v29; 
-    int v30; 
-    int v31; 
-    int* v32;
-    unsigned int v33;
-    int* v34;
-    double v35;
-    Vec3* v36; 
-    double v37;
-    Vec3* v38; 
-    Vec3* v39; 
-    long double v40;
-    double v41;
-    double v42;
-    double v43;
-    Vec3* v44; 
-    Vec3* v45; 
-    Vec3* v46; 
-    double v47;
-    double v48;
-    double v49;
-    unsigned int v50;
-    unsigned int* v51;
-    unsigned int v52;
-    unsigned int* v53;
-    double v54;
-    Vec3* v55; 
-    double v56;
-    double v57;
-    double v58;
-    double v59;
-    double v60;
-    double v61;
-    double v62;
-    Vec3* v63; 
-    unsigned int v64;
-    double v65;
-    double v66;
-    double v67;
-    double v68;
-    double v69;
-    Vec3* v70; 
-    Vec3* v71; 
-    Vec3* v72; 
-    Vec3* v73; 
-    double v74;
-    double v75;
-    Vec3* v76; 
-    double v77;
-    double v78;
-    tGEOGRO* v79;
-    Vec3* v80;
-    Vec3* v81;
-    Vec3* v82;
-    Vec3* v83;
-    double v84;
-    Vec3* v85; 
-    Vec3* v86; 
-    Vec3* v87; 
-    Vec3* m;
-    double v89;
-    unsigned int v90; 
-    tGEOGRO* v91;
-    int* v92;
-    double v93;
-    Vec3* v94; 
-    Vec3* v95; 
-    Vec3* v96; 
-    unsigned int v97;
-    int* n; 
-    double v99;
-    double v100;
-    Vec3* v101; 
-    double v102;
-    Vec3* v103; 
-    Vec3* v104; 
-    double v105;
-    double v106;
-    double v107;
-    Vec3* v108; 
-    unsigned int v109;
-    Vec3* v110; 
-    Vec3* v111; 
-    double v112; 
-    Vec3* jj; 
-    double v114;
-    double v115;
-    double v116;
-    Vec3* v117;
-    Vec3* v118;
-    Vec3* v119;
-    double v120;
-    double v121;
-    double v122;
-    Vec3* v123; 
-    int v124; 
-    double v125;
-    int* v126; 
-    Vec3* v127;
-    Vec3* v128;
-    int v129; 
-    double v130;
-    Vec3* v131; 
-    Vec3* v132; 
-    int* v133; 
-    int v134; 
-    int v135; 
-    double v136; 
-    Vec3* v137;
-    int v138; 
-    double v139;
-    int v140; 
-    int v141; 
-    Vec3* v142; 
-    tGeoUVElem* v143;
-    double v144;
-    double v145;
-    double v146;
-    int v147; 
-    Vec3* v148;
-    tGeoUVElem* v149;
-    double v150;
-    double v151;
-    double v152;
-    int v153; 
-    Vec3* v154;
-    tGeoUVElem* v155;
-    double v156;
-    double v157;
-    double v158;
-    int v159; 
-    Vec3* v160;
-    tGeoUVElem* v161;
-    double v162;
-    double v163;
-    double v164;
-    int v165; 
-    Vec3* v166;
-    tGeoUVElem* v167;
-    double v168;
-    double v169;
-    double v170;
-    int v171;
-    int v172;
-    Vec3* v173;
-    tGeoUVElem* v174;
-    double v175;
-    double v176;
-    double v177;
-    int v178; 
-    Vec3* v179;
-    tGeoUVElem* v180;
-    double v181;
-    double v182;
-    double v183;
-    int v184; 
-    Vec3* v185;
-    tGeoUVElem* v186;
-    double v187;
-    double v188;
-    double v189;
-    int v190; 
-    Vec3* v191;
-    tGeoUVElem* v192;
-    double v193;
-    double v194;
-    double v195;
-    int v196; 
-    Vec3* v197;
-    tGeoUVElem* v198;
-    double v199;
-    double v200;
-    double v201;
-    int v202; 
-    double v203;
-    int v204; 
-    Vec3* v205;
-    tGeoUVElem* v206;
-    double v207;
-    int v208; 
-    double v209;
-    double v210;
-    int v211; 
-    Vec3* v212;
-    tGeoUVElem* v213;
-    double v214;
-    int v215;
-    double v216;
-    double v217;
-    int v218; 
-    Vec3* v219;
-    tGeoUVElem* v220;
-    double v221;
-    int v222; 
-    double v223;
-    double v224;
-    int v225; 
-    Vec3* v226; 
-    tGeoUVElem* v227;
-    double v228;
-    int v229; 
-    double v230;
-    double v231;
-    int v232; 
-    Vec3* v233;
-    tGeoUVElem* v234;
-    double v235;
-    int v236; 
-    double v237;
-    double v238;
-    double v239;
-    tGEOGRO* v240;
-    Vec3* v241;
-    Vec3* v242;
-    Vec3* v243;
-    double v244;
-    double v245;
-    double v246;
-    double v247;
-    tGeoUVElem* v248;
-    double v249;
-    Vec3* v250; 
-    Vec3* v251; 
-    Vec3* v252; 
-    double v253; 
-    double v254; 
-    char v255; 
-    int v256; 
-    int v257; 
-    Vec3* v258;
-    double v259;
-    double v260;
-    double v261;
-    double v262;
-    double v263;
-    double v264;
-    double v265;
-    double v266;
-    double v267;
-    double v268;
-    int* v269;
-    unsigned int v270;
-    unsigned int v271;
-    unsigned int v272;
-    tGeoUVElem* v273; 
-    double v274;
-    double v275;
-    double v276;
-    double v277;
-    double v278;
-    double v279;
-    float a1a; 
-    float a1b; 
-    float v282;
-    float v283;
-    float v284;
-    float v285;
-    float l; 
-    float v287; 
-    float v288; 
-    float v289; 
-    float v290; 
-    float v291; 
-    float v292; 
-    float v293; 
-    float v294; 
-    float v295; 
-    float j;  
-    float k; 
-    float v298; 
-    float v299; 
-    float v300; 
-    float v301; 
-    float v302;
-    float ii; 
-    float v304;
-    float v305;
-    tGEOSTRStringData* v306;
-    tGEOSTRLetter* v307;
-    float v308;
-    float v309;
-    float v310;
-    float v311;
-    float v312;
-    int v313;
-    int v314;
-    int v315;
-    int v316;
-    int v317;
-    float v318;
-    int flagsLOByte; 
-    float v320;
-    float v321;
-    int v322;
-    int v323;
-    float v324;
-    float v325;
-    float v326;
-    float v327;
-    int v328;
-    int v329;
-    int v330;
-    int* specularColorPtr;
-    float v332;
-    float v333;
-    float v334;
-    float v335;
-    float v336;
-    float v337;
-    int v338; 
-    int v339; 
-    int v340; 
-    int v341; 
-    int v342; 
-    float v343;
-    int v344;
-    int v345;
-    int v346;
-    float v347;
-    float v348;
-    float v349;
-    unsigned int v350;
-    Vec3* v351;
-    int kk;
-    int v353;
-    float v354;
-    float v355;
-    int v356;
-    int v357;
-    float v358;
-    float v359;
-    float inner1a;
-    float inner1b;
-    float inner1c;
-    float inner1d;
-    float inner1o;
-    float inner1e;
-    float inner1f;
-    float inner1g;
-    float inner1h;
-    float inner1p;
-    float inner1i;
-    float inner1j;
-    float inner1k;
-    float inner1l;
-    float inner1m;
-    float inner1n;
-    float inner1q;
-    float inner1r;
-    unsigned int o;
-    tGEOSTREffectStructType20 *inner1Type20;
+    return (int)(run->lettersEnd - run->letters);
+}
 
-    v345 = 0;
-    v3 = STR_pst_GetString(a1, inner1->stringid);
-    v306 = v3;
-    if (!v3)
-        return 1;
-    if ((v3->flags & 0x400) != 0)
-        return 0;
-    v344 = STR_l_GetValidIndex(a1, v3, inner1->index);
-    v5 = STR_l_GetValidNumber(a1, v306, v344, inner1->number);
-    v356 = v306->index;
-    v330 = v5;
-    v6 = &a1->letters[v344 + v356];
-    specularColorPtr = a1->specularColorsPtr;
-    v7 = &v6[v5];
-    v8 = 4 * specularColorPtr[((16 * (v344 + v356) + 16 * v5) >> 4) - 1] + 4; // talan align?
-    v9 = 4 * specularColorPtr[(16 * (v344 + v356)) >> 4];
-    v307 = v6;
-    if (v8 == 4)
-        return 1;
-    if ((inner1->flags & 0x100) != 0 && (v306->flags & 0x100) != 0)
+// all four corners of every letter in the run
+static void STR_l_Effect_SetLetterColors(tStrEffectRun* run, unsigned int color)
+{
+    unsigned int* colors;
+    int i;
+    int span;
+
+    span = STR_l_Effect_LetterSpan(run);
+    colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[run->firstVertex + 1];
+    for (i = 0; i < span; i++)
     {
-        if ((inner1->flags & 0x200) != 0)
-        {
-            v7 = &a1->letters[v344 + v356];
-            v8 = 4 * specularColorPtr[(16 * (v344 + v356)) >> 4];
-        }
-        v350 = 36;
-        v345 = 4 * v306->i2;
-        goto LABEL_12;
+        colors[0] = color;
+        colors[1] = color;
+        colors[2] = color;
+        colors[3] = color;
+        colors += 4;
     }
-    v350 = 0;
-    if (!v330)
-        return 1;
-LABEL_12:
-    flagsLOByte = inner1->flags & 0xff;
-    switch (inner1->flags & 0xff)
-    {
-    case 1u:
-        if (inner1->timeElapsed >= (double)inner1->f3)
-            inner1a = (inner1->timeElapsed - inner1->f3) / inner1->f1;
-        else
-            inner1a = 0.0;
-        if ((inner1->flags & 0x10000) != 0)
-            inner1a = (float)(1.0 - inner1a);
-        v10 = &GFX_gpst_Geo->vertexColors[4 * specularColorPtr[(16 * (v344 + v356)) >> 4] + 1];
-        if (v6 < v7)
-        {
-            v11 = ((unsigned int)((char*)v7 - (char*)v6 - 1) >> 4) + 1;
-            do
-            {
-                v12 = LIGHT_ul_Interpol2Colors(*v10, 0, inner1a);
-                *v10 = v12;
-                v13 = (v10 + 1);
-                *v13++ = v12;
-                *v13++ = v12;
-                *v13 = v12;
-                v10 = (v13 + 1);
-                --v11;
-            } while (v11);
-        }
-        v14 = v350;
-        for (i = &GFX_gpst_Geo->vertexColors[v345 + 1]; v14; --v14)
-        {
-            *i = LIGHT_ul_Interpol2Colors(*i, 0, inner1a);
-            ++i;
-        }
-        v16 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v16;
-        if (v16 < inner1->f1 + inner1->f3)
-            goto LABEL_43;
-        v17 = (inner1->flags & 0x10000) == 0;
-        goto LABEL_25;
-    case 2u:
-        v18 = inner1->flags;
-        if ((inner1->flags & 0x10000) != 0)
-        {
-            inner1b = inner1->timeElapsed / inner1->f1;
-            if ((v18 & 0x1000000) != 0)
-                inner1b = (float)(1.0 - inner1b);
-            v19 = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(inner1->color1), *(uint32_t*)&(inner1->color2), inner1b);
-        }
-        else if ((v18 & 0x1000000) != 0)
-        {
-            v19 = *(uint32_t *)&(inner1->color1);
-        }
-        else
-        {
-            v19 = *(uint32_t*)&(inner1->color2);
-        }
-        v20 = &GFX_gpst_Geo->vertexColors[v9 + 1];
-        if (v6 < v7)
-        {
-            v21 = ((unsigned int)((char*)v7 - (char*)v6 - 1) >> 4) + 1;
-            do
-            {
-                *v20 = v19;
-                v22 = (v20 + 1);
-                *v22++ = v19;
-                *v22++ = v19;
-                *v22 = v19;
-                v20 = (v22 + 1);
-                --v21;
-            } while (v21);
-        }
-        v23 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v23;
-        if (v23 < inner1->f1)
-        {
-            inner1->flags &= ~0x2000000u;
-            return 0;
-        }
-        v24 = inner1->flags;
-        v17 = (inner1->flags & 0x1000000) == 0;
-        inner1->timeElapsed = 0.0;
-        if (v17)
-            v25 = v24 | 0x1000000;
-        else
-            v25 = v24 & ~0x1000000u;
-        inner1->flags = v25;
-        inner1->flags = v25 | 0x2000000;
-        goto LABEL_43;
-    case 3u:
-        v26 = GFX_gpst_Geo->vertices;
-        v27 = &v26[v8];
-        v28 = &v26[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        inner1c = v28->x;
-        v283 = v28->y;
-        v29 = &GFX_gpst_Geo->vertexColors[4 * specularColorPtr[(16 * (v344 + v356)) >> 4] + 1];
-        v332 = v27[-2].x - v28->x;
-        v320 = v27[-2].y - v283;
-        if (v332 == 0.0)
-            goto LABEL_43;
-        if (v320 == 0.0)
-            goto LABEL_43;
-        v333 = (float)(1.0 / v332);
-        v321 = (float)(1.0 / v320);
-        if (v28 >= v27)
-            goto LABEL_43;
-        do
-        {
-            v294 = (v28->x - inner1c) * v333;
-            v357 = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(inner1->f1), *(uint32_t*)&(inner1->timeElapsed), v294);
-            v30 = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(inner1->color2), *(uint32_t*)&(inner1->color1), v294);
-            v295 = (v28->y - v283) * v321;
-            *v29 = LIGHT_ul_Interpol2Colors(v357, v30, v295);
-            ++v28;
-            ++v29;
-        } while (v28 < v27);
-        return 0;
-    case 4u:
-        if (inner1->timeElapsed >= (double)inner1->f3)
-            inner1d = (inner1->timeElapsed - inner1->f3) / inner1->f1;
-        else
-            inner1d = 0.0;
-        v31 = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(inner1->color1), *(uint32_t*)&(inner1->color2), inner1d);
-        v32 = &GFX_gpst_Geo->vertexColors[v9 + 1];
-        if (v6 < v7)
-        {
-            v33 = ((unsigned int)((char*)v7 - (char*)v6 - 1) >> 4) + 1;
-            do
-            {
-                *v32 = v31;
-                v34 = v32 + 1;
-                *v34++ = v31;
-                *v34++ = v31;
-                *v34 = v31;
-                v32 = v34 + 1;
-                --v33;
-            } while (v33);
-        }
-        if (v350) {
-            for (o = 0; o < v350; o++) {
-                GFX_gpst_Geo->vertexColors[v345 + 1 + o] = v31; // memset32(&GFX_gpst_Geo->vertexColors[v345 + 1], v31, v350);
-            }
-        }
-        v35 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v35;
-        if (v35 < inner1->f1 + inner1->f3)
-            goto LABEL_43;
-        v17 = (*(uint32_t*)&(inner1->color2) & 0xFFFFFF) == 0;
-        goto LABEL_25;
-    case 5u:
-        v36 = GFX_gpst_Geo->vertices;
-        v37 = inner1->color2 - inner1->f3;
-        v38 = &v36[v8];
-        v39 = &v36[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        v308 = (float)((double)(uint16_t)a1->height * inner1->f1 * v37 * v37);
-        for (j = (float)(v37 * inner1->timeElapsed); v39 < v38; v39 += 4)
-        {
-            v282 = (float)((v39[2].x + v39->x) * 0.5 * inner1->color1 + j);
-            v40 = fabs(MATH_GetSin(v282)) * v308;
-            v41 = v39->y;
+}
 
-            v39[0].y = (float)(v41 - v40);
-            v39[1].y = (float)(v39[1].y - v40);
-            v39[2].y = (float)(v39[2].y - v40);
-            v39[3].y = (float)(v39[3].y - v40);
-        }
-        v42 = TIM_gf_dt + inner1->f3;
-        inner1->f3 = (float)v42;
-        if (v42 < inner1->color2)
-            goto LABEL_43;
-        return 1;
-    case 6u:
-        v43 = inner1->color2 / inner1->color1;
-        v44 = GFX_gpst_Geo->vertices;
-        v45 = &v44[v8];
-        v46 = &v44[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        v351 = v45;
-        for (k = (float)((1.0 - v43) * (1.0 - v43)); v46 < v351; v46 += 4)
-        {
-            a1a = -inner1->f1;
-            inner1o = (float)(RND_RandFloatRange(a1a, inner1->f1) * (double)(uint16_t)a1->width * k);
-            a1b = -inner1->timeElapsed;
-            v47 = RND_RandFloatRange(a1b, inner1->timeElapsed) * (double)(uint16_t)a1->height * k;
-            v46[0].x = inner1o + v46[0].x;
-            v46[0].y = (float)(v46[0].y - v47);
-            v46[1].x = inner1o + v46[1].x;
-            v46[1].y = (float)(v46[1].y - v47);
-            v46[2].x = inner1o + v46[2].x;
-            v46[2].y = (float)(v46[2].y - v47);
-            v46[3].x = inner1o + v46[3].x;
-            v46[3].y = (float)(v46[3].y - v47);
-        }
-        if ((inner1->flags & 0x30000) != 0)
-        {
-            v48 = inner1->color2 / inner1->color1;
-            v49 = v48 + v48;
-            v298 = (float)v49;
-            if ((inner1->flags & 0x20000) != 0)
-            {
-                v49 = 2.0 - v49;
-                v298 = (float)v49;
-            }
-            if (v49 > 1.0)
-                v298 = 1.0;
-            v50 = LIGHT_ul_Interpol2Colors(0, 0xFFFFFFFF, v298);
-            v51 = &GFX_gpst_Geo->vertexColors[v9 + 1];
-            if (v307 < v7)
-            {
-                v52 = ((unsigned int)((char*)v7 - (char*)v307 - 1) >> 4) + 1;
-                do
-                {
-                    *v51 = v50;
-                    v53 = (v51 + 1);
-                    *v53++ = v50;
-                    *v53++ = v50;
-                    *v53 = v50;
-                    v51 = (v53 + 1);
-                    --v52;
-                } while (v52);
-            }
-        }
-        v54 = TIM_gf_dt + inner1->color2;
-        inner1->color2 = (float)v54;
-        if (v54 < inner1->color1)
-            goto LABEL_43;
-        return 1;
-    case 7u:
-        v322 = 0;
-        if (inner1->color1 < (double)inner1->color2)
-        {
-            result = 0;
-            inner1->color1 = TIM_gf_dt + inner1->color1;
-            return result;
-        }
-        v299 = (float)((inner1->f1 - 0.050000001 - inner1->timeElapsed) / (double)v330);
-        if (v6 < v7)
-        {
-            v55 = &GFX_gpst_Geo->vertices[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-            do
-            {
-                v56 = inner1->color1 - inner1->color2 - (double)v322 * v299;
-                if (v56 <= 0.0)
-                    break;
-                v57 = v56 / inner1->timeElapsed;
-                if (v57 >= 1.0)
-                    v57 = 1.0;
-                v58 = v55[1].y;
-                ++v6;
-                ++v322;
-                v284 = (float)((v58 + v55[0].y) * 0.5);
-                v59 = (1.0 - v57) * ((v55[1].y - v55[0].y) * 0.5);
-                v60 = v284 - v59;
-                v55[3].y = (float)v60;
-                v55[0].y = (float)v60;
-                v61 = v59 + v284;
-                v55[2].y = (float)v61;
-                v55[1].y = (float)v61;
-                v55 += 4;
-            } while (v6 < v7);
-        }
-        v62 = TIM_gf_dt + inner1->color1;
-        inner1->color1 = (float)v62;
-        if (v62 >= inner1->color2 + inner1->f1)
-            goto LABEL_26;
-        goto LABEL_43;
-    case 8u:
-        v323 = 0;
-        v300 = (float)((inner1->f1 - 0.050000001 - inner1->timeElapsed) / (double)v330);
-        if (v6 < v7)
-        {
-            v63 = &GFX_gpst_Geo->vertices[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-            v64 = ((unsigned int)((char*)v7 - (char*)v6 - 1) >> 4) + 1;
-            do
-            {
-                v65 = (inner1->color1 - inner1->color2 - (double)v323 * v300) / inner1->timeElapsed;
-                v309 = (float)v65;
-                if (v65 < 1.0)
-                {
-                    if (v309 < 0.0)
-                        v309 = 0.0;
-                    v66 = (v63[1].y + v63[0].y) * 0.5;
-                    v67 = (v63[1].y - v63[0].y) * 0.5 * v309;
-                    v63[3].y = (float)(v66 - v67);
-                    v63[0].y = (float)(v66 - v67);
-                    v68 = v66 + v67;
-                    v63[2].y = (float)v68;
-                    v63[1].y = (float)v68;
-                }
-                v63 += 4;
-                --v64;
-                ++v323;
-            } while (v64);
-        }
-        v69 = TIM_gf_dt + inner1->color1;
-        inner1->color1 = (float)v69;
-        if (v69 < inner1->color2 + inner1->f1)
-            goto LABEL_43;
-        return 1;
-    case 9u:
-    case 10u:
-        v70 = GFX_gpst_Geo->vertices;
-        v71 = &v70[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        v72 = v71;
-        v334 = v71->x;
-        v73 = &v70[v8];
-        inner1e = v334;
-        v74 = v71->y;
-        v285 = v71->y;
-        if (v71 < v73)
-        {
-            do
-            {
-                if (v72->x < (double)inner1e)
-                    inner1e = v72->x;
-                if (v72->y < (double)v285)
-                    v285 = v72->y;
-                if (v72->x > (double)v334)
-                    v334 = v72->x;
-                if (v74 < v72->y)
-                    v74 = v72->y;
-                ++v72;
-            } while (v72 < v73);
-        }
-        v75 = (inner1->color1 - inner1->color2) / inner1->f1;
-        if (v75 < 0.0)
-            v75 = 0.0;
-        v301 = (float)(v75 * v75);
-        if (flagsLOByte == 9)
-            v301 = (float)(1.0 - v301);
-        v76 = v71;
-        inner1f = (float)((v334 + inner1e) * 0.5);
-        for (l = (float)((v74 + v285) * 0.5); v76 < v73; v76++)
-        {
-            v77 = v76->x;
-            v76->x = (float)((v77 - inner1f) * v301 + inner1f);
-            v76->y = (v76->y - l) * v301 + l;
-        }
-        v78 = TIM_gf_dt + inner1->color1;
-        inner1->color1 = (float)v78;
-        if (v78 < inner1->color2 + inner1->f1)
-            goto LABEL_43;
-        v17 = LOBYTE(inner1->flags) == 9;
-        goto LABEL_25;
-    case 11u:
-    case 12u:
-        v79 = GFX_gpst_Geo;
-        v80 = GFX_gpst_Geo->vertices;
-        v81 = &v80[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        v82 = v81;
-        v335 = v81->x;
-        v83 = &v80[v8];
-        inner1g = v335;
-        v84 = v81->y;
-        v287 = v81->y;
-        if (v81 < v83)
-        {
-            do
-            {
-                if (v82->x < (double)inner1g)
-                    inner1g = v82->x;
-                if (v82->y < (double)v287)
-                    v287 = v82->y;
-                if (v82->x > (double)v335)
-                    v335 = v82->x;
-                if (v84 < v82->y)
-                    v84 = v82->y;
-                ++v82;
-            } while (v82 < v83);
-        }
-        if (inner1->timeElapsed < (double)inner1->color1)
-        {
-            if (flagsLOByte == 12)
-            {
-                v85 = v81;
-                if (v81 < v83)
-                {
-                    do
-                    {
-                        v85->y = -1.0;
-                        v85->x = -1.0;
-                        ++v85;
-                    } while (v85 < v83);
-                    v79 = GFX_gpst_Geo;
-                }
-                v86 = v79->vertices;
-                v87 = &v86[v345];
-                for (m = &v86[v350 + v345]; v87 < m; ++v87)
-                {
-                    v87->y = -1.0;
-                    v87->x = -1.0;
-                }
-            }
-            result = 0;
-            inner1->timeElapsed = TIM_gf_dt + inner1->timeElapsed;
-            return result;
-        }
-        v89 = (inner1->timeElapsed - inner1->color1) / inner1->f1;
-        v302 = (float)(v89 * v89);
-        if (flagsLOByte == 12)
-            v302 = (float)(1.0 - v302);
-        v310 = (float)((inner1->color2 - 1.0) * v302 + 1.0);
-        inner1h = (float)((v335 + inner1g) * 0.5);
-        v288 = (float)((v84 + v287) * 0.5);
-        v90 = LIGHT_ul_Interpol2Colors(GFX_gpst_Geo->vertexColors[v9 + 1], 0, v302);
-        v91 = GFX_gpst_Geo;
-        v92 = &GFX_gpst_Geo->vertexColors[v9 + 1];
-        if (v81 < v83)
-        {
-            do
-            {
-                v93 = v81->x;
-                v81->x = (float)((v93 - inner1h) * v310 + inner1h);
-                v81->y = (v81->y - v288) * v310 + v288;
-                *v92 = v90;
-                ++v81;
-                ++v92;
-            } while (v81 < v83);
-            v91 = GFX_gpst_Geo;
-        }
-        if (v350)
-        {
-            v94 = v91->vertices;
-            v95 = &v94[v345 + v350];
-            v96 = &v94[v345];
-            v97 = LIGHT_ul_Interpol2Colors(v91->vertexColors[v345 + 1], 0, v302);
-            for (n = &GFX_gpst_Geo->vertexColors[v345 + 1]; v96 < v95; )
-            {
-                v99 = v96->x;
-                v96->x = (float)((v99 - inner1h) * v310 + inner1h);
-                v96->y = (v96->y - v288) * v310 + v288;
-                *n = v97;
-                ++v96;
-                ++n;
-            }
-        }
-        v100 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v100;
-        if (v100 < inner1->f1 + inner1->color1)
-            goto LABEL_43;
-        v17 = LOBYTE(inner1->flags) == 11;
-    LABEL_25:
-        if (v17)
-            LABEL_26 :
-            v306->flags |= 0x400u; // HIBYTE 0x4
-        return 1;
-    case 13u:
-    case 14u:
-        v101 = GFX_gpst_Geo->vertices;
-        v102 = inner1->timeElapsed / inner1->f1;
-        v103 = &v101[v8];
-        v104 = &v101[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        if (flagsLOByte == 14)
-            v102 = 1.0 - v102;
-        inner1p = (float)(v102 * 1.5707964);
-        v311 = MATH_GetCos(inner1p);
-        for (ii = MATH_GetSin(inner1p); v104 < v103; v104++)
-        {
-            v105 = v104->y;
-            v106 = (v105 - inner1->color1) * ii + inner1->color1;
-            v104->y = (float)v106;
-            v104->z = (float)(fabs(v106 - inner1->color1) * v311 + v104->z);
-        }
-        v107 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v107;
-        if (v107 < inner1->f1)
-            goto LABEL_43;
-        v17 = LOBYTE(inner1->flags) == 14;
-        goto LABEL_25;
-    case 15u:
-        v108 = GFX_gpst_Geo->vertices;
-        v109 = 4 * specularColorPtr[(16 * (v344 + v356)) >> 4];
-        v110 = &v108[v109];
-        v336 = v108[v109].x;
-        inner1i = v336;
-        v111 = &v108[v8];
-        v112 = v108[v109].y;
-        v289 = v108[v109].y;
-        if (&v108[v109] < v111)
-        {
-            do
-            {
-                if (v110->x < (double)inner1i)
-                    inner1i = v110->x;
-                if (v110->y < (double)v289)
-                    v289 = v110->y;
-                if (v110->x > (double)v336)
-                    v336 = v110->x;
-                if (v112 < v110->y)
-                    v112 = v110->y;
-                ++v110;
-            } while (v110 < v111);
-        }
-        inner1j = (float)((v336 + inner1i) * 0.5);
-        v290 = (float)((v112 + v289) * 0.5);
-        v304 = MATH_GetSin(inner1->f1);
-        v312 = MATH_GetCos(inner1->f1);
-        inner1->f1 = TIM_gf_dt * inner1->timeElapsed + inner1->f1;
-        for (jj = &GFX_gpst_Geo->vertices[v109]; jj < v111; jj++)
-        {
-            v114 = jj->x;
-            v115 = v114 - inner1j;
-            v116 = jj->y - v290;
-            v324 = (float)(v312 * v116 + v115 * v304);
-            jj->x = (float)(v115 * v312 - v116 * v304 + inner1j);
-            jj->y = v324 + v290;
-        }
-        v117 = GFX_gpst_Geo->vertices;
-        v118 = &v117[v345];
-        v119 = &v117[v350 + v345];
-        if (v118 >= v119)
-            goto LABEL_43;
-        do
-        {
-            v120 = v118->x;
-            v121 = v120 - inner1j;
-            v122 = v118->y - v290;
-            v325 = (float)(v312 * v122 + v121 * v304);
-            v118->x = (float)(v121 * v312 - v122 * v304 + inner1j);
-            v118->y = v325 + v290;
-            ++v118;
-        } while (v118 < v119);
+static void STR_l_Effect_SetFrameColors(tStrEffectRun* run, unsigned int color)
+{
+    int i;
+
+    for (i = 0; i < run->frameVertices; i++)
+        GFX_gpst_Geo->vertexColors[run->frameFirst + 1 + i] = color;
+}
+
+// the box around every vertex of the run; min and max start from the
+// first vertex, which is read even when the range is empty
+static void STR_l_Effect_Bounds(Vec3* from, Vec3* to, Vec3* min, Vec3* max)
+{
+    Vec3* v;
+
+    min->x = from->x;
+    max->x = from->x;
+    min->y = from->y;
+    max->y = from->y;
+    for (v = from; v < to; v++)
+    {
+        if (v->x < (double)min->x)
+            min->x = v->x;
+        if (v->y < (double)min->y)
+            min->y = v->y;
+        if (v->x > (double)max->x)
+            max->x = v->x;
+        if (max->y < v->y)
+            max->y = v->y;
+    }
+}
+
+static void STR_l_Effect_ScaleAbout(Vec3* from, Vec3* to, float cx, float cy, float scale)
+{
+    Vec3* v;
+
+    for (v = from; v < to; v++)
+    {
+        v->x = (float)((v->x - cx) * scale + cx);
+        v->y = (v->y - cy) * scale + cy;
+    }
+}
+
+static void STR_l_Effect_RotateAbout(Vec3* from, Vec3* to, float cx, float cy,
+                                     float sin, float cos)
+{
+    Vec3* v;
+    double dx;
+    double dy;
+    float rotated;
+
+    for (v = from; v < to; v++)
+    {
+        dx = v->x - cx;
+        dy = v->y - cy;
+        rotated = (float)(cos * dy + dx * sin);
+        v->x = (float)(dx * cos - dy * sin + cx);
+        v->y = rotated + cy;
+    }
+}
+
+// An effect returns 1 when it is finished and the dispatcher should
+// drop it, 0 to keep it for the next frame. Setting 0x400 on the
+// string hides the string for good.
+static int STR_l_Effect_Done(tGEOSTRStringData* sd, int hideString)
+{
+    if (hideString)
+        sd->flags |= 0x400u;
+    return 1;
+}
+
+// 1: fades the letters and the frame toward black over f1, after an f3
+// delay; 0x10000 runs it the other way round
+static int STR_l_Effect_FadeToBlack(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    unsigned int* colors;
+    unsigned int color;
+    float blend;
+    double elapsed;
+    int span;
+    int i;
+
+    if (effect->timeElapsed >= (double)effect->f3)
+        blend = (effect->timeElapsed - effect->f3) / effect->f1;
+    else
+        blend = 0.0f;
+    if ((effect->flags & 0x10000) != 0)
+        blend = (float)(1.0 - blend);
+
+    span = STR_l_Effect_LetterSpan(run);
+    colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[run->firstVertex + 1];
+    for (i = 0; i < span; i++)
+    {
+        color = LIGHT_ul_Interpol2Colors(colors[0], 0, blend);
+        colors[0] = color;
+        colors[1] = color;
+        colors[2] = color;
+        colors[3] = color;
+        colors += 4;
+    }
+
+    colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[run->frameFirst + 1];
+    for (i = 0; i < run->frameVertices; i++)
+    {
+        colors[i] = LIGHT_ul_Interpol2Colors(colors[i], 0, blend);
+    }
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed < effect->f1 + effect->f3)
         return 0;
-    case 16u:
-        v123 = GFX_gpst_Geo->vertices;
-        v326 = v123[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]].y;
-        v124 = 0;
-        v291 = v326;
-        v125 = v123[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]].x;
-        inner1k = v123[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]].x;
-        if (v330 >= 4)
+    return STR_l_Effect_Done(run->sd, (effect->flags & 0x10000) == 0);
+}
+
+// 2: holds one of the two colours, or blends between them over f1, and
+// then swaps which one it holds and starts again
+static int STR_l_Effect_Blink(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    unsigned int color;
+    float blend;
+    double elapsed;
+    int flags;
+
+    flags = effect->flags;
+    if ((flags & 0x10000) != 0)
+    {
+        blend = effect->timeElapsed / effect->f1;
+        if ((flags & 0x1000000) != 0)
+            blend = (float)(1.0 - blend);
+        color = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(effect->color1),
+                                         *(uint32_t*)&(effect->color2), blend);
+    }
+    else if ((flags & 0x1000000) != 0)
+    {
+        color = *(uint32_t*)&(effect->color1);
+    }
+    else
+    {
+        color = *(uint32_t*)&(effect->color2);
+    }
+
+    STR_l_Effect_SetLetterColors(run, color);
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed < effect->f1)
+    {
+        effect->flags &= ~0x2000000u;
+        return 0;
+    }
+
+    effect->timeElapsed = 0.0f;
+    if ((effect->flags & 0x1000000) == 0)
+        effect->flags |= 0x1000000;
+    else
+        effect->flags &= ~0x1000000u;
+    effect->flags |= 0x2000000;
+    return 0;
+}
+
+// 3: colours every vertex by where it sits in the run's own box,
+// blending between four colours packed into the effect's float fields
+static int STR_l_Effect_ColorByPosition(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    unsigned int* colors;
+    unsigned int acrossColor;
+    unsigned int downColor;
+    float originX;
+    float originY;
+    float width;
+    float height;
+    float invWidth;
+    float invHeight;
+    float across;
+    float down;
+
+    verts = GFX_gpst_Geo->vertices;
+    to = &verts[run->endVertex];
+    from = &verts[run->firstVertex];
+    originX = from->x;
+    originY = from->y;
+    colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[run->firstVertex + 1];
+
+    width = to[-2].x - from->x;
+    height = to[-2].y - originY;
+    if (width == 0.0 || height == 0.0)
+        return 0;
+
+    invWidth = (float)(1.0 / width);
+    invHeight = (float)(1.0 / height);
+
+    for (; from < to; ++from, ++colors)
+    {
+        across = (from->x - originX) * invWidth;
+        acrossColor = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(effect->f1),
+                                               *(uint32_t*)&(effect->timeElapsed), across);
+        downColor = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(effect->color2),
+                                             *(uint32_t*)&(effect->color1), across);
+        down = (from->y - originY) * invHeight;
+        *colors = LIGHT_ul_Interpol2Colors(acrossColor, downColor, down);
+    }
+    return 0;
+}
+
+// 4: fades the letters and the frame from color1 to color2 over f1,
+// after an f3 delay
+static int STR_l_Effect_FadeBetweenColors(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    unsigned int color;
+    float blend;
+    double elapsed;
+
+    if (effect->timeElapsed >= (double)effect->f3)
+        blend = (effect->timeElapsed - effect->f3) / effect->f1;
+    else
+        blend = 0.0f;
+
+    color = LIGHT_ul_Interpol2Colors(*(uint32_t*)&(effect->color1),
+                                     *(uint32_t*)&(effect->color2), blend);
+    STR_l_Effect_SetLetterColors(run, color);
+    STR_l_Effect_SetFrameColors(run, color);
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed < effect->f1 + effect->f3)
+        return 0;
+    return STR_l_Effect_Done(run->sd, (*(uint32_t*)&(effect->color2) & 0xFFFFFF) == 0);
+}
+
+// 5: a sine wave down the run, each letter lifted by the sine of its
+// own centre; color2 is the clock and f3 the elapsed time
+static int STR_l_Effect_Wave(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    double lift;
+    double remaining;
+    double elapsed;
+    float amplitude;
+    float phase;
+    float at;
+
+    verts = GFX_gpst_Geo->vertices;
+    remaining = effect->color2 - effect->f3;
+    to = &verts[run->endVertex];
+    from = &verts[run->firstVertex];
+    amplitude = (float)((double)(uint16_t)run->str->height * effect->f1
+                        * remaining * remaining);
+    phase = (float)(remaining * effect->timeElapsed);
+
+    for (; from < to; from += 4)
+    {
+        at = (float)((from[2].x + from->x) * 0.5 * effect->color1 + phase);
+        lift = fabs(MATH_GetSin(at)) * amplitude;
+        from[0].y = (float)(from[0].y - lift);
+        from[1].y = (float)(from[1].y - lift);
+        from[2].y = (float)(from[2].y - lift);
+        from[3].y = (float)(from[3].y - lift);
+    }
+
+    elapsed = TIM_gf_dt + effect->f3;
+    effect->f3 = (float)elapsed;
+    if (elapsed < effect->color2)
+        return 0;
+    return 1;
+}
+
+// 6: jitters every letter by a random offset that dies away as color2
+// approaches color1, with an optional white flash over the first half
+static int STR_l_Effect_Shake(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    tGEOSTRStruct* str = run->str;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    unsigned int color;
+    double dy;
+    double flashAt;
+    double elapsed;
+    float decay;
+    float dx;
+    float flash;
+
+    decay = (float)((1.0 - effect->color2 / effect->color1)
+                    * (1.0 - effect->color2 / effect->color1));
+    verts = GFX_gpst_Geo->vertices;
+    to = &verts[run->endVertex];
+    from = &verts[run->firstVertex];
+
+    for (; from < to; from += 4)
+    {
+        dx = (float)(RND_RandFloatRange(-effect->f1, effect->f1)
+                     * (double)(uint16_t)str->width * decay);
+        dy = RND_RandFloatRange(-effect->timeElapsed, effect->timeElapsed)
+             * (double)(uint16_t)str->height * decay;
+
+        from[0].x = dx + from[0].x;
+        from[0].y = (float)(from[0].y - dy);
+        from[1].x = dx + from[1].x;
+        from[1].y = (float)(from[1].y - dy);
+        from[2].x = dx + from[2].x;
+        from[2].y = (float)(from[2].y - dy);
+        from[3].x = dx + from[3].x;
+        from[3].y = (float)(from[3].y - dy);
+    }
+
+    if ((effect->flags & 0x30000) != 0)
+    {
+        flashAt = (effect->color2 / effect->color1) + (effect->color2 / effect->color1);
+        flash = (float)flashAt;
+        if ((effect->flags & 0x20000) != 0)
         {
-            v126 = &specularColorPtr[v344 + 2 + v356];
-            for (kk = 3; kk < v330; kk += 4)
+            flashAt = 2.0 - flashAt;
+            flash = (float)flashAt;
+        }
+        if (flashAt > 1.0)
+            flash = 1.0f;
+        color = LIGHT_ul_Interpol2Colors(0, 0xFFFFFFFF, flash);
+        STR_l_Effect_SetLetterColors(run, color);
+    }
+
+    elapsed = TIM_gf_dt + effect->color2;
+    effect->color2 = (float)elapsed;
+    if (elapsed < effect->color1)
+        return 0;
+    return 1;
+}
+
+// 7: opens each letter vertically from its own middle, the letters
+// starting one after another; color1 is the clock and color2 the delay
+static int STR_l_Effect_OpenVertically(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    tGEOSTRLetter* letter;
+    Vec3* quad;
+    double head;
+    double open;
+    double middle;
+    double half;
+    float stagger;
+    double elapsed;
+    int index;
+
+    if (effect->color1 < (double)effect->color2)
+    {
+        effect->color1 = TIM_gf_dt + effect->color1;
+        return 0;
+    }
+
+    stagger = (float)((effect->f1 - 0.050000001 - effect->timeElapsed) / (double)run->count);
+    index = 0;
+    quad = &GFX_gpst_Geo->vertices[run->firstVertex];
+    for (letter = run->letters; letter < run->lettersEnd; ++letter)
+    {
+        head = effect->color1 - effect->color2 - (double)index * stagger;
+        if (head <= 0.0)
+            break;
+
+        open = head / effect->timeElapsed;
+        if (open >= 1.0)
+            open = 1.0;
+
+        middle = (quad[1].y + quad[0].y) * 0.5;
+        half = (1.0 - open) * ((quad[1].y - quad[0].y) * 0.5);
+        quad[0].y = (float)(middle - half);
+        quad[3].y = (float)(middle - half);
+        quad[1].y = (float)(middle + half);
+        quad[2].y = (float)(middle + half);
+
+        quad += 4;
+        index++;
+    }
+
+    elapsed = TIM_gf_dt + effect->color1;
+    effect->color1 = (float)elapsed;
+    if (elapsed >= effect->color2 + effect->f1)
+        return STR_l_Effect_Done(run->sd, 1);
+    return 0;
+}
+
+// 8: the same shape closing rather than opening, and without the early
+// exit, so every letter is visited
+static int STR_l_Effect_CloseVertically(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* quad;
+    double closed;
+    double middle;
+    double half;
+    float amount;
+    float stagger;
+    double elapsed;
+    int span;
+    int i;
+
+    stagger = (float)((effect->f1 - 0.050000001 - effect->timeElapsed) / (double)run->count);
+    span = STR_l_Effect_LetterSpan(run);
+    quad = &GFX_gpst_Geo->vertices[run->firstVertex];
+
+    for (i = 0; i < span; i++)
+    {
+        closed = (effect->color1 - effect->color2 - (double)i * stagger) / effect->timeElapsed;
+        amount = (float)closed;
+        if (closed < 1.0)
+        {
+            if (amount < 0.0)
+                amount = 0.0f;
+            middle = (quad[1].y + quad[0].y) * 0.5;
+            half = (quad[1].y - quad[0].y) * 0.5 * amount;
+            quad[0].y = (float)(middle - half);
+            quad[3].y = (float)(middle - half);
+            quad[1].y = (float)(middle + half);
+            quad[2].y = (float)(middle + half);
+        }
+        quad += 4;
+    }
+
+    elapsed = TIM_gf_dt + effect->color1;
+    effect->color1 = (float)elapsed;
+    if (elapsed < effect->color2 + effect->f1)
+        return 0;
+    return 1;
+}
+
+// 9 and 10: scales the whole run about the centre of its own box; kind
+// 9 runs the scale the other way round. color1 is the clock, color2 the
+// delay.
+static int STR_l_Effect_ScaleRun(tStrEffectRun* run, int kind)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    Vec3 min;
+    Vec3 max;
+    double progress;
+    double elapsed;
+    float scale;
+
+    verts = GFX_gpst_Geo->vertices;
+    from = &verts[run->firstVertex];
+    to = &verts[run->endVertex];
+    STR_l_Effect_Bounds(from, to, &min, &max);
+
+    progress = (effect->color1 - effect->color2) / effect->f1;
+    if (progress < 0.0)
+        progress = 0.0;
+    scale = (float)(progress * progress);
+    if (kind == 9)
+        scale = (float)(1.0 - scale);
+
+    STR_l_Effect_ScaleAbout(from, to, (float)((max.x + min.x) * 0.5),
+                            (float)((max.y + min.y) * 0.5), scale);
+
+    elapsed = TIM_gf_dt + effect->color1;
+    effect->color1 = (float)elapsed;
+    if (elapsed < effect->color2 + effect->f1)
+        return 0;
+    return STR_l_Effect_Done(run->sd, kind == 9);
+}
+
+// 11 and 12: waits out color1, then scales the run and the frame about
+// the run's centre while fading both to black. Kind 12 runs the scale
+// the other way round and parks everything off screen while it waits.
+static int STR_l_Effect_ScaleAndFade(tStrEffectRun* run, int kind)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    Vec3* frameFrom;
+    Vec3* frameTo;
+    Vec3* v;
+    Vec3 min;
+    Vec3 max;
+    unsigned int* colors;
+    unsigned int color;
+    double progress;
+    double elapsed;
+    float fade;
+    float scale;
+    float centreX;
+    float centreY;
+
+    verts = GFX_gpst_Geo->vertices;
+    from = &verts[run->firstVertex];
+    to = &verts[run->endVertex];
+    STR_l_Effect_Bounds(from, to, &min, &max);
+
+    if (effect->timeElapsed < (double)effect->color1)
+    {
+        if (kind == 12)
+        {
+            for (v = from; v < to; ++v)
             {
-                v127 = &v123[4 * *(v126 - 2)];
-                if (v127->y > (double)v326)
-                    v326 = v127->y;
-                if (v127[1].y < (double)v291)
-                    v291 = v127[1].y;
-                if (v125 < v127[2].x)
-                    v125 = v127[2].x;
-                if (v127->x < (double)inner1k)
-                    inner1k = v127->x;
-                v128 = &v123[4 * *(v126 - 1)];
-                if (v128->y > (double)v326)
-                    v326 = v128->y;
-                if (v128[1].y < (double)v291)
-                    v291 = v128[1].y;
-                if (v125 < v128[2].x)
-                    v125 = v128[2].x;
-                if (v128->x < (double)inner1k)
-                    inner1k = v128->x;
-                v129 = 4 * *v126;
-                v130 = v123[v129].y;
-                v131 = &v123[v129];
-                if (v130 > v326)
-                    v326 = v131->y;
-                if (v131[1].y < (double)v291)
-                    v291 = v131[1].y;
-                if (v125 < v131[2].x)
-                    v125 = v131[2].x;
-                if (v131->x < (double)inner1k)
-                    inner1k = v131->x;
-                v132 = &v123[4 * v126[1]];
-                if (v132->y > (double)v326)
-                    v326 = v132->y;
-                if (v132[1].y < (double)v291)
-                    v291 = v132[1].y;
-                if (v125 < v132[2].x)
-                    v125 = v132[2].x;
-                if (v132->x < (double)inner1k)
-                    inner1k = v132->x;
-                v124 += 4;
-                v126 += 4;
+                v->x = -1.0;
+                v->y = -1.0;
+            }
+            verts = GFX_gpst_Geo->vertices;
+            frameFrom = &verts[run->frameFirst];
+            frameTo = &verts[run->frameVertices + run->frameFirst];
+            for (v = frameFrom; v < frameTo; ++v)
+            {
+                v->x = -1.0;
+                v->y = -1.0;
             }
         }
-        if (v124 < v330)
+        effect->timeElapsed = TIM_gf_dt + effect->timeElapsed;
+        return 0;
+    }
+
+    progress = (effect->timeElapsed - effect->color1) / effect->f1;
+    fade = (float)(progress * progress);
+    if (kind == 12)
+        fade = (float)(1.0 - fade);
+    scale = (float)((effect->color2 - 1.0) * fade + 1.0);
+    centreX = (float)((max.x + min.x) * 0.5);
+    centreY = (float)((max.y + min.y) * 0.5);
+
+    color = LIGHT_ul_Interpol2Colors(GFX_gpst_Geo->vertexColors[run->firstVertex + 1],
+                                     0, fade);
+    colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[run->firstVertex + 1];
+    for (v = from; v < to; ++v, ++colors)
+    {
+        v->x = (float)((v->x - centreX) * scale + centreX);
+        v->y = (v->y - centreY) * scale + centreY;
+        *colors = color;
+    }
+
+    if (run->frameVertices)
+    {
+        verts = GFX_gpst_Geo->vertices;
+        frameFrom = &verts[run->frameFirst];
+        frameTo = &verts[run->frameFirst + run->frameVertices];
+        color = LIGHT_ul_Interpol2Colors(
+            GFX_gpst_Geo->vertexColors[run->frameFirst + 1], 0, fade);
+        colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[run->frameFirst + 1];
+        for (v = frameFrom; v < frameTo; ++v, ++colors)
         {
-            v133 = &specularColorPtr[v344 + v124 + v356];
-            v134 = v330 - v124;
-            do
-            {
-                v135 = 4 * *v133;
-                v136 = v123[v135].y;
-                v137 = &v123[v135];
-                if (v136 > v326)
-                    v326 = v137->y;
-                if (v137[1].y < (double)v291)
-                    v291 = v137[1].y;
-                if (v125 < v137[2].x)
-                    v125 = v137[2].x;
-                if (v137->x < (double)inner1k)
-                    inner1k = v137->x;
-                ++v133;
-                --v134;
-            } while (v134);
+            v->x = (float)((v->x - centreX) * scale + centreX);
+            v->y = (v->y - centreY) * scale + centreY;
+            *colors = color;
         }
-        v138 = *(int32_t*)&(inner1->color2);
-        v327 = v326 - v291;
-        v337 = (float)(v125 - inner1k);
-        v139 = inner1->timeElapsed / inner1->f1;
-        if (v138 == 0 || v138 == 1)
+    }
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed < effect->f1 + effect->color1)
+        return 0;
+    return STR_l_Effect_Done(run->sd, kind == 11);
+}
+
+// 13 and 14: folds the run about the horizontal line color1, pulling y
+// toward it by a sine and lifting z by a cosine; kind 14 runs it the
+// other way round
+static int STR_l_Effect_FoldY(tStrEffectRun* run, int kind)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    double progress;
+    double elapsed;
+    double folded;
+    float angle;
+    float cos;
+    float sin;
+
+    verts = GFX_gpst_Geo->vertices;
+    progress = effect->timeElapsed / effect->f1;
+    to = &verts[run->endVertex];
+    from = &verts[run->firstVertex];
+    if (kind == 14)
+        progress = 1.0 - progress;
+
+    angle = (float)(progress * 1.5707964);
+    cos = MATH_GetCos(angle);
+    sin = MATH_GetSin(angle);
+
+    for (; from < to; from++)
+    {
+        folded = (from->y - effect->color1) * sin + effect->color1;
+        from->y = (float)folded;
+        from->z = (float)(fabs(folded - effect->color1) * cos + from->z);
+    }
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed < effect->f1)
+        return 0;
+    return STR_l_Effect_Done(run->sd, kind == 14);
+}
+
+// 15: spins the run and the frame about the run's centre, f1 carrying
+// the angle and timeElapsed the rate
+static int STR_l_Effect_Rotate(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* from;
+    Vec3* to;
+    Vec3* frameFrom;
+    Vec3* frameTo;
+    Vec3 min;
+    Vec3 max;
+    float centreX;
+    float centreY;
+    float sin;
+    float cos;
+
+    verts = GFX_gpst_Geo->vertices;
+    from = &verts[run->firstVertex];
+    to = &verts[run->endVertex];
+    STR_l_Effect_Bounds(from, to, &min, &max);
+
+    centreX = (float)((max.x + min.x) * 0.5);
+    centreY = (float)((max.y + min.y) * 0.5);
+    sin = MATH_GetSin(effect->f1);
+    cos = MATH_GetCos(effect->f1);
+    effect->f1 = TIM_gf_dt * effect->timeElapsed + effect->f1;
+
+    STR_l_Effect_RotateAbout(&GFX_gpst_Geo->vertices[run->firstVertex], to,
+                             centreX, centreY, sin, cos);
+
+    verts = GFX_gpst_Geo->vertices;
+    frameFrom = &verts[run->frameFirst];
+    frameTo = &verts[run->frameVertices + run->frameFirst];
+    if (frameFrom >= frameTo)
+        return 0;
+
+    STR_l_Effect_RotateAbout(frameFrom, frameTo, centreX, centreY, sin, cos);
+    return 0;
+}
+
+// 17: clips the run to the horizontal band between f1 and timeElapsed,
+// moving the band's edges onto the letters and the UVs with them, and
+// parking a letter that falls outside it off screen
+static int STR_l_Effect_ClipBand(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    tGEOGRO* geo;
+    Vec3* quad;
+    Vec3* to;
+    tGeoUVElem* uvs;
+    double top;
+    double bottom;
+    double height;
+    double topV;
+    float bottomV;
+    float vSpan;
+    float bandTop;
+    float bandBottom;
+    double screenHeight;
+
+    geo = GFX_gpst_Geo;
+    to = &geo->vertices[run->endVertex];
+    quad = &geo->vertices[run->firstVertex];
+    screenHeight = (double)(uint16_t)run->str->height;
+    bandTop = (float)((1.0 - effect->timeElapsed) * screenHeight);
+    bandBottom = (float)((1.0 - effect->f1) * screenHeight);
+
+    if (quad >= to)
+        return 0;
+
+    while (1)
+    {
+        if (quad[1].y > (double)bandBottom || quad->y < (double)bandTop)
         {
-            v202 = 1 - v138;
-            v353 = 3 - (v138 != 0);
-            v346 = (v138 != 0) + 2;
-            if (v138 != 0.0)
-                v139 = 1.0 - v139;
-            v203 = v139 * v327;
-            v328 = 0;
-            v292 = (float)(v203 + v291);
-            if (v330 >= 4)
-            {
-                while (1)
-                {
-                    v204 = a1->specularColorsPtr[v344 + v328 + v306->index];
-                    v205 = &GFX_gpst_Geo->vertices[4 * v204];
-                    if (v205[1].y > (double)v292)
-                        break;
-                    if (v205->y < (double)v292)
-                    {
-                        if (v138 != 0)
-                        {
-                            v205[3].x = -100.0f;
-                            v205[2].x = -100.0f;
-                            v205[1].x = -100.0f;
-                            v205->x = -100.0f;
-                            v205[3].y = -100.0f;
-                            v205[2].y = -100.0f;
-                            v205[1].y = -100.0f;
-                            v205->y = -100.0f;
-                        }
-                    LABEL_281:
-                        v205[7].x = -100.0f;
-                        v205[6].x = -100.0f;
-                        v205[5].x = -100.0f;
-                        v205[4].x = -100.0f;
-                        v205[7].y = -100.0f;
-                        v205[6].y = -100.0f;
-                        v205[5].y = -100.0f;
-                        v205[4].y = -100.0f;
-                        goto LABEL_286;
-                    }
-                    v206 = &GFX_gpst_Geo->UVs[4 * v204];
-                    v207 = (v292 - v205[v202].y)
-                        / (v205[v138].y - v205[v202].y)
-                        * (v206[v138].v - v206[v202].v)
-                        + v206[v202].v;
-                    v206[v353].v = (float)v207;
-                    v206[v138].v = (float)v207;
-                    v313 = v353;
-                    v205[v313].y = (float)v292;
-                    v208 = v138;
-                    v205[v208].y = (float)v292;
-                    v209 = v206[v138].v;
-                    v206[7].v = v206[v138].v;
-                    v206[6].v = (float)v209;
-                    v206[5].v = (float)v209;
-                    v206[4].v = (float)v209;
-                    v205[v313 + 4].y = (float)v292;
-                    v205[v208 + 4].y = (float)v292;
-                    if (v138 == 0)
-                        v338 = (uint16_t)a1->height;
-                    else
-                        v338 = 0;
-                    v210 = (double)v338;
-                    v205[v346 + 4].y = (float)v210;
-                    v205[v202 + 4].y = (float)v210;
-                    v205[v202 + 4].x = v205[v202 + 4].x + inner1->color1;
-                    v205[v346 + 4].x = inner1->color1 + v205[v346 + 4].x;
-                LABEL_286:
-                    v211 = a1->specularColorsPtr[v344 + 1 + v328 + v306->index];
-                    v212 = &GFX_gpst_Geo->vertices[4 * v211];
-                    if (v212[1].y > (double)v292)
-                    {
-                        if (v202)
-                        {
-                            v212[3].x = -100.0f;
-                            v212[2].x = -100.0f;
-                            v212[1].x = -100.0f;
-                            v212->x = -100.0f;
-                            v212[3].y = -100.0f;
-                            v212[2].y = -100.0f;
-                            v212[1].y = -100.0f;
-                            v212->y = -100.0f;
-                            v212[7].x = -100.0f;
-                            v212[6].x = -100.0f;
-                            v212[5].x = -100.0f;
-                            v212[4].x = -100.0f;
-                            v212[7].y = -100.0f;
-                            v212[6].y = -100.0f;
-                            v212[5].y = -100.0f;
-                            v212[4].y = -100.0f;
-                            goto LABEL_297;
-                        }
-                        goto LABEL_292;
-                    }
-                    if (v212->y < (double)v292)
-                    {
-                        if (v138 != 0.0)
-                        {
-                            v212[3].x = -100.0f;
-                            v212[2].x = -100.0f;
-                            v212[1].x = -100.0f;
-                            v212->x = -100.0f;
-                            v212[3].y = -100.0f;
-                            v212[2].y = -100.0f;
-                            v212[1].y = -100.0f;
-                            v212->y = -100.0f;
-                        }
-                    LABEL_292:
-                        v212[7].x = -100.0f;
-                        v212[6].x = -100.0f;
-                        v212[5].x = -100.0f;
-                        v212[4].x = -100.0f;
-                        v212[7].y = -100.0f;
-                        v212[6].y = -100.0f;
-                        v212[5].y = -100.0f;
-                        v212[4].y = -100.0f;
-                        goto LABEL_297;
-                    }
-                    v213 = &GFX_gpst_Geo->UVs[4 * v211];
-                    v214 = (v292 - v212[v202].y)
-                        / (v212[v138].y - v212[v202].y)
-                        * (v213[v138].v - v213[v202].v)
-                        + v213[v202].v;
-                    v213[v353].v = (float)v214;
-                    v213[v138].v = (float)v214;
-                    v314 = v353;
-                    v212[v314].y = v292;
-                    v215 = v138;
-                    v212[v215].y = v292;
-                    v216 = v213[v138].v;
-                    v213[7].v = v213[v138].v;
-                    v213[6].v = (float)v216;
-                    v213[5].v = (float)v216;
-                    v213[4].v = (float)v216;
-                    v212[v314 + 4].y = v292;
-                    v212[v215 + 4].y = v292;
-                    if (v138 == 0)
-                        v339 = (uint16_t)a1->height;
-                    else
-                        v339 = 0;
-                    v217 = (double)v339;
-                    v212[v346 + 4].y = (float)v217;
-                    v212[v202 + 4].y = (float)v217;
-                    v212[v202 + 4].x = v212[v202 + 4].x + inner1->color1;
-                    v212[v346 + 4].x = inner1->color1 + v212[v346 + 4].x;
-                LABEL_297:
-                    v218 = a1->specularColorsPtr[v344 + 2 + v328 + v306->index];
-                    v219 = &GFX_gpst_Geo->vertices[4 * v218];
-                    if (v219[1].y > (double)v292)
-                    {
-                        if (v202)
-                        {
-                            v219[3].x = -100.0f;
-                            v219[2].x = -100.0f;
-                            v219[1].x = -100.0f;
-                            v219->x = -100.0f;
-                            v219[3].y = -100.0f;
-                            v219[2].y = -100.0f;
-                            v219[1].y = -100.0f;
-                            v219->y = -100.0f;
-                            v219[7].x = -100.0f;
-                            v219[6].x = -100.0f;
-                            v219[5].x = -100.0f;
-                            v219[4].x = -100.0f;
-                            v219[7].y = -100.0f;
-                            v219[6].y = -100.0f;
-                            v219[5].y = -100.0f;
-                            v219[4].y = -100.0f;
-                            goto LABEL_308;
-                        }
-                        goto LABEL_303;
-                    }
-                    if (v219->y < (double)v292)
-                    {
-                        if (v138 != 0)
-                        {
-                            v219[3].x = -100.0f;
-                            v219[2].x = -100.0f;
-                            v219[1].x = -100.0f;
-                            v219->x = -100.0f;
-                            v219[3].y = -100.0f;
-                            v219[2].y = -100.0f;
-                            v219[1].y = -100.0f;
-                            v219->y = -100.0f;
-                        }
-                    LABEL_303:
-                        v219[7].x = -100.0f;
-                        v219[6].x = -100.0f;
-                        v219[5].x = -100.0f;
-                        v219[4].x = -100.0f;
-                        v219[7].y = -100.0f;
-                        v219[6].y = -100.0f;
-                        v219[5].y = -100.0f;
-                        v219[4].y = -100.0f;
-                        goto LABEL_308;
-                    }
-                    v220 = &GFX_gpst_Geo->UVs[4 * v218];
-                    v221 = (v292 - v219[v202].y)
-                        / (v219[v138].y - v219[v202].y)
-                        * (v220[v138].v - v220[v202].v)
-                        + v220[v202].v;
-                    v220[v353].v = (float)v221;
-                    v220[v138].v = (float)v221;
-                    v315 = v353;
-                    v219[v315].y = v292;
-                    v222 = v138;
-                    v219[v222].y = v292;
-                    v223 = v220[v138].v;
-                    v220[7].v = v220[v138].v;
-                    v220[6].v = (float)v223;
-                    v220[5].v = (float)v223;
-                    v220[4].v = (float)v223;
-                    v219[v315 + 4].y = v292;
-                    v219[v222 + 4].y = v292;
-                    if (v138 == 0)
-                        v340 = (uint16_t)a1->height;
-                    else
-                        v340 = 0;
-                    v224 = (double)v340;
-                    v219[v346 + 4].y = (float)v224;
-                    v219[v202 + 4].y = (float)v224;
-                    v219[v202 + 4].x = v219[v202 + 4].x + inner1->color1;
-                    v219[v346 + 4].x = inner1->color1 + v219[v346 + 4].x;
-                LABEL_308:
-                    v225 = a1->specularColorsPtr[v344 + 3 + v328 + v306->index];
-                    v226 = &GFX_gpst_Geo->vertices[4 * v225];
-                    if (v226[1].y <= (double)v292)
-                    {
-                        if (v226->y >= (double)v292)
-                        {
-                            v227 = &GFX_gpst_Geo->UVs[4 * v225];
-                            v228 = (v292 - v226[v202].y)
-                                / (v226[v138].y - v226[v202].y)
-                                * (v227[v138].v - v227[v202].v)
-                                + v227[v202].v;
-                            v227[v353].v = (float)v228;
-                            v227[v138].v = (float)v228;
-                            v316 = v353;
-                            v226[v316].y = v292;
-                            v229 = v138;
-                            v226[v229].y = v292;
-                            v230 = v227[v138].v;
-                            v227[7].v = v227[v138].v;
-                            v227[6].v = (float)v230;
-                            v227[5].v = (float)v230;
-                            v227[4].v = (float)v230;
-                            v226[v316 + 4].y = v292;
-                            v226[v229 + 4].y = v292;
-                            if (v138 == 0)
-                                v341 = (uint16_t)a1->height;
-                            else
-                                v341 = 0;
-                            v231 = (double)v341;
-                            v226[v346 + 4].y = (float)v231;
-                            v226[v202 + 4].y = (float)v231;
-                            v226[v202 + 4].x = v226[v202 + 4].x + inner1->color1;
-                            v226[v346 + 4].x = inner1->color1 + v226[v346 + 4].x;
-                            goto LABEL_319;
-                        }
-                        if (v138 != 0)
-                        {
-                            v226[3].x = -100.0f;
-                            v226[2].x = -100.0f;
-                            v226[1].x = -100.0f;
-                            v226->x = -100.0f;
-                            v226[3].y = -100.0f;
-                            v226[2].y = -100.0f;
-                            v226[1].y = -100.0f;
-                            v226->y = -100.0f;
-                        }
-                    LABEL_314:
-                        v226[7].x = -100.0f;
-                        v226[6].x = -100.0f;
-                        v226[5].x = -100.0f;
-                        v226[4].x = -100.0f;
-                        v226[7].y = -100.0f;
-                        v226[6].y = -100.0f;
-                        v226[5].y = -100.0f;
-                        v226[4].y = -100.0f;
-                        goto LABEL_319;
-                    }
-                    if (!v202)
-                        goto LABEL_314;
-                    v226[3].x = -100.0f;
-                    v226[2].x = -100.0f;
-                    v226[1].x = -100.0f;
-                    v226->x = -100.0f;
-                    v226[3].y = -100.0f;
-                    v226[2].y = -100.0f;
-                    v226[1].y = -100.0f;
-                    v226->y = -100.0f;
-                    v226[7].x = -100.0f;
-                    v226[6].x = -100.0f;
-                    v226[5].x = -100.0f;
-                    v226[4].x = -100.0f;
-                    v226[7].y = -100.0f;
-                    v226[6].y = -100.0f;
-                    v226[5].y = -100.0f;
-                    v226[4].y = -100.0f;
-                LABEL_319:
-                    v328 += 4;
-                    if (v328 + 3 >= v330)
-                        goto LABEL_320;
-                }
-                if (v202)
-                {
-                    v205[3].x = -100.0f;
-                    v205[2].x = -100.0f;
-                    v205[1].x = -100.0f;
-                    v205->x = -100.0f;
-                    v205[3].y = -100.0f;
-                    v205[2].y = -100.0f;
-                    v205[1].y = -100.0f;
-                    v205->y = -100.0f;
-                    v205[7].x = -100.0f;
-                    v205[6].x = -100.0f;
-                    v205[5].x = -100.0f;
-                    v205[4].x = -100.0f;
-                    v205[7].y = -100.0f;
-                    v205[6].y = -100.0f;
-                    v205[5].y = -100.0f;
-                    v205[4].y = -100.0f;
-                    goto LABEL_286;
-                }
-                goto LABEL_281;
-            }
-        LABEL_320:
-            if (v328 >= v330)
-                goto LABEL_333;
-            while (1)
-            {
-                v232 = a1->specularColorsPtr[v344 + v328 + v306->index];
-                v233 = &GFX_gpst_Geo->vertices[4 * v232];
-                if (v233[1].y <= (double)v292)
-                {
-                    if (v233->y >= (double)v292)
-                    {
-                        v234 = &GFX_gpst_Geo->UVs[4 * v232];
-                        v235 = (v292 - v233[v202].y)
-                            / (v233[v138].y - v233[v202].y)
-                            * (v234[v138].v - v234[v202].v)
-                            + v234[v202].v;
-                        v234[v353].v = (float)v235;
-                        v234[v138].v = (float)v235;
-                        v317 = v353;
-                        v233[v317].y = v292;
-                        v236 = v138;
-                        v233[v236].y = v292;
-                        v237 = v234[v138].v;
-                        v234[7].v = v234[v138].v;
-                        v234[6].v = (float)v237;
-                        v234[5].v = (float)v237;
-                        v234[4].v = (float)v237;
-                        v233[v317 + 4].y = v292;
-                        v233[v236 + 4].y = v292;
-                        if (v138 == 0)
-                            v342 = (uint16_t)a1->height;
-                        else
-                            v342 = 0;
-                        v238 = (double)v342;
-                        v233[v346 + 4].y = (float)v238;
-                        v233[v202 + 4].y = (float)v238;
-                        v233[v202 + 4].x = v233[v202 + 4].x + inner1->color1;
-                        v233[v346 + 4].x = inner1->color1 + v233[v346 + 4].x;
-                        goto LABEL_332;
-                    }
-                    if (v138 != 0)
-                    {
-                        v233[3].x = -100.0f;
-                        v233[2].x = -100.0f;
-                        v233[1].x = -100.0f;
-                        v233->x = -100.0f;
-                        v233[3].y = -100.0f;
-                        v233[2].y = -100.0f;
-                        v233[1].y = -100.0f;
-                        v233->y = -100.0f;
-                        v233[7].x = -100.0f;
-                        v233[6].x = -100.0f;
-                        v233[5].x = -100.0f;
-                        v233[4].x = -100.0f;
-                        v233[7].y = -100.0f;
-                        v233[6].y = -100.0f;
-                        v233[5].y = -100.0f;
-                        v233[4].y = -100.0f;
-                        goto LABEL_332;
-                    }
-                }
-                else if (v202)
-                {
-                    v233[3].x = -100.0f;
-                    v233[2].x = -100.0f;
-                    v233[1].x = -100.0f;
-                    v233->x = -100.0f;
-                    v233[3].y = -100.0f;
-                    v233[2].y = -100.0f;
-                    v233[1].y = -100.0f;
-                    v233->y = -100.0f;
-                }
-                v233[7].x = -100.0f;
-                v233[6].x = -100.0f;
-                v233[5].x = -100.0f;
-                v233[4].x = -100.0f;
-                v233[7].y = -100.0f;
-                v233[6].y = -100.0f;
-                v233[5].y = -100.0f;
-                v233[4].y = -100.0f;
-            LABEL_332:
-                if (++v328 >= v330)
-                    goto LABEL_333;
-            }
+            quad[0].x = -100.0f;
+            quad[1].x = -100.0f;
+            quad[2].x = -100.0f;
+            quad[3].x = -100.0f;
+            quad[0].y = -100.0f;
+            quad[1].y = -100.0f;
+            quad[2].y = -100.0f;
+            quad[3].y = -100.0f;
         }
-        if (v138 == 2)
+        else if (quad->y > (double)bandBottom || quad[1].y < (double)bandTop)
         {
-            v140 = 0;
-            inner1l = (float)(v139 * v337 + inner1k);
-            if (v330 >= 4)
-            {
-                do
-                {
-                    v141 = a1->specularColorsPtr[v344 + v140 + v306->index];
-                    v142 = &GFX_gpst_Geo->vertices[4 * v141];
-                    if (v142[3].x >= (double)inner1l)
-                    {
-                        if (v142->x <= (double)inner1l)
-                        {
-                            v143 = &GFX_gpst_Geo->UVs[4 * v141];
-                            v144 = (inner1l - v142->x) / (v142[3].x - v142->x) * (v143[3].u - v143->u) + v143->u;
-                            v143[3].u = (float)v144;
-                            v143[2].u = (float)v144;
-                            v142[3].x = inner1l;
-                            v142[2].x = inner1l;
-                            v145 = v143[2].u;
-                            v143[7].u = v143[2].u;
-                            v143[6].u = (float)v145;
-                            v143[5].u = (float)v145;
-                            v143[4].u = (float)v145;
-                            v142[5].x = inner1l;
-                            v142[4].x = inner1l;
-                            v146 = (double)(uint16_t)a1->width;
-                            v142[7].x = (float)v146;
-                            v142[6].x = (float)v146;
-                            v142[6].y = v142[6].y + inner1->color1;
-                            v142[7].y = inner1->color1 + v142[7].y;
-                        }
-                        else
-                        {
-                            v142[3].x = -100.0f;
-                            v142[2].x = -100.0f;
-                            v142[1].x = -100.0f;
-                            v142->x = -100.0f;
-                            v142[7].x = -100.0f;
-                            v142[6].x = -100.0f;
-                            v142[5].x = -100.0f;
-                            v142[4].x = -100.0f;
-                            v142[3].y = -100.0f;
-                            v142[2].y = -100.0f;
-                            v142[1].y = -100.0f;
-                            v142->y = -100.0f;
-                            v142[7].y = -100.0f;
-                            v142[6].y = -100.0f;
-                            v142[5].y = -100.0f;
-                            v142[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v142[7].x = -100.0f;
-                        v142[6].x = -100.0f;
-                        v142[5].x = -100.0f;
-                        v142[4].x = -100.0f;
-                        v142[7].y = -100.0f;
-                        v142[6].y = -100.0f;
-                        v142[5].y = -100.0f;
-                        v142[4].y = -100.0f;
-                    }
-                    v147 = a1->specularColorsPtr[v344 + 1 + v140 + v306->index];
-                    v148 = &GFX_gpst_Geo->vertices[4 * v147];
-                    if (v148[3].x >= (double)inner1l)
-                    {
-                        if (v148->x <= (double)inner1l)
-                        {
-                            v149 = &GFX_gpst_Geo->UVs[4 * v147];
-                            v150 = (inner1l - v148->x) / (v148[3].x - v148->x) * (v149[3].u - v149->u) + v149->u;
-                            v149[3].u = (float)v150;
-                            v149[2].u = (float)v150;
-                            v148[3].x = inner1l;
-                            v148[2].x = inner1l;
-                            v151 = v149[2].u;
-                            v149[7].u = v149[2].u;
-                            v149[6].u = (float)v151;
-                            v149[5].u = (float)v151;
-                            v149[4].u = (float)v151;
-                            v148[5].x = inner1l;
-                            v148[4].x = inner1l;
-                            v152 = (double)(uint16_t)a1->width;
-                            v148[7].x = (float)v152;
-                            v148[6].x = (float)v152;
-                            v148[6].y = v148[6].y + inner1->color1;
-                            v148[7].y = inner1->color1 + v148[7].y;
-                        }
-                        else
-                        {
-                            v148[3].x = -100.0f;
-                            v148[2].x = -100.0f;
-                            v148[1].x = -100.0f;
-                            v148->x = -100.0f;
-                            v148[7].x = -100.0f;
-                            v148[6].x = -100.0f;
-                            v148[5].x = -100.0f;
-                            v148[4].x = -100.0f;
-                            v148[3].y = -100.0f;
-                            v148[2].y = -100.0f;
-                            v148[1].y = -100.0f;
-                            v148->y = -100.0f;
-                            v148[7].y = -100.0f;
-                            v148[6].y = -100.0f;
-                            v148[5].y = -100.0f;
-                            v148[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v148[7].x = -100.0f;
-                        v148[6].x = -100.0f;
-                        v148[5].x = -100.0f;
-                        v148[4].x = -100.0f;
-                        v148[7].y = -100.0f;
-                        v148[6].y = -100.0f;
-                        v148[5].y = -100.0f;
-                        v148[4].y = -100.0f;
-                    }
-                    v153 = a1->specularColorsPtr[v344 + 2 + v140 + v306->index];
-                    v154 = &GFX_gpst_Geo->vertices[4 * v153];
-                    if (v154[3].x >= (double)inner1l)
-                    {
-                        if (v154->x <= (double)inner1l)
-                        {
-                            v155 = &GFX_gpst_Geo->UVs[4 * v153];
-                            v156 = (inner1l - v154->x) / (v154[3].x - v154->x) * (v155[3].u - v155->u) + v155->u;
-                            v155[3].u = (float)v156;
-                            v155[2].u = (float)v156;
-                            v154[3].x = inner1l;
-                            v154[2].x = inner1l;
-                            v157 = v155[2].u;
-                            v155[7].u = v155[2].u;
-                            v155[6].u = (float)v157;
-                            v155[5].u = (float)v157;
-                            v155[4].u = (float)v157;
-                            v154[5].x = inner1l;
-                            v154[4].x = inner1l;
-                            v158 = (double)(uint16_t)a1->width;
-                            v154[7].x = (float)v158;
-                            v154[6].x = (float)v158;
-                            v154[6].y = v154[6].y + inner1->color1;
-                            v154[7].y = inner1->color1 + v154[7].y;
-                        }
-                        else
-                        {
-                            v154[3].x = -100.0f;
-                            v154[2].x = -100.0f;
-                            v154[1].x = -100.0f;
-                            v154->x = -100.0f;
-                            v154[7].x = -100.0f;
-                            v154[6].x = -100.0f;
-                            v154[5].x = -100.0f;
-                            v154[4].x = -100.0f;
-                            v154[3].y = -100.0f;
-                            v154[2].y = -100.0f;
-                            v154[1].y = -100.0f;
-                            v154->y = -100.0f;
-                            v154[7].y = -100.0f;
-                            v154[6].y = -100.0f;
-                            v154[5].y = -100.0f;
-                            v154[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v154[7].x = -100.0f;
-                        v154[6].x = -100.0f;
-                        v154[5].x = -100.0f;
-                        v154[4].x = -100.0f;
-                        v154[7].y = -100.0f;
-                        v154[6].y = -100.0f;
-                        v154[5].y = -100.0f;
-                        v154[4].y = -100.0f;
-                    }
-                    v159 = a1->specularColorsPtr[v344 + 3 + v140 + v306->index];
-                    v160 = &GFX_gpst_Geo->vertices[4 * v159];
-                    if (v160[3].x >= (double)inner1l)
-                    {
-                        if (v160->x <= (double)inner1l)
-                        {
-                            v161 = &GFX_gpst_Geo->UVs[4 * v159];
-                            v162 = (inner1l - v160->x) / (v160[3].x - v160->x) * (v161[3].u - v161->u) + v161->u;
-                            v161[3].u = (float)v162;
-                            v161[2].u = (float)v162;
-                            v160[3].x = inner1l;
-                            v160[2].x = inner1l;
-                            v163 = v161[2].u;
-                            v161[7].u = v161[2].u;
-                            v161[6].u = (float)v163;
-                            v161[5].u = (float)v163;
-                            v161[4].u = (float)v163;
-                            v160[5].x = inner1l;
-                            v160[4].x = inner1l;
-                            v164 = (double)(uint16_t)a1->width;
-                            v160[7].x = (float)v164;
-                            v160[6].x = (float)v164;
-                            v160[6].y = v160[6].y + inner1->color1;
-                            v160[7].y = inner1->color1 + v160[7].y;
-                        }
-                        else
-                        {
-                            v160[3].x = -100.0f;
-                            v160[2].x = -100.0f;
-                            v160[1].x = -100.0f;
-                            v160->x = -100.0f;
-                            v160[7].x = -100.0f;
-                            v160[6].x = -100.0f;
-                            v160[5].x = -100.0f;
-                            v160[4].x = -100.0f;
-                            v160[3].y = -100.0f;
-                            v160[2].y = -100.0f;
-                            v160[1].y = -100.0f;
-                            v160->y = -100.0f;
-                            v160[7].y = -100.0f;
-                            v160[6].y = -100.0f;
-                            v160[5].y = -100.0f;
-                            v160[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v160[7].x = -100.0f;
-                        v160[6].x = -100.0f;
-                        v160[5].x = -100.0f;
-                        v160[4].x = -100.0f;
-                        v160[7].y = -100.0f;
-                        v160[6].y = -100.0f;
-                        v160[5].y = -100.0f;
-                        v160[4].y = -100.0f;
-                    }
-                    v140 += 4;
-                } while (v140 + 3 < v330);
-            }
-            for (; v140 < v330; ++v140)
-            {
-                v165 = a1->specularColorsPtr[v344 + v140 + v306->index];
-                v166 = &GFX_gpst_Geo->vertices[4 * v165];
-                if (v166[3].x >= (double)inner1l)
-                {
-                    if (v166->x <= (double)inner1l)
-                    {
-                        v167 = &GFX_gpst_Geo->UVs[4 * v165];
-                        v168 = (inner1l - v166->x) / (v166[3].x - v166->x) * (v167[3].u - v167->u) + v167->u;
-                        v167[3].u = (float)v168;
-                        v167[2].u = (float)v168;
-                        v166[3].x = inner1l;
-                        v166[2].x = inner1l;
-                        v169 = v167[2].u;
-                        v167[7].u = v167[2].u;
-                        v167[6].u = (float)v169;
-                        v167[5].u = (float)v169;
-                        v167[4].u = (float)v169;
-                        v166[5].x = inner1l;
-                        v166[4].x = inner1l;
-                        v170 = (double)(uint16_t)a1->width;
-                        v166[7].x = (float)v170;
-                        v166[6].x = (float)v170;
-                        v166[6].y = v166[6].y + inner1->color1;
-                        v166[7].y = inner1->color1 + v166[7].y;
-                    }
-                    else
-                    {
-                        v166[3].x = -100.0f;
-                        v166[2].x = -100.0f;
-                        v166[1].x = -100.0f;
-                        v166->x = -100.0f;
-                        v166[7].x = -100.0f;
-                        v166[6].x = -100.0f;
-                        v166[5].x = -100.0f;
-                        v166[4].x = -100.0f;
-                        v166[3].y = -100.0f;
-                        v166[2].y = -100.0f;
-                        v166[1].y = -100.0f;
-                        v166->y = -100.0f;
-                        v166[7].y = -100.0f;
-                        v166[6].y = -100.0f;
-                        v166[5].y = -100.0f;
-                        v166[4].y = -100.0f;
-                    }
-                }
-                else
-                {
-                    v166[7].x = -100.0f;
-                    v166[6].x = -100.0f;
-                    v166[5].x = -100.0f;
-                    v166[4].x = -100.0f;
-                    v166[7].y = -100.0f;
-                    v166[6].y = -100.0f;
-                    v166[5].y = -100.0f;
-                    v166[4].y = -100.0f;
-                }
-            }
+            if (quad->y <= (double)bandBottom)
+                top = quad->y;
+            else
+                top = bandBottom;
+            if (quad[1].y >= (double)bandTop)
+                bottom = quad[1].y;
+            else
+                bottom = bandTop;
+
+            height = quad[1].y - quad->y;
+            uvs = &geo->UVs[quad - geo->vertices];
+            vSpan = uvs[1].v - uvs->v;
+            topV = (top - quad->y) / height * vSpan + uvs->v;
+            bottomV = (float)((bottom - quad->y) / height * vSpan + uvs->v);
+
+            quad[0].y = (float)top;
+            quad[3].y = (float)top;
+            uvs[0].v = (float)topV;
+            uvs[3].v = (float)topV;
+            quad[1].y = (float)bottom;
+            quad[2].y = (float)bottom;
+            uvs[1].v = bottomV;
+            uvs[2].v = bottomV;
         }
-        else if (v138 == 3)
-        {
-            v171 = 0;
-            inner1m = (float)((1.0 - v139) * v337 + inner1k);
-            if (v330 >= 4)
-            {
-                do
-                {
-                    v172 = a1->specularColorsPtr[v344 + v171 + v306->index];
-                    v173 = &GFX_gpst_Geo->vertices[4 * v172];
-                    if (v173[3].x >= (double)inner1m)
-                    {
-                        if (v173->x <= (double)inner1m)
-                        {
-                            v174 = &GFX_gpst_Geo->UVs[4 * v172];
-                            v175 = (inner1m - v173[3].x) / (v173->x - v173[3].x) * (v174->u - v174[3].u) + v174[3].u;
-                            v174[1].u = (float)v175;
-                            v174->u = (float)v175;
-                            v173[1].x = inner1m;
-                            v173->x = inner1m;
-                            v176 = v174->u;
-                            v174[7].u = v174->u;
-                            v174[6].u = (float)v176;
-                            v174[5].u = (float)v176;
-                            v174[4].u = (float)v176;
-                            v177 = v173[4].y;
-                            v173[5].x = 0.0;
-                            v173[4].x = 0.0;
-                            v173[7].x = inner1m;
-                            v173[6].x = inner1m;
-                            v173[4].y = (float)(v177 + inner1->color1);
-                            v173[5].y = inner1->color1 + v173[5].y;
-                        }
-                        else
-                        {
-                            v173[7].x = -100.0f;
-                            v173[6].x = -100.0f;
-                            v173[5].x = -100.0f;
-                            v173[4].x = -100.0f;
-                            v173[7].y = -100.0f;
-                            v173[6].y = -100.0f;
-                            v173[5].y = -100.0f;
-                            v173[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v173[3].x = -100.0f;
-                        v173[2].x = -100.0f;
-                        v173[1].x = -100.0f;
-                        v173->x = -100.0f;
-                        v173[7].x = -100.0f;
-                        v173[6].x = -100.0f;
-                        v173[5].x = -100.0f;
-                        v173[4].x = -100.0f;
-                        v173[3].y = -100.0f;
-                        v173[2].y = -100.0f;
-                        v173[1].y = -100.0f;
-                        v173->y = -100.0f;
-                        v173[7].y = -100.0f;
-                        v173[6].y = -100.0f;
-                        v173[5].y = -100.0f;
-                        v173[4].y = -100.0f;
-                    }
-                    v178 = a1->specularColorsPtr[v344 + 1 + v171 + v306->index];
-                    v179 = &GFX_gpst_Geo->vertices[4 * v178];
-                    if (v179[3].x >= (double)inner1m)
-                    {
-                        if (v179->x <= (double)inner1m)
-                        {
-                            v180 = &GFX_gpst_Geo->UVs[4 * v178];
-                            v181 = (inner1m - v179[3].x) / (v179->x - v179[3].x) * (v180->u - v180[3].u) + v180[3].u;
-                            v180[1].u = (float)v181;
-                            v180->u = (float)v181;
-                            v179[1].x = inner1m;
-                            v179->x = inner1m;
-                            v182 = v180->u;
-                            v180[7].u = v180->u;
-                            v180[6].u = (float)v182;
-                            v180[5].u = (float)v182;
-                            v180[4].u = (float)v182;
-                            v183 = v179[4].y;
-                            v179[5].x = 0.0;
-                            v179[4].x = 0.0;
-                            v179[7].x = inner1m;
-                            v179[6].x = inner1m;
-                            v179[4].y = (float)(v183 + inner1->color1);
-                            v179[5].y = inner1->color1 + v179[5].y;
-                        }
-                        else
-                        {
-                            v179[7].x = -100.0f;
-                            v179[6].x = -100.0f;
-                            v179[5].x = -100.0f;
-                            v179[4].x = -100.0f;
-                            v179[7].y = -100.0f;
-                            v179[6].y = -100.0f;
-                            v179[5].y = -100.0f;
-                            v179[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v179[3].x = -100.0f;
-                        v179[2].x = -100.0f;
-                        v179[1].x = -100.0f;
-                        v179->x = -100.0f;
-                        v179[7].x = -100.0f;
-                        v179[6].x = -100.0f;
-                        v179[5].x = -100.0f;
-                        v179[4].x = -100.0f;
-                        v179[3].y = -100.0f;
-                        v179[2].y = -100.0f;
-                        v179[1].y = -100.0f;
-                        v179->y = -100.0f;
-                        v179[7].y = -100.0f;
-                        v179[6].y = -100.0f;
-                        v179[5].y = -100.0f;
-                        v179[4].y = -100.0f;
-                    }
-                    v184 = a1->specularColorsPtr[v344 + 2 + v171 + v306->index];
-                    v185 = &GFX_gpst_Geo->vertices[4 * v184];
-                    if (v185[3].x >= (double)inner1m)
-                    {
-                        if (v185->x <= (double)inner1m)
-                        {
-                            v186 = &GFX_gpst_Geo->UVs[4 * v184];
-                            v187 = (inner1m - v185[3].x) / (v185->x - v185[3].x) * (v186->u - v186[3].u) + v186[3].u;
-                            v186[1].u = (float)v187;
-                            v186->u = (float)v187;
-                            v185[1].x = inner1m;
-                            v185->x = inner1m;
-                            v188 = v186->u;
-                            v186[7].u = v186->u;
-                            v186[6].u = (float)v188;
-                            v186[5].u = (float)v188;
-                            v186[4].u = (float)v188;
-                            v189 = v185[4].y;
-                            v185[5].x = 0.0;
-                            v185[4].x = 0.0;
-                            v185[7].x = inner1m;
-                            v185[6].x = inner1m;
-                            v185[4].y = (float)(v189 + inner1->color1);
-                            v185[5].y = inner1->color1 + v185[5].y;
-                        }
-                        else
-                        {
-                            v185[7].x = -100.0f;
-                            v185[6].x = -100.0f;
-                            v185[5].x = -100.0f;
-                            v185[4].x = -100.0f;
-                            v185[7].y = -100.0f;
-                            v185[6].y = -100.0f;
-                            v185[5].y = -100.0f;
-                            v185[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v185[3].x = -100.0f;
-                        v185[2].x = -100.0f;
-                        v185[1].x = -100.0f;
-                        v185->x = -100.0f;
-                        v185[7].x = -100.0f;
-                        v185[6].x = -100.0f;
-                        v185[5].x = -100.0f;
-                        v185[4].x = -100.0f;
-                        v185[3].y = -100.0f;
-                        v185[2].y = -100.0f;
-                        v185[1].y = -100.0f;
-                        v185->y = -100.0f;
-                        v185[7].y = -100.0f;
-                        v185[6].y = -100.0f;
-                        v185[5].y = -100.0f;
-                        v185[4].y = -100.0f;
-                    }
-                    v190 = a1->specularColorsPtr[v344 + 3 + v171 + v306->index];
-                    v191 = &GFX_gpst_Geo->vertices[4 * v190];
-                    if (v191[3].x >= (double)inner1m)
-                    {
-                        if (v191->x <= (double)inner1m)
-                        {
-                            v192 = &GFX_gpst_Geo->UVs[4 * v190];
-                            v193 = (inner1m - v191[3].x) / (v191->x - v191[3].x) * (v192->u - v192[3].u) + v192[3].u;
-                            v192[1].u = (float)v193;
-                            v192->u = (float)v193;
-                            v191[1].x = inner1m;
-                            v191->x = inner1m;
-                            v194 = v192->u;
-                            v192[7].u = v192->u;
-                            v192[6].u = (float)v194;
-                            v192[5].u = (float)v194;
-                            v192[4].u = (float)v194;
-                            v195 = v191[4].y;
-                            v191[5].x = 0.0;
-                            v191[4].x = 0.0;
-                            v191[7].x = inner1m;
-                            v191[6].x = inner1m;
-                            v191[4].y = (float)(v195 + inner1->color1);
-                            v191[5].y = inner1->color1 + v191[5].y;
-                        }
-                        else
-                        {
-                            v191[7].x = -100.0f;
-                            v191[6].x = -100.0f;
-                            v191[5].x = -100.0f;
-                            v191[4].x = -100.0f;
-                            v191[7].y = -100.0f;
-                            v191[6].y = -100.0f;
-                            v191[5].y = -100.0f;
-                            v191[4].y = -100.0f;
-                        }
-                    }
-                    else
-                    {
-                        v191[3].x = -100.0f;
-                        v191[2].x = -100.0f;
-                        v191[1].x = -100.0f;
-                        v191->x = -100.0f;
-                        v191[7].x = -100.0f;
-                        v191[6].x = -100.0f;
-                        v191[5].x = -100.0f;
-                        v191[4].x = -100.0f;
-                        v191[3].y = -100.0f;
-                        v191[2].y = -100.0f;
-                        v191[1].y = -100.0f;
-                        v191->y = -100.0f;
-                        v191[7].y = -100.0f;
-                        v191[6].y = -100.0f;
-                        v191[5].y = -100.0f;
-                        v191[4].y = -100.0f;
-                    }
-                    v171 += 4;
-                } while (v171 + 3 < v330);
-            }
-            for (; v171 < v330; ++v171)
-            {
-                v196 = a1->specularColorsPtr[v344 + v171 + v306->index];
-                v197 = &GFX_gpst_Geo->vertices[4 * v196];
-                if (v197[3].x >= (double)inner1m)
-                {
-                    if (v197->x <= (double)inner1m)
-                    {
-                        v198 = &GFX_gpst_Geo->UVs[4 * v196];
-                        v199 = (inner1m - v197[3].x) / (v197->x - v197[3].x) * (v198->u - v198[3].u) + v198[3].u;
-                        v198[1].u = (float)v199;
-                        v198->u = (float)v199;
-                        v197[1].x = inner1m;
-                        v197->x = inner1m;
-                        v200 = v198->u;
-                        v198[7].u = v198->u;
-                        v198[6].u = (float)v200;
-                        v198[5].u = (float)v200;
-                        v198[4].u = (float)v200;
-                        v201 = v197[4].y;
-                        v197[5].x = 0.0;
-                        v197[4].x = 0.0;
-                        v197[7].x = inner1m;
-                        v197[6].x = inner1m;
-                        v197[4].y = (float)(v201 + inner1->color1);
-                        v197[5].y = inner1->color1 + v197[5].y;
-                    }
-                    else
-                    {
-                        v197[7].x = -100.0f;
-                        v197[6].x = -100.0f;
-                        v197[5].x = -100.0f;
-                        v197[4].x = -100.0f;
-                        v197[7].y = -100.0f;
-                        v197[6].y = -100.0f;
-                        v197[5].y = -100.0f;
-                        v197[4].y = -100.0f;
-                    }
-                }
-                else
-                {
-                    v197[3].x = -100.0f;
-                    v197[2].x = -100.0f;
-                    v197[1].x = -100.0f;
-                    v197->x = -100.0f;
-                    v197[7].x = -100.0f;
-                    v197[6].x = -100.0f;
-                    v197[5].x = -100.0f;
-                    v197[4].x = -100.0f;
-                    v197[3].y = -100.0f;
-                    v197[2].y = -100.0f;
-                    v197[1].y = -100.0f;
-                    v197->y = -100.0f;
-                    v197[7].y = -100.0f;
-                    v197[6].y = -100.0f;
-                    v197[5].y = -100.0f;
-                    v197[4].y = -100.0f;
-                }
-            }
-        }
-    LABEL_333:
-        v239 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v239;
-        if (v239 < inner1->f1)
-            LABEL_43:
-        result = 0;
+
+        quad += 4;
+        if (quad >= to)
+            break;
+        geo = GFX_gpst_Geo;
+    }
+    return 0;
+}
+
+// 18: shifts one corner of each side of every letter in x by f1, which
+// shears the letters
+static int STR_l_Effect_ShearLetters(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* quad;
+    Vec3* to;
+
+    verts = GFX_gpst_Geo->vertices;
+    to = &verts[run->endVertex];
+    quad = &verts[run->firstVertex];
+    if (quad >= to)
+        return 0;
+
+    do
+    {
+        quad[0].x = (float)(quad[0].x + effect->f1);
+        quad[3].x = quad[3].x + effect->f1;
+        quad += 4;
+    } while (quad < to);
+    return 0;
+}
+
+// 19: steps the first letter of the run through a sequence of digits
+// packed four bits at a time into unki1, holding each for color1
+static int STR_l_Effect_Scramble(tStrEffectRun* run)
+{
+    tGEOSTREffectStructType20* effect = (tGEOSTREffectStructType20*)run->effect;
+    double remaining;
+    unsigned int step;
+    int digit;
+
+    remaining = effect->color2 - TIM_gf_dt;
+    effect->color2 = (float)remaining;
+    if (remaining >= 0.0)
+        return 0;
+
+    step = effect->unkb1;
+    effect->color2 = run->effect->color1;
+    digit = (effect->unki1 >> (4 * step)) & 0xF;
+    if (digit)
+    {
+        effect->unkb1 = step + 1;
+    }
+    else
+    {
+        effect->unkb1 = 1;
+        digit = effect->unki1 & 0xF;
+    }
+
+    if (!effect->flagsAndChar)
+        effect->flagsAndChar = run->letters->flagsAndChar;
+    if (digit == 1)
+        effect->color2 = (float)(effect->color2 * 0.5);
+
+    run->letters->flagsAndChar &= 0xffffff00;
+    run->letters->flagsAndChar |= (char)effect->flagsAndChar + digit - 1;
+    return 0;
+}
+
+// 20: cuts every letter into five vertical slices and pushes them
+// apart, the two outer edges travelling twice as far and the two
+// middle ones on the square of the clock, with each pair of slices
+// tinted by its own factor
+static int STR_l_Effect_Slice(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    tGEOSTRStruct* str = run->str;
+    Vec3* quad;
+    unsigned int* colors;
+    tGeoUVElem* uvs;
+    double middle;
+    double uStep;
+    double elapsed;
+    float xStep;
+    float reach;
+    float t;
+    float tt;
+    float outerT;
+    float edge[6];
+    double slide;
+    float slideF;
+    unsigned int outerColor;
+    unsigned int midColor;
+    unsigned int innerColor;
+    int quadIdx;
+    int i;
+
+    t = effect->timeElapsed / effect->f1;
+    reach = (float)((double)(uint16_t)str->width * effect->color1);
+    outerT = t + t;
+
+    for (i = 0; i < run->count; i++)
+    {
+        quadIdx = 4 * str->specularColorsPtr[run->startIdx + i + run->sd->index];
+        quad = &GFX_gpst_Geo->vertices[quadIdx];
+
+        // the six slice edges, at a fifth of the letter's width apart
+        xStep = (float)((quad[2].x - quad->x) * 0.2);
+        middle = (quad->x + quad[2].x) * 0.5;
+
+        // the first slice's own edge, pushed twice as far
+        edge[0] = (float)((quad->x - middle) * reach * t * 2.0 + quad->x);
+
+        // the second edge is the only one whose base is narrowed to a
+        // float before it is used, which is where the chain restarts
+        slide = quad->x + xStep;
+        slideF = (float)slide;
+        edge[1] = (float)((slide - middle) * reach * t + slideF);
+
+        slide = slideF + xStep;
+        edge[2] = (float)((slide - middle) * reach * t * t + slide);
+        slide = slide + xStep;
+        edge[3] = (float)((slide - middle) * reach * t * t + slide);
+        slide = slide + xStep;
+        edge[4] = (float)((slide - middle) * reach * t + slide);
+        slide = slide + xStep;
+        edge[5] = (float)((slide - middle) * reach * t * 2.0 + slide);
+
+        quad[0].x = edge[0];
+        quad[1].x = edge[0];
+        quad[2].x = edge[1];
+        quad[3].x = edge[1];
+        quad[4].x = edge[1];
+        quad[5].x = edge[1];
+        quad[6].x = edge[2];
+        quad[7].x = edge[2];
+        quad[8].x = edge[2];
+        quad[9].x = edge[2];
+        quad[10].x = edge[3];
+        quad[11].x = edge[3];
+        quad[12].x = edge[3];
+        quad[13].x = edge[3];
+        quad[14].x = edge[4];
+        quad[15].x = edge[4];
+        quad[16].x = edge[4];
+        quad[17].x = edge[4];
+        quad[18].x = edge[5];
+        quad[19].x = edge[5];
+
+        colors = (unsigned int*)&GFX_gpst_Geo->vertexColors[quadIdx + 1];
+        tt = t * t;
+        innerColor = LIGHT_ul_Interpol2Colors(*colors, 0, tt);
+        midColor = LIGHT_ul_Interpol2Colors(*colors, 0, t);
+        if (outerT < 1.0)
+            outerColor = LIGHT_ul_Interpol2Colors(*colors, 0, outerT);
         else
-            result = 1;
-        return result;
-    case 17u:
-        v240 = GFX_gpst_Geo;
-        v241 = GFX_gpst_Geo->vertices;
-        v242 = &v241[v8];
-        v243 = &v241[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        v244 = (double)(uint16_t)a1->height;
-        v354 = (float)((1.0 - inner1->timeElapsed) * v244);
-        inner1n = (float)((1.0 - inner1->f1) * v244);
-        if (v243 >= v242)
-            goto LABEL_43;
-        while (1)
+            outerColor = 0;
+
+        colors[0] = outerColor;
+        colors[1] = outerColor;
+        colors[18] = outerColor;
+        colors[19] = outerColor;
+        colors[2] = midColor;
+        colors[3] = midColor;
+        colors[4] = midColor;
+        colors[5] = midColor;
+        colors[14] = midColor;
+        colors[15] = midColor;
+        colors[16] = midColor;
+        colors[17] = midColor;
+        colors[6] = innerColor;
+        colors[7] = innerColor;
+        colors[8] = innerColor;
+        colors[9] = innerColor;
+        colors[10] = innerColor;
+        colors[11] = innerColor;
+        colors[12] = innerColor;
+        colors[13] = innerColor;
+
+        uvs = &GFX_gpst_Geo->UVs[quadIdx];
+        uStep = (uvs[2].u - uvs->u) * 0.2;
+        uvs[2].u = (float)(uvs->u + uStep);
+        uvs[3].u = (float)(uvs->u + uStep);
+        uvs[4].u = (float)(uvs->u + uStep);
+        uvs[5].u = (float)(uvs->u + uStep);
+        uvs[6].u = (float)(uStep + uStep + uvs->u);
+        uvs[7].u = (float)(uStep + uStep + uvs->u);
+        uvs[8].u = (float)(uStep + uStep + uvs->u);
+        uvs[9].u = (float)(uStep + uStep + uvs->u);
+        uvs[10].u = (float)(3.0 * uStep + uvs->u);
+        uvs[11].u = (float)(3.0 * uStep + uvs->u);
+        uvs[12].u = (float)(3.0 * uStep + uvs->u);
+        uvs[13].u = (float)(3.0 * uStep + uvs->u);
+        uvs[14].u = (float)(uStep * 4.0 + uvs->u);
+        uvs[15].u = (float)(uStep * 4.0 + uvs->u);
+        uvs[16].u = (float)(uStep * 4.0 + uvs->u);
+        uvs[17].u = (float)(uStep * 4.0 + uvs->u);
+    }
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed >= effect->f1)
+        return STR_l_Effect_Done(run->sd, 1);
+    return 0;
+}
+
+// 16: reveals the string behind a sweep line. Every letter of a run
+// with this effect owns two quads -- the letter itself in corners 0 to
+// 3 and a trailing copy in 4 to 7 -- which is what the effect's own
+// pre-pass asks the renderer for. color2's bits, read as an int, pick
+// the direction: 0 and 1 sweep vertically, 2 and 3 horizontally.
+
+static void STR_l_Effect_ParkLetter(Vec3* quad)
+{
+    quad[0].x = -100.0f;
+    quad[1].x = -100.0f;
+    quad[2].x = -100.0f;
+    quad[3].x = -100.0f;
+    quad[0].y = -100.0f;
+    quad[1].y = -100.0f;
+    quad[2].y = -100.0f;
+    quad[3].y = -100.0f;
+}
+
+static void STR_l_Effect_ParkTrail(Vec3* quad)
+{
+    quad[4].x = -100.0f;
+    quad[5].x = -100.0f;
+    quad[6].x = -100.0f;
+    quad[7].x = -100.0f;
+    quad[4].y = -100.0f;
+    quad[5].y = -100.0f;
+    quad[6].y = -100.0f;
+    quad[7].y = -100.0f;
+}
+
+// 0 and 1: the line runs across the string and the letters above or
+// below it are hidden, which way round depending on the direction
+static void STR_l_Effect_RevealOneVertical(tStrEffectRun* run, int quadIdx,
+                                           int direction, float band)
+{
+    Vec3* quad;
+    tGeoUVElem* uvs;
+    double at;
+    double trailEdge;
+    float trailV;
+    int movingA;
+    int movingB;
+    int fixedA;
+    int fixedB;
+
+    // the two corners of the edge that travels with the line, and the
+    // two of the edge that stays put
+    movingA = direction;
+    movingB = 3 - (direction != 0);
+    fixedA = 1 - direction;
+    fixedB = (direction != 0) + 2;
+
+    quad = &GFX_gpst_Geo->vertices[4 * quadIdx];
+
+    if (quad[1].y > (double)band)
+    {
+        if (fixedA)
+            STR_l_Effect_ParkLetter(quad);
+        STR_l_Effect_ParkTrail(quad);
+        return;
+    }
+    if (quad->y < (double)band)
+    {
+        if (direction != 0)
+            STR_l_Effect_ParkLetter(quad);
+        STR_l_Effect_ParkTrail(quad);
+        return;
+    }
+
+    uvs = &GFX_gpst_Geo->UVs[4 * quadIdx];
+    at = (band - quad[fixedA].y)
+         / (quad[movingA].y - quad[fixedA].y)
+         * (uvs[movingA].v - uvs[fixedA].v)
+         + uvs[fixedA].v;
+    uvs[movingB].v = (float)at;
+    uvs[movingA].v = (float)at;
+    quad[movingB].y = band;
+    quad[movingA].y = band;
+
+    trailV = uvs[movingA].v;
+    uvs[7].v = uvs[movingA].v;
+    uvs[6].v = trailV;
+    uvs[5].v = trailV;
+    uvs[4].v = trailV;
+
+    quad[movingB + 4].y = band;
+    quad[movingA + 4].y = band;
+
+    // the trail reaches the edge of the screen the line came from
+    if (direction == 0)
+        trailEdge = (double)(uint16_t)run->str->height;
+    else
+        trailEdge = 0.0;
+    quad[fixedB + 4].y = (float)trailEdge;
+    quad[fixedA + 4].y = (float)trailEdge;
+    quad[fixedA + 4].x = quad[fixedA + 4].x + run->effect->color1;
+    quad[fixedB + 4].x = run->effect->color1 + quad[fixedB + 4].x;
+}
+
+// 2: the line runs down the string from its left edge
+static void STR_l_Effect_RevealOneRightward(tStrEffectRun* run, int quadIdx, float line)
+{
+    Vec3* quad;
+    tGeoUVElem* uvs;
+    double at;
+    double right;
+    float trailU;
+
+    quad = &GFX_gpst_Geo->vertices[4 * quadIdx];
+
+    if (quad[3].x < (double)line)
+    {
+        STR_l_Effect_ParkTrail(quad);
+        return;
+    }
+    if (quad->x > (double)line)
+    {
+        STR_l_Effect_ParkLetter(quad);
+        STR_l_Effect_ParkTrail(quad);
+        return;
+    }
+
+    uvs = &GFX_gpst_Geo->UVs[4 * quadIdx];
+    at = (line - quad->x) / (quad[3].x - quad->x) * (uvs[3].u - uvs->u) + uvs->u;
+    uvs[3].u = (float)at;
+    uvs[2].u = (float)at;
+    quad[3].x = line;
+    quad[2].x = line;
+
+    trailU = uvs[2].u;
+    uvs[7].u = uvs[2].u;
+    uvs[6].u = trailU;
+    uvs[5].u = trailU;
+    uvs[4].u = trailU;
+
+    quad[5].x = line;
+    quad[4].x = line;
+    right = (double)(uint16_t)run->str->width;
+    quad[7].x = (float)right;
+    quad[6].x = (float)right;
+    quad[6].y = quad[6].y + run->effect->color1;
+    quad[7].y = run->effect->color1 + quad[7].y;
+}
+
+// 3: the same the other way round, from the right edge
+static void STR_l_Effect_RevealOneLeftward(tStrEffectRun* run, int quadIdx, float line)
+{
+    Vec3* quad;
+    tGeoUVElem* uvs;
+    double at;
+    float trailU;
+    float trailY;
+
+    quad = &GFX_gpst_Geo->vertices[4 * quadIdx];
+
+    if (quad[3].x < (double)line)
+    {
+        STR_l_Effect_ParkLetter(quad);
+        STR_l_Effect_ParkTrail(quad);
+        return;
+    }
+    if (quad->x > (double)line)
+    {
+        STR_l_Effect_ParkTrail(quad);
+        return;
+    }
+
+    uvs = &GFX_gpst_Geo->UVs[4 * quadIdx];
+    at = (line - quad[3].x) / (quad->x - quad[3].x) * (uvs->u - uvs[3].u) + uvs[3].u;
+    uvs[1].u = (float)at;
+    uvs[0].u = (float)at;
+    quad[1].x = line;
+    quad[0].x = line;
+
+    trailU = uvs->u;
+    uvs[7].u = uvs->u;
+    uvs[6].u = trailU;
+    uvs[5].u = trailU;
+    uvs[4].u = trailU;
+
+    trailY = quad[4].y;
+    quad[5].x = 0.0;
+    quad[4].x = 0.0;
+    quad[7].x = line;
+    quad[6].x = line;
+    quad[4].y = (float)(trailY + run->effect->color1);
+    quad[5].y = run->effect->color1 + quad[5].y;
+}
+
+int STR_l_Effect_Reveal(tStrEffectRun* run)
+{
+    tGEOSTREffectStruct* effect = run->effect;
+    Vec3* verts;
+    Vec3* quad;
+    float boxTop;
+    float boxBottom;
+    float boxLeft;
+    float boxHeight;
+    float boxWidth;
+    double boxRight;
+    double progress;
+    float line;
+    double elapsed;
+    int direction;
+    int quadIdx;
+    int i;
+
+    // the box around the letters' own quads: the top and bottom of
+    // each letter and its left and right edge
+    verts = GFX_gpst_Geo->vertices;
+    quad = &verts[4 * run->spec[run->startIdx + run->sd->index]];
+    boxTop = quad->y;
+    boxBottom = quad->y;
+    boxLeft = quad->x;
+    boxRight = quad->x;
+    for (i = 0; i < run->count; i++)
+    {
+        quad = &verts[4 * run->spec[run->startIdx + i + run->sd->index]];
+        if (quad->y > (double)boxTop)
+            boxTop = quad->y;
+        if (quad[1].y < (double)boxBottom)
+            boxBottom = quad[1].y;
+        if (boxRight < quad[2].x)
+            boxRight = quad[2].x;
+        if (quad->x < (double)boxLeft)
+            boxLeft = quad->x;
+    }
+
+    direction = *(int32_t*)&(effect->color2);
+    boxHeight = boxTop - boxBottom;
+    boxWidth = (float)(boxRight - boxLeft);
+    progress = effect->timeElapsed / effect->f1;
+
+    if (direction == 0 || direction == 1)
+    {
+        if (direction != 0)
+            progress = 1.0 - progress;
+        line = (float)(progress * boxHeight + boxBottom);
+        for (i = 0; i < run->count; i++)
         {
-            if (v243[1].y > (double)inner1n || v243->y < (double)v354)
-            {
-                v243[3].x = -100.0f;
-                v243[2].x = -100.0f;
-                v243[1].x = -100.0f;
-                v243->x = -100.0f;
-                v243[3].y = -100.0f;
-                v243[2].y = -100.0f;
-                v243[1].y = -100.0f;
-                v243->y = -100.0f;
-            }
-            else if (v243->y > (double)inner1n || v243[1].y < (double)v354)
-            {
-                if (v243->y <= (double)inner1n)
-                    v245 = v243->y;
-                else
-                    v245 = inner1n;
-                if (v243[1].y >= (double)v354)
-                    v246 = v243[1].y;
-                else
-                    v246 = v354;
-                v247 = v243[1].y - v243->y;
-                v248 = &v240->UVs[v243 - v240->vertices];
-                v347 = v248[1].v - v248->v;
-                v249 = (v245 - v243->y) / v247 * v347 + v248->v;
-                v348 = (float)((v246 - v243->y) / v247 * v347 + v248->v);
-                v243[3].y = (float)v245;
-                v243->y = (float)v245;
-                v248[3].v = (float)v249;
-                v248->v = (float)v249;
-                v243[2].y = (float)v246;
-                v243[1].y = (float)v246;
-                v248[2].v = v348;
-                v248[1].v = v348;
-            }
-            v243 += 4;
-            if (v243 >= v242)
-                break;
-            v240 = GFX_gpst_Geo;
+            quadIdx = run->spec[run->startIdx + i + run->sd->index];
+            STR_l_Effect_RevealOneVertical(run, quadIdx, direction, line);
         }
-        return 0;
-    case 18u:
-        v250 = GFX_gpst_Geo->vertices;
-        v251 = &v250[v8];
-        v252 = &v250[4 * specularColorPtr[(16 * (v344 + v356)) >> 4]];
-        if (v252 >= v251)
-            goto LABEL_43;
-        do
+    }
+    else if (direction == 2)
+    {
+        line = (float)(progress * boxWidth + boxLeft);
+        for (i = 0; i < run->count; i++)
         {
-            v253 = v252->x;
-            v252[0].x = (float)(v253 + inner1->f1);
-            v252[3].x = v252[3].x + inner1->f1;
-            v252 += 4;
-        } while (v252 < v251);
-        return 0;
-    case 19u:
-        inner1Type20 = (tGEOSTREffectStructType20*)inner1;
-        v254 = inner1Type20->color2 - TIM_gf_dt;
-        inner1Type20->color2 = (float)v254;
-        if (v254 >= 0.0)
-            goto LABEL_43;
-        v255 = inner1Type20->unkb1;
-        v256 = inner1Type20->unki1;
-        inner1Type20->color2 = inner1->color1;
-        v257 = (v256 >> (4 * v255)) & 0xF;
-        if (v257)
-        {
-            inner1Type20->unkb1 = v255 + 1;
+            quadIdx = run->spec[run->startIdx + i + run->sd->index];
+            STR_l_Effect_RevealOneRightward(run, quadIdx, line);
         }
-        else
+    }
+    else if (direction == 3)
+    {
+        line = (float)((1.0 - progress) * boxWidth + boxLeft);
+        for (i = 0; i < run->count; i++)
         {
-            inner1Type20->unkb1 = 1;
-            v257 = v256 & 0xF;
+            quadIdx = run->spec[run->startIdx + i + run->sd->index];
+            STR_l_Effect_RevealOneLeftward(run, quadIdx, line);
         }
-        if (!inner1Type20->flagsAndChar)
-            inner1Type20->flagsAndChar = v6->flagsAndChar;
-        if (v257 == 1)
-            inner1Type20->color2 = (float)(inner1Type20->color2 * 0.5);
-        v6->flagsAndChar &= 0xffffff00;
-        v6->flagsAndChar |= (char)inner1Type20->flagsAndChar + v257 - 1;
+    }
+
+    elapsed = TIM_gf_dt + effect->timeElapsed;
+    effect->timeElapsed = (float)elapsed;
+    if (elapsed < effect->f1)
         return 0;
+    return 1;
+}
+
+int STR_l_Effect_Treat(tGEOSTRStruct* str, tGEOSTREffectStruct* effect)
+{
+    tStrEffectRun run;
+    tGEOSTRStringData* sd;
+    int letterBase;
+    int kind;
+
+    sd = STR_pst_GetString(str, effect->stringid);
+    if (!sd)
+        return 1;
+    if ((sd->flags & 0x400) != 0)
         return 0;
-    case 20u:
-        v329 = 0;
-        v305 = inner1->timeElapsed / inner1->f1;
-        v318 = (float)((double)(uint16_t)a1->width * inner1->color1);
-        if (v330 > 0)
+
+    run.str = str;
+    run.effect = effect;
+    run.sd = sd;
+    run.spec = str->specularColorsPtr;
+    run.startIdx = STR_l_GetValidIndex(str, sd, effect->index);
+    run.count = STR_l_GetValidNumber(str, sd, run.startIdx, effect->number);
+
+    letterBase = run.startIdx + sd->index;
+    run.letters = &str->letters[letterBase];
+    run.lettersEnd = &run.letters[run.count];
+    run.firstVertex = 4 * run.spec[letterBase];
+    run.endVertex = 4 * run.spec[letterBase + run.count - 1] + 4;
+
+    // a run whose last letter sits on quad zero has no geometry
+    if (run.endVertex == 4)
+        return 1;
+
+    if ((effect->flags & 0x100) != 0 && (sd->flags & 0x100) != 0)
+    {
+        // the frame moves with the letters; 0x200 means the frame only
+        if ((effect->flags & 0x200) != 0)
         {
-            v358 = v305 + v305;
-            do
-            {
-                v258 = &GFX_gpst_Geo->vertices[4 * a1->specularColorsPtr[v344 + v329 + v306->index]];
-                inner1q = (float)((v258[2].x - v258->x) * 0.2);
-                v259 = (v258->x + v258[2].x) * 0.5;
-                v260 = (v258->x - v259) * v318 * v305;
-                v261 = v260 + v260 + v258->x;
-                v262 = v258->x + inner1q;
-                v293 = (float)v262;
-                v263 = v293 + inner1q;
-                v355 = (float)((v263 - v259) * v318 * v305 * v305 + v263);
-                v264 = v263 + inner1q;
-                v349 = (float)((v264 - v259) * v318 * v305 * v305 + v264);
-                v265 = v264 + inner1q;
-                v343 = (float)((v265 - v259) * v318 * v305 + v265);
-                v266 = v265 + inner1q;
-                v267 = (v266 - v259) * v318 * v305;
-                inner1r = (float)(v267 + v267 + v266);
-                v258[9].x = v355;
-                v258[8].x = v355;
-                v258[1].x = (float)v261;
-                v258[7].x = v355;
-                v268 = (v262 - v259) * v318 * v305 + v293;
-                v258[6].x = v355;
-                v258->x = (float)v261;
-                v258[13].x = v349;
-                v258[5].x = (float)v268;
-                v258[12].x = v349;
-                v258[4].x = (float)v268;
-                v258[11].x = v349;
-                v258[3].x = (float)v268;
-                v258[10].x = v349;
-                v258[2].x = (float)v268;
-                v258[17].x = v343;
-                v258[16].x = v343;
-                v258[15].x = v343;
-                v258[14].x = v343;
-                v258[19].x = inner1r;
-                v258[18].x = inner1r;
-                v269 = &GFX_gpst_Geo->vertexColors[4 * a1->specularColorsPtr[v344 + v329 + v306->index] + 1];
-                v359 = v305 * v305;
-                v270 = LIGHT_ul_Interpol2Colors(*v269, 0, v359);
-                v271 = LIGHT_ul_Interpol2Colors(*v269, 0, v305);
-                if (v358 < 1.0)
-                    v272 = LIGHT_ul_Interpol2Colors(*v269, 0, v358);
-                else
-                    v272 = 0;
-                v269[1] = v272;
-                *v269 = v272;
-                v269[19] = v272;
-                v269[18] = v272;
-                v269[5] = v271;
-                v269[4] = v271;
-                v269[3] = v271;
-                v269[2] = v271;
-                v269[17] = v271;
-                v269[16] = v271;
-                v269[15] = v271;
-                v269[14] = v271;
-                v269[9] = v270;
-                v269[8] = v270;
-                v269[7] = v270;
-                v269[6] = v270;
-                v269[13] = v270;
-                v269[12] = v270;
-                v269[11] = v270;
-                v269[10] = v270;
-                v273 = &GFX_gpst_Geo->UVs[4 * a1->specularColorsPtr[v344 + v329++ + v306->index]];
-                v274 = (v273[2].u - v273->u) * 0.2;
-                v275 = v274 + v273->u;
-                v273[5].u = (float)v275;
-                v273[4].u = (float)v275;
-                v273[3].u = (float)v275;
-                v273[2].u = (float)v275;
-                v276 = v274 + v274 + v273->u;
-                v273[9].u = (float)v276;
-                v273[8].u = (float)v276;
-                v273[7].u = (float)v276;
-                v273[6].u = (float)v276;
-                v277 = 3.0 * v274 + v273->u;
-                v273[13].u = (float)v277;
-                v273[12].u = (float)v277;
-                v273[11].u = (float)v277;
-                v273[10].u = (float)v277;
-                v278 = v274 * 4.0 + v273->u;
-                v273[17].u = (float)v278;
-                v273[16].u = (float)v278;
-                v273[15].u = (float)v278;
-                v273[14].u = (float)v278;
-            } while (v329 < v330);
+            run.lettersEnd = &str->letters[letterBase];
+            run.endVertex = run.firstVertex;
         }
-        v279 = TIM_gf_dt + inner1->timeElapsed;
-        inner1->timeElapsed = (float)v279;
-        if (v279 >= inner1->f1)
-            goto LABEL_26;
-        goto LABEL_43;
+        run.frameVertices = 36;
+        run.frameFirst = 4 * sd->i2;
+    }
+    else
+    {
+        run.frameVertices = 0;
+        run.frameFirst = 0;
+        if (!run.count)
+            return 1;
+    }
+
+    kind = effect->flags & 0xff;
+    switch (kind)
+    {
+    case 1:
+        return STR_l_Effect_FadeToBlack(&run);
+    case 2:
+        return STR_l_Effect_Blink(&run);
+    case 3:
+        return STR_l_Effect_ColorByPosition(&run);
+    case 4:
+        return STR_l_Effect_FadeBetweenColors(&run);
+    case 5:
+        return STR_l_Effect_Wave(&run);
+    case 6:
+        return STR_l_Effect_Shake(&run);
+    case 7:
+        return STR_l_Effect_OpenVertically(&run);
+    case 8:
+        return STR_l_Effect_CloseVertically(&run);
+    case 9:
+    case 10:
+        return STR_l_Effect_ScaleRun(&run, kind);
+    case 11:
+    case 12:
+        return STR_l_Effect_ScaleAndFade(&run, kind);
+    case 13:
+    case 14:
+        return STR_l_Effect_FoldY(&run, kind);
+    case 15:
+        return STR_l_Effect_Rotate(&run);
+    case 16:
+        return STR_l_Effect_Reveal(&run);
+    case 17:
+        return STR_l_Effect_ClipBand(&run);
+    case 18:
+        return STR_l_Effect_ShearLetters(&run);
+    case 19:
+        return STR_l_Effect_Scramble(&run);
+    case 20:
+        return STR_l_Effect_Slice(&run);
     default:
-        goto LABEL_43;
+        return 0;
     }
 }
 
@@ -2374,368 +1452,184 @@ int STR_l_Effect_PreTreat(tGEOSTRStruct* str, tGEOSTREffectStruct* effect)
     }   
 }
 
-int STR_l_Effect_PreTreatAll(tGEOSTRStruct* a1)
+int STR_l_Effect_PreTreatAll(tGEOSTRStruct* str)
 {
-    int v1;
-    int v2;
-    tGEOSTREffectStruct* v3;
-
-    memset(a1->specularColorsPtr, 0, 4 * a1->unkNum);
-    v1 = 0;
-    v2 = 0;
-    if (a1->effectsNum)
-    {
-        v3 = a1->effect;
-        do
-        {
-            v1 += STR_l_Effect_PreTreat(a1, v3);
-            ++v2;
-            ++v3;
-        } while (v2 < a1->effectsNum);
-    }
-    return v1;
-}
-
-void STR_AddFrame(int a1, __int16 a2, __int16 a3, __int16 a4, __int16 a5, __int16 a6, __int16 a7, __int16 a8, __int16 a9, float a10, int a11, tFontGlypthElem* a12, int a13)
-{
-    int v13;
-    Vec3* v14;
-    double v15;
-    double v16;
-    double v17;
-    double v18;
-    double v19;
-    double v20;
-    double v21;
-    double v22;
-    double v23;
-    tGeoUVElem* v24;
-    double v25;
-    double v26;
-    double v27;
-    double v28;
-    double v29;
-    double v30;
-    double v31;
-    double v32;
-    float v33; 
-    double v34;
-    double v35;
-    double v36;
-    tGeoTriangleChunks* v37;
-    tGeoTriangleChunkElem* v38;
-    int v39;
-    float v40;
-    float v41;
-    float a2a;
-    float a3a;
-    float a4a;
-    float a5a;
+    int total;
     int i;
 
-    v13 = 4 * a1;
-    v14 = &GFX_gpst_Geo->vertices[4 * a1];
-    v15 = (double)a2;
-    v14[1].x = (float)v15;
-    v14[0].x = (float)v15;
-    v16 = (double)a3;
-    v14[3].y = (float)v16;
-    v14[0].y = (float)v16;
-    v17 = (double)a4;
-    v14[3].z = a10;
-    v14[3].x = (float)v17;
-    v14[2].z = a10;
-    v14[2].x = (float)v17;
-    v14[1].z = a10;
-    v18 = (double)a5;
-    v14[0].z = a10;
-    v14[2].y = (float)v18;
-    v14[1].y = (float)v18;
-    a4a = (float)v18;
-    v14[5].x = (float)v15;
-    v14[7].z = a10;
-    v14[6].z = a10;
-    v14[4].x = (float)v15;
-    v14[5].z = a10;
-    v14[4].z = a10;
-    v14[7].y = (float)v18;
-    v14[4].y = (float)v18;
-    v14[7].x = (float)v17;
-    v14[6].x = (float)v17;
-    v19 = (double)a7;
-    v14[6].y = (float)v19;
-    v14[5].y = (float)v19;
-    v14[11].z = a10;
-    a3a = (float)v19;
-    v14[10].z = a10;
-    v14[9].z = a10;
-    v14[9].x = (float)v15;
-    v14[8].z = a10;
-    v20 = v19;
-    v14[8].x = (float)v15;
-    v14[11].y = (float)v19;
-    v14[8].y = (float)v19;
-    v14[11].x = (float)v17;
-    v14[10].x = (float)v17;
-    v21 = (double)a9;
-    v14[10].y = (float)v21;
-    a5a = (float)v21;
-    v14[9].y = (float)v21;
-    v14[13].x = (float)v17;
-    v14[12].x = (float)v17;
-    v14[15].z = a10;
-    v14[15].y = (float)v16;
-    v14[14].z = a10;
-    v14[13].z = a10;
-    v14[12].y = (float)v16;
-    v14[12].z = a10;
-    v22 = (double)a6;
-    v14[15].x = (float)v22;
-    v14[14].x = (float)v22;
-    a2a = (float)v22;
-    v14[14].y = (float)v18;
-    v14[13].y = (float)v18;
-    v14[19].z = a10;
-    v14[18].z = a10;
-    v14[17].x = (float)v17;
-    v14[17].z = a10;
-    v14[16].z = a10;
-    v14[16].x = (float)v17;
-    v14[19].y = (float)v18;
-    v14[16].y = (float)v18;
-    v14[19].x = (float)v22;
-    v14[18].x = (float)v22;
-    v14[18].y = (float)v20;
-    v14[17].y = (float)v20;
-    v14[23].y = a3a;
-    v14[20].y = a3a;
-    v14[21].x = (float)v17;
-    v14[23].x = a2a;
-    v14[20].x = (float)v17;
-    v14[22].x = a2a;
-    v14[22].y = a5a;
-    v14[21].y = a5a;
-    v14[23].z = a10;
-    v14[22].z = a10;
-    v14[21].z = a10;
-    v14[20].z = a10;
-    v14[27].y = (float)v16;
-    v14[24].y = (float)v16;
-    v14[25].x = a2a;
-    v14[24].x = a2a;
-    v14[26].y = a4a;
-    v23 = (double)a8;
-    v14[25].y = a4a;
-    v14[27].z = a10;
-    v14[26].z = a10;
-    v14[27].x = (float)v23;
-    v14[25].z = a10;
-    v14[26].x = (float)v23;
-    v14[24].z = a10;
-    v14[29].x = a2a;
-    v14[31].x = (float)v23;
-    v14[28].x = a2a;
-    v14[30].x = (float)v23;
-    v14[31].y = a4a;
-    v14[28].y = a4a;
-    v14[30].y = a3a;
-    v14[29].y = a3a;
-    v14[31].z = a10;
-    v14[30].z = a10;
-    v14[29].z = a10;
-    v14[28].z = a10;
-    v14[35].x = (float)v23;
-    v14[34].x = (float)v23;
-    v14[33].x = a2a;
-    v14[32].x = a2a;
-    v14[35].y = a3a;
-    v14[32].y = a3a;
-    v14[34].y = a5a;
-    v14[33].y = a5a;
-    v14[35].z = a10;
-    v14[34].z = a10;
-    v14[33].z = a10;
-    v14[32].z = a10;
-    for (i = 0; i < 36; i++) {
-        GFX_gpst_Geo->vertexColors[4 * a1 + 1 + i] = a11; //    memset32(&GFX_gpst_Geo->vertexColors[4 * a1 + 1], a11, 36u);
-    }
-    v24 = &GFX_gpst_Geo->UVs[4 * a1];
-    v25 = a12->x;
-    v26 = (a12->y + v25) * 0.5;
-    v27 = (a12->h + a12->w) * 0.5;
-    v28 = a12->h;
-    v24[1].u = a12->x;
-    v24[0].u = (float)v25;
-    v24[3].u = (float)v26;
-    v24[2].u = (float)v26;
-    v24[2].v = (float)v27;
-    v24[1].v = (float)v27;
-    v24[3].v = (float)v28;
-    v24[0].v = (float)v28;
-    v24[5].u = (float)v25;
-    v24[4].u = (float)v25;
-    v24[7].u = (float)v26;
-    v24[6].u = (float)v26;
-    v24[6].v = (float)v27;
-    v24[5].v = (float)v27;
-    v24[7].v = (float)v27;
-    v24[4].v = (float)v27;
-    v29 = a12->w;
-    v24[9].u = (float)v25;
-    v24[8].u = (float)v25;
-    v24[11].u = (float)v26;
-    v24[10].u = (float)v26;
-    v24[10].v = (float)v29;
-    v24[9].v = (float)v29;
-    v30 = v26;
-    v31 = v27;
-    v24[11].v = (float)v27;
-    v24[8].v = (float)v27;
-    v40 = (float)v30;
-    v32 = a12->h;
-    v24[13].u = (float)v30;
-    v24[12].u = (float)v30;
-    v24[15].u = (float)v30;
-    v24[14].u = (float)v30;
-    v24[14].v = (float)v31;
-    v24[13].v = (float)v31;
-    v24[15].v = (float)v32;
-    v24[12].v = (float)v32;
-    v41 = (float)v31;
-    v24[17].u = (float)v30;
-    v24[16].u = (float)v30;
-    v24[19].u = (float)v30;
-    v24[18].u = (float)v30;
-    v24[18].v = (float)v31;
-    v24[17].v = (float)v31;
-    v24[19].v = (float)v31;
-    v24[16].v = (float)v31;
-    v33 = a12->w;
-    v24[22].v = v33;
-    v24[21].u = (float)v30;
-    v24[21].v = v33;
-    v24[20].u = (float)v30;
-    v24[23].u = (float)v30;
-    v24[22].u = (float)v30;
-    v24[23].v = v41;
-    v24[20].v = v41;
-    v34 = a12->y;
-    v35 = a12->h;
-    v24[25].u = v40;
-    v24[24].u = v40;
-    v24[27].u = (float)v34;
-    v24[26].u = (float)v34;
-    v24[26].v = v41;
-    v24[25].v = v41;
-    v24[27].v = (float)v35;
-    v24[24].v = (float)v35;
-    v24[29].u = v40;
-    v24[31].u = (float)v34;
-    v24[28].u = v40;
-    v24[30].u = (float)v34;
-    v24[30].v = v41;
-    v24[29].v = v41;
-    v24[31].v = v41;
-    v24[28].v = v41;
-    v36 = a12->w;
-    v24[33].u = v40;
-    v24[35].u = (float)v34;
-    v24[32].u = v40;
-    v24[34].u = (float)v34;
-    v24[35].v = v41;
-    v24[32].v = v41;
-    v24[34].v = (float)v36;
-    v24[33].v = (float)v36;
-    v37 = &GFX_gpst_Geo->triangleChunks[a13];
-    v38 = &v37->triangleChunkElems[v37->triangleNum];
-    v37->triangleNum += 18;
-    v39 = 9;
-    do
-    {
-        v38->v2 = v13 + 1;
-        v38->uv2 = v13 + 1;
-        v38->v1 = v13;
-        v38->uv1 = v13;
-        v38[1].v1 = v13;
-        v38[1].uv1 = v13;
-        v38->v3 = v13 + 2;
-        v38->uv3 = v13 + 2;
-        v38[1].v2 = v13 + 2;
-        v38[1].v3 = v13 + 3;
-        v38[1].uv2 = v13 + 2;
-        v38[1].uv3 = v13 + 3;
-        v13 += 4;
-        v38 += 2;
-        --v39;
-    } while (v39);
+    memset(str->specularColorsPtr, 0, 4 * str->unkNum);
+    total = 0;
+    for (i = 0; i < str->effectsNum; i++)
+        total += STR_l_Effect_PreTreat(str, &str->effect[i]);
+    return total;
 }
 
-void STR_AddSprite(int a1, __int16 a2, __int16 a3, __int16 a4, __int16 a5, float a6, int a7, tFontGlypthElem* a8, int a9)
+// A nine-patch: three columns by three rows of quads over four x edges
+// and four y edges. The middle column and the middle row sample one line
+// of texels each, at the midpoint between the glyph's two edges, which is
+// what lets them stretch.
+void STR_AddFrame(int baseQuad, int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                  int16_t x2, int16_t y2, int16_t x3, int16_t y3,
+                  float z, int color, tFontGlypthElem* glyph, int chunkIdx)
 {
-    Vec3* v9;
-    double v10;
-    double v11;
-    double v12;
-    double v13;
-    int* v14;
-    tGeoUVElem* v15;
-    double v16;
-    double v17;
-    double v18;
-    double v19;
-    tGeoTriangleChunks* v20;
-    tGeoTriangleChunkElem* v21;
+    tGeoTriangleChunks* chunk;
+    tGeoTriangleChunkElem* tris;
+    tGeoUVElem* uvs;
+    Vec3* verts;
+    float xEdge[4];
+    float yEdge[4];
+    float uEdge[4];
+    float vEdge[4];
+    float uMid;
+    float vMid;
+    int baseVertex;
+    int quadBase;
+    int quad;
+    int col;
+    int row;
+    int i;
 
-    v9 = &GFX_gpst_Geo->vertices[4 * a1];
-    v10 = (double)a2;
-    v9[1].x = (float)v10;
-    v9->x = (float)v10;
-    v11 = (double)a3;
-    v9[3].y = (float)v11;
-    v9->y = (float)v11;
-    v12 = (double)a4;
-    v9[3].z = a6;
-    v9[3].x = (float)v12;
-    v9[2].z = a6;
-    v9[2].x = (float)v12;
-    v9[1].z = a6;
-    v9->z = a6;
-    v13 = (double)a5;
-    v9[2].y = (float)v13;
-    v9[1].y = (float)v13;
-    v14 = &GFX_gpst_Geo->vertexColors[4 * a1 + 1];
-    *v14 = a7;
-    v14[1] = a7;
-    v14[2] = a7;
-    v14[3] = a7;
-    v15 = &GFX_gpst_Geo->UVs[4 * a1];
-    v16 = a8->x;
-    v15[1].u = a8->x;
-    v15->u = (float)v16;
-    v17 = a8->y;
-    v15[3].u = a8->y;
-    v15[2].u = (float)v17;
-    v18 = a8->w;
-    v15[2].v = a8->w;
-    v15[1].v = (float)v18;
-    v19 = a8->h;
-    v15[3].v = a8->h;
-    v15->v = (float)v19;
-    v20 = &GFX_gpst_Geo->triangleChunks[a9];
-    v21 = &v20->triangleChunkElems[v20->triangleNum];
-    v20->triangleNum += 2;
-    v21->v2 = 4 * a1 + 1;
-    v21->uv2 = 4 * a1 + 1;
-    v21->v1 = 4 * a1;
-    v21->v3 = 4 * a1 + 2;
-    v21->uv1 = 4 * a1;
-    v21->uv3 = 4 * a1 + 2;
-    v21[1].v1 = 4 * a1;
-    v21[1].v2 = 4 * a1 + 2;
-    v21[1].v3 = 4 * a1 + 3;
-    v21[1].uv1 = 4 * a1;
-    v21[1].uv3 = 4 * a1 + 3;
-    v21[1].uv2 = 4 * a1 + 2;
+    baseVertex = 4 * baseQuad;
+    verts = &GFX_gpst_Geo->vertices[baseVertex];
+    uvs = &GFX_gpst_Geo->UVs[baseVertex];
+
+    xEdge[0] = x0;
+    xEdge[1] = x1;
+    xEdge[2] = x2;
+    xEdge[3] = x3;
+    yEdge[0] = y0;
+    yEdge[1] = y1;
+    yEdge[2] = y2;
+    yEdge[3] = y3;
+
+    uMid = (float)((glyph->y + glyph->x) * 0.5);
+    vMid = (float)((glyph->h + glyph->w) * 0.5);
+    uEdge[0] = glyph->x;
+    uEdge[1] = uMid;
+    uEdge[2] = uMid;
+    uEdge[3] = glyph->y;
+    vEdge[0] = glyph->h;
+    vEdge[1] = vMid;
+    vEdge[2] = vMid;
+    vEdge[3] = glyph->w;
+
+    for (col = 0; col < 3; col++)
+    {
+        for (row = 0; row < 3; row++)
+        {
+            verts[0].x = xEdge[col];
+            verts[0].y = yEdge[row];
+            verts[0].z = z;
+            verts[1].x = xEdge[col];
+            verts[1].y = yEdge[row + 1];
+            verts[1].z = z;
+            verts[2].x = xEdge[col + 1];
+            verts[2].y = yEdge[row + 1];
+            verts[2].z = z;
+            verts[3].x = xEdge[col + 1];
+            verts[3].y = yEdge[row];
+            verts[3].z = z;
+
+            uvs[0].u = uEdge[col];
+            uvs[0].v = vEdge[row];
+            uvs[1].u = uEdge[col];
+            uvs[1].v = vEdge[row + 1];
+            uvs[2].u = uEdge[col + 1];
+            uvs[2].v = vEdge[row + 1];
+            uvs[3].u = uEdge[col + 1];
+            uvs[3].v = vEdge[row];
+
+            verts += 4;
+            uvs += 4;
+        }
+    }
+
+    for (i = 0; i < 36; i++)
+        GFX_gpst_Geo->vertexColors[baseVertex + 1 + i] = color;
+
+    chunk = &GFX_gpst_Geo->triangleChunks[chunkIdx];
+    tris = &chunk->triangleChunkElems[chunk->triangleNum];
+    chunk->triangleNum += 18;
+    for (quad = 0; quad < 9; quad++)
+    {
+        quadBase = baseVertex + 4 * quad;
+
+        tris[0].v1 = quadBase;
+        tris[0].uv1 = quadBase;
+        tris[0].v2 = quadBase + 1;
+        tris[0].uv2 = quadBase + 1;
+        tris[0].v3 = quadBase + 2;
+        tris[0].uv3 = quadBase + 2;
+        tris[1].v1 = quadBase;
+        tris[1].uv1 = quadBase;
+        tris[1].v2 = quadBase + 2;
+        tris[1].uv2 = quadBase + 2;
+        tris[1].v3 = quadBase + 3;
+        tris[1].uv3 = quadBase + 3;
+        tris += 2;
+    }
+}
+
+// One quad, the degenerate case of the nine-patch above: two x edges,
+// two y edges, and the glyph's own four texture edges.
+void STR_AddSprite(int baseQuad, int16_t x0, int16_t y0, int16_t x1, int16_t y1,
+                   float z, int color, tFontGlypthElem* glyph, int chunkIdx)
+{
+    tGeoTriangleChunks* chunk;
+    tGeoTriangleChunkElem* tris;
+    tGeoUVElem* uvs;
+    Vec3* verts;
+    int* colors;
+    int baseVertex;
+
+    baseVertex = 4 * baseQuad;
+
+    verts = &GFX_gpst_Geo->vertices[baseVertex];
+    verts[0].x = x0;
+    verts[0].y = y0;
+    verts[0].z = z;
+    verts[1].x = x0;
+    verts[1].y = y1;
+    verts[1].z = z;
+    verts[2].x = x1;
+    verts[2].y = y1;
+    verts[2].z = z;
+    verts[3].x = x1;
+    verts[3].y = y0;
+    verts[3].z = z;
+
+    colors = &GFX_gpst_Geo->vertexColors[baseVertex + 1];
+    colors[0] = color;
+    colors[1] = color;
+    colors[2] = color;
+    colors[3] = color;
+
+    uvs = &GFX_gpst_Geo->UVs[baseVertex];
+    uvs[0].u = glyph->x;
+    uvs[0].v = glyph->h;
+    uvs[1].u = glyph->x;
+    uvs[1].v = glyph->w;
+    uvs[2].u = glyph->y;
+    uvs[2].v = glyph->w;
+    uvs[3].u = glyph->y;
+    uvs[3].v = glyph->h;
+
+    chunk = &GFX_gpst_Geo->triangleChunks[chunkIdx];
+    tris = &chunk->triangleChunkElems[chunk->triangleNum];
+    chunk->triangleNum += 2;
+
+    tris[0].v1 = baseVertex;
+    tris[0].uv1 = baseVertex;
+    tris[0].v2 = baseVertex + 1;
+    tris[0].uv2 = baseVertex + 1;
+    tris[0].v3 = baseVertex + 2;
+    tris[0].uv3 = baseVertex + 2;
+    tris[1].v1 = baseVertex;
+    tris[1].uv1 = baseVertex;
+    tris[1].v2 = baseVertex + 2;
+    tris[1].uv2 = baseVertex + 2;
+    tris[1].v3 = baseVertex + 3;
+    tris[1].uv3 = baseVertex + 3;
 }
 
 void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData)
@@ -2755,9 +1649,34 @@ void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData
 
     if ((stringData->flags & 0x100) != 0)
     {
+        /* The frame's rectangle has two sources and they do not agree
+           about where the flat layer's box begins. The branch above
+           fills it from the string's own extent, which is letter
+           positions and carries the offset; a script fills it with
+           fractions of the box, which do not. The frame is drawn from
+           whichever filled it, so the second kind sits the box's
+           offset to the left of the text it belongs behind.
+
+           It goes on the pivot rather than on the stored rectangle,
+           because the pivot is worked out afresh every frame and the
+           rectangle is kept -- adding it there would add it again on
+           every frame that followed.
+
+           Not for a centred string: the arm below adds the offset and
+           takes the pair of edges off, and a pair that lacks it comes
+           out right either way. Down the screen there is nothing to
+           add, the box being the full height. */
+        if ((stringData->flags & 0x20) == 0 && (stringData->flags & 0x3) != 0x1)
+        {
+            STR_w_XFramePivot += FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                               (int)gpst_DX_stDD->ct.cam.height);
+        }
+
         if ((stringData->flags & 0x3) == 0x1)
         {
-            STR_w_XFramePivot += (stringData->framePosX1 + stringData->framePosX2) / -2;
+            STR_w_XFramePivot += FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                                      (int)gpst_DX_stDD->ct.cam.height)
+                               + (stringData->framePosX1 + stringData->framePosX2) / -2;
         }
         else if ((stringData->flags & 0x3) == 0x2)
         {
@@ -2781,7 +1700,9 @@ void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData
 
         if ((stringData->flags & 0x3) == 0x1)
         {
-            STR_w_XPivot += (int16_t)(unsigned int)(max.x + min.x) / -2;
+            STR_w_XPivot += FLY_i_OffsetX((int)gpst_DX_stDD->ct.cam.width,
+                                                 (int)gpst_DX_stDD->ct.cam.height)
+                          + (int16_t)(unsigned int)(max.x + min.x) / -2;
         }
         else if ((stringData->flags & 0x3) == 0x2)
         {
@@ -2799,360 +1720,298 @@ void STR_ComputeFrame(tGEOSTRStruct* str, int idx, tGEOSTRStringData* stringData
     }
 }
 
-void STR_Render(tGameObjectMain* a1)
+void STR_Render(tGameObjectMain* gao)
 {
-    tGameObjectMain* v1;
-    tGameObjectVisualObject* v2;
+    tGameObjectVisualObject* gaovo;
     tGEOSTRStruct* str;
-    int v5;
-    tGEOMAT* v6;
-    tGameObjectExtended* v7;
-    int v8;
-    tGEOSTRStringData* inner2;
-    tGEOSTRStringData* v10;
-    tGEOSTRLetter* v11;
-    tGEOSTRLetter* v12;
-    tGEOSTRLetter* v13;
-    int v14;
-    int v15;
-    int v16;
-    int v17;
-    signed int v18;
-    unsigned int* v19;
-    __int16 v20;
-    tFontData* v21;
-    int v22;
-    int v23;
-    signed int v24;
-    int v25;
-    int v26;
-    tGEOSTRStringData* iinner2;
-    tGEOSTRStringData* v28;
-    int verticesNum;
-    tGEOSTRLetter* inner3;
-    tFontData* v31;
-    unsigned int v32;
-    unsigned int v33;
-    tFontGlypthElem* v34;
-    __int16 v35;
-    __int16 v36;
-    __int16 v37;
-    int v38;
-    tFontData* v39;
-    unsigned int v40;
-    unsigned int v41;
-    unsigned int v42;
-    tFontGlypthElem* v43;
-    __int16 v44;
-    int v45;
-    __int16 v46;
-    __int16 v47;
-    int v48;
-    int* v49;
-    int v50;
-    tGameObjectExtended* v51;
-    __int16 v52;
-    int a8;
-    tFontGlypthElem* a8a;
-    __int16 a7;
-    int a7a;
-    int idx;
-    int idxa;
-    int v59;
-    int v60;
-    int v61;
-    tGEOSTRStringData* v62;
-    tGEOSTRStringData* v63;
-    unsigned int v64;
-    tGEOSTRLetter* v65;
-    int a4;
-    tGEOSTRStringData* i;
-    tGEOSTRStringData* v68;
-    tGEOSTRStruct* v69;
-    __int16 a3;
-    tUnkGeoStrStruct v71;
+    tGEOSTRStringData* sd;
+    tGEOSTRStringData* stringEnd;
+    tGEOSTRLetter* letter;
+    tGEOSTRLetter* lettersEnd;
+    tGameObjectExtended* extended;
+    tGEOMAT* material;
+    tFontData* font;
+    tFontGlypthElem* glyph;
+    tUnkGeoStrStruct perMat;
+    unsigned int* order;
+    unsigned int matCount;
+    unsigned int ch;
+    unsigned int glyphIdx;
+    int* repeatSlot;
+    int displayFlags;
+    int quadTotal;
+    int chunkCount;
+    int chunkIdx;
+    int mat;
+    int letterIdx;
+    int repeats;
+    int baseQuad;
+    int stringIdx;
+    int16_t top;
+    int16_t bottom;
+    int16_t left;
+    int16_t right;
+    int16_t dx;
+    int16_t dy;
+    int16_t frameLeft;
+    int16_t frameRight;
+    int16_t frameHeight;
+    int i;
 
-    v1 = a1;
-    v2 = a1->basic->actorObjectOrVisualObject;
-    str = (tGEOSTRStruct*)(v2->GROGEOOrSomethingElse);
-    v69 = (tGEOSTRStruct*)(v2->GROGEOOrSomethingElse);
-    if (((tGEOSTRStruct*)(v2->GROGEOOrSomethingElse))->renderCnt != gpst_DX_stDD->rasters[4].unk1)
+    gaovo = gao->basic->actorObjectOrVisualObject;
+    str = (tGEOSTRStruct*)(gaovo->GROGEOOrSomethingElse);
+    if (str->renderCnt == gpst_DX_stDD->rasters[4].kind)
+        return;
+
+    str->renderCnt = gpst_DX_stDD->rasters[4].kind;
+    // the text is laid out across the width the scenes were laid
+    // out for; where that sits in the window is added to each
+    // letter as it is placed
+    str->width = (unsigned int)FLY_i_Width(
+        (int)gpst_DX_stDD->ct.cam.width, (int)gpst_DX_stDD->ct.cam.height);
+    str->height = (unsigned int)gpst_DX_stDD->ct.cam.height;
+
+    displayFlags = gpst_DX_stDD->flags;
+    if ((displayFlags & 0x800) == 0)
+        gpst_DX_stDD->flags = displayFlags | 0x200;
+
+    material = (tGEOMAT*)(gaovo->GROMAT);
+    if (!material)
+        return;
+
+    extended = gao->extended;
+    if (extended && extended->AIInstance)
     {
-        str->renderCnt = gpst_DX_stDD->rasters[4].unk1;
-        str->width = (unsigned int)gpst_DX_stDD->ct.cam.width;
-        str->height = (unsigned int)gpst_DX_stDD->ct.cam.height;
-        v5 = gpst_DX_stDD->flags;
-        if ((v5 & 0x800) == 0)
-            gpst_DX_stDD->flags = v5 | 0x200;
-        v6 = (tGEOMAT*)(((tGameObjectVisualObject*)(a1->basic->actorObjectOrVisualObject))->GROMAT);
-        if (v6)
-        {
-            v7 = a1->extended;
-            if (v7 && v7->AIInstance)
-            {
-                AI_C_Callback = 1;
-                AI_ExecCallback(a1, 0);
-                AI_C_Callback = 0;
-            }
-            STR_SetDisplay();
-            str->fontMaterialID = -1;
-            str->fontDesc = 0;
-            ((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROMAT = ((tGameObjectVisualObject*)(a1->basic->actorObjectOrVisualObject))->GROMAT;
-            if (v6->intf->id == 4)
-            {
-                v64 = v6->multiMaterialNumIfType4ThenAmbiantColor;
-                if ((int)v64 > 64)
-                    v64 = 64;
-            }
-            else
-            {
-                v64 = 1;
-            }
-            memset(&v71, 0, 96u); // FIXME ez milyen méret? Miért csak egy részét nullázza ki?
-            str->specularColorsPtr = (int*)gpst_DX_stDD->bigBuffer->data2SpecularColors;
-            v8 = STR_l_Effect_PreTreatAll(str);
-            inner2 = str->stringData;
-            a8 = v8;
-            v10 = &inner2[str->stringNum];
-            v62 = inner2;
-            for (i = v10; inner2 < v10; v62 = inner2)
-            {
-                if ((inner2->flags & 0x400) == 0)
-                {
-                    v11 = str->letters;
-                    v12 = &v11[inner2->index + inner2->index2];
-                    v13 = &v12[inner2->number2];
-                    if (v13 > v12)
-                    {
-                        if ((inner2->flags & 0x100) != 0)
-                        {
-                            v14 = ((inner2->frame >> 12) & 0x3F) % v64;
-                            v71.triangleNum[v14] += 9;
-                            a8 += 9;
-                            v10 = i;
-                        }
-                        if (v12 < v13)
-                        {
-                            v15 = (char*)v12 - (char*)v11;
-                            a8 += ((unsigned int)((char*)v13 - (char*)v12 - 1) >> 4) + 1;
-                            do
-                            {
-                                v16 = ((v12->flagsAndChar >> 12) & 0x3F) % v64;
-                                v17 = v15 >> 4;
-                                ++v12;
-                                v15 += 16;
-                                v71.triangleNum[v16] += str->specularColorsPtr[v17] + 1;
-                            } while (v12 < v13);
-                            inner2 = v62;
-                            v10 = i;
-                        }
-                    }
-                    v1 = a1;
-                }
-                ++inner2;
-            }
-            v18 = 0;
-            v19 = ul_SubMatOrder;
-            do
-            {
-                if (v71.triangleNum[*v19])
-                {
-                    v20 = *(uint16_t*)v19; // FIXME ez totál felesleges, mármint a cast
-                    if (*(uint16_t*)v19 != str->fontMaterialID)
-                    {
-                        str->fontMaterialID = v20;
-                        str->fontDesc = STR_pst_GetFontDesc((tGEOMAT *)(((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROMAT), v20);
-                    }
-                    v21 = str->fontDesc;
-                    if (v21)
-                    {
-                        v22 = *v19;
-                        v23 = *v19;
-                        v71.triangleChunkID[v23] = v18;
-                        v71.materialID[v18++] = v22;
-                        v71.fontData[v23] = v21;
-                    }
-                    else
-                    {
-                        a8 -= v71.triangleNum[*v19];
-                        v71.fontData[*v19] = 0;
-                    }
-                }
-                else
-                {
-                    v71.fontData[*v19] = 0;
-                }
-                ++v19;
-            } while (v19 <= &ul_SubMatOrder[23]);
-            idx = v18;
-            if (a8)
-            {
-                GFX_NeedGeomEx(4 * a8, 4 * a8, v18, 1u, 1);
-                v24 = 0;
-                if (v18 > 0)
-                {
-                    v25 = 0;
-                    do
-                    {
-                        v26 = v71.materialID[v24];
-                        GFX_NeedGeomExElem(v24, 2 * v71.triangleNum[v26]);
-                        GFX_gpst_Geo->triangleChunks[v25].triangleNum = 0;
-                        GFX_gpst_Geo->triangleChunks[v25].materialNum = v26;
-                        ++v24;
-                        ++v25;
-                    } while (v24 < idx);
-                }
-                iinner2 = str->stringData;
-                v28 = &iinner2[str->stringNum];
-                verticesNum = 0;
-                v63 = iinner2;
-                v68 = v28;
-                idxa = 0;
-                if (iinner2 < v28)
-                {
-                    while ((iinner2->flags & 0x400) != 0)
-                    {
-                    LABEL_64:
-                        v63 = ++iinner2;
-                        ++idxa;
-                        if (iinner2 >= v28)
-                            goto LABEL_65;
-                    }
-                    STR_w_XPivot = (int)((double)(uint16_t)str->width * iinner2->pivotPoint.x);
-                    STR_w_XFramePivot = STR_w_XPivot;
-                    STR_w_YPivot = (int)((double)(uint16_t)str->height * iinner2->pivotPoint.y);
-                    STR_w_YFramePivot = STR_w_YPivot;
-                    inner3 = &str->letters[iinner2->index2 + iinner2->index];
-                    v65 = &inner3[iinner2->number2];
-                    if (v65 > inner3)
-                    {
-                        STR_ComputeFrame(str, idxa, iinner2);
-                        if ((iinner2->flags & 0x100) == 0)
-                        {
-                        LABEL_45:
-                            if (iinner2->index2)
-                            {
-                                STR_w_XPivot += str->letters[iinner2->index].x - inner3->x;
-                                STR_w_YPivot += str->letters[iinner2->index].y - inner3->y;
-                            }
-                            for (; inner3 < v65; ++inner3)
-                            {
-                                v38 = ((inner3->flagsAndChar >> 12) & 0x3F) % v64;
-                                v39 = v71.fontData[v38];
-                                v60 = v38;
-                                str->fontDesc = v39;
-                                str->fontMaterialID = v38;
-                                if (v39)
-                                {
-                                    v40 = inner3->flagsAndChar;
-                                    v41 = (uint8_t)inner3->flagsAndChar;
-                                    
-                                    if (v41 < 32)
-                                        v42 = 0;
-                                    else
-                                        v42 = v41 - 32;
+        AI_C_Callback = 1;
+        AI_ExecCallback(gao, 0);
+        AI_C_Callback = 0;
+    }
 
-                                    v43 = &v39->fge[v42];
-                                    a8a = v43;
-                                    a7 = inner3->y;
-                                    if ((v40 & 0x1000000) != 0)
-                                        v44 = (__int16)inner3->width >> 1;
-                                    else
-                                        v44 = (v40 & 0x4000000) != 0 ? (unsigned __int16)inner3->width : 0;
-                                    STR_w_LetterDX = v44;
-                                    if ((inner3->flagsAndChar & 0x2000000) != 0)
-                                        v45 = (__int16)inner3->height >> 1;
-                                    else
-                                        v45 = (inner3->flagsAndChar & 0x8000000) != 0 ? (unsigned int)inner3->height : 0;
-                                    STR_w_LetterDY = v45;
-                                    v46 = str->height + v45 - STR_w_YPivot - a7;
-                                    v47 = v46 - (unsigned __int16)inner3->height;
-                                    a3 = v46;
-                                    v48 = inner3->x + (unsigned __int16)(STR_w_XPivot - v44);
-                                    a7a = v71.triangleChunkID[v60];
-                                    v52 = inner3->x + STR_w_XPivot - v44;
-                                    a4 = inner3->width + v48;
-                                    STR_AddSprite(verticesNum, v52, v46, v48 + (unsigned __int16)inner3->width, v47, 0.0, inner3->textColor, a8a, a7a);
-                                    v49 = &v69->specularColorsPtr[inner3 - v69->letters];
-                                    v50 = *v49;
-                                    *v49 = verticesNum++;
-                                    if (v50)
-                                    {
-                                        v61 = v50;
-                                        do
-                                        {
-                                            STR_AddSprite(verticesNum++, v48, a3, a4, v47, 0.0, inner3->textColor, a8a, a7a);
-                                            --v61;
-                                        } while (v61);
-                                    }
-                                    iinner2 = v63;
-                                    str = v69;
-                                }
-                            }
-                            goto LABEL_63;
-                        }
-                        v31 = v71.fontData[((iinner2->frame >> 12) & 0x3F) % v64];
-                        v59 = ((iinner2->frame >> 12) & 0x3F) % v64;
-                        str->fontDesc = v31;
-                        if (v31)
-                        {
-                            v32 = (uint8_t)iinner2->frame;
-                            if (v32 < 0x20)
-                                v33 = 0;
-                            else
-                                v33 = v32 - 32;
-                            v34 = &v31->fge[v33];
-                            v35 = iinner2->framePosX1;
-                            iinner2->i2 = verticesNum;
-                            v36 = str->height;
-                            v37 = STR_w_XFramePivot + iinner2->framePosX2;
-                            a4 = v37;
-                            STR_AddFrame(
-                                verticesNum,
-                                STR_w_XFramePivot + v35 - iinner2->frameBorderSize1,
-                                v36 - iinner2->framePosY1 - STR_w_YFramePivot + iinner2->frameBorderSize2,
-                                STR_w_XFramePivot + v35,
-                                v36 - iinner2->framePosY1 - STR_w_YFramePivot,
-                                v37,
-                                v36 - iinner2->framePosY2 - STR_w_YFramePivot,
-                                v37 + iinner2->frameBorderSize1,
-                                v36 - iinner2->framePosY2 - STR_w_YFramePivot - iinner2->frameBorderSize2,
-                                0.0,
-                                iinner2->frameColor,
-                                v34,
-                                v71.triangleChunkID[v59]);
-                            str = v69;
-                            verticesNum += 9;
-                            goto LABEL_45;
-                        }
-                    }
-                LABEL_63:
-                    v28 = v68;
-                    goto LABEL_64;
-                }
-            LABEL_65:
-                STR_Effect_TreatAll(str);
-                ((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROGEOOrSomethingElse = (tGroGeneric*)GFX_gpst_Geo;
-                GFX_gpst_Geo->intf->Render(STR_sgpst_GO);
-                v1 = a1;
-            }
-            v51 = v1->extended;
-            if (v51)
-            {
-                if (v51->AIInstance)
-                    AI_ExecCallback(v1, 1);
-            }
-            gpst_DX_stDD->flags = sul_SaveDisplayInfo;
-            gpst_DX_stDD->drawMaskAllowedStuffCurrent = sul_SaveDrawMask;
-            gpst_DX_stDD->SetProjectionMatrix(&gpst_DX_stDD->ct.cam);
+    STR_SetDisplay();
+    str->fontMaterialID = -1;
+    str->fontDesc = 0;
+    ((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROMAT = gaovo->GROMAT;
+
+    if (material->intf->id == 4)
+    {
+        matCount = material->multiMaterialNumIfType4ThenAmbiantColor;
+        if ((int)matCount > 64)
+            matCount = 64;
+    }
+    else
+    {
+        matCount = 1;
+    }
+
+    // only the 24 counters the sub-material order below walks are
+    // cleared, which is what the original's 96 bytes are
+    memset(perMat.triangleNum, 0, 24 * sizeof(int));
+    str->specularColorsPtr = (int*)gpst_DX_stDD->bigBuffer->data2SpecularColors;
+    quadTotal = STR_l_Effect_PreTreatAll(str);
+
+    // first pass: how many quads each sub-material needs
+    stringEnd = &str->stringData[str->stringNum];
+    for (sd = str->stringData; sd < stringEnd; ++sd)
+    {
+        if ((sd->flags & 0x400) != 0)
+            continue;
+
+        letter = &str->letters[sd->index + sd->index2];
+        lettersEnd = &letter[sd->number2];
+        if (lettersEnd <= letter)
+            continue;
+
+        if ((sd->flags & 0x100) != 0)
+        {
+            mat = (int)(((sd->frame >> 12) & 0x3F) % matCount);
+            perMat.triangleNum[mat] += 9;
+            quadTotal += 9;
+        }
+
+        quadTotal += (int)(lettersEnd - letter);
+        for (; letter < lettersEnd; ++letter)
+        {
+            mat = (int)(((letter->flagsAndChar >> 12) & 0x3F) % matCount);
+            letterIdx = (int)(letter - str->letters);
+            perMat.triangleNum[mat] += str->specularColorsPtr[letterIdx] + 1;
         }
     }
+
+    // the sub-materials are taken in a fixed order, and each one that
+    // has quads and a font of its own gets a triangle chunk
+    chunkCount = 0;
+    for (order = ul_SubMatOrder; order <= &ul_SubMatOrder[23]; ++order)
+    {
+        mat = (int)*order;
+        if (!perMat.triangleNum[mat])
+        {
+            perMat.fontData[mat] = 0;
+            continue;
+        }
+
+        if ((int16_t)mat != str->fontMaterialID)
+        {
+            str->fontMaterialID = (int16_t)mat;
+            str->fontDesc = STR_pst_GetFontDesc(
+                (tGEOMAT*)(((tGameObjectVisualObject*)
+                            (STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROMAT),
+                (int16_t)mat);
+        }
+
+        font = str->fontDesc;
+        if (!font)
+        {
+            quadTotal -= perMat.triangleNum[mat];
+            perMat.fontData[mat] = 0;
+            continue;
+        }
+
+        perMat.triangleChunkID[mat] = chunkCount;
+        perMat.materialID[chunkCount] = mat;
+        perMat.fontData[mat] = font;
+        chunkCount++;
+    }
+
+    if (quadTotal)
+    {
+        GFX_NeedGeomEx(4 * quadTotal, 4 * quadTotal, chunkCount, 1u, 1);
+        for (chunkIdx = 0; chunkIdx < chunkCount; chunkIdx++)
+        {
+            mat = perMat.materialID[chunkIdx];
+            GFX_NeedGeomExElem(chunkIdx, 2 * perMat.triangleNum[mat]);
+            GFX_gpst_Geo->triangleChunks[chunkIdx].triangleNum = 0;
+            GFX_gpst_Geo->triangleChunks[chunkIdx].materialNum = mat;
+        }
+
+        // second pass: place the frame and the letters of every string
+        baseQuad = 0;
+        stringIdx = 0;
+        stringEnd = &str->stringData[str->stringNum];
+        for (sd = str->stringData; sd < stringEnd; ++sd, ++stringIdx)
+        {
+            if ((sd->flags & 0x400) != 0)
+                continue;
+
+            STR_w_XPivot = (int)((double)(uint16_t)str->width * sd->pivotPoint.x);
+            STR_w_XFramePivot = STR_w_XPivot;
+            STR_w_YPivot = (int)((double)(uint16_t)str->height * sd->pivotPoint.y);
+            STR_w_YFramePivot = STR_w_YPivot;
+
+            letter = &str->letters[sd->index2 + sd->index];
+            lettersEnd = &letter[sd->number2];
+            if (lettersEnd <= letter)
+                continue;
+
+            STR_ComputeFrame(str, stringIdx, sd);
+
+            if ((sd->flags & 0x100) != 0)
+            {
+                mat = (int)(((sd->frame >> 12) & 0x3F) % matCount);
+                font = perMat.fontData[mat];
+                str->fontDesc = font;
+                // without a font for the frame the string draws nothing,
+                // letters included
+                if (!font)
+                    continue;
+
+                ch = (uint8_t)sd->frame;
+                glyphIdx = (ch < 32) ? 0 : ch - 32;
+                glyph = &font->fge[glyphIdx];
+
+                frameLeft = sd->framePosX1;
+                frameRight = STR_w_XFramePivot + sd->framePosX2;
+                frameHeight = str->height;
+                sd->i2 = baseQuad;
+
+                STR_AddFrame(
+                    baseQuad,
+                    STR_w_XFramePivot + frameLeft - sd->frameBorderSize1,
+                    frameHeight - sd->framePosY1 - STR_w_YFramePivot + sd->frameBorderSize2,
+                    STR_w_XFramePivot + frameLeft,
+                    frameHeight - sd->framePosY1 - STR_w_YFramePivot,
+                    frameRight,
+                    frameHeight - sd->framePosY2 - STR_w_YFramePivot,
+                    frameRight + sd->frameBorderSize1,
+                    frameHeight - sd->framePosY2 - STR_w_YFramePivot - sd->frameBorderSize2,
+                    0.0f,
+                    sd->frameColor,
+                    glyph,
+                    perMat.triangleChunkID[mat]);
+                baseQuad += 9;
+            }
+
+            if (sd->index2)
+            {
+                STR_w_XPivot += str->letters[sd->index].x - letter->x;
+                STR_w_YPivot += str->letters[sd->index].y - letter->y;
+            }
+
+            for (; letter < lettersEnd; ++letter)
+            {
+                mat = (int)(((letter->flagsAndChar >> 12) & 0x3F) % matCount);
+                font = perMat.fontData[mat];
+                str->fontDesc = font;
+                str->fontMaterialID = (int16_t)mat;
+                if (!font)
+                    continue;
+
+                ch = (uint8_t)letter->flagsAndChar;
+                glyphIdx = (ch < 32) ? 0 : ch - 32;
+                glyph = &font->fge[glyphIdx];
+
+                if ((letter->flagsAndChar & 0x1000000) != 0)
+                    dx = (int16_t)letter->width >> 1;
+                else
+                    dx = ((letter->flagsAndChar & 0x4000000) != 0) ? (uint16_t)letter->width : 0;
+                STR_w_LetterDX = dx;
+
+                if ((letter->flagsAndChar & 0x2000000) != 0)
+                    dy = (int16_t)letter->height >> 1;
+                else
+                    dy = ((letter->flagsAndChar & 0x8000000) != 0) ? (uint16_t)letter->height : 0;
+                STR_w_LetterDY = dy;
+
+                top = str->height + dy - STR_w_YPivot - letter->y;
+                bottom = top - (uint16_t)letter->height;
+                left = letter->x + (uint16_t)(STR_w_XPivot - dx);
+                right = letter->width + left;
+                chunkIdx = perMat.triangleChunkID[mat];
+
+                STR_AddSprite(baseQuad, letter->x + STR_w_XPivot - dx, top,
+                              left + (uint16_t)letter->width, bottom,
+                              0.0f, letter->textColor, glyph, chunkIdx);
+
+                // the effect pre-pass left the number of extra copies
+                // this letter wants in its own slot, and the slot then
+                // takes the quad the letter landed on
+                repeatSlot = &str->specularColorsPtr[letter - str->letters];
+                repeats = *repeatSlot;
+                *repeatSlot = baseQuad++;
+                for (i = 0; i < repeats; i++)
+                {
+                    STR_AddSprite(baseQuad++, left, top, right, bottom,
+                                  0.0f, letter->textColor, glyph, chunkIdx);
+                }
+            }
+        }
+
+        STR_Effect_TreatAll(str);
+        ((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->GROGEOOrSomethingElse = (tGroGeneric*)GFX_gpst_Geo;
+        GFX_gpst_Geo->intf->Render(STR_sgpst_GO);
+    }
+
+    extended = gao->extended;
+    if (extended && extended->AIInstance)
+        AI_ExecCallback(gao, 1);
+
+    gpst_DX_stDD->flags = sul_SaveDisplayInfo;
+    gpst_DX_stDD->drawMaskAllowedStuffCurrent = sul_SaveDrawMask;
+    gpst_DX_stDD->SetProjectionMatrix(&gpst_DX_stDD->ct.cam);
 }
 
 void STR_Init()
 {
     int i;
-    tStrGlobalStruct* v1;
 
     for (i = 0; i < 256; ++i)
         STR_sgac_CharTable[i] = i;
@@ -3188,12 +2047,9 @@ void STR_Init()
     STR_sgpst_GO = OBJ_GameObject_Create(0x5000);
     ((tGameObjectVisualObject*)(STR_sgpst_GO->basic->actorObjectOrVisualObject))->objDrawMask &= ~0x10800u;
     STR_sgpst_Font = 0;
-    v1 = STR_sgaac_Global;
-    do                                            // ezt átnézni
-    {
-        v1->str[0] = 0;
-        ++v1;
-    } while (v1 < &(STR_sgaac_Global[23]));
+    // twenty-three of the twenty-four entries, as the original has it
+    for (i = 0; i < 23; i++)                      // ezt átnézni
+        STR_sgaac_Global[i].str[0] = 0;
     STR_sgl_MaxNumberOfFont = 30;
     STR_sgl_NumberOfFont = 0;
     STR_sgpst_Font = (tFontData*)MEM_p_Alloc(sizeof(tFontData) * 30);

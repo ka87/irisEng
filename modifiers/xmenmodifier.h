@@ -26,7 +26,7 @@ typedef struct sXmenMdfStruct
     int flags;
     int num;
     int num2;
-    byte gap1[4];
+    uint8_t gap1[4];
     int xmenType;
     int geoKey;
     struct sGEOMAT* geomat;
@@ -45,15 +45,16 @@ tGeoTriangleChunks XMEN_ELEMENT[1];
 tGeoTriangleChunkElem XMEN_OBJECT_TRIS[64];
 tGeoUVElem XMEN_UVs[64];
 Vec3 XMEN_OBJECT_Points_Smoothed[64];
-tXmenMdfStruct* p_XMEN_STACK[96];
+#define XMEN_STACK_SLOTS 96
+tXmenMdfStruct* p_XMEN_STACK[XMEN_STACK_SLOTS];
 int g_ulFrameCounter;
 
-void GAO_ModifierXMEN_DRAW_ALL();
-void GAO_ModifierXMEN_Create(struct sGameObjectMain* gao, struct sModifier* a2, void* a3);
-void GAO_ModifierXMEN_Destroy(struct sModifier* a1);
-void GAO_ModifierXMEN_Apply(struct sModifier* a1, void* unk1);
-int GAO_ModifierXMEN_Load(struct sModifier* arg0, char* a1);
-void GAO_ModifierXMEN_Reinit(tModifier* a1);
-void GAO_ModifierXMEN_Unapply(struct sModifier* a1, void* unk1);
-void XMEN_OnOff(struct sGameObjectMain* a1, int a2, int onOff);
-void XMEN_SetSize(struct sGameObjectMain* a1, int id, int multipartDataID, float size);
+void GAO_ModifierXMEN_DRAW_ALL(void);
+void GAO_ModifierXMEN_Create(struct sGameObjectMain* gao, struct sModifier* mdf, void* initData);
+void GAO_ModifierXMEN_Destroy(struct sModifier* mdf);
+void GAO_ModifierXMEN_Apply(struct sModifier* mdf, void* unk1);
+int GAO_ModifierXMEN_Load(struct sModifier* mdf, char* data);
+void GAO_ModifierXMEN_Reinit(tModifier* mdf);
+void GAO_ModifierXMEN_Unapply(struct sModifier* mdf, void* unk1);
+void XMEN_OnOff(struct sGameObjectMain* gao, int id, int onOff);
+void XMEN_SetSize(struct sGameObjectMain* gao, int id, int multipartDataID, float size);

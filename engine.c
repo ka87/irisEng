@@ -17,13 +17,16 @@
 #include "textures.h"
 #include "strings.h"
 #include "bigfiles.h"
-#include "win/wingdi.h"
-#include "win/wininputoutput.h"
+#include "editorcamera.h"
+#include "platform/inputbackend.h"
 #include "textget.h"
 #include "loading.h"
 #include "gfx.h"
 #include "engine.h"
 #include "dbg.h"
+#include "platform.h"
+#include "platform/syscompat.h"
+#include "debugkeys.h"
 
 int ENG_gb_ActiveSectorization = 1;
 int ENG_gb_NeedToReinit = 0; // game doesn't set it explicitly
@@ -32,32 +35,32 @@ int ENG_WindowedMode = 0; // game doesn't have it
 
 void ENG_ReinitOneObject(struct sGameObjectMain* gao, int reinitType)
 {
-    tGameObjectBasic* v2;
-    tGaoMatrix* v3;
-    tGameObjectMain* v4;
-    char v5;
-    tGameObjectExtended* v6;
-    int v7;
-    BOOL v8;
-    int v9;
-    int v10;
-    tGameObjectExtended* v11;
+    tGameObjectBasic* basic;
+    tGaoMatrix* gaoMtx;
+    tGameObjectMain* refGao;
+    char process;
+    tGameObjectExtended* ext;
+    int flags2Cleared;
+    BOOL wasNotFlagged;
+    int flags2Invis;
+    int flags2Hie;
+    tGameObjectExtended* ext2;
 
-    v2 = gao->basic;
-    if (v2)
+    basic = gao->basic;
+    if (basic)
     {
-        v3 = v2->mtx;
-        if (v3)
+        gaoMtx = basic->mtx;
+        if (gaoMtx)
         {
-            v4 = v3->refGao;
-            if (v4)
+            refGao = gaoMtx->refGao;
+            if (refGao)
             {
-                v3->refGao2 = v4;
+                gaoMtx->refGao2 = refGao;
             }
             else
             {
                 gao->flags &= ~0x400000u;
-                MEM_Free(v2->mtx);
+                MEM_Free(basic->mtx);
                 gao->basic->mtx = 0;
             }
         }
@@ -86,33 +89,33 @@ void ENG_ReinitOneObject(struct sGameObjectMain* gao, int reinitType)
             ACT_SetAction(gao, 0, 0);
     }
     OBJ_ChangeIdentityFlags(gao, gao->flags & ~4u, -1);
-    v5 = gao->process;
+    process = gao->process;
     gao->flags2 &= ~0x4000000u;
-    v6 = gao->extended;
-    gao->process = v5 & 0xFC | ((char)(v5 & 0xFC) >> 2) & 1 | ((char)(v5 & 0xFC | ((char)(v5 & 0xFC) >> 2) & 1) >> 2) & 2;
-    if (v6)
+    ext = gao->extended;
+    gao->process = process & 0xFC | ((char)(process & 0xFC) >> 2) & 1 | ((char)(process & 0xFC | ((char)(process & 0xFC) >> 2) & 1) >> 2) & 2;
+    if (ext)
     {
-        v6->extraFlag &= 0xFFFFFFF7u; // LOBYTE, v. ~0x8
+        ext->extraFlag &= 0xFFFFFFF7u; // LOBYTE, v. ~0x8
         gao->extended->sectorID = -1;
         gao->extended->sectorElemIdx = -1;
     }
-    v7 = gao->flags2 & 0x7FFFFFFF;
-    v8 = (gao->flags2 & 0x20000000) == 0;
+    flags2Cleared = gao->flags2 & 0x7FFFFFFF;
+    wasNotFlagged = (gao->flags2 & 0x20000000) == 0;
     gao->if_this_not0_wont_render_gao = 0;
-    gao->flags2 = v7;
-    if (v8)
-        v9 = v7 & ~0x200000;
+    gao->flags2 = flags2Cleared;
+    if (wasNotFlagged)
+        flags2Invis = flags2Cleared & ~0x200000;
     else
-        v9 = v7 | 0x200000;
-    gao->flags2 = v9;
-    if ((v9 & 0x40000000) != 0)
-        v10 = v9 | 0x400000;
+        flags2Invis = flags2Cleared | 0x200000;
+    gao->flags2 = flags2Invis;
+    if ((flags2Invis & 0x40000000) != 0)
+        flags2Hie = flags2Invis | 0x400000;
     else
-        v10 = v9 & ~0x400000u;
-    gao->flags2 = v10;
-    v11 = gao->extended;
-    if (v11)
-        v11->capa = v11->capaBackup;
+        flags2Hie = flags2Invis & ~0x400000u;
+    gao->flags2 = flags2Hie;
+    ext2 = gao->extended;
+    if (ext2)
+        ext2->capa = ext2->capaBackup;
     SND_DetachObject(gao);
 }
 
@@ -310,6 +313,10 @@ void ENG_OneWorldEngineCall(struct sWorld* world)
     PRO_QPC_RecordTimeDecRef(33);
     QueryPerformanceCounter(&PerfCounterStruct[35]);
     
+    // The free camera moves before the views are filled, so the
+    // matrix the loop below picks up is this frame's.
+    ECAM_Update();
+
     for (currView = world->viewPtr; currView < &world->viewPtr[world->viewNum]; currView++)
     {
         if (currView->displayData && currView->viewFunctionPtr)
@@ -381,12 +388,17 @@ void ENG_ReinitOneWorld(struct sWorld* world, int reinitType)
         world->recordCount = 0;
         world->colCrossObjectNumber = 0;
 
+        // Whatever view the free camera took is about to be closed or
+        // reset, so it hands it back first rather than holding a
+        // pointer into a view the world has let go of.
+        ECAM_Release();
+
         if (world->viewNum > 1)
         {
             for (vn = 1; vn < world->viewNum; vn++)
             {
                 WOR_View_Close(&world->viewPtr[vn]);
-                world->viewPtr[vn].flags &= ~1; //LOBYTE(a1->viewPtr[v5].flags) &= ~1u;
+                world->viewPtr[vn].flags &= ~1;
                 world->viewPtr[vn].viewFunctionPtr = NULL;
             }
         }
@@ -450,7 +462,7 @@ void ENG_ReinitOneWorld(struct sWorld* world, int reinitType)
 
         for (vn = 0; vn < world->viewNum; vn++)
         {
-            world->viewPtr[vn].flags |= 0x2; //LOBYTE(a1->viewPtr[v15].flags) |= 2u;
+            world->viewPtr[vn].flags |= 0x2;
             ++vn;
         }
 
@@ -463,16 +475,16 @@ void ENG_ReinitOneWorld(struct sWorld* world, int reinitType)
 
 void ENG_EngineCall()
 {
-    tableElemStructPF* v0;
-    tableElemStructPF* v1;
+    tableElemStructPF* elem;
+    tableElemStructPF* lastElem;
     tWorld* world;
-    int v3;
-    tableElemStructPF* v4;
-    tableElemStructPF* v5;
-    tableElemStructPF* v6;
-    char v7;
-    float v8;
-    float v9;
+    int anyRan;
+    tableElemStructPF* elem2;
+    tableElemStructPF* elemSaved;
+    tableElemStructPF* lastElem2;
+    char firstPass;
+    float special;
+    float specialSaved;
     LARGE_INTEGER PerformanceCount;
 
     if (!PRO_TablesManager.insideCounter)
@@ -492,11 +504,11 @@ void ENG_EngineCall()
     }
     QueryPerformanceCounter(&PerfCounterStruct[27]);
     
-    v9 = ENG_gf_SpecialTime;
-    v8 = ENG_gf_SpecialTime;
+    specialSaved = ENG_gf_SpecialTime;
+    special = ENG_gf_SpecialTime;
     if (ENG_gf_SpecialTime == 0.0f
-        || (v0 = WOR_gst_Universe.univWorldTablePF.firstElemPtr,
-            v1 = ((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr)) - 1,
+        || (elem = WOR_gst_Universe.univWorldTablePF.firstElemPtr,
+            lastElem = ((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr)) - 1,
             ((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.firstElemPtr)) > ((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr)) - 1))
     {
         world = NULL;
@@ -505,18 +517,18 @@ void ENG_EngineCall()
     {
         do
         {
-            world = (tWorld*)v0->objectPtr;
+            world = (tWorld*)elem->objectPtr;
             if (!TAB_TableElemIsInvalid(world))
                 ENG_ReinitOneWorld(world, 20);
-            ++v0;
-        } while (v0 <= v1);
+            ++elem;
+        } while (elem <= lastElem);
     }
     
     QueryPerformanceCounter(&PerformanceCount);
     if (PerfCounterStruct[27].QuadPart)
         PerfCountertimeSumArray[27] += PerformanceCount.QuadPart - PerfCounterStruct[27].QuadPart;
     
-    v3 = 0;
+    anyRan = 0;
     
     PerfCounterStruct[27].QuadPart = 0;
     QueryPerformanceCounter(&PerformanceCount);
@@ -537,15 +549,15 @@ void ENG_EngineCall()
     QueryPerformanceCounter(&PerformanceCount);
     if (PerfCounterStruct[14].QuadPart)
         PerfCountertimeSumArray[14] += PerformanceCount.QuadPart - PerfCounterStruct[14].QuadPart;
-    v4 = WOR_gst_Universe.univWorldTablePF.firstElemPtr;
+    elem2 = WOR_gst_Universe.univWorldTablePF.firstElemPtr;
     PerfCounterStruct[14].QuadPart = 0;
     
-    v7 = 1;
+    firstPass = 1;
     do
     {
-        if (v8 > 0.0f)
+        if (special > 0.0f)
         {
-            if (v8 >= ENG_gf_SpecialDT)
+            if (special >= ENG_gf_SpecialDT)
             {
                 TIM_gf_dt = ENG_gf_SpecialDT;
                 ENG_gb_LastSpecialTime = 0.0f;
@@ -553,40 +565,40 @@ void ENG_EngineCall()
             else
             {
                 ENG_gb_LastSpecialTime = 1.0f;
-                TIM_gf_dt = v8;
+                TIM_gf_dt = special;
             }
         }
 
-        v5 = v4;
-        v6 = ((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr)) - 1;
-        if (v4 <= &(((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr))[-1]))
+        elemSaved = elem2;
+        lastElem2 = ((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr)) - 1;
+        if (elem2 <= &(((tableElemStructPF*)(WOR_gst_Universe.univWorldTablePF.nextElemPtr))[-1]))
         {
             do
             {
-                world = (tWorld*)v5->objectPtr;
-                if (v5->objectPtr && ((uint8_t)world & 3) != 1 && (v4[v3].objectFlags & 1) != 0)
+                world = (tWorld*)elemSaved->objectPtr;
+                if (elemSaved->objectPtr && !OBJ_b_SlotIsUnresolved(world) && (elem2[anyRan].objectFlags & 1) != 0)
                 {
-                    if (v8 != 0.0f)
+                    if (special != 0.0f)
                     {
-                        ENG_gb_FirstFrame = v7;
+                        ENG_gb_FirstFrame = firstPass;
                         world->tablesManagerAndEOTNeeded = 0;
                         world->visibilityCallNeeded = 0;
-                        if (!v7)
+                        if (!firstPass)
                             world->SnPRefreshNeeded = FALSE;
                     }
                     ENG_OneWorldEngineCall(world);
-                    v4 = WOR_gst_Universe.univWorldTablePF.firstElemPtr;
+                    elem2 = WOR_gst_Universe.univWorldTablePF.firstElemPtr;
                 }
-                ++v5;
-                ++v3;
-            } while (v5 <= v6);
-            v3 = 0;
+                ++elemSaved;
+                ++anyRan;
+            } while (elemSaved <= lastElem2);
+            anyRan = 0;
         }
-        v7 = 0;
-        v8 = v8 - ENG_gf_SpecialDT;
-    } while (v8 > 0.0f);
+        firstPass = 0;
+        special = special - ENG_gf_SpecialDT;
+    } while (special > 0.0f);
     
-    if (v9 != 0.0f)
+    if (specialSaved != 0.0f)
     {
         world->tablesManagerAndEOTNeeded = 1;
         world->visibilityCallNeeded = 1;
@@ -595,6 +607,19 @@ void ENG_EngineCall()
     }
     
     WOR_ResetKillGO();
+    // the load ran inside this frame, so the next frame's measured
+    // time would include it. account it the same way the message
+    // pump is accounted, so it is not played as game time.
+    if (WOR_gb_FirstTrameAfterLoad)
+    {
+        float loadSeconds = TIM_f_Clock_TrueRead() - WOR_gf_LoadStartTime;
+        // how long the load actually took, against the frame-time ceiling
+        // of 0.26666668 that would otherwise be charged for it
+        DBG_OutputDebugString("===== LOAD END    WOL 0x%08X  %f s (ceiling 0.266667) =====\n",
+            WOR_gul_WorldKey, loadSeconds);
+        TIM_SpentTimeWithHandlingWinMessages = loadSeconds
+            + TIM_SpentTimeWithHandlingWinMessages;
+    }
     WOR_gb_FirstTrameAfterLoad = FALSE;
     ENG_gb_FirstFrame = 0;
 }
@@ -606,10 +631,10 @@ void ENG_GetStatsText(char* Buffer)
 
     MEM_GetHolesStat(&holesNum, &sizeOfHoles);
     sprintf(Buffer,
-        "Engine %u ko -- Textures %u ko -- WH %u ko -- Gran %u ko -- Holes % u -- Size Holes %u ko",
+        "Engine %u ko -- Textures %u ko -- WH %u ko -- Gran %u ko -- Holes %d -- Size Holes %u ko",
         MEM_gst_MemoryInfo.usedMemoryByEngine >> 10,
         MEM_gst_MemoryInfo.usedMemoryByTextures >> 10,
-        (MEM_gst_MemoryInfo.nextFreeMemoryPointer - MEM_gst_MemoryInfo.memoryStartPointer) / 1024,
+        (unsigned int)((MEM_gst_MemoryInfo.nextFreeMemoryPointer - MEM_gst_MemoryInfo.memoryStartPointer) / 1024),
         MEM_gst_MemoryInfo.totalUsedMemory >> 10,
         holesNum, sizeOfHoles >> 10);
 }
@@ -618,9 +643,9 @@ void s_InitBeforeTrame()
 {
     ENG_gp_Display = s_Display;
     ENG_gp_Input = INO_Update;
-    if (WOR_gst_Universe.unknownReloadFlag != (byte)-1)
+    if (WOR_gst_Universe.unknownReloadFlag != (uint8_t)-1)
     {
-        if (WOR_gst_Universe.unknownReloadFlag == (byte)-2)
+        if (WOR_gst_Universe.unknownReloadFlag == (uint8_t)-2)
         {
             AI_Reset();
             WOR_Universe_Open(BIG_gst.hdr.startKey);
@@ -649,7 +674,7 @@ void s_OneTrame()
         PRO_FullLoop.startTick = TIM_GetTicksAsInt32();
     ++PRO_FullLoop.insideCounter;
 
-    s_HandleWinMessages();
+    PLT_Pump();
     TIM_Clock_Update();
 
     if (ENG_gb_NeedToReinit)
@@ -747,16 +772,14 @@ void s_OneTrame()
         TEX_Anim_Update();
     }
 
-    if (!PRO_RasterGroup.unkRaster1.insideCounter)
-        PRO_RasterGroup.unkRaster1.startTick = TIM_GetTicksAsInt32();
-    ++PRO_RasterGroup.unkRaster1.insideCounter;
+    if (!PRO_RasterGroup.PRO_AfterUserRasters.insideCounter)
+        PRO_RasterGroup.PRO_AfterUserRasters.startTick = TIM_GetTicksAsInt32();
+    ++PRO_RasterGroup.PRO_AfterUserRasters.insideCounter;
 
-    PRO_ProfilerWindowHander();
-    
-    if (PRO_RasterGroup.unkRaster1.insideCounter)
+    if (PRO_RasterGroup.PRO_AfterUserRasters.insideCounter)
     {
-        if (!--PRO_RasterGroup.unkRaster1.insideCounter)
-            PRO_RasterGroup.unkRaster1.sumTime += TIM_GetTicksAsInt32() - PRO_RasterGroup.unkRaster1.startTick;
+        if (!--PRO_RasterGroup.PRO_AfterUserRasters.insideCounter)
+            PRO_RasterGroup.PRO_AfterUserRasters.sumTime += TIM_GetTicksAsInt32() - PRO_RasterGroup.PRO_AfterUserRasters.startTick;
     }
     
     MEM_Defrag(1);
@@ -795,7 +818,7 @@ void ENG_Loop()
     ENG_gb_ForceEndEngine = 0;
     ENG_gb_ForcePauseEngine = 0;
     ENG_ForceStartRasters();
-    pcINO_dinput_mouse_and_keyb_acquire();
+    pcINO_mouse_and_keyb_acquire();
     while (!sfnb_EndGame())
     {
         s_InitBeforeTrame();
@@ -806,6 +829,13 @@ void ENG_Loop()
     ENG_gb_EngineRunning = 0;
 }
 
+/* The handle layer formats its own line and knows nothing of the
+   engine's debug output, so this is the only thing that joins them. */
+static void ENG_l_HandleSays(const char* text)
+{
+    DBG_OutputDebugString("%s", (char*)text);
+}
+
 void ENG_InitApplication()
 {
     memset(MAI_gst_BIGFileName, 0, 260);
@@ -814,6 +844,7 @@ void ENG_InitApplication()
     MAI_gst_MainHandles.currentWorld = 0;
     BIG_gst.CLibFileHandle = 0;
     MAI_gst_MainHandles.displayData = 0;
+    HDL_SetReporter(ENG_l_HandleSays);
     MEM_InitModule();
     PRO_InitModule();
     BAS_InitModule();
@@ -836,7 +867,7 @@ void ENG_InitApplication()
 
 void ENG_ParseCommandLine(const char* cmd)
 {
-    char v2;
+    char next;
     char i;
 
     while (1)
@@ -844,35 +875,35 @@ void ENG_ParseCommandLine(const char* cmd)
         if (*cmd == ' ')
         {
             do
-                v2 = *++cmd;
-            while (v2 == ' ');
+                next = *++cmd;
+            while (next == ' ');
         }
         if (*cmd != '/')
             break;
-        if (!_strnicmp(++cmd, CMD_NOSOUND, strlen(CMD_NOSOUND)))
+        if (!strncasecmp(++cmd, CMD_NOSOUND, strlen(CMD_NOSOUND)))
         {
             SND_gc_NoSound = 1;
             cmd += strlen(CMD_NOSOUND);
         }
         else
         {
-            if (!_strnicmp(cmd, CMD_BIN, strlen(CMD_BIN)))
+            if (!strncasecmp(cmd, CMD_BIN, strlen(CMD_BIN)))
             {
                 LOA_gb_SpeedMode = 1;
                 cmd += strlen(CMD_BIN);
             }
         }
-        if (!_strnicmp(cmd, CMD_DBLBF, strlen(CMD_DBLBF)))
+        if (!strncasecmp(cmd, CMD_DBLBF, strlen(CMD_DBLBF)))
         {
             ENG_IsDLBFEnabled = 1;
             cmd += strlen(CMD_DBLBF);
         }
-        if (!_strnicmp(cmd, CMD_WINDOWED, strlen(CMD_WINDOWED)))
+        if (!strncasecmp(cmd, CMD_WINDOWED, strlen(CMD_WINDOWED)))
         {
             ENG_WindowedMode = 1;
             cmd += strlen(CMD_WINDOWED);
         }
-        if (!_strnicmp(cmd, CMD_SINGLESTREAM, strlen(CMD_SINGLESTREAM)))
+        if (!strncasecmp(cmd, CMD_SINGLESTREAM, strlen(CMD_SINGLESTREAM)))
         {
             ENG_IsSingleStream = 1;
             ENG_ifSingleStreamThenEq2Otherwise8 = 2;
@@ -907,6 +938,5 @@ void ENG_CloseApplication()
     LOA_KillSpecialArray();
     SAV_PhotoLastClose();
     MEM_CloseModule();
-    CloseHandle(memMngEvent);
-    memMngEvent = NULL;
+    MEM_CloseLock();
 }

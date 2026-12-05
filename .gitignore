@@ -1,0 +1,60 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/irisEng
+/Debug
+/Release
+# The sideload folder, which is the user's and not the repository's --
+# except data/fonts and data/shaders, which ship with the engine and
+# are read at runtime. Written as /data/* and negations rather than
+# /data, because git does not look inside a directory it has already
+# excluded, so the negations would never be reached.
+/data/*
+!/data/fonts/
+!/data/shaders/
+/x64
+# Visual Studio's own output for the other two configurations, beside
+# the /Debug and /Release above: publish.ps1 does not redirect it.
+/DebugWithASAN
+/Win32
+/jade.spe
+/sally.idx
+/sally_clean.bf
+/ship
+/tools/SettingsApp/bin
+/.vs
+/tools/SettingsApp/obj
+/iriseng.zip
+/jade.spe.demo
+/sally_clean.bf.demo
+/iriseng1.zip
+/slot0.sav
+/slot1.sav
+/slot2.sav
+/slot3.sav
+/slot4.sav
+/iriseng2.zip
+/tests/build
+# Agent worktrees
+/.claude
+
+# What publish.sh assembles, and what it builds on the way: a build,
+# not a source.
+/publish
+/build
+
+# The AI compiler's build output, as for the settings application.
+/tools/AiCompiler/*/bin
+/tools/AiCompiler/*/obj
+/tools/SettingsApp/bin
+/irisEng/Debug
+/irisEng/x64/Debug/irisEng.tlog
+/irisEng/x64/Debug
+/irisEng/x64/DebugWithASAN
+/irisEng/x64/Release
+/thirdparty/SDL3/VisualC/SDL/Win32
+/thirdparty/SDL3/VisualC/SDL/x64
+/tools/SettingsApp/.vs/SettingsApp
+/iriseng_0_1_0.rar
+/thirdparty/SDL3/VisualC/SDL/SDL.vcxproj.user

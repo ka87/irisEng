@@ -17,7 +17,7 @@ tGEOSTATICLOD* GEO_pst_StaticLOD_Create(uint8_t lodNum)
     return lod;
 }
 
-struct sGEOGRO* GEO_pst_StaticLOD_GetLOD(struct sGEOSTATICLOD* lod, uint8_t distance)
+int GEO_l_StaticLOD_GetIndex(tGEOSTATICLOD* lod, uint8_t distance)
 {
     int i;
 
@@ -26,7 +26,30 @@ struct sGEOGRO* GEO_pst_StaticLOD_GetLOD(struct sGEOSTATICLOD* lod, uint8_t dist
         if (lod->distance[i] < distance)
             break;
     }
-    return lod->geo[i];
+    return i;
+}
+
+struct sGEOGRO* GEO_pst_StaticLOD_GetLOD(struct sGEOSTATICLOD* lod, uint8_t distance)
+{
+    return lod->geo[GEO_l_StaticLOD_GetIndex(lod, distance)];
+}
+
+/* The most vertices any one of the levels has. A caller holding one
+   per-vertex array for the whole set needs room for the largest, since
+   which level renders depends on the distance. */
+unsigned int GEO_ul_StaticLOD_MaxVertexNum(struct sGEOSTATICLOD* lod)
+{
+    unsigned int most = 0;
+    int i;
+
+    if (!lod)
+        return 0;
+    for (i = 0; i < lod->lodNum; i++)
+    {
+        if (lod->geo[i] && lod->geo[i]->vertexNum > most)
+            most = lod->geo[i]->vertexNum;
+    }
+    return most;
 }
 
 void GEO_StaticLOD_FreeContent(tGEOSTATICLOD* lod)
@@ -47,7 +70,7 @@ void GEO_StaticLOD_Free(struct sGroGeneric* lod)
     if (lod && lod->intf->id == 8 && lod->usageCount <= 0)
     {
         GEO_StaticLOD_FreeContent((tGEOSTATICLOD*)lod);
-        LOA_DeleteAddress((int)lod);
+        LOA_DeleteAddress(HDL_ul_Handle(lod));
         MEM_Free(lod);
     }
 }
@@ -84,40 +107,26 @@ tGroGeneric* GEO_p_StaticLOD_CreateFromBuffer(struct sGroGeneric* gro, char** re
 
     for (i = 0; i < lod->lodNum; i++) {
         key = LOA_ReadLong(readptr, 0, 1);
-        LOA_MakeFileRef(key, (void**)&(lod->geo[i]), GEO_ul_Load_ObjectCallback, 1);
+        LOA_MakeFileRef(key, (void**)&(lod->geo[i]), (void* (*)(uint32_t))GEO_ul_Load_ObjectCallback, 1);
     }
 
     return (tGroGeneric*)lod;
 }
 
-int GEO_l_StaticLOD_GetIndex(tGEOSTATICLOD* a1, uint8_t distance)
-{
-    int i;
-
-    for (i = 0; i < a1->lodNum - 1; i++)
-    {
-        if (a1->distance[i] < distance)
-            break;
-    }
-    return i;
-}
-
 BOOL GEO_l_StaticLOD_HasSomethingToRender(struct sGameObjectVisualObject* gaovo, struct sGroGeneric** gro)
 {
     tGEOSTATICLOD* lod;
-    BOOL ret;
     tGEOGRO* geo;
 
     gpst_DX_stDD->drawMaskAllowedStuffCurrent = gaovo->objDrawMask & gpst_DX_stDD->drawMaskAllowedStuff;
     lod = (tGEOSTATICLOD*)gaovo->GROGEOOrSomethingElse;
     lod->currDistance = gpst_DX_stDD->currTargetGao->distance;
-    if ((geo = lod->geo[GEO_l_StaticLOD_GetIndex(lod, lod->currDistance)]) == NULL) ret = FALSE;
+    geo = lod->geo[GEO_l_StaticLOD_GetIndex(lod, lod->currDistance)];
 
     *gro = (tGroGeneric*)geo;
-
-    if (geo != NULL)
-        ret = (gpst_DX_stDD->drawMaskAllowedStuffCurrent & 8) ? TRUE : FALSE;
-    return ret;
+    if (!geo)
+        return FALSE;
+    return (gpst_DX_stDD->drawMaskAllowedStuffCurrent & 8) ? TRUE : FALSE;
 }
 
 void GEO_StaticLOD_Init()

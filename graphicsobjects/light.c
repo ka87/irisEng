@@ -34,11 +34,11 @@ tGroGeneric* LIGHT_p_CreateFromBuffer(struct sGroGeneric* gro, char** readptr, s
     if (gaoKey == -1)
         lgt->lightGao = NULL;
     else
-        LOA_MakeFileRef(gaoKey, &lgt->lightGao, OBJ_ul_GameObjectCallback, 1);
+        LOA_MakeFileRef(gaoKey, &lgt->lightGao, (void* (*)(uint32_t))OBJ_ul_GameObjectCallback, 1);
     return (tGroGeneric*)lgt;
 }
 
-struct sGroGeneric* LIGHT_Duplicate(tGroGeneric* a1)
+struct sGroGeneric* LIGHT_Duplicate(tGroGeneric* gro)
 {
     return 0;
 }
@@ -47,7 +47,7 @@ void LIGHT_Free(tGroGeneric* gro)
 {
     if (gro && gro->intf->id == 2 && gro->usageCount <= 0)
     {
-        LOA_DeleteAddress((int)gro);
+        LOA_DeleteAddress(HDL_ul_Handle(gro));
         MEM_Free(gro);
     }
 }
