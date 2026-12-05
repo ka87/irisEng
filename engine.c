@@ -631,7 +631,7 @@ void ENG_GetStatsText(char* Buffer)
 
     MEM_GetHolesStat(&holesNum, &sizeOfHoles);
     sprintf(Buffer,
-        "Engine %u ko -- Textures %u ko -- WH %u ko -- Gran %u ko -- Holes % u -- Size Holes %u ko",
+        "Engine %u ko -- Textures %u ko -- WH %u ko -- Gran %u ko -- Holes %d -- Size Holes %u ko",
         MEM_gst_MemoryInfo.usedMemoryByEngine >> 10,
         MEM_gst_MemoryInfo.usedMemoryByTextures >> 10,
         (unsigned int)((MEM_gst_MemoryInfo.nextFreeMemoryPointer - MEM_gst_MemoryInfo.memoryStartPointer) / 1024),

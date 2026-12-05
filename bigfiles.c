@@ -162,6 +162,12 @@ int BIG_fseekAndRead(FILE* fp, int offset, void** dst, unsigned int size)
     return (int)fread(*dst, 1, size, fp);
 }
 
+/* fread whose count the caller does not look at. */
+static size_t BIG_l_Read(void* dst, size_t size, FILE* fp)
+{
+    return fread(dst, 1, size, fp);
+}
+
 int BIG_fread(char* dstBuf, unsigned int sizeToRead, FILE* fp)
 {
     BIGCompressedBlockStruct block;
@@ -207,7 +213,7 @@ int BIG_fread(char* dstBuf, unsigned int sizeToRead, FILE* fp)
             || (preloaded = gap_FirstPointer[gi_TestBin], (MEM_Word)&preloaded[-cachedSize] <= MEM_gp_MaxBlock)) // ??? TODO FIXME
         {
             BIG_fseek(fp, BIG_gul_ReadPos, 0);
-            fread(BIG_gp_ReadBuffer, 1, 2048, fp);
+            BIG_l_Read(BIG_gp_ReadBuffer, 2048, fp);
             blockSize = *(uint32_t*)BIG_gp_ReadBuffer;
             BIG_si_BinFileSize = blockSize;
         }
@@ -230,7 +236,7 @@ int BIG_fread(char* dstBuf, unsigned int sizeToRead, FILE* fp)
         {
             BIG_fseek(fp, preloadedSize + BIG_gul_ReadPos, 0);
             BIG_gp_CompressedBuffer += preloadedSize;
-            fread(BIG_gp_CompressedBuffer, 1, BIG_si_CompressedSize - preloadedSize, fp);
+            BIG_l_Read(BIG_gp_CompressedBuffer, (size_t)(BIG_si_CompressedSize - preloadedSize), fp);
             BIG_gp_CompressedBuffer -= preloadedSize;
         }
 
@@ -424,7 +430,7 @@ int BIG_SpeedMode_fread(char** currOffset, int size, FILE* fp)
             || (preloaded = gap_FirstPointer[gi_TestBin], (MEM_Word)&preloaded[-cachedSize] <= MEM_gp_MaxBlock)) // ??? TODO
         {
             BIG_fseek(fp, BIG_gul_ReadPos, 0);
-            fread(BIG_gp_ReadBuffer, 1, 2048, fp);
+            BIG_l_Read(BIG_gp_ReadBuffer, 2048, fp);
             blockSize = *(uint32_t*)BIG_gp_ReadBuffer;
         }
         else
@@ -444,7 +450,7 @@ int BIG_SpeedMode_fread(char** currOffset, int size, FILE* fp)
         {
             BIG_fseek(fp, preloadedSize + BIG_gul_ReadPos, 0);
             BIG_gp_CompressedBuffer += preloadedSize;
-            fread(BIG_gp_CompressedBuffer, 1, BIG_si_CompressedSize - preloadedSize, fp);
+            BIG_l_Read(BIG_gp_CompressedBuffer, (size_t)(BIG_si_CompressedSize - preloadedSize), fp);
             BIG_gp_CompressedBuffer -= preloadedSize;
         }
 

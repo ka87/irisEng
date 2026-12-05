@@ -1171,7 +1171,12 @@ static int pcINO_l_TakeNextState()
 static int pcINO_l_SavRead(int nextState)
 {
     if (INO_gst_SavFileDesc.fp)
-        fread(INO_gst_SavFileDesc.saveBuffer, 1u, INO_gst_SavFileDesc.size, INO_gst_SavFileDesc.fp);
+    {
+        size_t got = fread(INO_gst_SavFileDesc.saveBuffer, 1u,
+                           INO_gst_SavFileDesc.size,
+                           INO_gst_SavFileDesc.fp);
+        (void)got;
+    }
     return nextState;
 }
 

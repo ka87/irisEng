@@ -111,7 +111,13 @@ static void SIDE_ReadInterpretList(void)
     char  line[256];
     FILE* fh;
 
-    snprintf(path, sizeof(path), "%sinterpret.txt", SIDE_gs_Dir);
+    if (snprintf(path, sizeof(path), "%sinterpret.txt", SIDE_gs_Dir)
+            >= (int)sizeof(path))
+    {
+        DBG_OutputDebugString("SIDE: path too long: %sinterpret.txt\n",
+                              SIDE_gs_Dir);
+        return;
+    }
     fh = fopen(path, "r");
     if (!fh)
         return;
