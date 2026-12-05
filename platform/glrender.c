@@ -2367,12 +2367,7 @@ void GL_TextureInit(int textureID, int flags, char mode)
      * not established, so nothing else should be derived from it --
      * see the note in retail/notes/engine-gaps.md for what else was
      * reasoned from the flip and is now suspect. */
-    /* The gl_cull tweak overrides all of this: 1 turns culling off
-       altogether and 2 reverses the facing. It is what found the
-       mapping above, and it is kept because the mapping is measured on
-       one card rather than derived -- so a card that disagrees wants
-       it to hand rather than a rebuild. */
-    if (st.cull == RST_CULL_NONE || tweak_gl_cull == 1)
+    if (st.cull == RST_CULL_NONE)
     {
         GLFN_glDisable(GL_CULL_FACE);
         gl_cullOn = 0;
@@ -2381,10 +2376,7 @@ void GL_TextureInit(int textureID, int flags, char mode)
     {
         GLFN_glEnable(GL_CULL_FACE);
         GLFN_glCullFace(GL_BACK);
-        if (tweak_gl_cull == 2)
-            gl_frontFace = st.cull == RST_CULL_CW ? GL_CW : GL_CCW;
-        else
-            gl_frontFace = st.cull == RST_CULL_CW ? GL_CCW : GL_CW;
+        gl_frontFace = st.cull == RST_CULL_CW ? GL_CCW : GL_CW;
         GLFN_glFrontFace(gl_frontFace);
         gl_cullOn = 1;
     }
@@ -5568,7 +5560,7 @@ void GL_DrawWater(struct sWaterParamsGlobalStruct* water)
     if (gl_waterSampler >= 0)
         GLFN_glUniform1i(gl_waterSampler, 0);
     if (gl_waterFlipV >= 0)
-        GLFN_glUniform1i(gl_waterFlipV, tweak_gl_water_flip ? 1 : 0);
+        GLFN_glUniform1i(gl_waterFlipV, 0);
 
     /* Fogged, as that renderer turns fog on for this draw by hand. */
     if (gl_waterFogCurve >= 0)

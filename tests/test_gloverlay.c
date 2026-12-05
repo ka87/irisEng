@@ -1062,11 +1062,6 @@ int   tweak_ae_nobands = 0;
 /* The two switches that turn the whole after-effects chain off.
    Both start off, as the game does. */
 int   tweak_ae_no = 0;
-/* The culling override, at the nought that leaves the renderer's own
-   mapping in force -- which is what every case here is written
-   against. */
-int   tweak_gl_cull = 0;
-
 /* ---- the water's engine side ----
  *
  * The simulation lives in water.c, which would bring the engine with
@@ -1103,10 +1098,6 @@ void WTR_WaterBlurNormal(Vec3* normals, int rowLength, int rowCount)
     (void)rowLength;
     (void)rowCount;
 }
-
-/* The water's own flip override, at the nought that leaves the
-   renderer's choice in force. */
-int   tweak_gl_water_flip = 0;
 
 /* The engine's answer about a bounding volume's kind, which the
    water's size test asks before choosing which number to read. It is a
@@ -1212,7 +1203,6 @@ static void reset(void)
     GL_l_ForgetAe();
     GL_l_ForgetWater();
     pst_GlobalsWaterParams = NULL;
-    tweak_gl_water_flip = 0;
     tweak_water_clip = 0;
     tweak_water_off = 0.0f;
     tweak_water_min_bv = 0.0f;
@@ -3938,62 +3928,6 @@ static int wg_i_CallAt(const char* name, int nth)
     return -1;
 }
 
-static void caseGeometryCullingTweak(void)
-{
-    printf("-- the culling override, which is what found the mapping\n");
-
-    /* 1 turns culling off whatever the engine asked for. */
-    reset();
-    wg_callLen = 0;
-    gl_dd.drawMaskAllowedStuffCurrent = 0x10 | 0x800;
-    tweak_gl_cull = 1;
-    GL_TextureInit(-1, 0, 0);
-    okEq(WG_i_Count("glFrontFace"), 0, "with the override at one, no"
-                                       " winding is chosen");
-    {
-        int i;
-        int off = 0;
-
-        for (i = 0; i < wg_callLen; i++)
-            if (strcmp(wg_calls[i].name, "glDisable") == 0
-                && wg_calls[i].arg[0] == GL_CULL_FACE)
-                off = 1;
-        ok(off, "and culling is switched off");
-    }
-
-    /* 2 keeps culling on with the facing the other way round -- which
-       is the wrong answer now, and was the right one before the
-       mapping was measured. Both settings are checked so that the
-       override cannot quietly stop overriding. */
-    reset();
-    wg_callLen = 0;
-    gl_dd.drawMaskAllowedStuffCurrent = 0x10 | 0x800;
-    tweak_gl_cull = 2;
-    GL_TextureInit(-1, 0, 0);
-    okEq(WG_l_Arg("glFrontFace", 0, 0), GL_CCW,
-         "with the override at two, the engine's counter-clockwise"
-         " reverses");
-    reset();
-    wg_callLen = 0;
-    gl_dd.drawMaskAllowedStuffCurrent = 0x10 | 0x800 | 0x2000;
-    tweak_gl_cull = 2;
-    GL_TextureInit(-1, 0, 0);
-    okEq(WG_l_Arg("glFrontFace", 0, 0), GL_CW,
-         "and its clockwise reverses the other way");
-
-    /* And nought leaves the measured mapping alone, which every other
-       case in this file depends on. */
-    reset();
-    wg_callLen = 0;
-    gl_dd.drawMaskAllowedStuffCurrent = 0x10 | 0x800;
-    tweak_gl_cull = 0;
-    GL_TextureInit(-1, 0, 0);
-    okEq(WG_l_Arg("glFrontFace", 0, 0), GL_CW,
-         "and nought leaves the measured mapping in force");
-
-    tweak_gl_cull = 0;
-}
-
 static void caseAeDepthBlurChain(void)
 {
     tDpb_BlurPass passes[DPB_BLUR_PASSES];
@@ -4426,7 +4360,6 @@ static void caseAeColorChain(void)
     PC_AE_MASTER = 0;
     brightnessParam = 0.5f;
     colorBalanceParam1 = 0.5f;
-    tweak_gl_cull = 0;
     motionBlurFactor = 0.0f;
     remenanceFactor = 0.0f;
     zoomSmoothFactor = 0.0f;
@@ -7027,12 +6960,7 @@ static void caseWaterUniforms(void)
                       " folded into it");
     }
 
-    /* The flip, at nought by default and moved by the tweak. It is a
-       tweak rather than a constant because the answer is a
-       measurement: the one time a flip here was derived from the two
-       APIs' conventions instead, it came out backwards and two
-       harnesses agreed with it. */
-    tweak_gl_water_flip = 1;
+    /* Nothing asks the program to turn the sampling over. */
     wg_callLen = 0;
     GL_DrawWater(&wg_water);
     {
@@ -7043,20 +6971,7 @@ static void caseWaterUniforms(void)
             if (strcmp(wg_calls[i].name, "glUniform1i") == 0
                 && wg_calls[i].arg[1] == 1)
                 sawOne = 1;
-        ok(sawOne, "the console's flip reaches the program");
-    }
-    tweak_gl_water_flip = 0;
-    wg_callLen = 0;
-    GL_DrawWater(&wg_water);
-    {
-        int i;
-        int sawOne = 0;
-
-        for (i = 0; i < wg_callLen; i++)
-            if (strcmp(wg_calls[i].name, "glUniform1i") == 0
-                && wg_calls[i].arg[1] == 1)
-                sawOne = 1;
-        ok(!sawOne, "and with it back at nought, nothing asks for a flip");
+        ok(!sawOne, "nothing asks for a flip");
     }
 }
 
@@ -7735,7 +7650,6 @@ int main(void)
     caseGeometry();
     caseGeometryNormals();
     caseGeometryCulling();
-    caseGeometryCullingTweak();
     caseWaterRefusals();
     caseWaterClear();
     caseWaterStrip();
