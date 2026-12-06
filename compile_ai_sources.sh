@@ -6,6 +6,10 @@
 #   ./compile_ai_sources.sh 5E0063B4 ...    only these keys
 #   ./compile_ai_sources.sh --verify        also check each .ofc's hash
 #
+# Logs (same folder as this script, overwritten each run):
+#   compile_ai_sources.log      every compiler stdout/stderr
+#   compile_ai_failures.log     only failed compiles, with the reason
+#
 # The sources live in data/bge_ai_sourcecode_full: a .fct per behaviour,
 # a .var per variable table, the key table, and behaviours.txt saying
 # which model each behaviour's names resolve against.
@@ -15,8 +19,7 @@
 # the .ova stay in the build directory, since nothing is replacing a
 # variable table by default. Move one in by hand to do that.
 #
-# It is a process per file and there are 12,537 of them, so this takes a
-# while. The progress line says where it is.
+# The compiler is started once (irisEngAiCompiler batch).
 
 set -u
 
@@ -24,13 +27,15 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 SRC="$HERE/data/bge_ai_sourcecode_full"
 BUILD="$HERE/build-ai"
 DEST="$HERE/data"
+LOG="$HERE/compile_ai_sources.log"
+FAILLOG="$HERE/compile_ai_failures.log"
 VERIFY=0
 ONLY=""
 
 for arg in "$@"; do
     case "$arg" in
         --verify) VERIFY=1 ;;
-        --help|-h) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --help|-h) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) echo "unknown option: $arg" >&2; exit 2 ;;
         *) ONLY="$ONLY $arg" ;;
     esac
@@ -71,42 +76,34 @@ IRISENG_AI_VARS="$SRC/var"
 IRISENG_AI_KEYS="$SRC/keys.tsv"
 export IRISENG_AI_VARS IRISENG_AI_KEYS
 
-# ---------------------------------------------------------------- vars
+now() { date '+%Y-%m-%d %H:%M:%S'; }
 
-if [ -z "$ONLY" ]; then
-    total=$(ls "$SRC/var" | wc -l | tr -d ' ')
-    echo "compiling $total variable tables"
-    n=0; bad=0
-    for f in "$SRC/var"/*.var; do
-        key=$(basename "$f" .var)
-        key=${key#0x}
-        if ! "$AIC" var "$f" "$BUILD/ova/$key.ova" >/dev/null 2>&1; then
-            bad=$((bad + 1))
-            printf '%b  FAILED %s\n' "$CR" "$key"
-        fi
-        n=$((n + 1))
-        if [ $((n % 100)) -eq 0 ] || [ "$n" -eq "$total" ]; then
-            printf '%b  %d/%d  (%d%%)  %d failed%s' "$CR" \
-                "$n" "$total" $((n * 100 / total)) "$bad" "$NL"
-        fi
-    done
-    [ -n "$CR" ] && printf '\n'
-    VARS_BAD=$bad
-else
-    echo "only the named keys, so the variable tables are left alone"
-    VARS_BAD=0
-fi
+{
+    echo "compile_ai_sources log"
+    echo "started $(now)"
+    echo "HERE=$HERE"
+    echo "compiler=$AIC"
+    echo "SRC=$SRC"
+    echo "BUILD=$BUILD"
+    echo "DEST=$DEST"
+    echo "VERIFY=$VERIFY"
+    echo "ONLY=$ONLY"
+    echo
+    echo "FAST PATH: irisEngAiCompiler batch (one process, many files)"
+    echo
+} > "$LOG"
 
-# ----------------------------------------------------------- behaviours
+{
+    echo "compile_ai_sources failures"
+    echo "started $(now)"
+    echo "compiler=$AIC"
+    echo
+} > "$FAILLOG"
 
-# One `func` invocation per behaviour, with the model and the reference
-# map that behaviour needs. behaviours.txt is that table, one row per
-# behaviour and four `;`-separated fields:
-#
-#   KEY;source.fct;sha256;--model 0x… --ref 0x…=0x… …
-#
-# It is written with CRLF so the .bat can read it too, so the carriage
-# returns come off once here rather than once per row.
+echo "Logs will be written to:"
+echo "  $LOG"
+echo "  $FAILLOG"
+
 PLAN="$BUILD/plan.txt"
 if [ -n "$ONLY" ]; then
     # A key that names nothing is a typo, and compiling the rest without
@@ -122,6 +119,8 @@ if [ -n "$ONLY" ]; then
             printf '%s\n' "$row" >> "$PLAN"
         else
             echo "no behaviour with key $bare" >&2
+            echo "[$(now)] no behaviour with key $bare" >> "$LOG"
+            echo "[$(now)] no behaviour with key $bare" >> "$FAILLOG"
         fi
     done
 else
@@ -131,36 +130,21 @@ fi
 total=$(wc -l < "$PLAN" | tr -d ' ')
 if [ "$total" -eq 0 ]; then
     echo "no behaviours selected" >&2
+    echo "[$(now)] no behaviours selected" >> "$LOG"
     exit 1
 fi
 
-[ "$total" -eq 1 ] && echo "compiling 1 behaviour" \
-                   || echo "compiling $total behaviours"
 : > "$BUILD/built.txt"
-n=0; bad=0; wrong=0
-while IFS=';' read -r key src sha args; do
-    # shellcheck disable=SC2086
-    if "$AIC" func "$SRC/fct/$src" "$BUILD/ofc/$key.ofc" $args \
-            >/dev/null 2>&1; then
-        echo "$key" >> "$BUILD/built.txt"
-        if [ "$VERIFY" -eq 1 ]; then
-            got=$(sha256sum "$BUILD/ofc/$key.ofc" 2>/dev/null | cut -d' ' -f1)
-            if [ "$got" != "$sha" ]; then
-                wrong=$((wrong + 1))
-                printf '%b  HASH  %s\n' "$CR" "$key"
-            fi
-        fi
-    else
-        bad=$((bad + 1))
-        printf '%b  FAILED %s  (%s)\n' "$CR" "$key" "$src"
-    fi
-    n=$((n + 1))
-    if [ $((n % 100)) -eq 0 ] || [ "$n" -eq "$total" ]; then
-        printf '%b  %d/%d  (%d%%)  %d failed%s' "$CR" \
-            "$n" "$total" $((n * 100 / total)) "$bad" "$NL"
-    fi
-done < "$PLAN"
-[ -n "$CR" ] && printf '\n'
+SKIPVARS=""
+[ -n "$ONLY" ] && SKIPVARS="--skip-vars"
+VERIFYARG=""
+[ "$VERIFY" -eq 1 ] && VERIFYARG="--verify"
+echo "[$(now)] irisEngAiCompiler batch  $total behaviour(s)" >> "$LOG"
+"$AIC" batch --vars "$SRC/var" --keys "$SRC/keys.tsv" \
+    --var-out "$BUILD/ova" --fct-dir "$SRC/fct" --ofc-out "$BUILD/ofc" \
+    --plan "$PLAN" --log "$LOG" --fail-log "$FAILLOG" \
+    --built-list "$BUILD/built.txt" --progress 100 $SKIPVARS $VERIFYARG
+BATCHRC=$?
 
 # ------------------------------------------------- only the .ofc go out
 
@@ -173,16 +157,14 @@ while read -r key; do
 done < "$BUILD/built.txt"
 
 echo
-if [ -z "$ONLY" ]; then
-    echo "variable tables : $(ls "$BUILD/ova" 2>/dev/null | wc -l | tr -d ' ') built, $VARS_BAD failed (kept in build-ai/ova)"
-fi
-echo "behaviours      : $((total - bad)) built, $bad failed"
-[ "$VERIFY" -eq 1 ] && echo "hash mismatches : $wrong"
 echo "copied to data/ : $copied .ofc"
+echo "logs            : $LOG"
+echo "failures        : $FAILLOG"
 echo
 echo "data/ is where the engine looks for a key's file instead of the big"
 echo "file, so those behaviours now run from these sources. Delete them"
 echo "from data/ to go back to the archive's own."
 
-[ "$bad" -gt 0 ] || [ "$VARS_BAD" -gt 0 ] || [ "$wrong" -gt 0 ] && exit 1
+echo "[$(now)] done copied=$copied batch_rc=$BATCHRC" >> "$LOG"
+[ "$BATCHRC" -ne 0 ] && exit 1
 exit 0
