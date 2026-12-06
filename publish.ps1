@@ -25,6 +25,7 @@
 #   data\shaders                the OpenGL renderer's shaders
 #   data\fonts                  the overlay's fonts, and their licence
 #   tools\irisEngAiCompiler.exe the AI script and variable compilers
+#   irisEng.pdb                 the symbols a minidump needs
 #   LICENSE                     the engine's own licence
 #   licenses\                    one file per vendored library
 #   data\bge_ai_sourcecode_full  the AI sources, in source form
@@ -213,6 +214,16 @@ New-Item -ItemType Directory -Force -Path (Join-Path $out 'tools') | Out-Null
 
 Copy-Item $exe.FullName $out -Force
 Copy-Item (Join-Path $root 'engine.ini') $out -Force
+
+# The .pdb beside it, so a minidump sent in by a player can be read.
+# Without it a dump opens on addresses and nothing else.
+$pdb = [IO.Path]::ChangeExtension($exe.FullName, '.pdb')
+if (Test-Path $pdb) {
+    Copy-Item $pdb $out -Force
+    Write-Host ("   irisEng.pdb:  {0:N1} MB" -f ((Get-Item $pdb).Length / 1MB))
+} else {
+    Write-Warning 'no irisEng.pdb beside the build, so none was published'
+}
 
 # Everything the game loads at run time is beside the executable the
 # build just made: SDL3.dll from the referenced project, the ffmpeg DLLs
