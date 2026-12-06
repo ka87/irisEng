@@ -15,6 +15,7 @@ public static class Program
         + "\n"
         + "  irisEngAiCompiler var  <in.var> <out.ova>\n"
         + "  irisEngAiCompiler func <in.fct> <out.ofc> [options]\n"
+        + "  irisEngAiCompiler batch [options]\n"
         + "\n"
         + "options for func:\n"
         + "  --model <key>        the model whose variable table this\n"
@@ -25,6 +26,12 @@ public static class Program
         + "                       (IRISENG_AI_VARS)\n"
         + "  --keys <file>        a table whose first column lists the\n"
         + "                       behaviour keys (IRISENG_AI_KEYS)\n"
+        + "\n"
+        + "batch compiles many files in one process (the fast path):\n"
+        + "  --vars <dir> --var-out <dir> --fct-dir <dir> --ofc-out <dir>\n"
+        + "  --plan <behaviours.txt> --keys <file>\n"
+        + "  --skip-vars --verify --log <file> --fail-log <file>\n"
+        + "  --built-list <file> --progress <n>\n"
         + "\n"
         + "A key is eight hex digits, with or without a 0x prefix.\n";
 
@@ -44,6 +51,8 @@ public static class Program
                     return Var(args);
                 case "func":
                     return Func(args);
+                case "batch":
+                    return Batch.Run(args);
                 default:
                     Console.Error.WriteLine(
                         "irisEngAiCompiler: unknown command '{0}'", args[0]);

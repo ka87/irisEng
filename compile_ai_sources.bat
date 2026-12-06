@@ -6,6 +6,10 @@ rem   compile_ai_sources.bat                 everything
 rem   compile_ai_sources.bat 5E0063B4 ...    only these keys
 rem   compile_ai_sources.bat --verify        also check each .ofc's hash
 rem
+rem Logs (same folder as this script, overwritten each run):
+rem   compile_ai_sources.log      every compiler stdout/stderr
+rem   compile_ai_failures.log     only failed compiles, with the reason
+rem
 rem The sources live in data\bge_ai_sourcecode_full: a .fct per
 rem behaviour, a .var per variable table, the key table, and
 rem behaviours.txt saying which model each behaviour's names resolve
@@ -17,8 +21,8 @@ rem file; the .ova stay in the build directory, since nothing is
 rem replacing a variable table by default. Move one in by hand to do
 rem that.
 rem
-rem It is a process per file and there are 12,537 of them, so this takes
-rem a while. The progress line says where it is.
+rem The compiler is started once (irisEngAiCompiler batch). A process
+rem per file is the old, slow path.
 
 setlocal enabledelayedexpansion
 
@@ -27,6 +31,9 @@ if "%HERE:~-1%"=="\" set "HERE=%HERE:~0,-1%"
 set "SRC=%HERE%\data\bge_ai_sourcecode_full"
 set "BUILD=%HERE%\build-ai"
 set "DEST=%HERE%\data"
+set "LOG=%HERE%\compile_ai_sources.log"
+set "FAILLOG=%HERE%\compile_ai_failures.log"
+set "LASTLOG=%HERE%\compile_ai_last.txt"
 set "VERIFY=0"
 set "ONLY="
 
@@ -88,50 +95,12 @@ if not exist "%BUILD%\ova" mkdir "%BUILD%\ova"
 if not exist "%BUILD%\ofc" mkdir "%BUILD%\ofc"
 if not exist "%DEST%" mkdir "%DEST%"
 
+call :log_begin
+
 set "IRISENG_AI_VARS=%SRC%\var"
 set "IRISENG_AI_KEYS=%SRC%\keys.tsv"
 
-rem ------------------------------------------------------------- vars
-
-set "VARSBAD=0"
-set "VARSBUILT=0"
-if defined ONLY (
-    echo only the named keys, so the variable tables are left alone
-    goto behaviours
-)
-
-set /a total=0
-for %%f in ("%SRC%\var\*.var") do set /a total+=1
-echo compiling !total! variable tables
-set /a n=0
-for %%f in ("%SRC%\var\*.var") do (
-    set "key=%%~nf"
-    if /i "!key:~0,2!"=="0x" set "key=!key:~2!"
-    "%AIC%" var "%%f" "%BUILD%\ova\!key!.ova" >nul 2>&1
-    if errorlevel 1 (
-        set /a VARSBAD+=1
-        echo   FAILED !key!
-    ) else (
-        set /a VARSBUILT+=1
-    )
-    set /a n+=1
-    set /a "tick=!n! %% 100"
-    if !tick!==0 (
-        set /a "pct=!n! * 100 / !total!"
-        echo   !n!/!total!  ^(!pct!%%^)  !VARSBAD! failed
-    )
-)
-echo   !n!/!total!  ^(100%%^)  !VARSBAD! failed
-
-rem ------------------------------------------------------ behaviours
-:behaviours
-
-rem One `func` invocation per behaviour, with the model and the
-rem reference map that behaviour needs. behaviours.txt is that table,
-rem one row per behaviour and four `;`-separated fields:
-rem
-rem   KEY;source.fct;sha256;--model 0x... --ref 0x...=0x... ...
-rem
+rem behaviours.txt: KEY;source.fct;sha256;--model ... --ref ...
 set "PLAN=%BUILD%\plan.txt"
 if exist "%PLAN%" del "%PLAN%"
 
@@ -148,6 +117,8 @@ if defined ONLY (
             set "found=1"
         )
         if not defined found echo no behaviour with key !want! 1>&2
+        if not defined found echo [%DATE% %TIME%] no behaviour with key !want!>>"%LOG%"
+        if not defined found echo [%DATE% %TIME%] no behaviour with key !want!>>"%FAILLOG%"
     )
 ) else (
     copy /y "%SRC%\behaviours.txt" "%PLAN%" >nul
@@ -155,38 +126,25 @@ if defined ONLY (
 
 if not exist "%PLAN%" (
     echo no behaviours selected 1>&2
+    echo [%DATE% %TIME%] no behaviours selected>>"%LOG%"
     exit /b 1
 )
 set /a total=0
 for /f "usebackq delims=" %%r in ("%PLAN%") do set /a total+=1
 if !total!==0 (
     echo no behaviours selected 1>&2
+    echo [%DATE% %TIME%] no behaviours selected>>"%LOG%"
     exit /b 1
 )
-if !total!==1 (echo compiling 1 behaviour) else (echo compiling !total! behaviours)
-
 set "BUILTLIST=%BUILD%\built.txt"
 if exist "%BUILTLIST%" del "%BUILTLIST%"
-set /a n=0
-set /a bad=0
-set /a wrong=0
-for /f "usebackq tokens=1,2,3,* delims=;" %%a in ("%PLAN%") do (
-    "%AIC%" func "%SRC%\fct\%%b" "%BUILD%\ofc\%%a.ofc" %%d >nul 2>&1
-    if errorlevel 1 (
-        set /a bad+=1
-        echo   FAILED %%a  ^(%%b^)
-    ) else (
-        echo %%a>>"%BUILTLIST%"
-        if "!VERIFY!"=="1" call :checkhash "%BUILD%\ofc\%%a.ofc" "%%c" "%%a"
-    )
-    set /a n+=1
-    set /a "tick=!n! %% 100"
-    if !tick!==0 (
-        set /a "pct=!n! * 100 / !total!"
-        echo   !n!/!total!  ^(!pct!%%^)  !bad! failed
-    )
-)
-echo   !n!/!total!  ^(100%%^)  !bad! failed
+set "SKIPVARS="
+if defined ONLY set "SKIPVARS=--skip-vars"
+set "VERIFYARG="
+if "!VERIFY!"=="1" set "VERIFYARG=--verify"
+>>"%LOG%" echo [%DATE% %TIME%] irisEngAiCompiler batch  !total! behaviour(s)
+"%AIC%" batch --vars "%SRC%\var" --keys "%SRC%\keys.tsv" --var-out "%BUILD%\ova" --fct-dir "%SRC%\fct" --ofc-out "%BUILD%\ofc" --plan "%PLAN%" --log "%LOG%" --fail-log "%FAILLOG%" --built-list "%BUILTLIST%" --progress 100 !SKIPVARS! !VERIFYARG!
+set "BATCHRC=!errorlevel!"
 
 rem --------------------------------------------- only the .ofc go out
 
@@ -203,19 +161,42 @@ if exist "%BUILTLIST%" (
 )
 
 echo.
-if not defined ONLY echo variable tables : !VARSBUILT! built, !VARSBAD! failed ^(kept in build-ai\ova^)
-set /a ok=!total!-!bad!
-echo behaviours      : !ok! built, !bad! failed
-if "!VERIFY!"=="1" echo hash mismatches : !wrong!
 echo copied to data\ : !copied! .ofc
+echo logs            : %LOG%
+echo failures        : %FAILLOG%
 echo.
 echo data\ is where the engine looks for a key's file instead of the big
 echo file, so those behaviours now run from these sources. Delete them
 echo from data\ to go back to the archive's own.
 
-if not !bad!==0 exit /b 1
-if not !VARSBAD!==0 exit /b 1
-if not !wrong!==0 exit /b 1
+>>"%LOG%" echo.
+>>"%LOG%" echo [%DATE% %TIME%] done copied=!copied! batch_rc=!BATCHRC!
+if exist "%LASTLOG%" del "%LASTLOG%"
+if not "!BATCHRC!"=="0" exit /b 1
+exit /b 0
+
+:log_begin
+rem Put >>file first. echo TEXT0>>file is parsed as redirect of handle 0.
+> "%LOG%" echo compile_ai_sources log
+>>"%LOG%" echo started %DATE% %TIME%
+>>"%LOG%" echo HERE=%HERE%
+>>"%LOG%" echo compiler=%AIC%
+>>"%LOG%" echo SRC=%SRC%
+>>"%LOG%" echo BUILD=%BUILD%
+>>"%LOG%" echo DEST=%DEST%
+>>"%LOG%" echo VERIFY=%VERIFY%
+>>"%LOG%" echo ONLY=%ONLY%
+>>"%LOG%" echo.
+>>"%LOG%" echo FAST PATH: irisEngAiCompiler batch  (one process, many files)
+>>"%LOG%" echo OK/FAIL lines and compiler errors are appended below.
+>>"%LOG%" echo.
+> "%FAILLOG%" echo compile_ai_sources failures
+>>"%FAILLOG%" echo started %DATE% %TIME%
+>>"%FAILLOG%" echo compiler=%AIC%
+>>"%FAILLOG%" echo.
+echo Logs will be written to:
+echo   %LOG%
+echo   %FAILLOG%
 exit /b 0
 
 rem certutil rather than a hash tool that may not be there; its second
@@ -230,11 +211,13 @@ set "got=%got: =%"
 if /i not "%got%"=="%want%" (
     set /a wrong+=1
     echo   HASH  %~3
+    >>"%LOG%" echo [%DATE% %TIME%] HASH mismatch %~3 want=%want% got=%got%
+    >>"%FAILLOG%" echo [%DATE% %TIME%] HASH mismatch %~3 want=%want% got=%got%
 )
 exit /b 0
 
 :showhelp
 for /f "tokens=1,* delims=:" %%a in ('findstr /n "^rem" "%~f0"') do (
-    if %%a leq 21 echo %%b
+    if %%a leq 27 echo %%b
 )
 exit /b 0
