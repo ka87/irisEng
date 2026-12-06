@@ -33,7 +33,6 @@ set "BUILD=%HERE%\build-ai"
 set "DEST=%HERE%\data"
 set "LOG=%HERE%\compile_ai_sources.log"
 set "FAILLOG=%HERE%\compile_ai_failures.log"
-set "LASTLOG=%HERE%\compile_ai_last.txt"
 set "VERIFY=0"
 set "ONLY="
 
@@ -171,7 +170,6 @@ echo from data\ to go back to the archive's own.
 
 >>"%LOG%" echo.
 >>"%LOG%" echo [%DATE% %TIME%] done copied=!copied! batch_rc=!BATCHRC!
-if exist "%LASTLOG%" del "%LASTLOG%"
 if not "!BATCHRC!"=="0" exit /b 1
 exit /b 0
 
@@ -197,23 +195,6 @@ rem Put >>file first. echo TEXT0>>file is parsed as redirect of handle 0.
 echo Logs will be written to:
 echo   %LOG%
 echo   %FAILLOG%
-exit /b 0
-
-rem certutil rather than a hash tool that may not be there; its second
-rem line is the digest, with spaces in older builds.
-:checkhash
-set "want=%~2"
-set "got="
-for /f "skip=1 delims=" %%h in ('certutil -hashfile "%~1" SHA256 2^>nul') do (
-    if not defined got set "got=%%h"
-)
-set "got=%got: =%"
-if /i not "%got%"=="%want%" (
-    set /a wrong+=1
-    echo   HASH  %~3
-    >>"%LOG%" echo [%DATE% %TIME%] HASH mismatch %~3 want=%want% got=%got%
-    >>"%FAILLOG%" echo [%DATE% %TIME%] HASH mismatch %~3 want=%want% got=%got%
-)
 exit /b 0
 
 :showhelp

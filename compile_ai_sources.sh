@@ -35,7 +35,7 @@ ONLY=""
 for arg in "$@"; do
     case "$arg" in
         --verify) VERIFY=1 ;;
-        --help|-h) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --help|-h) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) echo "unknown option: $arg" >&2; exit 2 ;;
         *) ONLY="$ONLY $arg" ;;
     esac
@@ -65,12 +65,6 @@ fi
 [ -d "$SRC/fct" ] || { echo "no sources at $SRC" >&2; exit 1; }
 
 mkdir -p "$BUILD/ova" "$BUILD/ofc" "$DEST" || exit 1
-
-# One rewriting line on a terminal; a fresh line per tick when the
-# output is a file, because a carriage return turns a redirected log
-# into a single ten-kilobyte line.
-if [ -t 1 ]; then NL=''; CR='\r'; else NL='
-'; CR=''; fi
 
 IRISENG_AI_VARS="$SRC/var"
 IRISENG_AI_KEYS="$SRC/keys.tsv"
