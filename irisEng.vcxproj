@@ -413,6 +413,7 @@ if exist "$(VCToolsInstallDir)bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" 
     <ClCompile Include="cinebands.c" />
     <ClCompile Include="aftereffects\aecolor.c" />
     <ClCompile Include="aftereffects\aeframe.c" />
+    <ClCompile Include="crashdump.c" />
     <ClCompile Include="datapath.c" />
     <ClCompile Include="fileio.c" />
     <ClCompile Include="debugkeys.c" />
@@ -852,6 +853,7 @@ if exist "$(VCToolsInstallDir)bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" 
     <ClInclude Include="cinebands.h" />
     <ClInclude Include="aftereffects\aecolor.h" />
     <ClInclude Include="aftereffects\aeframe.h" />
+    <ClInclude Include="crashdump.h" />
     <ClInclude Include="datapath.h" />
     <ClInclude Include="fileio.h" />
     <ClInclude Include="debugkeys.h" />

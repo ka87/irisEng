@@ -568,9 +568,16 @@ endif()
 # the generated code, only what is kept beside it.
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(irisEng PRIVATE -g -fno-omit-frame-pointer)
+    # backtrace_symbols_fd reads the *dynamic* symbol table, so without
+    # this the crash handler prints `irisEng(+0x1765)` and nothing else.
+    # The addresses still resolve against irisEng.debug either way; this
+    # is what puts a function name next to them in the file itself.
+    target_link_options(irisEng PRIVATE -rdynamic)
 elseif(MSVC)
     target_compile_options(irisEng PRIVATE /Zi)
     target_link_options(irisEng PRIVATE /DEBUG)
+    # MiniDumpWriteDump, for the handler in crashdump.c.
+    target_link_libraries(irisEng PRIVATE dbghelp)
 endif()
 
 # No type-based alias analysis. The engine reads floats as ints and

@@ -20,6 +20,7 @@
 #   data/shaders            the OpenGL renderer's shaders
 #   data/fonts              the overlay's fonts, and their licence
 #   tools/irisEngAiCompiler the AI script and variable compilers
+#   irisEng.pdb / irisEng.debug  the symbols a crash dump needs
 #   LICENSE                 the engine's own licence
 #   licenses/               one file per vendored library
 #   data/bge_ai_sourcecode_full  the AI sources, in source form
@@ -215,6 +216,32 @@ mkdir -p "$OUT/data/shaders" "$OUT/data/fonts" "$OUT/tools"
 
 cp "$GAME" "$OUT/"
 cp engine.ini "$OUT/"
+
+# The debug information, so a crash dump from a player's machine can be
+# read. On Windows that is the .pdb the linker already wrote. On Linux
+# the symbols are inside the binary, so they are split out into
+# irisEng.debug and the binary is given a debuglink to it: gdb and
+# `coredumpctl debug` then find it on their own as long as the two stay
+# in the same folder.
+if [ "$PLATFORM" = windows ]; then
+    PDB=${GAME%.exe}.pdb
+    if [ -f "$PDB" ]; then
+        cp "$PDB" "$OUT/"
+        echo "   irisEng.pdb:  $(du -h "$PDB" | cut -f1)"
+    else
+        echo "   no .pdb beside the build, so none was published" >&2
+    fi
+elif command -v objcopy >/dev/null 2>&1; then
+    objcopy --only-keep-debug "$GAME" "$OUT/irisEng.debug"
+    # Only the DWARF comes out. The symbol table stays, because that is
+    # what backtrace_symbols_fd prints in the crash file itself.
+    objcopy --strip-debug "$OUT/irisEng"
+    (cd "$OUT" && objcopy --add-gnu-debuglink=irisEng.debug irisEng)
+    chmod 644 "$OUT/irisEng.debug"
+    echo "   irisEng.debug: $(du -h "$OUT/irisEng.debug" | cut -f1)"
+else
+    echo "   no objcopy, so the binary ships unsplit with its symbols" >&2
+fi
 
 # The shaders and the fonts, and nothing that only explains them: the
 # READMEs beside them are for whoever is working on the engine. The

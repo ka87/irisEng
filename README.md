@@ -59,6 +59,10 @@ Is `jade.spe` present?
 **The game crashes at some point while playing.**
 This is still beta, so crashes can happen at any time. Please open an issue on GitHub
 and attach `debug.log` — see [File locations](#file-locations) for where to find it.
+Attach the crash files written beside it too: `crash_<date>_<time>.dmp` and `.what` on
+Windows, `crash_<date>_<time>.txt` on Linux. They are what makes a crash readable
+rather than guessable, and `irisEng.pdb` / `irisEng.debug` in the release is what they
+resolve against.
 
 **I found a game-breaking bug, or a small divergence from the original game.**
 Please file a bug report for that as well.

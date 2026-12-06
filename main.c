@@ -10,6 +10,7 @@
 #include "settings.h"
 #include "font.h"
 #include "loading.h"
+#include "crashdump.h"
 #include "dbg.h"
 #include "platform.h"
 #include "profiler.h"
@@ -93,6 +94,11 @@ static int MAI_l_i_Run(const char* commandLine)
 	/* First thing into the log, so a run can be told from the one
 	   before it and the version is never a question. */
 	DBG_LogBanner();
+
+	/* And straight after it, so that everything below is covered.
+	   This only needs the user directory, which the banner has just
+	   used, so there is nothing to wait for. */
+	CRD_InitModule();
 
 	ENG_InitApplication();
 
