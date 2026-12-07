@@ -38,6 +38,8 @@ pcINO_InputHandlerCase2 pcINO_InputHandlerCase4 pcINO_InputHandlerCase8 \
 pcINO_InputHandlerCase32 pcINO_InputHandlerHoverCraft pcINO_InputHandlerCase100 \
 pcINO_InputHandlerCase101 DINPUT_GetProperty DINPUT_InitVariables \
 pcINO_getKeyNames pcINO_getKeyNamesForEverything \
+pcINO_getPadNamesForEverything pcINO_RefreshButtonNames \
+pcINO_b_PadIsActiveSource \
 pcINO_GetFourKeyNamesCattedTogether pcINO_SetControlSubmode \
 pcINO_SetControlMode pcINO_Joystick_Init pcINO_Joystick_Close \
 pcINO_Joystick_Move pcINO_i_IsMouseBeingUsed pcINO_i_SetCurrentPad \

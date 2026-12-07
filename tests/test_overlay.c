@@ -58,8 +58,11 @@ static void OVT_GetDrawingSize(int* w, int* h)
 /* OVL_Draw empties the batch once it has handed it over, so the mock
    keeps a copy for the placement checks to measure. */
 #define OVT_MAXFLUSHED 4096
-static float ovt_flushedX[OVT_MAXFLUSHED];
-static int   ovt_flushedCount;
+static float    ovt_flushedX[OVT_MAXFLUSHED];
+/* The colour too, so a case can see a shape fading rather than only
+   where it was put. */
+static uint32_t ovt_flushedColor[OVT_MAXFLUSHED];
+static int      ovt_flushedCount;
 
 static void OVT_OverlayDrawQuads(const void* verts, int triangleCount)
 {
@@ -70,7 +73,10 @@ static void OVT_OverlayDrawQuads(const void* verts, int triangleCount)
     ovt_quadCalls++;
     ovt_trianglesDrawn += triangleCount;
     for (i = 0; i < n && ovt_flushedCount < OVT_MAXFLUSHED; i++)
+    {
+        ovt_flushedColor[ovt_flushedCount] = v[i].color;
         ovt_flushedX[ovt_flushedCount++] = v[i].pos.x;
+    }
 }
 
 static tGdi_DisplayData ovt_dd;
@@ -305,6 +311,12 @@ static void resetAll(void)
     ovl_cmdLen = 0;
     ovl_cmdText[0] = 0;
     ovl_caretTick = 0;
+    /* The notice outlives a case otherwise: its own clock is absolute,
+       so putting the harness clock back to zero leaves one that was
+       raised at a later time still up, and every case after it finds
+       an overlay it did not ask for. */
+    ovl_noticeUntil = 0.0f;
+    ovl_noticeText[0] = 0;
     tweak_memstat = 0;
     ovl_memHave = 0;
     ovl_memAt = 0.0f;
@@ -964,6 +976,133 @@ static int ovt_seenContaining(const char* sub, float* x, float* y)
    that none of its three parts has a fixed width: a stamp placed at a
    constant would pass a check written the same way and still be in the
    wrong place at the next version number. */
+/* Just the watching, so a case can draw twice without disturbing what
+   it set up -- resetAll clears the overlay's own state too. */
+static void ovt_clearSeen(void)
+{
+    ovt_beginCalls = 0;
+    ovt_endCalls = 0;
+    ovt_quadCalls = 0;
+    ovt_trianglesDrawn = 0;
+    ovt_flushedCount = 0;
+    ovt_seenCount = 0;
+    ovl_vertCount = 0;
+    ovl_textCount = 0;
+}
+
+/* The passing notice: it comes up on its own, takes the stamp's corner
+   and look, holds, fades and goes. */
+static unsigned int ovt_maxBackdropAlpha(void)
+{
+    unsigned int best = 0;
+    int i;
+
+    for (i = 0; i < ovt_flushedCount; i++)
+    {
+        unsigned int a = ovt_flushedColor[i] >> 24;
+
+        /* the backdrop is the black one; the text is not a quad */
+        if ((ovt_flushedColor[i] & 0x00FFFFFFu) == 0 && a > best)
+            best = a;
+    }
+    return best;
+}
+
+static void notice(void)
+{
+    char  stampLine[128];
+    float nx = 0.0f;
+    float ny = 0.0f;
+    float sx = 0.0f;
+    float sy = 0.0f;
+    unsigned int full;
+    unsigned int half;
+
+    sprintf(stampLine, "IRISEng %s  %s  %s", IRISENG_VERSION_STRING,
+            IRISENG_ARCH, "Mock renderer");
+
+    /* nothing up, nothing asked for: no notice, no overlay */
+    resetAll();
+    OVL_Draw();
+    ok(!ovt_seenContaining("Controller", NULL, NULL), "no notice until there is one");
+    okEq(ovt_quadCalls, 0, "and the overlay stays down");
+
+    /* a notice brings the overlay up with nothing else on */
+    resetAll();
+    OVL_Notice("Controller connected");
+    OVL_Draw();
+    ok(ovt_seenContaining("Controller connected", NULL, NULL),
+       "a notice comes up on its own");
+    ok(ovt_maxBackdropAlpha() > 0, "and it is drawn on a backdrop");
+
+    /* in the very place the version stamp goes: the same line, so the
+       same width, which is what the corner is measured from */
+    resetAll();
+    OVL_CommandShow();
+    OVL_Draw();
+    ok(ovt_seenContaining("IRISEng", &sx, &sy), "the stamp is where it was");
+    resetAll();
+    OVL_Notice(stampLine);
+    OVL_Draw();
+    ok(ovt_seenContaining("IRISEng", &nx, &ny), "the notice is drawn");
+    okEq((long)nx, (long)sx, "a notice sits where the stamp sits, across");
+    okEq((long)ny, (long)sy, "and down");
+
+    /* the field's stamp gives the corner up while a notice has it */
+    resetAll();
+    OVL_CommandShow();
+    OVL_Notice("Controller connected");
+    OVL_Draw();
+    ok(ovt_seenContaining("Controller connected", NULL, NULL),
+       "the notice has the corner with the field up");
+    ok(!ovt_seenContaining("IRISEng", NULL, NULL),
+       "and the stamp stands aside rather than overlapping it");
+
+    /* it holds at full strength, then fades, then goes. One notice all
+       through: only the watching is cleared between the draws. */
+    resetAll();
+    ovt_clock = 100.0f;
+    OVL_Notice("Controller connected");
+    OVL_Draw();
+    full = ovt_maxBackdropAlpha();
+    ok(full > 0, "a fresh notice is at full strength");
+
+    ovt_clearSeen();
+    ovt_clock = 100.0f + OVL_NOTICE_HOLD - 0.1f;
+    OVL_Draw();
+    okEq((long)ovt_maxBackdropAlpha(), (long)full,
+         "it is still at full strength just before the hold is up");
+
+    ovt_clearSeen();
+    ovt_clock = 100.0f + OVL_NOTICE_HOLD + OVL_NOTICE_FADE * 0.5f;
+    OVL_Draw();
+    half = ovt_maxBackdropAlpha();
+    ok(half > 0 && half < full, "and part way through the fade it is dimmer");
+
+    ovt_clearSeen();
+    ovt_clock = 100.0f + OVL_NOTICE_HOLD + OVL_NOTICE_FADE + 0.01f;
+    OVL_Draw();
+    ok(!ovt_seenContaining("Controller", NULL, NULL), "the notice goes away");
+    okEq(ovt_quadCalls, 0, "and the overlay goes down with it");
+
+    /* a second notice replaces the first and starts the wait again */
+    resetAll();
+    ovt_clock = 200.0f;
+    OVL_Notice("Controller connected");
+    ovt_clearSeen();
+    ovt_clock = 200.0f + OVL_NOTICE_HOLD + OVL_NOTICE_FADE * 0.5f;  /* fading */
+    OVL_Notice("Controller disconnected");
+    OVL_Draw();
+    ok(ovt_seenContaining("Controller disconnected", NULL, NULL),
+       "the second notice replaces the first");
+    ok(!ovt_seenContaining("Controller connected", NULL, NULL),
+       "and the first is not drawn as well");
+    okEq((long)ovt_maxBackdropAlpha(), (long)full,
+         "and it starts again at full strength");
+
+    resetAll();
+}
+
 static void cornerStamp(void)
 {
     float x = 0.0f;
@@ -1524,6 +1663,7 @@ int main(void)
     caret();
     placement();
     cornerStamp();
+    notice();
     afterEffects();
     memStat();
     f1Cycle();

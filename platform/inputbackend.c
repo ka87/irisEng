@@ -8,6 +8,7 @@
 #include "../platform.h"
 #include "../datapath.h"
 #include "../fileio.h"
+#include "gamepad.h"
 
 int pcINO_SelectedControlMode = 0xffffffff;
 int pcINO_SelectedControlSubmode = 0xffffffff;
@@ -18,6 +19,24 @@ int pcINO_SelectedControlSubmode = 0xffffffff;
    camera at all, while the buttons and the wheel -- which do not go
    through it -- carry on working. */
 float pcINO_mouseSensitivity = 0.5f;
+/* How far the camera stick counts as having pushed the pointer. The
+   stick cannot be written into the camera directly: what that reading
+   means, and the range it is held to, differ with the control mode, so
+   full deflection in one mode is a gentle turn and in another is the
+   whole range at once. It is fed in as pointer movement instead and
+   each mode scales and limits it as it does the mouse's.
+   The two are separate because the camera reads the sideways and the
+   up-and-down pushes through very different factors, and both can be
+   set from the console: pad_look_x, pad_look_y. */
+float pcINO_padLookX = 14.0f;
+/* pad_trace on the console: write what the pad reads, and what is done
+   with it, whenever either changes. Off by default -- it is here to
+   find a pad that is open and read and still not reaching the game. */
+int pcINO_padTrace = 0;
+/* pad_rumble on the console: off stops the motors and keeps them
+   stopped, for playing without them. */
+int pcINO_padRumble = 1;
+float pcINO_padLookY = 20.0f;
 Vec3 pcINO_joyPositionBeforeControlSubmodeSet = { 1.0f, 0.0f, 0.0f };
 
 char prefixSpaces[12] = "\\P4\\\x8F     \x90\0";
@@ -798,6 +817,82 @@ void pcINO_getKeyNamesForEverything()
     }
 }
 
+/* Which device the player last used. The names on screen follow it, so
+   a prompt names the control actually in the player's hands. */
+static int pcINO_l_b_padIsSource = 0;
+
+/* A pad button's name, between the same two markers the keyboard names
+   are drawn with. */
+static void pcINO_l_getPadName(const char* label, char* dest)
+{
+    char*       out;
+    const char* src;
+
+    const char* prefix = "\\P4\\\x8F\0";
+    const char* postfix = "\x90\0";
+
+    out = dest;
+    for (src = prefix; *src; src++)
+        *out++ = *src;
+    for (src = label; *src; src++)
+        *out++ = *src;
+    for (src = postfix; *src; src++)
+        *out++ = *src;
+    *out = 0;
+}
+
+void pcINO_getPadNamesForEverything(void)
+{
+    tInoButtonNames* name;
+    int              i;
+
+    for (i = 0; i < 18; i++)
+    {
+        name = &buttonNames[i];
+        pcINO_l_getPadName(PAD_sz_ActionName(i), name->str);
+    }
+}
+
+void pcINO_RefreshButtonNames(void)
+{
+    if (pcINO_l_b_padIsSource)
+        pcINO_getPadNamesForEverything();
+    else
+        pcINO_getKeyNamesForEverything();
+}
+
+int pcINO_b_PadIsActiveSource(void)
+{
+    return pcINO_l_b_padIsSource;
+}
+
+/* Only the change is acted on: the names are rebuilt when the player
+   moves from one device to the other, not every frame. */
+static void pcINO_l_SetActiveSource(int padIsSource)
+{
+    if (padIsSource == pcINO_l_b_padIsSource)
+        return;
+    pcINO_l_b_padIsSource = padIsSource;
+    pcINO_RefreshButtonNames();
+}
+
+/* Anything the player did with the keyboard or the mouse this frame.
+   The pointer deltas count: moving the mouse is using it. Slot 0 is
+   skipped because the reader clears it. */
+static int pcINO_l_b_KeyboardOrMouseUsed(const uint8_t* keyboard, const int* mouse)
+{
+    int i;
+
+    if (mouse[0] || mouse[1] || mouse[2])
+        return 1;
+    for (i = 1; i < 266; i++)
+    {
+        if (keyboard[i])
+            return 1;
+    }
+    return 0;
+}
+
 char* pcINO_GetFourKeyNamesCattedTogether(int action1, int action2, int action3, int action4)
 {
     int name1;
@@ -983,11 +1078,13 @@ void pcINO_Joystick_Init(HWND hwnd)
 
     pcINO_SetControlMode(4);
     pcINO_SetControlSubmode(8);
-    pcINO_getKeyNamesForEverything();
+    PAD_InitModule();
+    pcINO_RefreshButtonNames();
 }
 
 void pcINO_Joystick_Close()
 {
+    PAD_CloseModule();
     PLT_InputCapture(0);
     INO_l_Joystick_Enable = 0;
 }
@@ -1010,10 +1107,93 @@ int pcINO_i_SetCurrentPad(int pad)
     return -(pad != 0);
 }
 
-void pcINO_JoystickPifPafEnable(BOOL enable) {
+/* The pad's two motors.
+ *
+ * The game asks for them one at a time -- a jolt that is either on or
+ * off, and a shake with a strength behind it -- while the pad is asked
+ * for both at once. So both are kept here and the pair is sent every
+ * time, with the jolt on the small motor and the shake on the large
+ * one, which is the pairing the two were written for.
+ *
+ * How long they run for is the engine's business: it counts the time
+ * down itself and calls again with nothing when either runs out. What
+ * cannot be taken from that countdown is the length to give the pad,
+ * because a request with no time on it is one that runs until it is
+ * stopped, and the countdown never touches those. So the pad is given
+ * a second at a time and told again while anything is still asked
+ * for: continuous while it should be, and quiet within a second if
+ * the game stops asking at all. */
+#define PCINO_RUMBLE_MS     1000u
+#define PCINO_RUMBLE_REARM  30      /* frames, well inside the second */
+
+static int pcINO_l_rumbleJolt;
+static int pcINO_l_rumbleShake;
+
+static void pcINO_l_SendRumble(void)
+{
+    int quiet;
+
+    quiet = !pcINO_padRumble || (!pcINO_l_rumbleJolt && !pcINO_l_rumbleShake);
+
+    /* While pad_trace is on, every change in what is being asked for,
+       so a game that asks and a pad that will not shake can be told
+       apart. The repeats that only keep it alive say nothing. */
+    if (pcINO_padTrace)
+    {
+        static int lastJolt = -1;
+        static int lastShake = -1;
+
+        if (pcINO_l_rumbleJolt != lastJolt || pcINO_l_rumbleShake != lastShake)
+        {
+            lastJolt = pcINO_l_rumbleJolt;
+            lastShake = pcINO_l_rumbleShake;
+            DBG_OutputDebugString(
+                "pad rumble: jolt=%d shake=%d pif=%.2fs paf=%.2fs"
+                " enabled=%d canrumble=%d\n",
+                pcINO_l_rumbleJolt, pcINO_l_rumbleShake,
+                INO_gi_PifDuration, INO_gi_PafDuration,
+                pcINO_padRumble, PAD_b_CanRumble());
+        }
+    }
+
+    if (quiet)
+    {
+        PAD_b_Rumble(0, 0, 0);
+        return;
+    }
+    PAD_b_Rumble(pcINO_l_rumbleShake, pcINO_l_rumbleJolt ? 255 : 0,
+                 PCINO_RUMBLE_MS);
 }
 
-void pcINO_JoystickPafIntensity(int intensity) {
+/* Told again every so often, so a shake with no time on it keeps
+   going. Only while something is asked for: with both motors quiet
+   there is nothing to keep alive. */
+static void pcINO_l_KeepRumbleAlive(void)
+{
+    static int sinceTold;
+
+    if (!pcINO_l_rumbleJolt && !pcINO_l_rumbleShake)
+    {
+        sinceTold = 0;
+        return;
+    }
+    if (sinceTold++ % PCINO_RUMBLE_REARM == 0)
+        pcINO_l_SendRumble();
+}
+
+void pcINO_JoystickPifPafEnable(BOOL enable)
+{
+    pcINO_l_rumbleJolt = enable ? 1 : 0;
+    pcINO_l_SendRumble();
+}
+
+void pcINO_JoystickPafIntensity(int intensity)
+{
+    /* Clamped here too. The engine clamps this above 255 and leaves a
+       negative one alone on purpose, and a negative strength is not
+       something to pass on. */
+    pcINO_l_rumbleShake = intensity < 0 ? 0 : intensity;
+    pcINO_l_SendRumble();
 }
 
 /* Taking the input and giving it back. It was two devices held
@@ -1088,6 +1268,15 @@ void pcINO_Joystick_Update(struct sInoPad* padData)
        and is never converted. The handlers read it with
        ((int*)mouse)[2]. */
     float mouseScaled[3];
+    /* The pad, read before the handler so its camera stick can be
+       added to the pointer movement the handler is about to scale. */
+    uint8_t padButtons[PAD_BUTTONS];
+    float   padLeftX = 0.0f;
+    float   padLeftY = 0.0f;
+    float   padRightX = 0.0f;
+    float   padRightY = 0.0f;
+    int     padPresent;
+    int     padIdx;
 
     memset(padData->padData, 0, sizeof(padData->padData));
 
@@ -1121,6 +1310,22 @@ void pcINO_Joystick_Update(struct sInoPad* padData)
     pcINO_mouseDeltaX = mouseData[0];
     pcINO_mouseDeltaY = mouseData[1];
 
+    padPresent = PAD_b_Read(padButtons, &padLeftX, &padLeftY,
+                            &padRightX, &padRightY);
+    if (padPresent)
+    {
+        /* Up on the stick and down on the mouse both raise the view,
+           so the push goes in with the mouse's sign.
+           Scaled to the length of the frame, because a held stick asks
+           for the same movement every frame while a mouse delta is
+           already however far the hand moved: without this the camera
+           would turn faster the better the machine. */
+        float frames = TIM_gf_dt * 60.0f;
+
+        mouseScaled[0] += padRightX * pcINO_padLookX * frames;
+        mouseScaled[1] += -padRightY * pcINO_padLookY * frames;
+    }
+
     // No control mode runs while the input is taken from the game.
     // Clearing the pad after letting one run would not do instead:
     // the handlers accumulate -- the wheel's notches, case 4's
@@ -1136,6 +1341,107 @@ void pcINO_Joystick_Update(struct sInoPad* padData)
         if (keyboardData[pcINO_IntKeybDataLink[28]] || keyboardData[pcINO_IntKeybDataLink[29]])
             padData->padData[8] = -1;
     }
+
+    /* The pad's buttons, after the handler rather than before it: a
+       handler clears one of them on its way through, and a button the
+       player is holding should not be among the casualties.
+       Both devices drive the game at the same time; which one was used
+       last decides only the names shown on screen. */
+    if (padPresent)
+    {
+        if (!INO_b_InputSuspended())
+        {
+            for (padIdx = 0; padIdx < PAD_BUTTONS; padIdx++)
+            {
+                if (padButtons[padIdx])
+                    padData->padData[padIdx] = -1;
+            }
+            /* The movement stick is a direction and is written
+               straight in, which is what the keys do with it. It takes
+               over only while it is off centre, so letting go of it
+               gives the keys back rather than pinning the movement at
+               nothing. */
+            if (padLeftX != 0.0f || padLeftY != 0.0f)
+            {
+                pcINO_joystickPosition[0].x = padLeftX;
+                pcINO_joystickPosition[0].y = padLeftY;
+            }
+        }
+        if (PAD_b_Activity())
+            pcINO_l_SetActiveSource(1);
+        else if (pcINO_l_b_KeyboardOrMouseUsed(keyboardData, mouseData))
+            pcINO_l_SetActiveSource(0);
+    }
+    else
+    {
+        if (pcINO_padTrace)
+        {
+            static int saidGone;
+
+            if (!saidGone)
+            {
+                saidGone = 1;
+                DBG_OutputDebugString("pad trace: no pad to read\n");
+            }
+        }
+        /* With no pad connected the keyboard is the only source there
+           is, whatever was used last. */
+        pcINO_l_SetActiveSource(0);
+    }
+    if (padPresent)
+        pcINO_l_KeepRumbleAlive();
+
+    /* What the pad gave and what became of it, while pad_trace is on.
+       Only when something changes, so holding a button is one line. */
+    if (pcINO_padTrace)
+    {
+        static unsigned int lastMask = 0xFFFFFFFFu;
+        static int          lastPresent = -1;
+        static int          lastQ[4] = { 32, 32, 32, 32 };
+        unsigned int        mask = 0;
+        unsigned int        applied = 0;
+        int                 q[4];
+        int                 moved = 0;
+
+        for (padIdx = 0; padIdx < PAD_BUTTONS; padIdx++)
+        {
+            if (padPresent && padButtons[padIdx])
+                mask |= 1u << padIdx;
+            if (padData->padData[padIdx])
+                applied |= 1u << padIdx;
+        }
+        /* The sticks as the game is being given them, coarsely, so a
+           stick held still is one line and a stick being pushed is a
+           line per step rather than a line per frame. The two the game
+           reads are what these become, so both are printed. */
+        q[0] = (int)(pcINO_joystickPosition[0].x * 16.0f);
+        q[1] = (int)(pcINO_joystickPosition[0].y * 16.0f);
+        q[2] = (int)(pcINO_joystickPosition[1].x * 16.0f);
+        q[3] = (int)(pcINO_joystickPosition[1].y * 16.0f);
+        for (padIdx = 0; padIdx < 4; padIdx++)
+        {
+            if (q[padIdx] != lastQ[padIdx])
+                moved = 1;
+            lastQ[padIdx] = q[padIdx];
+        }
+        if (mask != lastMask || padPresent != lastPresent || moved)
+        {
+            lastMask = mask;
+            lastPresent = padPresent;
+            DBG_OutputDebugString(
+                "pad trace: present=%d read=%04X applied=%04X padL=%.2f,%.2f"
+                " padR=%.2f,%.2f game0=%.2f,%.2f game1=%.2f,%.2f"
+                " suspended=%d mask=%08X padid=%d padsrc=%d\n",
+                padPresent, mask, applied, padLeftX, padLeftY,
+                padRightX, padRightY,
+                pcINO_joystickPosition[0].x, pcINO_joystickPosition[0].y,
+                pcINO_joystickPosition[1].x, pcINO_joystickPosition[1].y,
+                INO_b_InputSuspended(),
+                (unsigned)INO_l_JoystickMask, INO_gi_CurrentPadId,
+                pcINO_b_PadIsActiveSource());
+        }
+    }
+
     /* Alt+F4 used to be caught here and played back to the system as
        four key events, because an exclusively held keyboard never let
        it reach the window. The keyboard is not held that way now: the

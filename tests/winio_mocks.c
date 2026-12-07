@@ -516,3 +516,79 @@ int INO_b_InputSuspended(void)
 {
     return WINIO_inputSuspended;
 }
+
+/* No pad, which is what a test box has. The rewrite then reads the
+   keyboard and the mouse exactly as the frozen copy does, so the
+   differential still compares the two over the same input; what the
+   pad adds on top is not what this harness is measuring.
+   PAD_b_Read leaves its outputs alone and answers nothing, so the
+   rewrite takes its "no pad connected" arm. */
+void PAD_InitModule(void)
+{
+}
+
+void PAD_CloseModule(void)
+{
+}
+
+void PAD_Added(uint32_t joystickId)
+{
+    (void)joystickId;
+}
+
+void PAD_Removed(uint32_t joystickId)
+{
+    (void)joystickId;
+}
+
+int PAD_b_Read(uint8_t buttons[16], float* leftX, float* leftY,
+               float* rightX, float* rightY)
+{
+    (void)buttons;
+    (void)leftX;
+    (void)leftY;
+    (void)rightX;
+    (void)rightY;
+    return 0;
+}
+
+int PAD_b_Activity(void)
+{
+    return 0;
+}
+
+int PAD_i_Count(void)
+{
+    return 0;
+}
+
+const char* PAD_sz_ButtonName(int slot)
+{
+    (void)slot;
+    return "";
+}
+
+int PAD_i_ActionButton(int action)
+{
+    (void)action;
+    return -1;
+}
+
+int PAD_b_Rumble(int lowMotor, int highMotor, unsigned int durationMs)
+{
+    (void)lowMotor;
+    (void)highMotor;
+    (void)durationMs;
+    return 0;
+}
+
+int PAD_b_CanRumble(void)
+{
+    return 0;
+}
+
+const char* PAD_sz_ActionName(int action)
+{
+    (void)action;
+    return "";
+}

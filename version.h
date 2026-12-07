@@ -13,7 +13,7 @@
 
 #define IRISENG_VERSION_MAJOR 0
 #define IRISENG_VERSION_MINOR 2
-#define IRISENG_VERSION_PATCH 1
+#define IRISENG_VERSION_PATCH 2
 
 /* Built from the three numbers above rather than written out beside
    them. The dance costs two macros of its own, and it buys the one

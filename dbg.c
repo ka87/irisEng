@@ -2,6 +2,7 @@
 #include "version.h"
 #include "datapath.h"
 #include "platform.h"
+#include "platform/inputbackend.h"
 /* For the log's timestamp. Asked for by name rather than left to
    arrive through windows.h: the engine has a time.h of its own, and
    that one is the engine's clock, not the C library's. The angle
@@ -75,6 +76,10 @@ struct sTweakElem tweaks[] = {
        not a per-frame figure. */
     {"memstat", 0, &tweak_memstat},
     {"mipmaplodbias", 1, &tweak_mipmaplodbias},
+    {"pad_look_x", 1, &pcINO_padLookX},
+    {"pad_look_y", 1, &pcINO_padLookY},
+    {"pad_rumble", 0, &pcINO_padRumble},
+    {"pad_trace", 0, &pcINO_padTrace},
     {"perf", 0, &tweak_perf},
     {"perf_fps", 0, &tweak_perf_fps},    
     {"perf_fps_min", 1, &tweak_perf_fps_min},

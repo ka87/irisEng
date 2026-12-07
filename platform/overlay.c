@@ -872,21 +872,19 @@ static void OVL_l_MemStat(float top)
 // rather than placed and hoped for, because none of the three parts
 // has a fixed width. It takes the field's font and the field's margin
 // too, so the two sit on the same edge and look like one overlay.
-static void OVL_l_CornerStamp(void)
+/* One line in that corner, backdrop and all. Split out because the
+   passing notice goes in the same place and has to look the same: one
+   placement, one backdrop, one font, so the two cannot drift apart
+   into looking like two different overlays. */
+static void OVL_l_CornerLine(const char* line, unsigned int color,
+                             unsigned int backdrop)
 {
-    const char* renderer;
-    char  line[OVL_TEXTLEN];
     float x;
     float y;
     int   fontH;
     int   textW;
     int   drawW = 0;
     int   drawH = 0;
-
-    renderer = gpst_DX_stDD->sz_Name ? gpst_DX_stDD->sz_Name()
-                                     : "unknown renderer";
-    sprintf(line, "IRISEng %s  %s  %.32s", IRISENG_VERSION_STRING,
-            IRISENG_ARCH, renderer);
 
     gpst_DX_stDD->GetDrawingSize(&drawW, &drawH);
     fontH = FNT_i_Height(FNT_OVERLAY);
@@ -897,10 +895,87 @@ static void OVL_l_CornerStamp(void)
     if (x < OVL_FIELDTOP + OVL_STAMPPAD)
         x = OVL_FIELDTOP + OVL_STAMPPAD;
 
-    OVL_l_RoundRectFill(OVL_BACKDROP, x - OVL_STAMPPAD, y - OVL_STAMPPAD,
+    OVL_l_RoundRectFill(backdrop, x - OVL_STAMPPAD, y - OVL_STAMPPAD,
                         (float)textW + 2.0f * OVL_STAMPPAD,
                         (float)fontH + 2.0f * OVL_STAMPPAD, OVL_RADIUS);
-    OVL_l_BigText(line, (int)x, (int)y, OVL_DIM);
+    OVL_l_BigText(line, (int)x, (int)y, color);
+}
+
+static void OVL_l_CornerStamp(void)
+{
+    const char* renderer;
+    char        line[OVL_TEXTLEN];
+
+    renderer = gpst_DX_stDD->sz_Name ? gpst_DX_stDD->sz_Name()
+                                     : "unknown renderer";
+    sprintf(line, "IRISEng %s  %s  %.32s", IRISENG_VERSION_STRING,
+            IRISENG_ARCH, renderer);
+
+    OVL_l_CornerLine(line, OVL_DIM, OVL_BACKDROP);
+}
+
+// ------------------------------------------------- the passing notice
+
+/* A line that comes up in the corner, says one thing and goes: a pad
+   plugged in or pulled out, for now.
+ *
+ * It is drawn through the same call the version stamp is, so it keeps
+ * that corner, that backdrop and that font without being told.
+ *
+ * The time it goes away at is kept, rather than a countdown, so it
+ * does not matter how often this is drawn, and the clock is the real
+ * one because a notice about a cable should run down while the game is
+ * paused as well. A new notice replaces whatever is there and starts
+ * the wait again, however far through the old one was. */
+#define OVL_NOTICE_HOLD 2.0f
+#define OVL_NOTICE_FADE 0.5f
+
+static char  ovl_noticeText[OVL_TEXTLEN];
+static float ovl_noticeUntil = 0.0f;
+
+void OVL_Notice(const char* text)
+{
+    if (!text || !*text)
+        return;
+    strncpy(ovl_noticeText, text, OVL_TEXTLEN - 1);
+    ovl_noticeText[OVL_TEXTLEN - 1] = 0;
+    ovl_noticeUntil = TIM_f_Clock_TrueRead() + OVL_NOTICE_HOLD + OVL_NOTICE_FADE;
+}
+
+/* How long the notice has left, and zero once it has none. */
+static float OVL_l_f_NoticeLeft(void)
+{
+    float left;
+
+    if (ovl_noticeUntil <= 0.0f)
+        return 0.0f;
+    left = ovl_noticeUntil - TIM_f_Clock_TrueRead();
+    if (left <= 0.0f)
+    {
+        ovl_noticeUntil = 0.0f;
+        return 0.0f;
+    }
+    return left;
+}
+
+/* The same colour at a fraction of its opacity. Only the alpha moves,
+   so a backdrop fading out is still the backdrop. */
+static unsigned int OVL_l_ui_Faded(unsigned int color, float f)
+{
+    unsigned int a;
+
+    a = (unsigned int)((float)((color >> 24) & 0xFFu) * f + 0.5f);
+    return (a << 24) | (color & 0x00FFFFFFu);
+}
+
+static void OVL_l_Notice(float left)
+{
+    float f = 1.0f;
+
+    if (left < OVL_NOTICE_FADE)
+        f = left / OVL_NOTICE_FADE;
+    OVL_l_CornerLine(ovl_noticeText, OVL_l_ui_Faded(OVL_DIM, f),
+                     OVL_l_ui_Faded(OVL_BACKDROP, f));
 }
 
 void OVL_Draw(void)
@@ -909,13 +984,18 @@ void OVL_Draw(void)
     int rastersOn;
     int bottom;
     float leftTop;
+    float noticeLeft;
     int drawW = 0;
     int drawH = 0;
 
     if (!gpst_DX_stDD || !gpst_DX_stDD->b_Ready())
         return;
     rastersOn = PRO_rasterDetailPage || PRO_rasterWindowIsOn;
-    if (!rastersOn && !ovl_cmdActive && !tweak_ae_view && !tweak_memstat)
+    /* The notice brings the overlay up on its own: it is the one thing
+       here the player did not ask to see. */
+    noticeLeft = OVL_l_f_NoticeLeft();
+    if (!rastersOn && !ovl_cmdActive && !tweak_ae_view && !tweak_memstat
+        && noticeLeft <= 0.0f)
         return;
 
     gpst_DX_stDD->GetDrawingSize(&drawW, &drawH);
@@ -945,8 +1025,14 @@ void OVL_Draw(void)
     if (ovl_cmdActive)
     {
         OVL_l_CommandField();
-        OVL_l_CornerStamp();
+        /* The two share the corner, so only one of them has it. The
+           notice wins while it is up: it is brief, and the version is
+           there to be read whenever it is not. */
+        if (noticeLeft <= 0.0f)
+            OVL_l_CornerStamp();
     }
+    if (noticeLeft > 0.0f)
+        OVL_l_Notice(noticeLeft);
 
     // Shapes as one batch, then the strings on top of them.
     gpst_DX_stDD->OverlayDrawQuads(ovl_verts, ovl_vertCount / 3);

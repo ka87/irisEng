@@ -589,6 +589,7 @@ if exist "$(VCToolsInstallDir)bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" 
     <ClCompile Include="platform\d3dsun.c" />
     <ClCompile Include="platform\d3dvideo.c" />
     <ClCompile Include="platform\inputbackend.c" />
+    <ClCompile Include="platform\gamepad.c" />
     <ClCompile Include="platform\overlay.c" />
     <ClCompile Include="platform\sndvideo.c" />
     <ClCompile Include="video.c" />
@@ -960,6 +961,7 @@ if exist "$(VCToolsInstallDir)bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" 
     <ClInclude Include="platform\d3dvideo.h" />
     <ClInclude Include="platform\d3drender.h" />
     <ClInclude Include="platform\inputbackend.h" />
+    <ClInclude Include="platform\gamepad.h" />
     <ClInclude Include="platform\overlay.h" />
     <ClInclude Include="video.h" />
     <ClInclude Include="platform\sndvideo.h" />

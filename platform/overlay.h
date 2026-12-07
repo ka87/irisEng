@@ -13,6 +13,12 @@ void OVL_Draw(void);
 // F1: nothing -> the summary -> the detail page -> nothing.
 void OVL_RastersCycleView(void);
 
+// A line in the corner that says one thing and goes: it holds for a
+// couple of seconds and fades. It looks like the version stamp and
+// takes the same corner, and it brings the overlay up on its own. A
+// second notice replaces the first and starts the wait again.
+void OVL_Notice(const char* text);
+
 // The command field at the top of the screen. While it is up,
 // DirectInput is released and the keyboard arrives as window
 // messages instead.

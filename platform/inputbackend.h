@@ -83,6 +83,22 @@ void pcINO_RunTweakCommand(const char* line);
 void pcINO_mouse_and_keyb_acquire();
 void pcINO_mouse_and_keyb_unacquire();
 char* pcINO_GetFourKeyNamesCattedTogether(int action1, int action2, int action3, int action4);
+
+/* The names shown on screen, for whichever device the player last
+   used. The switch happens on its own as the player changes device;
+   the refresh is here for the places that rebuild the names anyway,
+   such as a control mode being selected. */
+/* How far the camera stick counts as having pushed the pointer,
+   sideways and up-and-down. Both are settable from the console as
+   pad_look_x and pad_look_y. */
+extern int   pcINO_padTrace;
+extern int   pcINO_padRumble;
+extern float pcINO_padLookX;
+extern float pcINO_padLookY;
+
+void pcINO_getPadNamesForEverything(void);
+void pcINO_RefreshButtonNames(void);
+int  pcINO_b_PadIsActiveSource(void);
 void pcINO_SetControlSubmode(int submode);
 void pcINO_SetControlMode(int mode);
 
