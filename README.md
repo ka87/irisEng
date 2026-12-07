@@ -22,7 +22,7 @@
 - **Linux:** the libav libraries (codec, filter, format, util), libswscale and libswresample
 - A GPU capable of 3D graphics
 - A sound device
-- A keyboard and a mouse
+- A keyboard and a mouse or a gamepad
 
 ### How to run
 
@@ -70,7 +70,6 @@ Please file a bug report for that as well.
 Two things that are not bugs yet, because they are not implemented:
 
 - Controls cannot be remapped.
-- There is no joystick or gamepad support.
 
 ## File locations
 
@@ -136,6 +135,13 @@ only the GOG version is supported at this point:
 - Screenshots
 - An in-game command line for debugging
 - Its own configuration tool for renderer, resolution and screen mode
+- Gamepad (+ Rumble support)
+
+## Gamepad support limitation
+Since PC game assets don not include glyphs for controller buttons, only button name abreviations are shown as if they were keyboard buttons.
+Dpad buttons: DL, DU, DD, DR
+Left Stick: LSL, LSU, LSR, LSD
+Playstation specific: Square : SQ, Triangle: TR
 
 ## Hotkeys and console commands
 
