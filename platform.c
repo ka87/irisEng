@@ -10,6 +10,7 @@
 #include "dbg.h"
 #include "platform/overlay.h"
 #include "platform/inputbackend.h"
+#include "platform/gamepad.h"
 
 #include <SDL3/SDL.h>
 #include <string.h>
@@ -1007,6 +1008,15 @@ void PLT_Pump(void)
             break;
         case SDL_EVENT_TEXT_INPUT:
             PLT_l_Text(ev.text.text);
+            break;
+        /* A pad plugged in or pulled out while the game runs. Taken
+           here so a pad connected mid-game starts working without a
+           restart, and one unplugged stops being read. */
+        case SDL_EVENT_GAMEPAD_ADDED:
+            PAD_Added(ev.gdevice.which);
+            break;
+        case SDL_EVENT_GAMEPAD_REMOVED:
+            PAD_Removed(ev.gdevice.which);
             break;
         case SDL_EVENT_KEY_DOWN:
             /* The three the field reads as keys rather than as text:

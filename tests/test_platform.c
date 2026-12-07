@@ -62,6 +62,24 @@ static int  plt_typedLen;
 void pcINO_mouse_and_keyb_acquire(void)   { plt_acquired++; }
 void pcINO_mouse_and_keyb_unacquire(void) { plt_unacquired++; }
 
+/* The pad module is not under test here; what is, is that the pump
+   hands it the plug and unplug events with the right device. */
+static int      plt_padAdded;
+static int      plt_padRemoved;
+static uint32_t plt_padLastId;
+
+void PAD_Added(uint32_t joystickId)
+{
+    plt_padAdded++;
+    plt_padLastId = joystickId;
+}
+
+void PAD_Removed(uint32_t joystickId)
+{
+    plt_padRemoved++;
+    plt_padLastId = joystickId;
+}
+
 int OVL_b_CommandChar(int ch)
 {
     if (plt_typedLen < (int)sizeof(plt_typed) - 1)
@@ -497,6 +515,33 @@ static void devices(void)
         okEq(mouse[2], 2, "the wheel's notches arrive");
         PLT_ReadDevices(keys, mouse);
         okEq(mouse[2], 0, "and are not answered twice");
+    }
+
+    /* A pad plugged in or pulled out while the game runs reaches the
+       pad module through the pump, so one connected mid-game is picked
+       up without a restart. */
+    {
+        SDL_Event ev;
+
+        plt_padAdded = 0;
+        plt_padRemoved = 0;
+        plt_padLastId = 0;
+
+        memset(&ev, 0, sizeof(ev));
+        ev.type = SDL_EVENT_GAMEPAD_ADDED;
+        ev.gdevice.which = 7;
+        SDL_PushEvent(&ev);
+        PLT_Pump();
+        okEq(plt_padAdded, 1, "a pad plugged in is announced");
+        okEq((int)plt_padLastId, 7, "and names the device that arrived");
+
+        memset(&ev, 0, sizeof(ev));
+        ev.type = SDL_EVENT_GAMEPAD_REMOVED;
+        ev.gdevice.which = 7;
+        SDL_PushEvent(&ev);
+        PLT_Pump();
+        okEq(plt_padRemoved, 1, "a pad pulled out is announced");
+        okEq((int)plt_padLastId, 7, "and names the device that left");
     }
 
     /* And a key's name, for the controls screen. */
