@@ -876,6 +876,55 @@ static void pcINO_l_SetActiveSource(int padIsSource)
     pcINO_RefreshButtonNames();
 }
 
+/* Where the movement stick is not a direction.
+ *
+ * In most modes the stick the game reads is the movement keys worked
+ * out as a direction, so writing the pad's own stick there says the
+ * same thing more finely. In two modes it says something else
+ * entirely: photo mode reads the mouse for where the camera points
+ * and the movement keys for the zoom, and mode 128 keeps a heading of
+ * its own that those keys turn. Writing a stick position into either
+ * means the wrong thing -- in photo mode it swung the camera and left
+ * the zoom with nothing to drive it.
+ *
+ * So in those two the stick is handed to the mode as the movement
+ * keys and the mode decides what they mean, which is what every other
+ * part of the pad already does. */
+static int pcINO_l_b_StickThroughKeys(void)
+{
+    return pcINO_SelectedControlMode == 2 || pcINO_SelectedControlMode == 128;
+}
+
+/* How far the stick has to go before it counts as the key being held.
+   The dead zone is already off it, so this is about not zooming or
+   turning on a nudge. */
+#define PCINO_STICK_AS_KEY 0.5f
+
+/* The stick as the four movement keys, put in beside whatever the
+   player is really holding, so a mode reads the pad through the same
+   path it reads the keyboard. Only the first code of each pair is set:
+   every mode tests the two with an or. */
+static void pcINO_l_StickAsMovementKeys(uint8_t* keyboard, float x, float y)
+{
+    static const int link[4] = { 20, 22, 24, 26 };   /* up, down, left, right */
+    float            push[4];
+    int              i;
+
+    push[0] =  y;
+    push[1] = -y;
+    push[2] = -x;
+    push[3] =  x;
+    for (i = 0; i < 4; i++)
+    {
+        int code = pcINO_IntKeybDataLink[link[i]];
+
+        /* An unbound slot is code zero, which the reader keeps clear
+           on purpose; writing there would be writing to nothing. */
+        if (code > 0 && push[i] >= PCINO_STICK_AS_KEY)
+            keyboard[code] = 1;
+    }
+}
+
 /* Anything the player did with the keyboard or the mouse this frame.
    The pointer deltas count: moving the mouse is using it. Slot 0 is
    skipped because the reader clears it. */
@@ -1324,6 +1373,11 @@ void pcINO_Joystick_Update(struct sInoPad* padData)
 
         mouseScaled[0] += padRightX * pcINO_padLookX * frames;
         mouseScaled[1] += -padRightY * pcINO_padLookY * frames;
+
+        /* Before the mode runs, so the mode is the thing that decides
+           what a push means. */
+        if (pcINO_l_b_StickThroughKeys())
+            pcINO_l_StickAsMovementKeys(keyboardData, padLeftX, padLeftY);
     }
 
     // No control mode runs while the input is taken from the game.
@@ -1356,12 +1410,16 @@ void pcINO_Joystick_Update(struct sInoPad* padData)
                 if (padButtons[padIdx])
                     padData->padData[padIdx] = -1;
             }
-            /* The movement stick is a direction and is written
-               straight in, which is what the keys do with it. It takes
-               over only while it is off centre, so letting go of it
-               gives the keys back rather than pinning the movement at
-               nothing. */
-            if (padLeftX != 0.0f || padLeftY != 0.0f)
+            /* The movement stick is a direction in most modes and is
+               written straight in, which is what the keys do with it.
+               It takes over only while it is off centre, so letting go
+               of it gives the keys back rather than pinning the
+               movement at nothing.
+               Where it is not a direction it has already gone in as
+               the movement keys above, and the mode has had its say;
+               writing over that would undo it. */
+            if (!pcINO_l_b_StickThroughKeys()
+                && (padLeftX != 0.0f || padLeftY != 0.0f))
             {
                 pcINO_joystickPosition[0].x = padLeftX;
                 pcINO_joystickPosition[0].y = padLeftY;
