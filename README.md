@@ -250,7 +250,7 @@ architecture and configuration, such as `publish/x64-release`.
 
 This builds through `publish.sh`, packs the engine into one
 `irisEng-x86_64.AppImage`, and zips that as
-`publish/irisEng-appimage-release-x86_64-<version>.zip`. The zip is the whole
+`publish/irisEng-linux-appimage-release-x86_64-<version>.zip`. The zip is the whole
 install with the pack where the executable was — `engine.ini`, `data/`, the
 settings application, the AI compiler, the licences and the symbols — so
 unpacking it gives you a folder the game runs from. `appimagetool` ships in

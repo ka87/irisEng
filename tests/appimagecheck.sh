@@ -133,7 +133,7 @@ VERSION=$(sed -n 's/^#define IRISENG_VERSION_MAJOR  *\([0-9][0-9]*\).*/\1/p;
 
 DIR=publish/check-release
 PACK=publish/irisEng-check.AppImage
-ARCHIVE=publish/irisEng-appimage-release-check-$VERSION.zip
+ARCHIVE=publish/irisEng-linux-appimage-release-check-$VERSION.zip
 
 # publish.sh's own --arch is passed through by publish_appimage.sh for
 # this, so the install it builds on is the check folder as well.

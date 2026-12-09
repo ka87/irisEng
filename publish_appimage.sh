@@ -42,7 +42,8 @@
 # licences and the symbols. Its contents are at the root of the archive
 # so unpacking it over an install replaces the install, and what comes
 # out of it is a folder the game runs from. It is named
-# irisEng-appimage-<config>-<arch>-<version>.zip, the version read out
+# irisEng-linux-appimage-<config>-<arch>-<version>.zip -- publish.sh's
+# name with the kind of build in it -- the version read out
 # of version.h so there is no second place to bump.
 #
 # One thing this cannot do for you: the C library is the host's, so a
@@ -334,7 +335,11 @@ chmod 755 "$STAGE/$(basename "$PACK")"
 [ -f "$STAGE/engine.ini" ] || echo "   engine.ini is not there, so the install's settings are missing" >&2
 echo "   $(find "$STAGE" -type f | wc -l | tr -d ' ') file(s) to package"
 
-ARCHIVE=publish/irisEng-appimage-$CONFIG_LC-$ARCH-$VERSION.zip
+# Named the way publish.sh names its own, with appimage after the
+# platform to say which kind of Linux build it is. The platform is
+# written out rather than asked of the machine, because a pack is a
+# Linux thing whatever is building it.
+ARCHIVE=publish/irisEng-linux-appimage-$CONFIG_LC-$ARCH-$VERSION.zip
 say "packaging $ARCHIVE"
 rm -f "$ARCHIVE"
 
