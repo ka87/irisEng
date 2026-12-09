@@ -66,11 +66,20 @@ die() { echo "$*" >&2; exit 1; }
 if [ -z "$BINARY" ]; then
     command -v cmake >/dev/null 2>&1 || die "cmake is needed to build; or pass --binary"
     echo "building into $BUILD"
-    cmake -S "$ROOT" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release || exit 1
+    # Where the program lands has to be said, because left alone it
+    # lands in the source directory -- which would both leave a
+    # binary in the project root and put it somewhere this does not
+    # look. publish.sh says the same thing for the same reason.
+    cmake -S "$ROOT" -B "$BUILD" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DIRIS_RUNTIME_OUTPUT_DIRECTORY="$BUILD/bin" || exit 1
     cmake --build "$BUILD" --target irisEng -j"$(nproc 2>/dev/null || echo 4)" || exit 1
-    BINARY="$BUILD/irisEng"
+    BINARY="$BUILD/bin/irisEng"
 fi
-[ -f "$BINARY" ] || die "no program at $BINARY"
+if [ ! -f "$BINARY" ]; then
+    die "no program at $BINARY
+If you built it yourself, point at it: --binary path/to/irisEng"
+fi
 [ -x "$BINARY" ] || die "$BINARY is not executable"
 
 ARCH=$(uname -m)
