@@ -541,6 +541,7 @@ for one in tests/run_sdl3.sh \
            tests/run_memdebug.sh \
            tests/implicitcheck.sh \
            tests/publishcheck.sh \
+           tests/appimagecheck.sh \
            tests/versioncheck.sh
 do
     name=$(basename "$one" .sh)

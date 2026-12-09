@@ -76,6 +76,16 @@ int _vsnprintf(char* buf, size_t count, const char* format, va_list args)
     return vsnprintf(buf, count, format, args);
 }
 
+/* The console's table points at the pad's own settings, which live in
+   the input backend. This harness compiles dbg.c on its own, so they
+   are defined here: without them the table has nothing to point at and
+   the harness does not link. Their values do not matter -- no case here
+   reads or writes them. */
+int   pcINO_padTrace;
+int   pcINO_padRumble;
+float pcINO_padLookX;
+float pcINO_padLookY;
+
 #include "../dbg.c"
 
 static int checks;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=irisEng
+GenericName=Game engine
+Comment=Jade engine recreation (BGE)
+Exec=irisEng
+Icon=irisEng
+Terminal=false
+Categories=Game;

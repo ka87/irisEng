@@ -15,6 +15,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "sdlpath.h"
@@ -35,6 +36,70 @@ static void ok(int cond, const char* what)
 }
 
 #ifndef _WIN32
+/* Where the install is, which is normally the directory the program
+ * sits in -- except when the program has been packed into a single
+ * file. Then it is run from a read-only mount holding the program and
+ * nothing else, so the game is not there; the pack names itself in the
+ * environment, and that is where the install is.
+ */
+static void theInstallDirectory(void)
+{
+    char path[512];
+
+    printf("-- where the install is\n");
+
+    snprintf(dpt_basePath, sizeof(dpt_basePath), "/opt/game/");
+    unsetenv("APPIMAGE");
+    ok(DPT_b_ExePath("engine.ini", path, sizeof(path)) != 0
+       && strcmp(path, "/opt/game/engine.ini") == 0,
+       "unpacked, it is beside the program");
+
+    /* The pack sits in a directory of its own and the program inside
+       it does not, so this is the one case where the two differ. */
+    setenv("APPIMAGE", "/home/p/games/irisEng-x86_64.AppImage", 1);
+    ok(DPT_b_ExePath("engine.ini", path, sizeof(path)) != 0
+       && strcmp(path, "/home/p/games/engine.ini") == 0,
+       "packed, it is beside the pack and not beside the program");
+
+    /* Nothing in it, which is not a packed run. */
+    setenv("APPIMAGE", "", 1);
+    ok(DPT_b_ExePath("engine.ini", path, sizeof(path)) != 0
+       && strcmp(path, "/opt/game/engine.ini") == 0,
+       "an empty name is no name, so the program's own directory stands");
+
+    /* A name with no directory in it at all: there is nothing to take
+       the directory from, so the program's own stands rather than the
+       answer becoming a bare relative path. */
+    setenv("APPIMAGE", "irisEng-x86_64.AppImage", 1);
+    ok(DPT_b_ExePath("engine.ini", path, sizeof(path)) != 0
+       && strcmp(path, "/opt/game/engine.ini") == 0,
+       "a name with no directory leaves the program's own standing");
+
+    /* A directory too long to hold. It is the directory that has to
+       fit, not the name, so this is deep rather than merely long --
+       the first try at this test was one long segment, whose directory
+       is a single separator and fits easily. Dropped whole rather than
+       half-used, which would name a different place. */
+    {
+        char big[1400];
+        size_t at = 0;
+
+        while (at + 12 < sizeof(big) - 24)
+        {
+            memcpy(big + at, "/aaaaaaaaaa", 11);
+            at += 11;
+        }
+        memcpy(big + at, "/irisEng.AppImage", 18);
+        setenv("APPIMAGE", big, 1);
+        ok(strlen(big) > 1024, "the test's own path is deep enough to overflow");
+        ok(DPT_b_ExePath("engine.ini", path, sizeof(path)) != 0
+           && strcmp(path, "/opt/game/engine.ini") == 0,
+           "and a directory too long to hold leaves the program's own standing");
+    }
+
+    unsetenv("APPIMAGE");
+}
+
 static void theInstanceGuard(void)
 {
     char path[512];
@@ -156,6 +221,7 @@ int main(void)
 
     theDebuggerCheck();
 #ifndef _WIN32
+    theInstallDirectory();
     theInstanceGuard();
     thePerformanceCounter();
     theMillisecondClocks();

@@ -46,6 +46,7 @@ cameraengine.c
 cinebands.c
 collision.c
 common.c
+crashdump.c
 datapath.c
 dbg.c
 debugkeys.c
@@ -142,6 +143,7 @@ platform/d3drow.c
 platform/d3dsun.c
 platform/d3dtex.c
 platform/d3dvideo.c
+platform/gamepad.c
 platform/glload.c
 platform/glrender.c
 platform/glshader.c

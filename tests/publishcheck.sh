@@ -56,7 +56,20 @@ for a in "$@"; do
 done
 if [ -n "$out" ]; then
     mkdir -p "$out"
-    printf '#!/bin/sh\necho the game\n' > "$out/irisEng"
+    # A real program rather than a shell script, because the layout
+    # splits the symbols out of it with objcopy and gives it a
+    # debuglink, which only works on an executable. Compiled with
+    # debug information so there is something to split. A machine with
+    # no compiler gets the script, and objcopy is skipped there
+    # anyway.
+    if command -v cc >/dev/null 2>&1; then
+        printf 'int main(void) { return 0; }\n' > "$out/irisEng.c"
+        cc -g -o "$out/irisEng" "$out/irisEng.c" 2>/dev/null || true
+        rm -f "$out/irisEng.c"
+    fi
+    if [ ! -f "$out/irisEng" ]; then
+        printf '#!/bin/sh\necho the game\n' > "$out/irisEng"
+    fi
     chmod +x "$out/irisEng"
 fi
 exit 0
@@ -231,6 +244,14 @@ echo "=== and the same list on Windows ==="
 for f in "$DIR"/* "$DIR"/tools/*; do
     [ -f "$f" ] || continue
     base=$(basename "$f")
+    case $base in
+    # The symbols are the one file whose name is the platform's own:
+    # Windows has the .pdb the linker wrote and publish.ps1 names
+    # that, while here they are split out of the binary into
+    # irisEng.debug. Neither script has any business naming the
+    # other's.
+    irisEng.debug) continue ;;
+    esac
     if ! grep -q -- "$base" publish.ps1; then
         note "the install holds $base and publish.ps1 does not name it"
     fi

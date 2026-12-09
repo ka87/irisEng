@@ -50,6 +50,7 @@
 # What publish.sh assembles, and what it builds on the way: a build,
 # not a source.
 /publish
+/build-appimage
 /build
 
 # The AI compiler's build output, as for the settings application.
