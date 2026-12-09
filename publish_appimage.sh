@@ -4,9 +4,11 @@
 #
 #   ./publish_appimage.sh                   build, pack, zip
 #   ./publish_appimage.sh --from DIR        use an install publish.sh laid out
+#   ./publish_appimage.sh --skip-dotnet     the game alone, no .NET needed
 #   ./publish_appimage.sh --no-zip          leave the .AppImage on its own
 #   ./publish_appimage.sh --appdir-only     stop before packing
 #   ./publish_appimage.sh --config Debug
+#   ./publish_appimage.sh --arch aarch64     name a cross-built pack
 #
 # The build and the licences come from publish.sh, which is run first
 # unless --from names an install it has already laid out. That keeps
@@ -35,9 +37,11 @@
 # and the player's own files -- saves, screenshots -- go where they
 # always go, under ~/.local/share/irisEng.
 #
-# The zip holds the pack, the engine's licence and the vendored
-# libraries' licences, with its contents at the root of the archive so
-# unpacking it over an install replaces the install. It is named
+# The zip holds everything publish.sh lays out, with the pack in place
+# of the executable it laid out: engine.ini, data/, the tools, the
+# licences and the symbols. Its contents are at the root of the archive
+# so unpacking it over an install replaces the install, and what comes
+# out of it is a folder the game runs from. It is named
 # irisEng-appimage-<config>-<arch>-<version>.zip, the version read out
 # of version.h so there is no second place to bump.
 #
@@ -56,11 +60,15 @@ FROM=""
 ZIP=1
 APPDIR_ONLY=0
 BUNDLE_CXX=0
+SKIP_DOTNET=0
+ARCHNAME=""
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --from)        FROM=${2:-}; shift 2 ;;
         --config)      CONFIG=${2:-}; shift 2 ;;
+        --arch)        ARCHNAME=${2:-}; shift 2 ;;
+        --skip-dotnet) SKIP_DOTNET=1; shift ;;
         --no-zip)      ZIP=0; shift ;;
         --appdir-only) APPDIR_ONLY=1; shift ;;
         # For a pack meant to run on something older than the machine
@@ -69,7 +77,7 @@ while [ $# -gt 0 ]; do
         # against. Left out by default, because a copy older than the
         # host's breaks the graphics drivers, which use it too.
         --bundle-libstdc++) BUNDLE_CXX=1; shift ;;
-        --help|-h)     sed -n '2,47p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --help|-h)     sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -77,7 +85,11 @@ done
 die() { echo "publish_appimage.sh: $*" >&2; exit 1; }
 say() { printf '\n== %s\n' "$1"; }
 
-ARCH=$(uname -m)
+# The pack is named for the machine it was built on, the way the rest
+# of them are. --arch says what came out when that has been arranged
+# with a toolchain instead; it picks the matching appimagetool and is
+# passed on to publish.sh, so the folder and the pack agree.
+ARCH=${ARCHNAME:-$(uname -m)}
 CONFIG_LC=$(printf '%s' "$CONFIG" | tr 'A-Z' 'a-z')
 
 # The version, out of version.h, which is the one place it lives.
@@ -94,15 +106,48 @@ esac
 
 if [ -z "$FROM" ]; then
     say "building through publish.sh"
-    # Without the tools, which a pack has no use for, and without its
-    # own zip, which this one replaces.
-    ./publish.sh --config "$CONFIG" --skip-dotnet --no-zip || exit 1
+    # With everything it lays out, because that is what the zip at the
+    # end holds -- only its own zip is left out, which this one
+    # replaces. The .NET programs come too where there is a .NET SDK to
+    # build them: they are part of an install and the pack does not
+    # carry them.
+    DOTNET=
+    if [ "$SKIP_DOTNET" -eq 1 ]; then
+        DOTNET=--skip-dotnet
+    elif ! command -v dotnet >/dev/null 2>&1; then
+        echo "   no dotnet on the path, so the settings application and" >&2
+        echo "   the AI compiler are left out of this one" >&2
+        DOTNET=--skip-dotnet
+    fi
+    # --arch travels with it, so the folder it lays out is named for
+    # the same thing the pack will be.
+    ARCHOPT=
+    if [ -n "$ARCHNAME" ]; then
+        ARCHOPT="--arch $ARCHNAME"
+    fi
+    # shellcheck disable=SC2086
+    ./publish.sh --config "$CONFIG" $DOTNET $ARCHOPT --no-zip || exit 1
     # publish.sh lays out publish/<arch>-<config>, and names the
-    # architecture its own way, so the folder is found rather than
-    # guessed at.
-    for cand in publish/*-"$CONFIG_LC"; do
-        [ -d "$cand" ] && [ -f "$cand/irisEng" ] && FROM=$cand
-    done
+    # architecture its own way -- x64 where this one says x86_64 --
+    # so the name is worked out the same way it works it out, and the
+    # glob is only there for an architecture neither of them knows.
+    if [ -n "$ARCHNAME" ]; then
+        PUBARCH=$ARCHNAME
+    else
+        case $(uname -m) in
+            x86_64|amd64) PUBARCH=x64 ;;
+            i386|i486|i586|i686) PUBARCH=x86 ;;
+            aarch64|arm64) PUBARCH=arm64 ;;
+            *) PUBARCH=$(uname -m) ;;
+        esac
+    fi
+    if [ -f "publish/$PUBARCH-$CONFIG_LC/irisEng" ]; then
+        FROM=publish/$PUBARCH-$CONFIG_LC
+    else
+        for cand in publish/*-"$CONFIG_LC"; do
+            [ -d "$cand" ] && [ -f "$cand/irisEng" ] && FROM=$cand
+        done
+    fi
     [ -n "$FROM" ] || die "publish.sh did not leave an install under publish/"
 fi
 
@@ -266,19 +311,28 @@ if [ "$ZIP" -eq 0 ]; then
     exit 0
 fi
 
-# What travels with the pack: the engine's licence and the vendored
-# libraries', both as publish.sh laid them out, and the symbols beside
-# them if it made any. The game's own data is the player's and is not
-# ours to package.
+# What travels with the pack is the install publish.sh laid out, whole:
+# engine.ini and data/ because the game reads them from beside itself
+# and the pack is no exception; the settings application and the AI
+# compiler because they are programs of their own and the pack does not
+# carry them; the licences and the symbols because an install has them.
+# Only the executable is left behind, since that is the thing the pack
+# replaces. The game's own data is the player's and is not ours to
+# package.
+#
+# tar rather than cp, so the modes come across as they are -- the AI
+# script compiler and compile_ai_sources.sh have to stay executable,
+# and cp without -p would hand them to the umask.
 STAGE="$BUILD/zip"
 rm -rf "$STAGE"
 mkdir -p "$STAGE" || exit 1
+(cd "$FROM" && tar cf - .) | (cd "$STAGE" && tar xf -) || exit 1
+rm -f "$STAGE/irisEng"
 cp "$PACK" "$STAGE/" || exit 1
 chmod 755 "$STAGE/$(basename "$PACK")"
-[ -f "$FROM/LICENSE" ] && cp "$FROM/LICENSE" "$STAGE/"
-[ -d "$FROM/licenses" ] && cp -R "$FROM/licenses" "$STAGE/"
-[ -f "$FROM/irisEng.debug" ] && cp "$FROM/irisEng.debug" "$STAGE/"
 [ -f "$STAGE/LICENSE" ] || echo "   LICENSE is not there, so the engine's own licence is missing" >&2
+[ -f "$STAGE/engine.ini" ] || echo "   engine.ini is not there, so the install's settings are missing" >&2
+echo "   $(find "$STAGE" -type f | wc -l | tr -d ' ') file(s) to package"
 
 ARCHIVE=publish/irisEng-appimage-$CONFIG_LC-$ARCH-$VERSION.zip
 say "packaging $ARCHIVE"
@@ -325,10 +379,10 @@ echo "   $(wc -c < "$ARCHIVE" | tr -d ' ') bytes"
 echo
 echo "$ARCHIVE"
 echo
-echo "Unpacked, the pack goes beside the game's files:"
+echo "Unpacked, that is an install, and the game's own files go in it:"
 echo "    irisEng-$ARCH.AppImage        <- the pack"
-echo "    sally_clean.bf                <- the game"
-echo "    engine.ini                    <- if you have one"
-echo "    data/                         <- if you have one"
+echo "    engine.ini                    <- the install's settings"
+echo "    data/                         <- the shaders and the fonts"
+echo "    sally_clean.bf                <- the game, which is yours"
 echo
 echo "Saves and screenshots go under ~/.local/share/irisEng as usual."

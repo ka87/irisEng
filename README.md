@@ -249,11 +249,14 @@ architecture and configuration, such as `publish/x64-release`.
 ```
 
 This builds through `publish.sh`, packs the engine into one
-`irisEng-x86_64.AppImage`, and zips that with the licences as
-`publish/irisEng-appimage-release-x86_64-<version>.zip`. `appimagetool` ships in
+`irisEng-x86_64.AppImage`, and zips that as
+`publish/irisEng-appimage-release-x86_64-<version>.zip`. The zip is the whole
+install with the pack where the executable was — `engine.ini`, `data/`, the
+settings application, the AI compiler, the licences and the symbols — so
+unpacking it gives you a folder the game runs from. `appimagetool` ships in
 `appimage/`, so nothing is fetched. `--from` takes an install `publish.sh` has
-already laid out, `--no-zip` leaves the pack on its own, and `--help` lists the
-rest.
+already laid out, `--skip-dotnet` leaves out the two .NET programs, `--no-zip`
+leaves the pack on its own, and `--help` lists the rest.
 
 It bundles the libraries the engine brought with it and leaves the host's own —
 the C library, the graphics drivers, the display and sound servers — where they
