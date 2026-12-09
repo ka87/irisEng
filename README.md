@@ -242,6 +242,27 @@ development files (`libav*`, `libswscale`, `libswresample`).
 Either way the finished build lands under `publish/`, in a folder named for the
 architecture and configuration, such as `publish/x64-release`.
 
+### A single file for Linux
+
+```sh
+./appimage/build-appimage.sh
+```
+
+This packs the engine into one `irisEng-x86_64.AppImage`. It bundles the
+libraries the engine brought with it and leaves the host's own — the C library,
+the graphics drivers, the display and sound servers — where they belong.
+
+The game is **not** inside the pack. The pack reads it from beside itself, the
+same way the plain build reads it from beside the executable, so an install is
+the `.AppImage` with `sally_clean.bf`, `engine.ini` and `data/` next to it.
+Saves and screenshots go to `~/.local/share/irisEng` as always.
+
+The C library is always the host's, so a pack built on a new distribution will
+not start on an old one however much is bundled. Build it on the oldest system
+you mean to support. `--help` lists the rest of the options; packing the
+finished directory needs
+[appimagetool](https://github.com/AppImage/appimagetool/releases).
+
 ## Contributing
 
 If you would like to help with this project, pull requests are welcome.

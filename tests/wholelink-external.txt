@@ -181,6 +181,7 @@ fseeko
 ftell
 ftello
 fwrite
+getenv
 getrlimit
 hypot
 jpeg_CreateCompress

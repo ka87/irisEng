@@ -1,6 +1,7 @@
 #include "datapath.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <SDL3/SDL_filesystem.h>
@@ -32,13 +33,47 @@ static int DPT_l_b_Join(char* out, size_t n, const char* dir, const char* tail)
     return len > 0 && (size_t)len < n;
 }
 
+/* Where the install is.
+ *
+ * Normally the directory the program was run from. SDL answers that
+ * the same way on every system, with a separator already on the end,
+ * which is what replaced asking Windows for the module's file name and
+ * cutting the last component off it.
+ *
+ * Packed into a single file, though, the program is not run from where
+ * the player put it: the pack is mounted somewhere temporary and holds
+ * only the program and the libraries it needs, so asking where the
+ * program is gives a read-only directory inside the pack with none of
+ * the game in it. The install is where the pack itself sits. The pack
+ * puts its own path in the environment, and nothing else sets that, so
+ * it is both the signal that this is a packed run and the answer. */
+static const char* DPT_l_sz_Base(void)
+{
+    static char here[1024];
+    const char* pack;
+    const char* cut;
+    size_t      len;
+
+    pack = getenv("APPIMAGE");
+    if (!pack || !*pack)
+        return SDL_GetBasePath();
+
+    cut = strrchr(pack, '/');
+    if (!cut)
+        return SDL_GetBasePath();
+
+    /* Up to and including the separator, so this joins like SDL's. */
+    len = (size_t)(cut - pack) + 1;
+    if (len >= sizeof(here))
+        return SDL_GetBasePath();
+    memcpy(here, pack, len);
+    here[len] = 0;
+    return here;
+}
+
 int DPT_b_ExePath(const char* name, char* out, size_t n)
 {
-    /* SDL's base path is the directory the program was run from, with
-       a separator already on the end, and it is the same answer on
-       every system -- which is what replaced asking Windows for the
-       module's file name and cutting the last component off it. */
-    const char* base = SDL_GetBasePath();
+    const char* base = DPT_l_sz_Base();
 
     if (!base || !name)
         return 0;
