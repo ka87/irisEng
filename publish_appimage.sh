@@ -190,6 +190,26 @@ cp "$TOOLDIR/irisEng.desktop" \
 # kernel and userspace; the third is the display server and the
 # fourth the sound server, both of which the pack has to speak to
 # rather than carry.
+#
+# The last group is GLib and what is built on it, and it is there for
+# a reason worth writing down, because nothing in the pack asks for it
+# directly. ffmpeg's decoders reach it -- the SVG one wants librsvg,
+# which is a GLib library -- so the walk below finds it and a bundled
+# copy lands in usr/lib. That is where it goes wrong: the start script
+# puts usr/lib on the library path, and the path is not ours alone.
+# The window's title bar on Wayland is drawn by libdecor, which the
+# display code loads from the host and which loads a plugin that is
+# built on the host's GTK -- and the host's GTK then finds our GLib
+# instead of the one it was built against. It asserts, the plugin
+# fails, and the window comes up with no decorations at all: no title
+# bar, no close button. Which is the whole of the bug this group
+# fixes.
+#
+# So GLib is the host's, along with everything that is loaded on both
+# sides of that line -- GTK itself, the drawing and text libraries
+# under it, and GLib's own few. librsvg still travels with the pack
+# and finds the host's GLib, which every desktop has; GLib's interface
+# has not broken in twenty years, so the pairing is a safe one.
 is_host_library() {
     case "$1" in
         ld-linux*|ld.so*|libc.so.*|libm.so.*|libdl.so.*|libpthread.so.*) return 0 ;;
@@ -204,6 +224,20 @@ is_host_library() {
         libasound.so.*|libpulse*.so.*|libjack*.so.*|libpipewire*.so.*) return 0 ;;
         libdbus-1.so.*|libsystemd.so.*|libudev.so.*) return 0 ;;
         libfontconfig.so.*|libfreetype.so.*) return 0 ;;
+        libglib-2.0.so.*|libgobject-2.0.so.*|libgio-2.0.so.*) return 0 ;;
+        libgmodule-2.0.so.*|libgthread-2.0.so.*|libgirepository*.so.*) return 0 ;;
+        libgtk-*.so.*|libgdk-*.so.*|libgdk_pixbuf-2.0.so.*) return 0 ;;
+        libatk-*.so.*|libatspi.so.*|libgailutil*.so.*) return 0 ;;
+        libcairo.so.*|libcairo-gobject.so.*|libpixman-1.so.*) return 0 ;;
+        libpango-*.so.*|libpangocairo-*.so.*|libpangoft2-*.so.*) return 0 ;;
+        libharfbuzz*.so.*|libfribidi.so.*|libthai.so.*|libdatrie.so.*) return 0 ;;
+        libepoxy.so.*|libgraphene-*.so.*|libgsk-*.so.*) return 0 ;;
+        # GLib's own, loaded by the host's GLib once that is the one in
+        # use. Three of them have to be the host's in any case: the two
+        # that read its disks and the one that asks it about security
+        # policy.
+        libffi.so.*|libpcre2-*.so.*|libpcre.so.*) return 0 ;;
+        libselinux.so.*|libmount.so.*|libblkid.so.*|libuuid.so.*) return 0 ;;
     esac
     if [ "$BUNDLE_CXX" -eq 0 ]; then
         case "$1" in libstdc++.so.*) return 0 ;; esac
@@ -211,28 +245,63 @@ is_host_library() {
     return 1
 }
 
-# Everything the program needs, and everything those need in turn,
-# until nothing new turns up. ldd answers for one file at a time, so
-# this walks what it has copied as well as the program itself.
+# Everything the program names, and everything those name in turn,
+# until nothing new turns up.
+#
+# What each file names itself, rather than the flat list ldd prints.
+# ldd gives the program's whole closure in one go, and a flat list
+# cannot be pruned: leaving GLib to the host would still copy the
+# libraries that are in the list only because GLib asked for them, and
+# the host's GLib would then load ours of those instead of its own --
+# the same bug one layer down. Walked a file at a time, a library left
+# out takes its subtree with it. ldd is still what resolves a name to
+# a path, since that is a question about this machine's configuration
+# and not about the file.
+NEEDED_TOOL=""
+if command -v readelf >/dev/null 2>&1; then
+    NEEDED_TOOL=readelf
+elif command -v objdump >/dev/null 2>&1; then
+    NEEDED_TOOL=objdump
+fi
+
+# The libraries named in one file's own header.
+needed_of() {
+    case "$NEEDED_TOOL" in
+        readelf)
+            readelf -d "$1" 2>/dev/null |
+                sed -n 's/.*Shared library: \[\(.*\)\].*/\1/p' ;;
+        objdump)
+            objdump -p "$1" 2>/dev/null |
+                sed -n 's/^ *NEEDED *\([^ ]*\) *$/\1/p' ;;
+        *)
+            # Neither tool on the machine: back to the flat closure,
+            # which still honours the list above but cannot prune.
+            ldd "$1" 2>/dev/null | sed -n 's/^[[:space:]]*\([^ ]*\) =>.*/\1/p' ;;
+    esac
+}
+
 say "collecting libraries"
+if [ -z "$NEEDED_TOOL" ]; then
+    echo "   no readelf or objdump here, so this reads the whole closure" >&2
+    echo "   at once and will bundle more than it needs to" >&2
+fi
 PENDING="$APPDIR/usr/bin/irisEng"
 SKIPPED=""
+MISSED=""
 while [ -n "$PENDING" ]; do
     NEXT=""
+    : > "$BUILD/deps.tmp"
     for subject in $PENDING; do
-        ldd "$subject" 2>/dev/null | while read -r line; do
-            # "name => /path (0x...)" is a resolved library; the other
-            # shapes ldd prints -- the loader, "statically linked",
-            # "not found" -- have no path to copy.
-            case "$line" in *" => /"*) ;; *) continue ;; esac
-            name=${line%% =>*}
-            name=${name##* }
-            path=${line#*=> }
-            path=${path%% (*}
-            [ -f "$path" ] || continue
+        # ldd's answer for this one file, which is where the paths
+        # come from: "name => /path (0x...)".
+        ldd "$subject" 2>/dev/null > "$BUILD/ldd.tmp" || : > "$BUILD/ldd.tmp"
+        needed_of "$subject" | while read -r name; do
+            [ -n "$name" ] || continue
+            path=$(sed -n "s|^[[:space:]]*$name => \(/[^ ]*\).*|\1|p" \
+                "$BUILD/ldd.tmp" | head -n 1)
             echo "$name|$path"
-        done
-    done > "$BUILD/deps.tmp"
+        done >> "$BUILD/deps.tmp"
+    done
 
     while IFS='|' read -r name path; do
         [ -n "$name" ] || continue
@@ -241,18 +310,29 @@ while [ -n "$PENDING" ]; do
             continue
         fi
         [ -f "$APPDIR/usr/lib/$name" ] && continue
+        if [ -z "$path" ] || [ ! -f "$path" ]; then
+            # Named but not on this machine. Worth saying rather than
+            # passing over: it is a library the pack will want and a
+            # build that is missing one is better found here.
+            case " $MISSED " in *" $name "*) ;; *) MISSED="$MISSED $name" ;; esac
+            continue
+        fi
         cp -L "$path" "$APPDIR/usr/lib/$name" || exit 1
         chmod 644 "$APPDIR/usr/lib/$name"
         NEXT="$NEXT $APPDIR/usr/lib/$name"
         echo "   bundled $name"
     done < "$BUILD/deps.tmp"
-    rm -f "$BUILD/deps.tmp"
+    rm -f "$BUILD/deps.tmp" "$BUILD/ldd.tmp"
     PENDING=$NEXT
 done
 
 if [ -n "$SKIPPED" ]; then
     echo "   left to the host:"
     for name in $SKIPPED; do echo "      $name"; done
+fi
+if [ -n "$MISSED" ]; then
+    echo "   named but not found on this machine:" >&2
+    for name in $MISSED; do echo "      $name" >&2; done
 fi
 
 # ------------------------------------------------------- how it starts
