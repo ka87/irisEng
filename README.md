@@ -254,7 +254,9 @@ This builds through `publish.sh`, packs the engine into one
 install with the pack where the executable was — `engine.ini`, `data/`, the
 settings application, the AI compiler, the licences and the symbols — so
 unpacking it gives you a folder the game runs from. `appimagetool` ships in
-`appimage/`, so nothing is fetched. `--from` takes an install `publish.sh` has
+`appimage/`, so nothing is fetched. GLib and GTK are deliberately left to the
+host: the window's title bar on Wayland is drawn by the host's own GTK, and a
+bundled GLib for it to find instead of its own costs you the decorations. `--from` takes an install `publish.sh` has
 already laid out, `--skip-dotnet` leaves out the two .NET programs, `--no-zip`
 leaves the pack on its own, and `--help` lists the rest.
 
