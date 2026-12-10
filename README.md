@@ -28,7 +28,7 @@
 
 > [!IMPORTANT]
 > When running on Linux, please use the appimage version for broader compatibility between distributions. It has been tested on Ubuntu 22.04, 26.04 and Fedora Workstation 45.
-> Normal Linux build is built against Ubuntu 22.04 LTS, pls consider it before running it. Using Appimage version is advised instead.
+> Normal Linux build is built against Ubuntu 22.04 LTS, please consider it before running. Using Appimage version is advised instead.
 
 <p align="center">
   <a href="https://github.com/ka87/irisEng/releases/latest"><img src="https://img.shields.io/github/v/release/ka87/irisEng?label=latest%20release" alt="Latest release"></a>
