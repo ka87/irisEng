@@ -66,8 +66,25 @@ if [ -n "$out" ]; then
     # no compiler gets the script, and objcopy is skipped there
     # anyway.
     if command -v cc >/dev/null 2>&1; then
-        printf 'int main(void) { return 0; }\n' > "$out/irisEng.c"
-        cc -g -o "$out/irisEng" "$out/irisEng.c" 2>/dev/null || true
+        # Linked against the stand-in libraries when there are some,
+        # so the walk that collects them has something to walk.
+        lib=
+        if [ -n "${APPIMAGECHECK_FAKELIB:-}" ]; then
+            # Only the first of the three, so the program names one
+            # library and the rest are reached through it, which is
+            # the whole point of the chain. The linker is told not to
+            # mind what it cannot resolve that way, since the ones
+            # further down are found at run time and not here.
+            lib="$APPIMAGECHECK_FAKELIB/libfakedec.so.1"
+            lib="$lib -Wl,-rpath,$APPIMAGECHECK_FAKELIB"
+            lib="$lib -Wl,--allow-shlib-undefined"
+            printf 'extern int dec_tick(void);\nint main(void) { return dec_tick(); }\n' \
+                > "$out/irisEng.c"
+        else
+            printf 'int main(void) { return 0; }\n' > "$out/irisEng.c"
+        fi
+        # shellcheck disable=SC2086
+        cc -g -o "$out/irisEng" "$out/irisEng.c" $lib 2>/dev/null || true
         rm -f "$out/irisEng.c"
     fi
     if [ ! -f "$out/irisEng" ]; then
@@ -121,6 +138,40 @@ exit 0
 EOF
 
 chmod +x "$OUT/bin/cmake" "$OUT/bin/dotnet" "$OUT/bin/appimagetool"
+
+# Three stand-in libraries in a chain, so what goes into the pack and
+# what stays out of it can be checked without ffmpeg being here:
+#
+#   the program -> libfakedec.so.1 -> libglib-2.0.so.0 -> libglibhelper.so.0
+#
+# which is the shape of the real thing: a decoder of ffmpeg's reaches
+# GLib, and GLib reaches its own. The decoder belongs in the pack.
+# GLib does not, because the host's window decorations are drawn by
+# code built against the host's -- and libglibhelper is the one that
+# says whether leaving GLib out took its own with it, since nothing in
+# the script names that one.
+#
+# Each level calls into the next, or the linker records no dependency
+# at all and the chain is not a chain.
+FAKE=$PWD/$OUT/fakelib
+if command -v cc >/dev/null 2>&1; then
+    mkdir -p "$FAKE"
+    printf 'int gh_tick(void) { return 0; }\n' > "$FAKE/helper.c"
+    printf 'extern int gh_tick(void);\nint g_tick(void) { return gh_tick(); }\n' \
+        > "$FAKE/glib.c"
+    printf 'extern int g_tick(void);\nint dec_tick(void) { return g_tick(); }\n' \
+        > "$FAKE/dec.c"
+    cc -shared -fPIC -Wl,-soname,libglibhelper.so.0 \
+        -o "$FAKE/libglibhelper.so.0" "$FAKE/helper.c" || exit 1
+    cc -shared -fPIC -Wl,-soname,libglib-2.0.so.0 \
+        -o "$FAKE/libglib-2.0.so.0" "$FAKE/glib.c" \
+        "$FAKE/libglibhelper.so.0" -Wl,-rpath,"$FAKE" || exit 1
+    cc -shared -fPIC -Wl,-soname,libfakedec.so.1 \
+        -o "$FAKE/libfakedec.so.1" "$FAKE/dec.c" \
+        "$FAKE/libglib-2.0.so.0" -Wl,-rpath,"$FAKE" || exit 1
+    rm -f "$FAKE"/*.c
+    export APPIMAGECHECK_FAKELIB=$FAKE
+fi
 
 SEEN=$PWD/$OUT/appdir-seen
 export APPIMAGECHECK_SEEN=$SEEN
@@ -184,6 +235,31 @@ if [ -d "$APPDIR" ]; then
         fi
     done
     echo "-- and the install's own files are not inside it"
+
+    # The libraries: what the program names travels with it, GLib is
+    # left to the host, and what GLib alone wanted is left with it.
+    if [ -n "${APPIMAGECHECK_FAKELIB:-}" ]; then
+        if [ -f "$APPDIR/usr/lib/libfakedec.so.1" ]; then
+            echo "-- a library the program names is in it"
+        else
+            note "libfakedec.so.1 is not in the pack, so nothing was collected"
+        fi
+        if [ -e "$APPDIR/usr/lib/libglib-2.0.so.0" ]; then
+            note "GLib is in the pack, which is what takes the window's title bar away"
+        else
+            echo "-- GLib is not, and is left to the host"
+        fi
+        if [ -e "$APPDIR/usr/lib/libglibhelper.so.0" ]; then
+            note "a library only GLib wanted came in anyway, so the walk is not pruning"
+        else
+            echo "-- nor what GLib alone wanted, so the walk prunes what it leaves out"
+        fi
+        if grep -q "libglib-2.0.so.0" "$OUT/log"; then
+            echo "-- and it says so, under what it left to the host"
+        else
+            note "it left GLib out without saying so"
+        fi
+    fi
 else
     note "publish_appimage.sh did not record an AppDir, so nothing was packed"
 fi
