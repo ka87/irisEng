@@ -17,7 +17,7 @@
 
 ### What you need
 
-- A computer running Windows 10/11 or Ubuntu 26.04 LTS
+- A computer running Windows 10/11 or a modern Linux distribution
 - **Windows:** the Visual Studio 2026 runtime
 - **Linux:** the libav libraries (codec, filter, format, util), libswscale and libswresample
 - A GPU capable of 3D graphics
@@ -25,6 +25,10 @@
 - A keyboard and a mouse or a gamepad
 
 ### How to run
+
+> [!IMPORTANT]
+> When running on Linux, please use the appimage version for broader compatibility between distributions. It has been tested on Ubuntu 22.04, 26.04 and Fedora Workstation 45.
+> Normal Linux build is built against Ubuntu 22.04 LTS, pls consider it before running it. Using Appimage version is advised instead.
 
 <p align="center">
   <a href="https://github.com/ka87/irisEng/releases/latest"><img src="https://img.shields.io/github/v/release/ka87/irisEng?label=latest%20release" alt="Latest release"></a>
@@ -40,7 +44,7 @@
    IRIS Engine binary (for example `irisEng.exe`).
 4. Run `compile_ai_sources.bat` (Windows) or `compile_ai_sources.sh` (Linux).
 5. Start `irisEngSettings.exe` / `irisEngSettings` and configure the renderer and display.
-6. Run `irisEng.exe` / `irisEng`.
+6. Run `irisEng.exe` / `irisEng-x86_64.AppImage` / `irisEng`.
 7. Enjoy.
 
 ## Troubleshooting
@@ -242,37 +246,11 @@ development files (`libav*`, `libswscale`, `libswresample`).
 Either way the finished build lands under `publish/`, in a folder named for the
 architecture and configuration, such as `publish/x64-release`.
 
-### A single file for Linux
+### AppImage version (Linux)
 
 ```sh
 ./publish_appimage.sh
 ```
-
-This builds through `publish.sh`, packs the engine into one
-`irisEng-x86_64.AppImage`, and zips that as
-`publish/irisEng-linux-appimage-release-x86_64-<version>.zip`. The zip is the whole
-install with the pack where the executable was — `engine.ini`, `data/`, the
-settings application, the AI compiler, the licences and the symbols — so
-unpacking it gives you a folder the game runs from. `appimagetool` ships in
-`appimage/`, so nothing is fetched. GLib and GTK are deliberately left to the
-host: the window's title bar on Wayland is drawn by the host's own GTK, and a
-bundled GLib for it to find instead of its own costs you the decorations. `--from` takes an install `publish.sh` has
-already laid out, `--skip-dotnet` leaves out the two .NET programs, `--no-zip`
-leaves the pack on its own, and `--help` lists the rest.
-
-It bundles the libraries the engine brought with it and leaves the host's own —
-the C library, the graphics drivers, the display and sound servers — where they
-belong. The C library cannot be bundled at all: the loader is named inside the
-executable and is always the host's, and the two are a matched pair.
-
-The game is **not** inside the pack. The pack reads it from beside itself, the
-same way the plain build reads it from beside the executable, so an install is
-the `.AppImage` with `sally_clean.bf`, `engine.ini` and `data/` next to it.
-Saves and screenshots go to `~/.local/share/irisEng` as always.
-
-Because the C library is the host's, a pack built on a new distribution will not
-start on an old one however much is bundled. Build it on the oldest system you
-mean to support.
 
 ## Contributing
 
